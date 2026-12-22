@@ -1,0 +1,2354 @@
+{
+ "id": "flow_fish_timber_provisions",
+ "name": "Cod, whale, timber, naval stores, wheat, flour, livestock",
+ "kind": "flow",
+ "summary": "The northern mainland colonies had no gold and no sugar. They lived by feeding and equipping places that did. New England dried cod, killed whales and sawed boards. Pennsylvania, New York and the Chesapeake shipped wheat and flour. The Carolinas burned pine for tar. One customs account, for 1770, shows where it all went. Good cod and wheat sailed to Catholic southern Europe. Refuse cod, half the flour, four fifths of the boards and every horse went to the West Indies, where enslaved people ate the fish and flour and made sugar with the horses, boards and staves. Tar and whale oil went to Britain, helped by bounties or held by law. The trade grew quickly: Philadelphia sent out 35,438 barrels of flour in 1729 and 284,872 in 1772. Its workers were farm families, fishermen in debt, Wampanoag and Montaukett whalemen, Black sailors and enslaved woodsmen. A large part of the island trade went to French, Dutch and Danish islands. When war, British law and hurricanes cut the supply after 1775, enslaved people in Jamaica starved.",
+ "unit_conversions": {
+  "quintal (dried fish)": "112 lb = 50.802 kg. Josselyn and McFarland both say 112 lb. Historical Statistics says colonists used a hundredweight of 100 lb for codfish (45.36 kg). See disputes.",
+  "barrel of flour, before about 1774": "2 hundredweight = 224 lb = 101.605 kg, Proud's average for 1771-73, assumed for earlier years",
+  "barrel of flour, United States": "196 lb = 88.904 kg",
+  "bushel of wheat": "60 lb = 27.216 kg",
+  "bushel of maize": "56 lb = 25.401 kg",
+  "ton": "2,240 lb = 1.01605 tonnes",
+  "barrel of tar, pitch or turpentine": "one eighth of a ton of 2,240 lb = 127.0 kg, from the bounty act as quoted by Gray",
+  "barrel of whale oil": "31.5 US gallons, about 0.107 tonnes at 0.9 kg a litre",
+  "tun of whale oil": "8 barrels, 252 US gallons, about 0.858 tonnes",
+  "not converted": "boards (feet), staves (pieces), masts, animals, hogsheads of fish",
+  "basis": "Quintal, flour barrel and tar barrel weights come from the sources named. Bushel weights, oil density and metric factors are general knowledge, not checked in a source this session."
+ },
+ "observations": [
+  {
+   "metric": "fish_sent_to_market",
+   "group": "n/a",
+   "year": 1641,
+   "value": 300000,
+   "unit": "dry fish (a count of fish, not a weight)",
+   "scope": "Massachusetts Bay",
+   "note": "A count of single fish. It must not be plotted as quintals.",
+   "series": "cod_new_england",
+   "source_ids": [
+    "winthrop"
+   ],
+   "verification": "read_in_source",
+   "evidence": "This year men followed the fishing so well, that there was about 300,000 dry fish sent to the market."
+  },
+  {
+   "metric": "cod_exported",
+   "group": "n/a",
+   "year": 1700,
+   "value": 100000,
+   "unit": "quintals of dried fish",
+   "scope": "Massachusetts merchants, to Portugal, Spain and Italy",
+   "note": "\"About\", per year, at the close of the 1600s. Written in words in the source. Sabine cites Daniel Neal. Leaves out fish sent to the West Indies.",
+   "series": "cod_new_england",
+   "normalized": {
+    "value": 5080,
+    "unit": "tonnes per year",
+    "formula": "100,000 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "sabine"
+   ],
+   "verification": "read_in_source",
+   "evidence": "At the close of the century, as we learn fi'om Neal, the merchants of INIassachusetts exported about one hundred thousand quintals of dried codfish annually to Portugal, Spain, and Italy, of the value of four hundred thousand dollars"
+  },
+  {
+   "metric": "cod_exported",
+   "group": "n/a",
+   "year": 1716,
+   "value": 120384,
+   "unit": "quintals of dried fish",
+   "scope": "Massachusetts Bay, both customs districts",
+   "note": "From the customs-house books, seen by Douglass on his arrival.",
+   "series": "cod_new_england",
+   "normalized": {
+    "value": 6116,
+    "unit": "tonnes per year",
+    "formula": "120,384 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "douglass1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "anno 17 16, upon my firlt arrival in NeW- England, by the books of the two Cuftom-houfe diftrias of Maflachufetts Bay, were txported 120,384 quintals ; anno 1748, exported about 53,000 quintals."
+  },
+  {
+   "metric": "cod_made",
+   "group": "n/a",
+   "year": 1731,
+   "value": 230000,
+   "unit": "quintals of dried fish",
+   "scope": "New England",
+   "note": "A contemporary reckoning of a year's output, with 5,000 to 6,000 men employed. Sabine gives the same round number for 1741.",
+   "series": "cod_new_england",
+   "normalized": {
+    "value": 11685,
+    "unit": "tonnes per year",
+    "formula": "230,000 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "mcfarland"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The fisheries of New England employed between five thousand and six thousand men in 1731. They were reck- oned to produce annually 230,000 quintals of dried fish which yielded in the European markets about $700,000."
+  },
+  {
+   "metric": "cod_exported",
+   "group": "n/a",
+   "year": 1748,
+   "value": 53000,
+   "unit": "quintals of dried fish",
+   "scope": "Massachusetts Bay",
+   "note": "\"About\". The last year of a war with France. Douglass sets it beside 1716 to show decline.",
+   "series": "cod_new_england",
+   "normalized": {
+    "value": 2693,
+    "unit": "tonnes per year",
+    "formula": "53,000 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "douglass1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "anno 17 16, upon my firlt arrival in NeW- England, by the books of the two Cuftom-houfe diftrias of Maflachufetts Bay, were txported 120,384 quintals ; anno 1748, exported about 53,000 quintals."
+  },
+  {
+   "metric": "cod_made",
+   "group": "n/a",
+   "year": 1747,
+   "value": 300000,
+   "unit": "quintals of dried fish",
+   "scope": "All British North America, Newfoundland included",
+   "note": "Merchantable cod only, \"about\". Refuse fish is not counted. Newfoundland alone made more in most years nearby: see disputes.",
+   "series": "cod_all_british_america",
+   "normalized": {
+    "value": 15241,
+    "unit": "tonnes per year",
+    "formula": "300,000 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "douglass1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "At prefent, anno 1 747, there is cured in all places of Britifh North-America about 300,000 quintals dry merchant- able cod."
+  },
+  {
+   "metric": "cod_made_merchantable_grade",
+   "group": "n/a",
+   "year": 1763,
+   "value": 102265,
+   "unit": "quintals of dried fish",
+   "scope": "Massachusetts, 300 vessels",
+   "note": "The better grade, for Europe, valued at 12 shillings a quintal.",
+   "series": "cod_grades_1763",
+   "normalized": {
+    "value": 5195,
+    "unit": "tonnes per year",
+    "formula": "102,265 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "mcfarland"
+   ],
+   "verification": "read_in_source",
+   "evidence": "300 vessels in the cod fishery caught 102,265 quintals of merchantable fish, at 12s £ 61,359.00 and 137,794 quintals of West India fish, at 9s 62,007.06"
+  },
+  {
+   "metric": "cod_made_west_india_grade",
+   "group": "n/a",
+   "year": 1763,
+   "value": 137794,
+   "unit": "quintals of dried fish",
+   "scope": "Massachusetts, 300 vessels",
+   "note": "The poorer grade, for the islands, valued at 9 shillings a quintal. It was 57 per cent of the catch by weight. Together the two grades make 240,059 quintals.",
+   "series": "cod_grades_1763",
+   "normalized": {
+    "value": 7000,
+    "unit": "tonnes per year",
+    "formula": "137,794 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "mcfarland"
+   ],
+   "verification": "read_in_source",
+   "evidence": "300 vessels in the cod fishery caught 102,265 quintals of merchantable fish, at 12s £ 61,359.00 and 137,794 quintals of West India fish, at 9s 62,007.06"
+  },
+  {
+   "metric": "cod_exported",
+   "group": "n/a",
+   "year": 1770,
+   "value": 351300,
+   "unit": "quintals of dried fish",
+   "scope": "Massachusetts, Maine included",
+   "note": "Yearly average for 1765-1775, placed at the middle year. Written in words in the source. 665 vessels and 4,405 seamen.",
+   "series": "cod_new_england",
+   "normalized": {
+    "value": 17847,
+    "unit": "tonnes per year",
+    "formula": "351,300 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From 1765- to 1775, the average number of vessels annually employed was six hundred and sixty-five, their tonnage twenty-five thousand six hun- dred and thirty, seamen four thousand four hundred and five, and fish exported amounted to three hundred and fifty-one thousand three hundred quintals"
+  },
+  {
+   "metric": "dried_fish_exported",
+   "group": "n/a",
+   "year": 1770,
+   "value": 660003,
+   "unit": "quintals of dried fish",
+   "scope": "All British continental colonies, with Newfoundland, the Bahamas and Bermuda",
+   "note": "Meant to include Newfoundland, but too low to hold all of its catch: see disputes. Not comparable with the New England series. Checked: 22,086 to Great Britain, 450 to Ireland, 431,386 to southern Europe and 206,081 to the West Indies add up exactly.",
+   "series": "cod_all_british_america",
+   "normalized": {
+    "value": 33530,
+    "unit": "tonnes per year",
+    "formula": "660,003 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z",
+    "macpherson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1,173 737 379,012 59,420 20 7,465 660,003 1,173 737 4,865"
+  },
+  {
+   "metric": "cod_exported",
+   "group": "n/a",
+   "year": 1788,
+   "value": 250650,
+   "unit": "quintals of dried fish",
+   "scope": "Massachusetts, Maine included",
+   "note": "Yearly average for 1786-1790. Written in words in the source. 539 vessels and 3,287 seamen.",
+   "series": "cod_new_england",
+   "normalized": {
+    "value": 12734,
+    "unit": "tonnes per year",
+    "formula": "250,650 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "from 1786 to 1790, the average number of vessels annually employed was only five hundred and thirty-nine, tonnage nineteen thousand one hundred and eighty-five, seamen three thousand two hundred and eighty-seven, and fish exported only two hundred and fifty thousand six hundred and fifty quintals."
+  },
+  {
+   "metric": "dried_fish_exported",
+   "group": "n/a",
+   "year": 1789,
+   "value": 375020,
+   "unit": "quintals of dried fish",
+   "scope": "United States",
+   "note": "Written in words in the source. Foreign fish re-exported is already taken out. Jefferson says only \"the last of those years\" (1786-89); the account may run into 1790.",
+   "series": "cod_united_states",
+   "normalized": {
+    "value": 19052,
+    "unit": "tonnes per year",
+    "formula": "375,020 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "jefferson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in the laft of thofe years, our exportation amounted to three hundred feventy-five thoufand and twenty kentals, and thirty thoufand four hundred fixty-one barrels"
+  },
+  {
+   "metric": "dried_fish_exported",
+   "group": "n/a",
+   "year": 1791,
+   "value": 383237,
+   "unit": "quintals of dried fish",
+   "scope": "United States",
+   "note": "57,424 barrels of pickled fish went as well.",
+   "series": "cod_united_states",
+   "normalized": {
+    "value": 19469,
+    "unit": "tonnes per year",
+    "formula": "383,237 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1791 - - 383,237 - - 57,424 1792 - - 364,898"
+  },
+  {
+   "metric": "dried_fish_exported",
+   "group": "n/a",
+   "year": 1800,
+   "value": 392726,
+   "unit": "quintals of dried fish",
+   "scope": "United States",
+   "note": "50,388 barrels of pickled fish went as well.",
+   "series": "cod_united_states",
+   "normalized": {
+    "value": 19951,
+    "unit": "tonnes per year",
+    "formula": "392,726 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1800 - - 392,726 - - 50,388"
+  },
+  {
+   "metric": "whale_oil_taken",
+   "group": "n/a",
+   "year": 1715,
+   "value": 600,
+   "unit": "barrels of 31.5 gallons",
+   "scope": "Nantucket",
+   "note": "Six sloops of 38 tons. Also 11,000 pounds of whalebone. Oil weight is approximate.",
+   "series": "whale_oil_nantucket",
+   "normalized": {
+    "value": 64,
+    "unit": "tonnes per year",
+    "formula": "600 barrels x 31.5 gallons x 3.7854 litres x 0.9 kg / 1000"
+   },
+   "source_ids": [
+    "macy"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1715. 6 sloops, 38 tons burthen, obtained about 600 barrels of oil, and 11,000 pounds of bone. Value £1,100 1730. 25 sail, from 38 to 50 tons, obtained annually about 3,700 barrels, at £7 per ton. 3,200 1748. 60 sail, from 50 to 75 tons, obtained 11,250 barrels, at £14. 19,648 1756. 80 sail, 75 tons, obtained 12,000 bar- rels at £18. 27,600"
+  },
+  {
+   "metric": "whale_oil_taken",
+   "group": "n/a",
+   "year": 1730,
+   "value": 3700,
+   "unit": "barrels of 31.5 gallons",
+   "scope": "Nantucket",
+   "note": "25 vessels. Starbuck prints the same oil, vessels and value under 1720. Oil weight is approximate.",
+   "series": "whale_oil_nantucket",
+   "normalized": {
+    "value": 397,
+    "unit": "tonnes per year",
+    "formula": "3,700 barrels x 31.5 gallons x 3.7854 litres x 0.9 kg / 1000"
+   },
+   "source_ids": [
+    "macy"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1715. 6 sloops, 38 tons burthen, obtained about 600 barrels of oil, and 11,000 pounds of bone. Value £1,100 1730. 25 sail, from 38 to 50 tons, obtained annually about 3,700 barrels, at £7 per ton. 3,200 1748. 60 sail, from 50 to 75 tons, obtained 11,250 barrels, at £14. 19,648 1756. 80 sail, 75 tons, obtained 12,000 bar- rels at £18. 27,600"
+  },
+  {
+   "metric": "whale_oil_taken",
+   "group": "n/a",
+   "year": 1748,
+   "value": 11250,
+   "unit": "barrels of 31.5 gallons",
+   "scope": "Nantucket",
+   "note": "60 vessels. Oil weight is approximate.",
+   "series": "whale_oil_nantucket",
+   "normalized": {
+    "value": 1207,
+    "unit": "tonnes per year",
+    "formula": "11,250 barrels x 31.5 gallons x 3.7854 litres x 0.9 kg / 1000"
+   },
+   "source_ids": [
+    "macy"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1715. 6 sloops, 38 tons burthen, obtained about 600 barrels of oil, and 11,000 pounds of bone. Value £1,100 1730. 25 sail, from 38 to 50 tons, obtained annually about 3,700 barrels, at £7 per ton. 3,200 1748. 60 sail, from 50 to 75 tons, obtained 11,250 barrels, at £14. 19,648 1756. 80 sail, 75 tons, obtained 12,000 bar- rels at £18. 27,600"
+  },
+  {
+   "metric": "whale_oil_taken",
+   "group": "n/a",
+   "year": 1762,
+   "value": 9440,
+   "unit": "barrels of 31.5 gallons",
+   "scope": "Nantucket",
+   "note": "78 vessels. First year of Macy's year-by-year list.",
+   "series": "whale_oil_nantucket",
+   "normalized": {
+    "value": 1013,
+    "unit": "tonnes per year",
+    "formula": "9,440 barrels x 31.5 gallons x 3.7854 litres x 0.9 kg / 1000"
+   },
+   "source_ids": [
+    "macy"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1762 78 9,440 1763 60 9,233 1764 72 11,983 1765 101 11,512 1766 118 11,969 1767 108 16,561 1768 125"
+  },
+  {
+   "metric": "whale_oil_taken",
+   "group": "n/a",
+   "year": 1769,
+   "value": 19140,
+   "unit": "barrels of 31.5 gallons",
+   "scope": "Nantucket",
+   "note": "119 vessels. Highest year in the list.",
+   "series": "whale_oil_nantucket",
+   "normalized": {
+    "value": 2054,
+    "unit": "tonnes per year",
+    "formula": "19,140 barrels x 31.5 gallons x 3.7854 litres x 0.9 kg / 1000"
+   },
+   "source_ids": [
+    "macy"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1769 119 19,140 1770 125 14,331 1771 115 12,754 1772 98 7,825"
+  },
+  {
+   "metric": "whale_oil_taken",
+   "group": "n/a",
+   "year": 1772,
+   "value": 7825,
+   "unit": "barrels of 31.5 gallons",
+   "scope": "Nantucket",
+   "note": "98 vessels. Macy's other list has 30,000 barrels a year for 1772-75. See disputes.",
+   "series": "whale_oil_nantucket",
+   "normalized": {
+    "value": 840,
+    "unit": "tonnes per year",
+    "formula": "7,825 barrels x 31.5 gallons x 3.7854 litres x 0.9 kg / 1000"
+   },
+   "source_ids": [
+    "macy"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1769 119 19,140 1770 125 14,331 1771 115 12,754 1772 98 7,825"
+  },
+  {
+   "metric": "whale_oil_taken",
+   "group": "n/a",
+   "year": 1773,
+   "value": 48040,
+   "unit": "barrels of 31.5 gallons",
+   "scope": "Massachusetts, all ports",
+   "note": "Yearly average for 1771-1775. 304 vessels and 4,059 seamen.",
+   "series": "whale_oil_massachusetts",
+   "normalized": {
+    "value": 5155,
+    "unit": "tonnes per year",
+    "formula": "48,040 barrels x 31.5 gallons x 3.7854 litres x 0.9 kg / 1000"
+   },
+   "derived": true,
+   "formula": "39,390 barrels of sperm oil + 8,650 of whale oil, both written in words in the source",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The quantity of spermaceti oil taken annually, f'om 1771 to 1775, was thirty-nine thousand thr«e hundred and ninety barrels, and of whale oil eight thousand six hundred and fifty. From 1787 to 1789, the quantity of spermaceti oil taken annually was seven thousand nine hundred and eighty barrels, and whale oil thirteen thousand one hun-"
+  },
+  {
+   "metric": "whale_oil_taken",
+   "group": "n/a",
+   "year": 1788,
+   "value": 21110,
+   "unit": "barrels of 31.5 gallons",
+   "scope": "Massachusetts, all ports",
+   "note": "Yearly average for 1787-1789, after the war had cut the fleet to 122 vessels.",
+   "series": "whale_oil_massachusetts",
+   "normalized": {
+    "value": 2265,
+    "unit": "tonnes per year",
+    "formula": "21,110 barrels x 31.5 gallons x 3.7854 litres x 0.9 kg / 1000"
+   },
+   "derived": true,
+   "formula": "7,980 barrels of sperm oil + 13,130 of whale oil",
+   "source_ids": [
+    "jefferson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Rochefter & Wareham, 7 420 1 9° 104 800 91 5,820 31 4)39° 1,61 1 7,98° l3?13°"
+  },
+  {
+   "metric": "whale_oil_exported",
+   "group": "n/a",
+   "year": 1770,
+   "value": 5667,
+   "unit": "tuns of 252 gallons",
+   "scope": "All British continental colonies",
+   "note": "5,202 tuns went to Great Britain, 268 to the West Indies, 175 to southern Europe and 22 to Ireland. Official value £85,013.",
+   "series": "exports_1770",
+   "normalized": {
+    "value": 4865,
+    "unit": "tonnes per year",
+    "formula": "5,667 tuns x 252 gallons x 3.7854 litres x 0.9 kg / 1000"
+   },
+   "source_ids": [
+    "macpherson",
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5 667 85,012 15 9 112,971 19.121 7 6 168 487 13 3 41 853 13 0 6 82 10 0 72 45,868"
+  },
+  {
+   "metric": "pitch_and_tar_imported",
+   "group": "n/a",
+   "year": 1704,
+   "value": 872,
+   "unit": "barrels",
+   "scope": "American plantations to England",
+   "note": "The last year before the bounty was offered. Sweden sent 42,856 barrels.",
+   "series": "naval_stores_to_england",
+   "normalized": {
+    "value": 111,
+    "unit": "tonnes per year",
+    "formula": "872 barrels x 1/8 ton of 2,240 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "lord"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in the last year before the bounty was ofifered, only 872 barrels of pitch and tar had been brought from the plantations, as over against 42,856 from Sweden and 17,797 from the rest of Europe."
+  },
+  {
+   "metric": "pitch_and_tar_imported",
+   "group": "n/a",
+   "year": 1713,
+   "value": 4825,
+   "unit": "barrels",
+   "scope": "American plantations to England",
+   "note": "Pitch and tar only.",
+   "series": "naval_stores_to_england",
+   "normalized": {
+    "value": 613,
+    "unit": "tonnes per year",
+    "formula": "4,825 barrels x 1/8 ton of 2,240 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "lord"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the amount of pitch and tar recorded rose from 4,825 bar- rels, in 1 7 13, to 82,084 in 1718, — an increase of 77,259 barrels in five years."
+  },
+  {
+   "metric": "pitch_and_tar_imported",
+   "group": "n/a",
+   "year": 1718,
+   "value": 82084,
+   "unit": "barrels",
+   "scope": "American plantations to England",
+   "note": "Seventeen times the figure for 1713.",
+   "series": "naval_stores_to_england",
+   "normalized": {
+    "value": 10425,
+    "unit": "tonnes per year",
+    "formula": "82,084 barrels x 1/8 ton of 2,240 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "lord"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the amount of pitch and tar recorded rose from 4,825 bar- rels, in 1 7 13, to 82,084 in 1718, — an increase of 77,259 barrels in five years."
+  },
+  {
+   "metric": "tar_pitch_turpentine_exported",
+   "group": "n/a",
+   "year": 1770,
+   "value": 108203,
+   "unit": "barrels",
+   "scope": "All British continental colonies, all destinations",
+   "note": "Not the same measure as the import series: it adds turpentine and every market.",
+   "series": "naval_stores_all_colonies",
+   "normalized": {
+    "value": 13742,
+    "unit": "tonnes per year",
+    "formula": "108,203 barrels x 1/8 ton of 2,240 lb x 0.45359237 / 1000"
+   },
+   "derived": true,
+   "formula": "82,075 tar + 9,114 pitch + 17,014 turpentine, written in words in the source",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the quantity of tar exported was eighty-two thousand and seventy-five barrels, of pitch, nine thousand one hundred and fourteen barrels, and of turpentine, seventeen thousand and four- teen, and their official value was j£34,693 sterling"
+  },
+  {
+   "metric": "naval_stores_exported",
+   "group": "n/a",
+   "year": 1720,
+   "value": 6000,
+   "unit": "barrels",
+   "scope": "North Carolina, pitch and tar",
+   "note": "\"Only about\". Carried first to New England, then to Britain.",
+   "series": "naval_stores_north_carolina",
+   "normalized": {
+    "value": 762,
+    "unit": "tonnes per year",
+    "formula": "6,000 barrels x 1/8 ton of 2,240 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "As late as 1720 North Carolina exported only about 6,000 barrels of pitch and tar, carried first to New England and thence shipped to Great Britain.”*! By 1753, it was later stated, exports of pitch, tar, and turpentine amounted to 84,012 barrels, while exports of South Carolina averaged scarcely a fourth as much.” This might appear an exaggeration in view of the fact that in 1764 Governor Dobbs reported that exports of naval stores had ‘‘increased”’ to 36,647 barrels, besides 30,000,000 feet of lumber and scantling.?? However, official reports of exports for 1768-69 showed a total of 127,780 barrels."
+  },
+  {
+   "metric": "naval_stores_exported",
+   "group": "n/a",
+   "year": 1753,
+   "value": 84012,
+   "unit": "barrels",
+   "scope": "North Carolina, pitch, tar and turpentine",
+   "note": "\"It was later stated\". Doubtful: see disputes.",
+   "series": "naval_stores_north_carolina",
+   "normalized": {
+    "value": 10670,
+    "unit": "tonnes per year",
+    "formula": "84,012 barrels x 1/8 ton of 2,240 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "As late as 1720 North Carolina exported only about 6,000 barrels of pitch and tar, carried first to New England and thence shipped to Great Britain.”*! By 1753, it was later stated, exports of pitch, tar, and turpentine amounted to 84,012 barrels, while exports of South Carolina averaged scarcely a fourth as much.” This might appear an exaggeration in view of the fact that in 1764 Governor Dobbs reported that exports of naval stores had ‘‘increased”’ to 36,647 barrels, besides 30,000,000 feet of lumber and scantling.?? However, official reports of exports for 1768-69 showed a total of 127,780 barrels."
+  },
+  {
+   "metric": "naval_stores_exported",
+   "group": "n/a",
+   "year": 1769,
+   "value": 127780,
+   "unit": "barrels",
+   "scope": "North Carolina, pitch, tar and turpentine",
+   "note": "Official reports for 1768-69. A higher total than all the colonies together in the 1770 account: see disputes.",
+   "series": "naval_stores_north_carolina",
+   "normalized": {
+    "value": 16229,
+    "unit": "tonnes per year",
+    "formula": "127,780 barrels x 1/8 ton of 2,240 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "As late as 1720 North Carolina exported only about 6,000 barrels of pitch and tar, carried first to New England and thence shipped to Great Britain.”*! By 1753, it was later stated, exports of pitch, tar, and turpentine amounted to 84,012 barrels, while exports of South Carolina averaged scarcely a fourth as much.” This might appear an exaggeration in view of the fact that in 1764 Governor Dobbs reported that exports of naval stores had ‘‘increased”’ to 36,647 barrels, besides 30,000,000 feet of lumber and scantling.?? However, official reports of exports for 1768-69 showed a total of 127,780 barrels."
+  },
+  {
+   "metric": "great_masts_imported",
+   "group": "n/a",
+   "year": 1703,
+   "value": 81,
+   "unit": "great masts",
+   "scope": "American plantations to England",
+   "note": "The highest year from 1701 to the first bounty act. England took 710 great masts in all that year.",
+   "series": "masts",
+   "source_ids": [
+    "lord"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The largest number of great masts brought over from 1701 to the passing of the first bounty act was 81, in 1703, when the total importation of great masts was 710. The maximum import from the plantations between 1705 and 1715 was 261, in a year when 1,981 masts were brought from Sweden and the rest of Europe."
+  },
+  {
+   "metric": "flour_exported",
+   "group": "n/a",
+   "year": 1729,
+   "value": 35438,
+   "unit": "barrels",
+   "scope": "Philadelphia",
+   "note": "Barrel weight assumed the same as in 1771-73.",
+   "series": "flour_philadelphia",
+   "normalized": {
+    "value": 3601,
+    "unit": "tonnes per year",
+    "formula": "35,438 barrels x 224 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "mcculloch"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1729 35,438 barrels at Ils. 6d. percwt. equalto D.2 67 | 1729 14 bushels at 3s, 6d. or 47 cents, 1730 38,570 do. 10 6 do. do, 2 45) 1730 3HK3 do. 364 44 do. 1731 56,639 do"
+  },
+  {
+   "metric": "flour_exported",
+   "group": "n/a",
+   "year": 1731,
+   "value": 56639,
+   "unit": "barrels",
+   "scope": "Philadelphia",
+   "note": "Barrel weight assumed the same as in 1771-73.",
+   "series": "flour_philadelphia",
+   "normalized": {
+    "value": 5755,
+    "unit": "tonnes per year",
+    "formula": "56,639 barrels x 224 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "mcculloch"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1729 35,438 barrels at Ils. 6d. percwt. equalto D.2 67 | 1729 14 bushels at 3s, 6d. or 47 cents, 1730 38,570 do. 10 6 do. do, 2 45) 1730 3HK3 do. 364 44 do. 1731 56,639 do"
+  },
+  {
+   "metric": "flour_exported",
+   "group": "n/a",
+   "year": 1740,
+   "value": 53970,
+   "unit": "barrels",
+   "scope": "Philadelphia",
+   "note": "From 25 December 1739 to 25 December 1740. Barrel weight assumed the same as in 1771-73.",
+   "series": "flour_philadelphia",
+   "normalized": {
+    "value": 5484,
+    "unit": "tonnes per year",
+    "formula": "53,970 barrels x 224 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "franklin"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "flour_exported",
+   "group": "n/a",
+   "year": 1751,
+   "value": 108695,
+   "unit": "barrels",
+   "scope": "Philadelphia",
+   "note": "Barrel weight assumed the same as in 1771-73.",
+   "series": "flour_philadelphia",
+   "normalized": {
+    "value": 11044,
+    "unit": "tonnes per year",
+    "formula": "108,695 barrels x 224 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "mcculloch"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1750 82,095 do, 12 6 do. do. 2 92; 1750 86,745 do, 40 63 do. 1751 = 108,695"
+  },
+  {
+   "metric": "flour_exported",
+   "group": "n/a",
+   "year": 1752,
+   "value": 125960,
+   "unit": "barrels",
+   "scope": "Philadelphia",
+   "note": "Barrel weight assumed the same as in 1771-73. The scan prints the years apart from the figures; this is the entry between 1731 and 1765.",
+   "series": "flour_philadelphia",
+   "normalized": {
+    "value": 12798,
+    "unit": "tonnes per year",
+    "formula": "125,960 barrels x 224 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "bishop"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35,438 9,730 £62,473 currency. 38,643 38,570 9,622 57,500 \" 53,320 56,639 125,960 12,436 62,582 \" 365,522 148,887 34,736 432,615 sterling."
+  },
+  {
+   "metric": "flour_exported",
+   "group": "n/a",
+   "year": 1765,
+   "value": 148887,
+   "unit": "barrels",
+   "scope": "Philadelphia",
+   "note": "Barrel weight assumed the same as in 1771-73.",
+   "series": "flour_philadelphia",
+   "normalized": {
+    "value": 15128,
+    "unit": "tonnes per year",
+    "formula": "148,887 barrels x 224 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "bishop"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35,438 9,730 £62,473 currency. 38,643 38,570 9,622 57,500 \" 53,320 56,639 125,960 12,436 62,582 \" 365,522 148,887 34,736 432,615 sterling."
+  },
+  {
+   "metric": "flour_exported",
+   "group": "n/a",
+   "year": 1771,
+   "value": 252744,
+   "unit": "barrels",
+   "scope": "Philadelphia",
+   "note": "Barrels averaged \"about two hundred\" (2 hundredweight, 224 lb). Later tables move this figure one year on: see disputes.",
+   "series": "flour_philadelphia",
+   "normalized": {
+    "value": 25680,
+    "unit": "tonnes per year",
+    "formula": "252,744 barrels x 224 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "proud"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Barrels of flour, - 252,744 | 284,872 | 265,967 Barrels of bread, = = 38,320 | 50,504 48, 183 Bubhels of wheat, - 51,699 92,012 182,391"
+  },
+  {
+   "metric": "flour_exported",
+   "group": "n/a",
+   "year": 1772,
+   "value": 284872,
+   "unit": "barrels",
+   "scope": "Philadelphia",
+   "note": "Barrels averaged \"about two hundred\" (2 hundredweight, 224 lb). Later tables move this figure one year on: see disputes.",
+   "series": "flour_philadelphia",
+   "normalized": {
+    "value": 28944,
+    "unit": "tonnes per year",
+    "formula": "284,872 barrels x 224 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "proud"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Barrels of flour, - 252,744 | 284,872 | 265,967 Barrels of bread, = = 38,320 | 50,504 48, 183 Bubhels of wheat, - 51,699 92,012 182,391"
+  },
+  {
+   "metric": "flour_exported",
+   "group": "n/a",
+   "year": 1773,
+   "value": 265967,
+   "unit": "barrels",
+   "scope": "Philadelphia",
+   "note": "Barrels averaged \"about two hundred\" (2 hundredweight, 224 lb). Later tables move this figure one year on: see disputes.",
+   "series": "flour_philadelphia",
+   "normalized": {
+    "value": 27023,
+    "unit": "tonnes per year",
+    "formula": "265,967 barrels x 224 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "proud"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Barrels of flour, - 252,744 | 284,872 | 265,967 Barrels of bread, = = 38,320 | 50,504 48, 183 Bubhels of wheat, - 51,699 92,012 182,391"
+  },
+  {
+   "metric": "flour_exported",
+   "group": "n/a",
+   "year": 1791,
+   "value": 619681,
+   "unit": "barrels",
+   "scope": "United States",
+   "note": "Barrel of 196 lb.",
+   "series": "flour_united_states",
+   "normalized": {
+    "value": 55092,
+    "unit": "tonnes per year",
+    "formula": "619,681 barrels x 196 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1791 - 1,018,339 619,681 1792 853,790 824,464"
+  },
+  {
+   "metric": "flour_exported",
+   "group": "n/a",
+   "year": 1800,
+   "value": 653052,
+   "unit": "barrels",
+   "scope": "United States",
+   "note": "Barrel of 196 lb. The neighbouring year 1801 had 1,102,444 barrels.",
+   "series": "flour_united_states",
+   "normalized": {
+    "value": 58059,
+    "unit": "tonnes per year",
+    "formula": "653,052 barrels x 196 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1800 26,853 653,052 1801 239,929 1,102,444"
+  },
+  {
+   "metric": "bread_and_flour_exported",
+   "group": "n/a",
+   "year": 1770,
+   "value": 45868,
+   "unit": "long tons",
+   "scope": "All British continental colonies",
+   "note": "23,449 tons to the West Indies, 18,501 to southern Europe, 3,583 to Ireland, 263 to Great Britain and 72 to Africa.",
+   "series": "exports_1770",
+   "normalized": {
+    "value": 46604,
+    "unit": "tonnes per year",
+    "formula": "45,868 long tons x 1.01605"
+   },
+   "source_ids": [
+    "macpherson",
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "45,868 504,553"
+  },
+  {
+   "metric": "wheat_exported",
+   "group": "n/a",
+   "year": 1731,
+   "value": 53526,
+   "unit": "bushels",
+   "scope": "Philadelphia",
+   "note": "Bishop prints 53,320 for the same year.",
+   "series": "wheat_philadelphia",
+   "normalized": {
+    "value": 1457,
+    "unit": "tonnes per year",
+    "formula": "53,526 bushels x 60 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "mcculloch"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1731 56,639 do, § 0 do, do, 1 1731 53,526"
+  },
+  {
+   "metric": "wheat_exported",
+   "group": "n/a",
+   "year": 1765,
+   "value": 365522,
+   "unit": "bushels",
+   "scope": "Philadelphia",
+   "note": "Scharf prints 366,622 for the same year.",
+   "series": "wheat_philadelphia",
+   "normalized": {
+    "value": 9948,
+    "unit": "tonnes per year",
+    "formula": "365,522 bushels x 60 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "bishop"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35,438 9,730 £62,473 currency. 38,643 38,570 9,622 57,500 \" 53,320 56,639 125,960 12,436 62,582 \" 365,522 148,887 34,736 432,615 sterling."
+  },
+  {
+   "metric": "wheat_exported",
+   "group": "n/a",
+   "year": 1773,
+   "value": 182391,
+   "unit": "bushels",
+   "scope": "Philadelphia",
+   "note": "51,699 bushels in 1771 and 92,012 in 1772.",
+   "series": "wheat_philadelphia",
+   "normalized": {
+    "value": 4964,
+    "unit": "tonnes per year",
+    "formula": "182,391 bushels x 60 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "proud"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Barrels of flour, - 252,744 | 284,872 | 265,967 Barrels of bread, = = 38,320 | 50,504 48, 183 Bubhels of wheat, - 51,699 92,012 182,391"
+  },
+  {
+   "metric": "wheat_exported",
+   "group": "n/a",
+   "year": 1770,
+   "value": 751240,
+   "unit": "bushels",
+   "scope": "All British continental colonies",
+   "note": "Written in words in the source. Macpherson misprints 851,240; the figures by destination add up to 751,240.",
+   "series": "exports_1770",
+   "normalized": {
+    "value": 20445,
+    "unit": "tonnes per year",
+    "formula": "751,240 bushels x 60 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the quantity of wheat exported from the North- American Colonies, now United States, was seven hundred and fifty- one thousand two hundred and forty bushels; of this eleven thousand seven hundred and thirty-nine went to England ; one hundred and forty-nine thousand nine hundred and eighty-five, to Ireland ; five hundred and eighty-eight thousand five hundred and sixty -one, to the south of Europe, and nine hundred and fifty-five, to the West-Indies."
+  },
+  {
+   "metric": "wheat_exported",
+   "group": "n/a",
+   "year": 1791,
+   "value": 1018339,
+   "unit": "bushels",
+   "scope": "United States",
+   "note": "Wheat as grain. Only 26,853 bushels left in 1800, when nearly all went as flour.",
+   "series": "wheat_united_states",
+   "normalized": {
+    "value": 27715,
+    "unit": "tonnes per year",
+    "formula": "1,018,339 bushels x 60 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1791 - 1,018,339 619,681 1792 853,790 824,464"
+  },
+  {
+   "metric": "boards_and_timber_landed",
+   "group": "n/a",
+   "year": 1772,
+   "value": 25667245,
+   "unit": "board feet",
+   "scope": "British West Indies, landed from North America",
+   "note": "Yearly average for 1771-73. The 1770 account sent 35,922,168 feet to all the West Indies, so foreign islands seem to have taken more than a quarter.",
+   "series": "british_islands_1771_73",
+   "derived": true,
+   "formula": "(76,767,695 + 232,040 + 2,000) / 3",
+   "source_ids": [
+    "edwards"
+   ],
+   "verification": "read_in_source",
+   "evidence": "76,767,695 From Canada and Nova Scotia. 232,040 From New. foundland r Boards and Timbt ;r, Feet 2,000 Shingles - N° 59,586,194 185,000 Staves - NO 57,998,661 27,350 Hoops -; - N- 4,712,005 16,250 9,000 Cora ■ BuHis. 1,204,389 24 Peafe and Beans D° 64,006 1,017 Bread and Flour Bbls. 396,329 991 pitto Kegs 13,099 Rice Bbls. 39,912 Rice Tierces 21,777 Fifh Hhds. 51,344 449 2,307 I?itto Bbls. o47.686 664 202 Ditto - Quintals 21,500 2,958 11,764 Ditto Kegs 3,304 609 Beef and Pork - Bbls. 44,782 170 24 Ppultry -, Dozs. 2'739 10 Horfes - r N° 7,130 28 Oxen No 3.647 Sheep and Hogs N° 13,815"
+  },
+  {
+   "metric": "horses_landed",
+   "group": "n/a",
+   "year": 1772,
+   "value": 2386,
+   "unit": "horses",
+   "scope": "British West Indies, landed from North America",
+   "note": "Yearly average for 1771-73. The 1770 account sent 6,692 horses to all the West Indies, so nearly two thirds seem to have gone to foreign islands.",
+   "series": "british_islands_1771_73",
+   "derived": true,
+   "formula": "(7,130 + 28) / 3",
+   "source_ids": [
+    "edwards"
+   ],
+   "verification": "read_in_source",
+   "evidence": "76,767,695 From Canada and Nova Scotia. 232,040 From New. foundland r Boards and Timbt ;r, Feet 2,000 Shingles - N° 59,586,194 185,000 Staves - NO 57,998,661 27,350 Hoops -; - N- 4,712,005 16,250 9,000 Cora ■ BuHis. 1,204,389 24 Peafe and Beans D° 64,006 1,017 Bread and Flour Bbls. 396,329 991 pitto Kegs 13,099 Rice Bbls. 39,912 Rice Tierces 21,777 Fifh Hhds. 51,344 449 2,307 I?itto Bbls. o47.686 664 202 Ditto - Quintals 21,500 2,958 11,764 Ditto Kegs 3,304 609 Beef and Pork - Bbls. 44,782 170 24 Ppultry -, Dozs. 2'739 10 Horfes - r N° 7,130 28 Oxen No 3.647 Sheep and Hogs N° 13,815"
+  },
+  {
+   "metric": "bread_and_flour_landed",
+   "group": "n/a",
+   "year": 1772,
+   "value": 132440,
+   "unit": "barrels",
+   "scope": "British West Indies, landed from North America",
+   "note": "Yearly average for 1771-73. At 224 lb this is about 13,460 tonnes, against 23,825 tonnes to all the West Indies in 1770. Bread barrels were probably lighter.",
+   "series": "british_islands_1771_73",
+   "normalized": {
+    "value": 13457,
+    "unit": "tonnes per year",
+    "formula": "132,440 barrels x 224 lb x 0.45359237 / 1000"
+   },
+   "derived": true,
+   "formula": "(396,329 + 991) / 3",
+   "source_ids": [
+    "edwards"
+   ],
+   "verification": "read_in_source",
+   "evidence": "76,767,695 From Canada and Nova Scotia. 232,040 From New. foundland r Boards and Timbt ;r, Feet 2,000 Shingles - N° 59,586,194 185,000 Staves - NO 57,998,661 27,350 Hoops -; - N- 4,712,005 16,250 9,000 Cora ■ BuHis. 1,204,389 24 Peafe and Beans D° 64,006 1,017 Bread and Flour Bbls. 396,329 991 pitto Kegs 13,099 Rice Bbls. 39,912 Rice Tierces 21,777 Fifh Hhds. 51,344 449 2,307 I?itto Bbls. o47.686 664 202 Ditto - Quintals 21,500 2,958 11,764 Ditto Kegs 3,304 609 Beef and Pork - Bbls. 44,782 170 24 Ppultry -, Dozs. 2'739 10 Horfes - r N° 7,130 28 Oxen No 3.647 Sheep and Hogs N° 13,815"
+  },
+  {
+   "metric": "dried_fish_landed",
+   "group": "n/a",
+   "year": 1772,
+   "low": 120274,
+   "high": 138307,
+   "unit": "quintals of dried fish",
+   "scope": "British West Indies, landed from North America",
+   "note": "Yearly average for 1771-73. The fish came mostly in hogsheads. Douglass says a hogshead held six to seven quintals of refuse cod. The 1770 account sent 206,081 quintals to all the West Indies.",
+   "series": "british_islands_1771_73",
+   "derived": true,
+   "formula": "((51,344 + 449 + 2,307) hogsheads x 6 or 7 quintals + 21,500 + 2,958 + 11,764 quintals) / 3",
+   "source_ids": [
+    "edwards"
+   ],
+   "verification": "read_in_source",
+   "evidence": "76,767,695 From Canada and Nova Scotia. 232,040 From New. foundland r Boards and Timbt ;r, Feet 2,000 Shingles - N° 59,586,194 185,000 Staves - NO 57,998,661 27,350 Hoops -; - N- 4,712,005 16,250 9,000 Cora ■ BuHis. 1,204,389 24 Peafe and Beans D° 64,006 1,017 Bread and Flour Bbls. 396,329 991 pitto Kegs 13,099 Rice Bbls. 39,912 Rice Tierces 21,777 Fifh Hhds. 51,344 449 2,307 I?itto Bbls. o47.686 664 202 Ditto - Quintals 21,500 2,958 11,764 Ditto Kegs 3,304 609 Beef and Pork - Bbls. 44,782 170 24 Ppultry -, Dozs. 2'739 10 Horfes - r N° 7,130 28 Oxen No 3.647 Sheep and Hogs N° 13,815"
+  },
+  {
+   "metric": "value_dried_fish",
+   "group": "n/a",
+   "year": 1770,
+   "value": 375394,
+   "unit": "pounds sterling",
+   "scope": "All British continental colonies, 1770",
+   "note": "About 11 per cent of the £3,356,160 of American produce in the account. Official value at the port of export. Macpherson warns that these values were \"considerably under the real amount\".",
+   "series": "official_value_1770",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35,192 29,469 23,888 1,238 25 1,680 375,394 QUANTITY SHIPPED 4 1,752,515"
+  },
+  {
+   "metric": "value_bread_and_flour",
+   "group": "n/a",
+   "year": 1770,
+   "value": 504553,
+   "unit": "pounds sterling",
+   "scope": "All British continental colonies, 1770",
+   "note": "About 15 per cent of the £3,356,160 of American produce in the account, and more than dried fish. Official value at the port of export. Macpherson warns that these values were \"considerably under the real amount\".",
+   "series": "official_value_1770",
+   "source_ids": [
+    "macpherson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "45,868 504,553"
+  },
+  {
+   "metric": "value_wheat",
+   "group": "n/a",
+   "year": 1770,
+   "value": 131467,
+   "unit": "pounds sterling",
+   "scope": "All British continental colonies, 1770",
+   "note": "Official value at the port of export. Macpherson warns that these values were \"considerably under the real amount\".",
+   "series": "official_value_1770",
+   "source_ids": [
+    "macpherson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "7,465 1,679 ^2 6 660 003 375,393 17 0 31 30,068 22,551 7 6 312,612 35,168 18 1 20 57S.349 43,3/6 4 3 24,859 1,242 19 0 851,240 131,467 0 10"
+  },
+  {
+   "metric": "value_timber_all_kinds",
+   "group": "n/a",
+   "year": 1770,
+   "value": 164637,
+   "unit": "pounds sterling",
+   "scope": "All British continental colonies, 1770",
+   "note": "Pitkin's total, \"about\", for lumber of all kinds. Official value at the port of export. Macpherson warns that these values were \"considerably under the real amount\".",
+   "series": "official_value_1770",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The official value of lumber of all kinds, exported in the year 1770, was about £164,637 sterling"
+  },
+  {
+   "metric": "value_naval_stores",
+   "group": "n/a",
+   "year": 1770,
+   "value": 34693,
+   "unit": "pounds sterling",
+   "scope": "All British continental colonies, 1770",
+   "note": "Tar, pitch and turpentine. Official value at the port of export. Macpherson warns that these values were \"considerably under the real amount\".",
+   "series": "official_value_1770",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the quantity of tar exported was eighty-two thousand and seventy-five barrels, of pitch, nine thousand one hundred and fourteen barrels, and of turpentine, seventeen thousand and four- teen, and their official value was j£34,693 sterling"
+  },
+  {
+   "metric": "value_beef_and_pork",
+   "group": "n/a",
+   "year": 1770,
+   "value": 66035,
+   "unit": "pounds sterling",
+   "scope": "All British continental colonies, 1770",
+   "note": "Official value at the port of export. Macpherson warns that these values were \"considerably under the real amount\".",
+   "series": "official_value_1770",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "there was shipped to the South of Europe, two hundred and forty-four bar- rels, and to the West- Indies two thousand eight hundred and seventy tons of beef and pork, making about twenty-eight thousand nine hundred and forty-four barrels, and which was then valued at £66,035 1 10 sterling"
+  },
+  {
+   "metric": "value_live_animals",
+   "group": "n/a",
+   "year": 1770,
+   "value": 79035,
+   "unit": "pounds sterling",
+   "scope": "All British continental colonies, 1770",
+   "note": "All to the West Indies. Horses were three quarters of it. Official value at the port of export. Macpherson warns that these values were \"considerably under the real amount\".",
+   "series": "official_value_1770",
+   "derived": true,
+   "formula": "60,228 horses + 14,328 cattle + 4,479 sheep and hogs",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "61,619 7,835 14,328 60,228 4,479 1,177"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "Bread, flour and wheat",
+   "from": 1720,
+   "to": 1800,
+   "rank": 1,
+   "labour": "Farm families, hired hands, German and Irish servants, and enslaved people; mill hands and coopers",
+   "destination": "The West Indies for flour; Spain, Portugal and Italy for wheat and flour; Ireland for wheat",
+   "text": "Philadelphia became the main market for making and exporting flour.",
+   "recalled_part": "The labour is general knowledge here; see the Pennsylvania, New York and Maryland dossiers.",
+   "source_ids": [
+    "scharf"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The great agricultural capacities of the State developed by the Germans soon made Philadelphia the principal mart for the manufacture of both flour and meal, and for their exportation."
+  },
+  {
+   "commodity": "Dried cod",
+   "from": 1630,
+   "to": 1800,
+   "rank": 2,
+   "labour": "Shore and schooner crews paid by shares, often in debt to merchants",
+   "destination": "Best grades to Bilbao, Lisbon and the Mediterranean; refuse grade to the West Indies",
+   "text": "American fish went mainly to the West Indies and southern Europe.",
+   "recalled_part": "Merchants of Boston, Salem and Marblehead and their Bilbao partners took most of the gain.",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The usual markets for American fish are the West-Indies and the southern parts of Europe."
+  },
+  {
+   "commodity": "Boards, staves, hoops and shingles",
+   "from": 1640,
+   "to": 1800,
+   "rank": 3,
+   "labour": "Farmers in winter, sawmill crews; enslaved sawyers in the Carolinas",
+   "destination": "West Indies; staves also to Britain, Portugal and the Wine Islands",
+   "text": "Lumber went chiefly to the West Indies. Many staves went to Britain and Portugal.",
+   "recalled_part": "The labour is general knowledge.",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The articles of lumber are carried, principally, to the West-Indies, except staves and heading, many of which go to Great-Britain and Portugal. Nearly all the naval stores, and pot and pearl ashes, go to Great-Britain."
+  },
+  {
+   "commodity": "Whale oil, whalebone and spermaceti candles",
+   "from": 1668,
+   "to": 1800,
+   "rank": 4,
+   "labour": "English, Wampanoag, Montaukett and Black crews on shares",
+   "destination": "London for oil and bone; the West Indies for candles",
+   "text": "From 1771 to 1775 Massachusetts sent out 304 whalers a year. Each man had a share of the voyage instead of a wage.",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From 1771 to 1775, Massachusetts employed, annually, one hun- dred and eighty-three vessels, of thirteen thousand eight hundred and twenty tons, in the northern whale fishery, and one hundred and twen- ty-one vessels, of fourteen thousand and twenty-six tons, in the soutli- ern, navigated by four thousand and fifty-nine seamen. The pecul- iar mode of paying the seamen, in these hazardous voyages, has con- trilxited not a little to the success of the voyages themselves. Each has a share in the profits of the voyage"
+  },
+  {
+   "commodity": "Horses, cattle, sheep, hogs and poultry",
+   "from": 1650,
+   "to": 1800,
+   "rank": 5,
+   "labour": "Farm families of Connecticut, Rhode Island and Massachusetts; enslaved herders in Narragansett",
+   "destination": "West Indies, to turn sugar mills and haul cane",
+   "text": "The export of horses to the West Indies was centred in Connecticut and lasted until the War of Independence.",
+   "recalled_part": "The labour and the use in sugar mills are general knowledge.",
+   "source_ids": [
+    "rhodeisland"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The export of horses to the West Indies centred in Connecticut, and continued an important commerce until the War of Independence."
+  },
+  {
+   "commodity": "Beef, pork, butter and lard",
+   "from": 1650,
+   "to": 1800,
+   "rank": 6,
+   "labour": "Farm families",
+   "destination": "West Indies",
+   "text": "Salt meat and butter generally went to the West Indies, as live animals did.",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Beef and pork, butter and lard, as well as live stock, have generally found a market in the West-In- dia Islands."
+  },
+  {
+   "commodity": "Tar, pitch and turpentine",
+   "from": 1705,
+   "to": 1800,
+   "rank": 7,
+   "labour": "Small tar burners and, more and more, enslaved men in the pine woods",
+   "destination": "Great Britain, for the navy and shipping",
+   "text": "A British bounty paid for tar, pitch, rosin and turpentine. They came mainly from North Carolina.",
+   "recalled_part": "The labour is general knowledge; see the North Carolina and South Carolina dossiers.",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "By the 3 and 4 of Ann, a bounty of £4 per ton was given on the importation of tar and pitch, and £3 per ton on rosin and turpentine from the American Colonies. These arti- cles are produced principally in North-Carolina"
+  },
+  {
+   "commodity": "Great masts, yards and bowsprits",
+   "from": 1634,
+   "to": 1775,
+   "rank": 8,
+   "labour": "Woodcutters and ox teams of New Hampshire and Maine",
+   "destination": "The Royal Navy",
+   "text": "A few agents, above all Mark Hunking Wentworth, ran the colonial end of the mast business at a large profit.",
+   "source_ids": [
+    "albion"
+   ],
+   "verification": "read_in_source",
+   "evidence": "chief among them Samuel Waldo, Thomas Westbrook, and, above all, Mark Hunking Wentworth, all of whom managed the colonial end of the business on a very profitable basis."
+  }
+ ],
+ "life": [
+  {
+   "aspect": "work",
+   "period": "1670s",
+   "text": "Four men worked each fishing shallop: a steersman, a midshipman, a foremastman, and a shore man who washed and dried the fish and cooked. Shares might reach £8 or £9 a man for a voyage.",
+   "source_ids": [
+    "josselyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "To every Shallop belong four fifliermen, a Mafter or Steerfman, a Midfliip-man, and a Foremaft-man, and a fliore man who waflies it out of the fait, and dries it upon hurdles pitcht upon flakes breaft high and tends their Cookery ; thefe often get in one voyage Eight or Nine pound a man for their fliares"
+  },
+  {
+   "aspect": "family",
+   "period": "1670s",
+   "text": "Merchants sold goods to the crews in mid-voyage and came at the end \"with a walking Tavern\". Josselyn says the shares did some of the men little good.",
+   "recalled_part": "Josselyn goes on to describe men left in debt. Later historians call this clientage: credit tied crews and their families to one merchant.",
+   "source_ids": [
+    "josselyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "but it doth fome of them little good, for the Merchant to increafe his gains by put- ting off his Commodity in the midft of their voyages, and at the end thereof comes in with a walking Tavern"
+  },
+  {
+   "aspect": "work",
+   "period": "1740s",
+   "text": "A New England whaling sloop carried two boats and thirteen men. Each boat had a harpooner, a steersman and four rowers.",
+   "source_ids": [
+    "douglass1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "New-England whaling at prefent is by whaling floops or fchooners with two whale-boats and thirteen men; each boat has an harpooner, a lleerfman, and four rowers"
+  },
+  {
+   "aspect": "work",
+   "period": "1770s",
+   "text": "Crevecoeur wrote that five of every thirteen men on a Nantucket whaler were Native. No one had wages. Each man drew an agreed share.",
+   "recalled_part": "\"Always\" is an ideal figure. After the sickness of 1763-64 few Nantucket Wampanoag were left to sail.",
+   "source_ids": [
+    "crevecoeur"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Five of the thirteen are always Indians; the last of the complement remains on board to steer the vessel during the action. They have no wages; each draws a certain established share in partnership with the proprietor of the vessel"
+  },
+  {
+   "aspect": "towns",
+   "period": "after 1764",
+   "text": "Black mariners came to Nantucket to man the whalers. Many stayed, headed families, and built a quarter called New Guinea.",
+   "source_ids": [
+    "macy"
+   ],
+   "verification": "read_in_source",
+   "evidence": "whence there were brought some Indians and a great number of negroes. Many of the latter took up their residence here, and became the heads of families. They built a cluster of houses near the south part of the town, which is called New Guinea."
+  },
+  {
+   "aspect": "food",
+   "period": "1670s to 1740s",
+   "text": "Merchants sorted the catch. The best went to Catholic Europe. The \"refuse\" went to the sugar islands as food for enslaved people.",
+   "source_ids": [
+    "douglass1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The merchantable dry cod are carried to the markets of Spain, Portugal, and Italy ; the refufe cod are fhipped off for the Weft- India illands to feed the Negro flaves."
+  },
+  {
+   "aspect": "food",
+   "period": "1700s",
+   "text": "Barbados and the Leeward Islands got the refuse cod, the smallest and thinnest. Jamaica, Madeira and the Canaries got a middle grade.",
+   "source_ids": [
+    "mcfarland"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The middle sort was sent to the Canaries, the Madeiras, and to Jamaica. The Barbadoes and Lee- ward Islands received the shipments of refuse cod, it be- ing the smallest in size, the thinnest"
+  },
+  {
+   "aspect": "work",
+   "period": "1783",
+   "text": "Small shallops of 20 to 50 tons carried tar, lumber and salt meat from southern Virginia to the West Indies. The usual crew was two or three Black men and one white man.",
+   "source_ids": [
+    "schoepf"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Most of the articles for export of these parts, tar, turpentine, pitch, lumber, salted meat &c. go to the West Indies, whence the shopkeepers and merchants here draw sugar, rum, coffee &c, turning these over very profitably in ex- change for the foresaid articles of produce. This West Indian trade is carried on in small vessels, shalops of 20-30-50 tons, and consequently no great capital is necessary, the way being short, the fitting-out not expensive, and commonly no more than 2 or 3 negroes, with one white man, being aboard."
+  },
+  {
+   "aspect": "law",
+   "period": "1700s",
+   "text": "Officers could seize pines more than twenty-four inches thick in Massachusetts and Maine, and pines of any size elsewhere. They marked them with the Broad Arrow and sold them. Informers got part of the money.",
+   "source_ids": [
+    "albion"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The deputies had orders to seize any pines over twenty-four inches in diameter in Massa- chusetts and Maine, and of any size in the other colonies. They were to mark them with the Broad Arrow and sell this confiscated timber. Part of the proceeds of the sale was to go to the informer, part to the deputies and anyone helping them make the seizure, and the rest to defray the expenses of trial."
+  },
+  {
+   "aspect": "health",
+   "period": "1740s",
+   "text": "Rum made from West Indian molasses came back to New England. Douglass wrote that it had killed more Indians than the wars and their sicknesses.",
+   "recalled_part": "This is a hostile observer's opinion, not a count.",
+   "source_ids": [
+    "douglass1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Rum is a confiderable article in our manufadures. It is diftilled from molafles imported from the Weft-In- dia illands; it has killed more Indians than the war-s ?nd their fickneffes"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Montaukett",
+    "English of Easthampton"
+   ],
+   "from": 1668,
+   "to": 1669,
+   "nature": "law",
+   "text": "A recorded agreement bound certain Montaukett men, under a £10 penalty, to go whaling from November to April. Each was to have three shillings a day. The English partners supplied the gear.",
+   "source_ids": [
+    "starbuck"
+   ],
+   "verification": "read_in_source",
+   "evidence": "an agreement was entered on the records of Easthampton, binding certain Indians of Mon- tauket in the sum of £10 sterling to go to sea, whaling, on account of Jacobus Skallenger and others, of Easthampton, beginning on the Ist of November and ending on the Ist of the ensuing April, they engaging “to attend dilligently with all opportunitie for ye killing of whales or other fish, for ye sum of three shillings a day for every Indian: ye sayd Jacobus Skallenger and partners to furnish all necessarie craft and tackling convenient for ye designe."
+  },
+  {
+   "parties": [
+    "Native whalemen of Shelter Island (Manhasset)",
+    "English of Long Island"
+   ],
+   "from": 1675,
+   "to": 1675,
+   "nature": "trade",
+   "text": "Four of the twelve Native men hired by an Easthampton whaling company came from Shelter Island. Each took 25 shillings in advance. That was Native custom, the English partners said, and without it the men would not go to sea.",
+   "recalled_part": "The name Manhasset is added from general knowledge. The hiring came during King Philip's War, when the governor ordered Native people to stay in their own quarters for the winter.",
+   "source_ids": [
+    "starbuck"
+   ],
+   "verification": "read_in_source",
+   "evidence": "it fell out soe that foure of the said Indians (competent & experienced men) belonged to Shelter-Island whoe with the rest received of your peticon® in pt. of their hire or wages 25s. a peece in hand at the time of the contract, as the Indian Custome is and without which they would not engage themselves to goe to Sea"
+  },
+  {
+   "parties": [
+    "Wampanoag of Nantucket",
+    "English of Nantucket"
+   ],
+   "from": 1690,
+   "to": 1764,
+   "nature": "trade",
+   "text": "Nearly every boat was manned partly by Native men, and many almost wholly. Some were steersmen and some commanded boats. Macy says they joined willingly.",
+   "recalled_part": "Macy was a Nantucket Quaker writing in 1835. Later research, led by Daniel Vickers, found that debt and court judgments forced many Native men to sea.",
+   "source_ids": [
+    "macy"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Indians, ever manifest- ing a disposition for fishing of every kind, readily joined with the whites in this new pursuit, and willingly submit- ted to any station assigned them. By their assistance, the whites were enabled to fit out and man a far greater number of boats than they could have done of them- selves. Nearly every boat was manned in part, many almost entirely, by natives : some of the most active of them were made steersmen, and some were allowed even to head the boats : thus encouraged, they soon became experienced whalemen, axid capable of conducting any part of the business."
+  },
+  {
+   "parties": [
+    "Mashpee Wampanoag",
+    "English whaling owners and masters"
+   ],
+   "from": 1700,
+   "to": 1800,
+   "nature": "forced_labour",
+   "text": "Indenture was the main way Mashpee men came into whaling in the 1700s. It left them in cycles of labour for credit and goods.",
+   "source_ids": [
+    "mashpee"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "parties": [
+    "Wampanoag soldiers of Barnstable County",
+    "Province of Massachusetts Bay"
+   ],
+   "from": 1724,
+   "to": 1725,
+   "nature": "alliance",
+   "text": "Native men from Cape Cod enlisted against other Native nations on a promise that they would be home for the whaling season. In 1724 Lieutenant-Governor Dummer ordered the company released for that reason.",
+   "recalled_part": "The enemy was the Wabanaki confederacy. The men of Captain Bourne's company were probably mostly Mashpee.",
+   "source_ids": [
+    "starbuck"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in the prosecution of the wars between the Indians and the colonists, some of the friendly Indians from Cape Cod were enlisted, with the express understanding that they were to be discharged in time to take part in the fall and winter whale- fishery. Accordingly, in 1724 Lieutenant-Governor Dummer, of the Massachusetts Bay, writes to Colonel Westbrook: ‘ Upon Sight hereof you must forthwith dismiss Cpt. Bournes Comp’ of Indians & send them hither in one of the Sloops, That so they may lose no Time for Following the Whale Fishery, w* is agreeable to my Promise made to them at Enlisting."
+  },
+  {
+   "parties": [
+    "Abenaki",
+    "English mast cutters of New Hampshire"
+   ],
+   "from": 1706,
+   "to": 1710,
+   "nature": "war",
+   "text": "Native fighters attacked mast crews in the woods in 1706. In 1710 they killed Colonel Winthrop Hilton and two of his men fourteen miles from Portsmouth. The Surveyor General would not go looking for timber without an armed guard.",
+   "recalled_part": "The source says only \"Indians\". Naming them Abenaki rests on general knowledge. The cutters were at work on Abenaki land.",
+   "source_ids": [
+    "albion"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Surveyor General of the Woods at the time, required an armed guard for his timber cruising. 2 The cutters were often organized in semi-military fashion. In 1706, Captain Cutting and his company, while \"roasting,\" were ambushed by Indians who inflicted heavy casualties. Four years later, Colonel Win- throp Hilton, who had gone fourteen miles into the woods from Portsmouth, was also ambushed and killed with two of his men while \" the rest fled precipitately.\""
+  },
+  {
+   "parties": [
+    "Mohawk",
+    "Governor Bellomont of New York",
+    "Albany traders"
+   ],
+   "from": 1699,
+   "to": 1701,
+   "nature": "trade",
+   "text": "Bellomont tried to buy mast rights from the Mohawk. Rivals in Albany told them each great stick was worth fifty beaver skins.",
+   "recalled_part": "The dates are those of Bellomont's government in New York, from general knowledge.",
+   "source_ids": [
+    "albion"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Bellomont went into that business with such eagerness that the Navy Board became annoyed at his measures. Declaring that the colony could furnish great masts for £38 10s, where Bridger charged £82, and Taylor, the regular contractor, £152, he pledged his own small fortune and the contents of the colony's treasury in an attempt to bring masts from the upper Hudson. There were many obstacles in the way of this venture. He dared not carry out the plan to use soldiers as lumbermen for fear of mutiny, some of the great sticks were shattered by the falls at Cohoes, and \"certain wicked persons\" at Albany tried to thwart his efforts to buy mast rights from the Mohawks by telling the Indians that every great stick was worth fifty beaver skins."
+  },
+  {
+   "parties": [
+    "Native nations of the New England frontier",
+    "English lumbermen"
+   ],
+   "from": 1749,
+   "to": 1755,
+   "nature": "land_loss",
+   "text": "Douglass called trouble with Native people a great hindrance to the timber trade. He wanted four or five forts on the frontier to overawe them.",
+   "recalled_part": "The nations meant were chiefly Abenaki and Penobscot.",
+   "source_ids": [
+    "douglass2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "with the Indians are a great Hindrance in oar Timber and Lumber Trade ; tiierefore X^wo. Indians ought to be awed by 4 or ij Forts at proper Dillances upon our Inland Frontiers"
+  },
+  {
+   "parties": [
+    "Enslaved Africans of the British islands",
+    "New England merchants",
+    "Sugar planters"
+   ],
+   "from": 1660,
+   "to": 1800,
+   "nature": "enslavement",
+   "text": "Fish too poor to sell in Europe was shipped to Barbados, Jamaica and the other islands, where planters fed enslaved people with it.",
+   "source_ids": [
+    "josselyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the refufe fifli they put [p. 2 11.] off at the Charib-IJlands, Barbadoes, Jainaica, &c. who feed their Negroes with it."
+  },
+  {
+   "parties": [
+    "Enslaved Africans",
+    "Massachusetts merchants"
+   ],
+   "from": 1644,
+   "to": 1645,
+   "nature": "enslavement",
+   "text": "A ship out of Massachusetts took barrel staves to the Canaries and carried captives from the island of Maio, to Barbados. It exchanged them for wine, sugar, salt and tobacco.",
+   "recalled_part": "Maio is in the Cape Verde Islands.",
+   "source_ids": [
+    "winthrop"
+   ],
+   "verification": "read_in_source",
+   "evidence": "One of our ships, which went to the Canaries with pipestaves in the beginning of November last, returned now, and brought wine, and sugar, and salt, and some tobacco, which she had at Barbadoes, in exchange for Africoes, which she carried from the Isle of Maio."
+  },
+  {
+   "parties": [
+    "Native whalemen of a New England sloop",
+    "Ship master Pelatiah Russell"
+   ],
+   "from": 1770,
+   "to": 1770,
+   "nature": "flight",
+   "text": "The Native crew of the sloop Marquis of Granby left her at Cape St. Nicholas Mole. They took a boat and its gear.",
+   "recalled_part": "The Mole is in Saint-Domingue. The report does not say why they left.",
+   "source_ids": [
+    "starbuck"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The sloop Marquis of Granby, Pelatiah Russell, master, is reported in February, 1770, at Cape St. Nicholas Mole with 170 barrels of oil, ber crew of Indians having run off with one boat and craft."
+  },
+  {
+   "parties": [
+    "Merchants of Rhode Island",
+    "French officials and planters of Saint-Domingue"
+   ],
+   "from": 1746,
+   "to": 1748,
+   "nature": "trade",
+   "text": "Rhode Island vessels carried fish and provisions to the wartime enemy while claiming to exchange prisoners. One took five prisoners, 300 quintals of refuse cod and 20 barrels of shad to Cap Francais and came back with 174 casks of molasses.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "under pretense of carrying five French prisoners had three hundred quintals of refuse codfish, twenty barrels of shad, and two hundred bunches of onions. She arrived at Cap Frangois in twenty-three days, was there several weeks, and returned to Newport with one hundred and seventy-four casks of molasses"
+  }
+ ],
+ "mother_country": [
+  {
+   "from": 1705,
+   "to": 1775,
+   "text": "War and Swedish shipping rules drove up the price of tar. Parliament then offered a bounty on supplies from the colonies: £4 a ton for good tar and pitch and £3 for rosin or turpentine.",
+   "recalled_part": "The bounty lapsed in the 1720s and came back at lower rates.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "was suddenly stimulated by the exigencies of war and by a Swedish provision in 1703 requiring that naval stores from that country should be carried to England only in Swedish vessels, and largely on Swedish terms. Prices of naval stores in the British market soon rose to fabulous heights.?” After mature consideration the British Government decided to offer bounties on importation, and in 1704/5 Parliament provided for the following premiums on naval stores imported from British plantations2% 1. For good tar per ton of 8 bbls., each bbl. of 313 gals.—£4. 2. For good pitch per ton of 20 gross hundred (net pitch) to be brought in 8 bbls.— £4. 3. For good resin or turpentine per ton of 20 gross hundreds (net) in 8 bbls.—£3."
+  },
+  {
+   "from": 1765,
+   "to": 1775,
+   "text": "Trade law listed American lumber but never hindered it much. In 1765 Parliament allowed lumber, except masts, to go to Ireland and southern Europe, which it was already doing.",
+   "recalled_part": "Large pines had been reserved for the navy in Massachusetts since the charter of 1691.",
+   "source_ids": [
+    "albion"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The \"enumeration\" of American lumber never hampered colonial trade to any extent, and Parliament recognized an accomplished fact in 1 765, when it permitted the export of lumber, except masts, to Ireland and southern Europe."
+  },
+  {
+   "from": 1761,
+   "to": 1761,
+   "text": "Governor Bernard of Massachusetts wrote that \"these practices\", meaning illegal trade, would not end until Rhode Island was brought under British rule.",
+   "recalled_part": "Selling fish, lumber or horses to foreign islands was mostly legal in peacetime. The usual offence was landing foreign molasses without paying the duty of 1733.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "These practices will never be put an End to till Ehode Island is reduced to the subjection of the British Empire"
+  },
+  {
+   "from": 1763,
+   "to": 1775,
+   "text": "After 1763 colonial whale oil and bone paid a duty in England, could be sold nowhere else, and competed with British whalers who had a bounty.",
+   "source_ids": [
+    "starbuck"
+   ],
+   "verification": "read_in_source",
+   "evidence": "at the conclusion of the war, a result which the colonists had labored hard and spent lives and treasure unstintedly to attain, but of the benefit of which they were destined to be defrauded. A duty was levied on all oil and bone carried to England from the colonies, and by another op- pressive act of Parliament they were not allowed to find for this product any other market. The discrimination between the plantations and the mother country was made the more marked since at this time the residents of Great Britain were allowed a bounty from which the pro- vincials were debarred."
+  },
+  {
+   "from": 1775,
+   "to": 1783,
+   "text": "In February 1775 Lord North moved to shut New England out of the Newfoundland banks and out of trade with any but British ports. He said Americans who refused to trade with Britain should not trade with any other nation.",
+   "source_ids": [
+    "mcfarland"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in February, 1775, Lorth North moved for leave to bring in a bill \"to restrain the trade and commerce of the province of Massachusetts Bay and New Hampshire, A HARBINGER OF THE REVOLUTION 113 and colonies of Connecticut and Rhode Island and Provi- dence Plantation, in North America to Great Britain, Ire- land, and the British islands in the West Indies; and to prohibit such provinces and colonies from carrying on any fishery on the banks of Newfoundland, or other places therein mentioned under certain conditions and limita- tions. Ml The bill further provided that after July 1, 1775, no goods, wares, or merchandise, the produce of Massachusetts, New Hampshire, Rhode Island or Connecticut, were to be exported to any other British province except to Great Britain, Ireland, and some of the islands of the West In- dies. Vessels sailing with goods were under bonds not to land any part of their cargoes except as required above; all goods going to these four colonies were to be laden and shipped in vessels in Great Britain, except that goods, the growth and produce of the British West Indies, could be imported to the colonies. Lord North recognized the great importance of the fish- eries to the New England people ; and he made it plain in his bill that he could conceive no quicker or surer method of securing obedience to British laws than to strike directly at the corner-stone of New England industries. The con- ditions of the bill that referred to the fisheries were very explicit. All vessels and ships which were the property of persons living in New England were prohibited from carrying on the fisheries upon the banks of Newfoundland, on the coast of Labrador, within the Gulf of Saint Lawrence, or upon the coasts of Cape Breton, or of Nova Scotia, or any other part of the coast of North America. The penalty for disobedience was forfeiture of the vessel, her cargo, apparatus and supplies. British war ships were encouraged to visit, examine and search all vessels sus- pected of carrying on these fisheries contrary to the provi- 1 American Archives, 4th series, I, p. 1691. 114 NEW ENGLAND FISHERIES sions of the bill. The prohibitions and restraints imposed by the act upon trade, commerce, and the fisheries of these colonies were to cease when it was made clear that the trade and commerce of his Majesty's subjects could be car- ried on without interruption.1 Lord North supported his measure by declaring \"that, as the Americans had refused to trade with Great Britain, it was but just that they should be deprived of the right to trade with any other nation."
+  },
+  {
+   "from": 1783,
+   "to": 1793,
+   "text": "A report from Jamaica, printed by Bryan Edwards, blamed the deaths of enslaved people on repeated hurricanes and on \"the unfortunate measure\" of forbidding foreign supplies.",
+   "recalled_part": "After independence, orders in council from July 1783 shut American ships out of the British islands. American goods could still come in British ships.",
+   "source_ids": [
+    "edwards2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "whofe deftruc- tion may be fairly attributed to thefe repeated calamities, and the unfortunate meafure of interdicting foreign fupplies"
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "dried fish",
+   "from_place": "massachusetts",
+   "to_place": "europe",
+   "from": 1700,
+   "to": 1700,
+   "value": 100000,
+   "unit": "quintals",
+   "text": "About 100,000 quintals a year to Portugal, Spain and Italy.",
+   "normalized": {
+    "value": 5080,
+    "unit": "tonnes per year",
+    "formula": "100,000 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "note": "Written in words in the source.",
+   "source_ids": [
+    "sabine"
+   ],
+   "verification": "read_in_source",
+   "evidence": "At the close of the century, as we learn fi'om Neal, the merchants of INIassachusetts exported about one hundred thousand quintals of dried codfish annually to Portugal, Spain, and Italy, of the value of four hundred thousand dollars"
+  },
+  {
+   "commodity": "dried fish",
+   "from_place": "british_north_america",
+   "to_place": "europe",
+   "from": 1770,
+   "to": 1770,
+   "value": 431386,
+   "unit": "quintals",
+   "text": "65 per cent of all dried fish in the account. It went to southern Europe. Some Newfoundland fish is included.",
+   "normalized": {
+    "value": 21915,
+    "unit": "tonnes per year",
+    "formula": "431,386 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "macpherson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "14,167 1,630 431,386 307 740 175,221 3,421 538,56) 1,046 273 175"
+  },
+  {
+   "commodity": "dried fish",
+   "from_place": "british_north_america",
+   "to_place": "british_west_indies",
+   "from": 1770,
+   "to": 1770,
+   "value": 206081,
+   "unit": "quintals",
+   "text": "31 per cent of all dried fish in the account. The account says only \"West Indies\". The place code is British, but part went to French, Dutch and Danish islands.",
+   "normalized": {
+    "value": 10469,
+    "unit": "tonnes per year",
+    "formula": "206,081 quintals x 112 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "macpherson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "351,625 57,550 20 206,081 29,582 402,958 21,438 955 49,33 S 83 2631 23,449"
+  },
+  {
+   "commodity": "bread and flour",
+   "from_place": "british_north_america",
+   "to_place": "europe",
+   "from": 1770,
+   "to": 1770,
+   "value": 18501,
+   "unit": "long tons",
+   "text": "40 per cent of all bread and flour, to southern Europe.",
+   "normalized": {
+    "value": 18798,
+    "unit": "tonnes per year",
+    "formula": "18,501 long tons x 1.01605"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "4 10 175 18,501 45,310 36,296"
+  },
+  {
+   "commodity": "bread and flour",
+   "from_place": "british_north_america",
+   "to_place": "british_west_indies",
+   "from": 1770,
+   "to": 1770,
+   "value": 23449,
+   "unit": "long tons",
+   "text": "51 per cent of all bread and flour. The account says only \"West Indies\". The place code is British, but part went to French, Dutch and Danish islands.",
+   "normalized": {
+    "value": 23825,
+    "unit": "tonnes per year",
+    "formula": "23,449 long tons x 1.01605"
+   },
+   "source_ids": [
+    "macpherson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "351,625 57,550 20 206,081 29,582 402,958 21,438 955 49,33 S 83 2631 23,449"
+  },
+  {
+   "commodity": "wheat",
+   "from_place": "british_north_america",
+   "to_place": "europe",
+   "from": 1770,
+   "to": 1770,
+   "value": 588561,
+   "unit": "bushels",
+   "text": "78 per cent of all wheat, to southern Europe. The West Indies took 955 bushels: they bought flour.",
+   "normalized": {
+    "value": 16018,
+    "unit": "tonnes per year",
+    "formula": "588,561 bushels x 60 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "307 749 175,221 3,421 588,561 1,046 4 10"
+  },
+  {
+   "commodity": "wheat",
+   "from_place": "british_north_america",
+   "to_place": "ireland",
+   "from": 1770,
+   "to": 1770,
+   "value": 149985,
+   "unit": "bushels",
+   "text": "20 per cent of all wheat.",
+   "normalized": {
+    "value": 4082,
+    "unit": "tonnes per year",
+    "formula": "149,985 bushels x 60 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "25 305,083 150 149,985 267 85"
+  },
+  {
+   "commodity": "maize",
+   "from_place": "british_north_america",
+   "to_place": "british_west_indies",
+   "from": 1770,
+   "to": 1770,
+   "value": 402958,
+   "unit": "bushels",
+   "text": "70 per cent of all maize; the other 175,221 bushels went to southern Europe. The account says only \"West Indies\". The place code is British, but part went to French, Dutch and Danish islands.",
+   "normalized": {
+    "value": 10236,
+    "unit": "tonnes per year",
+    "formula": "402,958 bushels x 56 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "macpherson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "351,625 57,550 20 206,081 29,582 402,958 21,438 955 49,33 S 83 2631 23,449"
+  },
+  {
+   "commodity": "horses",
+   "from_place": "british_north_america",
+   "to_place": "british_west_indies",
+   "from": 1770,
+   "to": 1770,
+   "value": 6692,
+   "unit": "horses",
+   "text": "Every horse exported went to the West Indies. So did 3,184 cattle and 12,797 sheep and hogs. The account says only \"West Indies\". The place code is British, but part went to French, Dutch and Danish islands.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35,922,168 315 144 163 11,116,141 3,817,899 62,099 3,184 6,692 12,797 2,615"
+  },
+  {
+   "commodity": "boards and planks",
+   "from_place": "british_north_america",
+   "to_place": "british_west_indies",
+   "from": 1770,
+   "to": 1770,
+   "value": 35922168,
+   "unit": "board feet",
+   "text": "84 per cent of all boards exported. The account says only \"West Indies\". The place code is British, but part went to French, Dutch and Danish islands.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35,922,168 315 144 163 11,116,141 3,817,899 62,099 3,184 6,692 12,797 2,615"
+  },
+  {
+   "commodity": "staves and heading",
+   "from_place": "british_north_america",
+   "to_place": "british_west_indies",
+   "from": 1770,
+   "to": 1770,
+   "value": 11116141,
+   "unit": "pieces",
+   "text": "54 per cent of the 20,546,326 staves and barrel heads exported. They became sugar, molasses and rum casks. The account says only \"West Indies\". The place code is British, but part went to French, Dutch and Danish islands.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35,922,168 315 144 163 11,116,141 3,817,899 62,099 3,184 6,692 12,797 2,615"
+  },
+  {
+   "commodity": "tar, pitch and turpentine",
+   "from_place": "british_north_america",
+   "to_place": "england",
+   "from": 1770,
+   "to": 1770,
+   "value": 101505,
+   "unit": "barrels",
+   "text": "Nearly all the naval stores exported, to Great Britain.",
+   "normalized": {
+    "value": 12892,
+    "unit": "tonnes per year",
+    "formula": "101,505 barrels x 1/8 ton of 2,240 lb x 0.45359237 / 1000"
+   },
+   "derived": true,
+   "formula": "78,115 common tar + 8,265 pitch + 15,125 turpentine",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6,013,519 10,582 3,710 8,265 78,115 15,125 4,921,020 18,912"
+  },
+  {
+   "commodity": "whale oil",
+   "from_place": "british_north_america",
+   "to_place": "england",
+   "from": 1770,
+   "to": 1770,
+   "value": 5202,
+   "unit": "tuns",
+   "text": "92 per cent of all whale oil exported, to Great Britain.",
+   "normalized": {
+    "value": 4465,
+    "unit": "tonnes per year",
+    "formula": "5,202 tuns x 252 gallons x 3.7854 litres x 0.9 kg / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "86 5,747 2,102 584,593 5,202 112,971 161 41"
+  },
+  {
+   "commodity": "flaxseed",
+   "from_place": "british_north_america",
+   "to_place": "ireland",
+   "from": 1770,
+   "to": 1770,
+   "value": 305083,
+   "unit": "bushels",
+   "text": "98 per cent of all flaxseed, to sow Irish linen fields.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "600 74,073 25 305,083 150 149,985"
+  },
+  {
+   "commodity": "horses",
+   "from_place": "massachusetts",
+   "to_place": "suriname",
+   "from": 1719,
+   "to": 1719,
+   "low": 12,
+   "high": 15,
+   "unit": "small vessels employed in the trade",
+   "text": "Governor Shute reported a trade in small horses for Dutch molasses.",
+   "note": "The source writes the numbers in words: \"twelve or fifteen\". Vessels, not horses.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Suriname which is carried on mostly by exporting small wild Horses not fit for Service here, nor salable in our English Planta- tions, for which is brought back in return chiefly Molasses, In which Trade may be employed twelve or fifteen Small Vessels."
+  },
+  {
+   "commodity": "fish, provisions and lumber",
+   "from_place": "rhode_island",
+   "to_place": "saint_domingue",
+   "from": 1746,
+   "to": 1748,
+   "value": 60,
+   "unit": "voyages under flags of truce",
+   "text": "More than sixty voyages in the eighteen months before February 1748, in wartime, to Saint-Domingue and Martinique.",
+   "note": "Written in words, \"over sixty\", from Governor Shirley's informers. A minimum count of voyages, not a volume.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Over sixty such flags of truce, according to Governor Shirley's informers, in the eighteen months prior to February 1748, had sailed from Rhode Island to Cap Frangois, Leogane, and other points in Santo Domingo and Martinique laden with provisions of all kinds"
+  }
+ ],
+ "events": [
+  {
+   "year": 1634,
+   "title": "First New England masts",
+   "text": "Emanuel Downing reported that the first cargo of masts had come from New England.",
+   "source_ids": [
+    "albion"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1634, Emanuel Downing wrote Secretary Coke that the first mast cargo had arrived from New England."
+  },
+  {
+   "year": 1641,
+   "title": "Massachusetts turns to fish",
+   "text": "About 300,000 dried fish were sent to market.",
+   "recalled_part": "The arrival of new settlers and their money had just stopped. The colony needed something to sell.",
+   "source_ids": [
+    "winthrop"
+   ],
+   "verification": "read_in_source",
+   "evidence": "This year men followed the fishing so well, that there was about 300,000 dry fish sent to the market."
+  },
+  {
+   "year": 1653,
+   "title": "Mast ships in wartime",
+   "text": "England was at war with the Dutch and sent three ships to New England for great masts. The first regular cargoes arrived at the end of the year.",
+   "source_ids": [
+    "albion"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In October, three ships were sent out to New England for great masts, and it was during the last days of this year that the first regular cargoes finally arrived from that source."
+  },
+  {
+   "year": 1705,
+   "title": "The naval stores bounty",
+   "text": "A large bounty was offered on tar, pitch, rosin, turpentine and masts from the colonies.",
+   "recalled_part": "The act passed in the session of 1704-05. Pitkin dates it 1706.",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a large bounty was given on the importation of tar, pitch, rosin, turpentine, masts, yards, and bowsprits, from the Colonies"
+  },
+  {
+   "year": 1715,
+   "title": "Whaling moves offshore",
+   "text": "Nantucket had six sloops at sea. They brought home about 600 barrels of oil.",
+   "source_ids": [
+    "macy"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1715. 6 sloops, 38 tons burthen, obtained about 600 barrels of oil, and 11,000 pounds of bone."
+  },
+  {
+   "year": 1748,
+   "title": "Sixty flags of truce",
+   "text": "Shirley's informers counted more than sixty Rhode Island voyages to the French islands in eighteen months of war.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Over sixty such flags of truce, according to Governor Shirley's informers, in the eighteen months prior to February 1748, had sailed from Rhode Island to Cap Frangois, Leogane, and other points in Santo Domingo and Martinique laden with provisions of all kinds"
+  },
+  {
+   "year": 1764,
+   "title": "Sickness among the Nantucket Wampanoag",
+   "text": "An epidemic ended in February 1764. It killed 222 of the island's Native people. Macy gives 353 in all, though his list adds up to 358. Eighteen men at sea escaped.",
+   "recalled_part": "The sickness began in August 1763.",
+   "source_ids": [
+    "macy"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The sickness continued until the 16th of the second month, 1764, at which time it ceased as suddenly as it commenced ; for on the evening preceding the date just mentioned there was no apparent abatement of the dis- ease, but on the following morning all the sick were con- valescent throughout their different places of abode. The following will show the extent of the ravages of this dis- order : 34 were sick and recovered. 36 living among the natives did not take the disease. 8 living by themselves at the west end of the island, escaped. 40 lived among the whites, not one of whom had the sickness. 18 were at sea at the time, and escaped. 222 died with the disorder. 353 the whole number belonging to the island before the sickness."
+  },
+  {
+   "year": 1770,
+   "title": "A single year's account",
+   "text": "Macpherson printed a customs account of the main goods exported from the British continental colonies in 1770, with their destinations. It is the best single view of these trades.",
+   "source_ids": [
+    "macpherson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "account of the principal articles exported from all the Britijh continental colonies , including the ijlanJs cfNe-wfoundland^ Bahama, and Bermuda, with the places to which they were fen t, and their official value at the ports of exportation, during the year 1 770"
+  },
+  {
+   "year": 1775,
+   "title": "New England shut out of the fishery",
+   "text": "A bill was brought in to restrain New England's trade and keep its boats off the banks of Newfoundland.",
+   "source_ids": [
+    "mcfarland"
+   ],
+   "verification": "read_in_source",
+   "evidence": "to restrain the trade and commerce of the province of Massachusetts Bay and New Hampshire, A HARBINGER OF THE REVOLUTION 113 and colonies of Connecticut and Rhode Island and Provi- dence Plantation, in North America to Great Britain, Ire- land, and the British islands in the West Indies; and to prohibit such provinces and colonies from carrying on any fishery on the banks of Newfoundland"
+  },
+  {
+   "year": 1785,
+   "title": "Nantucket whalers go to Dunkirk",
+   "text": "France offered Nantucket people a bounty to move their whaling to Dunkirk. Nine families, 33 people, accepted.",
+   "source_ids": [
+    "jefferson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "to give a counter invitation to the Nantucket men to remove and fettle in Dunkirk, offering them a bounty of fifty livres (between nine and ten dollars) a ton on the admeafurement of the veffels they (hould equip for the whale fifliery, with fome other advantages. Nine families only, of thirty-three + 26 G. III. c. 50. * 28 G. III. c. 20. [ 3 perfons, accepted this invitation.. This was in 1785."
+  },
+  {
+   "year": 1787,
+   "title": "Famine in Jamaica",
+   "text": "Jamaica's planters believed that 15,000 enslaved people had died since late 1780 of famine and of sickness from bad food. They blamed hurricanes and the ban on foreign supplies.",
+   "recalled_part": "The text is from a report of the Jamaica assembly. The planters who wrote it wanted American trade reopened, so the figure served their case.",
+   "source_ids": [
+    "edwards2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "whofe deftruc- tion may be fairly attributed to thefe repeated calamities, and the unfortunate meafure of interdicting foreign fupplies, and for this purpofe compared the imports and returns of negroes for the laft feven years, with thofe of feven years preceding, we hefitate not, after every allowance for adventitious caufes, to fix the whole lofs at fifteen thoufand : This number we FIRMLY BELIEVE TO HAVE PERISHED OF FAMINE, OR OF DISEASES CONTRACTED BY SCANTY AND UNWHOLESOME DIET, BETWEEN THE LATTER END OF 1780, AND THE BEGINNING OF I787"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "The merchantable dry cod are carried to the markets of Spain, Portugal, and Italy ; the refufe cod are fhipped off for the Weft- India illands to feed the Negro flaves.",
+   "author": "William Douglass",
+   "work": "A Summary, Historical and Political",
+   "year": 1749,
+   "context": "A Boston doctor explains the two grades of cod. The scan prints the long s as f.",
+   "source_ids": [
+    "douglass1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The merchantable dry cod are carried to the markets of Spain, Portugal, and Italy ; the refufe cod are fhipped off for the Weft- India illands to feed the Negro flaves."
+  },
+  {
+   "text": "the Merchant to increafe his gains by put- ting off his Commodity in the midft of their voyages, and at the end thereof comes in with a walking Tavern",
+   "author": "John Josselyn",
+   "work": "An Account of Two Voyages to New-England",
+   "year": 1674,
+   "context": "How drink and credit took back the fishermen's shares. The scan prints the long s as f.",
+   "source_ids": [
+    "josselyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Merchant to increafe his gains by put- ting off his Commodity in the midft of their voyages, and at the end thereof comes in with a walking Tavern"
+  },
+  {
+   "text": "One of our ships, which went to the Canaries with pipestaves in the beginning of November last, returned now, and brought wine, and sugar, and salt, and some tobacco, which she had at Barbadoes, in exchange for Africoes, which she carried from the Isle of Maio.",
+   "author": "John Winthrop",
+   "work": "Journal",
+   "year": 1645,
+   "context": "Barrel staves, wine, sugar and captives in one voyage. Winthrop records it as ordinary business.",
+   "source_ids": [
+    "winthrop"
+   ],
+   "verification": "read_in_source",
+   "evidence": "One of our ships, which went to the Canaries with pipestaves in the beginning of November last, returned now, and brought wine, and sugar, and salt, and some tobacco, which she had at Barbadoes, in exchange for Africoes, which she carried from the Isle of Maio."
+  },
+  {
+   "text": "They have no wages; each draws a certain established share in partnership with the proprietor of the vessel",
+   "author": "J. Hector St. John de Crevecoeur",
+   "work": "Letters from an American Farmer",
+   "year": 1782,
+   "context": "On the crews of Nantucket whalers.",
+   "source_ids": [
+    "crevecoeur"
+   ],
+   "verification": "read_in_source",
+   "evidence": "They have no wages; each draws a certain established share in partnership with the proprietor of the vessel"
+  },
+  {
+   "text": "How natural it is for the Proprietors of these Commodities to seek some Market for them, and what Risques they will run to find it I need not mention.",
+   "author": "Stephen Hopkins",
+   "work": "Letter to William Pitt, 20 December 1760",
+   "year": 1760,
+   "context": "The governor of Rhode Island explains why northern merchants traded with the French in wartime.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "How natural it is for the Proprietors of these Commodities to seek some Market for them, and what Risques they will run to find it I need not mention."
+  },
+  {
+   "text": "No sea, but what is vexed with their fisheries. No climate, that is not witness of their toils.",
+   "author": "Edmund Burke",
+   "work": "Speech on conciliation with America, House of Commons",
+   "year": 1775,
+   "context": "On New England's whalers. Printed by Pitkin, who dates it \"about the year 1774\".",
+   "recalled_part": "The speech was given on 22 March 1775.",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "No sea, but what is vexed with their fisheries. No climate, that is not witness of their toils."
+  }
+ ],
+ "sources": [
+  {
+   "id": "macpherson",
+   "citation": "David Macpherson, Annals of Commerce, vol. 3 (London, 1805), printing the customs account of exports from the British continental colonies, Newfoundland, the Bahamas and Bermuda in 1770",
+   "type": "primary",
+   "ref": "ia:annalsofcommerce03macp",
+   "url": "https://archive.org/details/annalsofcommerce03macp"
+  },
+  {
+   "id": "hs_z",
+   "citation": "U.S. Bureau of the Census, Historical Statistics of the United States, Colonial Times to 1970 (Washington, 1975), chapter Z: exports of 1770 by destination, from the same customs account",
+   "type": "dataset",
+   "ref": "local:hist_stats_chapter_Z"
+  },
+  {
+   "id": "pitkin",
+   "citation": "Timothy Pitkin, A Statistical View of the Commerce of the United States of America (Hartford, 1816)",
+   "type": "primary",
+   "ref": "ia:statisticalviewo00pitk",
+   "url": "https://archive.org/details/statisticalviewo00pitk"
+  },
+  {
+   "id": "jefferson",
+   "citation": "Thomas Jefferson, Report of the Secretary of State on the cod and whale fisheries (1791)",
+   "type": "primary",
+   "ref": "ia:reportofsecretar00unit_9",
+   "url": "https://archive.org/details/reportofsecretar00unit_9"
+  },
+  {
+   "id": "winthrop",
+   "citation": "John Winthrop, Journal, \"History of New England\" 1630-1649, vol. 2, ed. James K. Hosmer (New York, 1908)",
+   "type": "primary",
+   "ref": "ia:winthropsjournal0002unse",
+   "url": "https://archive.org/details/winthropsjournal0002unse"
+  },
+  {
+   "id": "josselyn",
+   "citation": "John Josselyn, An Account of Two Voyages to New-England (London, 1674; reprint)",
+   "type": "primary",
+   "ref": "ia:accountoftwovoya00joss",
+   "url": "https://archive.org/details/accountoftwovoya00joss"
+  },
+  {
+   "id": "sabine",
+   "citation": "Lorenzo Sabine, Report on the Principal Fisheries of the American Seas (Washington, 1853)",
+   "type": "secondary",
+   "ref": "ia:reportonprincipa00sabi",
+   "url": "https://archive.org/details/reportonprincipa00sabi"
+  },
+  {
+   "id": "mcfarland",
+   "citation": "Raymond McFarland, A History of the New England Fisheries (New York, 1911)",
+   "type": "secondary",
+   "ref": "ia:historyofnewengl00mcfa",
+   "url": "https://archive.org/details/historyofnewengl00mcfa"
+  },
+  {
+   "id": "douglass1",
+   "citation": "William Douglass, A Summary, Historical and Political, of the British Settlements in North-America, vol. 1 (Boston, 1749; later edition)",
+   "type": "primary",
+   "ref": "ia:summaryhistorica001doug",
+   "url": "https://archive.org/details/summaryhistorica001doug"
+  },
+  {
+   "id": "douglass2",
+   "citation": "William Douglass, A Summary, Historical and Political, of the British Settlements in North-America, vol. 2",
+   "type": "primary",
+   "ref": "ia:summaryhistorica02doug",
+   "url": "https://archive.org/details/summaryhistorica02doug"
+  },
+  {
+   "id": "macy",
+   "citation": "Obed Macy, The History of Nantucket (Boston, 1835)",
+   "type": "secondary",
+   "ref": "ia:historyofnantuck00mac",
+   "url": "https://archive.org/details/historyofnantuck00mac"
+  },
+  {
+   "id": "crevecoeur",
+   "citation": "J. Hector St. John de Crevecoeur, Letters from an American Farmer (London, 1782)",
+   "type": "primary",
+   "ref": "gut:4666",
+   "url": "https://www.gutenberg.org/ebooks/4666"
+  },
+  {
+   "id": "starbuck",
+   "citation": "Alexander Starbuck, History of the American Whale Fishery (Washington, 1878), quoting town, court and colony records",
+   "type": "secondary",
+   "ref": "ia:historyofamerica00star",
+   "url": "https://archive.org/details/historyofamerica00star"
+  },
+  {
+   "id": "lord",
+   "citation": "Eleanor L. Lord, Industrial Experiments in the British Colonies of North America (Baltimore, 1898), using Board of Trade papers",
+   "type": "secondary",
+   "ref": "ia:industrialexperi00lord",
+   "url": "https://archive.org/details/industrialexperi00lord"
+  },
+  {
+   "id": "gray1",
+   "citation": "Lewis C. Gray, History of Agriculture in the Southern United States to 1860, vol. 1 (Washington, 1933)",
+   "type": "secondary",
+   "ref": "ia:historyagricult1gray",
+   "url": "https://archive.org/details/historyagricult1gray"
+  },
+  {
+   "id": "gray2",
+   "citation": "Lewis C. Gray, History of Agriculture in the Southern United States to 1860, vol. 2 (Washington, 1933), statistical appendix",
+   "type": "secondary",
+   "ref": "ia:historyagricult2gray",
+   "url": "https://archive.org/details/historyagricult2gray"
+  },
+  {
+   "id": "albion",
+   "citation": "Robert G. Albion, Forests and Sea Power: The Timber Problem of the Royal Navy (Cambridge, Mass., 1926)",
+   "type": "secondary",
+   "ref": "ia:ForestsAndSeaPower",
+   "url": "https://archive.org/details/ForestsAndSeaPower"
+  },
+  {
+   "id": "edwards",
+   "citation": "Bryan Edwards, The History, Civil and Commercial, of the British Colonies in the West Indies, with the customs return for 1771-1773 attested by Mr. Stanley",
+   "type": "primary",
+   "ref": "ia:historycivilcomm04edwa",
+   "url": "https://archive.org/details/historycivilcomm04edwa"
+  },
+  {
+   "id": "edwards2",
+   "citation": "Bryan Edwards, The History, Civil and Commercial, of the British Colonies in the West Indies, vol. 2 (London, 1793)",
+   "type": "primary",
+   "ref": "ia:b28773123_0002",
+   "url": "https://archive.org/details/b28773123_0002"
+  },
+  {
+   "id": "sheffield",
+   "citation": "John Holroyd, Lord Sheffield, Observations on the Commerce of the American States (London, 1784)",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784",
+   "url": "https://archive.org/details/bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784"
+  },
+  {
+   "id": "pitman",
+   "citation": "Frank W. Pitman, The Development of the British West Indies, 1700-1763 (New Haven, 1917), quoting colonial office papers",
+   "type": "secondary",
+   "ref": "ia:developmentofbri00pitmuoft",
+   "url": "https://archive.org/details/developmentofbri00pitmuoft"
+  },
+  {
+   "id": "proud",
+   "citation": "Robert Proud, The History of Pennsylvania, vol. 2 (Philadelphia, 1798)",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_the-history-of-pennsylva_proud-robert_1798_2",
+   "url": "https://archive.org/details/bim_eighteenth-century_the-history-of-pennsylva_proud-robert_1798_2"
+  },
+  {
+   "id": "mcculloch",
+   "citation": "J. R. McCulloch, A Dictionary of Commerce and Commercial Navigation, ed. Henry Vethake, vol. 1 (Philadelphia, 1852), table of Philadelphia exports",
+   "type": "secondary",
+   "ref": "ia:cihm_43614",
+   "url": "https://archive.org/details/cihm_43614"
+  },
+  {
+   "id": "bishop",
+   "citation": "J. Leander Bishop, A History of American Manufactures, vol. 1 (Philadelphia, 1861)",
+   "type": "secondary",
+   "ref": "ia:historyofamerica01bish",
+   "url": "https://archive.org/details/historyofamerica01bish"
+  },
+  {
+   "id": "scharf",
+   "citation": "J. Thomas Scharf and Thompson Westcott, History of Philadelphia (Philadelphia, 1884), vol. 3 as scanned",
+   "type": "secondary",
+   "ref": "ia:cu31924098140720",
+   "url": "https://archive.org/details/cu31924098140720"
+  },
+  {
+   "id": "schoepf",
+   "citation": "Johann David Schoepf, Travels in the Confederation, 1783-1784, trans. Alfred J. Morrison (Philadelphia, 1911)",
+   "type": "primary",
+   "ref": "ia:travelsinconfede00schuoft",
+   "url": "https://archive.org/details/travelsinconfede00schuoft"
+  },
+  {
+   "id": "rhodeisland",
+   "citation": "Commerce of Rhode Island, 1726-1800, vol. 1 (Massachusetts Historical Society Collections, 1914), letters with editor's notes",
+   "type": "primary",
+   "ref": "ia:commerceofrhodei00bostrich",
+   "url": "https://archive.org/details/commerceofrhodei00bostrich"
+  },
+  {
+   "id": "franklin",
+   "citation": "Benjamin Franklin, extracts from the Gazette, 1741 (Founders Online), exports of Philadelphia, 25 December 1739 to 25 December 1740",
+   "type": "primary",
+   "url": "https://founders.archives.gov/documents/Franklin/01-02-02-0069"
+  },
+  {
+   "id": "mashpee",
+   "citation": "Abstract of an article on Mashpee Wampanoag whaling indentures, American Indian Quarterly (2002)",
+   "type": "secondary",
+   "url": "https://muse.jhu.edu/article/45339/summary"
+  }
+ ],
+ "disputes": [
+  "Cod in 1770. The customs account has 660,003 quintals from all the continental colonies and Newfoundland. The Newfoundland dossier has 553,310 quintals made there in 1767, and Massachusetts exported about 351,300 a year in 1765-75. Together that is about 900,000. The account must leave out much Newfoundland fish, probably cargoes shipped straight to Europe by the English fishing fleet. The shares by destination describe the account, not the whole Atlantic trade.",
+  "Cod in 1747. Douglass has about 300,000 quintals of merchantable cod for all British North America. The Newfoundland dossier has 350,979 quintals for that island alone in 1738 and 430,000 a year for 1749-51.",
+  "How much a quintal weighed. Josselyn (1670s) and McFarland (1911) say 112 pounds. Historical Statistics says colonists used a hundredweight of 100 pounds for tobacco and codfish. All tonnes for fish here use 112 pounds. At 100 pounds they would be 11 per cent lower.",
+  "North Carolina naval stores. Gray cites 84,012 barrels for 1753, 36,647 for 1764 (Governor Dobbs, who said trade had increased) and 127,780 for 1768-69. The last is higher than the 108,203 barrels the 1770 account gives for all the colonies. Gray's own table has 70,729 barrels from North Carolina to Great Britain in 1768-69. Coastwise shipments counted twice may explain part of the gap.",
+  "Dobbs's 30,000,000 feet of lumber from North Carolina in 1764, used in the North Carolina dossier, would be 70 per cent of the 42,756,306 feet exported by all the colonies in 1770. It looks too high, or it counts something other than exports overseas.",
+  "Virginia wheat. Jefferson's 800,000 bushels a year before the war, used in the Virginia dossier, is more than the 751,240 bushels all the colonies exported in 1770. The 1770 account leaves out coastwise trade and may be low.",
+  "Nantucket whale oil. Macy prints 30,000 barrels a year for 1772-75 and, in another list, 7,825 barrels for 1772. Jefferson's table gives Nantucket 24,000 barrels a year for 1771-75 (20,000 sperm and 4,000 whale). Different lists may count the island's fleet or only oil landed there.",
+  "The date of New England's 230,000 quintals. McFarland puts it in 1731 and Sabine in 1741. Both give a value of about $700,000, so it is probably one estimate and not two.",
+  "Philadelphia flour, 1771-1773. Proud, writing nearest the time, gives 252,744, 284,872 and 265,967 barrels for 1771, 1772 and 1773. Bishop and Scharf move the same figures one year later. McCulloch's table agrees with Proud, who is followed here.",
+  "Shingles and staves landed in the British islands in 1771-73. Edwards prints about 59.6 million shingles and 58.0 million staves. Sheffield prints 102.6 million and 28.8 million. Sheffield says officers in Jamaica put both under one heading.",
+  "The 1770 wheat total. Macpherson prints 851,240 bushels. The parts add to 751,240, which Pitkin and Historical Statistics give.",
+  "How much of the West Indian trade was foreign. The 1770 account does not separate British from foreign islands. Set beside the British islands' own returns for 1771-73, it suggests that about two thirds of the horses, two fifths of the fish and flour and over a quarter of the boards went elsewhere. The years differ, and the island returns were said to be incomplete, so these are rough guesses. The Massachusetts dossier's 172,500 quintals to the British West Indies has the same problem: its source says only West Indies."
+ ],
+ "gaps": [
+  "No complete series by destination was found for any year but 1770. The customs ledgers of the Inspector General of America for 1768-1772 (CUST 16/1 in the National Archives, London, known from general knowledge and not opened) would give every port and year.",
+  "Smuggling has no volume. We have voyages, vessels and complaints. French records of foreign ships at Cap Francais and Martinique, and Dutch records at St. Eustatius, would help.",
+  "No testimony by a Native or Black whaleman, fisherman or tar burner was found this session. Court and guardians' records of Nantucket and Mashpee would be the place to look.",
+  "Flour and wheat from New York and the Chesapeake have no series here. The New York, Maryland and Virginia dossiers hold single years.",
+  "South Carolina's pitch and tar series in Historical Statistics (Z 500-509) is too scrambled in the scan to place by year.",
+  "Profits are hardly visible. Merchant account books in Providence, Salem, Marblehead and Philadelphia were not opened."
+ ]
+}

@@ -1,0 +1,2319 @@
+{
+ "id": "flow_free_migration",
+ "name": "European migration",
+ "kind": "flow",
+ "summary": "Between 1492 and about 1800, somewhere between 1.5 and 2.6 million Europeans crossed to the Americas. In the same three centuries about 7.3 million enslaved Africans were landed there. So the typical newcomer was an African captive, not a European settler. Europeans moved in very different ways. Spain licensed and screened its emigrants in Seville. Portugal used convicts and island families, then tried to stop a rush to the gold mines. England let private merchants sell the labour of indentured servants and convicts. French workers signed for three years, and many went home. Germans sailed on credit and were sold from the ship in Philadelphia. In the thirteen British colonies after 1700, about half of the Europeans arrived as servants or convicts. Their service was often brutal, but it ended, and their children were born free. Slavery had no end and passed to the children. Shipowners, recruiters and planters took most of the profit. The land the migrants were promised belonged to Native nations.",
+ "observations": [
+  {
+   "metric": "licence entries in the Seville passenger registers",
+   "group": "european",
+   "year": 1534,
+   "value": 5320,
+   "unit": "register entries, 1509-1534",
+   "scope": "spanish_america",
+   "note": "Entries, not people. Legal departures only. The editors say cards for whole years are missing, above all early on.",
+   "source_ids": [
+    "catI"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5320.—Catalina Martín la Del- gada, viuda, mujer que fué de Barto- lomé Sánchez de Gandul, difunto, hija de Pedro González de Fuentes y de Isabel Sánchez, natural del Arahal. A Nueva España.—19 Diciembre.",
+   "normalized": {
+    "value": 205,
+    "unit": "entries per year",
+    "formula": "5,320 / 26 years"
+   }
+  },
+  {
+   "metric": "licence entries in the Seville passenger registers",
+   "group": "european",
+   "year": 1538,
+   "value": 5620,
+   "unit": "register entries, 1535-1538",
+   "scope": "spanish_america",
+   "note": "Entries, not people. Legal departures only. The rush after the conquest of Peru. Part of the jump may only be better record-keeping (both are my reading, not in the source).",
+   "source_ids": [
+    "catII"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5620.—Baltasar de Salinas, hijo de Antón de Salinas y de Catalina de Escalante, vecinos de Burgos. Á Gua- temala en las naos del Adelantado don Pedro de Alvarado. — 24 Di- ciembre.",
+   "normalized": {
+    "value": 1405,
+    "unit": "entries per year",
+    "formula": "5,620 / 4 years"
+   }
+  },
+  {
+   "metric": "licence entries in the Seville passenger registers",
+   "group": "european",
+   "year": 1559,
+   "value": 4540,
+   "unit": "register entries, 1539-1559",
+   "scope": "spanish_america",
+   "note": "Entries, not people. Legal departures only. This one entry covers three people: a cloth embroiderer, his wife and their daughter.",
+   "source_ids": [
+    "catIII"
+   ],
+   "verification": "read_in_source",
+   "evidence": "4540.—Francisco de Avila, borda- ' dor de paños, vecino de Segovia, hijo Año 1559 de Alonso de Avila y de Ana de Avila, al Perú, con su mujer Isabel de Palencia, hija de Diego de Palencia y de Isabel de Maqueda, y su hija María.",
+   "normalized": {
+    "value": 216,
+    "unit": "entries per year",
+    "formula": "4,540 / 21 years"
+   }
+  },
+  {
+   "metric": "licence entries in the Seville passenger registers",
+   "group": "european",
+   "year": 1566,
+   "value": 5089,
+   "unit": "register entries, 1560-1566",
+   "scope": "spanish_america",
+   "note": "Entries, not people. Legal departures only. This one entry covers eight friars.",
+   "source_ids": [
+    "catIV"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5.089. FRAY JERONIMO DE ALBORNOZ, franciscano, con fray Miguel de Hernani y otros seis religiosos más, a Nueva Es- paña.",
+   "normalized": {
+    "value": 727,
+    "unit": "entries per year",
+    "formula": "5,089 / 7 years"
+   }
+  },
+  {
+   "metric": "licence entries in the Seville passenger registers",
+   "group": "european",
+   "year": 1577,
+   "value": 5129,
+   "unit": "register entries, 1567-1577",
+   "scope": "spanish_america",
+   "note": "Entries, not people. Legal departures only. Many people travelled as the \"criado\" (servant or dependant) of an official or friar, an easy legal route (that judgement is from memory).",
+   "source_ids": [
+    "catV"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5129. PEDRO DE OLIVARES, natural de Marchena, hijo de ... Abad y de Elvira Jiménez, a Tierra Firme como criado de fray Miguel Ramirez! y otros 24 dominicos.",
+   "normalized": {
+    "value": 466,
+    "unit": "entries per year",
+    "formula": "5,129 / 11 years"
+   }
+  },
+  {
+   "metric": "licence entries in the Seville passenger registers",
+   "group": "european",
+   "year": 1585,
+   "value": 5182,
+   "unit": "register entries, 1578-1585",
+   "scope": "spanish_america",
+   "note": "Entries, not people. Legal departures only. One entry again covers a whole family.",
+   "source_ids": [
+    "catVI"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5.182, FRANCISCO HURTADO, vecino de Sevilla, con su mujer e hijos y su hermano Alonso Hurtado, como criado, a Chile.",
+   "normalized": {
+    "value": 648,
+    "unit": "entries per year",
+    "formula": "5,182 / 8 years"
+   }
+  },
+  {
+   "metric": "licence entries in the Seville passenger registers",
+   "group": "european",
+   "year": 1599,
+   "value": 5688,
+   "unit": "register entries, 1586-1599",
+   "scope": "spanish_america",
+   "note": "Entries, not people. Legal departures only. The last man listed was going back to Charcas, \"where he came from\": the register also catches people returning to America.",
+   "source_ids": [
+    "catVII"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5.688. FRANCISCO MARTINEZ DE CASTAÑEDA, con su mujer doña Ana de Peralta, a Charcas de donde vino.—10 septiembre",
+   "normalized": {
+    "value": 406,
+    "unit": "entries per year",
+    "formula": "5,688 / 14 years"
+   }
+  },
+  {
+   "metric": "Spanish households in America",
+   "group": "european",
+   "year": 1574,
+   "value": 32000,
+   "unit": "vecino households",
+   "scope": "spanish_america",
+   "note": "The source writes the number in words (\"treinta y dos mil casas\"). It is a stock of settlers, not arrivals, in two hundred Spanish towns, mines and ranches on conquered Native land.",
+   "source_ids": [
+    "velasco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "había doscientos pueblos «le españoles, ciudades y villas, con algu- s asientos de minas en forma de pueblos, y en ellos, y en las estancias de ganados y otras granjeriías, cerca de treinta y dos mil casas de vecinos españoles"
+  },
+  {
+   "metric": "Spanish migrants to America, whole period, new estimate",
+   "group": "european",
+   "year": 1830,
+   "value": 250000,
+   "unit": "people, 1492-1830, \"more than\"",
+   "scope": "spanish_america",
+   "note": "A 2020s reworking of ship records that takes slave ships and mercury ships out of older counts. Far below older estimates; see disputes.",
+   "source_ids": [
+    "arroyo"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "German passengers landed at Philadelphia",
+   "group": "european",
+   "year": 1727,
+   "value": 1240,
+   "unit": "people",
+   "scope": "pennsylvania",
+   "note": "Five ships, the first year of the oath lists.",
+   "source_ids": [
+    "strass"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1727, Sep. 18, William & Sarah 109 51 400 2. 1727, Sep. 27, James Goodwill 54 50 200 3- 1727, Sep. 30, Molly 72 61 300 4- 1727, Oct. 2, Adventure 55 31 140 5. 1727, Oct. 16, Friendship 52 38 200",
+   "normalized": {
+    "value": 1240,
+    "unit": "people per year",
+    "formula": "one year"
+   },
+   "derived": true,
+   "formula": "400 + 200 + 300 + 140 + 200 (Totals column, Appendix II)"
+  },
+  {
+   "metric": "German passengers landed at Philadelphia",
+   "group": "european",
+   "year": 1738,
+   "value": 3115,
+   "unit": "people",
+   "scope": "pennsylvania",
+   "note": "Sixteen ships.",
+   "source_ids": [
+    "diff"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the year 1738 sixteen immigrant ships reached port, bringing from 15 to 349 each, or a total of 3,115.",
+   "normalized": {
+    "value": 3115,
+    "unit": "people per year",
+    "formula": "one year"
+   }
+  },
+  {
+   "metric": "German passengers landed at Philadelphia",
+   "group": "european",
+   "year": 1749,
+   "value": 6787,
+   "unit": "people",
+   "scope": "pennsylvania",
+   "note": "Twenty-two ships: the peak year. Counted from the ship lists. It corrects the 7,049 and 12,000 in the Pennsylvania dossier.",
+   "source_ids": [
+    "strass"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the average number was 308, and that the total number of passengers on all the twenty-two ships was only 6,787, which is a little more than half of what Proud claimed it to have been.",
+   "normalized": {
+    "value": 6787,
+    "unit": "people per year",
+    "formula": "one year"
+   }
+  },
+  {
+   "metric": "German passengers landed at Philadelphia",
+   "group": "european",
+   "year": 1750,
+   "value": 3984,
+   "unit": "people, at least",
+   "scope": "pennsylvania",
+   "note": "Fourteen ships with totals; a fifteenth, the Sally with 25 signers, has none. A newspaper of the time says 4,317 registered. Mittelberger was one of the 486 on the Osgood (that he sailed on this ship is from memory).",
+   "source_ids": [
+    "strass"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1750, Aug. II, Patience 123 266 147- 1750, Aug. 13, Bennet 94 260 148. 1750, Aug. 13, Edinburgh 151 314",
+   "normalized": {
+    "value": 3984,
+    "unit": "people per year",
+    "formula": "one year"
+   },
+   "derived": true,
+   "formula": "266+260+314+500+279+142+271+147+339+270+210+486+300+200 (Totals column, Appendix II)"
+  },
+  {
+   "metric": "German passengers landed at Philadelphia",
+   "group": "european",
+   "year": 1751,
+   "value": 4126,
+   "unit": "people",
+   "scope": "pennsylvania",
+   "note": "Sixteen ships, all with totals.",
+   "source_ids": [
+    "strass"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1751, Aug. 25, Anderson 97 236 162. 1751, Sep. 5, Elizabeth 90 130 163. 1751, Sep. 5> Shirley 118 288 164. 1751, Sep. 9, Patience no 255 165. 1751, Sep. 14, St. Andrew 97 230",
+   "normalized": {
+    "value": 4126,
+    "unit": "people per year",
+    "formula": "one year"
+   },
+   "derived": true,
+   "formula": "236+130+288+255+230+260+345+200+200+239+154+300+412+251+220+406 (Totals column, Appendix II)"
+  },
+  {
+   "metric": "German passengers landed at Philadelphia",
+   "group": "european",
+   "year": 1752,
+   "value": 5325,
+   "unit": "people, estimated",
+   "scope": "pennsylvania",
+   "note": "Nineteen ships; the lists give only the men who signed. Multiplied by the editors' own ratio of passengers to signers.",
+   "source_ids": [
+    "strass"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1752, Sep. 15, Two Brothers lOI 178. 1752, Sep. 19, Edinburgh 104 179. 1752, Sep. 22, Brothers 82 180. 1752, Sep. 22, Halifax 147",
+   "normalized": {
+    "value": 5325,
+    "unit": "people per year",
+    "formula": "one year"
+   },
+   "derived": true,
+   "formula": "2,130 signers x 2.5"
+  },
+  {
+   "metric": "German passengers landed at Philadelphia",
+   "group": "european",
+   "year": 1764,
+   "value": 2318,
+   "unit": "people",
+   "scope": "pennsylvania",
+   "note": "Eleven ships, after the war had almost stopped the traffic for eight years. Children counted as half freights make the half person in one ship.",
+   "source_ids": [
+    "strass"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1764, Aug. 8, Chance 93 208 243- 1764. Sep. 19, Polly 59 184 244. 1764, Sep. 20, Sarah 102 230 245.",
+   "normalized": {
+    "value": 2318,
+    "unit": "people per year",
+    "formula": "one year"
+   },
+   "derived": true,
+   "formula": "208+184+230+250+94+224+500+247+131+203+47.5 (Totals column, Appendix II), rounded down"
+  },
+  {
+   "metric": "German passengers landed at Philadelphia, six peak years",
+   "group": "european",
+   "year": 1754,
+   "value": 29000,
+   "unit": "people, 1749-1754, estimated",
+   "scope": "pennsylvania",
+   "note": "Nearly half of all the Germans who landed in 48 years came in these six. My calculation from the scanned table; one ship of 110 could not be read.",
+   "source_ids": [
+    "strass"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The number on these ships was 36,129. The total number of signers on these 178 ships was 14,423.",
+   "normalized": {
+    "value": 4833,
+    "unit": "people per year",
+    "formula": "29,000 / 6 years"
+   },
+   "derived": true,
+   "formula": "printed totals where given (about 16,500) + 2.5 x signers on ships without totals (about 5,030), rounded"
+  },
+  {
+   "metric": "German passengers landed at Philadelphia, all years",
+   "group": "european",
+   "year": 1775,
+   "value": 65040,
+   "unit": "people, 1727-1775, estimated",
+   "scope": "pennsylvania",
+   "note": "324 ships. The editors know the passengers on 178 of them (36,129) and scale up the rest from the men who signed.",
+   "source_ids": [
+    "strass"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On the basis of these figures the total number of passengers was approximately 65,040. This proves con- clusively that all previous estimates have been far from the correct figures. A total of 324 ships Is listed in this volume",
+   "normalized": {
+    "value": 1327,
+    "unit": "people per year",
+    "formula": "65,040 / 49 years"
+   }
+  },
+  {
+   "metric": "people shipped from Ulster to America",
+   "group": "european",
+   "year": 1728,
+   "value": 4200,
+   "unit": "people, 1725-1728, \"above\"",
+   "scope": "ireland",
+   "note": "Archbishop Boulter to the Duke of Newcastle, 23 November 1728. \"West Indies\" here means all the American colonies; most went to the mainland (that reading is from memory).",
+   "source_ids": [
+    "boulter"
+   ],
+   "verification": "read_in_source",
+   "evidence": "it is certain tliat above 4200 men, women, and children have been (hipped off from hence for the IVefi Indies with- in three years, and ot thefe above 3100 this lafl: fummer.",
+   "normalized": {
+    "value": 1400,
+    "unit": "people per year",
+    "formula": "4,200 / 3 years"
+   }
+  },
+  {
+   "metric": "people leaving the northern Irish ports for America",
+   "group": "european",
+   "year": 1771,
+   "value": 8900,
+   "unit": "people",
+   "scope": "ireland",
+   "note": "Port returns printed in 1784 and copied by Newenham. The figures are probably estimates from ship tonnage, so they run high (that caution is from memory).",
+   "source_ids": [
+    "newenham"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the year 1784 there appeared an accurate PES of the numbers who emigrated to America in the years 17715 1772, 1773.",
+   "normalized": {
+    "value": 8900,
+    "unit": "people per year",
+    "formula": "one year"
+   },
+   "derived": true,
+   "formula": "1,750+2,800+3,650+450+250 (port by port; the three years add up to the printed total of 28,600)"
+  },
+  {
+   "metric": "people leaving the northern Irish ports for America",
+   "group": "european",
+   "year": 1772,
+   "value": 8400,
+   "unit": "people",
+   "scope": "ireland",
+   "note": "Port returns printed in 1784 and copied by Newenham. The figures are probably estimates from ship tonnage, so they run high (that caution is from memory).",
+   "source_ids": [
+    "newenham"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the year 1772 Belfast's i:/ 0.2 s0°'s 10)s6 san tes ++ 2,650 Newry csc ue oad Oirpiatils «ie «-+ 1,600",
+   "normalized": {
+    "value": 8400,
+    "unit": "people per year",
+    "formula": "one year"
+   },
+   "derived": true,
+   "formula": "2,650+1,600+2,600+1,300+250 (port by port; the three years add up to the printed total of 28,600)"
+  },
+  {
+   "metric": "people leaving the northern Irish ports for America",
+   "group": "european",
+   "year": 1773,
+   "value": 11300,
+   "unit": "people",
+   "scope": "ireland",
+   "note": "Port returns printed in 1784 and copied by Newenham. The figures are probably estimates from ship tonnage, so they run high (that caution is from memory).",
+   "source_ids": [
+    "newenham"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total 28,600. Annual average 9,533.",
+   "normalized": {
+    "value": 11300,
+    "unit": "people per year",
+    "formula": "one year"
+   },
+   "derived": true,
+   "formula": "3,400+2,550+4,050+1,300 (port by port; the three years add up to the printed total of 28,600)"
+  },
+  {
+   "metric": "people sent by the Virginia Company",
+   "group": "european",
+   "year": 1623,
+   "value": 4000,
+   "unit": "people, 1619-1623, \"above\"",
+   "scope": "virginia",
+   "note": "A hostile petition blamed the Company for sending multitudes to die. Most of them were dead within a few years (see the Virginia dossier).",
+   "source_ids": [
+    "vaco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "sending so few Cattle within theis 4 yeares there not being 200 in all sent for aboue 4000 Persons w^i in that tyme haue beene transported thither",
+   "normalized": {
+    "value": 1000,
+    "unit": "people per year",
+    "formula": "4,000 / 4 years"
+   }
+  },
+  {
+   "metric": "English settlers ever brought to North America, contemporary guess",
+   "group": "european",
+   "year": 1751,
+   "value": 80000,
+   "unit": "people, \"scarce\"",
+   "scope": "british_north_america",
+   "note": "Franklin's guess, set against a million English colonists alive. It leaves out Germans, Irish and Africans and is far too low by modern reckoning.",
+   "source_ids": [
+    "franklin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Thus there are suppos'd to be now upwards of One Million English Souls in North America, (tho' 'tis thought scarce 80,000 have been brought over sea)"
+  },
+  {
+   "metric": "white population of Barbados",
+   "group": "european",
+   "year": 1650,
+   "value": 30000,
+   "unit": "people, \"over\"",
+   "scope": "barbados",
+   "note": "Harlow writes the figure in words. A stock of settlers, built up largely by servant shipping since 1627. He gives 18,000 to 20,000 for 1645.",
+   "source_ids": [
+    "harlow"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the white population there in 1645 was between eighteen and twenty thousand,° and that five years later it had risen to over thirty thousand"
+  },
+  {
+   "metric": "convicts landed in the thirteen colonies",
+   "group": "european",
+   "year": 1775,
+   "value": 52200,
+   "unit": "people, 1700-1775",
+   "scope": "british_north_america",
+   "note": "Estimate by Aaron Fogleman. Almost all British and Irish.",
+   "source_ids": [
+    "evirginia"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 687,
+    "unit": "people per year",
+    "formula": "52,200 / 76 years"
+   }
+  },
+  {
+   "metric": "indentured servants landed in the thirteen colonies",
+   "group": "european",
+   "year": 1775,
+   "value": 103600,
+   "unit": "people, 1700-1775",
+   "scope": "british_north_america",
+   "note": "Same estimate. With the convicts, about half of European arrivals came bound to work for someone else (the share rests on a European total by Fogleman of about 307,000, from memory).",
+   "source_ids": [
+    "evirginia"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 1363,
+    "unit": "people per year",
+    "formula": "103,600 / 76 years"
+   }
+  },
+  {
+   "metric": "enslaved Africans landed in the thirteen colonies",
+   "group": "african_enslaved",
+   "year": 1775,
+   "value": 278400,
+   "unit": "people, 1700-1775",
+   "scope": "british_north_america",
+   "note": "Same estimate, for comparison: more than the servants and convicts together.",
+   "source_ids": [
+    "evirginia"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 3663,
+    "unit": "people per year",
+    "formula": "278,400 / 76 years"
+   }
+  },
+  {
+   "metric": "Europeans landed in the thirteen colonies by decade",
+   "group": "european",
+   "year": 1749,
+   "value": 51500,
+   "unit": "people, 1740-1749",
+   "scope": "british_north_america",
+   "note": "Fogleman's 1992 estimates as quoted in a history blog. The original table was not opened.",
+   "source_ids": [
+    "b1775"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 5150,
+    "unit": "people per year",
+    "formula": "51,500 / 10 years"
+   }
+  },
+  {
+   "metric": "Europeans landed in the thirteen colonies by decade",
+   "group": "european",
+   "year": 1759,
+   "value": 70900,
+   "unit": "people, 1750-1759",
+   "scope": "british_north_america",
+   "note": "Fogleman's 1992 estimates as quoted in a history blog. The original table was not opened.",
+   "source_ids": [
+    "b1775"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 7090,
+    "unit": "people per year",
+    "formula": "70,900 / 10 years"
+   }
+  },
+  {
+   "metric": "Europeans landed in the thirteen colonies by decade",
+   "group": "european",
+   "year": 1769,
+   "value": 75500,
+   "unit": "people, 1760-1769",
+   "scope": "british_north_america",
+   "note": "Fogleman's 1992 estimates as quoted in a history blog. The original table was not opened.",
+   "source_ids": [
+    "b1775"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 7550,
+    "unit": "people per year",
+    "formula": "75,500 / 10 years"
+   }
+  },
+  {
+   "metric": "Europeans landed in the thirteen colonies by decade",
+   "group": "european",
+   "year": 1775,
+   "value": 49700,
+   "unit": "people, 1770-1775",
+   "scope": "british_north_america",
+   "note": "Fogleman's 1992 estimates as quoted in a history blog. The original table was not opened.",
+   "source_ids": [
+    "b1775"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 8283,
+    "unit": "people per year",
+    "formula": "49,700 / 6 years"
+   }
+  },
+  {
+   "metric": "settlers shipped by the crown to Canada, landed at Quebec",
+   "group": "european",
+   "year": 1663,
+   "value": 159,
+   "unit": "people landed of about 300 embarked at La Rochelle",
+   "scope": "canada_new_france",
+   "note": "Seventy-five were bound for Placentia in Newfoundland and sixty died on the crossing. The scan writes the 159 in words.",
+   "source_ids": [
+    "salone"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On avait embarqué à la Rochelle, sui deux vaisseaux, environ trois cents hommes. Soixante-quinz< étaient destinés à Plaisance"
+  },
+  {
+   "metric": "settlers paid for by the crown and landed in Canada",
+   "group": "european",
+   "year": 1668,
+   "value": 978,
+   "unit": "people landed, three shipments of 1665, 1667 and 1668",
+   "scope": "canada_new_france",
+   "note": "The king had paid for 1,100. The intendant Talon counted heads on the quay and found the company short. The source writes both numbers in words.",
+   "source_ids": [
+    "salone"
+   ],
+   "verification": "read_in_source",
+   "evidence": "pour les années 1665, 1667, 1668, le roi a payé à la compagnie le passage de onze cents immigrants (quatre cents, cinq cents, deux cents). Talon n'en trouve, au débarque- ment, que neuf cent soixante-dix-huit"
+  },
+  {
+   "metric": "new colonists for Canada, years of peace",
+   "group": "european",
+   "year": 1744,
+   "low": 4000,
+   "high": 5000,
+   "unit": "people, 1713-1744, at most",
+   "scope": "canada_new_france",
+   "note": "Includes about a thousand prisoners and rather more soldiers. The source writes the numbers in words and calls the result \"miserable\".",
+   "source_ids": [
+    "salone"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cela fait peut-être, cela fait au maximum de quatre à cinq mille nouveaux chefs de famille. En trente années, trente années de paix profonde, le résultat est misérable.",
+   "normalized": {
+    "value": 145,
+    "unit": "people per year",
+    "formula": "4,500 / 31 years"
+   }
+  },
+  {
+   "metric": "French people who went to Canada, whole period",
+   "group": "european",
+   "year": 1760,
+   "value": 30000,
+   "unit": "people, 1608-1760, \"at least\"",
+   "scope": "canada_new_france",
+   "note": "Gross arrivals. The old figure was about 10,000, because it counted only those who stayed. The gap is the return traffic.",
+   "source_ids": [
+    "boleda"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 196,
+    "unit": "people per year",
+    "formula": "30,000 / 153 years"
+   }
+  },
+  {
+   "metric": "servants sent from Honfleur to the French Caribbean",
+   "group": "european",
+   "year": 1639,
+   "value": 600,
+   "unit": "people, January 1637 to June 1639, \"more than\"",
+   "scope": "french_caribbean",
+   "note": "One Norman port only. Elsewhere the same book says more than 500.",
+   "source_ids": [
+    "mims"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From the port of Honfleur alone more than 600 indentured servants went out to the West Indies between January, 1637, and June, 1639.",
+   "normalized": {
+    "value": 240,
+    "unit": "people per year",
+    "formula": "600 / 2.5 years"
+   }
+  },
+  {
+   "metric": "servant contracts signed at La Rochelle for the Antilles",
+   "group": "european",
+   "year": 1715,
+   "value": 1430,
+   "unit": "contracts, 1683-1715",
+   "scope": "french_caribbean",
+   "note": "In the same registers only 159 signed for Canada and 24 for Guiana. The Caribbean, not Canada, was where French workers went.",
+   "source_ids": [
+    "debien"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 43,
+    "unit": "contracts per year",
+    "formula": "1,430 / 33 years"
+   }
+  },
+  {
+   "metric": "Europeans crossing to the Americas, low estimate",
+   "group": "european",
+   "year": 1800,
+   "value": 1500000,
+   "unit": "people, 1500-1800, about",
+   "scope": "n/a",
+   "note": "Altman and Horn, 1991. Set it against the 2.6 million to 1820 in the other table; see disputes.",
+   "source_ids": [
+    "altman"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 4983,
+    "unit": "people per year",
+    "formula": "1,500,000 / 301 years"
+   }
+  },
+  {
+   "metric": "people named in the British Register of Emigrants",
+   "group": "european",
+   "year": 1776,
+   "value": 9868,
+   "unit": "people, December 1773 to March 1776",
+   "scope": "british_north_america",
+   "note": "The only official British count of emigrants, taken because landlords feared losing tenants (the motive is from memory). Bailyn puts the true number at 10,000 to 15,300.",
+   "source_ids": [
+    "bailyn"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "Europeans leaving for the Americas, all nations",
+   "group": "european",
+   "year": 1640,
+   "value": 446000,
+   "unit": "people, 1492-1640",
+   "scope": "n/a",
+   "note": "By nation: Portugal 200,000, Spain 190,000, Great Britain 50,000, France 4,000, Netherlands 2,000.",
+   "source_ids": [
+    "wiki"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 2993,
+    "unit": "people per year",
+    "formula": "446,000 / 149 years"
+   }
+  },
+  {
+   "metric": "Europeans leaving for the Americas, all nations",
+   "group": "european",
+   "year": 1760,
+   "value": 1300000,
+   "unit": "people, 1640-1760, about",
+   "scope": "n/a",
+   "note": "Great Britain 592,000. The rows for other nations were cut off in the search result.",
+   "source_ids": [
+    "wiki",
+    "encyc"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 10744,
+    "unit": "people per year",
+    "formula": "1,300,000 / 121 years"
+   }
+  },
+  {
+   "metric": "Europeans leaving for the Americas, all nations",
+   "group": "european",
+   "year": 1820,
+   "value": 871000,
+   "unit": "people, 1760-1820",
+   "scope": "n/a",
+   "note": "Great Britain 615,000, Portugal 105,000, Spain 70,000, Germany 51,000, France 20,000, Netherlands 5,000. Runs past 1800.",
+   "source_ids": [
+    "wiki"
+   ],
+   "verification": "search_snippet",
+   "normalized": {
+    "value": 14279,
+    "unit": "people per year",
+    "formula": "871,000 / 61 years"
+   }
+  },
+  {
+   "metric": "enslaved Africans landed in the Americas, for comparison",
+   "group": "african_enslaved",
+   "year": 1650,
+   "value": 726066,
+   "unit": "people landed alive, 1501-1650",
+   "scope": "n/a",
+   "note": "Put beside the European totals. The periods do not match exactly. The full trade belongs to flow_slave_trade: do not add.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1626-1650: 252,866 people landed in all regions (region group: Totals).",
+   "normalized": {
+    "value": 4840,
+    "unit": "people per year",
+    "formula": "726,066 / 150 years"
+   },
+   "derived": true,
+   "formula": "sum of the six 25-year \"all regions\" totals minus landings in Africa and Europe"
+  },
+  {
+   "metric": "enslaved Africans landed in the Americas, for comparison",
+   "group": "african_enslaved",
+   "year": 1750,
+   "value": 3153341,
+   "unit": "people landed alive, 1651-1750",
+   "scope": "n/a",
+   "note": "Put beside the European totals. The periods do not match exactly. The full trade belongs to flow_slave_trade: do not add.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1726-1750: 1,244,308 people landed in all regions (region group: Totals).",
+   "normalized": {
+    "value": 31533,
+    "unit": "people per year",
+    "formula": "3,153,341 / 100 years"
+   },
+   "derived": true,
+   "formula": "sum of the four 25-year \"all regions\" totals minus landings in Africa and Europe"
+  },
+  {
+   "metric": "enslaved Africans landed in the Americas, for comparison",
+   "group": "african_enslaved",
+   "year": 1800,
+   "value": 3438108,
+   "unit": "people landed alive, 1751-1800",
+   "scope": "n/a",
+   "note": "Put beside the European totals. The periods do not match exactly. The full trade belongs to flow_slave_trade: do not add.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1776-1800: 1,796,650 people landed in all regions (region group: Totals).",
+   "normalized": {
+    "value": 68762,
+    "unit": "people per year",
+    "formula": "3,438,108 / 50 years"
+   },
+   "derived": true,
+   "formula": "sum of the two 25-year \"all regions\" totals minus landings in Africa and Europe"
+  },
+  {
+   "metric": "price of a passage, Rotterdam to Philadelphia",
+   "group": "european",
+   "year": 1750,
+   "value": 10,
+   "unit": "pounds per adult (60 florins)",
+   "scope": "pennsylvania",
+   "note": "Children of five to ten paid half and those under five went free. The scan prints ten as \"lo\".",
+   "source_ids": [
+    "mittel"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A person over lo years pays for the passage from Rotterdam to Philadelphia lo pounds, or 60 florins. Children from 5 to 10 years pay half price, 5 pounds or 30 florins. All children under 5 years are free."
+  },
+  {
+   "metric": "money taken in Philadelphia for one German migrant",
+   "group": "european",
+   "year": 1750,
+   "low": 60,
+   "high": 80,
+   "unit": "florins per person",
+   "scope": "pennsylvania",
+   "note": "What the shipping merchants received. The recruiter (\"newlander\") got about 3 florins a head.",
+   "source_ids": [
+    "mittel"
+   ],
+   "verification": "read_in_source",
+   "evidence": "They receive there from their merchants for every person of lo years and over, 3 florins or a ducat; whereas the merchants get in Phil- adelphia 60, 70 or 80 florins for such a person"
+  },
+  {
+   "metric": "price of an adult servant",
+   "group": "european",
+   "year": 1755,
+   "low": 15,
+   "high": 20,
+   "unit": "pounds",
+   "scope": "maryland",
+   "note": "The Pennsylvania dossier has 14 Pennsylvania pounds for four years in 1748.",
+   "source_ids": [
+    "mccormac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the average price for adults seems to have been about £15 to £2o.8 Governor Sharpe in a letter to Baltimore in 1755 states that convicts were regularly sold by the contractors at £8 to £20 each."
+  },
+  {
+   "metric": "price of a convict",
+   "group": "european",
+   "year": 1755,
+   "low": 8,
+   "high": 20,
+   "unit": "pounds",
+   "scope": "maryland",
+   "note": "Eddis says planters preferred convicts because they served seven years against five for a servant. They still sold for no more.",
+   "source_ids": [
+    "mccormac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Governor Sharpe in a letter to Baltimore in 1755 states that convicts were regularly sold by the contractors at £8 to £20 each."
+  },
+  {
+   "metric": "recruiting agent's fee for one servant",
+   "group": "european",
+   "year": 1635,
+   "value": 18,
+   "unit": "shillings a head",
+   "scope": "england",
+   "note": "For the Puritan colony of Providence Island. The source writes \"eighteen\"; two years later it was as much as 22 shillings.",
+   "source_ids": [
+    "newton"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Eighteen shillings a head was received for servants bj the recruiting agents at this period, but a couple of years later as much as 22s."
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "indentured labour, English system",
+   "from": 1620,
+   "to": 1775,
+   "rank": 1,
+   "labour": "Young men above all, bound for about four to seven years; also women and children",
+   "destination": "Chesapeake, Barbados, Leeward Islands, Pennsylvania",
+   "text": "A servant signed away about five years of work for a passage. In Barbados they were \"the chattels of the planters who had bought them\". The contract could be sold on. Shippers and planters took the gain.",
+   "recalled_part": "In Virginia and Maryland the importer could also claim land, often fifty acres a head, for each person brought in. That land was taken from Native nations.",
+   "source_ids": [
+    "harlow"
+   ],
+   "verification": "read_in_source",
+   "evidence": "These unfortunates were shipped over as servants to a virtual slavery. During their term of service (usually about five years) they were the chattels of the planters who had bought them."
+  },
+  {
+   "commodity": "redemptioner labour, German system",
+   "from": 1720,
+   "to": 1775,
+   "rank": 2,
+   "labour": "Families from the Rhine lands who sailed on credit and were sold on arrival",
+   "destination": "Philadelphia, then farms and workshops inland",
+   "text": "Passengers who could not pay were sold from the ship to clear the debt. Adults served three to six years. Children of ten to fifteen served until twenty-one.",
+   "source_ids": [
+    "mittel"
+   ],
+   "verification": "read_in_source",
+   "evidence": "adult persons bind themselves in writing to serve 3, 4, 5 or 6 years for the amount due by them, according to their age and strength. But very young people, from 10 to 15 years, must serve till they are 2 1 years old."
+  },
+  {
+   "commodity": "convict labour",
+   "from": 1717,
+   "to": 1775,
+   "rank": 3,
+   "labour": "Men and women sentenced in British and Irish courts",
+   "destination": "Maryland and Virginia",
+   "text": "Contractors sold convicts for £8 to £20 each. The state rid itself of prisoners and a private trade made money from them.",
+   "source_ids": [
+    "mccormac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Governor Sharpe in a letter to Baltimore in 1755 states that convicts were regularly sold by the contractors at £8 to £20 each."
+  },
+  {
+   "commodity": "engagé labour, French system",
+   "from": 1635,
+   "to": 1715,
+   "rank": 4,
+   "labour": "Mostly young men from Normandy and the west coast, bound for three years (\"thirty-six months\")",
+   "destination": "Martinique, Guadeloupe, Saint-Domingue, Canada",
+   "text": "Planters paid captains 1,000 to 1,200 pounds of tobacco for a servant. A man might have seven or eight masters in three years.",
+   "recalled_part": "The nickname \"thirty-six months\".",
+   "source_ids": [
+    "mims"
+   ],
+   "verification": "read_in_source",
+   "evidence": "It was not unusual for a servant to have seven or eight masters during the three years.* This form of contract proved so profitable to planters that they were willing to pay to ship captains 1000 to 1200 pounds of tobacco for servants."
+  },
+  {
+   "commodity": "licensed passage, Spanish system",
+   "from": 1501,
+   "to": 1790,
+   "rank": 5,
+   "labour": "Settlers, officials, friars and merchants with their servants; no large trade in bound Spaniards",
+   "destination": "New Spain, Peru, Tierra Firme, New Granada",
+   "text": "The House of Trade in Seville registered every legal passenger. The heavy work in the colonies fell on Native people and enslaved Africans, so Spain did not need to ship a white labour force.",
+   "recalled_part": "The second and third points are general knowledge, not in the quoted line.",
+   "source_ids": [
+    "haring1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There was no rule of the India House more ancient or longer maintained than that subjecting to government registry all car- goes and passengers crossing the Atlantic between Spain and America."
+  },
+  {
+   "commodity": "gold-rush migration, Brazil",
+   "from": 1695,
+   "to": 1760,
+   "rank": 6,
+   "labour": "Portuguese and foreigners looking for gold; the digging was done mainly by enslaved Africans and Native people",
+   "destination": "Minas Gerais",
+   "text": "Every fleet brought Portuguese and foreigners on their way to the mines. From inside Brazil came white, brown and Black people, and many Indians used by the Paulistas.",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Cada anno vem nas frotas quantidade de Portuguezes , c de estrangeiros, para passarem ás minas. Das cidades, vil— las, recôncavos, e sertões do Brazil vão brancos, pardos, e prelos, e muitos índios de que os Paulistas se servem."
+  }
+ ],
+ "life": [
+  {
+   "aspect": "health",
+   "period": "1750",
+   "text": "People on the emigrant ships were packed \"like herrings\". Each had a berth about two feet wide and six feet long.",
+   "source_ids": [
+    "mittel"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the people are packed densely, like herrings so to say, In the large sea-vessels. One person re- ceives a place of scarcely 2 feet width and 6 feet len"
+  },
+  {
+   "aspect": "family",
+   "period": "1750",
+   "text": "Mittelberger watched 32 children die on his ship and go into the sea. He says children under seven rarely lived through the voyage.",
+   "source_ids": [
+    "mittel"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Children from i to 7 years rarely survive the voyage ; and many a time parents are com- pelled to see their children miserably suffer and die from hunger, thirst and sickness, and then to see them cast into the water. I witnessed such misery in no less than 32 children in our ship, all of whom were thrown into the sea."
+  },
+  {
+   "aspect": "family",
+   "period": "1750",
+   "text": "Parents sold their children to pay the fare, and families were often split between buyers. If a husband or wife died after the halfway point, the survivor worked off both fares.",
+   "recalled_part": "That families were often split.",
+   "source_ids": [
+    "mittel"
+   ],
+   "verification": "read_in_source",
+   "evidence": "When a husband or wife has died at sea, when the ship has made more than half of her trip, the survivor must pay or serve not only for himself or herself, but also for the deceased."
+  },
+  {
+   "aspect": "work",
+   "period": "1750",
+   "text": "The sale took place on board. Buyers came from as far as forty hours away to pick workers from the ship.",
+   "source_ids": [
+    "mittel"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Every day Englishmen, Dutchmen and High-German peo- ple come from the city of Philadelphia and other places, in part from a great distance, say 20, 30, or 40 hours away, and go on board the newly arrived ship that has brought and offers for sale passengers from Europe"
+  },
+  {
+   "aspect": "work",
+   "period": "1770",
+   "text": "A customs officer in Maryland said planters worked Europeans harder than enslaved people, because a dead slave was a loss of property for life and a servant was theirs for only a few years. He blamed a \"rigid planter\" and \"inflexible severity\". It is a white official's view: for enslaved people the term never ended.",
+   "recalled_part": "The last sentence is a comment, not Eddis.",
+   "source_ids": [
+    "eddis"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Ne- groes being a property for life, the death F 3 oi 7b LETTERS Let. vi, of flaves, in the prime of youth or ftrength, is a material lofs to the proprietor ^ they are, therefore, almoft in every inftance, un- der more comfortable circumftances than the miferable European, over whom the rigid planter exercifes an inflexible feve- rity."
+  },
+  {
+   "aspect": "food",
+   "period": "1573",
+   "text": "A settler in Zacatecas wrote home that thirty pounds of beef cost one real, and that it was \"very good\" country for poor people. He does not mention who worked the mines.",
+   "recalled_part": "The last sentence is a comment on the quoted passage, not a claim about the whole letter.",
+   "source_ids": [
+    "otte"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Esta tierra es muy buena, que valen treín- ta libras de vaca un real, y dieciseis de carnero un real, y ocho panes un real"
+  },
+  {
+   "aspect": "family",
+   "period": "1500-1700",
+   "text": "Spain wanted families. An unmarried woman could go only as the daughter or servant of a migrating family, and a husband needed royal leave to sail without his wife.",
+   "source_ids": [
+    "haring1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Unmarried women were absolutely forbidden to go to the colonies, unless they were the daughters or servants of migrating families. And no emigrant, even if a royal official, might sail without his wife, except by express dispensation from the Crown."
+  },
+  {
+   "aspect": "health",
+   "period": "1663",
+   "text": "About 300 people left La Rochelle in 1663, 75 of them for Placentia in Newfoundland. Of those who went on to Canada sixty died, and 159 reached Quebec, 35 of them young women.",
+   "source_ids": [
+    "salone"
+   ],
+   "verification": "read_in_source",
+   "evidence": "il en meurt soixante. Bref, n'en parvient que cent cinquante-neuf à Québec. De ce nombre étaient trente-cinq filles"
+  },
+  {
+   "aspect": "family",
+   "period": "1660-1672",
+   "text": "In Canada the intendant pushed men to marry. A volunteer who had served his three years and was still single a fortnight after the brides' ships came in lost his right to trade.",
+   "source_ids": [
+    "salone"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tout volontaire arrivé à l'expiration de ses trois années de service, et qui ne sera pas marié, quinze jours après l'arrivée des vaisseaux qui apportent les filles, sera privé de la traite"
+  },
+  {
+   "aspect": "law",
+   "period": "1750s",
+   "text": "A Scottish boy kidnapped and shipped to Philadelphia was sold for £16 and bound for seven years to a fellow Scot.",
+   "source_ids": [
+    "geiser"
+   ],
+   "verification": "read_in_source",
+   "evidence": "He sold us at sixteen pounds per head. I was sold for seven years, to one of my own countrymen, a North Briton"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "British state",
+    "convicts"
+   ],
+   "from": 1717,
+   "to": 1775,
+   "nature": "forced_labour",
+   "text": "Courts sent convicts across the Atlantic to be sold. From the Old Bailey in London alone there were at least 10,000.",
+   "source_ids": [
+    "butler"
+   ],
+   "verification": "read_in_source",
+   "evidence": "It would not be safe to reckon the total of involuntary emigrants sent forth from the Old Bailey alone as less than 10,000 between 1717 and 1775."
+  },
+  {
+   "parties": [
+    "Cromwell's government",
+    "Irish people"
+   ],
+   "from": 1651,
+   "to": 1656,
+   "nature": "forced_labour",
+   "text": "Agents seized women, orphans and poor people in Ireland and shipped them to Barbados and the mainland colonies.",
+   "source_ids": [
+    "prender"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they had agents actively employed through Ireland, seizing women, orphans, and the destitute, to be transported to Barbadoes and the English Plantations in America."
+  },
+  {
+   "parties": [
+    "English government",
+    "Scottish and Irish prisoners of war"
+   ],
+   "from": 1648,
+   "to": 1660,
+   "nature": "forced_labour",
+   "text": "Prisoners from the wars in Scotland and Ireland were shipped to Barbados in such numbers that the island struggled to control them.",
+   "source_ids": [
+    "harlow"
+   ],
+   "verification": "read_in_source",
+   "evidence": "were transported to Bar- bados in such great numbers that the island authorities found it difficult to control them"
+  },
+  {
+   "parties": [
+    "ship captains",
+    "French children and youths"
+   ],
+   "from": 1640,
+   "to": 1660,
+   "nature": "forced_labour",
+   "text": "Captains tricked children on board and sold them in the islands. In one case 200 young men were hidden for three months at Saint-Servan, then sold in Barbados.",
+   "source_ids": [
+    "mims"
+   ],
+   "verification": "read_in_source",
+   "evidence": "200 young Frenchmen, some of whom were of good family, had been kidnapped, concealed at St. Servan for three months and then taken to be sold at Barbadoes"
+  },
+  {
+   "parties": [
+    "Rotterdam merchants and their recruiters",
+    "German migrants"
+   ],
+   "from": 1720,
+   "to": 1775,
+   "nature": "trade",
+   "text": "Recruiters called newlanders, whom Mittelberger calls \"men-thieves\", talked people into leaving and were paid by the head.",
+   "source_ids": [
+    "mittel"
+   ],
+   "verification": "read_in_source",
+   "evidence": "These men-thieves inveigle people of every rank and profession"
+  },
+  {
+   "parties": [
+    "Barbados planters",
+    "European servants",
+    "enslaved Africans"
+   ],
+   "from": 1640,
+   "to": 1685,
+   "nature": "enslavement",
+   "text": "Planters replaced British servants with enslaved Africans. Harlow explains it by climate, a racial theory of his time. Cost, supply and lifelong ownership explain it better.",
+   "recalled_part": "The last sentence is the view of later historians, from memory.",
+   "source_ids": [
+    "harlow"
+   ],
+   "verification": "read_in_source",
+   "evidence": "was more efficient and less expensive than that of white servants. Consequently, the British labourer in these islands gave place to the negro."
+  },
+  {
+   "parties": [
+    "French crown",
+    "Saint-Domingue planters"
+   ],
+   "from": 1686,
+   "to": 1700,
+   "nature": "law",
+   "text": "The crown ordered planters to keep as many white servants as enslaved Black people, fearing revolt. It was never strictly enforced. A later rule asked for only one white servant for twenty enslaved people.",
+   "recalled_part": "The motive, fear of revolt.",
+   "evidence_more": "Mais jamais cette ordon- nance ne fut rigoureusement exécutée. / il fut enjoint aux habitants d'avoir un engagé pour 20 nègres, outre le commandeur (next page of the same book)",
+   "source_ids": [
+    "peytraud"
+   ],
+   "verification": "read_in_source",
+   "evidence": "le nombre des engagés devait être, à Saint- Domingue, égal à celui des nègres, sous peine de confisca-"
+  },
+  {
+   "parties": [
+    "Spanish crown",
+    "foreigners, Jews, Muslims and converts"
+   ],
+   "from": 1501,
+   "to": 1700,
+   "nature": "law",
+   "text": "Spain sifted migrants. The rules shut out foreigners and people judged religiously unsafe, though many bought pardons or slipped through.",
+   "recalled_part": "The named groups: Jews, Muslims and recent converts.",
+   "source_ids": [
+    "haring2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In contrast to England, which never made an effort to sift prospective colonists, Spanish emigration was put through a fine-meshed sieve to keep out undesirables."
+  },
+  {
+   "parties": [
+    "North African corsairs",
+    "returning New England family"
+   ],
+   "from": 1640,
+   "to": 1641,
+   "nature": "enslavement",
+   "text": "A family sailing home from New England was captured, taken to Algiers and sold.",
+   "source_ids": [
+    "winthrop"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the ship was taken by the Turks, and Austin and his wife and family were carried to Algiers, and sold there for slaves."
+  },
+  {
+   "parties": [
+    "European migrants",
+    "Native nations"
+   ],
+   "from": 1600,
+   "to": 1800,
+   "nature": "land_loss",
+   "text": "Nearly every migrant in this file was heading for land that Native nations held or had just been driven from. The German and Ulster arrivals after 1717 pushed settlement into Lenape, Shawnee and Cherokee country.",
+   "source_ids": [],
+   "verification": "recalled"
+  },
+  {
+   "parties": [
+    "Portuguese crown",
+    "people leaving for the mines"
+   ],
+   "from": 1709,
+   "to": 1744,
+   "nature": "flight",
+   "text": "The crown tried law after law to stop people leaving for Brazil. Varnhagen says no dam could hold these waves, who went \"with passports or without them\".",
+   "source_ids": [
+    "varnhagen"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Debalde tomava o governo providencias para impedir essas transmigrações?. Não ha diques que valham contra estas ondas de gente, que vão com passaportes ou sem elles"
+  }
+ ],
+ "mother_country": [
+  {
+   "from": 1501,
+   "to": 1700,
+   "text": "Spain: nobody could sail without a royal licence, issued in Seville after a check of birth, religion and marriage. People got round it by signing on as sailors or soldiers, which the law forbade.",
+   "recalled_part": "The details of the check.",
+   "source_ids": [
+    "haring1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Passengers were forbidden to sail in the guise of sailors or soldiers, though it sometimes happened that the admirals, for lack of soldiers, were permitted to enlist passengers in that service during the voyage."
+  },
+  {
+   "from": 1549,
+   "to": 1600,
+   "text": "Spain: in 1549 the emperor told the House of Trade in secret to find excuses for refusing every non-Spaniard.",
+   "recalled_part": "The year comes from the same page, not the quoted line.",
+   "source_ids": [
+    "haring1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "he secretly instructs the Casa to find excuses for granting no licenses to any but Spaniards"
+  },
+  {
+   "from": 1667,
+   "to": 1744,
+   "text": "Portugal: a small kingdom losing people to a large colony. The crown moved from encouraging migration to restricting it after gold was found.",
+   "source_ids": [
+    "varnhagen"
+   ],
+   "verification": "read_in_source",
+   "evidence": "chegou a ser tão prodigiosa que fez assustar à propria metropole, a qual tratou de difficultal-a e quasi prohibil-a, por meio de actos legisla- tivos"
+  },
+  {
+   "from": 1698,
+   "to": 1720,
+   "text": "France: when too few volunteered, the crown made every ship carry servants. The rule of 1698 was three for a ship of 60 tons, four up to 100 tons and six above that. Captains filled the quota with boys of ten to twelve, so a minimum age of eighteen was set.",
+   "source_ids": [
+    "peytraud"
+   ],
+   "verification": "read_in_source",
+   "evidence": "décide que le nombre des engagés devra êlre de 3 pour un bâtiment de 60 tonneaux, de 4 pour un de 60 à 100 tonneaux, de 6 pour ceux d’un tonnage supé- rieur."
+  },
+  {
+   "from": 1717,
+   "to": 1728,
+   "text": "Britain and Ireland: the state exported convicts but worried about losing Protestant tenants. In 1728 the Archbishop of Armagh blamed bad harvests and shipping agents. The people leaving blamed their landlords and \"oppressions\".",
+   "recalled_part": "That the oppressors were landlords; Boulter says \"their fellow subjects of one kind or another\".",
+   "source_ids": [
+    "boulter"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The people that go from hence make great com- plain-ts of the opprellions they fufier here, not from the government, but from their fellow fubjeds of one kind or another, as well as of the dearnefs of provifion"
+  },
+  {
+   "from": 1624,
+   "to": 1664,
+   "text": "Netherlands: the Dutch had work at home and few left. Migration to New Netherland stayed small, with hundreds a year only near the end, and almost half of those who came were not of Dutch descent.",
+   "recalled_part": "That work at home was the reason.",
+   "source_ids": [
+    "klooster",
+    "nysm"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "from": 1678,
+   "to": 1778,
+   "text": "Canary Islands: after 1678 the right to ship goods to America was tied to sending people, five families for each hundred tons. It came to be called the \"blood tribute\".",
+   "source_ids": [
+    "tributo"
+   ],
+   "verification": "search_snippet"
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "licensed emigrants",
+   "from_place": "spain",
+   "to_place": "spanish_america",
+   "from": 1509,
+   "to": 1599,
+   "value": 36568,
+   "unit": "register entries (not people)",
+   "text": "Legal departures through Seville. One entry can be a family or a party of friars, and years are missing, so the real number was higher.",
+   "derived": true,
+   "formula": "5,320 + 5,620 + 4,540 + 5,089 + 5,129 + 5,182 + 5,688 (last entry number of each volume)",
+   "source_ids": [
+    "catI",
+    "catII",
+    "catIII",
+    "catIV",
+    "catV",
+    "catVI",
+    "catVII"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5320.—Catalina Martín la Del- gada, viuda, mujer que fué de Barto- lomé Sánchez de Gandul, difunto, hija de Pedro González de Fuentes y de Isabel Sánchez, natural del Arahal. A Nueva España.—19 Diciembre."
+  },
+  {
+   "commodity": "Portuguese emigrants",
+   "from_place": "portugal",
+   "to_place": "brazil",
+   "from": 1492,
+   "to": 1640,
+   "value": 200000,
+   "unit": "people",
+   "text": "Modern estimate, and a weak one: Portugal has no run of passenger lists. The table counts all of the Americas; nearly all went to Brazil.",
+   "normalized": {
+    "value": 1342,
+    "unit": "people per year",
+    "formula": "200,000 / 149 years"
+   },
+   "source_ids": [
+    "wiki"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "commodity": "Azorean settlers",
+   "from_place": "atlantic_islands",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1748,
+   "to": 1756,
+   "value": 6000,
+   "unit": "people, about",
+   "text": "Couples and children shipped by the crown to Santa Catarina to hold the southern border.",
+   "normalized": {
+    "value": 667,
+    "unit": "people per year",
+    "formula": "6,000 / 9 years"
+   },
+   "source_ids": [
+    "azores"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "commodity": "English migrants",
+   "from_place": "england",
+   "to_place": "british_north_america",
+   "from": 1628,
+   "to": 1643,
+   "value": 21200,
+   "unit": "people, about",
+   "text": "The Puritan migration to New England in 298 ships. The same figure is in the Massachusetts dossier: do not add.",
+   "normalized": {
+    "value": 1325,
+    "unit": "people per year",
+    "formula": "21,200 / 16 years"
+   },
+   "source_ids": [
+    "johnson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Men, Women and Children palling over this wide Ocean, as near as at prefent can be gathered, is alfo fuppofed to be 21200. or thereabout"
+  },
+  {
+   "commodity": "indentured servants",
+   "from_place": "england",
+   "to_place": "virginia",
+   "from": 1664,
+   "to": 1671,
+   "value": 1500,
+   "unit": "people per year, about",
+   "text": "Governor Berkeley's figure, written in words. Already in the Virginia dossier: do not add.",
+   "normalized": {
+    "value": 1500,
+    "unit": "people per year",
+    "formula": "as given"
+   },
+   "source_ids": [
+    "hening2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Yearly, we suppose there comes in, of ser- vants, about fifteen hundred, of which, most are Eng- lish"
+  },
+  {
+   "commodity": "convicts",
+   "from_place": "england",
+   "to_place": "british_north_america",
+   "from": 1700,
+   "to": 1775,
+   "value": 52200,
+   "unit": "people",
+   "text": "From Britain and Ireland, most to Maryland and Virginia. Sold on arrival.",
+   "normalized": {
+    "value": 687,
+    "unit": "people per year",
+    "formula": "52,200 / 76 years"
+   },
+   "source_ids": [
+    "evirginia"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "commodity": "German-speaking migrants",
+   "from_place": "northern_europe",
+   "to_place": "pennsylvania",
+   "from": 1727,
+   "to": 1775,
+   "value": 65040,
+   "unit": "people, estimated",
+   "text": "From the Rhine lands and Switzerland through Rotterdam. Nearly half came in 1749-1754. The Pennsylvania dossier holds single years: do not add.",
+   "normalized": {
+    "value": 1327,
+    "unit": "people per year",
+    "formula": "65,040 / 49 years"
+   },
+   "source_ids": [
+    "strass"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On the basis of these figures the total number of passengers was approximately 65,040."
+  },
+  {
+   "commodity": "Palatine refugees",
+   "from_place": "northern_europe",
+   "to_place": "england",
+   "from": 1709,
+   "to": 1709,
+   "value": 13500,
+   "unit": "people, probable",
+   "text": "Refugees who reached London hoping for free land in America. The government sent some to Ireland and 2,814 toward New York; 446 of those were dead by October 1710 (same book, from a letter by Governor Hunter).",
+   "normalized": {
+    "value": 13500,
+    "unit": "people per year",
+    "formula": "one year"
+   },
+   "source_ids": [
+    "knittle"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Of the probable number of 13,500, who were able to reach England, 2., 2.5 7 Roman Catholics were sent back late in Sep- tember"
+  },
+  {
+   "commodity": "Ulster migrants",
+   "from_place": "ireland",
+   "to_place": "british_north_america",
+   "from": 1771,
+   "to": 1773,
+   "value": 28600,
+   "unit": "people",
+   "text": "Five northern ports, mostly to Pennsylvania, Delaware and the Carolinas (destinations from memory).",
+   "normalized": {
+    "value": 9533,
+    "unit": "people per year",
+    "formula": "28,600 / 3 years"
+   },
+   "source_ids": [
+    "newenham"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total 28,600. Annual average 9,533."
+  },
+  {
+   "commodity": "French migrants",
+   "from_place": "france",
+   "to_place": "canada_new_france",
+   "from": 1659,
+   "to": 1672,
+   "value": 4000,
+   "unit": "people",
+   "text": "Written in words in the source. The largest organised push France ever made for Canada, and Colbert stopped paying for it in 1672.",
+   "normalized": {
+    "value": 333,
+    "unit": "people per year",
+    "formula": "4,000 / 12 years, as the source counts"
+   },
+   "source_ids": [
+    "salone"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En douze ans (1), la Nouvelle-France a reçu quatre mille nouveaux habi- tants."
+  },
+  {
+   "commodity": "migrants, convicts and soldiers",
+   "from_place": "france",
+   "to_place": "louisiana_illinois",
+   "from": 1717,
+   "to": 1721,
+   "value": 7020,
+   "unit": "people",
+   "text": "Carried by the Company in 43 ships. About 2,000 died, deserted or went home within four years. The scan writes the number in words.",
+   "normalized": {
+    "value": 1959,
+    "unit": "people per year",
+    "formula": "7,020 / 3.58 years"
+   },
+   "source_ids": [
+    "gayarre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Seven thousand and twenty individuals had been trans- ported by the company in forty-three vessels specially employed for that purpose, from the 25th of October, 1717, to May, 1721. . But of this number about 2000 having died, deserted, or returned to France"
+  }
+ ],
+ "events": [
+  {
+   "year": 1501,
+   "title": "Spain requires a licence",
+   "text": "Ferdinand and Isabella forbid anyone to go to the Indies without royal permission.",
+   "source_ids": [
+    "haring1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "As early as 1501, Ferdinand and Isabella sent a letter throughout Spain, reversing their policy, and strictly enjoining any one from going to the Indies, either to the settlements or for discovery and exploration, without royal license."
+  },
+  {
+   "year": 1549,
+   "title": "Convicts help found Bahia",
+   "text": "Brazil's first governor lands with a thousand fighting men, four hundred of them convicts.",
+   "source_ids": [
+    "vicente"
+   ],
+   "verification": "read_in_source",
+   "evidence": "trazendo mais alguns homens casa¬ dos e mil de peleja, em que entravam quatrocentos degradados"
+  },
+  {
+   "year": 1640,
+   "title": "New England migration turns round",
+   "text": "News of revolution in England makes some settlers think of going home, and the inflow stops.",
+   "recalled_part": "That the inflow stopped.",
+   "source_ids": [
+    "winthrop"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the hope of a thorough reformation, etc., whereupon some among us began to think of returning back to England."
+  },
+  {
+   "year": 1672,
+   "title": "France stops paying for Canada",
+   "text": "Colbert writes that the king can spend nothing on Canada this year. About 4,000 people had been sent in twelve years.",
+   "source_ids": [
+    "salone"
+   ],
+   "verification": "read_in_source",
+   "evidence": "« Sa Majesté ne peut faire cette année aucune dépense pour le Canada. » Colbert à Talon, 4 juin 1672."
+  },
+  {
+   "year": 1709,
+   "title": "The Palatines reach London",
+   "text": "About 13,500 German refugees arrive in one summer. At the time people guessed anything from 2,000 to 32,000.",
+   "source_ids": [
+    "knittle"
+   ],
+   "verification": "read_in_source",
+   "evidence": "variously estimated from two thousand to thirty-two thousand,1 arrived in London be- tween May and November of 1709."
+  },
+  {
+   "year": 1717,
+   "title": "Britain makes transportation a system",
+   "text": "The Transportation Act pays contractors to ship convicts to America. It runs until the American war.",
+   "source_ids": [],
+   "verification": "recalled"
+  },
+  {
+   "year": 1720,
+   "title": "Portugal tries to close the door",
+   "text": "After earlier orders in 1709, 1711 and 1713, a law of 20 March 1720 again limits leaving for Brazil. It does not work.",
+   "source_ids": [
+    "varnhagen"
+   ],
+   "verification": "read_in_source",
+   "evidence": "decr. de 25 de novembro 1709; de fev. “e 18 de dezembro 1711; prov. 24 de março 1713 lei de 20 de março, e alvará de 18 de dezembro 1720, etc."
+  },
+  {
+   "year": 1728,
+   "title": "Hunger empties Ulster",
+   "text": "After three bad harvests more than 3,100 people sail in a single summer.",
+   "source_ids": [
+    "boulter"
+   ],
+   "verification": "read_in_source",
+   "evidence": "For we have had three bad har- vefts together there, which has made oatmeal, which is their great fubfiftance, much dearer than ordinary"
+  },
+  {
+   "year": 1749,
+   "title": "The German peak at Philadelphia",
+   "text": "Twenty-two ships land 6,787 people, about 308 to a ship. One carried 550.",
+   "source_ids": [
+    "strass"
+   ],
+   "verification": "read_in_source",
+   "evidence": "only twenty-two ships arrived at Phil- adelphia in 1749, that the largest number carried on any one ship was 550, but that the average number was 308"
+  },
+  {
+   "year": 1752,
+   "title": "A ship arrives almost empty of the living",
+   "text": "Mittelberger reports a ship that left with about 340 people and brought 21 to Philadelphia.",
+   "source_ids": [
+    "mittel"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Of about 340 souls this ship brought 21 persons to Philadelphia"
+  },
+  {
+   "year": 1764,
+   "title": "Disaster at Kourou",
+   "text": "France ships thousands of settlers to Guiana to replace lost Canada. When the survivors were counted there were 918. Malouet put the dead at fourteen thousand.",
+   "recalled_part": "The link to the loss of Canada and the exact year.",
+   "source_ids": [
+    "ternaux"
+   ],
+   "verification": "read_in_source",
+   "evidence": "n'y trouva-t-il plus que neuf cent dix-huit survivants : tout le reste avait succombé; et cepeudaut M. Malouet en fait monter le nombre à quatorze mille"
+  },
+  {
+   "year": 1775,
+   "title": "War stops the traffic",
+   "text": "The American Revolution cuts off servants, convicts and German ships. Britain later sends its convicts to Australia instead.",
+   "source_ids": [],
+   "verification": "recalled"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "adult persons bind themselves in writing to serve 3, 4, 5 or 6 years for the amount due by them, according to their age and strength. But very young people, from 10 to 15 years, must serve till they are 21 years old. Many parents must sell and trade away their children like so many head of cattle",
+   "author": "Gottlieb Mittelberger",
+   "work": "Journey to Pennsylvania (1756; English translation of 1898)",
+   "year": 1750,
+   "context": "A schoolmaster and organist from Württemberg who went out in 1750 and came home in 1754. He wrote to warn others off, so he chose the worst cases.",
+   "source_ids": [
+    "mittel"
+   ],
+   "verification": "read_in_source",
+   "evidence": "adult persons bind themselves in writing to serve 3, 4, 5 or 6 years for the amount due by them, according to their age and strength. But very young people, from 10 to 15 years, must serve till they are 2 1 years old. Many parents must sell and trade away their children like so many head of cattle"
+  },
+  {
+   "text": "se acogió al remedio a que otros muchos perdidos en aquella ciudad se acogen, que es el pasarse a las Indias, refugio y amparo de los desesperados de España, iglesia de los alzados, salvoconduto de los homicidas",
+   "translation": "He took the way out that many other ruined men in that city take, which is to go over to the Indies, refuge and shelter of the desperate of Spain, sanctuary of bankrupts, safe-conduct of murderers. (My translation.)",
+   "author": "Miguel de Cervantes",
+   "work": "El celoso extremeño",
+   "year": 1613,
+   "context": "The city is Seville. This is fiction and satire, but it shows what people there thought of those who left. Cervantes himself once asked for a post in the Indies and was refused (from memory).",
+   "source_ids": [
+    "cervantes"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se acogió al remedio a que otros muchos perdidos en aquella ciudad se acogen, que es el pasarse a las Indias, refugio y amparo de los desesperados de España, iglesia de los alzados, salvoconduto de los homicidas"
+  },
+  {
+   "text": "Esta tierra es muy buena, que valen treinta libras de vaca un real, y dieciseis de carnero un real, y ocho panes un real, que pluguiera Dios os hubiérades venido cuando yo a esta tierra, que es muy buena para gente pobre.",
+   "translation": "This land is very good: thirty pounds of beef cost one real, sixteen of mutton one real, and eight loaves one real. I wish to God you had come to this land when I did, for it is very good for poor people. (My translation.)",
+   "author": "Gonzalo García de la Hera",
+   "work": "Letter to Diego Pérez in El Pedroso, no. 233 in Otte, Cartas privadas de emigrantes a Indias",
+   "year": 1573,
+   "context": "Written from the silver town of Zacatecas on 12 March 1573. He says he has made more than six thousand pesos in four years. Letters like this pulled relatives across.",
+   "source_ids": [
+    "otte"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Esta tierra es muy buena, que valen treín- ta libras de vaca un real, y dieciseis de carnero un real, y ocho panes un real, que pluguiera Dios os hubiérades venido cuando yo a esta tierra, que es muy buena para gente pobre."
+  },
+  {
+   "text": "the rest either hire themselves to those of substance for their passage, or contract with the masters of ships for four years servitude when they come thither",
+   "author": "Hugh Boulter, Archbishop of Armagh",
+   "work": "Letter to the Duke of Newcastle, Dublin, 23 November 1728",
+   "year": 1728,
+   "context": "Boulter helped govern Ireland for the English crown and wanted Protestants to stay. He says perhaps one in ten could pay their own way. Misread letters in the scan are corrected here.",
+   "source_ids": [
+    "boulter"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the reft either hire themfelves to thofe of fubftance for their paf- fage, or contract v.ith the mailers of fliips for four years fervitude when they come thither"
+  },
+  {
+   "text": "Cada anno vem nas frotas quantidade de Portuguezes, e de estrangeiros, para passarem ás minas. Das cidades, villas, recôncavos, e sertões do Brazil vão brancos, pardos, e pretos, e muitos índios de que os Paulistas se servem.",
+   "translation": "Every year many Portuguese and foreigners come in the fleets to go on to the mines. From the cities, towns, coastlands and backlands of Brazil go white, brown and Black people, and many Indians whom the Paulistas use. (My translation.)",
+   "author": "André João Antonil",
+   "work": "Cultura e opulencia do Brasil",
+   "year": 1711,
+   "context": "An Italian Jesuit in Bahia. The crown suppressed the book, it is said for telling foreigners too much about the gold (from memory).",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Cada anno vem nas frotas quantidade de Portuguezes , c de estrangeiros, para passarem ás minas. Das cidades, vil— las, recôncavos, e sertões do Brazil vão brancos, pardos, e prelos, e muitos índios de que os Paulistas se servem."
+  },
+  {
+   "text": "Persons in a state of servitude are under four distinct denominations: negroes, who are the entire property of their respective owners: convicts, who are transported from the mother country for a limited term: indented servants, who are engaged for five years previous to their leaving England; and free-willers",
+   "author": "William Eddis",
+   "work": "Letters from America, letter 6, Annapolis, 20 September 1770",
+   "year": 1770,
+   "context": "A customs officer in Maryland. In one sentence he sets out the line that mattered most: for Africans it was for life and for their children too, for Europeans it had an end. Long s modernised.",
+   "source_ids": [
+    "eddis"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Perfons in a ftate of fervitude are under four diftinft denominations : negroes, who are the entire property of their refpeftive owners : convifts, who are tranfported from the mother country for a limited term : indented fervants, v/ho are engaged for five years previous to their leaving Eng- land i and free-willers"
+  }
+ ],
+ "sources": [
+  {
+   "id": "catI",
+   "citation": "Archivo General de Indias, Catálogo de Pasajeros a Indias, vol. I (1509-1534), printed calendar of the licence registers of the Casa de Contratación, Seville",
+   "type": "primary",
+   "ref": "ia:CatalogoDePasajerosAIndias_Volumen_I",
+   "url": "https://archive.org/details/CatalogoDePasajerosAIndias_Volumen_I"
+  },
+  {
+   "id": "catII",
+   "citation": "Archivo General de Indias, Catálogo de Pasajeros a Indias, vol. II (1535-1538), printed calendar of the licence registers of the Casa de Contratación, Seville",
+   "type": "primary",
+   "ref": "ia:CatalogoDePasajerosAIndias_Volumen_II",
+   "url": "https://archive.org/details/CatalogoDePasajerosAIndias_Volumen_II"
+  },
+  {
+   "id": "catIII",
+   "citation": "Archivo General de Indias, Catálogo de Pasajeros a Indias, vol. III (1539-1559), printed calendar of the licence registers of the Casa de Contratación, Seville",
+   "type": "primary",
+   "ref": "ia:CatalogoDePasajerosAIndias_Volumen_III",
+   "url": "https://archive.org/details/CatalogoDePasajerosAIndias_Volumen_III"
+  },
+  {
+   "id": "catIV",
+   "citation": "Archivo General de Indias, Catálogo de Pasajeros a Indias, vol. IV (1560-1566), printed calendar of the licence registers of the Casa de Contratación, Seville",
+   "type": "primary",
+   "ref": "ia:CatalogoDePasajerosAIndias_Volumen_IV",
+   "url": "https://archive.org/details/CatalogoDePasajerosAIndias_Volumen_IV"
+  },
+  {
+   "id": "catV",
+   "citation": "Archivo General de Indias, Catálogo de Pasajeros a Indias, vol. V (1567-1577), printed calendar of the licence registers of the Casa de Contratación, Seville",
+   "type": "primary",
+   "ref": "ia:CatalogoDePasajerosAIndias_Volumen_V_Tomo_II",
+   "url": "https://archive.org/details/CatalogoDePasajerosAIndias_Volumen_V_Tomo_II"
+  },
+  {
+   "id": "catVI",
+   "citation": "Archivo General de Indias, Catálogo de Pasajeros a Indias, vol. VI (1578-1585), printed calendar of the licence registers of the Casa de Contratación, Seville",
+   "type": "primary",
+   "ref": "ia:CatalogoDePasajerosAIndias_Volumen_VI",
+   "url": "https://archive.org/details/CatalogoDePasajerosAIndias_Volumen_VI"
+  },
+  {
+   "id": "catVII",
+   "citation": "Archivo General de Indias, Catálogo de Pasajeros a Indias, vol. VII (1586-1599), printed calendar of the licence registers of the Casa de Contratación, Seville",
+   "type": "primary",
+   "ref": "ia:CatalogoDePasajerosAIndias_Volumen_VII",
+   "url": "https://archive.org/details/CatalogoDePasajerosAIndias_Volumen_VII"
+  },
+  {
+   "id": "velasco",
+   "citation": "Juan López de Velasco, Geografía y descripción universal de las Indias (compiled 1571-1574; printed Madrid, 1894)",
+   "type": "primary",
+   "ref": "ia:geografia-y-descripcion-universal-de-las-indias-publicada-por-primera-vez-en-el-",
+   "url": "https://archive.org/details/geografia-y-descripcion-universal-de-las-indias-publicada-por-primera-vez-en-el-"
+  },
+  {
+   "id": "haring1",
+   "citation": "C. H. Haring, Trade and Navigation between Spain and the Indies in the Time of the Hapsburgs (1918)",
+   "type": "secondary",
+   "ref": "ia:tradenavigationb00haririch",
+   "url": "https://archive.org/details/tradenavigationb00haririch"
+  },
+  {
+   "id": "haring2",
+   "citation": "C. H. Haring, The Spanish Empire in America (1947; 1963 printing)",
+   "type": "secondary",
+   "ref": "ia:haring-c.-h.-the-spanish-empire-in-america-ocr-1947-1963",
+   "url": "https://archive.org/details/haring-c.-h.-the-spanish-empire-in-america-ocr-1947-1963"
+  },
+  {
+   "id": "otte",
+   "citation": "Enrique Otte, ed., Cartas privadas de emigrantes a Indias, 1540-1616 (1993 printing)",
+   "type": "primary",
+   "ref": "ia:otte-e.-cartas-privadas-de-emigrantes-a-indias-1540-1616-ocr-1993",
+   "url": "https://archive.org/details/otte-e.-cartas-privadas-de-emigrantes-a-indias-1540-1616-ocr-1993"
+  },
+  {
+   "id": "cervantes",
+   "citation": "Miguel de Cervantes, El celoso extremeño, in Novelas ejemplares (1613; later edition)",
+   "type": "primary",
+   "ref": "ia:cervantes-saavedra-novelas-ejemplares",
+   "url": "https://archive.org/details/cervantes-saavedra-novelas-ejemplares"
+  },
+  {
+   "id": "vicente",
+   "citation": "Frei Vicente do Salvador, Historia do Brasil, written 1627 (São Paulo, 1918)",
+   "type": "primary",
+   "ref": "ia:historia-do-brasil",
+   "url": "https://archive.org/details/historia-do-brasil"
+  },
+  {
+   "id": "antonil",
+   "citation": "André João Antonil, Cultura e opulencia do Brasil (1711; later printing)",
+   "type": "primary",
+   "ref": "ia:b29329358",
+   "url": "https://archive.org/details/b29329358"
+  },
+  {
+   "id": "varnhagen",
+   "citation": "Francisco Adolfo de Varnhagen, Historia geral do Brazil, vol. 2 (2nd ed., 1877)",
+   "type": "secondary",
+   "ref": "ia:varnhagen-historia-geral-do-brazil-t.-2-1877",
+   "url": "https://archive.org/details/varnhagen-historia-geral-do-brazil-t.-2-1877"
+  },
+  {
+   "id": "strass",
+   "citation": "Ralph B. Strassburger and William J. Hinke, Pennsylvania German Pioneers: Original Lists of Arrivals in the Port of Philadelphia, 1727-1808, vol. 1 (1934)",
+   "type": "primary",
+   "ref": "ia:pennsylvaniagerm42stra",
+   "url": "https://archive.org/details/pennsylvaniagerm42stra"
+  },
+  {
+   "id": "diff",
+   "citation": "Frank R. Diffenderffer, The German Immigration into Pennsylvania through the Port of Philadelphia, part 2, The Redemptioners (1900)",
+   "type": "secondary",
+   "ref": "ia:germanimmigratio00diffuoft",
+   "url": "https://archive.org/details/germanimmigratio00diffuoft"
+  },
+  {
+   "id": "mittel",
+   "citation": "Gottlieb Mittelberger's Journey to Pennsylvania in the Year 1750 and Return to Germany in the Year 1754 (1756; English translation, 1898)",
+   "type": "primary",
+   "ref": "ia:gottliebmittelbe00gott",
+   "url": "https://archive.org/details/gottliebmittelbe00gott"
+  },
+  {
+   "id": "knittle",
+   "citation": "Walter Allen Knittle, Early Eighteenth Century Palatine Emigration (1937)",
+   "type": "secondary",
+   "ref": "ia:earlyeighteenthc00knit",
+   "url": "https://archive.org/details/earlyeighteenthc00knit"
+  },
+  {
+   "id": "vaco",
+   "citation": "Susan M. Kingsbury, ed., The Records of the Virginia Company of London, vol. 4",
+   "type": "primary",
+   "ref": "ia:recordsofvirgini04virg",
+   "url": "https://archive.org/details/recordsofvirgini04virg"
+  },
+  {
+   "id": "johnson",
+   "citation": "Edward Johnson, Wonder-Working Providence of Sions Saviour in New England (1654), later edition",
+   "type": "primary",
+   "ref": "ia:wonderworkingpro00john",
+   "url": "https://archive.org/details/wonderworkingpro00john"
+  },
+  {
+   "id": "hening2",
+   "citation": "W. W. Hening, ed., The Statutes at Large, vol. 2 (1660-1682), with the 1671 answers of Governor Sir William Berkeley",
+   "type": "primary",
+   "ref": "ia:statutesatlargeb02virg",
+   "url": "https://archive.org/details/statutesatlargeb02virg"
+  },
+  {
+   "id": "winthrop",
+   "citation": "John Winthrop, Winthrop's Journal, 'History of New England', 1630-1649, vol. 2",
+   "type": "primary",
+   "ref": "ia:winthropsjournal0002unse",
+   "url": "https://archive.org/details/winthropsjournal0002unse"
+  },
+  {
+   "id": "harlow",
+   "citation": "Vincent T. Harlow, A History of Barbados, 1625-1685 (1926)",
+   "type": "secondary",
+   "ref": "ia:historyofbarbado0000unse",
+   "url": "https://archive.org/details/historyofbarbado0000unse"
+  },
+  {
+   "id": "prender",
+   "citation": "John P. Prendergast, The Cromwellian Settlement of Ireland (19th c.)",
+   "type": "secondary",
+   "ref": "ia:cromwelliansettl01pren",
+   "url": "https://archive.org/details/cromwelliansettl01pren"
+  },
+  {
+   "id": "newton",
+   "citation": "Arthur P. Newton, The Colonising Activities of the English Puritans (1914)",
+   "type": "secondary",
+   "ref": "ia:colonisingactiv00newtgoog",
+   "url": "https://archive.org/details/colonisingactiv00newtgoog"
+  },
+  {
+   "id": "boulter",
+   "citation": "Hugh Boulter, Letters Written by His Excellency Hugh Boulter, Lord Primate of All Ireland, vol. 1",
+   "type": "primary",
+   "ref": "ia:letterswrittenby00boul",
+   "url": "https://archive.org/details/letterswrittenby00boul"
+  },
+  {
+   "id": "newenham",
+   "citation": "Thomas Newenham, inquiry into the progress and magnitude of the population of Ireland (1805), with the Ulster port returns of 1771-1773",
+   "type": "primary",
+   "ref": "ia:10281128bsb",
+   "url": "https://archive.org/details/10281128bsb"
+  },
+  {
+   "id": "butler",
+   "citation": "James D. Butler, \"British Convicts Shipped to American Colonies\", American Historical Review 2 (1896)",
+   "type": "secondary",
+   "ref": "ia:jstor-1833611",
+   "url": "https://archive.org/details/jstor-1833611"
+  },
+  {
+   "id": "mccormac",
+   "citation": "Eugene I. McCormac, White Servitude in Maryland, 1634-1820 (1904)",
+   "type": "secondary",
+   "ref": "ia:whiteservitudei00cormgoog",
+   "url": "https://archive.org/details/whiteservitudei00cormgoog"
+  },
+  {
+   "id": "geiser",
+   "citation": "Karl F. Geiser, Redemptioners and Indentured Servants in the Colony and Commonwealth of Pennsylvania (1901)",
+   "type": "secondary",
+   "ref": "ia:redemptionersind01geis",
+   "url": "https://archive.org/details/redemptionersind01geis"
+  },
+  {
+   "id": "eddis",
+   "citation": "William Eddis, Letters from America, Historical and Descriptive; Comprising Occurrences from 1769 to 1777 (1792)",
+   "type": "primary",
+   "ref": "ia:lettersfromameri00eddi",
+   "url": "https://archive.org/details/lettersfromameri00eddi"
+  },
+  {
+   "id": "franklin",
+   "citation": "Benjamin Franklin, Observations concerning the Increase of Mankind, Peopling of Countries, &c. (written 1751; 1918 reprint)",
+   "type": "primary",
+   "ref": "ia:increasemankind00franrich",
+   "url": "https://archive.org/details/increasemankind00franrich"
+  },
+  {
+   "id": "mims",
+   "citation": "Stewart L. Mims, Colbert's West India Policy (1912)",
+   "type": "secondary",
+   "ref": "ia:colbertswestindi00mims",
+   "url": "https://archive.org/details/colbertswestindi00mims"
+  },
+  {
+   "id": "peytraud",
+   "citation": "Lucien Peytraud, L'esclavage aux Antilles françaises avant 1789 (1897)",
+   "type": "secondary",
+   "ref": "ia:BSG_8LSUP1866",
+   "url": "https://archive.org/details/BSG_8LSUP1866"
+  },
+  {
+   "id": "salone",
+   "citation": "Émile Salone, La colonisation de la Nouvelle-France (1906)",
+   "type": "secondary",
+   "ref": "ia:lacolonisationde00salouoft",
+   "url": "https://archive.org/details/lacolonisationde00salouoft"
+  },
+  {
+   "id": "gayarre",
+   "citation": "Charles Gayarré, History of Louisiana, vol. 1",
+   "type": "secondary",
+   "ref": "ia:cihm_45092",
+   "url": "https://archive.org/details/cihm_45092"
+  },
+  {
+   "id": "ternaux",
+   "citation": "Henri Ternaux-Compans, Notice historique sur la Guyane française (Paris, 1843)",
+   "type": "secondary",
+   "ref": "ia:bub_gb_Bh9hYhlxvogC",
+   "url": "https://archive.org/details/bub_gb_Bh9hYhlxvogC"
+  },
+  {
+   "id": "sv",
+   "citation": "SlaveVoyages, Estimates of the Trans-Atlantic Slave Trade",
+   "type": "dataset",
+   "ref": "local:slavevoyages_estimates",
+   "url": "https://www.slavevoyages.org/assessment/estimates"
+  },
+  {
+   "id": "wiki",
+   "citation": "\"European immigration to the Americas\", Wikipedia (table of emigrants by nation and period; seen only as search results, some rows cut off)",
+   "type": "secondary",
+   "url": "https://en.wikipedia.org/wiki/European_immigration_to_the_Americas"
+  },
+  {
+   "id": "encyc",
+   "citation": "\"European Migrations to American Colonies, 1492-1820\", Encyclopedia.com (seen as a search result)",
+   "type": "secondary",
+   "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/european-migrations-american-colonies-1492-1820"
+  },
+  {
+   "id": "altman",
+   "citation": "Ida Altman and James Horn, eds., To Make America: European Emigration in the Early Modern Period (1991) (publisher page, seen as a search result)",
+   "type": "secondary",
+   "url": "https://www.ucpress.edu/flyer/books/to-make-america/paper"
+  },
+  {
+   "id": "evirginia",
+   "citation": "\"Convict Labor during the Colonial Period\", Encyclopedia Virginia, using Aaron Fogleman's estimates (seen as a search result)",
+   "type": "secondary",
+   "url": "https://encyclopediavirginia.org/entries/convict-labor-during-the-colonial-period/"
+  },
+  {
+   "id": "b1775",
+   "citation": "\"The Issue of Immigration: Running the Numbers\", Boston 1775 blog, quoting A. S. Fogleman, Journal of Interdisciplinary History 22 (1992) (seen as a search result)",
+   "type": "secondary",
+   "url": "https://boston1775.blogspot.com/2016/09/the-issue-of-immigrationrunning-numbers.html"
+  },
+  {
+   "id": "arroyo",
+   "citation": "Leticia Arroyo Abad and José-Antonio Espín-Sánchez, \"The First Numbers of the Americas\" (working paper, seen as a search result)",
+   "type": "secondary",
+   "url": "https://files.ehs.org.uk/wp-content/uploads/2026/04/06083333/numbers.pdf"
+  },
+  {
+   "id": "boleda",
+   "citation": "Mario Boleda, article on French immigration to Canada 1608-1760, Cahiers québécois de démographie 13 (1984) (abstract, seen as a search result)",
+   "type": "secondary",
+   "url": "https://www.erudit.org/en/revue/cqd/1984/v13/n1/600519ar.pdf"
+  },
+  {
+   "id": "debien",
+   "citation": "Review of Gabriel Debien's work on engagés leaving La Rochelle, Revue d'histoire de l'Amérique française 2 (1949) (seen as a search result)",
+   "type": "secondary",
+   "url": "https://www.erudit.org/en/revue/haf/1949/v2/n4/801510ar.pdf"
+  },
+  {
+   "id": "azores",
+   "citation": "Regional Government of the Azores, page on the State of Santa Catarina (seen as a search result)",
+   "type": "secondary",
+   "url": "https://www.azores.gov.pt/Portal/en/entidades/srapre-drcomunidades/textoImagem/State+of+Santa+Catarina.htm"
+  },
+  {
+   "id": "tributo",
+   "citation": "\"Tributo de Sangre\", Hispanopedia (seen as a search result)",
+   "type": "secondary",
+   "url": "https://es.hispanopedia.com/wiki/Tributo_de_Sangre"
+  },
+  {
+   "id": "klooster",
+   "citation": "Willem Klooster, working paper on Dutch migration to New Netherland, 1624-1664, Harvard Atlantic History Seminar (abstract, seen as a search result)",
+   "type": "secondary",
+   "url": "https://atlantic.fas.harvard.edu/Klooster%20-%20WP%2096007"
+  },
+  {
+   "id": "nysm",
+   "citation": "New York State Museum, page on the New Netherland Dutch (seen as a search result)",
+   "type": "secondary",
+   "url": "https://exhibitions.nysm.nysed.gov//albany/nnd.html"
+  },
+  {
+   "id": "bailyn",
+   "citation": "Notes on Bernard Bailyn, Voyagers to the West (1986) (seen as a search result)",
+   "type": "secondary",
+   "url": "https://www.cameronblevins.org/quals/Bailyn_VoyagerstotheWest.html"
+  }
+ ],
+ "disputes": [
+  "All Europeans who crossed before about 1800: Altman and Horn (1991) say about 1.5 million; the table repeated by Wikipedia and Encyclopedia.com gives about 2.6 million to 1820. The end dates differ, but that explains only part of the gap. Both were seen as search results. Show a range.",
+  "Spain: a new working paper says a little more than 250,000 for 1492-1830. The Wikipedia table has 190,000 for 1492-1640 alone. Magnus Mörner's older figure of 437,669 for 1504-1650 (from memory) was built on ship tonnage. The 36,568 register entries for 1509-1599 are a floor, not a total.",
+  "Spain in the eighteenth century: search results gave 52,500 emigrants, a third of them illegal, under 100,000, and even 800,000, from different historians. The pages were not opened, so none is used as an observation.",
+  "Germans to Philadelphia, all years: Robert Proud, about 39,000 to 1776 (Pennsylvania dossier); Strassburger and Hinke, about 65,040 for 1727-1775. The second rests on named ship lists plus a multiplier of 2.5 for ships with no passenger total.",
+  "Germans to Philadelphia, 1749: 25 ships and 7,049 people, or 12,000 (Pennsylvania dossier), against 22 ships and 6,787 counted from the lists. For 1750 a newspaper gives 4,317 registered; the lists add up to 3,984 on fourteen ships.",
+  "Convicts: Butler (1896) reports one estimate of about 50,000 in all; the Maryland dossier has 400 to 500 a year and at least 20,000 for that colony; Fogleman has about 52,200 for all thirteen colonies in 1700-1775. They fit together if Maryland took about two in five.",
+  "Canada: the old count of about 10,000 French settlers for 1608-1760 counted those who stayed. Boleda finds at least 30,000 arrivals. A search result also credits Yves Landry with about 33,500 who spent at least one winter. Two out of three did not found a family there.",
+  "Kourou, 1763-1765: Malouet put the dead at fourteen thousand, Ternaux-Compans repeats it, and the Guianas dossier has 9,000 to 14,000 deaths among perhaps 11,000 to 12,000 migrants. Fourteen thousand dead cannot be right if only 12,000 went.",
+  "Forced or chosen? Prendergast says 34,000 were shipped out of Ireland in 1651-1654, but most were soldiers sent to Spain and other armies in Europe. The number is often misused as a count of Irish people sent to the Caribbean."
+ ],
+ "gaps": [
+  "Portugal: no passenger lists survive as a series. The often repeated 600,000 emigrants of the eighteenth century (Magalhães Godinho, from memory) could not be confirmed. Godinho's article and the passport records in Lisbon would settle how far to trust it.",
+  "The rows for Portugal, Spain, France, Germany and the Netherlands in 1640-1760 were cut off in every search result. The table in David Eltis, ed., Coerced and Free Migration (2002) would fill them.",
+  "People who went back. Only scraps were found: register entries for people returning to the Indies, Louisiana's 2,000 lost or returned, and the Canadian gap between arrivals and settlers. Auke Jacobs on Seville and Leslie Choquette on France would help.",
+  "Illegal passage from Spain and Portugal: deserting sailors and soldiers, false servants, bought licences. Auke Jacobs, Los movimientos migratorios entre Castilla e Hispanoamérica (1995), is the study to use.",
+  "The Dutch: no total was found for New Netherland, Suriname or the islands. Klooster calls the flow to New Netherland unimpressive, with hundreds a year only at the end. His paper and Jaap Jacobs, New Netherland (2005), have the numbers.",
+  "Women and children as a share of each flow. Peter Boyd-Bowman gives this for sixteenth-century Spain and Marianne Wokeck for the Germans. Neither was opened.",
+  "British emigration to the Caribbean, the largest single stream of the seventeenth century. Henry Gemery's 1980 estimates were searched for and not found.",
+  "Deaths at sea and in the first year. There are vivid single ships here but no rate. Wokeck, Trade in Strangers (1999), and Farley Grubb have rates for the German trade."
+ ],
+ "series": [
+  {
+   "name": "Seville licence entries per year",
+   "unit": "register entries per year (not people)",
+   "points": [
+    {
+     "from": 1509,
+     "to": 1534,
+     "value": 205
+    },
+    {
+     "from": 1535,
+     "to": 1538,
+     "value": 1405
+    },
+    {
+     "from": 1539,
+     "to": 1559,
+     "value": 216
+    },
+    {
+     "from": 1560,
+     "to": 1566,
+     "value": 727
+    },
+    {
+     "from": 1567,
+     "to": 1577,
+     "value": 466
+    },
+    {
+     "from": 1578,
+     "to": 1585,
+     "value": 648
+    },
+    {
+     "from": 1586,
+     "to": 1599,
+     "value": 406
+    }
+   ],
+   "source_ids": [
+    "catI",
+    "catII",
+    "catIII",
+    "catIV",
+    "catV",
+    "catVI",
+    "catVII"
+   ],
+   "note": "Volume total divided by years covered. The volumes are uneven in how much survives, so read the shape with care."
+  },
+  {
+   "name": "German passengers landed at Philadelphia, by period",
+   "unit": "people, estimated",
+   "points": [
+    {
+     "from": 1727,
+     "to": 1734,
+     "ships": 37,
+     "value": 6700
+    },
+    {
+     "from": 1735,
+     "to": 1739,
+     "ships": 37,
+     "value": 6700
+    },
+    {
+     "from": 1740,
+     "to": 1744,
+     "ships": 35,
+     "value": 5100
+    },
+    {
+     "from": 1745,
+     "to": 1748,
+     "ships": 14,
+     "value": 2500
+    },
+    {
+     "from": 1749,
+     "to": 1754,
+     "ships": 110,
+     "value": 29000
+    },
+    {
+     "from": 1755,
+     "to": 1762,
+     "ships": 4,
+     "value": 400
+    },
+    {
+     "from": 1763,
+     "to": 1769,
+     "ships": 40,
+     "value": 6400
+    },
+    {
+     "from": 1770,
+     "to": 1775,
+     "ships": 47,
+     "value": 4200
+    }
+   ],
+   "source_ids": [
+    "strass"
+   ],
+   "note": "My own reading of the ship table by script: printed passenger totals where they exist, otherwise 2.5 for each man who signed. The scan is imperfect and the periods add up to about 61,000, against the editors' 65,040, so each value may be low by about 6 per cent. War years stand out as gaps."
+  },
+  {
+   "name": "Europeans leaving and enslaved Africans landing",
+   "unit": "people per year, average",
+   "points": [
+    {
+     "group": "european",
+     "from": 1492,
+     "to": 1640,
+     "value": 2993
+    },
+    {
+     "group": "european",
+     "from": 1640,
+     "to": 1760,
+     "value": 10744
+    },
+    {
+     "group": "european",
+     "from": 1760,
+     "to": 1820,
+     "value": 14279
+    },
+    {
+     "group": "african_enslaved",
+     "from": 1501,
+     "to": 1650,
+     "value": 4840
+    },
+    {
+     "group": "african_enslaved",
+     "from": 1651,
+     "to": 1750,
+     "value": 31533
+    },
+    {
+     "group": "african_enslaved",
+     "from": 1751,
+     "to": 1800,
+     "value": 68762
+    }
+   ],
+   "source_ids": [
+    "wiki",
+    "encyc",
+    "sv"
+   ],
+   "note": "The European figures are high-end modern estimates seen only as search results and count departures; the African figures count people landed alive."
+  }
+ ]
+}

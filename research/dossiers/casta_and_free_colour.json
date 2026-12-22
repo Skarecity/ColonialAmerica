@@ -1,0 +1,2103 @@
+{
+ "id": "casta_and_free_colour",
+ "name": "Casta, pardo, gens de couleur: mixed and free communities",
+ "kind": "theme",
+ "summary": "Between slavery and full freedom stood more than a million people about 1800: free Black men and women, and people of mixed descent. Colonies named them in many ways: casta, pardo, moreno, mulato, gens de couleur. These are the words of tax lists, courts and churches, not of the people themselves. Around 1770-1808 their share differed greatly. In Minas Gerais, Puerto Rico and Venezuela free people of colour were 40 to 45 percent of everyone. In Cuba and Curaçao they were near a fifth. In Saint-Domingue, Jamaica, Virginia and Barbados they were 1 to 5 percent. Where people could buy their own freedom, the group tended to grow. Where law blocked this, as in Virginia before 1782, it stayed small. Free did not mean equal. They paid special taxes, were kept out of offices and some guilds, and met rules on names, dress and marriage. They answered with militia service, skilled trades, lawsuits, petitions and, in Saint-Domingue, arms. Spain even sold release from pardo status by price list in 1795.",
+ "comparability_key": {
+  "A": "free people of African descent only",
+  "B": "mostly free people of African descent, or a modern estimate",
+  "C": "broad class that also takes in mestizos or all non-white free people"
+ },
+ "observations": [
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1774,
+   "value": 30847,
+   "unit": "persons",
+   "scope": "whole island",
+   "region_id": "cuba",
+   "source_ids": [
+    "aimes1907"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The census of 1 774 showed a population of 96,440 whites, 30,847 free negroes and mulattoes, and 44.333 negro and mulatto slaves",
+   "note": "Census of 1774.",
+   "comparability": "A",
+   "category_in_source": "free negroes and mulattoes",
+   "total_population": 171620,
+   "pct_of_total": 18.0,
+   "enslaved_population": 44333,
+   "pct_of_african_descended_free": 41.0,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here. Total is the sum of the three groups.",
+   "same_figure_in_dossier": "cuba"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1792,
+   "value": 54152,
+   "unit": "persons",
+   "scope": "whole island",
+   "region_id": "cuba",
+   "source_ids": [
+    "sagra1831"
+   ],
+   "verification": "read_in_source",
+   "evidence": "103.652 j i' 1 28.771 47.424 124.324 . 183.290 ■fw.1 30.847 54.152 114.056 106494",
+   "note": "Census of 1792. The scan is a broken table; the row order was worked out in the cuba dossier.",
+   "comparability": "A",
+   "category_in_source": "libres de color",
+   "total_population": 272301,
+   "pct_of_total": 19.9,
+   "enslaved_population": 84590,
+   "pct_of_african_descended_free": 39.0,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here. Total is whites 133,559 + free 54,152 + enslaved 84,590 from the same census (cuba dossier).",
+   "same_figure_in_dossier": "cuba"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1776,
+   "value": 36611,
+   "unit": "persons",
+   "scope": "Puerto Rico",
+   "region_id": "puerto_rico_trinidad",
+   "source_ids": [
+    "middeldyk1903"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whites 29,263 Free colored people 33,808 Free blacks 2,803 Other free people (\"agregados\") 7,835 Slaves 6,537 Total 80,246",
+   "note": "Free coloured 33,808 plus free Black 2,803. The 7,835 \"agregados\" (landless dependants) were also free and are left out. Some may have been people of colour, so this may be a low count.",
+   "comparability": "A",
+   "category_in_source": "free colored people; free blacks",
+   "total_population": 80246,
+   "pct_of_total": 45.6,
+   "enslaved_population": 6537,
+   "pct_of_african_descended_free": 84.8,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "derived": true,
+   "formula": "33,808 + 2,803",
+   "same_figure_in_dossier": "puerto_rico_trinidad"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1802,
+   "value": 71578,
+   "unit": "persons",
+   "scope": "Puerto Rico",
+   "region_id": "puerto_rico_trinidad",
+   "source_ids": [
+    "flinter1834"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Totel free, of Cokmr. 71,578",
+   "note": "Census of 1802.",
+   "comparability": "A",
+   "category_in_source": "free of colour",
+   "total_population": 163192,
+   "pct_of_total": 43.9,
+   "enslaved_population": 13333,
+   "pct_of_african_descended_free": 84.3,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here. Total 163,192 from Van Middeldyk; enslaved 13,333 from the same table in Flinter.",
+   "same_figure_in_dossier": "puerto_rico_trinidad"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1783,
+   "value": 295,
+   "unit": "persons",
+   "scope": "Trinidad",
+   "region_id": "puerto_rico_trinidad",
+   "source_ids": [
+    "fraser1891"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1783 the population of Trinidad consisted of :— Whites 126 Coloured (free) 295 Slaves 310 Indians 2,032 Total 2,763",
+   "note": "Count made just as the Crown opened the island to Catholic settlers, free people of colour included.",
+   "comparability": "A",
+   "category_in_source": "Coloured (free)",
+   "total_population": 2763,
+   "pct_of_total": 10.7,
+   "enslaved_population": 310,
+   "pct_of_african_descended_free": 48.8,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "same_figure_in_dossier": "puerto_rico_trinidad"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1797,
+   "value": 4466,
+   "unit": "persons",
+   "scope": "Trinidad",
+   "region_id": "puerto_rico_trinidad",
+   "source_ids": [
+    "fraser1891"
+   ],
+   "verification": "read_in_source",
+   "evidence": "929 ... 590 ... 301 ... 266 ... 2,086 FREE COLOURED. 1,196 ... 1,624 ... 895 ... 751 ... 4,466 INDIANS, 305 ... 401 ... 190 ... 186 ... 1,082 SLAVES. 4,164 ... 3,505 ... 1,232 ... 1,108 ... 10,009",
+   "note": "Count at the British conquest. The four figures are men, women, boys and girls. In fourteen years the group grew about fifteen times, too fast for births alone: people had moved in.",
+   "comparability": "A",
+   "category_in_source": "free coloured",
+   "total_population": 17643,
+   "pct_of_total": 25.3,
+   "enslaved_population": 10009,
+   "pct_of_african_descended_free": 30.9,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "same_figure_in_dossier": "puerto_rico_trinidad"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1801,
+   "value": 291200,
+   "unit": "persons",
+   "scope": "whole Captaincy General of Caracas",
+   "region_id": "venezuela",
+   "source_ids": [
+    "depons1807"
+   ],
+   "verification": "read_in_source",
+   "evidence": "bi fact, in a population of seven hundred and twenty^ight thousand persons, which the captain- generalship of Caraccas contains, it is computed that there are two hundred and ninety-one thousand two luindred freed-men and descenda",
+   "note": "An estimate: Depons takes four tenths of a population of 728,000. The number is printed in words.",
+   "comparability": "A",
+   "category_in_source": "freed-men and descendants of freed-men",
+   "total_population": 728000,
+   "pct_of_total": 40.0,
+   "enslaved_population": 218400,
+   "pct_of_african_descended_free": 57.1,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "derived": true,
+   "formula": "number written in words in the source; enslaved = three tenths of 728,000, as Depons states",
+   "same_figure_in_dossier": "venezuela"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "mixed",
+   "year": 1778,
+   "value": 368093,
+   "unit": "persons",
+   "scope": "district of the Audiencia of Santa Fe, including Panama and Cartagena",
+   "region_id": "new_granada",
+   "source_ids": [
+    "silvestre1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hay Blancos 277,068. Los 184,689 Varones: y las 92,379 Mu- geres. Yndios hay 136,753. Los 67,584 Varones: y las 69,205 Mugeres. Libres Hav 368,093",
+   "note": "\"Libres\" here means every free person who was not counted as white or Indian: mestizos as well as people of African descent. It must not be mapped as a count of free Black people.",
+   "comparability": "C",
+   "category_in_source": "libres",
+   "total_population": 825550,
+   "pct_of_total": 44.6,
+   "enslaved_population": 44636,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "same_figure_in_dossier": "new_granada"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1778,
+   "value": 3342,
+   "unit": "persons",
+   "scope": "Chocó, the Pacific gold-mining province",
+   "region_id": "new_granada",
+   "source_ids": [
+    "silvestre1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los Libres son 3,342",
+   "note": "In a gold province worked by enslaved miners, over a third of the people outside the white and Indian counts were free. The text does not say how they became free.",
+   "comparability": "B",
+   "category_in_source": "libres",
+   "enslaved_population": 5916,
+   "pct_of_african_descended_free": 36.1,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here. Enslaved 5,916 is the next figure in the same passage.",
+   "same_figure_in_dossier": "new_granada"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1795,
+   "value": 41256,
+   "unit": "persons",
+   "scope": "viceroyalty of Peru without Charcas and Puno",
+   "region_id": "peru",
+   "source_ids": [
+    "taboada1796"
+   ],
+   "verification": "read_in_source",
+   "evidence": "41 ,256 40,336",
+   "note": "Free pardos only; the 244,436 mestizos are counted apart. Peru and Curaçao show how a small total can hide a large free share among people of African descent.",
+   "comparability": "A",
+   "category_in_source": "pardos libres",
+   "total_population": 1076122,
+   "pct_of_total": 3.8,
+   "enslaved_population": 40336,
+   "pct_of_african_descended_free": 50.6,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here. Total 1,076,122 from the same table (peru dossier).",
+   "same_figure_in_dossier": "peru"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "mixed",
+   "year": 1793,
+   "value": 369790,
+   "unit": "persons",
+   "scope": "all New Spain in the census of 1793",
+   "region_id": "central_mexico",
+   "source_ids": [
+    "aguirre1946"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1793 3799561 7904 6100 2319741 677453 369790 418 368",
+   "note": "Aguirre Beltrán's own category, 'afromestizos': he split the census word 'castas' into people of part-African and part-Indian descent by proportions from other lists. Mostly free, but not only. A modern estimate, not a census count.",
+   "comparability": "B",
+   "category_in_source": "afromestizos (modern term); castas in the census",
+   "total_population": 3799561,
+   "pct_of_total": 9.7,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here."
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "mixed",
+   "year": 1810,
+   "value": 313334,
+   "unit": "persons",
+   "scope": "kingdom of Guatemala",
+   "region_id": "central_america",
+   "source_ids": [
+    "consulado1811"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La 2\\ clase de habitantes son los 313. 334 pardos inclusos algunos negros",
+   "note": "\"Pardos\" here takes in nearly everyone who was neither white nor Indian, mestizos too. A round estimate that adds up to one million.",
+   "comparability": "C",
+   "category_in_source": "pardos, including some negros",
+   "total_population": 1000000,
+   "pct_of_total": 31.3,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here. Total is the rounded million the source uses.",
+   "same_figure_in_dossier": "central_america"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "mixed",
+   "year": 1794,
+   "value": 5558,
+   "unit": "persons",
+   "scope": "New Mexico with the El Paso district",
+   "region_id": "new_mexico_texas",
+   "source_ids": [
+    "banc_nm"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Span 7,502 5,912 2,153 1,763 17,330 Ind 4,343 4,267 1,539 1,219 11,368 Castas 1,941 1,601 792 1,224 5,558 13,786 11,780 4,484 4,206 34,256",
+   "note": "The census word \"castas\". Other returns fold these people in with Spaniards.",
+   "comparability": "C",
+   "category_in_source": "castas",
+   "total_population": 34256,
+   "pct_of_total": 16.2,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "same_figure_in_dossier": "new_mexico_texas"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1786,
+   "value": 123048,
+   "unit": "persons",
+   "scope": "whole captaincy",
+   "region_id": "minas_gerais",
+   "source_ids": [
+    "rapm1899"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35.917 3^.8» 8 r>.44i 29 747 41 ô<il 23. £98 fo.664 80. 09 42 . 739 > 9 879 106.4-2 i > 10 497 47.347",
+   "note": "Free pardos 80,309 plus free pretos 42,739. The enslaved are counted apart in the same table.",
+   "comparability": "A",
+   "category_in_source": "livres: pardos; pretos",
+   "total_population": 362847,
+   "pct_of_total": 33.9,
+   "enslaved_population": 174135,
+   "pct_of_african_descended_free": 41.4,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "derived": true,
+   "formula": "80,309 + 42,739 (first figure damaged in the scan; rebuilt from the row sums in the minas_gerais dossier)",
+   "same_figure_in_dossier": "minas_gerais"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1808,
+   "value": 177593,
+   "unit": "persons",
+   "scope": "whole captaincy",
+   "region_id": "minas_gerais",
+   "source_ids": [
+    "rapm1899"
+   ],
+   "verification": "read_in_source",
+   "evidence": "142.128 106.684 129.656 47.937 ^84.^-77 7 857 86 849 7.880 46.1*6 54.066 15.737 133.035 10>.6^4 145.393 180.972 Som ma. . . .41.849 94.706 148.772 433.049",
+   "note": "Free pardos 129,656 plus free pretos 47,937. By now free people of colour outnumber both whites (106,684) and the enslaved (148,772). Among the class A figures here only the estimate for Venezuela is larger.",
+   "comparability": "A",
+   "category_in_source": "livres: pardos; pretos",
+   "total_population": 433049,
+   "pct_of_total": 41.0,
+   "enslaved_population": 148772,
+   "pct_of_african_descended_free": 54.4,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "derived": true,
+   "formula": "129,656 + 47,937",
+   "same_figure_in_dossier": "minas_gerais"
+  },
+  {
+   "metric": "share_of_african_descended_people_who_were_free",
+   "group": "african_free",
+   "year": 1790,
+   "value": 63.5,
+   "unit": "percent",
+   "scope": "whole province",
+   "region_id": "paraguay",
+   "source_ids": [
+    "azara1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "es en el Paraguay, según el citado padrón, como 174 á 100: esto es, que por cada cien negros y mulatos escla- vos hay 174 de los mismos libres",
+   "note": "Azara gives a ratio from a census, not a count. The year is approximate. It is 174 free Black and mulatto people for every 100 enslaved.",
+   "comparability": "A",
+   "category_in_source": "negros y mulatos libres",
+   "derived": true,
+   "formula": "174 / (174 + 100)",
+   "same_figure_in_dossier": "paraguay",
+   "pct_of_african_descended_free": 63.5
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1789,
+   "value": 28000,
+   "unit": "persons",
+   "scope": "whole colony",
+   "region_id": "saint_domingue",
+   "source_ids": [
+    "moreau1797"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Cette furface a environ cinq cens vingt mille individus, divifés en quarante! mille blancs , vingt-huit mille afl^ranchis ou defcendans d'afi^ranchis , & quatre cens cinquante deux mille efcîaves",
+   "note": "Printed in words. Other counts of 1787-1790 run from about 20,000 to 36,000 (see disputes).",
+   "comparability": "A",
+   "category_in_source": "affranchis or descendants of affranchis",
+   "total_population": 520000,
+   "pct_of_total": 5.4,
+   "enslaved_population": 452000,
+   "pct_of_african_descended_free": 5.8,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "derived": true,
+   "formula": "number written in words in the source",
+   "same_figure_in_dossier": "saint_domingue"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1788,
+   "value": 22000,
+   "unit": "persons",
+   "scope": "whole colony",
+   "region_id": "saint_domingue",
+   "source_ids": [
+    "stoddard1914"
+   ],
+   "verification": "read_in_source",
+   "evidence": "slightly under 28,000 whites, 22,000 free colored, and some 405,000 slaves",
+   "note": "Official return as reported by Stoddard. Shown beside Moreau's figure because the two differ by more than a quarter.",
+   "comparability": "A",
+   "category_in_source": "free colored",
+   "total_population": 455000,
+   "pct_of_total": 4.8,
+   "enslaved_population": 405000,
+   "pct_of_african_descended_free": 5.2,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here. Total is the sum of the rounded groups.",
+   "same_figure_in_dossier": "saint_domingue"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1788,
+   "value": 4805,
+   "unit": "persons",
+   "scope": "Martinique",
+   "region_id": "martinique_guadeloupe",
+   "source_ids": [
+    "daney1846"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en 1788 , elle avait presque doublé et s'élevait à quatre mille huit-cent-cinq",
+   "note": "Up from 2,892 in 1779. Printed in words.",
+   "comparability": "A",
+   "category_in_source": "hommes de couleur libres",
+   "derived": true,
+   "formula": "number written in words in the source",
+   "same_figure_in_dossier": "martinique_guadeloupe"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1790,
+   "value": 3125,
+   "unit": "persons",
+   "scope": "Guadeloupe and its dependent islands",
+   "region_id": "martinique_guadeloupe",
+   "source_ids": [
+    "boyer1823"
+   ],
+   "verification": "read_in_source",
+   "evidence": "13,969 5,125 92,545 nn 109,659",
+   "note": "The scan reads 5,125 and a total of 109,659. The martinique_guadeloupe dossier reads the total as 109,639, which gives 3,125; with 109,659 the row would give 3,145.",
+   "comparability": "A",
+   "category_in_source": "gens de couleur libres",
+   "total_population": 109639,
+   "pct_of_total": 2.9,
+   "enslaved_population": 92545,
+   "pct_of_african_descended_free": 3.3,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "derived": true,
+   "formula": "109,639 total - 13,969 whites - 92,545 enslaved",
+   "same_figure_in_dossier": "martinique_guadeloupe"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1785,
+   "value": 1303,
+   "unit": "persons",
+   "scope": "Louisiana with Mobile, Pensacola and Natchez, under Spain",
+   "region_id": "louisiana_illinois",
+   "source_ids": [
+    "robertson1911"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The census of 1785 for Louisiana showed 14,215 whites, 1,303 free people of color, 16,544 slaves, a total of 32,062",
+   "note": "Another scan reads 1,803; the row sum supports 1,303.",
+   "comparability": "A",
+   "category_in_source": "free people of color",
+   "total_population": 32062,
+   "pct_of_total": 4.1,
+   "enslaved_population": 16544,
+   "pct_of_african_descended_free": 7.3,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "same_figure_in_dossier": "louisiana_illinois"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1788,
+   "value": 1701,
+   "unit": "persons",
+   "scope": "Louisiana with Mobile, Pensacola and Natchez, under Spain",
+   "region_id": "louisiana_illinois",
+   "source_ids": [
+    "martin_la"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The number of white jDcrsons was 19,445 ; that of free persons of color, 1,701 ; that of slaves, 21,465",
+   "note": "Spanish census of 1788.",
+   "comparability": "A",
+   "category_in_source": "free persons of color",
+   "total_population": 42611,
+   "pct_of_total": 4.0,
+   "enslaved_population": 21465,
+   "pct_of_african_descended_free": 7.3,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here. Total is the sum of the three groups.",
+   "same_figure_in_dossier": "louisiana_illinois"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1791,
+   "value": 10000,
+   "unit": "persons",
+   "scope": "whole island",
+   "region_id": "jamaica",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whites - 30,000 Freed negroes, and people of colour - 10,000 Maroons, about - 1,400 Negro Haves - - - 250,000 (n) Total - 291,400",
+   "note": "A round estimate. The 1,400 Maroons, free by treaty, are listed apart and not included.",
+   "comparability": "A",
+   "category_in_source": "freed negroes, and people of colour",
+   "total_population": 291400,
+   "pct_of_total": 3.4,
+   "enslaved_population": 250000,
+   "pct_of_african_descended_free": 3.8,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "same_figure_in_dossier": "jamaica"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1786,
+   "value": 838,
+   "unit": "persons",
+   "scope": "whole island",
+   "region_id": "barbados",
+   "source_ids": [
+    "watson1979"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Free Colored Population for Selected Years 9 1748 107 1768 448 1773 534 1786 838 1801 2,209 1810 2,526 1816 3,007",
+   "note": "The smallest share in this table apart from South Carolina.",
+   "comparability": "A",
+   "category_in_source": "free colored",
+   "total_population": 79120,
+   "pct_of_total": 1.1,
+   "enslaved_population": 62115,
+   "pct_of_african_descended_free": 1.3,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here. Total is 838 + whites 16,167 + enslaved 62,115 (barbados dossier, from Pitman).",
+   "same_figure_in_dossier": "barbados"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1788,
+   "value": 908,
+   "unit": "persons",
+   "scope": "St Kitts",
+   "region_id": "leeward_islands",
+   "source_ids": [
+    "pc1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "there were in 1788 23,255 In- habitants, of which 1,912 Whites, go8 Free coloured, 20,435 Negroes",
+   "note": "The scan prints 908 as \"go8\"; the row sum confirms it.",
+   "comparability": "A",
+   "category_in_source": "free coloured",
+   "total_population": 23255,
+   "pct_of_total": 3.9,
+   "enslaved_population": 20435,
+   "pct_of_african_descended_free": 4.3,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "derived": true,
+   "formula": "23,255 - 1,912 - 20,435 = 908",
+   "same_figure_in_dossier": "leeward_islands"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1783,
+   "value": 1125,
+   "unit": "persons",
+   "scope": "Grenada and the British Grenadines",
+   "region_id": "ceded_islands",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The return of the population of the Grenades, for this year, was 996 Whites, 1125 free Negroes, and 24,620 slaves. This is a remarkable number of free Negroes.",
+   "note": "More free people of colour than whites. The 1777 return gave only 210, so one of the two counts, or the way of counting, is doubtful.",
+   "comparability": "A",
+   "category_in_source": "free negroes",
+   "total_population": 26741,
+   "pct_of_total": 4.2,
+   "enslaved_population": 24620,
+   "pct_of_african_descended_free": 4.4,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here. Total is the sum of the three groups.",
+   "same_figure_in_dossier": "ceded_islands"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1788,
+   "value": 445,
+   "unit": "persons",
+   "scope": "Dominica",
+   "region_id": "ceded_islands",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The population of Dominica was returned at 1236 Whites, 445 free Negroes, and 14,967 slaves.",
+   "note": "By 1805 a return gave 2,822.",
+   "comparability": "A",
+   "category_in_source": "free negroes",
+   "total_population": 16648,
+   "pct_of_total": 2.7,
+   "enslaved_population": 14967,
+   "pct_of_african_descended_free": 2.9,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here. Total is the sum of the three groups.",
+   "same_figure_in_dossier": "ceded_islands"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1789,
+   "value": 3714,
+   "unit": "persons",
+   "scope": "Curaçao",
+   "region_id": "dutch_antilles",
+   "source_ids": [
+    "klooster1994"
+   ],
+   "verification": "read_in_source",
+   "evidence": "9,445 2,469 1.095 3.714 846 12,864 20.988 ( 11.8%) ( 5.2%) ( 17.7%) ( 4.0%) ( 61.3%)",
+   "note": "Census of 1789. The source prints the share, 17.7 percent.",
+   "comparability": "A",
+   "category_in_source": "free blacks and mulattoes",
+   "total_population": 20988,
+   "pct_of_total": 17.7,
+   "enslaved_population": 12864,
+   "pct_of_african_descended_free": 22.4,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "same_figure_in_dossier": "dutch_antilles"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1791,
+   "value": 1760,
+   "unit": "persons",
+   "scope": "free people of colour, whole colony",
+   "region_id": "suriname",
+   "source_ids": [
+    "wolbers1861"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Mulatten en vrije negers 1,760 Slaven, op de plantaadjes 45,000 in de stad Paramaribo 8,000",
+   "note": "A 1788 work gives only about 650. The Ndyuka, Saramaka and other Maroons, free by treaty, are not in this count.",
+   "comparability": "A",
+   "category_in_source": "Mulatten en vrije negers",
+   "total_population": 58120,
+   "pct_of_total": 3.0,
+   "enslaved_population": 53000,
+   "pct_of_african_descended_free": 3.2,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here. Total 58,120 is from the suriname dossier.",
+   "same_figure_in_dossier": "suriname"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1791,
+   "value": 926,
+   "unit": "persons",
+   "scope": "St. Croix",
+   "region_id": "danish_west_indies",
+   "source_ids": [
+    "west1794"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Srepneger unb SWulattfen » = 926",
+   "note": "The scan of the German type is badly garbled, but the figure is clear.",
+   "comparability": "A",
+   "category_in_source": "free negroes and mulattoes",
+   "same_figure_in_dossier": "danish_west_indies"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1790,
+   "value": 59150,
+   "unit": "persons",
+   "scope": "United States, all states listed",
+   "region_id": "table_us_population",
+   "source_ids": [
+    "rossiter1909"
+   ],
+   "verification": "read_in_source",
+   "evidence": "All other free persons. 255 630 538 5,463 3,407 2,808 4,654 2,762 6,537 3,899 8,043 12,866 114 4,975 1,801 398 791,850",
+   "note": "\"All other free persons\" in the first federal census: free people not counted as white. Mostly of African descent, but some Native people are in it. The scan misprints the total.",
+   "comparability": "B",
+   "category_in_source": "all other free persons",
+   "total_population": 3893635,
+   "pct_of_total": 1.5,
+   "enslaved_population": 694280,
+   "pct_of_african_descended_free": 7.9,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "derived": true,
+   "formula": "sum of the sixteen columns",
+   "same_figure_in_dossier": "table_us_population"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1790,
+   "value": 12866,
+   "unit": "persons",
+   "scope": "Virginia",
+   "region_id": "virginia",
+   "source_ids": [
+    "rossiter1909"
+   ],
+   "verification": "read_in_source",
+   "evidence": "All other free persons. 255 630 538 5,463 3,407 2,808 4,654 2,762 6,537 3,899 8,043 12,866 114 4,975 1,801 398 791,850",
+   "note": "\"All other free persons\" in the first federal census: free people not counted as white. Mostly of African descent, but some Native people are in it.",
+   "comparability": "B",
+   "category_in_source": "all other free persons",
+   "total_population": 747610,
+   "pct_of_total": 1.7,
+   "enslaved_population": 292627,
+   "pct_of_african_descended_free": 4.2,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "same_figure_in_dossier": "table_us_population"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1790,
+   "value": 8043,
+   "unit": "persons",
+   "scope": "Maryland",
+   "region_id": "maryland",
+   "source_ids": [
+    "rossiter1909"
+   ],
+   "verification": "read_in_source",
+   "evidence": "All other free persons. 255 630 538 5,463 3,407 2,808 4,654 2,762 6,537 3,899 8,043 12,866 114 4,975 1,801 398 791,850",
+   "note": "\"All other free persons\" in the first federal census: free people not counted as white. Mostly of African descent, but some Native people are in it.",
+   "comparability": "B",
+   "category_in_source": "all other free persons",
+   "total_population": 319728,
+   "pct_of_total": 2.5,
+   "enslaved_population": 103036,
+   "pct_of_african_descended_free": 7.2,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "same_figure_in_dossier": "table_us_population"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1790,
+   "value": 3899,
+   "unit": "persons",
+   "scope": "Delaware",
+   "region_id": "delaware",
+   "source_ids": [
+    "rossiter1909"
+   ],
+   "verification": "read_in_source",
+   "evidence": "All other free persons. 255 630 538 5,463 3,407 2,808 4,654 2,762 6,537 3,899 8,043 12,866 114 4,975 1,801 398 791,850",
+   "note": "\"All other free persons\" in the first federal census: free people not counted as white. Mostly of African descent, but some Native people are in it.",
+   "comparability": "B",
+   "category_in_source": "all other free persons",
+   "total_population": 59094,
+   "pct_of_total": 6.6,
+   "enslaved_population": 8887,
+   "pct_of_african_descended_free": 30.5,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "same_figure_in_dossier": "table_us_population"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1790,
+   "value": 6537,
+   "unit": "persons",
+   "scope": "Pennsylvania",
+   "region_id": "pennsylvania",
+   "source_ids": [
+    "rossiter1909"
+   ],
+   "verification": "read_in_source",
+   "evidence": "All other free persons. 255 630 538 5,463 3,407 2,808 4,654 2,762 6,537 3,899 8,043 12,866 114 4,975 1,801 398 791,850",
+   "note": "\"All other free persons\" in the first federal census: free people not counted as white. Mostly of African descent, but some Native people are in it.",
+   "comparability": "B",
+   "category_in_source": "all other free persons",
+   "total_population": 434373,
+   "pct_of_total": 1.5,
+   "enslaved_population": 3737,
+   "pct_of_african_descended_free": 63.6,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "same_figure_in_dossier": "table_us_population"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1790,
+   "value": 1801,
+   "unit": "persons",
+   "scope": "South Carolina",
+   "region_id": "south_carolina",
+   "source_ids": [
+    "rossiter1909"
+   ],
+   "verification": "read_in_source",
+   "evidence": "All other free persons. 255 630 538 5,463 3,407 2,808 4,654 2,762 6,537 3,899 8,043 12,866 114 4,975 1,801 398 791,850",
+   "note": "\"All other free persons\" in the first federal census: free people not counted as white. Mostly of African descent, but some Native people are in it.",
+   "comparability": "B",
+   "category_in_source": "all other free persons",
+   "total_population": 249073,
+   "pct_of_total": 0.7,
+   "enslaved_population": 107094,
+   "pct_of_african_descended_free": 1.7,
+   "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
+   "same_figure_in_dossier": "table_us_population"
+  },
+  {
+   "metric": "free_people_of_colour",
+   "group": "african_free",
+   "year": 1782,
+   "value": 2800,
+   "unit": "persons",
+   "scope": "Virginia, just before the manumission law of 1782",
+   "region_id": "virginia",
+   "source_ids": [
+    "russell1913"
+   ],
+   "verification": "read_in_source",
+   "evidence": "These limitations upOn manu- mission remained in force till 1782, when, according to the reliable statement of a contemporary, the free negro class numbered about twenty-eight hundred",
+   "note": "Set beside 12,866 in 1790: once the law let owners free people, the group more than quadrupled in eight years. The 2,800 is one contemporary’s estimate, so the rate is rough.",
+   "comparability": "A",
+   "category_in_source": "free negro class",
+   "derived": true,
+   "formula": "number written in words in the source"
+  },
+  {
+   "metric": "tributaries",
+   "group": "african_free",
+   "year": 1807,
+   "value": 87130,
+   "unit": "tribute payers",
+   "scope": "New Spain, returns of late 1807",
+   "region_id": "central_mexico",
+   "source_ids": [
+    "zamora6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "676.683 de las clases de indios llamados de pueblo , de los que no vivían agregados á república que se decían laboríos, y de los vagos; y por otro de 87.13o negros y mulatos libres",
+   "note": "Taxpayers of working age, not all people. They were charged 231,667 pesos in all. Humboldt said the tax was felt as a mark of slavery."
+  },
+  {
+   "metric": "militiamen",
+   "group": "african_free",
+   "year": 1766,
+   "value": 11911,
+   "unit": "men",
+   "scope": "province of Venezuela, six militia districts",
+   "region_id": "venezuela",
+   "source_ids": [
+    "artigas2018"
+   ],
+   "verification": "read_in_source",
+   "evidence": "distritos militares de la Provincia de Venezuela, 11.911 eran pardos, 10.184 blancos, 8.794 indios y 2.030 morenos",
+   "note": "Pardos were the largest group in the militia. The four groups add to 32,919; the book prints a total of 32,874."
+  },
+  {
+   "metric": "militia_battalion_strength",
+   "group": "african_free",
+   "year": 1801,
+   "value": 720,
+   "unit": "men",
+   "scope": "Caracas, battalion of men of colour",
+   "region_id": "venezuela",
+   "source_ids": [
+    "depons1807"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1 Battalion* people of colour ... 720",
+   "note": "Same strength as the pardo battalions of Valencia and the Aragua valleys. Officers above captain had to be white."
+  },
+  {
+   "metric": "militia_battalion_strength",
+   "group": "african_free",
+   "year": 1775,
+   "value": 575,
+   "unit": "men",
+   "scope": "Salvador da Bahia, auxiliary artillery regiment of pardos",
+   "region_id": "bahia",
+   "source_ids": [
+    "vilhena"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Reg-imento de Artilharia Auxiliar dos Pardos 575",
+   "note": "Garrison list of 1775. The Henrique Dias corps of free Black men is listed apart, with 603."
+  },
+  {
+   "metric": "militia_battalion_strength",
+   "group": "african_free",
+   "year": 1775,
+   "value": 603,
+   "unit": "men",
+   "scope": "Salvador da Bahia, corps of Henrique Dias",
+   "region_id": "bahia",
+   "source_ids": [
+    "vilhena"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Terço de Henrique Dias (pretos) 603",
+   "note": "Named after the Black commander who fought the Dutch in Pernambuco in the 1600s."
+  },
+  {
+   "metric": "militia_battalion_strength",
+   "group": "african_free",
+   "year": 1779,
+   "value": 600,
+   "unit": "men (planned)",
+   "scope": "Saint-Domingue, Chasseurs-Volontaires",
+   "region_id": "saint_domingue",
+   "source_ids": [
+    "ord1779"
+   ],
+   "verification": "read_in_source",
+   "evidence": "d’en raflembler un Corps d'environ fix cens Volontaires",
+   "note": "Planned size, in words in the order. Ten companies of 79 men. A later order the same year raised each company to 103.",
+   "derived": true,
+   "formula": "number written in words in the source"
+  },
+  {
+   "metric": "fee_gracias_al_sacar",
+   "group": "african_free",
+   "year": 1795,
+   "value": 500,
+   "unit": "reales de vellón",
+   "scope": "Spanish America: release from the \"quality\" of pardo",
+   "region_id": "venezuela",
+   "source_ids": [
+    "artigas2018"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la dispensa de la calidad de pardo por el pago de 500 reales de vellón, la de quinterón por 800 reales de vellón y por la concesión del distintivo de Don 1.000 reales de vellón",
+   "note": "The same list charged 800 for a quinterón and 1,000 for the title Don. This was the fee paid to the treasury, not the whole cost of a case."
+  },
+  {
+   "metric": "fee_gracias_al_sacar",
+   "group": "african_free",
+   "year": 1801,
+   "value": 700,
+   "unit": "reales de vellón",
+   "scope": "Spanish America: release from the \"quality\" of pardo",
+   "region_id": "venezuela",
+   "source_ids": [
+    "zamora3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Por la dispensación de la calidad de par- do, se deberá hacer el servicio con 700. 70. Y Ídem de la calidad de quinterón se de- berá servir con 1.100.",
+   "note": "The price rose by 40 percent in six years; that for a quinterón rose from 800 to 1,100."
+  },
+  {
+   "metric": "baptisms_entered_as_black_or_mulatto",
+   "group": "african_all",
+   "year": 1604,
+   "value": 394,
+   "unit": "children",
+   "scope": "Mexico City, Sagrario parish, 1603-1604",
+   "region_id": "central_mexico",
+   "source_ids": [
+    "aguirre1946"
+   ],
+   "verification": "read_in_source",
+   "evidence": "522 infantes catalogados como españoles y 394 clasificados como negros y mulatos",
+   "note": "43 percent of these two groups. Includes enslaved children."
+  },
+  {
+   "metric": "baptisms_entered_as_black_or_mulatto",
+   "group": "african_all",
+   "year": 1778,
+   "value": 170,
+   "unit": "children",
+   "scope": "Mexico City, Sagrario parish, 1777-1778",
+   "region_id": "central_mexico",
+   "source_ids": [
+    "aguirre1946"
+   ],
+   "verification": "read_in_source",
+   "evidence": "encontró asentados 933 españoles y sólo 170 mulatos a más de un número de indios, mestizos y castizos",
+   "note": "Aguirre Beltrán argues the fall was not a disappearance: families were passing, or being written down, into other categories. Counts of castas are therefore minimum figures."
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "skilled trades",
+   "from": "Caracas and other towns of Venezuela",
+   "to": "local market",
+   "rank": 1,
+   "labour": "free pardo artisans",
+   "destination": "local",
+   "text": "In Venezuela free pardos worked as goldsmiths, shoemakers, tailors, bakers, grocers and cabinet-makers.",
+   "source_ids": [
+    "artigas2018"
+   ],
+   "verification": "read_in_source",
+   "evidence": "(orfebres, zapateros, sastres, panaderos, pulperos, ebanistas; etc.)"
+  },
+  {
+   "commodity": "silver and gold work",
+   "from": "Mexico City",
+   "to": "New Spain",
+   "rank": 2,
+   "labour": "Spanish masters, with Indian, Black, mulatto and mestizo workers kept below master rank",
+   "destination": "local",
+   "text": "The silversmiths of Mexico City asked that only people Spanish on all four sides could take the master’s examination. The viceroy barred Indians, Black people, mulattoes and mestizos from the examination but let them work as assistants. The government refused a further demand to stop them opening shops.",
+   "source_ids": [
+    "konetzke1977"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Exigieron en México que al examen de maestría no se admitiera a nadie que no fuera español por los cuatro costados. El virrey, no obstante, restringió la solicitada: prueba de la limpieza de sangre, por cuanto dis. puso que-los indios, negros, mulatos y mestizos no pudieran rendir el examen, pero sí trabajar como auxiliares."
+  },
+  {
+   "commodity": "leather",
+   "from": "New Spain",
+   "to": "local market",
+   "rank": 3,
+   "labour": "Black and Indian tanners could become masters",
+   "destination": "local",
+   "text": "Low-status trades were open. The tanners’ guild let Black and Indian men take the master’s examination, while the smiths and cloth-pressers shut them out. The more honour a trade claimed, the higher its colour bar.",
+   "source_ids": [
+    "konetzke1977"
+   ],
+   "verification": "read_in_source",
+   "evidence": "las orde- nanzas gremiales de los curtidores permitían que también negros e indios rindieran el examen de maestría"
+  },
+  {
+   "commodity": "artisan work",
+   "from": "Lima",
+   "to": "local market",
+   "rank": 4,
+   "labour": "free Black and mulatto artisans",
+   "destination": "local",
+   "text": "Humboldt saw in Lima many mulatto artisans and free Black workers who earned well above bare needs by their own work.",
+   "source_ids": [
+    "humboldt_ns1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a great number of mulatto artisans and free negroes, who, by their industry alone, pro: cure much more than the necessaries of life."
+  },
+  {
+   "commodity": "planter wealth",
+   "from": "southern Saint-Domingue",
+   "to": "French Crown",
+   "rank": 5,
+   "labour": "some free families of colour owned land and enslaved people",
+   "destination": "France",
+   "text": "In one district of southern Saint-Domingue Julien Raimond collected 9,400 livres from 25 people of colour for a gift to the Crown. This shows a class with money.",
+   "recalled_part": "Raimond himself was an indigo planter and slaveholder at Aquin; the gift was for a warship after the losses of 1782.",
+   "source_ids": [
+    "gregoire1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "M. Raimond chargé de faire la colleéte dans fon Quartier , recueillit 9400 livres parmi 25 individus de couleur"
+  },
+  {
+   "commodity": "tribute money",
+   "from": "New Spain",
+   "to": "royal treasury",
+   "rank": 6,
+   "labour": "free Black and mulatto taxpayers",
+   "destination": "royal treasury",
+   "text": "About 1807 free Black and mulatto people in New Spain were charged 231,667 pesos of tribute, one seventh of the whole.",
+   "source_ids": [
+    "zamora6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El total de la contribución de unos y de otros por ese orden ascendía á 1.620,323 pesos de que ca- bían á la raza india 1.388.656, y á la otra cas- ta 231.667."
+  }
+ ],
+ "life": [
+  {
+   "aspect": "dress",
+   "period": "about 1801",
+   "text": "In Caracas churches only women ranked as white could kneel on a carpet. Depons says any African ancestor shut a woman out.",
+   "source_ids": [
+    "depons1807"
+   ],
+   "verification": "read_in_source",
+   "evidence": "She who has one drop of African blood flowing in her veins, must not pre- tend to this piece of convenience."
+  },
+  {
+   "aspect": "dress",
+   "period": "about 1801",
+   "text": "A law barred women of colour in Venezuela from gold, silk, mantles and pearls. It was not enforced.",
+   "source_ids": [
+    "depons1807"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Another ordinance debars women of colour from wearing gold, silk, mantles or pearls. But this restric- tion is not enforced."
+  },
+  {
+   "aspect": "family",
+   "period": "New Spain, from 1778",
+   "text": "Under the marriage law of 1778 parents could block a match on grounds of race only if the other side had Black ancestors. Indians counted as equal to Spaniards for this purpose.",
+   "source_ids": [
+    "katzew2004"
+   ],
+   "verification": "read_in_source",
+   "evidence": "las dis- paridades raciales se contemplaban como las únicas razones válidas para oponerse a un matrimonio, y sólo en caso de que en los antepasados de la otra parte hubiese negros, pues los indígenas eran considerados iguales a los españoles"
+  },
+  {
+   "aspect": "family",
+   "period": "Mexico City, 1778",
+   "text": "One of the first cases: Jerónimo Marini, Italian head of a dance company, tried to stop his son Juan from marrying Bárbara Álvarez, who was said to be mulata or loba.",
+   "source_ids": [
+    "katzew2004"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Jerónimo Marini, director italiano de la com- pañía de bailarines del Real Coliseo, se opuso al enlace de su hijo Juan Marini con Bárbara Álvarez, considerada mulata o loba"
+  },
+  {
+   "aspect": "family",
+   "period": "Caracas, 1804",
+   "text": "María del Carmen Cotrea, a white woman of 23 shut up in a Caracas hospice, and Juan José Jiménez, pardo surgeon to the hospice and the pardo battalion, asked the king to let them marry and to lift his status as a pardo.",
+   "note": "The surname is given as the scan has it.",
+   "source_ids": [
+    "artigas2018"
+   ],
+   "verification": "read_in_source",
+   "evidence": "solicitando permiso para casarse y la dispensa de la calidad de pardo para Jiménez, en virtud de su intachable hoja de servicios como cirujano en aquel auspicio y en el Batallón de Milicias pardas de Caracas"
+  },
+  {
+   "aspect": "law",
+   "period": "1805",
+   "text": "A royal order of 15 October 1805 required official leave before people of known nobility and \"clean blood\" could marry Black people, mulattoes or other castas, even when both were of full age.",
+   "source_ids": [
+    "zamora4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "sin cuyas circuns- tancias no se podían efectuar los matrimonios de conocida nobleza y notoria limpieza de san- gre (O, con la de negros, mulatos y demas cas- tas , aun cuando unos y otros fuesen de mayor"
+  },
+  {
+   "aspect": "law",
+   "period": "Saint-Domingue, 1780s",
+   "text": "Moreau de Saint-Méry sorted people into thirteen classes by skin shade, working in parts out of 128. It was a scholar’s scheme.",
+   "recalled_part": "The law itself knew three states: white, free person of colour, and enslaved.",
+   "source_ids": [
+    "moreau1797"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Il y a donc treize clafîes diftinftes , quant à la nuance de la peau"
+  },
+  {
+   "aspect": "law",
+   "period": "New Spain, about 1803",
+   "text": "Humboldt says families thought to be of mixed descent often asked the high court to declare them white. He adds that some quite dark-skinned people succeeded. Status rested on papers as well as looks.",
+   "source_ids": [
+    "humboldt_ns1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "It often happens that families suspected of being of mixed blood demand from the high court of jus- tice (Paudiencia) to have it declared that they belong to the whites."
+  },
+  {
+   "aspect": "law",
+   "period": "Pernambuco, about 1810-1815",
+   "text": "Koster asked whether a certain captain-major was a mulatto. \"He was, but is not now,\" a man of colour told him: high office made him white. Koster adds that mulattoes became priests and magistrates with papers calling them white.",
+   "source_ids": [
+    "koster1816"
+   ],
+   "verification": "read_in_source",
+   "evidence": "I asked him if a certain Cajntam-mor was not a mulatto man; he answered, \" he was, but is not now |.\" I begged him to ex- plain, when he added, \" Can a Capita?n-j)ior be a mulatto man"
+  },
+  {
+   "aspect": "work",
+   "period": "Saint-Domingue, to 1789",
+   "text": "Free people of colour in Saint-Domingue were barred from some trades, such as goldsmith’s work, and from medicine and surgery.",
+   "source_ids": [
+    "gregoire1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Défenfe aux gens de couleur d’exercer cer¬ tains métiers , comme l’orfèvrerie."
+  },
+  {
+   "aspect": "health",
+   "period": "Saint-Domingue, 1764",
+   "text": "Raimond recalls that men of colour were barred from practising medicine in April 1764, and midwives of colour soon after.",
+   "source_ids": [
+    "raimond1791"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En avril 1764 , on défendit aux hommes de couleur d exercer cet art utile , on en accorda le monopole aux blancs. Il en fut de même pour les sages-femmes de couleur."
+  },
+  {
+   "aspect": "learning",
+   "period": "New Spain, 18th century",
+   "text": "Casta paintings show pairs of parents and a child, each with a label. Katzew counts more than a hundred known sets, and only one from Peru, sent to Spain in 1770. She reads them as a way for the colonial elite to set order on a society that was hard to sort. They are not a record of how people named themselves.",
+   "source_ids": [
+    "katzew2004"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Para la elite colonial, el sistema taxonó- mico de la pintura de castas era una manera de estable- cer orden en una sociedad cada vez más confusa"
+  },
+  {
+   "aspect": "law",
+   "period": "Saint-Domingue, 1773",
+   "text": "From 1773 free people of colour had to give children a surname from an African language, or from their trade or colour, and never the name of a white family.",
+   "source_ids": [
+    "loix5"
+   ],
+   "verification": "read_in_source",
+   "evidence": "de leur, donner un surnom tiré de l'Idiome Africain , ou de leur méder et couleur , mais qui ne pourra jamais être celui d'aucune famille blanche de la Colonie"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "free pardos of Venezuela",
+    "Spanish Crown"
+   ],
+   "from": 1766,
+   "to": 1810,
+   "nature": "alliance",
+   "text": "The Crown relied on free pardos to defend Venezuela. In return militia service gave them officers of their own, a military court and standing.",
+   "source_ids": [
+    "artigas2018"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los pardos representaban el sector más numeroso de la sociedad colonial, ello impuso una cuota mayor a su población masculina para integrar los contingentes de las milicias"
+  },
+  {
+   "parties": [
+    "white elite of Caracas",
+    "free pardo militiamen"
+   ],
+   "from": 1796,
+   "to": 1796,
+   "nature": "resistance",
+   "text": "The city council of Caracas complained that the pardo militia only fed the men’s pride, since an officer in uniform might be taken for a white man and shown respect.",
+   "note": "From the council report of 28 November 1796.",
+   "source_ids": [
+    "gilfortoul1907"
+   ],
+   "verification": "read_in_source",
+   "evidence": "las milicias de pardos 5ólo sirven para alimentar su soberbia"
+  },
+  {
+   "parties": [
+    "free Black and mulatto people",
+    "Spanish Crown"
+   ],
+   "from": 1681,
+   "to": 1681,
+   "nature": "tribute",
+   "text": "Spanish law made free Black and mulatto people pay tribute and told them to live with known masters so that it could be collected.",
+   "recalled_part": "The rule is older than the 1681 code, and many people escaped it.",
+   "source_ids": [
+    "recop1681"
+   ],
+   "verification": "read_in_source",
+   "evidence": "los Mulatos, y Negroslibres vivan con amos conocidos, paraque fe puedan cobrar fustributos"
+  },
+  {
+   "parties": [
+    "castas of New Spain",
+    "Spanish Crown"
+   ],
+   "from": 1803,
+   "to": 1811,
+   "nature": "tribute",
+   "text": "Humboldt wrote that the law branded descendants of enslaved Africans with infamy, and that tribute was felt as a mark of slavery passed down to the last generation.",
+   "source_ids": [
+    "humboldt_ns1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The casts, descendants of negro. slaves, are branded with infamy by the law, and are subjected to éribute"
+  },
+  {
+   "parties": [
+    "free men of colour of Saint-Domingue",
+    "Maroons",
+    "French Crown"
+   ],
+   "from": 1768,
+   "to": 1779,
+   "nature": "forced_labour",
+   "text": "All free men of colour aged 15 to 60 had to serve in companies under white officers. They were used to hunt Maroons and deserters. The colony set free people of colour against those who had escaped.",
+   "source_ids": [
+    "loix5"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Les Commandans de Quartier se serviront des Com- pagnies des Gens de couleurs pour la chasse des Nègres marons, des déserteurs et pour la police du Quartier."
+  },
+  {
+   "parties": [
+    "free pardos of Caracas",
+    "their enslaved kin"
+   ],
+   "from": 1796,
+   "to": 1796,
+   "nature": "enslavement",
+   "text": "The Caracas council pointed out, as an insult, that a well-dressed pardo might have a brother still enslaved. The remark shows that families were split by the line between slave and free.",
+   "source_ids": [
+    "blanco1875"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ordina- rinmento se ve en las calles un Pardo, ó Mulato vestido contra las Leyes que por otra parte tiene un Hermano actualmente constituido en servidumbre"
+  },
+  {
+   "parties": [
+    "enslaved people of Venezuela",
+    "slaveholders"
+   ],
+   "from": 1801,
+   "to": 1804,
+   "nature": "law",
+   "text": "In Venezuela an enslaved person could buy freedom by paying back the price, or 300 dollars.",
+   "recalled_part": "Self-purchase helps explain why free communities grew so large in Spanish colonies.",
+   "source_ids": [
+    "depons1807"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Every slave, therefore, has it in his power to ef- fect his own redemption by refunding to his master the sum which he originally cost him"
+  },
+  {
+   "parties": [
+    "Francisco Javier Pirela and other pardos of Maracaibo",
+    "Spanish Crown"
+   ],
+   "from": 1799,
+   "to": 1799,
+   "nature": "resistance",
+   "text": "In 1799 Francisco Javier Pirela, a pardo militia officer in Maracaibo, joined mulatto and Black crewmen from two ships out of Santo Domingo in a plan to take the city and declare a republic. He and others were sentenced to prison in 1800.",
+   "source_ids": [
+    "gilfortoul1907"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Casi toda la tripulación era de mulatos y negros, los cuales se pusieron en relación son el maracaibero Francisco Javier Pirela, sub- teniente de una compaíiía de milicias de pardos, y resolvieron apo- derarse del gobierno de la ciudad para proclamar la República"
+  },
+  {
+   "parties": [
+    "free people of colour of the West province",
+    "white people of Port-au-Prince"
+   ],
+   "from": 1791,
+   "to": 1791,
+   "nature": "treaty",
+   "text": "After taking up arms, free people of colour won a written agreement from the whites of Port-au-Prince on 11 September 1791 that the decree of 15 May would be carried out.",
+   "recalled_part": "The agreement soon broke down.",
+   "source_ids": [
+    "edwards3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a truce or convention, called the concordat, was agreed upon the nth of September, between the free people of colour, and the white inhabitants of Port au Prince"
+  },
+  {
+   "parties": [
+    "free people of colour of Jamaica",
+    "Jamaica assembly"
+   ],
+   "from": 1748,
+   "to": 1793,
+   "nature": "law",
+   "text": "In Jamaica a free person of colour could not give evidence in a criminal case against a white person, sit on a vestry, hold public office, vote, or be an officer even in the Black and mulatto militia companies.",
+   "source_ids": [
+    "edwards2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "By the laws of Jamaica, their evidence CHA P. is not received in criminal caſes againſt a White"
+  },
+  {
+   "parties": [
+    "wealthy families of colour",
+    "Jamaica assembly"
+   ],
+   "from": 1793,
+   "to": 1793,
+   "nature": "law",
+   "text": "The Jamaican assembly passed private acts giving some baptised and educated people of colour most of the rights of whites. Like the Spanish gracias al sacar, these were single exceptions that left the rule in place.",
+   "source_ids": [
+    "edwards2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "as ſome counterbalance however to theſe re- ſtrictions, the aſſembly, on proper application, is readily enough inclined to pals private acts, grant- ing the privileges of White people, with ſome li- mitations"
+  },
+  {
+   "parties": [
+    "free Black people of Virginia",
+    "Virginia assembly"
+   ],
+   "from": 1723,
+   "to": 1782,
+   "nature": "law",
+   "text": "After a feared rising, Virginia in 1723 barred free Black people from meeting enslaved people, from keeping guns and from voting, and taxed them more. It also all but closed the road to freedom.",
+   "source_ids": [
+    "russell1913"
+   ],
+   "verification": "read_in_source",
+   "evidence": "By an act passed in 1723 they were forbidden to visit or mect with slaves and to carry or own a firelock.*” They were deprived of the right to vote at elections and dis- criminated against in the levying of taxes"
+  },
+  {
+   "parties": [
+    "free people of colour of Brazil",
+    "Portuguese Crown"
+   ],
+   "from": 1809,
+   "to": 1815,
+   "nature": "law",
+   "text": "Koster found Brazil’s legal bars on free people of colour largely ignored. A man could be written down as white. He thought poverty held mulattoes down more than colour did.",
+   "source_ids": [
+    "koster1816"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In Brazil, even the trifling regulations which exist against them remain unattended to. A mulatto enters into holy orders or is appointed a magistrate, his papers stating him to be a white man, but his appearance plainly denoting the contrary."
+  },
+  {
+   "parties": [
+    "free Black sailors of Curaçao",
+    "Dutch governor"
+   ],
+   "from": 1750,
+   "to": 1770,
+   "nature": "flight",
+   "text": "On Curaçao free Black and mulatto sailors needed a signed paper to go to sea, because enslaved sailors had been borrowing the freedom papers of free people. Free people had helped them do it.",
+   "note": "The passage names governor Jacob van Bosvelt but gives no year; the dates are a rough bracket.",
+   "source_ids": [
+    "klooster1994"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Governor Jacob van Bosvelt put an end to this custom by reintroducing a regulation which permitted free blacks and mulattoes only to be recruited when they possessed a document signed by the bailiff"
+  }
+ ],
+ "mother_country": [
+  {
+   "from": "Spain",
+   "to": "Spanish America",
+   "text": "Madrid sold rank to people of colour by a printed price list, first in 1795 and again on 3 August 1801.",
+   "recalled_part": "A common reading is that the money mattered less than the message: the king, not the local elite, decided who counted as white.",
+   "source_ids": [
+    "gilfortoul1907"
+   ],
+   "verification": "read_in_source",
+   "evidence": "expidió otra real cédula de gracias al sacar, con fecha del 3 de agosto de 1801"
+  },
+  {
+   "from": "Spain",
+   "to": "Spanish America",
+   "text": "The marriage law of 1776 was sent to the colonies in 1778 with a change: it would not apply to Black people, mulattoes, coyotes and similar castas, except men serving as militia officers.",
+   "source_ids": [
+    "zamora4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Por la real cédula de 7 de abril de 78, en que se mandó publicar y observar la pragmática sanción de 23 de marzo de 1776"
+  },
+  {
+   "from": "France",
+   "to": "Saint-Domingue",
+   "text": "In 1768 France made all free men of colour in Saint-Domingue serve in segregated companies.",
+   "source_ids": [
+    "loix5"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Les Gens de couleur , libres ou affranchis , depuis l'âge de 15\" ans jusqu'à 60"
+  },
+  {
+   "from": "France",
+   "to": "French colonies",
+   "text": "France passed a law in favour of free people of colour on 4 April 1792.",
+   "recalled_part": "It gave them the same political rights as whites. It came after months of war and was meant to win their help against the rising of the enslaved.",
+   "source_ids": [
+    "edwards3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the decree of the 4th of April, in favour of the free people of colour"
+  },
+  {
+   "from": "Portugal",
+   "to": "Brazil",
+   "text": "The governor for Portugal raised a separate artillery regiment of free pardo men in Bahia, next to the older Henrique Dias corps of free Black men.",
+   "source_ids": [
+    "vilhena"
+   ],
+   "verification": "read_in_source",
+   "evidence": "o chamado Quarto Regimento Au- xiliar de Artilharia, composto dos homens pardos, ou mulatos livres e levantado no tempo em que governou esta Capitania o Exmo. Conde de Povolide."
+  }
+ ],
+ "flows": [],
+ "events": [
+  {
+   "year": 1623,
+   "title": "Mulattoes barred from the notary’s office",
+   "text": "The Crown repeated to the court of Panama its ban of 1621 on mulattoes serving as notaries. The repeat suggests that some were doing so.",
+   "source_ids": [
+    "konetzke_doc"
+   ],
+   "verification": "read_in_source",
+   "evidence": "R.C. QUE LOS MULATOS NO PUEDAN SER ESCRIBANOS San Lorenzo, 15 de octubre de 1623"
+  },
+  {
+   "year": 1631,
+   "title": "Free Black militia of Lima freed from tribute",
+   "text": "A royal order of 16 December 1631 reported that Lima’s free Black men had served well when the Dutch attacked Callao, and that they should be spared the tribute of 400 pesos a year.",
+   "source_ids": [
+    "konetzke_doc"
+   ],
+   "verification": "read_in_source",
+   "evidence": "sirvieron en la ocasión que el holandés acudió a tomar el puerto del Callao tan bien y puntualmente … sería justo relevarlos del tributo que pagan que es de cuatrocien- tos pesos cada año"
+  },
+  {
+   "year": 1685,
+   "title": "The Code Noir promises freed people equal rights",
+   "text": "Article 59 of the French slave code gave freed people the same rights as people born free. Later local rules took most of this away.",
+   "source_ids": [
+    "codenoir"
+   ],
+   "verification": "read_in_source",
+   "evidence": "LIX. O&royons aux afranchis les mêmes droits , privilèges & im¬ munités dont joüiffent les perfon¬ nes nées libres"
+  },
+  {
+   "year": 1764,
+   "title": "Medicine closed to men of colour in Saint-Domingue",
+   "text": "Raimond dated the turn against his class to the 1760s. This ban was one of the first steps.",
+   "source_ids": [
+    "raimond1791"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En avril 1764 , on défendit aux hommes de couleur d exercer cet art utile"
+  },
+  {
+   "year": 1768,
+   "title": "Officers of colour lose their commissions",
+   "text": "Free men of colour who had been militia officers in Saint-Domingue were stripped of their rank. Raimond names Labadie, Bourry, Delaunay and d’Avesne.",
+   "source_ids": [
+    "raimond1791"
+   ],
+   "verification": "read_in_source",
+   "evidence": "mes- sieurs Guillaume Labadie , Jacques Bourry , Jac- ques Delaunay , d'Avesne, et beaucoup d'autres, avoient des brevets de capitaine et de lieutenant d^s milices : en 1768 on les en dépouilla , quoi- qu'ils eussent parfaitement servi en cette qualité"
+  },
+  {
+   "year": 1773,
+   "title": "The names rule in Saint-Domingue",
+   "text": "Officials forbade free people of colour to use the names of white families.",
+   "source_ids": [
+    "loix5"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Le nom d'une race blanche usurpé pei'.!: mettre du doute dans l'état des personnes"
+  },
+  {
+   "year": 1778,
+   "title": "Spanish marriage law reaches America",
+   "text": "Parents could now go to court to stop unequal marriages. Castas were left outside it.",
+   "source_ids": [
+    "zamora4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la primera que no se entendiese dicha pragmática con los negros , mulatos , coyotes, é individuos de razas y castas semejantes"
+  },
+  {
+   "year": 1779,
+   "title": "Free men of colour raised for war in North America",
+   "text": "France raised a corps of free men of colour in Saint-Domingue on 12 March 1779.",
+   "recalled_part": "It fought at Savannah that autumn. Several later leaders are said to have served in it; the lists are disputed.",
+   "source_ids": [
+    "ord1779"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ORDONNANCE PoRTANT formation d’un Corps de Chaffeurs - Volon- taires de Gens de couleur de Saint-Domingue, du 12 mars 1779"
+  },
+  {
+   "year": 1791,
+   "title": "Decree of 15 May 1791",
+   "text": "The French National Assembly passed a decree that opened the crisis over free people of colour.",
+   "recalled_part": "It gave political rights only to those born to a free father and a free mother. White colonists refused to accept it.",
+   "source_ids": [
+    "stoddard1914"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the passage of the momentous National Decree of May 15, 1791"
+  },
+  {
+   "year": 1792,
+   "title": "Law of 4 April 1792",
+   "text": "France sent commissioners to enforce a new law on free people of colour.",
+   "recalled_part": "The law gave all free men of colour equal political rights with whites, the first such general measure in a slave empire.",
+   "source_ids": [
+    "stoddard1914"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Coercive Nature of the Law of the 4th of April"
+  },
+  {
+   "year": 1795,
+   "title": "Gracias al sacar: a price for whiteness",
+   "text": "The Crown’s price list of 10 February 1795 let pardos buy release from their status. A few families, such as the Bejaranos and the Landaetas, gained entry to the university and the church.",
+   "source_ids": [
+    "artigas2018"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la real cédula de 10 de febrero de 1795 fue ejecutada, permitiéndoles a algunos pardos beneméritos ingresar a la Universidad y al servicio eclesiástico, tales como los Bejarano y los Landaeta"
+  },
+  {
+   "year": 1796,
+   "title": "Diego Mejías Bejarano wins his grant",
+   "text": "On 12 July 1796 Diego Mejías Bejarano of Caracas was released from the status of pardo for 500 reales. The Caracas council sent the king a long protest that November.",
+   "source_ids": [
+    "artigas2018",
+    "blanco1875"
+   ],
+   "verification": "read_in_source",
+   "evidence": "al obtener el 12 de julio de 1796 dispensa de su calidad de pardo, por el pago al tesoro real de 500 reales de vellón"
+  },
+  {
+   "year": 1799,
+   "title": "Plot at Maracaibo",
+   "text": "A pardo militia officer, Francisco Javier Pirela, was at the centre of a plot in Maracaibo.",
+   "source_ids": [
+    "gilfortoul1907"
+   ],
+   "verification": "read_in_source",
+   "evidence": "sub- teniente de una compaíiía de milicias de pardos"
+  },
+  {
+   "year": 1801,
+   "title": "Prices go up",
+   "text": "A new list raised the prices: 700 reales for a pardo, 1,100 for a quinterón, 1,400 for the title Don.",
+   "source_ids": [
+    "gilfortoul1907"
+   ],
+   "verification": "read_in_source",
+   "evidence": "por la concesión del distintivo de Don, 1400 reales; por la dispensación de la calidad de pardo, 700 reales, y por la de quinterón 1100."
+  },
+  {
+   "year": 1805,
+   "title": "Marriage across colour lines needs leave",
+   "text": "Cases from Cuba, one of them about María Josefa de Regla Travieso, a free Black woman and daughter of freed parents, led to the royal order of 15 October 1805 on unequal marriages.",
+   "source_ids": [
+    "zamora4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Maria Josefa de Regla Tra- vieso, morena libre, hija de negros libertos"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "Que les hommes de couleur ne sont point, comme le répètent éternellement les planteurs, des affranchis qui doivent leur liberté aux blancs.",
+   "evidence": "Que les hommes de couleur ne sont point, comme le répètent éternellement les planteurs , des affranchis qui doivent leur liberté aux blancs.",
+   "author": "Julien Raimond, free man of colour of Saint-Domingue",
+   "work": "Observations sur l’origine et les progrès du préjugé des colons blancs contre les hommes de couleur",
+   "year": 1791,
+   "context": "Raimond argued in Paris that most of his class had been born free. He is the clearest voice of free people of colour in this dossier.",
+   "recalled_part": "He owned enslaved people himself, and at this date asked for equality among the free, not for an end to slavery.",
+   "translation": "That men of colour are not, as the planters forever repeat, freed slaves who owe their liberty to the whites.",
+   "source_ids": [
+    "raimond1791"
+   ],
+   "verification": "read_in_source"
+  },
+  {
+   "text": "por la poca estimación que se hace dellas les obligan a limpiar las calles",
+   "evidence": "por la poca estimación que se hace dellas les obligan a limpiar las calles",
+   "author": "Lucas Gutiérrez, for the companies of free Black men of Havana, as repeated in a royal order",
+   "work": "Royal order to the governor of Havana, 17 September 1662",
+   "year": 1662,
+   "context": "The free Black companies served like the Spanish ones, yet were made to clean the streets. They took their complaint to the king.",
+   "translation": "because they are held in low regard, they are forced to clean the streets",
+   "source_ids": [
+    "konetzke_doc"
+   ],
+   "verification": "read_in_source"
+  },
+  {
+   "text": "gentes bajas que componen la mayor parte de las poblaciones, y son por su natural, soberbias, ambiciosas de los honores y de igualarse con los blancos",
+   "evidence": "gentes bujus que componen la mayor parte de las poblaciones, y son por su na- tural, soberbias, ambiciosas de los honores y deigualarse con los blancos",
+   "author": "City council of Caracas",
+   "work": "Report to the king against the royal order on gracias al sacar, 28 November 1796",
+   "year": 1796,
+   "context": "The white elite attacks the pardos. The insult is theirs. The passage also admits that pardos were most of the people.",
+   "translation": "low people who make up the greater part of the towns, and who are by nature proud, eager for honours and to be made equal with the whites",
+   "source_ids": [
+    "blanco1875"
+   ],
+   "verification": "read_in_source"
+  },
+  {
+   "text": "Do you think me not so white as yourself?",
+   "evidence": "he is frequently heard to say, ‘‘Do-you think me not so white as yourself?”",
+   "author": "A saying among ordinary people in New Spain, reported by Alexander von Humboldt",
+   "work": "Political Essay on the Kingdom of New Spain, vol. 1",
+   "year": 1811,
+   "context": "Humboldt says a common man used these words when he quarrelled with a titled lord.",
+   "source_ids": [
+    "humboldt_ns1"
+   ],
+   "verification": "read_in_source"
+  },
+  {
+   "text": "cette barrière insurmontable que l'opinion publique a posée, et que la sagesse du Gouvernement maintient",
+   "evidence": "gens de couleur cette barrière insurmontable que l'opinion publique à posée, et que la sagesse du Gouvernement maintient.",
+   "author": "Governor and intendant of Saint-Domingue",
+   "work": "Rule on the names of free people of colour, 1773",
+   "year": 1773,
+   "context": "The reason given for making free people of colour drop the names of white families.",
+   "translation": "this barrier that cannot be crossed, which public opinion has set up and which the wisdom of the Government maintains",
+   "source_ids": [
+    "loix5"
+   ],
+   "verification": "read_in_source"
+  },
+  {
+   "text": "their attachment is received without approbation; and their diligence exerted without reward",
+   "evidence": "their attachment-is received without approbatian ; and their diligence exerted without reward",
+   "author": "Bryan Edwards, Jamaican slaveholder",
+   "work": "The History, Civil and Commercial, of the British Colonies in the West Indies, vol. 2",
+   "year": 1793,
+   "context": "Edwards on free people of colour in the British islands. He thought the laws against them unwise, but still wanted a line kept between them and whites.",
+   "source_ids": [
+    "edwards2"
+   ],
+   "verification": "read_in_source"
+  }
+ ],
+ "sources": [
+  {
+   "id": "aimes1907",
+   "citation": "Hubert H. S. Aimes, A History of Slavery in Cuba, 1511 to 1868 (New York, 1907)",
+   "type": "secondary",
+   "ref": "ia:ahistoryslavery00aimegoog",
+   "url": "https://archive.org/details/ahistoryslavery00aimegoog"
+  },
+  {
+   "id": "sagra1831",
+   "citation": "Ramón de la Sagra, Historia económico-política y estadística de la isla de Cuba (Havana, 1831)",
+   "type": "primary",
+   "ref": "ia:historiaeconomi00sagrgoog",
+   "url": "https://archive.org/details/historiaeconomi00sagrgoog"
+  },
+  {
+   "id": "middeldyk1903",
+   "citation": "R. A. Van Middeldyk, The History of Puerto Rico (New York, 1903)",
+   "type": "secondary",
+   "ref": "gut:12272",
+   "url": "https://www.gutenberg.org/ebooks/12272"
+  },
+  {
+   "id": "flinter1834",
+   "citation": "George D. Flinter, An Account of the Present State of the Island of Puerto Rico (London, 1834)",
+   "type": "primary",
+   "ref": "ia:anaccountpresen00flingoog",
+   "url": "https://archive.org/details/anaccountpresen00flingoog"
+  },
+  {
+   "id": "fraser1891",
+   "citation": "Lionel M. Fraser, History of Trinidad, vol. 1 (Port of Spain, 1891). Prints census returns",
+   "type": "secondary",
+   "ref": "ia:historyoftrinida01fras",
+   "url": "https://archive.org/details/historyoftrinida01fras"
+  },
+  {
+   "id": "depons1807",
+   "citation": "F. Depons, Travels in South America, 1801-1804, vol. 1 (London, 1807). The author was a French agent at Caracas",
+   "type": "primary",
+   "ref": "ia:travelsinsoutha01ponsgoog",
+   "url": "https://archive.org/details/travelsinsoutha01ponsgoog"
+  },
+  {
+   "id": "silvestre1789",
+   "citation": "Francisco Silvestre, Descripción del Reyno de Santa Fé de Bogotá (written 1789; lists mostly of 1778-79)",
+   "type": "primary",
+   "ref": "ia:descripcion-del-reyno-de-santa-fe-de-bogota",
+   "url": "https://archive.org/details/descripcion-del-reyno-de-santa-fe-de-bogota"
+  },
+  {
+   "id": "taboada1796",
+   "citation": "Francisco Gil de Taboada y Lemos, Relacion (1796), in Memorias de los vireyes, vol. 6 (Lima, 1859)",
+   "type": "primary",
+   "ref": "ia:memoriasdelosvi03perugoog",
+   "url": "https://archive.org/details/memoriasdelosvi03perugoog"
+  },
+  {
+   "id": "aguirre1946",
+   "citation": "Gonzalo Aguirre Beltrán, La población negra de México (1946)",
+   "type": "secondary",
+   "ref": "ia:aguirre-beltran-la-poblacion-negra-de-mexico",
+   "url": "https://archive.org/details/aguirre-beltran-la-poblacion-negra-de-mexico"
+  },
+  {
+   "id": "consulado1811",
+   "citation": "Real Consulado de Guatemala, Apuntamientos sobre la agricultura y comercio del Reyno de Guatemala (Nueva Guatemala, 1811)",
+   "type": "primary",
+   "ref": "ia:apuntamientossobrela00guat",
+   "url": "https://archive.org/details/apuntamientossobrela00guat"
+  },
+  {
+   "id": "rapm1899",
+   "citation": "Revista do Archivo Publico Mineiro, IV (1899), pp. 294-296: population tables of Minas Gerais",
+   "type": "primary",
+   "ref": "ia:revistadoarchiv02minegoog",
+   "url": "https://archive.org/details/revistadoarchiv02minegoog"
+  },
+  {
+   "id": "moreau1797",
+   "citation": "M. L. E. Moreau de Saint-Méry, Description ... de la partie française de l'isle Saint-Domingue, vol. 1 (Philadelphia, 1797). The author was a creole lawyer who defended slavery",
+   "type": "primary",
+   "ref": "ia:descriptiontopog00more",
+   "url": "https://archive.org/details/descriptiontopog00more"
+  },
+  {
+   "id": "stoddard1914",
+   "citation": "T. Lothrop Stoddard, The French Revolution in San Domingo (Boston, 1914). Used only for archival figures and dates: the author was a white supremacist and his interpretation is not followed",
+   "type": "secondary",
+   "ref": "ia:frenchrevolution00stod_0",
+   "url": "https://archive.org/details/frenchrevolution00stod_0"
+  },
+  {
+   "id": "daney1846",
+   "citation": "Sidney Daney, Histoire de la Martinique, vol. 4 (Fort-Royal, 1846)",
+   "type": "secondary",
+   "ref": "ia:histoiredelamar00marcgoog",
+   "url": "https://archive.org/details/histoiredelamar00marcgoog"
+  },
+  {
+   "id": "boyer1823",
+   "citation": "E.-E. Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 2 (Paris, 1823)",
+   "type": "primary",
+   "ref": "ia:lesantillesfranc02boye",
+   "url": "https://archive.org/details/lesantillesfranc02boye"
+  },
+  {
+   "id": "robertson1911",
+   "citation": "J. A. Robertson, ed., Louisiana under the Rule of Spain, France, and the United States, vol. 1 (Cleveland, 1911)",
+   "type": "primary",
+   "ref": "ia:robertsonwithsp01alligoog",
+   "url": "https://archive.org/details/robertsonwithsp01alligoog"
+  },
+  {
+   "id": "martin_la",
+   "citation": "François-Xavier Martin, The History of Louisiana (1827-29; New Orleans, 1882 edition)",
+   "type": "secondary",
+   "ref": "ia:historyoflouisia00mart",
+   "url": "https://archive.org/details/historyoflouisia00mart"
+  },
+  {
+   "id": "edwards1",
+   "citation": "Bryan Edwards, The History, Civil and Commercial, of the British Colonies in the West Indies, vol. 1 (London, 1801 edition)",
+   "type": "primary",
+   "ref": "ia:historycivilcomm01edwa_0",
+   "url": "https://archive.org/details/historycivilcomm01edwa_0"
+  },
+  {
+   "id": "edwards2",
+   "citation": "Bryan Edwards, The History, Civil and Commercial, of the British Colonies in the West Indies, vol. 2 (London, 1793). The author was a Jamaican slaveholder",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_the-history-civil-and-c_edwards-bryan_1793_2",
+   "url": "https://archive.org/details/bim_eighteenth-century_the-history-civil-and-c_edwards-bryan_1793_2"
+  },
+  {
+   "id": "edwards3",
+   "citation": "Bryan Edwards, Historical Survey of St Domingo, in the History, vol. 3 (London, 1801)",
+   "type": "primary",
+   "ref": "ia:historycivilcomm03edwa_0",
+   "url": "https://archive.org/details/historycivilcomm03edwa_0"
+  },
+  {
+   "id": "watson1979",
+   "citation": "Karl Watson, The Civilised Island, Barbados: A Social History, 1750-1816 (Barbados, 1979)",
+   "type": "secondary",
+   "ref": "ia:the-civilised-island-barbados-by-karl-watson-1979",
+   "url": "https://archive.org/details/the-civilised-island-barbados-by-karl-watson-1979"
+  },
+  {
+   "id": "pc1789",
+   "citation": "Report of the Lords of the Committee of Council (London, 1789), reprinted in British Documents on Slave Holding and the Slave Trade, vol. 2",
+   "type": "primary",
+   "ref": "ia:british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-2_202507",
+   "url": "https://archive.org/details/british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-2_202507"
+  },
+  {
+   "id": "southey2",
+   "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
+   "type": "secondary",
+   "ref": "ia:chronologicalhis02sout",
+   "url": "https://archive.org/details/chronologicalhis02sout"
+  },
+  {
+   "id": "southey3",
+   "citation": "Thomas Southey, Chronological History of the West Indies, vol. 3 (London, 1827)",
+   "type": "secondary",
+   "ref": "ia:india.history.resource.35486",
+   "url": "https://archive.org/details/india.history.resource.35486"
+  },
+  {
+   "id": "klooster1994",
+   "citation": "Wim Klooster, 'Subordinate but Proud: Curaçao's Free Blacks and Mulattoes in the Eighteenth Century', New West Indian Guide 68:3-4 (1994), 283-300",
+   "type": "secondary",
+   "ref": "ia:DLOC-DIG-NWIG-00088",
+   "url": "https://archive.org/details/DLOC-DIG-NWIG-00088"
+  },
+  {
+   "id": "wolbers1861",
+   "citation": "Julien Wolbers, Geschiedenis van Suriname (Amsterdam, 1861)",
+   "type": "secondary",
+   "ref": "gut:56257",
+   "url": "https://www.gutenberg.org/ebooks/56257"
+  },
+  {
+   "id": "west1794",
+   "citation": "Hans West, Beyträge zur Beschreibung von St. Croix (Copenhagen, 1794)",
+   "type": "primary",
+   "ref": "ia:beytrgezurbeschr00west",
+   "url": "https://archive.org/details/beytrgezurbeschr00west"
+  },
+  {
+   "id": "rossiter1909",
+   "citation": "W. S. Rossiter, A Century of Population Growth, 1790-1900 (Bureau of the Census, 1909)",
+   "type": "secondary",
+   "ref": "ia:centuryofpopulat00unit",
+   "url": "https://archive.org/details/centuryofpopulat00unit"
+  },
+  {
+   "id": "russell1913",
+   "citation": "John H. Russell, The Free Negro in Virginia, 1619-1865 (Baltimore, 1913)",
+   "type": "secondary",
+   "ref": "ia:freenegroinvirgi31russ",
+   "url": "https://archive.org/details/freenegroinvirgi31russ"
+  },
+  {
+   "id": "zamora3",
+   "citation": "José María Zamora y Coronado, Biblioteca de legislación ultramarina, vol. 3 (Madrid, 1845). Prints laws and tariffs",
+   "type": "primary",
+   "ref": "ia:BResRB60133",
+   "url": "https://archive.org/details/BResRB60133"
+  },
+  {
+   "id": "zamora4",
+   "citation": "José María Zamora y Coronado, Biblioteca de legislación ultramarina, vol. 4 (Madrid, 1845)",
+   "type": "primary",
+   "ref": "ia:BResRB60134",
+   "url": "https://archive.org/details/BResRB60134"
+  },
+  {
+   "id": "zamora6",
+   "citation": "José María Zamora y Coronado, Biblioteca de legislación ultramarina, vol. 6 (Madrid, 1846)",
+   "type": "primary",
+   "ref": "ia:BResRB60136",
+   "url": "https://archive.org/details/BResRB60136"
+  },
+  {
+   "id": "artigas2018",
+   "citation": "Yuleida Artigas, Los pardos en el orden institucional borbónico de la Provincia de Venezuela (1776-1810) (2018)",
+   "type": "secondary",
+   "ref": "ia:artigas-y.-los-pardos-en-el-orden-institucional-borbonico-de-la-provincia-de-ven",
+   "url": "https://archive.org/details/artigas-y.-los-pardos-en-el-orden-institucional-borbonico-de-la-provincia-de-ven"
+  },
+  {
+   "id": "gilfortoul1907",
+   "citation": "José Gil Fortoul, Historia constitucional de Venezuela, vol. 1 (Berlin, 1907)",
+   "type": "secondary",
+   "ref": "ia:historiaconstit00unkngoog",
+   "url": "https://archive.org/details/historiaconstit00unkngoog"
+  },
+  {
+   "id": "blanco1875",
+   "citation": "José Félix Blanco and Ramón Azpurúa, Documentos para la historia de la vida pública del Libertador, vol. 1 (Caracas, 1875)",
+   "type": "primary",
+   "ref": "ia:documentos-para-la-historia-de-la-vida-publica-del-libertador-vol-I",
+   "url": "https://archive.org/details/documentos-para-la-historia-de-la-vida-publica-del-libertador-vol-I"
+  },
+  {
+   "id": "humboldt_ns1",
+   "citation": "Alexander von Humboldt, Political Essay on the Kingdom of New Spain, trans. John Black, vol. 1 (1811)",
+   "type": "primary",
+   "ref": "ia:b32887036_0001",
+   "url": "https://archive.org/details/b32887036_0001"
+  },
+  {
+   "id": "recop1681",
+   "citation": "Recopilación de leyes de los reynos de las Indias (Madrid, 1681), book 7, title 5",
+   "type": "primary",
+   "ref": "ia:b32219830_0002",
+   "url": "https://archive.org/details/b32219830_0002"
+  },
+  {
+   "id": "konetzke_doc",
+   "citation": "Richard Konetzke, ed., Colección de documentos para la historia de la formación social de Hispanoamérica, 1493-1810, vol. 2 (Madrid, 1958)",
+   "type": "primary",
+   "ref": "ia:konetzke-r.-comp.-coleccion-de-documentos-para-la-historia-de-la-formacion-socia_202308",
+   "url": "https://archive.org/details/konetzke-r.-comp.-coleccion-de-documentos-para-la-historia-de-la-formacion-socia_202308"
+  },
+  {
+   "id": "konetzke1977",
+   "citation": "Richard Konetzke, América Latina II: La época colonial (Spanish edition, 1977)",
+   "type": "secondary",
+   "ref": "ia:konetzke-richard.-america-latina-ii.-la-epoca-colonial-husxxi-1977",
+   "url": "https://archive.org/details/konetzke-richard.-america-latina-ii.-la-epoca-colonial-husxxi-1977"
+  },
+  {
+   "id": "katzew2004",
+   "citation": "Ilona Katzew, La pintura de castas: representaciones raciales en el México del siglo XVIII (2004)",
+   "type": "secondary",
+   "ref": "ia:katzew-ilona.-la-pintura-de-castas.-representaciones-raciales-en-el-mexico-del-siglo-xviii-ocr-2004",
+   "url": "https://archive.org/details/katzew-ilona.-la-pintura-de-castas.-representaciones-raciales-en-el-mexico-del-siglo-xviii-ocr-2004"
+  },
+  {
+   "id": "codenoir",
+   "citation": "Le Code noir, ou Recueil des reglemens rendus jusqu'à présent (Paris, 18th-century printing of the 1685 edict)",
+   "type": "primary",
+   "ref": "ia:codenoirourecuei00fran",
+   "url": "https://archive.org/details/codenoirourecuei00fran"
+  },
+  {
+   "id": "loix5",
+   "citation": "Moreau de Saint-Méry, ed., Loix et constitutions des colonies françoises de l'Amérique sous le vent, vol. 5 (1766-1779)",
+   "type": "primary",
+   "ref": "ia:loixetconstituti05fran",
+   "url": "https://archive.org/details/loixetconstituti05fran"
+  },
+  {
+   "id": "ord1779",
+   "citation": "Ordonnance portant formation d'un Corps de Chasseurs-Volontaires de Gens de couleur de Saint-Domingue, du 12 mars 1779",
+   "type": "primary",
+   "ref": "ia:ordonnanceportan00sain",
+   "url": "https://archive.org/details/ordonnanceportan00sain"
+  },
+  {
+   "id": "raimond1791",
+   "citation": "Julien Raimond, Observations sur l'origine et les progrès du préjugé des colons blancs contre les hommes de couleur (Paris, 1791)",
+   "type": "primary",
+   "ref": "ia:observationssurl7880raim",
+   "url": "https://archive.org/details/observationssurl7880raim"
+  },
+  {
+   "id": "gregoire1789",
+   "citation": "Henri Grégoire, Mémoire en faveur des gens de couleur ou sang-mêlés de St.-Domingue (Paris, 1789)",
+   "type": "primary",
+   "ref": "ia:mmoireenfaveurde00fran",
+   "url": "https://archive.org/details/mmoireenfaveurde00fran"
+  },
+  {
+   "id": "vilhena",
+   "citation": "Luís dos Santos Vilhena, Recopilação de noticias soteropolitanas e brasilicas, vol. 1 (written about 1798-1802; Bahia, 1921)",
+   "type": "primary",
+   "ref": "ia:recopilaodenotic01vilh",
+   "url": "https://archive.org/details/recopilaodenotic01vilh"
+  },
+  {
+   "id": "koster1816",
+   "citation": "Henry Koster, Travels in Brazil (London, 1816)",
+   "type": "primary",
+   "ref": "ia:travelsinbrazil00kost",
+   "url": "https://archive.org/details/travelsinbrazil00kost"
+  },
+  {
+   "id": "banc_nm",
+   "citation": "H. H. Bancroft, History of Arizona and New Mexico (San Francisco, 1889), as cited in the new_mexico_texas dossier",
+   "type": "secondary",
+   "ref": "ia:historyofarizona17banc",
+   "url": "https://archive.org/details/historyofarizona17banc"
+  },
+  {
+   "id": "azara1",
+   "citation": "Félix de Azara, Descripción é historia del Paraguay y del Río de la Plata, vol. 1 (Madrid, 1847)",
+   "type": "primary",
+   "ref": "ia:descripcionehist01azar",
+   "url": "https://archive.org/details/descripcionehist01azar"
+  }
+ ],
+ "disputes": [
+  "Saint-Domingue, about 1787-1790: free people of colour are put at 20,000 (Marbois), 22,000 (1788 return, in Stoddard), 24,000 (common opinion in Edwards), 28,000 (Moreau) 26,600 (Marbois for 1789, in Stoddard) and 36,000 (Malenfant). The white officials who counted had reasons to play the number down, and Raimond to play it up. Show a range.",
+  "Origins in Saint-Domingue: Raimond claimed in 1791 that fewer than 200 of his class had been slaves themselves. Moreau wrote that seven or eight thousand people had been freed in the last ten years. Raimond spoke for old, propertied families; Moreau wrote as a defender of the colonists. Both cannot be right as they stand.",
+  "Venezuela about 1800: Depons put freed people and their descendants at 40 percent. Humboldt gave 51 percent for \"mixed\" people, who include mestizos. Restrepo gave 433,000 free pardos of 900,000 (48 percent) for about 1810. The gap is mainly one of category.",
+  "New Granada: 368,093 \"libres\" in 1778 (Silvestre) and 140,000 \"pardos libres\" about 1810 (Restrepo) do not show a fall. The first counts every free person not white or Indian; the second only those of African descent, by rough estimate.",
+  "New Spain: Humboldt thought mixed people almost as many as Indians (2.4 million). Navarro y Noriega said 1,338,000, or 22 in 100, and put those of African origin at perhaps half a million. Aguirre Beltrán worked out 369,790 for 1793 and 624,461 for 1810. The split of \"castas\" by ancestry is a modern sum, not a count.",
+  "Louisiana 1785: one printed copy has 1,303 free people of colour, another scan 1,803. The row adds up only with 1,303.",
+  "Suriname: about 650 (Nassy and others, 1788) or 1,760 (Wolbers, 1791). A real jump of that size in three years is unlikely, so at least one count is partial.",
+  "Barbados: 838 is dated 1786 by Watson, while the figure appears for 1783 in Pitman’s tables. Martinique 1788 appears as 4,805 (Daney) and as 4,851 in another digest.",
+  "What gracias al sacar did: older books present it as a door to whiteness for pardos. The sources opened here name only a few families, all in Venezuela. Others passed quietly through parish books and courts, as Humboldt and Koster describe.",
+  "Casta paintings are often shown as a map of Mexican society. Katzew reads them as elite images of order. (From memory, not checked here: parish books and censuses used only a handful of the labels.)"
+ ],
+ "gaps": [
+  "No single source counts free people of colour across the Americas. The table joins returns from 1774 to 1810 made by different officials with different words. Use the \"comparability\" field: A = free people of African descent; B = mostly so, or a modern estimate; C = a wide class that includes mestizos.",
+  "Santo Domingo (1789), Chile (1778), Buenos Aires (1778), Bahia, Pernambuco and Quito have figures that do not split free from enslaved, or free people of colour from whites. They are left out rather than guessed.",
+  "Little here comes from women’s own words, which matters because, from memory, women were the majority of freed people in many towns. The voices_women dossier should be checked.",
+  "Lay brotherhoods of free Black and pardo people, central to social life in Brazil and Spanish America, were not found in the texts opened, apart from pardo musicians serving churches in Caracas.",
+  "Militia size was found for Venezuela, Bahia and Saint-Domingue only. Cuba (1737) is in the cuba dossier. The Spanish Louisiana companies were not traced beyond one line in Martin.",
+  "Ann Twinam, Purchasing Whiteness (2015), and John D. Garrigus, Before Haiti (2006), are leading modern studies (named from memory). Neither was read, so the total number of gracias al sacar cases for pardos is not given.",
+  "People of mixed Native and European descent outside the Spanish and Portuguese empires, such as the families of the Great Lakes fur trade, are not covered here; see great_lakes and canada_new_france."
+ ]
+}

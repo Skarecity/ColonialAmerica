@@ -1,0 +1,2405 @@
+{
+ "id": "flow_manufactures_balance",
+ "name": "European goods and the balance of trade",
+ "kind": "flow",
+ "summary": "Europe sold cloth, tools, guns and fine goods to the Americas, and the colonies had to find a way to pay. England's customs books show two opposite patterns. The mainland colonies bought more than they sold: in 1771-74 about £3.0 million of goods a year against £1.3 million sent back. They covered the gap by selling fish, flour and timber to the West Indies and southern Europe, by shipping, and on credit. The sugar islands, worked by enslaved Africans, did the reverse. In 1773 they sent England more than twice what they bought. Spanish America paid mainly in silver, and much of its cloth was never Spanish: a French report of 1691 gives Spain about one part in fourteen of the fleets' cargo. Smugglers filled in where law raised prices. In the Andes, governors forced people to buy goods at several times their cost. Cherokee leaders argued over the price of a shirt. Customs values were fixed early in the century, so they measure quantity better than money, and nearly all the books miss smuggling.",
+ "observations": [
+  {
+   "metric": "colonial goods bought by England, yearly average",
+   "group": "n/a",
+   "year": 1705,
+   "value": 265480,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1701-10. Customs prices were fixed early in the century, so the series tracks quantities more than money.",
+   "series": "mainland_sells_to_england",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1701-10",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "2 249,814 2 324,534 286,435 284,798 187,073 150,961 321,972 204,295 335,788 309 , 134 395,021 255,397 226,05"
+  },
+  {
+   "metric": "English and re-exported goods bought by the colonies, yearly average",
+   "group": "n/a",
+   "year": 1705,
+   "value": 267303,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1701-10.",
+   "series": "mainland_buys_from_england",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1701-10",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "2 293,659 2 269,596 240,183 413,244 161,691 291,722 176,088 296,210 186,809 343,826 344,341 403 , 614 458,09"
+  },
+  {
+   "metric": "colonial goods bought by England, yearly average",
+   "group": "n/a",
+   "year": 1725,
+   "value": 518829,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1721-1730.",
+   "series": "mainland_sells_to_england",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1721-1730",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "572,585 575,282 605,324 637,135 526,303 415,650 462,681 461,761 437,696 493,871"
+  },
+  {
+   "metric": "English and re-exported goods bought by the colonies, yearly average",
+   "group": "n/a",
+   "year": 1725,
+   "value": 471340,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1721-1730.",
+   "series": "mainland_buys_from_england",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1721-1730",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "536,860 422,958 517,861 502,927 553 ,297 549,693 461,584 411,590 424,725 331,905"
+  },
+  {
+   "metric": "colonial goods bought by England, yearly average",
+   "group": "n/a",
+   "year": 1735,
+   "value": 667126,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1731-1740.",
+   "series": "mainland_sells_to_england",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1731-1740",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "718,416 754,276 620,212 775,382 699,764 652,326 611,350 669,633 519.036 650,863"
+  },
+  {
+   "metric": "English and re-exported goods bought by the colonies, yearly average",
+   "group": "n/a",
+   "year": 1735,
+   "value": 646193,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1731-1740.",
+   "series": "mainland_buys_from_england",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1731-1740",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "813,382 695,869 751,270 682,434 677,624 668,664 556,275 548,890 531,253 536,266"
+  },
+  {
+   "metric": "colonial goods bought by England, yearly average",
+   "group": "n/a",
+   "year": 1745,
+   "value": 708941,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1741-1750.",
+   "series": "mainland_sells_to_england",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1741-1750",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "814,768 663,524 716,626 660,715 559,500 554,431 667,524 880,807 659,227 912,291"
+  },
+  {
+   "metric": "English and re-exported goods bought by the colonies, yearly average",
+   "group": "n/a",
+   "year": 1745,
+   "value": 854745,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1741-1750.",
+   "series": "mainland_buys_from_england",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1741-1750",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1,313,083 1,230,386 830,433 726,669 755,926 535,253 640,881 829,273 800,052 885,492"
+  },
+  {
+   "metric": "colonial goods bought by England, yearly average",
+   "group": "n/a",
+   "year": 1755,
+   "value": 810165,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1751-1760.",
+   "series": "mainland_sells_to_england",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1751-1760",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "761,099 639,909 670,720 610,684 659,356 939,553 1,007,759 972,740 1,004,182 835,651"
+  },
+  {
+   "metric": "English and re-exported goods bought by the colonies, yearly average",
+   "group": "n/a",
+   "year": 1755,
+   "value": 1577414,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1751-1760.",
+   "series": "mainland_buys_from_england",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1751-1760",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "2,611,764 2,345,453 1,712,887 1,628,348 1,352,178 1,112,997 1,176,279 1,452,944 1,148,127 1,233,168"
+  },
+  {
+   "metric": "colonial goods bought by England, yearly average",
+   "group": "n/a",
+   "year": 1765,
+   "value": 1042619,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1761-1770.",
+   "series": "mainland_sells_to_england",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-1770",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1,015,535 1,060,206 1,251,454 1,096,079 1,043,958 1,151,698 I, 110,572 II, 106,161 742,632 847,892"
+  },
+  {
+   "metric": "English and re-exported goods bought by the colonies, yearly average",
+   "group": "n/a",
+   "year": 1765,
+   "value": 1797923,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1761-1770. Two boycotts fall in this decade.",
+   "series": "mainland_buys_from_england",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-1770",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1,925,571 1,336,122 2,157,218 1,900,923 1,804,333 1,944,114 2,249,710 1,631,997 1,377,160 1,652,078"
+  },
+  {
+   "metric": "colonial goods bought by England, yearly average",
+   "group": "n/a",
+   "year": 1772,
+   "value": 1335358,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1771-74, the four boom years before war.",
+   "series": "mainland_sells_to_england",
+   "derived": true,
+   "formula": "(1,339,840 + 1,258,515 + 1,369,229 + 1,373,846) / 4",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "4 1775 1,920,950 1774 1,373,846 1773 1,369,229 1772 _ 1,258,515 1771 1,339,840 1,015,535 1,060,206 1,251,454 1,096,079"
+  },
+  {
+   "metric": "English and re-exported goods bought by the colonies, yearly average",
+   "group": "n/a",
+   "year": 1772,
+   "value": 2971239,
+   "unit": "pounds sterling a year, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Average of 1771-74.",
+   "series": "mainland_buys_from_england",
+   "derived": true,
+   "formula": "(4,202,472 + 3,012,635 + 2,079,412 + 2,590,437) / 4",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "2,590,437 *2 ,079, 412 3,012,635 4,202,472"
+  },
+  {
+   "metric": "goods bought from England in one year",
+   "group": "n/a",
+   "year": 1771,
+   "value": 4202472,
+   "unit": "pounds sterling, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "The highest year of the whole colonial period, just after the boycott ended.",
+   "series": "mainland_buys_yearly",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "196,162 2,590,437 *2 ,079, 412 3,012,635 4,202,472 1,925,571 1,336,122 2,157,218"
+  },
+  {
+   "metric": "goods bought from England in one year",
+   "group": "n/a",
+   "year": 1768,
+   "value": 2157218,
+   "unit": "pounds sterling, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "Last year before the boycott took hold.",
+   "series": "mainland_buys_yearly",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "196,162 2,590,437 *2 ,079, 412 3,012,635 4,202,472 1,925,571 1,336,122 2,157,218"
+  },
+  {
+   "metric": "goods bought from England in one year",
+   "group": "n/a",
+   "year": 1769,
+   "value": 1336122,
+   "unit": "pounds sterling, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "The year most colonies refused British goods.",
+   "series": "mainland_buys_yearly",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "196,162 2,590,437 *2 ,079, 412 3,012,635 4,202,472 1,925,571 1,336,122 2,157,218"
+  },
+  {
+   "metric": "goods bought from England in one year",
+   "group": "n/a",
+   "year": 1775,
+   "value": 196162,
+   "unit": "pounds sterling, official values",
+   "scope": "the 13 mainland colonies, England only (not Scotland)",
+   "note": "War and a new boycott. Georgia, late to join, took over half of it.",
+   "series": "mainland_buys_yearly",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "196,162 2,590,437 *2 ,079, 412 3,012,635 4,202,472 1,925,571 1,336,122 2,157,218"
+  },
+  {
+   "metric": "goods bought from England in one year",
+   "group": "n/a",
+   "year": 1784,
+   "low": 3418400,
+   "high": 3418409,
+   "unit": "pounds sterling, official values",
+   "scope": "the former 13 colonies, England only",
+   "note": "First full year of peace. The last digit is unreadable in the scan.",
+   "series": "mainland_buys_yearly",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "38 2,306,529 1,709,928 1,794,214 1,431,255 2,078,744 3,418,40' 1,435,229 256,325 847,883 825,431 349,797 33,986 57,295 55,415 196,162 2,590,437 *2 ,079, 412 3,"
+  },
+  {
+   "metric": "share of England's exports going to the mainland colonies",
+   "group": "n/a",
+   "year": 1698,
+   "value": 7.0,
+   "unit": "percent of value",
+   "scope": "the 13 mainland colonies",
+   "note": "458,097 is the colony total for 1698 in Historical Statistics.",
+   "series": "share_of_english_exports",
+   "derived": true,
+   "formula": "458,097 / 6,522,104 x 100",
+   "source_ids": [
+    "whitworth",
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": " a[————f-f=|————-- Totals, — 4,732,360] 4| 1 6,522,104 16 1 106,017 8 12,695,762 —— 1 exceed 1 the Imports 1,789,744| "
+  },
+  {
+   "metric": "share of England's exports going to the mainland colonies",
+   "group": "n/a",
+   "year": 1773,
+   "value": 14.1,
+   "unit": "percent of value",
+   "scope": "the 13 mainland colonies",
+   "note": "2,079,412 is the corrected colony total in Historical Statistics. In 1774 it was 16.3.",
+   "series": "share_of_english_exports",
+   "derived": true,
+   "formula": "2,079,412 / 14,763,253 x 100",
+   "source_ids": [
+    "macp3",
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Imp. .nnd exp. of P-ngland 1 ,406,84 1 3 8 14,763,253 2 4 Imp. and exp. of Scotland 1,115,802"
+  },
+  {
+   "metric": "sugar-island goods bought by England",
+   "group": "n/a",
+   "year": 1698,
+   "value": 629730,
+   "unit": "pounds sterling, official values",
+   "scope": "the British sugar islands named in the note, England only",
+   "note": "Five islands. St Kitts has no entry. Scan digits checked against the printed surplus column.",
+   "series": "islands_sell_to_england",
+   "derived": true,
+   "formula": "Antigua 52,903 + Barbados 308,090 + Jamaica 189,567 + Montserrat 24,422 + Nevis 54,748",
+   "source_ids": [
+    "whitworth"
+   ],
+   "verification": "read_in_source",
+   "evidence": "(Antigua, — 5$2,903118] 8 20,758[11] 30 $32,145þ 7] 5 — — | Barbadoes, ——— 308,090[1c| 9 146,851]|—| 4 161,239|10| 5||— 3 „Bermudas, — 2,926 8011 3,971]10|— —|—| 1,045] 1] I & [Carolina, —— 97265 7] 6 18,462113] 1 — 91971: 3] 7 5 Hudſon's Bay, 8,0311011 4 2,853] 8| 6 ww 21101 ſons] mms & | Jamaica, — 189,567|ic| 4 120, 77/5 4 68,789 56 = 4 Montſerrat, — 24,422 2] 6 3.37212 8] 21,049] 9|1o|————|-|—- 4 Nevis, wh hs 54,748116] 8] 14,550 134 7 40,198] 2 r= mnimn= E | New England,. 31,254|18|10 93,517] 1010 | —— 1 62,262 3ʃ— & | New Providence, —— 184|14]10 —|—|— 18441410. | New York, 8,763|13] 8 25,279]14} 1———— 16, 516— 5 Penſylvania, — 2,720] 610 10,704 (1201 —— 75984 51 3 | Virginia, 174,053] 45 310,135|—|—|————|-[—-| 136, 08101507 Prize Goods,. — 160,996] 8] 3] 160,996 8] a[————f-f=|————-- Totals, — 4,732,360] 4| 1 6,522,104 16 1 106,017 8 12,695,762 —— 1 exceed 1 the Imports 1,789,744| —_— TRADE or GREAT B RITADN. \"in The IMPORTS and EXPORTS 8 with the EXCESS of each Country, | from CHRISTMAS, 698; to CHRISTMAS, 1699. 11 WIIL. III. Countries. 55 Imports. | Exports. I. Imports Exceſs. Exports Exceſs. | | 8 „ e | I. J. E d. F. |. 6 19,22 8018 7 96,295] 50 88]|-——|—|—- | 77,069] 7| 18 - Canaries, — * | © B4,2y8[11] 831] 35,972] /o 48,305| 3104 ——— Denmark and Norway, || 86,744|11| 9 37,606] 6]roJ]| 29,138] 4[104|—————|— _ Eaſt Country, — [ 224,546] 6| 5 |} 165,731] 9 3811 | 58,814|19] 14|—— —— Eaſt India, — [ 717,695] 4| 5 1556, 90813114 560, 78"
+  },
+  {
+   "metric": "goods bought by the sugar islands from England",
+   "group": "n/a",
+   "year": 1698,
+   "value": 306305,
+   "unit": "pounds sterling, official values",
+   "scope": "the British sugar islands named in the note, England only",
+   "note": "Same five islands.",
+   "series": "islands_buy_from_england",
+   "derived": true,
+   "formula": "Antigua 20,758 + Barbados 146,851 + Jamaica 120,774 + Montserrat 3,372 + Nevis 14,550",
+   "source_ids": [
+    "whitworth"
+   ],
+   "verification": "read_in_source",
+   "evidence": "(Antigua, — 5$2,903118] 8 20,758[11] 30 $32,145þ 7] 5 — — | Barbadoes, ——— 308,090[1c| 9 146,851]|—| 4 161,239|10| 5||— 3 „Bermudas, — 2,926 8011 3,971]10|— —|—| 1,045] 1] I & [Carolina, —— 97265 7] 6 18,462113] 1 — 91971: 3] 7 5 Hudſon's Bay, 8,0311011 4 2,853] 8| 6 ww 21101 ſons] mms & | Jamaica, — 189,567|ic| 4 120, 77/5 4 68,789 56 = 4 Montſerrat, — 24,422 2] 6 3.37212 8] 21,049] 9|1o|————|-|—- 4 Nevis, wh hs 54,748116] 8] 14,550 134 7 40,198] 2 r= mnimn= E | New England,. 31,254|18|10 93,517] 1010 | —— 1 62,262 3ʃ— & | New Providence, —— 184|14]10 —|—|— 18441410. | New York, 8,763|13] 8 25,279]14} 1———— 16, 516— 5 Penſylvania, — 2,720] 610 10,704 (1201 —— 75984 51 3 | Virginia, 174,053] 45 310,135|—|—|————|-[—-| 136, 08101507 Prize Goods,. — 160,996] 8] 3] 160,996 8] a[————f-f=|————-- Totals, — 4,732,360] 4| 1 6,522,104 16 1 106,017 8 12,695,762 —— 1 exceed 1 the Imports 1,789,744| —_— TRADE or GREAT B RITADN. \"in The IMPORTS and EXPORTS 8 with the EXCESS of each Country, | from CHRISTMAS, 698; to CHRISTMAS, 1699. 11 WIIL. III. Countries. 55 Imports. | Exports. I. Imports Exceſs. Exports Exceſs. | | 8 „ e | I. J. E d. F. |. 6 19,22 8018 7 96,295] 50 88]|-——|—|—- | 77,069] 7| 18 - Canaries, — * | © B4,2y8[11] 831] 35,972] /o 48,305| 3104 ——— Denmark and Norway, || 86,744|11| 9 37,606] 6]roJ]| 29,138] 4[104|—————|— _ Eaſt Country, — [ 224,546] 6| 5 |} 165,731] 9 3811 | 58,814|19] 14|—— —— Eaſt India, — [ 717,695] 4| 5 1556, 90813114 560, 78"
+  },
+  {
+   "metric": "sugar-island goods bought by England",
+   "group": "n/a",
+   "year": 1773,
+   "value": 2715052,
+   "unit": "pounds sterling, official values",
+   "scope": "Antigua, Barbados, Dominica, Grenada, Jamaica, Montserrat, Nevis, St Kitts, St Vincent, Tobago, Tortola, England only",
+   "note": "Eleven islands. The scan prints Jamaica as 1,266,888; the column total fits 1,286,888. Uncertain by about 20,000.",
+   "series": "islands_sell_to_england",
+   "derived": true,
+   "formula": "112,779 + 168,682 + 248,868 + 445,041 + 1,286,888 + 47,911 + 39,299 + 150,512 + 145,619 + 20,453 + 49,000",
+   "source_ids": [
+    "macp3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4"
+  },
+  {
+   "metric": "goods bought by the sugar islands from England",
+   "group": "n/a",
+   "year": 1773,
+   "value": 1254213,
+   "unit": "pounds sterling, official values",
+   "scope": "Antigua, Barbados, Dominica, Grenada, Jamaica, Montserrat, Nevis, St Kitts, St Vincent, Tobago, Tortola, England only",
+   "note": "Same eleven islands. Three badly printed digits (Jamaica, Montserrat, Nevis) were repaired.",
+   "series": "islands_buy_from_england",
+   "derived": true,
+   "formula": "93,323 + 148,817 + 43,679 + 102,761 + 683,451 + 14,974 + 9,181 + 62,607 + 38,444 + 30,049 + 26,927",
+   "source_ids": [
+    "macp3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4"
+  },
+  {
+   "metric": "goods sent from England to Jamaica",
+   "group": "n/a",
+   "year": 1763,
+   "value": 584978,
+   "unit": "pounds sterling, official values",
+   "scope": "Jamaica, England only",
+   "note": "The scan reads 584,9/8. The navy was told to seize Spanish smuggling boats after this.",
+   "series": "jamaica_buys_from_england",
+   "source_ids": [
+    "macp3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Jamaica 1,159,0'23 15 11 584,9/8 2 5 Mar"
+  },
+  {
+   "metric": "goods sent from England to Jamaica",
+   "group": "n/a",
+   "year": 1765,
+   "value": 415624,
+   "unit": "pounds sterling, official values",
+   "scope": "Jamaica, England only",
+   "note": "Down 169,354 in two years. Edwards says 168,000 and blames the seizures.",
+   "series": "jamaica_buys_from_england",
+   "source_ids": [
+    "macp3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Jamaica 1,023,091 13 9 415,624 0 4 Mart"
+  },
+  {
+   "metric": "goods exported",
+   "group": "n/a",
+   "year": 1772,
+   "value": 3487,
+   "unit": "thousand pounds sterling, market values",
+   "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with all overseas areas",
+   "note": "A modern estimate at real prices (Shepherd and Walton), unlike the customs series.",
+   "series": "all_trade_exports",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "3,487 229 509 688 1,219 800 42 1,902 40 78 105 1,003 6"
+  },
+  {
+   "metric": "goods imported",
+   "group": "n/a",
+   "year": 1772,
+   "value": 5128,
+   "unit": "thousand pounds sterling, market values",
+   "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with all overseas areas",
+   "note": "Includes freight and charges to the American port. 4,080 came from Great Britain and Ireland.",
+   "series": "all_trade_imports",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5,128 162,939 521,743 199,558 55,050 71.625 562,476 527,055"
+  },
+  {
+   "metric": "earned by colonial ships",
+   "group": "n/a",
+   "year": 1772,
+   "value": 643,
+   "unit": "thousand pounds sterling, market values",
+   "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with all overseas areas",
+   "note": "Freight. New England earned 354 of it.",
+   "series": "all_trade_payments",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "643 12 354 181 145 2 60 55 28 116 8 48 40"
+  },
+  {
+   "metric": "earned by insurance, commissions and other services",
+   "group": "n/a",
+   "year": 1772,
+   "value": 261,
+   "unit": "thousand pounds sterling, market values",
+   "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with all overseas areas",
+   "note": "",
+   "series": "all_trade_payments",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "261 4 113 92 51 i 38 17 8 13' 16"
+  },
+  {
+   "metric": "gap left after goods, freight and services",
+   "group": "n/a",
+   "year": 1772,
+   "value": 737,
+   "unit": "thousand pounds sterling, market values",
+   "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with all overseas areas",
+   "note": "Enslaved people brought in would widen it.",
+   "series": "all_trade_payments",
+   "derived": true,
+   "formula": "5,128 - 3,487 - 643 - 261",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5,128 162,939 521,743 199,558 55,050 71.625 562,476 527,055",
+   "recalled_part": "Credit, coin and British government spending covered it."
+  },
+  {
+   "metric": "goods sold to southern Europe and the wine islands",
+   "group": "n/a",
+   "year": 1772,
+   "value": 592,
+   "unit": "thousand pounds sterling, market values",
+   "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with all overseas areas",
+   "note": "Only 84 came back in goods. The rest paid bills in Britain.",
+   "series": "all_trade_by_partner",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "592 168 59 237 96 32 964 21 34"
+  },
+  {
+   "metric": "goods bought from England, yearly average by region",
+   "group": "n/a",
+   "year": 1765,
+   "value": 358949,
+   "unit": "pounds sterling a year, official values",
+   "scope": "New England, England only",
+   "note": "Average of 1761-70.",
+   "series": "buys_by_region",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-70",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "394,451 207,993 419,797 406,081 409,642 451,299 459,765 258,854 247,385 334,225"
+  },
+  {
+   "metric": "goods sold to England, yearly average by region",
+   "group": "n/a",
+   "year": 1765,
+   "value": 109243,
+   "unit": "pounds sterling a year, official values",
+   "scope": "New England, England only",
+   "note": "Average of 1761-70.",
+   "series": "sells_by_region",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-70",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "148,011 129,353 148,375 128,207 141,733 145,819 88,157 74,815 41,733 46,225"
+  },
+  {
+   "metric": "goods bought from England, yearly average by region",
+   "group": "n/a",
+   "year": 1765,
+   "value": 349657,
+   "unit": "pounds sterling a year, official values",
+   "scope": "New York, England only",
+   "note": "Average of 1761-70.",
+   "series": "buys_by_region",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-70",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "475,991 74,918 482,930 417,957 330,829 382,349 515,416 238,560 288,046 289,570"
+  },
+  {
+   "metric": "goods sold to England, yearly average by region",
+   "group": "n/a",
+   "year": 1765,
+   "value": 72908,
+   "unit": "pounds sterling a year, official values",
+   "scope": "New York, England only",
+   "note": "Average of 1761-70.",
+   "series": "sells_by_region",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-70",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "69,882 73,466 87,115 61,422 67,020 54,959 53,697 153,989 58,882 48,648"
+  },
+  {
+   "metric": "goods bought from England, yearly average by region",
+   "group": "n/a",
+   "year": 1765,
+   "value": 295902,
+   "unit": "pounds sterling a year, official values",
+   "scope": "Pennsylvania, England only",
+   "note": "Average of 1761-70. One yearly figure was repaired from the totals.",
+   "series": "buys_by_region",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-70",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "134,881 199,909 432,107 371,830 327,314 363, i 435,191 284,152 206,199 204,067"
+  },
+  {
+   "metric": "goods sold to England, yearly average by region",
+   "group": "n/a",
+   "year": 1765,
+   "value": 35501,
+   "unit": "pounds sterling a year, official values",
+   "scope": "Pennsylvania, England only",
+   "note": "Average of 1761-70.",
+   "series": "sells_by_region",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-70",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "28,109 26,111 59,406 37,641 26,851 25,148 36,258 38,228 38,091 39,170"
+  },
+  {
+   "metric": "goods bought from England, yearly average by region",
+   "group": "n/a",
+   "year": 1765,
+   "value": 490903,
+   "unit": "pounds sterling a year, official values",
+   "scope": "Virginia and Maryland combined, England only",
+   "note": "Average of 1761-70.",
+   "series": "buys_by_region",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-70",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "717,782 488,362 475,954 437,628 372,548 383,224 515,192 555,391 417,599 545,350"
+  },
+  {
+   "metric": "goods sold to England, yearly average by region",
+   "group": "n/a",
+   "year": 1765,
+   "value": 468082,
+   "unit": "pounds sterling a year, official values",
+   "scope": "Virginia and Maryland combined, England only",
+   "note": "Average of 1761-70.",
+   "series": "sells_by_region",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-70",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "435,094 361,892 406,048 437,926 461,693 505,671 559,408 642,294 415,709 455,083"
+  },
+  {
+   "metric": "goods bought from England, yearly average by region",
+   "group": "n/a",
+   "year": 1765,
+   "value": 262297,
+   "unit": "pounds sterling a year, official values",
+   "scope": "North and South Carolina combined, England only",
+   "note": "Average of 1761-70. One yearly figure was repaired from the totals.",
+   "series": "buys_by_region",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-70",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "146 ,273 306,600 289,868 244,093 296,732 334,709 305, J 250,132 194,170 254,587"
+  },
+  {
+   "metric": "goods sold to England, yearly average by region",
+   "group": "n/a",
+   "year": 1765,
+   "value": 330745,
+   "unit": "pounds sterling a year, official values",
+   "scope": "North and South Carolina combined, England only",
+   "note": "Average of 1761-70.",
+   "series": "sells_by_region",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-70",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "278,907 387,114 508,108 395,027 293,587 385,918 341,727 282,366 181,695 253,002"
+  },
+  {
+   "metric": "goods sent from Scotland to the colonies",
+   "group": "n/a",
+   "year": 1771,
+   "value": 374472,
+   "unit": "pounds sterling",
+   "scope": "the mainland colonies",
+   "note": "The printed table heads this column \"Exports\" of the colonies. It is really the exports of Scotland; see disputes.",
+   "series": "scotland_trade",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "374,472 335,964 268,849 233,101 267,187 177,666 175,"
+  },
+  {
+   "metric": "colonial goods landed in Scotland",
+   "group": "n/a",
+   "year": 1771,
+   "value": 606464,
+   "unit": "pounds sterling",
+   "scope": "the mainland colonies",
+   "note": "Headed \"Imports\" in the printed table.",
+   "series": "scotland_trade",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "606,464 482,206 471,307 405,128 376,810 383,542 421,",
+   "recalled_part": "Mostly tobacco."
+  },
+  {
+   "metric": "goods sent from England to Africa",
+   "group": "n/a",
+   "year": 1773,
+   "value": 662112,
+   "unit": "pounds sterling, official values",
+   "scope": "England to the African coast",
+   "note": "Only £68,424 of African goods came straight back. Most of the return was people, who do not appear in these books.",
+   "series": "england_africa",
+   "source_ids": [
+    "macp3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Africa ^68,424 19 9 Ij^662,112 7 11 Canaries 10,635 11 9"
+  },
+  {
+   "metric": "ships from Spain to the Indies",
+   "group": "n/a",
+   "year": 1520,
+   "value": 71,
+   "unit": "registered ships",
+   "scope": "Seville and its ports",
+   "note": "37 came back. Haring could not tell if the list is complete. The scan prints 71 as 7i.",
+   "series": "spanish_fleet",
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "7i 37 1546 79 65 1521 33 3i 1547 83 75 1522 18 25 1548 89 73 1523 4i 13"
+  },
+  {
+   "metric": "ships from Spain to the Indies",
+   "group": "n/a",
+   "year": 1540,
+   "value": 79,
+   "unit": "registered ships",
+   "scope": "Seville and its ports",
+   "note": "47 came back. Haring could not tell if the list is complete.",
+   "series": "spanish_fleet",
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1540 79 47 1515 33 30 1541 7i 68 1516 42 10 1542 86 64 1517 63 31 1543 7"
+  },
+  {
+   "metric": "ships from Spain to the Indies",
+   "group": "n/a",
+   "year": 1549,
+   "value": 101,
+   "unit": "registered ships",
+   "scope": "Seville and its ports",
+   "note": "73 came back. Haring could not tell if the list is complete. Two more of each are doubtful.",
+   "series": "spanish_fleet",
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1549 101 and (2) 73 and (2) 1524 60 10 1550 85 « (2) 72 « (7) 1525 73 37 1551"
+  },
+  {
+   "metric": "foreign goods sent to Cadiz for the American fleets",
+   "group": "n/a",
+   "year": 1691,
+   "value": 50000000,
+   "unit": "livres tournois per sailing of the fleets",
+   "scope": "French, English, Dutch, Hamburg, Genoese and Flemish goods",
+   "note": "From a French memoir of 1691. A third stayed in Spain. The scan prints 50 as 5o.",
+   "series": "who_made_the_cargo",
+   "source_ids": [
+    "dahlgren"
+   ],
+   "verification": "read_in_source",
+   "evidence": "marchandises pour une valeur de 5o millions de livres ; environ un tiers de ces produits restait en Espagne, les deux autres tiers passaient aux Indes (2). La part de l'Espagne dans les chargements des (lottes et des galions se bor- nait à environ 2.5oo.ooo livres. L'auteur que nous citons évalue la part des différentes nations aux « retours des Indes » de la façon"
+  },
+  {
+   "metric": "share of the American cargo that was Spanish",
+   "group": "n/a",
+   "year": 1691,
+   "value": 7,
+   "unit": "percent of value",
+   "scope": "fleets and galleons from Cadiz",
+   "note": "Haring puts foreign goods at five sixths of the cargo in the same period.",
+   "series": "who_made_the_cargo",
+   "derived": true,
+   "formula": "2.5 / (2.5 + 50 x 2/3) x 100",
+   "source_ids": [
+    "dahlgren"
+   ],
+   "verification": "read_in_source",
+   "evidence": "marchandises pour une valeur de 5o millions de livres ; environ un tiers de ces produits restait en Espagne, les deux autres tiers passaient aux Indes (2). La part de l'Espagne dans les chargements des (lottes et des galions se bor- nait à environ 2.5oo.ooo livres. L'auteur que nous citons évalue la part des différentes nations aux « retours des Indes » de la façon"
+  },
+  {
+   "metric": "Spanish goods shipped to Spanish America",
+   "group": "n/a",
+   "year": 1778,
+   "value": 28036619,
+   "unit": "reales de vellón",
+   "scope": "seven Spanish ports, first year of freer trade",
+   "note": "The rows add up to about 28.2 million.",
+   "series": "spain_free_trade",
+   "source_ids": [
+    "bourgoing"
+   ],
+   "verification": "read_in_source",
+   "evidence": "28,036,619 A-wu/it of Dutt) paid, foreign. n>als. ih. reals, m. 36,901,940 2,077,060 2,073,OUi 1 287,397 30 2,100,520 3 33.5,300 14 5i9,aS5 144,7,39 24 3,992,295 18 306,482 18 92,340 12,948 10 09,435 23 40,278,342 22 3,833,424 15 m MOmJT'ffATS feitirned from Sf ami America in ijytt fortiionthichtiey Number ^luetfgoodt Thitythey returned, ef vet- returned. paid, selt. teals. reels. Cadie 57 34,410,285 975,534 Corunna.. 21 27,333,132 1,725,460 Barcelona 25 4,308,551 77,271 Malaga 10 989,829 4,791 Saint Andero 8 4,594,099 33,612 Alicant....* 8 1,195,827 O Santa Cruz deXeneritfe 6 1,726,568 111,197 Total 135 74,558,293 2,927,857 Ten ye"
+  },
+  {
+   "metric": "foreign goods shipped from Spain to Spanish America",
+   "group": "n/a",
+   "year": 1778,
+   "low": 40278342,
+   "high": 45700000,
+   "unit": "reales de vellón",
+   "scope": "seven Spanish ports, first year of freer trade",
+   "note": "The printed total is smaller than its own rows.",
+   "series": "spain_free_trade",
+   "derived": true,
+   "formula": "low: total as printed; high: the port rows added up, rounded",
+   "source_ids": [
+    "bourgoing"
+   ],
+   "verification": "read_in_source",
+   "evidence": "28,036,619 A-wu/it of Dutt) paid, foreign. n>als. ih. reals, m. 36,901,940 2,077,060 2,073,OUi 1 287,397 30 2,100,520 3 33.5,300 14 5i9,aS5 144,7,39 24 3,992,295 18 306,482 18 92,340 12,948 10 09,435 23 40,278,342 22 3,833,424 15 m MOmJT'ffATS feitirned from Sf ami America in ijytt fortiionthichtiey Number ^luetfgoodt Thitythey returned, ef vet- returned. paid, selt. teals. reels. Cadie 57 34,410,285 975,534 Corunna.. 21 27,333,132 1,725,460 Barcelona 25 4,308,551 77,271 Malaga 10 989,829 4,791 Saint Andero 8 4,594,099 33,612 Alicant....* 8 1,195,827 O Santa Cruz deXeneritfe 6 1,726,568 111,197 Total 135 74,558,293 2,927,857 Ten ye"
+  },
+  {
+   "metric": "Spanish goods shipped to Spanish America",
+   "group": "n/a",
+   "year": 1788,
+   "value": 158223039,
+   "unit": "reales de vellón",
+   "scope": "twelve Spanish ports",
+   "note": "",
+   "series": "spain_free_trade",
+   "source_ids": [
+    "bourgoing"
+   ],
+   "verification": "read_in_source",
+   "evidence": "158,223.039 142,494,290 804,693,733 Froirt this view it results t^at in 1788 the value ■of the exports for Spani"
+  },
+  {
+   "metric": "foreign goods shipped from Spain to Spanish America",
+   "group": "n/a",
+   "year": 1788,
+   "value": 142494290,
+   "unit": "reales de vellón",
+   "scope": "twelve Spanish ports",
+   "note": "Still 47 percent of the cargo.",
+   "series": "spain_free_trade",
+   "source_ids": [
+    "bourgoing"
+   ],
+   "verification": "read_in_source",
+   "evidence": "158,223.039 142,494,290 804,693,733 Froirt this view it results t^at in 1788 the value ■of the exports for Spani"
+  },
+  {
+   "metric": "returns from Spanish America to Spain",
+   "group": "n/a",
+   "year": 1788,
+   "value": 804693733,
+   "unit": "reales de vellón",
+   "scope": "all returns, silver included",
+   "note": "More than two and a half times the goods sent out.",
+   "series": "spain_free_trade",
+   "recalled_part": "At 20 reales to the peso, about 40 million pesos.",
+   "source_ids": [
+    "bourgoing"
+   ],
+   "verification": "read_in_source",
+   "evidence": "158,223.039 142,494,290 804,693,733 Froirt this view it results t^at in 1788 the value ■of the exports for Spani"
+  },
+  {
+   "metric": "European and Asian goods bought",
+   "group": "n/a",
+   "year": 1802,
+   "value": 59200000,
+   "unit": "pesos a year, contraband included",
+   "scope": "all Spanish America, about 1800-03",
+   "note": "Humboldt's estimate from merchants and port books. The scan prints 59 as 5g.",
+   "series": "spanish_america_buys_1802",
+   "normalized": {
+    "value": 1445664,
+    "unit": "kg fine silver, equivalent value",
+    "formula": "pesos x 27.045 g x 0.903 fine / 1000"
+   },
+   "source_ids": [
+    "humboldt4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "colon nies espagnoles un débit annuel de mar- chandises pour la valeur de 3io_,8oo,ooo livres tournois, ou de 5g, 200,000 piastres. Cette importation énorme n’est balancée que par 160,125,000 livres *, ou 3o millions et demi d ailleurs très -exact, M. Depons, ait avancé qu’en 1802 la C"
+  },
+  {
+   "metric": "European and Asian goods bought",
+   "group": "n/a",
+   "year": 1802,
+   "value": 22000000,
+   "unit": "pesos a year, contraband included",
+   "scope": "New Spain and Guatemala",
+   "note": "The cell itself is unreadable in the scan.",
+   "series": "spanish_america_buys_1802",
+   "normalized": {
+    "value": 537240,
+    "unit": "kg fine silver, equivalent value",
+    "formula": "pesos x 27.045 g x 0.903 fine / 1000"
+   },
+   "derived": true,
+   "formula": "subtotal 44,200,000 - 11,000,000 - 5,700,000 - 5,500,000",
+   "source_ids": [
+    "humboldt4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "44|20o,oooÎ24,ooo,ooo|25,5oo,ooo 1 CHAPITRE XII 473"
+  },
+  {
+   "metric": "European and Asian goods bought",
+   "group": "n/a",
+   "year": 1802,
+   "value": 11000000,
+   "unit": "pesos a year, contraband included",
+   "scope": "Cuba and Puerto Rico",
+   "note": "Free people of colour bought more here than in Mexico, he says.",
+   "series": "spanish_america_buys_1802",
+   "normalized": {
+    "value": 268620,
+    "unit": "kg fine silver, equivalent value",
+    "formula": "pesos x 27.045 g x 0.903 fine / 1000"
+   },
+   "source_ids": [
+    "humboldt4"
+   ],
+   "verification": "read_in_source",
+   "evidence": ">1 1,000,000 9,000,000 j Dans l’île de Cuba : hommes libres, 324, 000, dont 254,000 blancs. Les gens de couleur libres consomment plus qu’au Mexique. Pas (Flndiens. Havane et de Portorico."
+  },
+  {
+   "metric": "European and Asian goods bought",
+   "group": "n/a",
+   "year": 1802,
+   "value": 11500000,
+   "unit": "pesos a year, contraband included",
+   "scope": "Peru and Chile",
+   "note": "Printed 11,500,000; the scan garbles it.",
+   "series": "spanish_america_buys_1802",
+   "normalized": {
+    "value": 280830,
+    "unit": "kg fine silver, equivalent value",
+    "formula": "pesos x 27.045 g x 0.903 fine / 1000"
+   },
+   "derived": true,
+   "formula": "59,200,000 - 44,200,000 - 3,500,000",
+   "source_ids": [
+    "humboldt4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "44,200,000 >ï 1,5OO,O0O Vice-royau<é de Buenos - Ayres 5,5oo,ooo Tôt piasir r AL, en) >5q, 200,0 les ..... j exportation des colonies. REMARQUES sur la consommation. valeur des produits de l’agriculture. VALEUR des produits des mines d’or et d’argent. 24,000,000 25,5oo,ooo ) 4,000,000 1 1 8,oüo,oooJ ^Population, 1,800,000. 1 Au Pérou seu"
+  },
+  {
+   "metric": "European and Asian goods bought",
+   "group": "n/a",
+   "year": 1802,
+   "value": 5700000,
+   "unit": "pesos a year, contraband included",
+   "scope": "New Granada and Quito",
+   "note": "",
+   "series": "spanish_america_buys_1802",
+   "normalized": {
+    "value": 139194,
+    "unit": "kg fine silver, equivalent value",
+    "formula": "pesos x 27.045 g x 0.903 fine / 1000"
+   },
+   "source_ids": [
+    "humboldt4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5,700^000 2,000,000 / Population, 1,800,000. I £0177"
+  },
+  {
+   "metric": "European and Asian goods bought",
+   "group": "n/a",
+   "year": 1802,
+   "value": 5500000,
+   "unit": "pesos a year, contraband included",
+   "scope": "Venezuela",
+   "note": "",
+   "series": "spanish_america_buys_1802",
+   "normalized": {
+    "value": 134310,
+    "unit": "kg fine silver, equivalent value",
+    "formula": "pesos x 27.045 g x 0.903 fine / 1000"
+   },
+   "source_ids": [
+    "humboldt4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5,5oo,ooo 4,000,000 Population totale des sept pro"
+  },
+  {
+   "metric": "European and Asian goods bought",
+   "group": "n/a",
+   "year": 1802,
+   "value": 3500000,
+   "unit": "pesos a year, contraband included",
+   "scope": "Río de la Plata and Upper Peru",
+   "note": "The scan reads 5,500,000, which does not fit the total.",
+   "series": "spanish_america_buys_1802",
+   "normalized": {
+    "value": 85470,
+    "unit": "kg fine silver, equivalent value",
+    "formula": "pesos x 27.045 g x 0.903 fine / 1000"
+   },
+   "derived": true,
+   "formula": "59,200,000 - 44,200,000 - 11,500,000",
+   "source_ids": [
+    "humboldt4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "44,200,000 >ï 1,5OO,O0O Vice-royau<é de Buenos - Ayres 5,5oo,ooo Tôt piasir r AL, en) >5q, 200,0 les ..... j exportation des colonies. REMARQUES sur la consommation. valeur des produits de l’agriculture. VALEUR des produits des mines d’or et d’argent. 24,000,000 25,5oo,ooo ) 4,000,000 1 1 8,oüo,oooJ ^Population, 1,800,000. 1 Au Pérou seu"
+  },
+  {
+   "metric": "largest share of imports that was smuggled",
+   "group": "n/a",
+   "year": 1802,
+   "value": 25,
+   "unit": "percent of all imports",
+   "scope": "Spanish America, last years of peace",
+   "note": "\"Not above a quarter.\" An upper limit, in peacetime only.",
+   "series": "contraband",
+   "source_ids": [
+    "humboldt4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "l’importation fraudu^ leuse des marchandises ne s’est |>as élevée , pendant les dernières années de paix^ au delà du quart de l’importation totale. Il nous reste à parler, à la fin de ce cha- pitre , de l’épidémie qui règne sur les côtes orientales de la Nouvelle-Espagne, et qui, pen",
+   "derived": true,
+   "formula": "\"au delà du quart de l'importation totale\": one quarter"
+  },
+  {
+   "metric": "colonial goods landed in France",
+   "group": "n/a",
+   "year": 1715,
+   "value": 16700000,
+   "unit": "livres tournois a year",
+   "scope": "French colonies in America, end of Louis XIV's reign",
+   "note": "",
+   "series": "france_colonies",
+   "source_ids": [
+    "arnould"
+   ],
+   "verification": "read_in_source",
+   "evidence": "16 millions 700 mille livres ( 1 ) ; savoir , i°. pour 11 mil- lions de sucre et de cacao ; 2 0 . pour 4 ail- lions 81 mille livres d'indigo et de rocou ; 3 . pour 775 mille livres de coton, cuirs ; peaux et pelleteries , et pour environ 2ôô mille livres de tabacs. os exportations pour nos possession d'Amérique , montaient à la même épo- que, à environ $ millions (à); savoir , or. pour 4 millions 160 mille livres marchandises manufacturées, fabriquée* et ouvragées ; 2 0 '. pour ig cèns mille liv\\ en comestibles ; 3 . pour i5 cens 64 . . — -- - * - . — • ■ ^ ( 1 ) Pièces justificatives : tableau numéro z 9 lettre À. - . • ... tf i^-^uc-.'i .«Xi (a) Idem. Tableau,, numéro % , lettreB, , \\ DU C O M M E R 0 K. 32? mille livres en vins et eaux-de-vie ; 4°- pour i5 cens 48 mille livres en bois à bâtir , feuillard , métaupc et autres articles de , moi"
+  },
+  {
+   "metric": "goods sent from France to its American colonies",
+   "group": "n/a",
+   "year": 1715,
+   "value": 9172000,
+   "unit": "livres tournois a year",
+   "scope": "French colonies in America, end of Louis XIV's reign",
+   "note": "Manufactures were 4,160,000 of it. The rest was food, wine and brandy, and timber.",
+   "series": "france_colonies",
+   "derived": true,
+   "formula": "4,160,000 + 1,900,000 + 1,564,000 + 1,548,000",
+   "source_ids": [
+    "arnould"
+   ],
+   "verification": "read_in_source",
+   "evidence": "16 millions 700 mille livres ( 1 ) ; savoir , i°. pour 11 mil- lions de sucre et de cacao ; 2 0 . pour 4 ail- lions 81 mille livres d'indigo et de rocou ; 3 . pour 775 mille livres de coton, cuirs ; peaux et pelleteries , et pour environ 2ôô mille livres de tabacs. os exportations pour nos possession d'Amérique , montaient à la même épo- que, à environ $ millions (à); savoir , or. pour 4 millions 160 mille livres marchandises manufacturées, fabriquée* et ouvragées ; 2 0 '. pour ig cèns mille liv\\ en comestibles ; 3 . pour i5 cens 64 . . — -- - * - . — • ■ ^ ( 1 ) Pièces justificatives : tableau numéro z 9 lettre À. - . • ... tf i^-^uc-.'i .«Xi (a) Idem. Tableau,, numéro % , lettreB, , \\ DU C O M M E R 0 K. 32? mille livres en vins et eaux-de-vie ; 4°- pour i5 cens 48 mille livres en bois à bâtir , feuillard , métaupc et autres articles de , moi"
+  },
+  {
+   "metric": "colonial goods landed in France",
+   "group": "n/a",
+   "year": 1787,
+   "value": 185000000,
+   "unit": "livres tournois a year",
+   "scope": "French American islands, just before the Revolution",
+   "note": "Sugar and coffee alone were 134 million. The scan prints 185 as i85.",
+   "series": "france_colonies",
+   "source_ids": [
+    "arnould"
+   ],
+   "verification": "read_in_source",
+   "evidence": "i85 millions de marchandises ( 1 ); sa- voir > 10, pour 1 34 millions* seulement en sucre et café ; 2°. pour 26 millions de coton ; 5°. pour 11 millions 600 mille livres en indigo et rocou , drogues propres à la teinture ; 4°- pour 10 million* eA cacao,, gingembre , etc. \" « : .. ♦ Les exportations de France pour nos isles d 1 Amérique s'élèvent aujourd'hui à la sommée de 77 millions gda mille li- vres ( 2 ) , en cinq classes principales ; ,1°. pour 43 millions 447 mi ^ e livres d'ob- jets manufacturés, fabriqués ejt ouvragés; 2°. pour 19 millions 6u mille livres de comestibles en farine , légumes , chairs 1 ' ■ ' ■ ' - ■ m ~i ■ • j» -> • f [ • '1 '1 il»! • « » *' ( 1 ) Pièces justificatives : tableau numéro. 2 , lettre G. « ( 3> Idem. Tabltmt , numéro 2 , lattré D. X4 Digitized by Google 528 De t a Balance salées, fromages, etc. 3o. pour 7 millions ^85 mille livres de vins et eaux-de-vie ; 4°- pour 6 millions 5ï3 mille livres de bois , merrein , feuillard , métaux , etc. ; enfin pour 2 millions 67 mille livres de marchandises de différente nature et <le moindre importance. : : Avant de se livrer à aucun rapproche- ment sur le commerce"
+  },
+  {
+   "metric": "goods sent from France to its American colonies",
+   "group": "n/a",
+   "year": 1787,
+   "value": 77900000,
+   "unit": "livres tournois a year",
+   "scope": "French American islands, just before the Revolution",
+   "note": "Manufactures were over half. The scan prints them as 43,447,000, one million more than the total allows.",
+   "series": "france_colonies",
+   "derived": true,
+   "formula": "about 42.4 + 19.6 + 7.3 + 6.5 + 2.1 million, the five classes",
+   "source_ids": [
+    "arnould"
+   ],
+   "verification": "read_in_source",
+   "evidence": "i85 millions de marchandises ( 1 ); sa- voir > 10, pour 1 34 millions* seulement en sucre et café ; 2°. pour 26 millions de coton ; 5°. pour 11 millions 600 mille livres en indigo et rocou , drogues propres à la teinture ; 4°- pour 10 million* eA cacao,, gingembre , etc. \" « : .. ♦ Les exportations de France pour nos isles d 1 Amérique s'élèvent aujourd'hui à la sommée de 77 millions gda mille li- vres ( 2 ) , en cinq classes principales ; ,1°. pour 43 millions 447 mi ^ e livres d'ob- jets manufacturés, fabriqués ejt ouvragés; 2°. pour 19 millions 6u mille livres de comestibles en farine , légumes , chairs 1 ' ■ ' ■ ' - ■ m ~i ■ • j» -> • f [ • '1 '1 il»! • « » *' ( 1 ) Pièces justificatives : tableau numéro. 2 , lettre G. « ( 3> Idem. Tabltmt , numéro 2 , lattré D. X4 Digitized by Google 528 De t a Balance salées, fromages, etc. 3o. pour 7 millions ^85 mille livres de vins et eaux-de-vie ; 4°- pour 6 millions 5ï3 mille livres de bois , merrein , feuillard , métaux , etc. ; enfin pour 2 millions 67 mille livres de marchandises de différente nature et <le moindre importance. : : Avant de se livrer à aucun rapproche- ment sur le commerce"
+  },
+  {
+   "metric": "colonial goods landed in Portugal",
+   "group": "n/a",
+   "year": 1796,
+   "value": 33534000,
+   "unit": "cruzados a year",
+   "scope": "all of Portugal's overseas possessions",
+   "note": "",
+   "series": "portugal_colonies",
+   "recalled_part": "Brazil supplied by far the most.",
+   "source_ids": [
+    "balbi"
+   ],
+   "verification": "read_in_source",
+   "evidence": "33 534 000 18 819 000 14 7l4 000 » 1797 i5 799 000 24 129 000 » io 3 29 000 1798 32 oo5 000 3« o46 000 958 000 » Ï7"
+  },
+  {
+   "metric": "goods sent from Portugal to its colonies",
+   "group": "n/a",
+   "year": 1796,
+   "value": 18819000,
+   "unit": "cruzados a year",
+   "scope": "all of Portugal's overseas possessions",
+   "note": "",
+   "series": "portugal_colonies",
+   "source_ids": [
+    "balbi"
+   ],
+   "verification": "read_in_source",
+   "evidence": "33 534 000 18 819 000 14 7l4 000 » 1797 i5 799 000 24 129 000 » io 3 29 000 1798 32 oo5 000 3« o46 000 958 000 » Ï7"
+  },
+  {
+   "metric": "goods sent from Portugal to its colonies",
+   "group": "n/a",
+   "year": 1807,
+   "value": 25871000,
+   "unit": "cruzados a year",
+   "scope": "all of Portugal's overseas possessions",
+   "note": "42,422,000 came back that year.",
+   "series": "portugal_colonies",
+   "source_ids": [
+    "balbi"
+   ],
+   "verification": "read_in_source",
+   "evidence": "42 422 000 25 871 000 16 55o 000 » 1808 1 537 000 4 235 000 » 2 698 000 1809 i4 6^4 000 9 777"
+  },
+  {
+   "metric": "goods sent from Portugal to its colonies",
+   "group": "n/a",
+   "year": 1808,
+   "value": 4235000,
+   "unit": "cruzados a year",
+   "scope": "all of Portugal's overseas possessions",
+   "note": "Down five sixths in a year. Colonial goods landed fell to 1,537,000.",
+   "series": "portugal_colonies",
+   "recalled_part": "France had invaded, and the court in Brazil opened its ports to foreign ships.",
+   "source_ids": [
+    "balbi"
+   ],
+   "verification": "read_in_source",
+   "evidence": "42 422 000 25 871 000 16 55o 000 » 1808 1 537 000 4 235 000 » 2 698 000 1809 i4 6^4 000 9 777"
+  },
+  {
+   "metric": "share of tea that was smuggled",
+   "group": "n/a",
+   "year": 1771,
+   "low": 90,
+   "high": 100,
+   "unit": "percent",
+   "scope": "the mainland colonies",
+   "note": "A historian's estimate from traders' guesses and customs figures.",
+   "series": "contraband",
+   "derived": true,
+   "formula": "\"more than nine-tenths\"",
+   "source_ids": [
+    "schlesinger"
+   ],
+   "verification": "read_in_source",
+   "evidence": "conservative figure to be approximately correct, the con clusion would seem valid that in a year, like 1771, marked by unusually large importations of customed tea, more than nine-tenths of the tea consumed was illicitly imported. 6 The incentive to smuggling existed in spite of the well- intentioned efforts of the British"
+  },
+  {
+   "metric": "share of clothing made at home",
+   "group": "n/a",
+   "year": 1791,
+   "low": 67,
+   "high": 80,
+   "unit": "percent",
+   "scope": "some districts of the United States",
+   "note": "From letters sent to Alexander Hamilton. The highest districts, not the average.",
+   "series": "homespun",
+   "derived": true,
+   "formula": "\"two-thirds, three-fourths, and even four-fifths\"",
+   "source_ids": [
+    "tryon"
+   ],
+   "verification": "read_in_source",
+   "evidence": "It is computed in a number of districts that two-thirds, three-fourths, and even four-fifths, of all the clothing of the inhabitants, are made by them- selves. The importance of so great a progress as appears to have been made in family manufactures, within a few years, both in a m"
+  },
+  {
+   "metric": "paid by Andean people for goods forced on them",
+   "group": "n/a",
+   "year": 1743,
+   "value": 300000,
+   "unit": "pesos",
+   "scope": "one province near Lima, one round of forced sales",
+   "note": "The goods had cost the governor 60,000. \"More than\" 300,000.",
+   "series": "forced_sales",
+   "derived": true,
+   "formula": "\"more than three hundred thousand pesos\"",
+   "source_ids": [
+    "noticias"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Todo el impor- te del repartimiento, sin embargo de haber comprado los géneros á precios muy subidos por ser de fiado por dos años y medio, montó á sesenta mil pesos; y á la conclusión de la paga de los géneros por los indios, pasó de trescien- tos mil pesos lo que el corregidor había sacado de ellos. NOTICIAS SECRETAS DE AMÉRICA 269 Los indios de este corregimiento, viéndose tiranizados con mayor crueld"
+  },
+  {
+   "metric": "price of a white shirt",
+   "group": "indigenous",
+   "year": 1753,
+   "value": 5,
+   "unit": "pounds of deer leather",
+   "scope": "Cherokee towns, bought from Carolina traders",
+   "note": "A broad hoe cost the same, a small shirt three.",
+   "series": "native_prices",
+   "derived": true,
+   "formula": "\"five pounds of leather\"",
+   "source_ids": [
+    "logan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The price of a white shirt is five pounds of leather; a broad hoe the same, and of a small shirt, three pounds; and when we complain of this the. answer is, they have come a great way, and their horses break their bones carrying the goods over the hills and mountains. Some of them make us pay six pounds of leather for a fathom of calico. Governor. —"
+  },
+  {
+   "metric": "goods bought from Britain in a year",
+   "group": "n/a",
+   "year": 1766,
+   "value": 500000,
+   "unit": "pounds sterling",
+   "scope": "Pennsylvania",
+   "note": "Franklin quoting the merchants' own reckoning. Customs books show less; see disputes.",
+   "series": "pennsylvania_1766",
+   "derived": true,
+   "formula": "\"above 500,000l.\"",
+   "source_ids": [
+    "franklin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "I have been informed that our merchants compute the imports from Britain to be above 500,(XX)/. ^ What may be the amount of the produce of your pro- vince exported to Britain ? A* It must be small, as we produce litde that is wanted in Britain. I suppose it cannot exceed 40,000/. ^ How then do you pay the balance ? A, The balance is paid by our produce carried to the West Indies (and sold in our own islands, or to the French, Spaniards, Danes, and Dutch) — by the same produce car- ried to other colonies in North America, (as to New En- gland, Nova Scotia, Newfoundland, Carolina, and Geor- gia) — by the same, carried to different parts of Europe, (as Spain, Portugal, and Italy.) In all which -places we receive eithei\" money, bills of exchange, or commodities that suit for remittance to Britain ; which, together with all the pro^ fits on the industry of our merchants and mariners, arising in those circuitous voyages, and the freights made by their ships, centre finally in Britain to discharge the balance, and pay for British manufactures continually used in the p"
+  },
+  {
+   "metric": "goods sold to Britain in a year",
+   "group": "n/a",
+   "year": 1766,
+   "value": 40000,
+   "unit": "pounds sterling",
+   "scope": "Pennsylvania",
+   "note": "\"I suppose it cannot exceed\" this.",
+   "series": "pennsylvania_1766",
+   "source_ids": [
+    "franklin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "I have been informed that our merchants compute the imports from Britain to be above 500,(XX)/. ^ What may be the amount of the produce of your pro- vince exported to Britain ? A* It must be small, as we produce litde that is wanted in Britain. I suppose it cannot exceed 40,000/. ^ How then do you pay the balance ? A, The balance is paid by our produce carried to the West Indies (and sold in our own islands, or to the French, Spaniards, Danes, and Dutch) — by the same produce car- ried to other colonies in North America, (as to New En- gland, Nova Scotia, Newfoundland, Carolina, and Geor- gia) — by the same, carried to different parts of Europe, (as Spain, Portugal, and Italy.) In all which -places we receive eithei\" money, bills of exchange, or commodities that suit for remittance to Britain ; which, together with all the pro^ fits on the industry of our merchants and mariners, arising in those circuitous voyages, and the freights made by their ships, centre finally in Britain to discharge the balance, and pay for British manufactures continually used in the p"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "British cloth, hardware and other goods",
+   "from": 1700,
+   "to": 1775,
+   "rank": 1,
+   "labour": "British spinners, weavers and metalworkers made them; colonial farmers, fishers and sailors, free and enslaved, earned the means to pay",
+   "destination": "mainland colonies",
+   "text": "Franklin told Parliament how Pennsylvania paid. Its produce went to the West Indies, other colonies, Spain, Portugal and Italy. The money, bills and freight earned there \"centre finally in Britain\".",
+   "recalled_part": "The makers and the dates are general knowledge.",
+   "source_ids": [
+    "franklin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The balance is paid by our produce carried to the West Indies (and sold in our own islands, or to the French, Spaniards, Danes, and Dutch) — by the same produce car- ried to other colonies in North America, (as to New En- gland, Nova Scotia, Newfoundland, Carolina, and Geor- gia) — by the same, carried to different parts of Europe, (as Spain, Portugal, and Italy.) In all which -places we receive eithei\" money, bills of exchange, or commodities that suit for remittance to Britain ; which, together with all the pro^ fits on the industry of our merchants and mariners, arising in those circuitous voyages, and the freights made by their ships, centre finally in Britain to discharge the balance, and pay for British manufactures continually used"
+  },
+  {
+   "commodity": "sugar-island surplus",
+   "from": 1698,
+   "to": 1775,
+   "rank": 1,
+   "labour": "Enslaved Africans and their children",
+   "destination": "England",
+   "text": "In 1773 eleven sugar islands sent England about £2.7 million of goods and took back £1.25 million.",
+   "recalled_part": "Those who grew the sugar got none of the difference. It went on owners living in Britain, interest, commissions, freight, and the price of more captives.",
+   "source_ids": [
+    "macp3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4"
+  },
+  {
+   "commodity": "foreign goods for the Cadiz fleets",
+   "from": 1680,
+   "to": 1700,
+   "rank": 1,
+   "labour": "Weavers in France, the Low Countries, Germany, England and Genoa",
+   "destination": "Spain, then Spanish America",
+   "text": "A French report of 1691 reckons that merchants cleared at least 12 to 15 percent on goods sold in Spain, and 40 to 50 percent on goods sent to the Indies at their own risk.",
+   "recalled_part": "The labour line is general knowledge.",
+   "source_ids": [
+    "dahlgren"
+   ],
+   "verification": "read_in_source",
+   "evidence": "on peut pourtant compter que ce qu'ils en débitent en Espagne rapporte au moins 12 ou i5 p. 100, et ce qu ils envoient à leurs risques aux Indes va à 4o et jusqu'à 5<> p. roo. )> D'autres auteurs esti"
+  },
+  {
+   "commodity": "smuggled goods",
+   "from": 1720,
+   "to": 1778,
+   "labour": "Jamaica, Dutch and French island traders with Spanish American buyers and boatmen",
+   "destination": "Spanish American coasts",
+   "text": "Under the Spanish tariff of 1720 a smuggler escaped charges of 70 to 100 percent on the round trip.",
+   "recalled_part": "Who the smugglers were is general knowledge here; Edwards confirms it for Jamaica.",
+   "source_ids": [
+    "bourgoing"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the smuggler joined to the advantage of eluding them, that of defrauding the customs of from 70 to 100 per cent, going and coming. The English had in this manner so profited by \"smuggling, that after the peace of 1763 it was worth twenty niillions of piastres to them per annum. The Spanish government at last opened its •"
+  },
+  {
+   "commodity": "silver paid for goods",
+   "from": 1800,
+   "to": 1803,
+   "rank": 1,
+   "labour": "Mexican mineworkers, mostly paid by then",
+   "destination": "Europe and Asia",
+   "text": "Mexico bought about 20 million pesos of foreign goods a year. Six million was paid in crops and 14 million in coin.",
+   "recalled_part": "The labour line is general knowledge; see the silver dossier.",
+   "source_ids": [
+    "humboldt4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "aujourd’hui vingt millions de piastres de marchandises étran- gères importées au Mexique , sont échangées Contre six millions de piastres, produit de 1 agriculture indigène , et contre quatorze milhons de piastres en espèces , que l’on peut CHAI'ITKE XII. 4^7 considérer comme retirées des"
+  },
+  {
+   "commodity": "homespun cloth",
+   "from": 1640,
+   "to": 1800,
+   "labour": "Women and children of the household, and travelling weavers",
+   "destination": "home use",
+   "text": "In 1708 a New York councillor wrote that three quarters of the linen and woollen cloth used there was made there. He wanted it stopped, to protect English makers.",
+   "recalled_part": "The dates are general knowledge.",
+   "source_ids": [
+    "tryon"
+   ],
+   "verification": "read_in_source",
+   "evidence": "to the Board of Trade that three-fourths of the linen and woolen goods used by the people were made among them, and that if some speedy and efficient way was not found to put a stop to it they would carry it on a great deal further, and perhaps in time to the prejudice of the goods manu- factured in"
+  },
+  {
+   "commodity": "plantation supplies",
+   "from": 1700,
+   "to": 1800,
+   "labour": "Used by enslaved workers, chosen and paid for by the owner",
+   "destination": "Jamaica",
+   "text": "Bryan Edwards reckoned that a Jamaica sugar estate needed at least £850 of British goods each year: coarse cloth, hats, nails, hoes, knives, salt herring and more.",
+   "recalled_part": "The dates are general knowledge.",
+   "source_ids": [
+    "edwards_g"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The annual fupplies from Great Britain are of the following kind : I.Negro clothing, ' fuch as Ofnaburgh, peoni* * Hones, ihirts, blankets and hats. 2. Tools for the carpenters. 3. Mifcellaneous articles, fuch as nails, rivets, chains, lioes, bills, knives, hoops, barrels, tobacco pipes, lead, train-oil, grindftones, &c. 4. Provifions, fuch as falted herrings, beef, pork, butter, foap, candles, fait, flour, peafe, groats. The above articles, at a moderate ellimate, can- not be lefs than 850I. Sterling. To thefe muft be added the charges of falaries to overfeer, clerks, and fervants, bills to tr"
+  }
+ ],
+ "life": [
+  {
+   "aspect": "dress",
+   "period": "1767",
+   "text": "Governor Moore found coarse wool and linen-wool cloth made \"in almost every House\" of New York, for the family and not for sale.",
+   "source_ids": [
+    "tryon"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The custom of making these coarse cloths [woolen and linsey- woolsey] in private families prevails throughout the whole Province, and in almost every House a sufficient quantity is manufactured for the use of the Family, without the least design of sending any of it to market. This"
+  },
+  {
+   "aspect": "work",
+   "period": "1767",
+   "text": "In New York children were \"set to work as soon as they are able to Spin and card\". Travelling weavers then finished the cloth on the family loom.",
+   "source_ids": [
+    "tryon"
+   ],
+   "verification": "read_in_source",
+   "evidence": "for every home swarms with children, who are set to work as soon as they are able to Spin and card; and as every family is furnished with a Loom, the Itinerant y Weavers who travel about the Country, put the finishing"
+  },
+  {
+   "aspect": "work",
+   "period": "1770",
+   "text": "During the boycott 45 \"Daughters of Liberty\" met to spin at a Boston minister's house. By evening they were over fifty and had made 232 skeins of yarn.",
+   "source_ids": [
+    "tryon"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Last Wednesday forty-five Daughters of Liberty met in the morning at the house of the Rev. Mr. Moore- head in this town; and in the afternoon they exceeded fifty. By the evening of said day they spun two hundred and thirty-two skeins of yarn — some very fine. Their labors and mate"
+  },
+  {
+   "aspect": "dress",
+   "period": "1753",
+   "text": "Cherokee people bought English shirts and calico with deer leather: five pounds for a white shirt, six for a fathom of calico from some traders.",
+   "source_ids": [
+    "logan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The price of a white shirt is five pounds of leather; a broad hoe the same, and of a small shirt, three pounds; and when we complain of this the. answer is, they have come a great way, and their horses break their bones carrying the goods over the hills and mountains. Some of them make us pay six pounds of leather for a fathom of calico. Governor. —"
+  },
+  {
+   "aspect": "law",
+   "period": "1735",
+   "text": "South Carolina law set the cloth enslaved people might wear: nothing better than \"negro cloth\", duffels, coarse kersey and osnaburg.",
+   "recalled_part": "Much of it was woven in Britain and Germany for this market.",
+   "source_ids": [
+    "statutes7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "finer, other, or of greater value, than negro cloth, duffelds, coarse kearsies, osnabrigs"
+  },
+  {
+   "aspect": "dress",
+   "period": "1780s-90s",
+   "text": "On Jamaica estates the clothing of enslaved people came from Britain in bulk: osnaburg linen, coarse woollens, shirts, blankets and hats.",
+   "source_ids": [
+    "edwards_g"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The annual fupplies from Great Britain are of the following kind : I.Negro clothing, ' fuch as Ofnaburgh, peoni* * Hones, ihirts, blankets and hats. 2. Tools for the carpenters. 3. Mifcellaneous articles, fuch as nails, rivets, chains, lioes, bills, knives, hoops, barrels, tobacco pipes, lead, train-oil, grindftones, &c. 4. Provifions, fuch as falted herrings, beef, pork, butter, foap, candles, fait, flour, peafe, groats. The above articles, at a moderate ellimate, can- not be lefs than 850I. Sterling. To thefe muft be added the charges of falaries to overfeer, clerks, and fervants, bills to tr"
+  },
+  {
+   "aspect": "dress",
+   "period": "1740s",
+   "text": "In Lima, wrote Antonio de Ulloa, all ranks dressed in the greatest luxury, and nowhere did the newest European stuffs shine as they did there.",
+   "source_ids": [
+    "dahlgren"
+   ],
+   "verification": "read_in_source",
+   "evidence": "« tous don- nent dans le plus grand luxe, relate Antonio de Ulloa (2), et l'on peut dire, sans exagération, que les étoiles qui se fabriquent dans les pays, où l'industrie invente tous les jours quelque chose de nouveau, ne brillent nulle"
+  },
+  {
+   "aspect": "dress",
+   "period": "about 1803",
+   "text": "Humboldt noted that the Native people of New Spain bought almost no foreign goods.",
+   "recalled_part": "They wore cotton and wool woven in their own towns and in Mexican workshops.",
+   "source_ids": [
+    "humboldt4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "vel le-E.spag. : 3,337,000 blancs et castes, de sang mêlé. Le nombre de- natifs ou Indiens, qui [ ne consommen t presque pas de marchandises étrangères , s'élève 2 7 millions ; celui des blancs seuls à 1,1 00, 000. Vice-royauté' de la Nou- velle-Grenade 5,700^000 2,000,000 / Population,"
+  },
+  {
+   "aspect": "food",
+   "period": "1770s",
+   "text": "A Philadelphia merchant claimed that frontier settlers and many Native people drank tea twice a day.",
+   "source_ids": [
+    "schlesinger"
+   ],
+   "verification": "read_in_source",
+   "evidence": "even Samuel Wharton, who gravely averred that the fron tiersmen and many Indians shared the popular habit of im bibing tea twice a day, placed the total consumption at a million and a half pounds less. 3 The London tea merchant, William Palmer, judged more"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Cherokee",
+    "South Carolina"
+   ],
+   "nature": "trade",
+   "text": "At Charleston in July 1753 the Cherokee leader Skiagunsta told Governor Glen that the traders cheated his people and hid behind the governor's orders. Glen answered that prices were already low.",
+   "from": 1753,
+   "to": 1753,
+   "source_ids": [
+    "logan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "We were talking about the trade. 1 believe your Excellency and we are imposed upon by some of the traders. When we tell them of it, they say they have the Governor's orders; and if we complain, we are ill-treated by them. The price of a white shirt is five pounds of leather; a broad hoe the same, and of a small shirt, three pounds; and when we complain of this the. answer is, they have come a great way, and their horses break their bones carrying the goods over the hills and mountains. Some of them make us pay six pounds of leather for a fathom of calico. Governor. — What the traders say is very true. They often sustain great losses in conveying their goods to your Nation. Tliey are fre(]uently spoiled ANCIENT TERRITORY OF THE CHEROKEES. 473 in the carriage; and indeed tiie prices are so low that many of them cannot live. Sometimes they get no pay at all for th"
+  },
+  {
+   "parties": [
+    "Cherokee",
+    "Virginia",
+    "South Carolina"
+   ],
+   "nature": "trade",
+   "text": "Little Carpenter (Attakullakulla) said that trade was what took the Cherokee to Virginia, and that shirts now cost more than before. In England, he said, he had been told to buy wherever goods were cheapest.",
+   "from": 1751,
+   "to": 1753,
+   "recalled_part": "The start date is approximate.",
+   "source_ids": [
+    "logan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "It was on account of the trade that we went to Virginia, When I was in England I was told to go and procure goods wherever I could get them cheapest. The price of shirts is dearer now than formerly. Governor. — It was"
+  },
+  {
+   "parties": [
+    "Andean communities",
+    "Spanish district governors"
+   ],
+   "nature": "resistance",
+   "text": "In 1743 people of a province near Lima carried samples of the goods forced on them, with the prices, to the viceroy to complain.",
+   "from": 1743,
+   "to": 1743,
+   "recalled_part": "Anger at forced sales fed the great Andean risings of 1780-82.",
+   "source_ids": [
+    "noticias"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los indios de este corregimiento, viéndose tiranizados con mayor crueldad que la que habían experimentado en los repartimientos de los corregidores antecesores á éste, ocurrieron á quejarse al virrey, llevándole las muestras de lo repartido, y los precios señalados á cada artículo. No r"
+  },
+  {
+   "parties": [
+    "Andean communities",
+    "Spanish district governors"
+   ],
+   "nature": "trade",
+   "text": "Governors forced people to take cloth and other goods on credit. One paid 60,000 pesos for his stock and collected more than 300,000.",
+   "from": 1743,
+   "to": 1743,
+   "source_ids": [
+    "noticias"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Todo el impor- te del repartimiento, sin embargo de haber comprado los géneros á precios muy subidos por ser de fiado por dos años y medio, montó á sesenta mil pesos; y á la conclusión de la paga de los géneros por los indios, pasó de trescien- tos mil pesos lo que el corregidor había sacado de ellos. NOTICIAS SECRETAS DE AMÉRICA 269 Los indios de este corregimiento, viéndose tiranizados con mayor crueld"
+  },
+  {
+   "parties": [
+    "English slave traders",
+    "peoples of western Africa"
+   ],
+   "nature": "enslavement",
+   "text": "England sent £662,000 of goods to Africa in 1773 and booked only £68,000 of African goods in return.",
+   "from": 1773,
+   "to": 1773,
+   "recalled_part": "The rest of the return was captive people, carried to the Americas. Cloth, guns, metal and drink bought them.",
+   "source_ids": [
+    "macp3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Africa ^68,424 19 9 Ij^662,112 7 11 Canaries 10,635 11 9"
+  },
+  {
+   "parties": [
+    "Charleston slave traders",
+    "captives from the Congo River"
+   ],
+   "nature": "enslavement",
+   "text": "A Charleston ship of 1807 carried ready-made clothing for 280 people it had not yet bought, and \"negro cloth\" for at least 80 more suits.",
+   "from": 1807,
+   "to": 1807,
+   "source_ids": [
+    "donnan4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "By the Invoice you will observe there is Cloathing already made up for 280 Slaves, and likewise a Quantity of Negro Cloth suf- ficient to make at least 80 other Suits, which you will have ready previous to your coming on the Coast. Omit no Opportunity of writing me, mentioning your Proceed- in"
+  },
+  {
+   "parties": [
+    "Spanish Americans",
+    "British Jamaica"
+   ],
+   "nature": "trade",
+   "text": "Spain jailed the smugglers it caught. Spanish American crews who knew the creeks and bays carried on the trade in their own boats.",
+   "from": 1700,
+   "to": 1764,
+   "recalled_part": "The dates are approximate.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "It was in vain, that the veffels v* employed in this traffick, by the Englifh and '' ‘ others, were condemned to confifcation, and the mariners to perpetual confinement and flavery ; the Spanifh Americans fupplied the lofs by veffels of their own, furnifhed with feamen fo well ac- quainted with the feveral creeks and bays, as en- abled them to profecute the contraband with fa- cility and advantage. Thefe veffels received every poflible encouragement in our ifiands ; contrary, it"
+  },
+  {
+   "parties": [
+    "Britain",
+    "Spanish Americans",
+    "Jamaica merchants"
+   ],
+   "nature": "law",
+   "text": "In about 1764 London told its navy to seize all foreign ships in its West Indian ports. Spanish traders stayed away and Jamaica's imports fell.",
+   "from": 1764,
+   "to": 1765,
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "with orders to feize V v ' all foreign veflels, without diftindtion, that fhould be found in the ports of our Weft Indian iflands ; a meafure which in truth was converting our navy into guarda-cojias^ for the king of Spain. In conlequence of thefe proceedings, the Spaniards, as might have been expedted, were deterred from coming near us, and the exports from G"
+  },
+  {
+   "parties": [
+    "Saint-Malo merchants",
+    "Spanish colonists of Peru and Chile"
+   ],
+   "nature": "trade",
+   "text": "While France and Spain were allies, Saint-Malo ships sold French goods straight to the Pacific coast. The peace of 1713 closed those ports again.",
+   "from": 1701,
+   "to": 1713,
+   "recalled_part": "The start date is general knowledge.",
+   "source_ids": [
+    "arnould"
+   ],
+   "verification": "read_in_source",
+   "evidence": "avoit ouvert aux bâtimens françois f à l'exclusion des autres nations, les côtes du Chili et du Pérou, et tous les ports de la mer du Sud ; notre commerce profita <îe cette facilité pour approvisionner les riches colonies espagnoles de toute sorte / de marchandises de France et d'Europe. 11 en rapporta des sommes si considéra- bles en piastres , qu'en 1709, époque si fameuse des calamités de la France , les négocians deSt*-Malo portèrent aux hôtels des monnoies , afin d'augmenter le numéraire , pour 3o millions de pias- tres. La paix d'Utrecht en 1713, ayant fermé aux François , comme aux autres nations , la mer du Su"
+  },
+  {
+   "parties": [
+    "Spanish colonists",
+    "Portuguese, French and Dutch smugglers"
+   ],
+   "nature": "trade",
+   "text": "The smuggler was \"eagerly welcomed by the colonists, for he supplied their needs at reasonable prices\".",
+   "from": 1550,
+   "to": 1700,
+   "recalled_part": "The dates are approximate.",
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The illicit trader was eagerly wel- comed by the colonists, for he supplied their needs at reasonable prices, gave them an opportunity of enriching themselves and of adding to the comforts and luxuries of living. Two circumstances combined to make this commerc"
+  },
+  {
+   "parties": [
+    "Cadiz smugglers",
+    "foreign merchants",
+    "Spanish Crown"
+   ],
+   "nature": "resistance",
+   "text": "At Cadiz, men called metedores ran silver past the customs for foreign merchants. A report of 1691 says a Spaniard who broke faith with those merchants would be disgraced.",
+   "from": 1680,
+   "to": 1700,
+   "recalled_part": "The job of the metedores is described on the page before.",
+   "source_ids": [
+    "dahlgren"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fallait compter qu'un Espagnol serait déshonoré et déchiré par ses compatriotes, s'il avait manqué de foi aux marchands avec lesquels il s'était engagé (i). » Des abus auss"
+  },
+  {
+   "parties": [
+    "mainland colonists",
+    "British Parliament"
+   ],
+   "nature": "resistance",
+   "text": "The refusal to buy British goods cut imports from £2.16 million in 1768 to £1.34 million in 1769. Orders came back in a flood in 1771.",
+   "from": 1768,
+   "to": 1771,
+   "recalled_part": "The boycott answered the Townshend duties.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "196,162 2,590,437 *2 ,079, 412 3,012,635 4,202,472 1,925,571 1,336,122 2,157,218"
+  }
+ ],
+ "mother_country": [
+  {
+   "text": "Parliament barred the colonies from shipping any wool or woollen cloth of their own out of the plantations.",
+   "from": 1699,
+   "to": 1775,
+   "recalled_part": "The end date marks the break with Britain.",
+   "source_ids": [
+    "tryon"
+   ],
+   "verification": "read_in_source",
+   "evidence": "That from and after the first day of December, in the year of our Lord one thousand six hundred ninety-nine, no wool, woolfells, shortlings, mortlings, woolflocks, worsted, bay, or woollen yam cloth serge, bays, says, frizes, druggets, cloth-serges, shalloons, or any other drapery stuffs or woollen manufactures whatsoever, made or mixed with wool or woolflocks, being a product or manu- facture of any of the English plantations in America, shall be loaden on board any ship or vessel, in any place or parts within any of the said"
+  },
+  {
+   "text": "A law of 1732 stopped hats from being sold from colony to colony. One of 1750 let bar iron into London free but banned new slitting mills, plating forges and steel furnaces in America.",
+   "from": 1732,
+   "to": 1775,
+   "recalled_part": "The end date marks the break with Britain.",
+   "source_ids": [
+    "tryon"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The former aimed to localize the hat- making industry by providing that no hats could be exported to any other colony, and that only those who had served an apprenticeship could engage in making hats.* In order to create a greater demand for woolen and other manufactures of Great Britain by encouraging the colonies to send bar and pig iron thither, it was enacted in 1750 that bar iron be duty-free to the port of London, and pig iron to any port of England; and that no mill or other engine for rolling or slitting iron, no plating forge to work with a tilt hammer, nor any furnace for making steel be erected in the colonies.^ In 1 7 18"
+  },
+  {
+   "text": "Spain let the South Sea Company send one 500-ton ship of goods a year to its colonies for 30 years. The king kept a quarter of the gain, plus 5 percent of the rest.",
+   "from": 1713,
+   "to": 1739,
+   "recalled_part": "War ended it in 1739.",
+   "source_ids": [
+    "macp3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "excepting only the annual fhip, which King Philip allowed to the South-fea company, for the term of 30 years, of 500 tons burden, Spanifh meafure, wherewith they were to trade to Spanifli America ; but of which the catholic king referved one fourth of the gain, befides 5 per cent on the other three, fourths. Thus did our minifters, in this refped: at leaft, fuffer us and the South-fea company to be outwitted by the Spanifli minifters: it was univerfally known, that th"
+  },
+  {
+   "text": "The Spanish Crown could not stop fraud at Cadiz, so it fined everybody. The fleets paid a lump sum, the indult, on leaving, in the Indies, and on return.",
+   "from": 1660,
+   "to": 1700,
+   "recalled_part": "The dates are approximate.",
+   "source_ids": [
+    "dahlgren"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Comme on ne pouvait ni n'osait empêcher la fraude (2), on se voyait forcé, dans l'intérêt des finances, de recourir à des mesures extraordinaires. Sous le nom d'induit, on imposait au commerce des Indes une taxe desti- née à couvrir les revenus légaux manquants. On exigeait cet induit de la flotte et des galions non seulement à leur départ de Cadix et à le"
+  },
+  {
+   "text": "France freed goods bound for its colonies from all duties in 1717, and let colonial goods pass on to foreign buyers for 3 percent.",
+   "from": 1717,
+   "to": 1789,
+   "recalled_part": "The end date is general knowledge.",
+   "source_ids": [
+    "arnould"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Les marchandises , destinées pour les co- lonies , furent déchargées de toute impo- sition- On modéra beaucoup les droitë des denrées d'Amérique qui se consom- meroient dans le royaume. Celles qui pour- raient passer aux autres nations , dévoient jouir d'une liberté entière à l'entrée et à la sortie , en payant trois pour cent. Les taxes mises sur les sucres étrangers dé- voient être perçues indifféremment par- tout , sans aucun égard aux franchises particulières , hors le cas de réexportation dans les ports de Bayonne et de Mar- seille (i)»"
+  },
+  {
+   "text": "Spain opened more ports to the American trade in 1778. Its duties on that trade rose from 6.8 million reales that year to 55.5 million in 1788.",
+   "from": 1778,
+   "to": 1788,
+   "source_ids": [
+    "bourgoing"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1778 the total of the diJti«*«; on reals, exports and imports emonnted to 6, 761, *91 In i788'^ht:y amountec) to . . 55.456,949 Increase , , , , ... 48. 695, 658 Notwithstanding the evidenc"
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "manufactures and re-exported goods",
+   "from_place": "england",
+   "to_place": "british_north_america",
+   "from": 1761,
+   "to": 1770,
+   "value": 1797923,
+   "unit": "pounds sterling a year, official values",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-70",
+   "text": "All 13 mainland colonies. Just over a quarter of it went to Virginia and Maryland.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1,925,571 1,336,122 2,157,218 1,900,923 1,804,333 1,944,114 2,249,710 1,631,997 1,377,160 1,652,078"
+  },
+  {
+   "commodity": "tobacco, rice, indigo, timber and other colonial goods",
+   "from_place": "british_north_america",
+   "to_place": "england",
+   "from": 1761,
+   "to": 1770,
+   "value": 1042619,
+   "unit": "pounds sterling a year, official values",
+   "derived": true,
+   "formula": "mean of the ten yearly totals 1761-70",
+   "text": "All 13 mainland colonies. Overlaps with the tobacco and rice dossiers; do not add.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1,015,535 1,060,206 1,251,454 1,096,079 1,043,958 1,151,698 I, 110,572 II, 106,161 742,632 847,892"
+  },
+  {
+   "commodity": "manufactures",
+   "from_place": "scotland",
+   "to_place": "british_north_america",
+   "from": 1771,
+   "to": 1771,
+   "value": 374472,
+   "unit": "pounds sterling",
+   "text": "Mostly for the tobacco stores of Glasgow merchants.",
+   "recalled_part": "Who took the goods is general knowledge.",
+   "note": "The printed table has its headings the wrong way round for this reading; see disputes.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "374,472 335,964 268,849 233,101 267,187 177,666 175,"
+  },
+  {
+   "commodity": "tobacco and other colonial goods",
+   "from_place": "british_north_america",
+   "to_place": "scotland",
+   "from": 1771,
+   "to": 1771,
+   "value": 606464,
+   "unit": "pounds sterling",
+   "text": "Colonial goods landed in Scotland. Overlaps with the tobacco dossier.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "606,464 482,206 471,307 405,128 376,810 383,542 421,"
+  },
+  {
+   "commodity": "manufactures and supplies",
+   "from_place": "england",
+   "to_place": "british_west_indies",
+   "from": 1773,
+   "to": 1773,
+   "value": 1254213,
+   "unit": "pounds sterling, official values",
+   "derived": true,
+   "formula": "sum of eleven islands, listed in the observation for 1773",
+   "text": "Eleven sugar islands. More than half went to Jamaica.",
+   "source_ids": [
+    "macp3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4"
+  },
+  {
+   "commodity": "sugar, rum and other island goods",
+   "from_place": "british_west_indies",
+   "to_place": "england",
+   "from": 1773,
+   "to": 1773,
+   "value": 2715052,
+   "unit": "pounds sterling, official values",
+   "derived": true,
+   "formula": "sum of eleven islands, listed in the observation for 1773",
+   "text": "More than twice the value of goods sent out. Overlaps with the sugar dossier.",
+   "source_ids": [
+    "macp3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4"
+  },
+  {
+   "commodity": "trade goods",
+   "from_place": "england",
+   "to_place": "west_africa",
+   "from": 1773,
+   "to": 1773,
+   "value": 662112,
+   "unit": "pounds sterling, official values",
+   "text": "Goods for the African coast.",
+   "recalled_part": "Used mainly to buy captives for the Americas.",
+   "source_ids": [
+    "macp3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Africa ^68,424 19 9 Ij^662,112 7 11 Canaries 10,635 11 9"
+  },
+  {
+   "commodity": "grain, flour, fish and rice",
+   "from_place": "british_north_america",
+   "to_place": "europe",
+   "from": 1772,
+   "to": 1772,
+   "value": 592,
+   "unit": "thousand pounds sterling, market values",
+   "text": "To southern Europe and the wine islands. It helped to pay for British goods.",
+   "recalled_part": "The goods are general knowledge.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "592 168 59 237 96 32 964 21 34"
+  },
+  {
+   "commodity": "cloth and other manufactures",
+   "from_place": "europe",
+   "to_place": "spain",
+   "from": 1691,
+   "to": 1691,
+   "value": 50000000,
+   "unit": "livres tournois per sailing of the fleets",
+   "text": "Foreign goods sent to Cadiz when the fleets sailed. The scan prints 50 as 5o.",
+   "source_ids": [
+    "dahlgren"
+   ],
+   "verification": "read_in_source",
+   "evidence": "marchandises pour une valeur de 5o millions de livres ; environ un tiers de ces produits restait en Espagne, les deux autres tiers passaient aux Indes (2). La part de l'Espagne dans les chargements des (lottes et des galions se bor- nait à environ 2.5oo.ooo livres. L'auteur que nous citons évalue la part des différentes nations aux « retours des Indes » de la façon"
+  },
+  {
+   "commodity": "foreign cloth and manufactures",
+   "from_place": "spain",
+   "to_place": "spanish_america",
+   "from": 1691,
+   "to": 1691,
+   "value": 33300000,
+   "unit": "livres tournois per sailing of the fleets",
+   "derived": true,
+   "formula": "50,000,000 x 2/3",
+   "reexport": true,
+   "text": "Two thirds of the foreign goods landed at Cadiz went on to the Indies. The same goods as the flow into Spain.",
+   "source_ids": [
+    "dahlgren"
+   ],
+   "verification": "read_in_source",
+   "evidence": "marchandises pour une valeur de 5o millions de livres ; environ un tiers de ces produits restait en Espagne, les deux autres tiers passaient aux Indes (2). La part de l'Espagne dans les chargements des (lottes et des galions se bor- nait à environ 2.5oo.ooo livres. L'auteur que nous citons évalue la part des différentes nations aux « retours des Indes » de la façon"
+  },
+  {
+   "commodity": "Spanish goods",
+   "from_place": "spain",
+   "to_place": "spanish_america",
+   "from": 1788,
+   "to": 1788,
+   "value": 158223039,
+   "unit": "reales de vellón",
+   "text": "From twelve Spanish ports.",
+   "source_ids": [
+    "bourgoing"
+   ],
+   "verification": "read_in_source",
+   "evidence": "158,223.039 142,494,290 804,693,733 Froirt this view it results t^at in 1788 the value ■of the exports for Spani"
+  },
+  {
+   "commodity": "foreign goods sent on through Spain",
+   "from_place": "spain",
+   "to_place": "spanish_america",
+   "from": 1788,
+   "to": 1788,
+   "value": 142494290,
+   "unit": "reales de vellón",
+   "reexport": true,
+   "text": "Still almost half the cargo, ten years after trade was eased.",
+   "source_ids": [
+    "bourgoing"
+   ],
+   "verification": "read_in_source",
+   "evidence": "158,223.039 142,494,290 804,693,733 Froirt this view it results t^at in 1788 the value ■of the exports for Spani"
+  },
+  {
+   "commodity": "silver and other American goods",
+   "from_place": "spanish_america",
+   "to_place": "spain",
+   "from": 1788,
+   "to": 1788,
+   "value": 804693733,
+   "unit": "reales de vellón",
+   "text": "All returns. Overlaps with the silver dossier.",
+   "source_ids": [
+    "bourgoing"
+   ],
+   "verification": "read_in_source",
+   "evidence": "158,223.039 142,494,290 804,693,733 Froirt this view it results t^at in 1788 the value ■of the exports for Spani"
+  },
+  {
+   "commodity": "European and Asian goods, smuggled goods included",
+   "from_place": "europe",
+   "to_place": "spanish_america",
+   "from": 1800,
+   "to": 1803,
+   "value": 59200000,
+   "unit": "pesos a year",
+   "normalized": {
+    "value": 1445664,
+    "unit": "kg fine silver, equivalent value",
+    "formula": "pesos x 27.045 g x 0.903 fine / 1000"
+   },
+   "text": "Humboldt's estimate. It includes some Asian goods. Smuggling made up a quarter at most.",
+   "note": "The scan prints 59 as 5g.",
+   "source_ids": [
+    "humboldt4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "colon nies espagnoles un débit annuel de mar- chandises pour la valeur de 3io_,8oo,ooo livres tournois, ou de 5g, 200,000 piastres. Cette importation énorme n’est balancée que par 160,125,000 livres *, ou 3o millions et demi d ailleurs très -exact, M. Depons, ait avancé qu’en 1802 la C"
+  },
+  {
+   "commodity": "manufactures, food and wine",
+   "from_place": "france",
+   "to_place": "french_caribbean",
+   "from": 1787,
+   "to": 1787,
+   "value": 77900000,
+   "unit": "livres tournois a year",
+   "derived": true,
+   "formula": "sum of the five classes printed, about 77.9 million",
+   "text": "Over half was manufactured goods.",
+   "source_ids": [
+    "arnould"
+   ],
+   "verification": "read_in_source",
+   "evidence": "i85 millions de marchandises ( 1 ); sa- voir > 10, pour 1 34 millions* seulement en sucre et café ; 2°. pour 26 millions de coton ; 5°. pour 11 millions 600 mille livres en indigo et rocou , drogues propres à la teinture ; 4°- pour 10 million* eA cacao,, gingembre , etc. \" « : .. ♦ Les exportations de France pour nos isles d 1 Amérique s'élèvent aujourd'hui à la sommée de 77 millions gda mille li- vres ( 2 ) , en cinq classes principales ; ,1°. pour 43 millions 447 mi ^ e livres d'ob- jets manufacturés, fabriqués ejt ouvragés; 2°. pour 19 millions 6u mille livres de comestibles en farine , légumes , chairs 1 ' ■ ' ■ ' - ■ m ~i ■ • j» -> • f [ • '1 '1 il»! • « » *' ( 1 ) Pièces justificatives : tableau numéro. 2 , lettre G. « ( 3> Idem. Tabltmt , numéro 2 , lattré D. X4 Digitized by Google 528 De t a Balance salées, fromages, etc. 3o. pour 7 millions ^85 mille livres de vins et eaux-de-vie ; 4°- pour 6 millions 5ï3 mille livres de bois , merrein , feuillard , métaux , etc. ; enfin pour 2 millions 67 mille livres de marchandises de différente nature et <le moindre importance. : : Avant de se livrer à aucun rapproche- ment sur le commerce"
+  },
+  {
+   "commodity": "sugar, coffee, cotton and indigo",
+   "from_place": "french_caribbean",
+   "to_place": "france",
+   "from": 1787,
+   "to": 1787,
+   "value": 185000000,
+   "unit": "livres tournois a year",
+   "text": "Overlaps with the sugar and coffee dossiers. The scan prints 185 as i85.",
+   "recalled_part": "Grown by enslaved people, above all in Saint-Domingue.",
+   "source_ids": [
+    "arnould"
+   ],
+   "verification": "read_in_source",
+   "evidence": "i85 millions de marchandises ( 1 ); sa- voir > 10, pour 1 34 millions* seulement en sucre et café ; 2°. pour 26 millions de coton ; 5°. pour 11 millions 600 mille livres en indigo et rocou , drogues propres à la teinture ; 4°- pour 10 million* eA cacao,, gingembre , etc. \" « : .. ♦ Les exportations de France pour nos isles d 1 Amérique s'élèvent aujourd'hui à la sommée de 77 millions gda mille li- vres ( 2 ) , en cinq classes principales ; ,1°. pour 43 millions 447 mi ^ e livres d'ob- jets manufacturés, fabriqués ejt ouvragés; 2°. pour 19 millions 6u mille livres de comestibles en farine , légumes , chairs 1 ' ■ ' ■ ' - ■ m ~i ■ • j» -> • f [ • '1 '1 il»! • « » *' ( 1 ) Pièces justificatives : tableau numéro. 2 , lettre G. « ( 3> Idem. Tabltmt , numéro 2 , lattré D. X4 Digitized by Google 528 De t a Balance salées, fromages, etc. 3o. pour 7 millions ^85 mille livres de vins et eaux-de-vie ; 4°- pour 6 millions 5ï3 mille livres de bois , merrein , feuillard , métaux , etc. ; enfin pour 2 millions 67 mille livres de marchandises de différente nature et <le moindre importance. : : Avant de se livrer à aucun rapproche- ment sur le commerce"
+  }
+ ],
+ "events": [
+  {
+   "year": 1662,
+   "title": "The galleons find the market full",
+   "text": "After two years without a fleet, the galleons still found Spanish America so well stocked by smugglers that they brought much of their cargo home unsold.",
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in 1662 the galleons, after an interruption of two years, still found their market so well provided with merchandise that they were forced to return without disposing of a great part of their cargoes.1 The French Jesuit, L"
+  },
+  {
+   "year": 1699,
+   "title": "Woollen Act",
+   "text": "Parliament forbids the colonies to ship out woollen cloth of their own making.",
+   "source_ids": [
+    "tryon"
+   ],
+   "verification": "read_in_source",
+   "evidence": "That from and after the first day of December, in the year of our Lord one thousand six hundred ninety-nine, no wool, woolfells, shortlings, mortlings, woolflocks, worsted, bay, or woollen yam cloth serge, bays, says, frizes, druggets, cloth-serges, shalloons, or any other drapery stuffs or woollen manufactures whatsoever, made or mixed with wool or woolflocks, being a product or manu- facture of any of the English plantations in America, shall be loaden on board any ship or vessel, in any place or parts within any of the said"
+  },
+  {
+   "year": 1709,
+   "title": "Saint-Malo brings home the silver",
+   "text": "In a year of disaster for France, Saint-Malo merchants took 30 million pesos in coin, earned on the Pacific coast of South America, to the French mints.",
+   "source_ids": [
+    "arnould"
+   ],
+   "verification": "read_in_source",
+   "evidence": "avoit ouvert aux bâtimens françois f à l'exclusion des autres nations, les côtes du Chili et du Pérou, et tous les ports de la mer du Sud ; notre commerce profita <îe cette facilité pour approvisionner les riches colonies espagnoles de toute sorte / de marchandises de France et d'Europe. 11 en rapporta des sommes si considéra- bles en piastres , qu'en 1709, époque si fameuse des calamités de la France , les négocians deSt*-Malo portèrent aux hôtels des monnoies , afin d'augmenter le numéraire , pour 3o millions de pias- tres. La paix d'Utrecht en 1713, ayant fermé aux François , comme aux autres nations , la mer du Su"
+  },
+  {
+   "year": 1713,
+   "title": "One ship a year",
+   "text": "Spain grants the South Sea Company a yearly 500-ton ship of goods with the contract to sell captives.",
+   "recalled_part": "The year is general knowledge.",
+   "source_ids": [
+    "macp3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "excepting only the annual fhip, which King Philip allowed to the South-fea company, for the term of 30 years, of 500 tons burden, Spanifh meafure, wherewith they were to trade to Spanifli America ; but of which the catholic king referved one fourth of the gain, befides 5 per cent on the other three, fourths. Thus did our minifters, in this refped: at leaft, fuffer us and the South-fea company to be outwitted by the Spanifli minifters: it was univerfally known, that th"
+  },
+  {
+   "year": 1732,
+   "title": "Hat Act",
+   "text": "Colonial hatters may no longer sell to other colonies.",
+   "source_ids": [
+    "tryon"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The former aimed to localize the hat- making industry by providing that no hats could be exported to any other colony, and that only those who had served an apprenticeship could engage in making hats.* In order to create a greater demand for woolen and other manufactures of Great Britain by encouraging the colonies to send bar and pig iron thither, it was enacted in 1750 that bar iron be duty-free to the port of London, and pig iron to any port of England; and that no mill or other engine for rolling or slitting iron, no plating forge to work with a tilt hammer, nor any furnace for making steel be erected in the colonies.^ In 1 7 18"
+  },
+  {
+   "year": 1750,
+   "title": "Iron Act",
+   "text": "New mills for finished iron and steel are banned in the colonies.",
+   "source_ids": [
+    "tryon"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The former aimed to localize the hat- making industry by providing that no hats could be exported to any other colony, and that only those who had served an apprenticeship could engage in making hats.* In order to create a greater demand for woolen and other manufactures of Great Britain by encouraging the colonies to send bar and pig iron thither, it was enacted in 1750 that bar iron be duty-free to the port of London, and pig iron to any port of England; and that no mill or other engine for rolling or slitting iron, no plating forge to work with a tilt hammer, nor any furnace for making steel be erected in the colonies.^ In 1 7 18"
+  },
+  {
+   "year": 1753,
+   "title": "Skiagunsta complains of the traders",
+   "text": "The Cherokee leader sets out the prices of shirts, hoes and calico before Governor Glen in Charleston.",
+   "source_ids": [
+    "logan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The price of a white shirt is five pounds of leather; a broad hoe the same, and of a small shirt, three pounds; and when we complain of this the. answer is, they have come a great way, and their horses break their bones carrying the goods over the hills and mountains. Some of them make us pay six pounds of leather for a fathom of calico. Governor. —"
+  },
+  {
+   "year": 1764,
+   "title": "The navy hunts Spanish customers",
+   "text": "British warships seize Spanish boats that came to Jamaica to buy. Trade drops.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "with orders to feize V v ' all foreign veflels, without diftindtion, that fhould be found in the ports of our Weft Indian iflands ; a meafure which in truth was converting our navy into guarda-cojias^ for the king of Spain. In conlequence of thefe proceedings, the Spaniards, as might have been expedted, were deterred from coming near us, and the exports from G"
+  },
+  {
+   "year": 1769,
+   "title": "The boycott bites",
+   "text": "Imports from England fall by over a third in a year.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "196,162 2,590,437 *2 ,079, 412 3,012,635 4,202,472 1,925,571 1,336,122 2,157,218"
+  },
+  {
+   "year": 1771,
+   "title": "The great restocking",
+   "text": "The mainland colonies buy £4.2 million of goods from England, a colonial record.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "196,162 2,590,437 *2 ,079, 412 3,012,635 4,202,472 1,925,571 1,336,122 2,157,218"
+  },
+  {
+   "year": 1775,
+   "title": "Trade with Britain stops",
+   "text": "Imports from England fall to £196,162, over nine tenths below the year before.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "196,162 2,590,437 *2 ,079, 412 3,012,635 4,202,472 1,925,571 1,336,122 2,157,218"
+  },
+  {
+   "year": 1778,
+   "title": "Spain eases the rules",
+   "text": "More Spanish ports may trade with America. In ten years exports of Spanish goods grow more than fivefold.",
+   "source_ids": [
+    "bourgoing"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Ten years afterwards this trade was very considerably increased. Twelve ports instead of seven had embraced it. The exportation of home goods had quintupled; that of, fo- reign merchandize trebled and the returns . from America were augmented more than nin^ tenths. , , , It is by an exhibition of such views, better than by any reasoning, that the prosperity of a country can be judged of. The reader will com"
+  },
+  {
+   "year": 1784,
+   "title": "British goods flood back",
+   "text": "With peace, the new United States buys £3.4 million of goods from England.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "38 2,306,529 1,709,928 1,794,214 1,431,255 2,078,744 3,418,40' 1,435,229 256,325 847,883 825,431 349,797 33,986 57,295 55,415 196,162 2,590,437 *2 ,079, 412 3,"
+  },
+  {
+   "year": 1808,
+   "title": "Portugal loses its colonial market",
+   "text": "Goods sent from Portugal to its colonies drop by five sixths in one year.",
+   "recalled_part": "France had invaded, and Brazil's ports were opened to foreign ships.",
+   "source_ids": [
+    "balbi"
+   ],
+   "verification": "read_in_source",
+   "evidence": "42 422 000 25 871 000 16 55o 000 » 1808 1 537 000 4 235 000 » 2 698 000 1809 i4 6^4 000 9 777"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "The price of a white shirt is five pounds of leather; a broad hoe the same, and of a small shirt, three pounds; and when we complain of this the answer is, they have come a great way, and their horses break their bones carrying the goods over the hills and mountains.",
+   "author": "Skiagunsta of the Lower Cherokee towns",
+   "work": "Conference with Governor Glen, Charleston, printed in Logan, A History of the Upper Country of South Carolina",
+   "year": 1753,
+   "context": "Spoken through an interpreter and written down by the English.",
+   "source_ids": [
+    "logan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The price of a white shirt is five pounds of leather; a broad hoe the same, and of a small shirt, three pounds; and when we complain of this the. answer is, they have come a great way, and their horses break their bones carrying the goods over the hills and mountains. Some of them make us pay six pounds of leather for a fathom of calico. Governor. —"
+  },
+  {
+   "text": "The traders are very cross with us Indians. We dare not speak to them. If we do, they take our skins and dash them upon the ground, and deny us goods. We must give them whatever they demand, or go without goods.",
+   "author": "Little Carpenter (Attakullakulla), Cherokee",
+   "work": "Conference with Governor Glen, Charleston, printed in Logan, A History of the Upper Country of South Carolina",
+   "year": 1753,
+   "context": "Same meeting. He had been to England as a young man.",
+   "source_ids": [
+    "logan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The traders are very cross with us Indians. We dare not speak to them. If we do, they take our skins and dash them upon the ground, and deny us goods. We must give them whatever they demand, or go without goods. Governor. — Yon"
+  },
+  {
+   "text": "pero que se les fuerce á tomar lo que no les ha de servir ni es de su aprobación, y se les haga pagar con tanta demasía, parece que es lo sumo adonde puede llegar la opresión.",
+   "translation": "But that they should be forced to take what is of no use to them and what they do not approve, and be made to pay so excessively, seems the utmost that oppression can reach.",
+   "author": "Jorge Juan and Antonio de Ulloa",
+   "work": "Noticias secretas de América",
+   "year": 1749,
+   "context": "Two Spanish officers on forced sales to Andean people. Their report to the government was confidential.",
+   "source_ids": [
+    "noticias"
+   ],
+   "verification": "read_in_source",
+   "evidence": "pero que se les fuerce á tomar lo que no les ha de servir ni es de su aprobación, y se les haga pagar con tanta demasía, parece que es lo sumo adonde puede llegar la opresión. Dejando ahora el repartimiento de muías,"
+  },
+  {
+   "text": "To wear their old clothes over again, till they can make new ones.",
+   "author": "Benjamin Franklin",
+   "work": "Examination before the House of Commons",
+   "year": 1766,
+   "context": "He was asked what was now the pride of the Americans. It used to be, he said, \"to indulge in the fashions and manufactures of Great Britain\".",
+   "source_ids": [
+    "franklin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "To indulge in the fashions and manufactures of Great Britain. ^ What is now their pride? A. To wear their old clothes over again, till they can , makes new ones. Feb. 13. Benjamin Franklin, Es"
+  },
+  {
+   "text": "un Espagnol serait déshonoré et déchiré par ses compatriotes, s'il avait manqué de foi aux marchands avec lesquels il s'était engagé",
+   "translation": "A Spaniard would be dishonoured and torn to pieces by his countrymen if he had broken faith with the merchants he had bound himself to.",
+   "author": "Anonymous French report on the trade of the Indies through Cadiz",
+   "work": "Mémoire touchant le commerce des Indes Occidentales par Cadix, quoted by Dahlgren",
+   "year": 1691,
+   "context": "On the smugglers of Cadiz, who cheated the king but not their clients.",
+   "source_ids": [
+    "dahlgren"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fallait compter qu'un Espagnol serait déshonoré et déchiré par ses compatriotes, s'il avait manqué de foi aux marchands avec lesquels il s'était engagé (i). » Des abus auss"
+  },
+  {
+   "text": "a measure which in truth was converting our navy into guarda-costas, for the king of Spain",
+   "author": "Bryan Edwards",
+   "work": "The History, Civil and Commercial, of the British Colonies in the West Indies",
+   "year": 1801,
+   "context": "A Jamaica planter on the seizures of 1764. Guarda-costas were the Spanish patrol ships that hunted British smugglers.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "with orders to feize V v ' all foreign veflels, without diftindtion, that fhould be found in the ports of our Weft Indian iflands ; a meafure which in truth was converting our navy into guarda-cojias^ for the king of Spain. In conlequence of thefe proceedings, the Spaniards, as might have been expedted, were deterred from coming near us, and the exports from G"
+  }
+ ],
+ "sources": [
+  {
+   "id": "hs_z",
+   "citation": "U.S. Bureau of the Census, Historical Statistics of the United States, Colonial Times to 1970 (Washington, 1975), chapter Z: trade with England Z 213-226, trade with Scotland Z 227-244 (Jacob M. Price), all overseas trade Z 286-290 (Shepherd and Walton)",
+   "type": "dataset",
+   "ref": "local:hist_stats_chapter_Z"
+  },
+  {
+   "id": "macp3",
+   "citation": "David Macpherson, Annals of Commerce, vol. 3 (London, 1805), with yearly customs tables by country",
+   "type": "primary",
+   "ref": "ia:annalsofcommerce03macp",
+   "url": "https://archive.org/details/annalsofcommerce03macp"
+  },
+  {
+   "id": "whitworth",
+   "citation": "Charles Whitworth, State of the Trade of Great Britain in its Imports and Exports, from the Year 1697 (London, 1776)",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_state-of-the-trade-of-gr_whitworth-charles-sir_1776",
+   "url": "https://archive.org/details/bim_eighteenth-century_state-of-the-trade-of-gr_whitworth-charles-sir_1776"
+  },
+  {
+   "id": "franklin",
+   "citation": "The Examination of Dr. Benjamin Franklin before the House of Commons, 1766, in Memoirs of the Life and Writings of Benjamin Franklin (Philadelphia, 1809 onward, ed. William Duane)",
+   "type": "primary",
+   "ref": "ia:memoirslifeandw16unkngoog",
+   "url": "https://archive.org/details/memoirslifeandw16unkngoog"
+  },
+  {
+   "id": "edwards1",
+   "citation": "Bryan Edwards, The History, Civil and Commercial, of the British Colonies in the West Indies, vol. 1 (3rd edition, London, 1801)",
+   "type": "primary",
+   "ref": "ia:historycivilcomm01edwa_0",
+   "url": "https://archive.org/details/historycivilcomm01edwa_0"
+  },
+  {
+   "id": "edwards_g",
+   "citation": "Bryan Edwards, The History, Civil and Commercial, of the British Colonies in the West Indies (abridged edition, London, 1798): cost of running a Jamaica sugar estate",
+   "type": "primary",
+   "ref": "ia:historyciviland10edwagoog",
+   "url": "https://archive.org/details/historyciviland10edwagoog"
+  },
+  {
+   "id": "logan",
+   "citation": "John H. Logan, A History of the Upper Country of South Carolina, vol. 1 (Charleston, 1859). Prints the record of the Cherokee conference of July 1753.",
+   "type": "primary",
+   "ref": "ia:historyofupperco00loga",
+   "url": "https://archive.org/details/historyofupperco00loga"
+  },
+  {
+   "id": "noticias",
+   "citation": "Jorge Juan and Antonio de Ulloa, Noticias secretas de America (written 1749), vol. 1. Madrid, 1918.",
+   "type": "primary",
+   "ref": "ia:noticiassecretas01juan",
+   "url": "https://archive.org/details/noticiassecretas01juan"
+  },
+  {
+   "id": "donnan4",
+   "citation": "Elizabeth Donnan, Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies (Washington, 1935)",
+   "type": "primary",
+   "ref": "ia:documents-illustrative-of-history-of-slave-trade-to-america-vol4",
+   "url": "https://archive.org/details/documents-illustrative-of-history-of-slave-trade-to-america-vol4"
+  },
+  {
+   "id": "statutes7",
+   "citation": "David J. McCord, ed., The Statutes at Large of South Carolina, vol. 7 (Columbia, 1840): acts relating to slaves",
+   "type": "primary",
+   "ref": "ia:statutesatlargeo07edit",
+   "url": "https://archive.org/details/statutesatlargeo07edit"
+  },
+  {
+   "id": "humboldt4",
+   "citation": "Alexander von Humboldt, Essai politique sur le royaume de la Nouvelle-Espagne, vol. 4 (Paris, 1811)",
+   "type": "primary",
+   "ref": "ia:essaipolitiquesu04humb",
+   "url": "https://archive.org/details/essaipolitiquesu04humb"
+  },
+  {
+   "id": "bourgoing",
+   "citation": "Jean-François de Bourgoing, Modern State of Spain, vol. 2 (London, 1808)",
+   "type": "primary",
+   "ref": "ia:in.ernet.dli.2015.43357",
+   "url": "https://archive.org/details/in.ernet.dli.2015.43357"
+  },
+  {
+   "id": "arnould",
+   "citation": "Ambroise-Marie Arnould, De la balance du commerce et des relations commerciales extérieures de la France, vol. 1 (Paris, 1791)",
+   "type": "primary",
+   "ref": "ia:bub_gb_qdPvNKTHgLwC",
+   "url": "https://archive.org/details/bub_gb_qdPvNKTHgLwC"
+  },
+  {
+   "id": "balbi",
+   "citation": "Adrien Balbi, Essai statistique sur le royaume de Portugal et d'Algarve, vol. 1 (Paris, 1822)",
+   "type": "primary",
+   "ref": "ia:essaistatistiqu01balb",
+   "url": "https://archive.org/details/essaistatistiqu01balb"
+  },
+  {
+   "id": "dahlgren",
+   "citation": "E. W. Dahlgren, Les relations commerciales et maritimes entre la France et les côtes de l'océan Pacifique, vol. 1 (Paris, 1909). Quotes a French report of 1691.",
+   "type": "secondary",
+   "ref": "ia:lesrelationscom00dahl",
+   "url": "https://archive.org/details/lesrelationscom00dahl"
+  },
+  {
+   "id": "haring",
+   "citation": "Clarence H. Haring, Trade and Navigation between Spain and the Indies in the Time of the Hapsburgs (Cambridge, Mass., 1918)",
+   "type": "secondary",
+   "ref": "ia:tradenavigationb00hariuoft",
+   "url": "https://archive.org/details/tradenavigationb00hariuoft"
+  },
+  {
+   "id": "schlesinger",
+   "citation": "Arthur M. Schlesinger, The Colonial Merchants and the American Revolution, 1763-1776 (New York, 1918)",
+   "type": "secondary",
+   "ref": "ia:colonialmerchant00schluoft",
+   "url": "https://archive.org/details/colonialmerchant00schluoft"
+  },
+  {
+   "id": "tryon",
+   "citation": "Rolla M. Tryon, Household Manufactures in the United States, 1640-1860 (Chicago, 1917)",
+   "type": "secondary",
+   "ref": "ia:householdmanufac00tryouoft",
+   "url": "https://archive.org/details/householdmanufac00tryouoft"
+  }
+ ],
+ "disputes": [
+  "Scotland's table has its headings the wrong way round. Historical Statistics calls £374,472 (1771) the colonies' exports to Scotland and £606,464 their imports. Macpherson's table for 1773 has Scotland importing £525,000 from America and exporting £241,000, which matches the table only if the columns are swapped. The figures for New York under British occupation point the same way. This dossier swaps them.",
+  "Customs values are not market values. The books give England's sales to the mainland colonies in 1772 as £3.01 million. Shepherd and Walton put imports from all of Great Britain and Ireland, over a wider area, at £4.08 million at market prices, freight included. The two series should never share one axis.",
+  "Virginia and Maryland in 1773. Macpherson prints imports from England of £328,904. Historical Statistics corrects this to £428,904, and the total then adds up. The corrected figure is used here.",
+  "Spanish goods sold through smuggling. Bourgoing says the English made 20 million pesos a year from it after 1763. Humboldt says that sum, added to the silver registered at Cadiz, is more than the mines produced, and he puts smuggling at no more than a quarter of imports in peacetime. Edwards' figure of £1.5 million a year about 1700 is also hard to square with the £120,774 of goods England shipped to Jamaica in 1698.",
+  "Smuggling into the mainland colonies. Historical Statistics says it was not a material factor in the English series. For tea it was: Schlesinger reckons over nine tenths was smuggled in 1771. Both can be true, since the tea came from the Dutch and others and never touched English books.",
+  "New Granada and Peru. The colony dossiers give legal imports of about 2.3 million pesos a year for New Granada (1784-88) and 8.4 million, then 5.8 million, for Peru (1785-94). Humboldt's 5.7 million for New Granada with Quito and 11.5 million for Peru with Chile cover wider areas, later years and smuggled goods.",
+  "French goods for the islands. Arnould gives 77.9 million livres for all the French islands about 1787. The Saint-Domingue dossier gives 86.4 million for that colony alone in 1788. The larger figure is probably in colonial livres, worth two thirds of the French livre. That would make it about 58 million.",
+  "Pennsylvania in 1766. Franklin said the colony bought more than £500,000 a year from Britain and sold it no more than £40,000. The customs books show £363,368 and £25,148 for 1765. His figure came from merchants and may include Scotland, Ireland and market prices.",
+  "New Jersey. Its governor put British goods used there at £20,000 a year in 1749. Direct imports in 1769 were only £1,991, because the goods came through New York and Philadelphia. The customs series counts goods where they landed, not where they were used.",
+  "Spain in 1778. Bourgoing's printed total for foreign goods, 40.3 million reales, is smaller than the sum of his own rows, about 45.7 million. His printed total for all exports in 1788, about 360.7 million, should be 300.7 million."
+ ],
+ "gaps": [
+  "Who gained from the sugar islands' surplus. The books show goods, not rent, interest, commissions or slave purchases. R. B. Sheridan, Sugar and Slavery (1974), and the Slavery Compensation records would help; neither could be opened.",
+  "A yearly French series. Arnould gives only two points, about 1715 and 1787. Loïc Charles and Guillaume Daudin's TOFLIT18 database has the yearly balance of trade; it could not be opened.",
+  "Portugal and Brazil before 1796. Virgínia Rau, Jorge Pedreira and José Jobson Arruda print the balance sheets. Only the all-colonies total was read here, and Brazil is not separated.",
+  "Dutch and Danish goods. The free ports of Curaçao, St Eustatius and St Thomas supplied much of the smuggled cloth, but no value series was found.",
+  "What the goods were. The English tables read here give total values, not yards of linen or numbers of guns. Customs ledgers CUST 3 at the National Archives in London hold the detail.",
+  "Spanish trade between 1555 and 1778. Ship counts and values are in Chaunu and in García-Baquero; neither could be opened. The 1691 report is a single estimate.",
+  "African and Native buyers as judges of quality and price. We have Cherokee speeches in English translation and Spanish officials writing about Andean people, but almost nothing from buyers in their own words."
+ ]
+}
