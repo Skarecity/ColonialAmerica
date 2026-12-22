@@ -51,10 +51,10 @@
   {
    "metric": "company staff",
    "group": "european",
-   "year": 1744,
+   "year": 1743,
    "unit": "men and officers",
    "scope": "All Company posts on the Bay",
-   "note": "Printed by Arthur Dobbs, a hostile critic. Year is the date of the book.",
+   "note": "From Captain Christopher Middleton's letter to Arthur Dobbs, dated London, 18 January 1742-3 (1743 by our calendar), which Dobbs printed in 1744. A round figure, not a muster.",
    "value": 120,
    "source_ids": [
     "dobbs"
@@ -326,7 +326,7 @@
    "year": 1769,
    "unit": "made beaver",
    "scope": "York Fort",
-   "note": "Made beaver is a unit of account: every fur is priced in prime beaver skins. It is not a count of pelts. A fall of about a third as traders from Montreal reached the Saskatchewan.",
+   "note": "Made beaver is a unit of account: every fur is priced in prime beaver skins. It is not a count of pelts. Morton calls it a fall of about a third. That holds only against 1767: the chief at York reported about 18,300 for 1768, so 1769 was a partial recovery.",
    "value": 22039,
    "source_ids": [
     "morton"
@@ -622,7 +622,7 @@
    "year": 1748,
    "unit": "pence per pound weight",
    "scope": "Average sale price, year to Michaelmas 1748",
-   "note": "A small fraction of a penny is dropped, because the scans read it differently.",
+   "note": "A small fraction of a penny is dropped, because the scans read it differently. The 1749 parliamentary report prints the beaver price per pound; Umfreville's reprint seems to print it per skin. We follow the report.",
    "value": 90,
    "derived": true,
    "formula": "7 x 12 + 6 = 90 pence",
@@ -885,12 +885,13 @@
   {
    "aspect": "health",
    "period": "before 1781",
-   "text": "Before the great epidemic, Graham wrote that smallpox and measles were unknown among the Native people he knew around the Bay.",
+   "text": "Graham wrote that smallpox and measles were unknown among the Inuit he described.",
    "source_ids": [
     "graham"
    ],
    "verification": "read_in_source",
-   "evidence": "The small pox, measles, and other epidemic disorders frequent in Europe, are unknown amongst these people."
+   "evidence": "The small pox, measles, and other epidemic disorders frequent in Europe, are unknown amongst these people.",
+   "recalled_part": "He says this only of the Inuit, not of the Cree or other nations around the Bay."
   },
   {
    "aspect": "health",
@@ -1155,13 +1156,14 @@
    "from": 1766,
    "to": 1800,
    "nature": "trade",
-   "text": "Graham told London that the pedlars sat in the middle of the trading nations. Selling to them saved Native traders from carrying furs several hundred miles.",
+   "text": "In 1768 Ferdinand Jacobs, chief at York, told London that the pedlars sat in the middle of the trading nations. Selling to them saved Native traders from carrying furs several hundred miles.",
    "recalled_part": "The pedlars were traders from Montreal. For Native hunters, two rival buyers meant better terms and less travel, at the cost of a much larger liquor trade.",
    "source_ids": [
     "graham"
    ],
    "verification": "read_in_source",
-   "evidence": "These pedlars being in the centre of the trading Indians is a great inducement to them to trade their furs with them, which saves them the carriage of several hundred miles."
+   "evidence": "These pedlars being in the centre of the trading Indians is a great inducement to them to trade their furs with them, which saves them the carriage of several hundred miles.",
+   "note": "Jacobs's letter of 20 August 1768 is printed in a footnote by Graham's editor. Graham himself denied that the Canadians caused the fall in trade; see disputes."
   },
   {
    "parties": [
@@ -1372,7 +1374,8 @@
     "innis"
    ],
    "verification": "read_in_source",
-   "evidence": "Company’s sales of coat beaver declined from 14,450 in 1765 to 7,070 in 1780, 2,150 in 1802,"
+   "evidence": "Company’s sales of coat beaver declined from 14,450 in 1765 to 7,070 in 1780, 2,150 in 1802,",
+   "note": "Unit uncertain, so do not chart it beside other beaver figures."
   },
   {
    "commodity": "parchment beaver",
@@ -1387,7 +1390,8 @@
     "innis"
    ],
    "verification": "read_in_source",
-   "evidence": "Parchment beaver fluctuated from 30,450 in 1765 to 35,763 in 1781, 37,187 in 1802,"
+   "evidence": "Parchment beaver fluctuated from 30,450 in 1765 to 35,763 in 1781, 37,187 in 1802,",
+   "note": "Unit uncertain, so do not chart it beside other beaver figures."
   }
  ],
  "events": [
@@ -1742,7 +1746,7 @@
  "disputes": [
   "York made beaver, 1748: Graham's list gives 31,316. The York account book, cited by his editor, gives 33,108 for the 1748-49 season. Umfreville says the trade 'stood at 30,000' in 1748. The dates may refer to different seasons.",
   "York made beaver, 1767: Graham's list gives 33,000 against a year his editor marks as doubtful. Morton gives 31,640 for the spring of 1767. We chart neither.",
-  "Beaver sold in the year to Michaelmas 1739: the scan of the 1749 report reads 63,941, while Umfreville's reprint seems to read 69,911 for both 1739 and 1740. We could not view the page image, so we leave the 1739 figure out. For 1743 the two texts read 64,594 and 64,954.",
+  "Beaver sold in the year to Michaelmas 1739: the scan of the 1749 report reads 63,941, while Umfreville's reprint seems to read 69,911 for both 1739 and 1740. Umfreville's 1739 figure looks like the 1740 number printed twice. We could not view the page image, so we leave 1739 out. For 1743 the two texts read 64,594 and 64,954.",
   "Smallpox deaths, 1781-82: estimates run from 'more than one half' (Thompson, on the people near the Bay) and three fifths (his informant on the plains) to nine tenths (Hearne, on the Chipewyan). The editors of the Cumberland House journals prefer the lower figure for the population as a whole, but think Hearne's may be nearer the truth for grown men.",
   "Why trade at York fell after 1762: Graham denied that the Canadians were the cause and blamed time the Cree spent with plains allies. Ferdinand Jacobs, his superior, blamed the Canadians. Later returns, which fell when the Pedlars were on the Saskatchewan, support Jacobs.",
   "Profit, 1739-48: the 1749 papers and MacKay's figures treat 'charges' and 'trade goods' differently. Umfreville adds exports and charges separately and finds a clear profit of 63,646 pounds. The Company's own statement appears to give total costs of 194,174 pounds, which would leave about 79,000.",

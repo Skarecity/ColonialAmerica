@@ -1,0 +1,260 @@
+[
+ {
+  "dossier": "all four",
+  "item": "(numbering)",
+  "problem": "Item numbers count from 0. Nothing was deleted or moved, so the numbers are the same before and after this review.",
+  "action": "None."
+ },
+ {
+  "dossier": "new_york",
+  "item": "observations[18], [19]",
+  "problem": "1749 census: 73,448 people and 10,692 Black people repeat an adding mistake in the original return. The five Queens County columns for Black people (300 + 386 + 43 + 245 + 349) make 1,323, not the printed 1,423. Historical Statistics and A Century of Population Growth both print the corrected totals, and table_us_population already used them.",
+  "action": "Corrected to 73,348 and 10,592. The printed figures are kept in the notes. Two entries in disputes changed to match."
+ },
+ {
+  "dossier": "new_york",
+  "item": "flows[3]",
+  "problem": "Landings from Africa, 1701-1726: the text said the custom house entered 822 people. The yearly entries add up to 802 (290 + 512), and the printed volume marks the 822 with 'Should be (0)'.",
+  "action": "Corrected: low 646 to 626, high 705 to 685. Text, formula and note rewritten."
+ },
+ {
+  "dossier": "new_york",
+  "item": "flows[4]",
+  "problem": "Madagascar: the text gave '1725 or 1726' for the 59 people. The scan puts them on the 1725 row, with the footnote mark.",
+  "action": "Year tightened to 1725. Note says 176 is the likelier figure."
+ },
+ {
+  "dossier": "new_york",
+  "item": "flows[6]",
+  "problem": "Palatines, 1710: the charted 4,000 comes from the Palatines' own petition of about ten years later. Knittle (1937) calls it exaggerated and cites Governor Hunter's letter: 2,814 started and 446 died before the end of July 1710. Knittle also reports Hunter writing in July of about 470 deaths.",
+  "action": "Value changed to 2,814, with Knittle opened and added as a source. The petition's 4,000 sent and 1,700 dead stay in the text as the Palatines' claim. The disputes entry was rewritten."
+ },
+ {
+  "dossier": "new_york",
+  "item": "relations[12]",
+  "problem": "1712 rising: the governor's letter says six of the rebels killed themselves before trial. The dossier left this out, although it is in the same passage.",
+  "action": "One sentence and its evidence added."
+ },
+ {
+  "dossier": "new_york",
+  "item": "observations[20]-[23]",
+  "problem": "1756 and 1771 censuses: the printed totals (96,765 and 168,007) have small adding errors. Historical Statistics gives 96,790 for 1756. For 1771 it gives 163,348 because it leaves out the two counties now in Vermont.",
+  "action": "Values kept as printed. Corrected figures added to the notes. Do not join the 1771 figure here to the one in table_us_population without saying which area it covers."
+ },
+ {
+  "dossier": "new_york",
+  "item": "observations[31]",
+  "problem": "1689 Native fighting men: with the River Indians the parts add up to 2,820, but the return prints 2,800.",
+  "action": "Note added."
+ },
+ {
+  "dossier": "new_york",
+  "item": "flows[5]",
+  "problem": "The Gideon's 290 people (1664) may already be inside the SlaveVoyages figure for Northern U.S. landings, 1651-1675 (1,116).",
+  "action": "'Do not add' note."
+ },
+ {
+  "dossier": "new_york",
+  "item": "flows[7], [8], [9]",
+  "problem": "These repeat England trade figures that are also observations.",
+  "action": "'Do not add' notes."
+ },
+ {
+  "dossier": "new_york",
+  "item": "observations[7], [11]",
+  "problem": "1780: the Black population is almost exactly 10 per cent of the total, so it is an assumed share.",
+  "action": "No change; the note already says so."
+ },
+ {
+  "dossier": "new_york",
+  "item": "censuses of 1698, 1723, 1737; city figures; Kings County 1723",
+  "problem": "Checked by adding the printed parts, and 1737 against Historical Statistics.",
+  "action": "Correct."
+ },
+ {
+  "dossier": "new_york",
+  "item": "beaver and fur figures, tonnage, slave price, flour, flaxseed, trade with England",
+  "problem": "Opened in context.",
+  "action": "Correct. The slave price is in 'Country pay', as the dossier says."
+ },
+ {
+  "dossier": "new_jersey",
+  "item": "relations[6]",
+  "problem": "Weequehelah: dated 1728 from Samuel Smith's history of 1765. The Weekly News-Letter of 13-20 July 1727 already reports the special court at Perth Amboy on 23 June and the sentence, with the execution set for the next Friday. Smith is about a year late.",
+  "action": "Date changed to 1727. The newspaper (New Jersey Archives, vol. XI) was opened and added as a source. The other Native leaders' answer was added, and the note explains the conflict."
+ },
+ {
+  "dossier": "new_jersey",
+  "item": "observations[27], [29]",
+  "problem": "The 1738 and 1745 counts were filed as african_enslaved, but the 1726 and 1784 counts as african_all. All four come from one column that Historical Statistics heads 'Negro'. A chart would have split one series in two and implied that free people were left out.",
+  "action": "Both changed to african_all, which also matches table_us_population. Notes give the older heading, 'Negroes and other slaves'."
+ },
+ {
+  "dossier": "new_jersey and pennsylvania",
+  "item": "new_jersey observations[35], [36]; pennsylvania observations[21], [22]",
+  "problem": "The same estimate (8,000 Lenape in 1600, 3,000 in 1670) for the whole homeland on both sides of the Delaware appears in both dossiers as 'population'. It would be counted twice and drawn as each colony's own. It was seen only as a search result.",
+  "action": "Metric renamed population_lenape_homeland in both, with 'count it once' notes. Label stays search_snippet."
+ },
+ {
+  "dossier": "new_jersey",
+  "item": "observations[38]",
+  "problem": "Sixty Native families were filed under 'population', so a chart would show 60 people.",
+  "action": "Metric changed to households."
+ },
+ {
+  "dossier": "new_jersey",
+  "item": "observations[37], [39]",
+  "problem": "The mission at Crossweeksung (130) and Brotherton (50-60) are single communities but were filed as 'population'.",
+  "action": "Metric changed to community_population."
+ },
+ {
+  "dossier": "new_jersey",
+  "item": "observations[31], [32]",
+  "problem": "The note said the 1784 count was made 'by colonial officers'. It was a state count.",
+  "action": "Note corrected."
+ },
+ {
+  "dossier": "new_jersey",
+  "item": "flows[0]",
+  "problem": "The 20,000 pounds of British goods (1749) mostly landed at New York or Philadelphia and is already inside their customs figures.",
+  "action": "'Do not add' note."
+ },
+ {
+  "dossier": "new_jersey",
+  "item": "relations[10]",
+  "problem": "The debt paid for the Lenape was 82 pounds 5 shillings in New Jersey currency. The text gave no currency.",
+  "action": "Text corrected."
+ },
+ {
+  "dossier": "new_jersey",
+  "item": "censuses, Bergen County shares, cattle, improved land, Perth Amboy trade 1769",
+  "problem": "Checked in the scan of Historical Statistics that reads in row order. Bergen's 806 in 1738 was confirmed by taking the nine other counties from the total.",
+  "action": "Correct."
+ },
+ {
+  "dossier": "pennsylvania",
+  "item": "economy[5]",
+  "problem": "Iron: the text stated as fact Turner's 1911 view that enslaved workers were wanted because the work was rough and needed little skill. New Jersey economy[5] quotes an advertisement for enslaved forge men skilled at making and drawing iron.",
+  "action": "Rewritten as Turner's opinion, with a note that points to the New Jersey evidence."
+ },
+ {
+  "dossier": "pennsylvania",
+  "item": "observations[11], [12], [17]",
+  "problem": "Contemporary guesses (2,500-5,000 Black people in 1721, 4,000 in 1730, 220,000 people in 1755) shared the metric 'population' with the modern estimates. A chart would have zigzagged between two kinds of figure.",
+  "action": "Metric renamed population_contemporary_estimate, as in other dossiers."
+ },
+ {
+  "dossier": "pennsylvania",
+  "item": "observations[7]-[10]",
+  "problem": "Black population in Historical Statistics: a fixed 2.4 per cent of the total from 1730, and a false drop from 2,000 (1720) to 1,241 (1730). Governor Gordon's figure for 1730-31 was 4,000.",
+  "action": "No change; the notes already say so. Not safe to chart as a trend."
+ },
+ {
+  "dossier": "pennsylvania",
+  "item": "observations[19] and flows[9]",
+  "problem": "German arrivals in 1749: 7,049 is a count, 12,000 a round guess. The same event is in both lists.",
+  "action": "Notes: chart 7,049 and do not add the two."
+ },
+ {
+  "dossier": "pennsylvania",
+  "item": "observations[20]",
+  "problem": "Proud's 39,000 German arrivals in all is far below the roughly 65,000 of a later guide, which was seen only as a search result.",
+  "action": "Note: not safe to chart as a total."
+ },
+ {
+  "dossier": "pennsylvania",
+  "item": "flows[0] and observations[36]",
+  "problem": "The 25-year import total for 1723-1747 contains the 1740 figure.",
+  "action": "'Do not add' note."
+ },
+ {
+  "dossier": "pennsylvania",
+  "item": "observations[39], [40]",
+  "problem": "Exports and flour from Philadelphia include New Jersey and Delaware goods.",
+  "action": "Already said for [39]; note added to [40]."
+ },
+ {
+  "dossier": "pennsylvania",
+  "item": "observations[42]",
+  "problem": "Tonnage for 1772: Historical Statistics gives 44,822, Proud 46,841.",
+  "action": "Note added."
+ },
+ {
+  "dossier": "pennsylvania",
+  "item": "shipping by destination 1772, trade with England, wheat prices, Proud's and Kalm's tables, Conestoga deaths",
+  "problem": "Opened in context. The destination figures add up exactly to the printed total. Conestoga: six killed on 14 December and fourteen on 27 December 1763, 20 in all.",
+  "action": "Correct."
+ },
+ {
+  "dossier": "delaware",
+  "item": "observations[26] and summary",
+  "problem": "New Sweden, 1654: the 370 people were described as Swedes and Finns and as the colony's highest number. Johnson, from Rising's journal, gives 368 in mid-July 'with the Hollanders and all'. No source seen says the number was never higher.",
+  "action": "Scope and summary corrected. Johnson's second volume was opened and added as a source."
+ },
+ {
+  "dossier": "delaware",
+  "item": "observations[30], [31]",
+  "problem": "120 Native people in one settlement (1722) and about 50 enslaved people in one parish (1727) were filed as 'population'. A chart would show them as totals for Delaware.",
+  "action": "Metric changed to community_population."
+ },
+ {
+  "dossier": "delaware",
+  "item": "events[11]",
+  "problem": "The 1787 act was presented only as making freedom easier. Section 8 of the same act barred freed people from voting, holding office or giving evidence against a white person.",
+  "action": "One sentence and its evidence added."
+ },
+ {
+  "dossier": "delaware",
+  "item": "observations[21]",
+  "problem": "1790 total: 59,094 is the figure as first printed. The Census Bureau later corrected it to 59,096.",
+  "action": "Value kept, to match the other 1790 figures in the atlas. Correction noted."
+ },
+ {
+  "dossier": "delaware",
+  "item": "observations of the Black population, 1730-1780",
+  "problem": "Historical Statistics gives 2,996 for 1780. The 1790 census found 12,786 (8,887 enslaved, 3,899 other free people).",
+  "action": "No change; the notes already warn. Not safe to chart."
+ },
+ {
+  "dossier": "delaware",
+  "item": "flows[3], [4]",
+  "problem": "The 20,467 lb of tobacco sent to Sweden in 1644 contains the 15,476 lb of Virginia leaf.",
+  "action": "No change; the text already warns."
+ },
+ {
+  "dossier": "delaware",
+  "item": "flows[5], [6]",
+  "problem": "The Black Minquas are placed at 'haudenosaunee' on the map, although they were not members of the League. In [6] the sellers are only probably Minquas.",
+  "action": "No change; the notes say so. A label on the map should say so too."
+ },
+ {
+  "dossier": "delaware",
+  "item": "life[14]",
+  "problem": "Wilmington was said to be founded in 1733. That is Kalm's date; the usual one is 1731 (from memory, not checked).",
+  "action": "Date credited to Kalm; the usual date added as recalled."
+ },
+ {
+  "dossier": "delaware",
+  "item": "all other sourced items",
+  "problem": "Nearly all were opened in context: New Sweden cargoes, deaths and prices, the 1677 list, parish reports, slave laws, the Long Finn, and the seizure of Africans in 1664. Sums were checked: 511 + 1,258 beavers, 15,426 florins, 2,142 pieces, 20,467 lb.",
+  "action": "Correct."
+ },
+ {
+  "dossier": "all four",
+  "item": "Historical Statistics population cells",
+  "problem": "Every cell used was compared with research/data/us_population_z1_19.csv (68 cells) and with table_us_population.",
+  "action": "No differences, apart from the 1771 New York area noted above."
+ },
+ {
+  "dossier": "all four",
+  "item": "slave landings against SlaveVoyages",
+  "problem": "SlaveVoyages has one 'Northern U.S.' line (26,951 for all periods) and none for each colony. New York's 802 arrivals from Africa in 1701-1726 fit beside its 1,338 for 1701-1725. The 1,573 people from the West Indies and New Jersey's 115 are mostly second journeys and are not in it.",
+  "action": "No change. Never add the two kinds together."
+ },
+ {
+  "dossier": "all four",
+  "item": "primary quotations",
+  "problem": "All 23 were read in context in the cited sources. Native speakers' words come through interpreters and colonial writers, and the dossiers say so.",
+  "action": "No wording or attribution errors found."
+ }
+]

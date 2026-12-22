@@ -10,7 +10,7 @@
    "year": 1726,
    "unit": "persons",
    "scope": "Census of the whole colony",
-   "note": "From the same census summary as the 1726 total.",
+   "note": "From the same census summary as the 1726 total. It does not fit the 2,600 given for 1727. See disputes.",
    "value": 1385,
    "source_ids": [
     "nps_africans"
@@ -23,7 +23,7 @@
    "year": 1727,
    "unit": "persons",
    "scope": "Whole colony, without independent Native nations",
-   "note": "Governor Périer's census. Whites \"hardly exceeded that number\".",
+   "note": "Governor Périer's census. Whites \"hardly exceeded that number\". It does not fit the 1,385 given for 1726. See disputes.",
    "value": 2600,
    "source_ids": [
     "gayarre1"
@@ -109,7 +109,7 @@
    "year": 1785,
    "unit": "persons",
    "scope": "Louisiana with Mobile, Pensacola and Natchez, then under Spain",
-   "note": "Enslaved people were just over half of everyone counted.",
+   "note": "Enslaved people were just over half of everyone counted. This takes in West Florida posts, so do not add it to the West Florida figure in the Florida dossier.",
    "value": 16544,
    "source_ids": [
     "account"
@@ -123,7 +123,7 @@
    "year": 1788,
    "unit": "persons",
    "scope": "Louisiana with Mobile, Pensacola and Natchez, then under Spain",
-   "note": "Slightly more than half of all people counted.",
+   "note": "Slightly more than half of all people counted. This takes in West Florida posts, so do not add it to the West Florida figure in the Florida dossier.",
    "value": 21465,
    "source_ids": [
     "martin"
@@ -137,7 +137,7 @@
    "year": 1785,
    "unit": "persons",
    "scope": "Louisiana with Mobile, Pensacola and Natchez, then under Spain",
-   "note": "\"Free people of color\", the source's category. One scan of the page reads 1,803; the total and Robertson's note confirm 1,303.",
+   "note": "\"Free people of color\", the source's category. One scan of the page reads 1,803; the total and Robertson's note confirm 1,303. This takes in West Florida posts, so do not add it to the West Florida figure in the Florida dossier.",
    "value": 1303,
    "source_ids": [
     "robertson1"
@@ -151,7 +151,7 @@
    "year": 1788,
    "unit": "persons",
    "scope": "Louisiana with Mobile, Pensacola and Natchez, then under Spain",
-   "note": "\"Free persons of color\", the source's category.",
+   "note": "\"Free persons of color\", the source's category. This takes in West Florida posts, so do not add it to the West Florida figure in the Florida dossier.",
    "value": 1701,
    "source_ids": [
     "martin"
@@ -242,7 +242,7 @@
    "year": 1785,
    "unit": "persons",
    "scope": "Louisiana with Mobile, Pensacola and Natchez, then under Spain",
-   "note": "Free whites.",
+   "note": "Free whites. This takes in West Florida posts, so do not add it to the West Florida figure in the Florida dossier.",
    "value": 14215,
    "source_ids": [
     "account"
@@ -256,7 +256,7 @@
    "year": 1788,
    "unit": "persons",
    "scope": "Louisiana with Mobile, Pensacola and Natchez, then under Spain",
-   "note": "The three groups add up to the printed total of 42,611.",
+   "note": "The three groups add up to the printed total of 42,611. This takes in West Florida posts, so do not add it to the West Florida figure in the Florida dossier.",
    "value": 19445,
    "source_ids": [
     "martin"
@@ -369,12 +369,12 @@
    "verification": "search_snippet"
   },
   {
-   "metric": "population",
+   "metric": "residents listed (partial count)",
    "group": "total",
    "year": 1744,
    "unit": "persons",
-   "scope": "New Orleans town, civilians as listed",
-   "note": "White 800, not counting 200 soldiers or, as printed, \"the women and children\"; Black no more than 300.",
+   "scope": "New Orleans town, without soldiers or, as printed, women and children",
+   "note": "White 800, Black no more than 300. The source leaves out 200 soldiers and \"the women and children\", so this is not the town's population and should not be charted with later totals.",
    "value": 1100,
    "derived": true,
    "formula": "800 + 300",
@@ -450,7 +450,7 @@
    "year": 1785,
    "unit": "persons",
    "scope": "Louisiana with Mobile, Pensacola and Natchez, then under Spain",
-   "note": "Printed total equals the three groups added together. Martin prints 32,114 because the list of places there adds up differently.",
+   "note": "Printed total equals the three groups added together. Martin prints 32,114 because the list of places there adds up differently. This takes in West Florida posts, so do not add it to the West Florida figure in the Florida dossier.",
    "value": 32062,
    "derived": true,
    "formula": "14,215 + 1,303 + 16,544 = 32,062; the scan misreads the first digit",
@@ -466,7 +466,7 @@
    "year": 1788,
    "unit": "persons",
    "scope": "Louisiana with Mobile, Pensacola and Natchez, then under Spain",
-   "note": "34,142 in Lower Louisiana, 2,093 in Upper Louisiana and 6,376 in West Florida and Natchez.",
+   "note": "34,142 in Lower Louisiana, 2,093 in Upper Louisiana and 6,376 in West Florida and Natchez. This takes in West Florida posts, so do not add it to the West Florida figure in the Florida dossier.",
    "value": 42611,
    "source_ids": [
     "martin"
@@ -480,7 +480,7 @@
    "year": 1788,
    "unit": "persons",
    "scope": "New Orleans town",
-   "note": "From \"official documents\", says Martin.",
+   "note": "From \"official documents\", says Martin. Martin's own table of the 1788 census prints 5,338.",
    "value": 5331,
    "source_ids": [
     "martin"
@@ -594,12 +594,12 @@
    "evidence": "The exports of the province during the last year of its subjection to France, were as follows : In Indigo $100,000 \" Deer Skins, 80,000 \" Lumber, . . . . ' . . 50,000 \" Naval Stores, 12,000 \" Rice, Peas and Beans, .... 4,000 \" Tallow, 4,000 $250,000 An interlope trade with the Spanish colonies, took awav goods worth . . . . _ . ' 60,000"
   },
   {
-   "metric": "exports to France",
+   "metric": "exports to France, 1743 to 1746 together",
    "group": "n/a",
    "year": 1746,
    "unit": "livres",
    "scope": "Estimate covering 1743 to 1746 together",
-   "note": "Indigo 600,000, peltry 82,500, tobacco 29,750, goods sent by colonists on royal ships about 100,000. The source gives indigo as 200,000 \"quintals\" at 3 livres a quintal; pounds must be meant.",
+   "note": "Indigo 600,000, peltry 82,500, tobacco 29,750, goods sent by colonists on royal ships about 100,000. The source gives indigo as 200,000 \"quintals\" at 3 livres a quintal; pounds must be meant. This is not a yearly figure. Surrey calls the 100,000 livres sent on royal ships an annual sum, so the total mixes one year's goods with four years'.",
    "value": 812250,
    "source_ids": [
     "surrey"
@@ -1346,7 +1346,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "1701-1725: 2,521 people landed in Gulf states (region group: Mainland North America",
-   "recalled_part": "Before 1800 this means mostly Louisiana."
+   "recalled_part": "Before 1800 this means mostly Louisiana.",
+   "note": "The dataset has no separate line for Florida, so Florida landings may be counted here. Do not add the landings listed in the Florida dossier."
   },
   {
    "commodity": "enslaved people",
@@ -1362,7 +1363,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "1726-1750: 4,694 people landed in Gulf states (region group: Mainland North America",
-   "recalled_part": "Before 1800 this means mostly Louisiana. Surrey counted close to 7,000 people landed by 1731, about as many as the first two periods here together."
+   "recalled_part": "Before 1800 this means mostly Louisiana. Surrey counted close to 7,000 people landed by 1731, about as many as the first two periods here together.",
+   "note": "The dataset has no separate line for Florida, so Florida landings may be counted here. Do not add the landings listed in the Florida dossier."
   },
   {
    "commodity": "enslaved people",
@@ -1378,7 +1380,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "1751-1775: 1,590 people landed in Gulf states (region group: Mainland North America",
-   "recalled_part": "Before 1800 this means mostly Louisiana. People brought from the Caribbean islands are mostly not counted."
+   "recalled_part": "Before 1800 this means mostly Louisiana. People brought from the Caribbean islands are mostly not counted.",
+   "note": "The dataset has no separate line for Florida, so Florida landings may be counted here. Do not add the landings listed in the Florida dossier."
   },
   {
    "commodity": "enslaved people",
@@ -1394,7 +1397,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "1776-1800: 2,858 people landed in Gulf states (region group: Mainland North America",
-   "recalled_part": "Before 1800 this means mostly Louisiana. People brought from the Caribbean islands are mostly not counted, and that was probably the larger route."
+   "recalled_part": "Before 1800 this means mostly Louisiana. People brought from the Caribbean islands are mostly not counted, and that was probably the larger route.",
+   "note": "The dataset has no separate line for Florida, so Florida landings may be counted here. Do not add the landings listed in the Florida dossier."
   },
   {
    "commodity": "enslaved Native people (Natchez)",
@@ -1523,8 +1527,8 @@
   },
   {
    "year": 1721,
-   "title": "The largest year of slave landings",
-   "text": "The Company landed 1,312 captive Africans, the most in any one year under French rule. By 1731 it had brought more than 6,000.",
+   "title": "The largest slave landings under the Company",
+   "text": "By Surrey's count the Company landed 1,312 captive Africans in 1721, the most in any one year. By 1731 it had brought more than 6,000.",
    "source_ids": [
     "surrey"
    ],
@@ -1621,7 +1625,7 @@
   {
    "year": 1795,
    "title": "Pointe Coupée conspiracy",
-   "text": "Spanish officials crushed a planned rising in a parish with many enslaved people. Twenty-five were killed resisting arrest and twenty-five more were hanged.",
+   "text": "Spanish officials crushed a planned rising in a parish with many enslaved people. Martin says twenty-five were killed resisting arrest and twenty-five more were hanged.",
    "source_ids": [
     "martin"
    ],
@@ -1882,7 +1886,10 @@
   "Ulloa in 1768: Gayarré says the council gave the governor three days to leave; Martin says one month.",
   "Natchez sold in 1731: about 441 (Jesuit Relations editors) or 497 (Gayarré).",
   "Whether a 1731 African conspiracy existed is debated. The evidence is a threat made in anger, an official's eavesdropping, and confessions sought by torture.",
-  "How far enslaved Africans in French Louisiana shared one Bambara or Senegambian culture is debated: Gwendolyn Midlo Hall argued for it, and Thomas Ingersoll and others have questioned it."
+  "How far enslaved Africans in French Louisiana shared one Bambara or Senegambian culture is debated: Gwendolyn Midlo Hall argued for it, and Thomas Ingersoll and others have questioned it.",
+  "Enslaved Africans in 1726 and 1727: a census summary gives 1,385 for 1726 (seen only as a search result), and Périer's count in Gayarré gives 2,600 for 1727. Landings in one year cannot easily explain the gap, so they should not be joined as one line.",
+  "The first slave ships: Surrey says the Company landed no Africans before 1721. Martin has five hundred people landed at Pensacola soon after war broke out with Spain, and another five hundred before 1721. Modern scholarship also dates the first ships to 1719 (recalled, not checked).",
+  "Deaths after the Pointe Coupée conspiracy of 1795: Martin has twenty-five killed resisting arrest and twenty-five hanged. Modern work from the trial records gives twenty-three hanged (recalled, not checked)."
  ],
  "gaps": [
   "We did not open the French censuses of 1721 to 1737 themselves. The Archives nationales d'outre-mer (series G1, 464) and Charles Maduell's published transcriptions would settle most of the population disputes.",
@@ -1891,6 +1898,6 @@
   "Deerskin exports have no steady series. Surrey gives scattered shipments; the Mobile storehouse accounts in series C13A would fill it in.",
   "Free people of colour before 1769 are almost invisible in these sources: we found only 99 in New Orleans in 1769. Parish and notarial registers would show more.",
   "Prices are in livres that lost value at different rates. We have not converted them, so the slave-price series shows money prices, not real cost.",
-  "We did not find Spanish crown spending in Louisiana by year. The situado accounts from Mexico would give it."
+  "Spanish crown spending in Louisiana by year is not established here. The dossier on central Mexico has one figure, a fixed subsidy of 537,869 pesos a year around 1791. The situado accounts from Mexico would give the series."
  ]
 }

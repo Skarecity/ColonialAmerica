@@ -117,7 +117,7 @@
    "evidence": "Connecticut2, 206,701 183,881 142,470 111 ,280 89,580 75,530 58,830 39 '450 25,970 21,645 17,246 12,603 7 ^ 980 4,139 1 ,472"
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "african_enslaved",
    "year": 1680,
    "value": 30,
@@ -173,7 +173,7 @@
    "evidence": "5,885 5,698 3,783 3,010 2,598 1,490 1,093 750 450 200 50 35 25 20 15"
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "total",
    "year": 1730,
    "value": 38000,
@@ -188,7 +188,7 @@
   },
   {
    "metric": "enslaved people, African and Native together",
-   "group": "mixed",
+   "group": "other",
    "year": 1730,
    "value": 700,
    "unit": "people",
@@ -201,7 +201,7 @@
    "evidence": "The number of our inhabitants, of both sexes and all ages, are computed to be 38,000, and about 700 Indian and negro slaves."
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "african_all",
    "year": 1749,
    "value": 1000,
@@ -215,7 +215,7 @@
    "evidence": "The number of our inhabitants, of both sexes and all ages, are computed to be about 70,000 whites and 1000 blacks"
   },
   {
-   "metric": "population",
+   "metric": "population_census",
    "group": "european",
    "year": 1756,
    "low": 126976,
@@ -238,7 +238,7 @@
    "evidence": "The Governor reckons the population as 128,- 212 whites, and 3,587 blacks: — that is, exclusive of Indians, which do not seem to be included in his account, 1,236 more whites and 568 more blacks"
   },
   {
-   "metric": "population",
+   "metric": "population_census",
    "group": "african_all",
    "year": 1756,
    "low": 3019,
@@ -261,7 +261,7 @@
    "evidence": "The Governor reckons the population as 128,- 212 whites, and 3,587 blacks: — that is, exclusive of Indians, which do not seem to be included in his account, 1,236 more whites and 568 more blacks"
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "european",
    "year": 1762,
    "value": 141000,
@@ -275,7 +275,7 @@
    "evidence": "are found to amount to 141,000 whites and 4,590 blacks"
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "african_all",
    "year": 1762,
    "value": 4590,
@@ -289,7 +289,7 @@
    "evidence": "are found to amount to 141,000 whites and 4,590 blacks"
   },
   {
-   "metric": "population",
+   "metric": "population_census",
    "group": "european",
    "year": 1774,
    "value": 191392,
@@ -303,7 +303,7 @@
    "evidence": "191,392 Blacks— 6,464"
   },
   {
-   "metric": "population",
+   "metric": "population_census",
    "group": "african_all",
    "year": 1774,
    "value": 5101,
@@ -325,8 +325,8 @@
    "evidence": "191,392 Blacks— 6,464"
   },
   {
-   "metric": "population",
-   "group": "mixed",
+   "metric": "population_census",
+   "group": "other",
    "year": 1782,
    "value": 6273,
    "unit": "people",
@@ -339,32 +339,32 @@
    "evidence": "1782 209,177 197,842 130,612 1202,904 3 191,378 61,164 46,828 78,310 4,176 126,976 2 6,273"
   },
   {
-   "metric": "population",
+   "metric": "population_census",
    "group": "african_enslaved",
    "year": 1790,
-   "value": 2759,
+   "value": 2764,
    "unit": "people",
    "scope": "state",
-   "note": "As printed by Steiner. The published census table is usually quoted as 2,764.",
+   "note": "'Slaves', first federal census. The column adds up to its printed total of 694,280. Steiner prints 2,759; see disputes.",
    "source_ids": [
-    "steiner"
+    "rossiter"
    ],
    "verification": "read_in_source",
-   "evidence": "2,759, (U- S. Census)"
+   "evidence": "Slaves. '16 158 None. None. 948 2,764 21,324 11,423 3,737 8,887 103,036 292,627 12,430 100,572 107,094 29,264 694,280"
   },
   {
-   "metric": "population",
+   "metric": "population_census",
    "group": "african_free",
    "year": 1790,
-   "value": 2801,
+   "value": 2808,
    "unit": "people",
    "scope": "state",
-   "note": "Steiner's column of 'Free Negroes'. The scan runs the two columns together; this is the first figure of the second column.",
+   "note": "'All other free persons', first federal census: free people not counted as white, mostly of African descent but also some Native people. Steiner prints 2,801 as 'Free Negroes'.",
    "source_ids": [
-    "steiner"
+    "rossiter"
    ],
    "verification": "read_in_source",
-   "evidence": "2,759, (U- S. Census), 951- 310, 97, 25, 17, 2,801 5,330"
+   "evidence": "All other free persons. 255 630 538 5,463 3,407 2,808 4,654 2,762 6,537 3,899 8,043 12,866 114 4,975 1,801 398"
   },
   {
    "metric": "fighting men",
@@ -395,7 +395,7 @@
    "evidence": "estimated at one hundred and fifty, which, in the propor- tion of one to five, would give a total population of seven hundred and fifty."
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "indigenous",
    "year": 1730,
    "value": 1600,
@@ -409,7 +409,7 @@
    "evidence": "The number of Indians amongst us are about 1600, of both sexes and all ages."
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "indigenous",
    "year": 1749,
    "value": 500,
@@ -423,7 +423,7 @@
    "evidence": "The Indians among us are about 500"
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "indigenous",
    "year": 1756,
    "low": 617,
@@ -444,7 +444,7 @@
    "evidence": "The Indians among us are about 1000. Near one half dwell in English families, and the other half in many small clans in various parts of the Colony"
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "indigenous",
    "year": 1762,
    "value": 930,
@@ -458,7 +458,7 @@
    "evidence": "The Indians among us are about 930, considerable part whereof dwell in English families, and the rest in small tribes in various parts of the Colony"
   },
   {
-   "metric": "population",
+   "metric": "population_census",
    "group": "indigenous",
    "year": 1774,
    "value": 1363,
@@ -1223,9 +1223,9 @@
     "enslaved Africans"
    ],
    "from": 1646,
-   "to": 1670,
+   "to": 1666,
    "nature": "enslavement",
-   "text": "A 1646 order allowed Native people seized over damages to be 'shipped out and exchanged for neagers'. About 1670 the colony authorised selling prisoners who could not pay a debt to Barbados.",
+   "text": "A 1646 order allowed Native people seized over damages to be 'shipped out and exchanged for neagers'. In 1666 the General Court let Thomas Stanton sell two Native men to Barbados, or any other English island, if the 27 pounds awarded against them for theft was not paid.",
    "more_evidence": [
     {
      "source_id": "ccr2",
@@ -1244,11 +1244,11 @@
     "Pequot",
     "Connecticut"
    ],
-   "from": 1666,
+   "from": 1667,
    "to": 1683,
    "nature": "land_loss",
    "text": "Cassacinamon's Pequots were moved from the shore at Noank to about 2,000 acres at Mashantucket. The eastern Pequots received 280 acres in 1683.",
-   "recalled_part": "The source spells the places Nawyonk and Mushantuxet, and the sachem's name Cassasinamon.",
+   "recalled_part": "The source spells the places Nawyonk and Mushantuxet, and the sachem's name Cassasinamon. The move is often dated 1666; De Forest gives 1667.",
    "more_evidence": [
     {
      "source_id": "deforest",
@@ -1546,27 +1546,18 @@
    "to": 1774,
    "value": 55000,
    "unit": "pounds sterling a year",
-   "text": "All trade outside the British empire: mainly the French and Dutch islands, with a little to Gibraltar and Barbary. The return does not split them.",
+   "text": "All trade outside the British empire: mainly the French and Dutch islands, with a little to Gibraltar and Barbary. The return does not split them. New Haven alone put its trade with the French islands at about £3,000.",
    "source_ids": [
     "ccr14"
    ],
    "verification": "read_in_source",
-   "evidence": "Those Vessels that go from hence to the French and Dutch Plantations, carry Horses, Cattle, Sheep, Hogs, Provisions and Lumber: Those for Gibralter and Bar- hary, carry Flour, Lumber, New- England Rum, and Stores for Muling; — they receive Molasses, Cocoa, Cotton, and some Sugar, — from the Dutch Plantations Bills of Exchange, and from Barhary Mules, sold in the West Indies for Bills of Exchange: The annual Amount is about £.55,000, at an Average."
-  },
-  {
-   "commodity": "horses, oxen and lumber",
-   "from_place": "connecticut",
-   "to_place": "french_caribbean",
-   "from": 1774,
-   "to": 1774,
-   "value": 3000,
-   "unit": "pounds sterling a year",
-   "text": "New Haven port only, and part of the 55,000 above. Sugar and molasses came back.",
-   "source_ids": [
-    "ccr14"
-   ],
-   "verification": "read_in_source",
-   "evidence": "We carry to the French plantations horses, oxen and lumber, and receive in return sugar and molasses, to the amount of about £3000 sterling"
+   "evidence": "Those Vessels that go from hence to the French and Dutch Plantations, carry Horses, Cattle, Sheep, Hogs, Provisions and Lumber: Those for Gibralter and Bar- hary, carry Flour, Lumber, New- England Rum, and Stores for Muling; — they receive Molasses, Cocoa, Cotton, and some Sugar, — from the Dutch Plantations Bills of Exchange, and from Barhary Mules, sold in the West Indies for Bills of Exchange: The annual Amount is about £.55,000, at an Average.",
+   "more_evidence": [
+    {
+     "source_id": "ccr14",
+     "evidence": "We carry to the French plantations horses, oxen and lumber, and receive in return sugar and molasses, to the amount of about £3000 sterling"
+    }
+   ]
   },
   {
    "commodity": "pot and pearl ash, lumber, salted provisions",
@@ -1649,27 +1640,6 @@
    ],
    "verification": "read_in_source",
    "evidence": "sent to the West Indies 1450 live cattle, 4180 begs ■r— •— — - . — - ■■■. ■ - '■ — 1 \" A. P. Board, “Historical Address,* Weiwalk After Z50 Y ears, p. 245. 14*Statistl«ka of Yaw London,* xn, 219-220. • * r * * ■* * i ^CSarlss 2. todd, “in Old B«r Itaglud tetport,* UwlMatt'l xmx, *0. . . - . _ * ~ 4 . t 1 * ' -* ^Sogers, »♦ **•. 14. 1604 'Uj'i fesd sheep# 3#1S0 horses# 13*000 poultry# load more than 100,000 ropes ef"
-  },
-  {
-   "commodity": "goods for the African trade",
-   "from_place": "connecticut",
-   "to_place": "west_africa",
-   "from": 1770,
-   "to": 1770,
-   "value": 7814,
-   "unit": "pounds sterling",
-   "text": "A single customs year, reported by Van Dusen. He thought enslaved people bought with such cargoes were probably landed at distant ports.",
-   "more_evidence": [
-    {
-     "source_id": "vandusen",
-     "evidence": "The difference is probably cue to lae landing of toe slaves at distant ports— perhaps in the West Indies"
-    }
-   ],
-   "source_ids": [
-    "vandusen"
-   ],
-   "verification": "read_in_source",
-   "evidence": "JL report for 1770 give* Connect lout1* exports to Africa as £7814 19sh. 8p"
   }
  ],
  "events": [
@@ -1857,7 +1827,7 @@
    "author": "Nine people enslaved on the confiscated estate of William Browne, Lyme",
    "work": "Petition to the Connecticut legislature, printed in Steiner, History of Slavery in Connecticut",
    "year": 1779,
-   "context": "Enslaved people from a confiscated Loyalist estate asking not to be sold to pay for the war. Benjamin Huntington drew it up for them. Those named are Great Prince, Little Prince, Luke, Caesar, Prue and her three children.",
+   "context": "Enslaved people from a confiscated Loyalist estate asking not to be sold to pay for the war. Benjamin Huntington drew it up for them. Steiner says nine people but names eight: Great Prince, Little Prince, Luke, Caesar, Prue and her three children.",
    "source_ids": [
     "steiner"
    ],
@@ -1871,13 +1841,14 @@
   "1774: the return's 'Blacks 6,464' includes 1,363 Native people. 6,464 is therefore neither the Black total nor the enslaved total, though it is often quoted as one. White inhabitants are 191,392 in the return and 191,378 in Historical Statistics.",
   "Deaths at Mystic in 1637: Winthrop's figures give 300, Vincent three to four hundred, Underhill 400, Mason 600 or 700.",
   "Pequot captives: Mason counts about 180; a modern study by Michael Fickes (seen only as a search result) puts those sent to colonial settlements at about 300.",
-  "Enslaved people in the 1790 census: Steiner prints 2,759, most later tables 2,764, and one gives 2,648.",
+  "Enslaved people in the 1790 census: the published table gives 2,764, which we use. Steiner prints 2,759, and a later recount from the household returns gives 2,648.",
   "Pequot numbers before the war: Gookin was told of 4,000 warriors in earlier times; De Forest allowed only five or six hundred by 1637. Modern writers often give about 16,000 people before the 1633-34 epidemic and about 3,000 after it (seen only in search results).",
   "Native population of the whole area around 1630: Benjamin Trumbull put it at 12,000 to 20,000; De Forest at 6,000 or 7,000. Both are guesses.",
   "Native counts of 1,600 (1730), 500 (1749), 1,000 (1756), 930 (1762) and 1,363 (1774) cannot be read as a trend. Officials counted differently and often missed people in English households.",
   "Shipping: the 1762 report gives 114 vessels, 3,527 tons and 651 seamen. The 1774 report implies a 1762 fleet of 104 vessels with the same tonnage and 561 seamen. The two port returns of 1774 add up to 10,417 tons, not 10,317.",
   "The absurd 'blue laws' (no kissing on Sunday, and so on) come from the Loyalist Samuel Peters's history of 1781 and are not in the colony's records. Real laws were strict enough: witchcraft was a capital crime, and New Haven banned Quakers.",
-  "Steiner thought the elected Black governors were unique to Connecticut. Similar elections are recorded elsewhere in New England."
+  "Steiner thought the elected Black governors were unique to Connecticut. Similar elections are recorded elsewhere in New England.",
+  "Goods sent to Africa: Van Dusen's dissertation credits Connecticut with £7,814 of exports to Africa in 1770. That does not fit Historical Statistics, which gives the colony only £2,567 for southern Europe and Africa together in 1769. The figure may belong to another colony or to all New England, so it is not used as a flow here."
  ],
  "gaps": [
   "No year-by-year export quantities by port. The New London customs records burned in 1781. The Inspector General's ledgers for America, 1768-1772 (Customs 16/1, UK National Archives), would settle horses, cattle and lumber.",
@@ -2088,6 +2059,13 @@
    "citation": "Michael L. Fickes on captive Pequot women and children after 1637, New England Quarterly, 2000 (read only as a search result)",
    "type": "secondary",
    "url": "https://www2.sjsu.edu (Women_Pequot.pdf)"
+  },
+  {
+   "id": "rossiter",
+   "citation": "W. S. Rossiter, A Century of Population Growth, 1790-1900 (Bureau of the Census, 1909)",
+   "type": "secondary",
+   "ref": "ia:centuryofpopulat00unit",
+   "url": "https://archive.org/details/centuryofpopulat00unit"
   }
  ]
 }

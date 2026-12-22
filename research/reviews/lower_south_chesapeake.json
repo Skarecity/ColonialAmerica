@@ -1,0 +1,170 @@
+[
+ {
+  "dossier": "all",
+  "item": "(numbering and method)",
+  "problem": "Item numbers count from 0 and follow the dossiers as received. One item was deleted (virginia observations[65]), so later virginia observations move down by one. All 29 primary quotations were re-read in their sources, and all population figures from Historical Statistics were compared with research/data. Virginia and Maryland items were mostly re-read in wide context. The North Carolina, South Carolina and Georgia lists were sampled, starting with the most important claims, so small errors may remain there.",
+  "action": "None."
+ },
+ {
+  "dossier": "virginia",
+  "item": "flows[3]-[14], [19]-[21]",
+  "problem": "Fifteen flows of tobacco, manufactured goods, enslaved Africans and pig iron give Virginia and Maryland together but were placed on `virginia`. A map would have counted Maryland as Virginia, and BRIEF.md asks for the region id.",
+  "action": "Moved to place id `chesapeake`. For the six SlaveVoyages flows the local data file was opened, the exact lines pasted as evidence, and the label raised to read_in_source."
+ },
+ {
+  "dossier": "virginia",
+  "item": "observations[65]",
+  "problem": "\"80 percent first-year deaths, 1650\" turned Berkeley's phrase of 1671, \"not one of five escaped the first year\", into a measured rate for a year he did not name.",
+  "action": "Deleted. The phrase stays in life[16], described as a figure of speech."
+ },
+ {
+  "dossier": "virginia",
+  "item": "relations[3]",
+  "problem": "The text said the Chickahominy made peace \"out of fear of being left exposed\". Beverley says the reverse: they feared that, with English help, Powhatan would bring them under his absolute rule.",
+  "action": "Text corrected; evidence extended to include the sentence."
+ },
+ {
+  "dossier": "virginia",
+  "item": "events[0]-[5], [7], [8], [11], [13], [17]; relations[9], [11], [13], [16], [22], [23], [26]; life[1], [10], [16]; economy[0], [2], [6]; mother_country[1]-[3], [5], [10]",
+  "problem": "Text said more than its evidence: dates, death tolls, later history and the historian's own comments were blended into items marked read_in_source. This dossier had no recalled_part fields at all.",
+  "action": "Unsupported statements moved to recalled_part or cut. Where the source did support the claim, a longer passage was pasted."
+ },
+ {
+  "dossier": "virginia",
+  "item": "relations[12], [14], [19], [20], [25]; life[3], [7]-[9], [23]; economy[8]; primary_quotes[4], [5]",
+  "problem": "Claims were right but the quoted passage did not show them.",
+  "action": "Evidence extended from the same source. No change of meaning. life[23] now cites the words \"without the solemnity of a jury\" in Burnaby's footnote."
+ },
+ {
+  "dossier": "virginia",
+  "item": "observations[104] (now [103])",
+  "problem": "1736 (3,222 people) was called a peak year. The compilers extended that total from partial data, and 1752 (3,515) is higher.",
+  "action": "Note rewritten."
+ },
+ {
+  "dossier": "virginia",
+  "item": "flows[16], flows[17]",
+  "problem": "The 1736 landings lie inside the Chesapeake total for 1726-50. Berkeley's 1,500 servants a year is also flows[0] of table_us_population.",
+  "action": "Overlap stated in the text. table_us_population was outside this batch and was not changed."
+ },
+ {
+  "dossier": "virginia",
+  "item": "observations[72]-[75], [83]-[85], [90]-[103] (now one lower)",
+  "problem": "Tobacco into England, farm prices and trade values are for Virginia and Maryland together, or the Chesapeake, though they sit in the Virginia dossier.",
+  "action": "Scope fields already say so. A line was added to `gaps`: do not chart them as Virginia alone."
+ },
+ {
+  "dossier": "south_carolina",
+  "item": "observations[42]",
+  "problem": "Indigo exports in 1775 (1,122,200 lb) look like a record year. The table's footnote says the figure covers about six and a half months ending 24 February.",
+  "action": "Note rewritten: not a full year."
+ },
+ {
+  "dossier": "south_carolina",
+  "item": "events[10], observations[48]",
+  "problem": "Slave imports in 1765: Historical Statistics has 6,520. Bull wrote on 17 December 1765 that above 8,000 had come that year. The conflict was in the source already cited but not mentioned.",
+  "action": "Both figures now given. Not resolved."
+ },
+ {
+  "dossier": "south_carolina",
+  "item": "relations[13]",
+  "problem": "The claim that a 1712 act ordered castration for a fourth escape had no evidence; the passage was from the 1740 code.",
+  "action": "Claim is right. The words of the 1712 act were added from the same volume."
+ },
+ {
+  "dossier": "south_carolina",
+  "item": "flows[0]-[2], flows[9]",
+  "problem": "SlaveVoyages joins the Carolinas and Georgia, and no region id exists for that. Gallay's 24,000-51,000 Native captives probably include those counted in the North Carolina and Florida dossiers.",
+  "action": "Overlap stated in the text. \"Nearly all landed at Charles Town\" moved to recalled_part."
+ },
+ {
+  "dossier": "georgia",
+  "item": "flows[8]",
+  "problem": "The text said 204 people were allowed to land on 26 September 1775. 204 was the cargo on arrival, several died waiting, and the survivors landed on the 28th.",
+  "action": "Text corrected. 204 is people carried, not landed."
+ },
+ {
+  "dossier": "georgia",
+  "item": "flows[7], [8]",
+  "problem": "Both ships are already inside the SlaveVoyages total for 1751-75.",
+  "action": "Overlap stated."
+ },
+ {
+  "dossier": "georgia",
+  "item": "economy[6]",
+  "problem": "Wright's \"last year\" was dated about 1773, while observations[47] dates the same phrase 1772.",
+  "action": "Reworded as the last year before his report of December 1773."
+ },
+ {
+  "dossier": "maryland",
+  "item": "relations[9]",
+  "problem": "The people of Locust Neck and Nanticoke appeared only as receivers of an invitation. The same letter says they had sent for their kin in the Six Nations themselves, to \"live together and be one People\".",
+  "action": "Text rewritten to show their initiative; evidence extended."
+ },
+ {
+  "dossier": "maryland",
+  "item": "relations[7]",
+  "problem": "The Tayac was reported as refusing tribute to Lord Baltimore. He also said he owed it only to the king of England.",
+  "action": "Text corrected."
+ },
+ {
+  "dossier": "maryland",
+  "item": "events[9]",
+  "problem": "The text left out the main charge against the accused in 1740, a plan to kill the colonists.",
+  "action": "Added, marked as alleged."
+ },
+ {
+  "dossier": "maryland",
+  "item": "flows[9], observations[45]",
+  "problem": "£160,000 of imports and £80,000 of exports (1761) were labelled sterling. The source prints only \"£\"; the 1748 figure does say sterling.",
+  "action": "Unit changed to pounds, currency not stated. Do not join 1748 and 1761 in one line."
+ },
+ {
+  "dossier": "maryland",
+  "item": "flows[0], [4], [5], [7]",
+  "problem": "Overlap with the Chesapeake tobacco and SlaveVoyages totals.",
+  "action": "Overlap stated."
+ },
+ {
+  "dossier": "north_carolina",
+  "item": "flows[4]",
+  "problem": "30 million feet of lumber a year from the Cape Fear is a governor's boast, three times what Tryon's mill figures allow.",
+  "action": "Warning strengthened: do not chart as a measured amount."
+ },
+ {
+  "dossier": "north_carolina",
+  "item": "relations[4]",
+  "problem": "\"South Carolina's troops were mostly Native soldiers\" was in both the text and recalled_part. The evidence does not show it.",
+  "action": "Removed from the text."
+ },
+ {
+  "dossier": "north_carolina",
+  "item": "flows[7], [8]",
+  "problem": "Probably inside Gallay's range in the South Carolina dossier.",
+  "action": "Overlap stated."
+ },
+ {
+  "dossier": "all",
+  "item": "population series from Historical Statistics Z 1-19",
+  "problem": "All values match research/data/us_population_z1_19.csv. Weak points in the series itself: Maryland 1660-90 uses a fixed Black share of 9 per cent; Virginia 1780 Black (220,582) is exactly 41 per cent of the total and far below Jefferson's 270,762 enslaved in 1782; North Carolina 1730 (30,000) is below Burrington's 36,000 of 1733; Georgia 1750 Black (1,000) and Georgia 1780 are doubtful.",
+  "action": "None. These are modern estimates and are listed under disputes or should be footnoted on charts."
+ },
+ {
+  "dossier": "south_carolina",
+  "item": "enslaved population about 1760",
+  "problem": "Milligen (1763) gives about 70,000 enslaved people. Historical Statistics gives 57,334 Black people for 1760.",
+  "action": "None. Unresolved; use one series and footnote the other."
+ },
+ {
+  "dossier": "virginia",
+  "item": "observations[86], [87] (now [85], [86])",
+  "problem": "Jefferson's 800,000 bushels of wheat a year before the war is over four times the customs count of 183,261 bushels for 1768.",
+  "action": "None. Do not join them in one line."
+ },
+ {
+  "dossier": "virginia and maryland",
+  "item": "(missing)",
+  "problem": "acadia_nova_scotia sends 1,500 deported Acadians to Virginia and 1,200 to Maryland in 1755. Neither receiving dossier mentions them.",
+  "action": "None; adding it would be new research."
+ }
+]

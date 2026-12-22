@@ -408,12 +408,12 @@
   },
   {
    "metric": "population_census",
-   "group": "african_enslaved",
+   "group": "african_all",
    "year": 1738,
    "value": 3981,
    "unit": "people",
    "scope": "whole colony, ten counties",
-   "note": "Return dated 1737-38. Its heading reads Negroes and other slaves, and its total reads Slaves, so it may include enslaved Native people and some free Black people.",
+   "note": "Return dated 1737-38. Its heading reads Negroes and other slaves, and its total reads Slaves, so it may include enslaved Native people and some free Black people. Filed with free and enslaved together, as in Historical Statistics, whose heading is Negro.",
    "source_ids": [
     "hs_z",
     "cpg"
@@ -437,12 +437,12 @@
   },
   {
    "metric": "population_census",
-   "group": "african_enslaved",
+   "group": "african_all",
    "year": 1745,
    "value": 4606,
    "unit": "people",
    "scope": "whole colony",
-   "note": "Count made at the time by colonial officers, as printed in Historical Statistics. The older tables call this column slaves; Historical Statistics prints it as Negro.",
+   "note": "Count made at the time by colonial officers, as printed in Historical Statistics. The older tables call this column slaves; Historical Statistics prints it as Negro. Filed with free and enslaved together to match the counts of 1726, 1738 and 1784.",
    "source_ids": [
     "hs_z",
     "cooley"
@@ -471,7 +471,7 @@
    "value": 149435,
    "unit": "people",
    "scope": "whole state, just after the war",
-   "note": "Count made at the time by colonial officers, as printed in Historical Statistics.",
+   "note": "Count made by the new state just after the war, as printed in Historical Statistics.",
    "source_ids": [
     "hs_z"
    ],
@@ -485,7 +485,7 @@
    "value": 10501,
    "unit": "people",
    "scope": "whole state, just after the war",
-   "note": "Count made at the time by colonial officers, as printed in Historical Statistics.",
+   "note": "Count made by the new state just after the war, as printed in Historical Statistics.",
    "source_ids": [
     "hs_z"
    ],
@@ -525,33 +525,33 @@
    "formula": "806 / 4,095 x 100, with 806 = 3,981 less the nine other counties"
   },
   {
-   "metric": "population",
+   "metric": "population_lenape_homeland",
    "group": "indigenous",
    "year": 1600,
    "value": 8000,
    "unit": "people (at least)",
    "scope": "all Lenape country on both sides of the Delaware, not New Jersey alone",
-   "note": "A scholar's estimate, seen only in a search result. The snippet says at least 8,000.",
+   "note": "A scholar's estimate, seen only in a search result. The snippet says at least 8,000. The Pennsylvania dossier carries the same figure for the same homeland. Count it once.",
    "source_ids": [
     "soderlund"
    ],
    "verification": "search_snippet"
   },
   {
-   "metric": "population",
+   "metric": "population_lenape_homeland",
    "group": "indigenous",
    "year": 1670,
    "value": 3000,
    "unit": "people (about)",
    "scope": "all Lenape country on both sides of the Delaware, not New Jersey alone",
-   "note": "A scholar's estimate, seen only in a search result.",
+   "note": "A scholar's estimate, seen only in a search result. The Pennsylvania dossier carries the same figure for the same homeland. Count it once.",
    "source_ids": [
     "soderlund"
    ],
    "verification": "search_snippet"
   },
   {
-   "metric": "population",
+   "metric": "community_population",
    "group": "indigenous",
    "year": 1746,
    "value": 130,
@@ -567,7 +567,7 @@
    "formula": "An Hundred and Thirty written as a number"
   },
   {
-   "metric": "population",
+   "metric": "households",
    "group": "indigenous",
    "year": 1749,
    "value": 60,
@@ -581,7 +581,7 @@
    "evidence": "Of Indians About Sixty Families reside in the Prov- ince, who are Quiet and easy under His Majesty's Government."
   },
   {
-   "metric": "population",
+   "metric": "community_population",
    "group": "indigenous",
    "year": 1774,
    "low": 50,
@@ -1141,15 +1141,27 @@
     "Lenape leader Weequehelah",
     "English settlers"
    ],
-   "from": 1728,
-   "to": 1728,
+   "from": 1727,
+   "to": 1727,
    "nature": "resistance",
-   "text": "Weequehelah was a Lenape leader with a large farm, livestock and enslaved workers. In 1728 he shot John Leonard in a dispute over a cedar swamp, and the colony put him to death.",
+   "text": "Weequehelah was a Lenape leader with a large farm, livestock and enslaved workers. He shot John Leonard in a dispute over a cedar swamp. In June 1727 a special court at Perth Amboy sentenced him to death, and he was executed. Other Native leaders sent word that they would not step in.",
    "source_ids": [
+    "nja11",
     "smith"
    ],
    "verification": "read_in_source",
-   "evidence": "known to have been exe- cuted for actual murder, and to have had a legal trial : ... having an extensive farm, cattle, horses and negroes, and raised large crops of wheat, and was so far Knglish in his furniture as to have a house well provided with feather beds, calico curtains, Ac. He frequently dined with governors and great men, and behaved well ; but his neighbour, captain John Leonard, having purchased a cedar swamp of other Indians, to which he laid claim, and Leo- nard refusing to take it on his right, he resented it highly, and threatned that he would shoot him ; which he accordingly took an opportunity of doing in the spring 1728"
+   "evidence": "Perth- Amboy, June 23. This Day was held a Spec- ial Court for Trying of Wequalia, an Indian King, he was found Guilty of the Murder of John Leonard, late of this Place, and accordingly received Sentence of Death",
+   "more_evidence": [
+    {
+     "source_id": "smith",
+     "evidence": "known to have been exe- cuted for actual murder, and to have had a legal trial : ... having an extensive farm, cattle, horses and negroes, and raised large crops of wheat, and was so far Knglish in his furniture as to have a house well provided with feather beds, calico curtains, Ac. He frequently dined with governors and great men, and behaved well ; but his neighbour, captain John Leonard, having purchased a cedar swamp of other Indians, to which he laid claim, and Leo- nard refusing to take it on his right, he resented it highly, and threatned that he would shoot him ; which he accordingly took an opportunity of doing in the spring 1728"
+    },
+    {
+     "source_id": "nja11",
+     "evidence": "That we neither have nor intend to do any thing in this Af- fair, it is he that has wronged the English, and not Us"
+    }
+   ],
+   "note": "Samuel Smith, writing in 1765, dates the shooting to spring 1728. The Weekly News-Letter of 13-20 July 1727 already reports the trial, so Smith is about a year late. The leaders' answer comes through an interpreter and a settlers' newspaper."
   },
   {
    "parties": [
@@ -1206,7 +1218,7 @@
    "from": 1746,
    "to": 1746,
    "nature": "land_loss",
-   "text": "Drink and debt put Lenape hunting land at risk. In January 1746 the mission paid more than 82 pounds of their debts to save it.",
+   "text": "Drink and debt put Lenape hunting land at risk. In January 1746 the mission paid 82 pounds 5 shillings, New Jersey money, of their debts to save it.",
    "source_ids": [
     "brainerd"
    ],
@@ -1414,7 +1426,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "most sorts of British Wollen Manufacture, and some East India Goods to the Value of £20,000 Sterling p Annum",
-   "recalled_part": "Later reports say most such goods landed in New York or Philadelphia first."
+   "recalled_part": "Later reports say most such goods landed in New York or Philadelphia first.",
+   "note": "Goods landed at New York or Philadelphia are already inside those colonies' customs figures. Do not add this to them."
   },
   {
    "commodity": "enslaved people",
@@ -1714,6 +1727,13 @@
    "type": "primary",
    "ref": "ia:administrationof101rico",
    "url": "https://archive.org/details/administrationof101rico"
+  },
+  {
+   "id": "nja11",
+   "citation": "Documents Relating to the Colonial History of the State of New Jersey (New Jersey Archives, First Series), vol. XI, extracts from American newspapers, vol. I, 1704-1739 (1894)",
+   "type": "primary",
+   "ref": "ia:documentsrelatin11newjuoft",
+   "url": "https://archive.org/details/documentsrelatin11newjuoft"
   },
   {
    "id": "nja12",

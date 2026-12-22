@@ -891,20 +891,6 @@
    "evidence": "by Surprize, they cut off near five hundred Chriftians more"
   },
   {
-   "metric": "first-year deaths among new arrivals",
-   "group": "european",
-   "year": 1650,
-   "value": 80,
-   "unit": "percent",
-   "scope": "whole colony, before about 1660",
-   "note": "Berkeley in 1671, looking back: 'not one of five escaped the first year'. Rhetorical and probably too high; recent work suggests a much lower but still terrible rate.",
-   "source_ids": [
-    "hening2"
-   ],
-   "verification": "read_in_source",
-   "evidence": "there is not often unseasoned hands (as we term them) that die now, whereas heretofore not one of five escaped the first year"
-  },
-  {
    "metric": "headright grant",
    "group": "n/a",
    "year": 1618,
@@ -1444,7 +1430,7 @@
    "value": 3222,
    "unit": "people",
    "scope": "Virginia ports",
-   "note": "3,166 direct from Africa and 56 from elsewhere, a peak year in the naval office lists.",
+   "note": "3,166 direct from Africa and 56 from elsewhere, from the naval office lists. The compilers extended the 1736 total from partial data, and 1752 (3,515) is higher.",
    "source_ids": [
     "hs_z"
    ],
@@ -1474,12 +1460,14 @@
    "rank": 1,
    "labour": "English servants at first; mainly enslaved Africans and their descendants from about 1690; small planters' own families throughout",
    "destination": "England, then Scotland as well; much re-exported to Europe",
-   "text": "The colony's staple from the first decade. When Samuel Argall arrived in 1617 even Jamestown's market-place and streets were planted with it. Berkeley said in 1671 that Virginia had never had any other commodity of its own growth.",
+   "text": "The colony's staple. When Samuel Argall arrived in 1617 even Jamestown's market-place and streets were planted with it. Berkeley said in 1671 that Virginia had never had any other commodity of its own growth.",
    "source_ids": [
-    "smith"
+    "smith",
+    "hening2"
    ],
    "verification": "read_in_source",
-   "evidence": "the market-place, and streets, and all other spare places planted with Tobacco"
+   "evidence": "the market-place, and streets, and all other spare places planted with Tobacco [...] Commodities of the growth of our coun- try, we never had any but tobacco, which in this yet is considerable, that it yeilds his majesty a great reve- nue",
+   "recalled_part": "The labour and destination fields are general knowledge."
   },
   {
    "commodity": "tobacco inspection",
@@ -1502,12 +1490,13 @@
    "rank": 2,
    "labour": "Powhatan women farmers first; then servants and enslaved field workers",
    "destination": "eaten in the colony; sold to the West Indies and southern Europe",
-   "text": "The food that kept everyone alive. The English began by trading for or seizing Powhatan corn. Hugh Jones in 1724 describes enslaved gangs of about six under an overseer raising corn, tobacco, hogs and cattle.",
+   "text": "Hugh Jones in 1724 describes enslaved gangs of about six under an overseer raising maize, tobacco, hogs and cattle.",
    "source_ids": [
     "jones"
    ],
    "verification": "read_in_source",
-   "evidence": "under the Direction of an Overfeer or Bailiff"
+   "evidence": "in about fix in a Gang, under ¥1 f§ the Direction of an Overfeer or Bailiff; .;?-: ; .V who takes Care that they tend fuch Land as the Owner allots and orders, upon which they raife Hogs and Cattle, and plant Indian Corn (or Maize) and Tobacco for the Life of their Mafter",
+   "recalled_part": "Maize was the food that kept everyone alive, and the English began by trading for or seizing Powhatan corn. The labour and destination fields are general knowledge."
   },
   {
    "commodity": "wheat and flour",
@@ -1559,12 +1548,13 @@
    "rank": 6,
    "labour": "enslaved, convict and hired furnace workers",
    "destination": "England",
-   "text": "Chesapeake furnaces sent more pig iron to England than any other region: 1,527 of 1,717 tons in 1730. Customs figures combine Virginia and Maryland.",
+   "text": "In 1730 Virginia and Maryland together sent 1,527 of the 1,717 tons of pig iron that England took from its colonies. Customs figures do not separate the two.",
    "source_ids": [
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "1,717 1,527 189 1"
+   "evidence": "1,717 1,527 189 1",
+   "recalled_part": "The labour field is general knowledge."
   },
   {
    "commodity": "coal",
@@ -1593,7 +1583,7 @@
     "hening2"
    ],
    "verification": "read_in_source",
-   "evidence": "of late, we have begun to make silk, and so many mulberry trees are planted, and planting"
+   "evidence": "but of late, we have begun to make silk, and so many mulberry trees are planted, and planting, that if we had skilful! men from Naples or Sicily to teach us the art of"
   }
  ],
  "life": [
@@ -1610,12 +1600,12 @@
   {
    "aspect": "housing",
    "period": "about 1700-1722, wealthy planters",
-   "text": "The richest planters had begun to build large brick houses with sash windows. Cooking, washing and dairying were done in separate buildings, which kept heat, and the people who did the work, out of the main house.",
+   "text": "The richest planters had begun to build large brick houses with sash windows. Cooking, washing and dairying were done in separate buildings, which kept the main house cool and sweet.",
    "source_ids": [
     "beverley"
    ],
    "verification": "read_in_source",
-   "evidence": "feveral Gentlemen there, having built themlelves large Brick Houfes"
+   "evidence": "feveral Gentlemen there, having built themlelves large Brick Houfes [...] All their Drudgeries of Cookery, Wafhing, Dai- ries, &c. are perform'd in Offices apart from the Dwelling-houfes, which by this means are kept more cool and fweet"
   },
   {
    "aspect": "housing",
@@ -1635,7 +1625,7 @@
     "tyler"
    ],
    "verification": "read_in_source",
-   "evidence": "Our food was but a small Can of Barlie sod in water, to five men a day"
+   "evidence": "for the most part they died of meere famine. There were never Englishmen left in a forreigne Coxmtrey in such miserie as wee were in this new discovered Virginia. Wee watched every three nights, lying on the bare cold ground, what weather soever came, [and] warded all the next day, which brought our men to bee most feeble wretches. Our food was but a small Can of Barlie sod in water, to five men a day, our drinke cold water taken out of the River"
   },
   {
    "aspect": "food",
@@ -1675,7 +1665,7 @@
     "beverley"
    ],
    "verification": "read_in_source",
-   "evidence": "The Male-Servants, and Slaves of both Sexes, are imployed together in tilling and ma-"
+   "evidence": "The Male-Servants, and Slaves of both Sexes, are imployed together in tilling and ma- Q. 2« nuring t$6 The Prefent State of nuring the Ground, in fowing and planting To- bacco, Corn, &c. Some Diftinction indeed is made between them in their Cloaths, and Food> but the Work of both is no other than what the Over- feers, the Freemen, and the Planters themfelves do. Sufficient Diftinction is alfo made between the Female- Servants, and Slaves > for a white Woman is rarely or never put to work in the Ground"
   },
   {
    "aspect": "work",
@@ -1685,7 +1675,7 @@
     "jones"
    ],
    "verification": "read_in_source",
-   "evidence": "Several of them are taught to be Sawyers, Car- penters, Smiths, Coopers"
+   "evidence": "a good Ne- groe being fometimes worth three (nay four) Score Pounds Sterling, if he be a Tradefman ; fo that upon this (if upon no other Account) they are obliged not to overwork them, but to cloath and feed them fufficiently, and take Care of their Health. Several of them are taught to be Sawyers, Car- penters, Smiths, Coopers"
   },
   {
    "aspect": "work",
@@ -1695,17 +1685,18 @@
     "cresswell"
    ],
    "verification": "read_in_source",
-   "evidence": "about 4000 of them in an acre"
+   "evidence": "The Land is first hoed into small round hills about the size of Molehills and about 4000 of them in an acre. The plants are something like small Cabbage plants; they only make a hole with their fingers or a small stick and put them in, one in each hill. Two Negroes will plant three acres in one day"
   },
   {
    "aspect": "religion",
    "period": "1671",
-   "text": "Virginia had forty-eight Anglican parishes, supported by a compulsory tax. The governor complained that the clergy sent out were poor and should 'pray oftener and preach less'.",
+   "text": "Virginia had forty-eight Anglican parishes. The governor said its ministers were well paid, but wished they would 'pray oftener and preach less'.",
    "source_ids": [
     "hening2"
    ],
    "verification": "read_in_source",
-   "evidence": "We have fibrty eight parishes, Ministers and our ministers are well paid"
+   "evidence": "We have fibrty eight parishes, Ministers and our ministers are well paid, and by my consent would deserve should be better t/ ^Aey would pray oftener and preach i^^l^o^a less",
+   "recalled_part": "Everyone paid a compulsory parish tax, whatever their beliefs."
   },
   {
    "aspect": "religion",
@@ -1757,12 +1748,13 @@
   {
    "aspect": "health",
    "period": "1640-1671",
-   "text": "New arrivals went through a 'seasoning' that killed many in the first year. Berkeley said in 1671 that this had eased, and blamed uncleared woodland.",
+   "text": "Berkeley said in 1671 that new arrivals, 'unseasoned hands', now seldom died, but that earlier 'not one of five escaped the first year'. He blamed uncleared woodland. His figure is a figure of speech, not a count.",
    "source_ids": [
     "hening2"
    ],
    "verification": "read_in_source",
-   "evidence": "there is not often unseasoned hands (as we term them) that die now, whereas heretofore not one of five escaped the first year"
+   "evidence": "there is not often unseasoned hands (as we term them) that die now, whereas heretofore not one of five escaped the first year",
+   "recalled_part": "Colonists called this first-year sickness the seasoning."
   },
   {
    "aspect": "health",
@@ -1824,12 +1816,12 @@
   {
    "aspect": "law",
    "period": "1759",
-   "text": "Enslaved people charged with capital crimes were tried without a jury by county justices under a special commission. The county court had no such power of life and death over white people.",
+   "text": "Enslaved people charged with capital crimes were tried without a jury by county justices, under a special commission from the governor. The county court had no such power of life and limb over white people.",
    "source_ids": [
     "burnaby"
    ],
    "verification": "read_in_source",
-   "evidence": "This power they are not permitted to exercife except over negroes and flaves"
+   "evidence": "This power they are not permitted to exercife except over negroes and flaves, and then not with- out a fpecial commiffion from the governor for each particular purpofe [...] (hail feem convinc- \" ing, -without ihe Jdemnity of a jury"
   },
   {
    "aspect": "learning",
@@ -1910,12 +1902,12 @@
    "from": 1614,
    "to": 1622,
    "nature": "intermarriage",
-   "text": "The marriage of Pocahontas and John Rolfe sealed a truce. Powhatan took it as a pledge of friendship but stayed away from the wedding. The Chickahominy then made their own peace, out of fear of being left exposed.",
+   "text": "The marriage of Pocahontas and John Rolfe sealed a truce. Powhatan took it as a pledge of friendship but stayed away from the wedding. The Chickahominy then made their own peace. Beverley says they acted not from love of the English but for fear that, with English help, Powhatan would bring them wholly under his rule.",
    "source_ids": [
     "beverley"
    ],
    "verification": "read_in_source",
-   "evidence": "taking to be a iincere Token of Friendihip, he vouchsafed to confent to it, and to conclude a Peace, tho' he would not come to the Wed-"
+   "evidence": "taking to be a iincere Token of Friendihip, he vouchsafed to confent to it, and to conclude a Peace, tho' he would not come to the Wed- ding. §. 2,7. Pocahontas being thus married in the Year 161 $, a firm Peace was concluded with her Father. Both the EngUJh and Indians thought themfelves intirely fecure and quiet. This brought in the Chickahomony Indians alfo, tho' not out of any Kindnefs or Refpecl; to the Englijh, but out of Fear of being, by their Affirlance, brought undcr Powhatan's abfolute Subjection"
   },
   {
    "parties": [
@@ -1994,12 +1986,13 @@
    "from": 1643,
    "to": 1705,
    "nature": "law",
-   "text": "For parish and county taxes the law counted males of sixteen and over, and 'all negro women' of sixteen and over. English women were not on the list. In effect it taxed African women as field labour, enslaved or free.",
+   "text": "For church and parish dues the law counted youths of sixteen and over, and also 'all negro women' of sixteen.",
    "source_ids": [
     "hening1"
    ],
    "verification": "read_in_source",
-   "evidence": "as also for all negro women at the age of sixteen years"
+   "evidence": "for all tithable persons, that is to say, as well for all youths of sixteen years of age as vpwards, as also for all negro women at the age of sixteen years",
+   "recalled_part": "English women were not on the list. In effect the law taxed African women as field labour, enslaved or free."
   },
   {
    "parties": [
@@ -2024,12 +2017,13 @@
    "from": 1662,
    "to": 1783,
    "nature": "law",
-   "text": "The Assembly ruled that children 'got by any Englishman upon a negro woman' followed the mother's condition. This broke with English common law, where status came from the father, and made rape and coercion profitable to owners.",
+   "text": "The Assembly ruled that children 'got by any Englishman upon a negro woman' followed the mother's condition.",
    "source_ids": [
     "hening2"
    ],
    "verification": "read_in_source",
-   "evidence": "ac- Double fines cording to the condition of the mother"
+   "evidence": "ac- Double fines cording to the condition of the mother",
+   "recalled_part": "This broke with English common law, where status came from the father, and it let owners profit from rape and coercion."
   },
   {
    "parties": [
@@ -2044,7 +2038,7 @@
     "hening2"
    ],
    "verification": "read_in_source",
-   "evidence": "induce any man to de- stroy his owne estate"
+   "evidence": "by the extremity of the correction shoiiid chance to die, that his death shall not be accompted lielony, but the mas- ter (or that other person appointed by the master to punish him) be acquit from molestation, since it can- not be presumed that prepensed malice (which alone makes murther iTelony) should induce any man to de- stroy his owne estate"
   },
   {
    "parties": [
@@ -2055,12 +2049,13 @@
    "from": 1670,
    "to": 1705,
    "nature": "law",
-   "text": "Free Black and Native people could no longer buy Christian (white) servants, though they could buy people 'of their owne nation'. The act shows that some had the means to do so.",
+   "text": "Free Black and Native people could no longer buy Christian (white) servants, though they could buy people 'of their owne nation'.",
    "source_ids": [
     "hening2"
    ],
    "verification": "read_in_source",
-   "evidence": "is enacted that noe negroe or Indian though baptised Free negroes and enjoyned their owne ffreedome shall be capable of"
+   "evidence": "is enacted that noe negroe or Indian though baptised Free negroes and enjoyned their owne ffreedome shall be capable of ^ Indians not any such purchase of christians, but yet not debarred buy\"ciiristian servants, but may those of their own na- tion. from buying any of their owne nation",
+   "recalled_part": "The act suggests that some had the means to do so."
   },
   {
    "parties": [
@@ -2075,7 +2070,7 @@
     "andrews"
    ],
    "verification": "read_in_source",
-   "evidence": "Led a Hundred of his Indians in help to th' English against oui former Enemy Indians, and was there Slaine with most of his men"
+   "evidence": "Led a Hundred of his Indians in help to th' English against oui former Enemy Indians, and was there Slaine with most of his men; for which no Compensation (at all) had been to that day Rendered to her wherewith she now upbraided us"
   },
   {
    "parties": [
@@ -2100,13 +2095,14 @@
    "from": 1676,
    "to": 1691,
    "nature": "enslavement",
-   "text": "The Assembly that sat under Bacon's pressure made all Indians taken in war slaves for life. Later laws kept the trade open until an act for free trade with Indians, first passed in 1691, was read by the courts as ending it.",
+   "text": "The Assembly that sat under Bacon's pressure made all Indians taken in war slaves for life. An act for free trade with Indians, first passed in 1691, was later read by the courts as ending the right to enslave them.",
    "source_ids": [
     "hening2",
     "hurd"
    ],
    "verification": "read_in_source",
-   "evidence": "that all Indians taken in warr be held and ac- counted slaves dureing life"
+   "evidence": "that all Indians taken in warr be held and ac- counted slaves dureing life",
+   "recalled_part": "Laws between 1676 and 1691 kept the trade in captives open."
   },
   {
    "parties": [
@@ -2147,12 +2143,12 @@
    "from": 1680,
    "to": 1682,
    "nature": "resistance",
-   "text": "The Assembly feared that funerals and feasts were cover for planning revolt. It banned enslaved people from carrying weapons or leaving a plantation without a pass, on pain of twenty lashes.",
+   "text": "The Assembly feared meetings held 'under pretence of feasts and burialls'. It banned enslaved people from carrying weapons or leaving a plantation without a pass, on pain of twenty lashes.",
    "source_ids": [
     "hening2"
    ],
    "verification": "read_in_source",
-   "evidence": "WHEREAS the frequent meeting of considerable numbers of negroe slaves under pretence of feasts"
+   "evidence": "WHEREAS the frequent meeting of considerable numbers of negroe slaves under pretence of feasts prelmi^ie and burialls is judged of dangerous consequence [...] twenty lashes on his bare back well layd on"
   },
   {
    "parties": [
@@ -2168,7 +2164,7 @@
     "hurd"
    ],
    "verification": "read_in_source",
-   "evidence": "shall within three months after such mar-"
+   "evidence": "whatsoever English or other white man or woman being free shall intermarry with a negroe, mulatto, or Indian man or woman, bond or free, shall within three months after such mar- ' See Hudgins v. Wrights, 1 Hen. and Munford's R. p. 139; Talks and oth. f. Hill and oth. 2 do. p. 149 ; Butt v. Rachel, i Munford's R. p. 209 ; also, 1 Hen. Stat. Pref. vi. LAWS OF VIRGINIA. 237 riage be banished and removed from this dominion for ever"
   },
   {
    "parties": [
@@ -2194,12 +2190,13 @@
    "from": 1714,
    "to": 1718,
    "nature": "mission",
-   "text": "Spotswood settled about 300 Saponi and related people at Fort Christanna on the Meherrin River, with a schoolmaster, Charles Griffin. The nations gained trade and protection from northern raiders; the colony gained a frontier guard.",
+   "text": "By 1715 Spotswood had settled about 300 Saponi and related people at Fort Christanna, and hoped they and a guard of white men would protect the frontier. The nations came for a six-mile square of land, a fort and an armed guard.",
    "source_ids": [
     "spotswood"
    ],
    "verification": "read_in_source",
-   "evidence": "go under the general name of Saponies, and as they seem to be much pleas' d with their j)resent settlement"
+   "evidence": "},oo men, women and Children, who go under the general name of Saponies, and as they seem to be much pleas' d with their j)resent settlement, well affected to ye English and reckoned a Uravc people, I hope by their means, and the Guard of white^ men placed among thcmi at the fort. The Neighbouring frontiers will be better guarded .than heretofore against the incursions of any Forreign Indians",
+   "recalled_part": "The fort stood on the Meherrin River, and Charles Griffin kept a school there for the children."
   },
   {
    "parties": [
@@ -2211,12 +2208,13 @@
    "from": 1700,
    "to": 1782,
    "nature": "land_loss",
-   "text": "Jefferson counted ten or twelve Pamunkey men with 300 acres and three or four Mattaponi men with 50. He judged them by colour and language and wrote as if they were vanishing. Both nations still hold reservations on the same rivers.",
+   "text": "Jefferson counted ten or twelve Pamunkey men with 300 acres and three or four Mattaponi men with 50. He judged them by colour and language and wrote as if they were vanishing.",
    "source_ids": [
     "jefferson"
    ],
    "verification": "read_in_source",
-   "evidence": "They have about three hundred acres of very fertile land, on Pamunkey river, so encompassed by water that a gate shuts in the whole"
+   "evidence": "They have about three hundred acres of very fertile land, on Pamunkey river, so encompassed by water that a gate shuts in the whole",
+   "recalled_part": "They were not: both nations still hold reservations on the same rivers."
   },
   {
    "parties": [
@@ -2247,7 +2245,7 @@
     "acts1769"
    ],
    "verification": "read_in_source",
-   "evidence": "except for fome meritorious Services, to be adjudged and allowed by the Gover-"
+   "evidence": "fliall be fet free upon any Pretence whatfoever, N loKi hy the except for fome meritorious Services, to be adjudged and allowed by the Gover-, chuKhwar- ^^^^^^ ^^^ Council for the Time being, and a Licenfe thereupon firfl had and ob- tained j and if any Slave fliall be otherwife fet free, it fliall be lawful for the Churchwardens [...] every fuch confuking, plotting, or confpiring, fhall be adjudged and deemed Felony, and the Slave or Slaves convifted thereof"
   },
   {
    "parties": [
@@ -2257,12 +2255,13 @@
    "from": 1754,
    "to": 1757,
    "nature": "enslavement",
-   "text": "Olaudah Equiano, sold in Virginia as a boy, saw a cook wearing an iron muzzle that kept her from eating or drinking. Some scholars question his account of his own birth in Africa; his time in Virginia is generally accepted.",
+   "text": "Olaudah Equiano, sold in Virginia as a boy, saw a cook wearing an iron muzzle that kept her from eating or drinking.",
    "source_ids": [
     "equiano"
    ],
    "verification": "read_in_source",
-   "evidence": "which locked her mouth so fast that she could scarcely speak; and could not eat nor drink"
+   "evidence": "which locked her mouth so fast that she could scarcely speak; and could not eat nor drink",
+   "recalled_part": "Some scholars question his account of his own birth in Africa; his time in Virginia is generally accepted."
   },
   {
    "parties": [
@@ -2319,32 +2318,35 @@
   {
    "from": 1651,
    "to": 1696,
-   "text": "The Navigation Acts confined tobacco to English ships and English ports. Berkeley called the rule 'mighty and destructive', because Virginia could trade with no other nation in Europe.",
+   "text": "Berkeley in 1671 called the act of trade 'mighty and destructive', because it kept Virginia from trading with any nation in Europe but England.",
    "source_ids": [
     "hening2"
    ],
    "verification": "read_in_source",
-   "evidence": "Mighty and destructive, by that severe act of parliament, which"
+   "evidence": "Mighty and destructive, by that severe act of parliament, which",
+   "recalled_part": "The Navigation Acts of 1651 to 1696 confined tobacco to English ships and English ports."
   },
   {
    "from": 1621,
    "to": 1783,
-   "text": "Tobacco mattered to the Crown. Berkeley said in 1671 that it yielded the king 'a great revenue'. In Virginia a duty of two shillings on each exported hogshead paid for government.",
+   "text": "Tobacco mattered to the Crown. Berkeley said in 1671 that it yielded the king 'a great revenue'. The colony's own duty was two shillings on each exported hogshead.",
    "source_ids": [
     "hening2"
    ],
    "verification": "read_in_source",
-   "evidence": "we never had any but tobacco, which in this yet is considerable, that it yeilds his majesty a great reve- nue"
+   "evidence": "we never had any but tobacco, which in this yet is considerable, that it yeilds his majesty a great reve- nue",
+   "recalled_part": "The two-shilling duty paid for the government in Virginia, so governors did not depend on Assembly grants."
   },
   {
    "from": 1660,
    "to": 1677,
-   "text": "Beverley lists four causes of Bacon's Rebellion: cheap tobacco, royal grants of settled land to court favourites, the trade laws, and trouble with Native nations. The first three were grievances against England or its favourites.",
+   "text": "Beverley lists four causes of Bacon's Rebellion: cheap tobacco, royal grants of settled land to court favourites, the trade laws, and trouble with Native nations.",
    "source_ids": [
     "beverley"
    ],
    "verification": "read_in_source",
-   "evidence": "The extream low Price of Tobacco, and the ill Uiage of the Planters in the Exchange of Goods for it"
+   "evidence": "The extream low Price of Tobacco, and the ill Uiage of the Planters in the Exchange of Goods for it, which the Country, with all their carneir. Endeavours, could not remedy. Second- VIRGINIA. 6S ly, The fplitting the Colony into Proprieties, con- trary to the original Charters j and the extravagant Taxes they were forced .to undergo, to relieve t he mfelves from thofe Grants. Thirdly, The hea- vy Reftraints and Burdens laid upon their Trade by Act of Parliament in England. Fourthly, The Diflurbance given by the Indians",
+   "recalled_part": "The first three were grievances against England or its favourites."
   },
   {
    "from": 1677,
@@ -2356,12 +2358,13 @@
   {
    "from": 1772,
    "to": 1778,
-   "text": "Jefferson complained that the king refused every later attempt to renew a heavy duty on slave imports. He presents this as a British wrong; planters also stood to gain, since fewer imports raised the price of people they already held.",
+   "text": "Jefferson complained that the king refused every later attempt to renew a heavy duty on slave imports. He presents this as a British wrong.",
    "source_ids": [
     "jefferson"
    ],
    "verification": "read_in_source",
-   "evidence": "could succeed in getting the royal assent to a renewal of the duty"
+   "evidence": "could succeed in getting the royal assent to a renewal of the duty",
+   "recalled_part": "Planters also stood to gain, since fewer imports raised the price of people they already held."
   },
   {
    "from": 1699,
@@ -2403,12 +2406,13 @@
   {
    "from": 1775,
    "to": 1775,
-   "text": "Dunmore's offer of freedom turned many wavering planters against the Crown. The Virginia Convention cited it as a reason to raise more troops.",
+   "text": "The Virginia Convention gave Dunmore's offer of freedom to 'our servants and slaves' as a reason to raise more troops.",
    "source_ids": [
     "hening9"
    ],
    "verification": "read_in_source",
-   "evidence": "proclamatioa declaring freedom to our servants and slaves, and arming thein against us"
+   "evidence": "proclamatioa declaring freedom to our servants and slaves, and arming thein against us",
+   "recalled_part": "The offer turned many wavering planters against the Crown."
   }
  ],
  "flows": [
@@ -2459,7 +2463,7 @@
   },
   {
    "commodity": "tobacco",
-   "from_place": "virginia",
+   "from_place": "chesapeake",
    "to_place": "england",
    "from": 1700,
    "to": 1700,
@@ -2474,7 +2478,7 @@
   },
   {
    "commodity": "tobacco",
-   "from_place": "virginia",
+   "from_place": "chesapeake",
    "to_place": "england",
    "from": 1750,
    "to": 1750,
@@ -2490,7 +2494,7 @@
   {
    "commodity": "manufactures and other goods",
    "from_place": "england",
-   "to_place": "virginia",
+   "to_place": "chesapeake",
    "from": 1700,
    "to": 1700,
    "value": 173481,
@@ -2505,7 +2509,7 @@
   {
    "commodity": "manufactures and other goods",
    "from_place": "england",
-   "to_place": "virginia",
+   "to_place": "chesapeake",
    "from": 1730,
    "to": 1730,
    "value": 150931,
@@ -2520,7 +2524,7 @@
   {
    "commodity": "manufactures and other goods",
    "from_place": "england",
-   "to_place": "virginia",
+   "to_place": "chesapeake",
    "from": 1760,
    "to": 1760,
    "value": 605882,
@@ -2535,7 +2539,7 @@
   {
    "commodity": "manufactures and other goods",
    "from_place": "england",
-   "to_place": "virginia",
+   "to_place": "chesapeake",
    "from": 1770,
    "to": 1770,
    "value": 717782,
@@ -2550,86 +2554,98 @@
   {
    "commodity": "enslaved Africans",
    "from_place": "african_origins",
-   "to_place": "virginia",
+   "to_place": "chesapeake",
    "from": 1626,
    "to": 1650,
    "value": 100,
    "unit": "people landed",
-   "text": "SlaveVoyages estimate for the whole Chesapeake, Virginia and Maryland together; Virginia took the larger share (that split is from memory). Direct Atlantic voyages only, not people brought from the West Indies.",
+   "text": "SlaveVoyages estimate for the whole Chesapeake, Virginia and Maryland together. Not a Virginia figure.",
    "source_ids": [
     "slavevoyages"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "1626-1650: 100 people landed in Chesapeake (region group: Mainland North America).",
+   "recalled_part": "Virginia took the larger share. The estimates cover Atlantic voyages from Africa, not people brought from the West Indies."
   },
   {
    "commodity": "enslaved Africans",
    "from_place": "african_origins",
-   "to_place": "virginia",
+   "to_place": "chesapeake",
    "from": 1651,
    "to": 1675,
    "value": 2855,
    "unit": "people landed",
-   "text": "SlaveVoyages estimate for the whole Chesapeake, Virginia and Maryland together; Virginia took the larger share (that split is from memory). Direct Atlantic voyages only, not people brought from the West Indies.",
+   "text": "SlaveVoyages estimate for the whole Chesapeake, Virginia and Maryland together. Not a Virginia figure.",
    "source_ids": [
     "slavevoyages"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "1651-1675: 2,855 people landed in Chesapeake (region group: Mainland North America).",
+   "recalled_part": "Virginia took the larger share. The estimates cover Atlantic voyages from Africa, not people brought from the West Indies."
   },
   {
    "commodity": "enslaved Africans",
    "from_place": "african_origins",
-   "to_place": "virginia",
+   "to_place": "chesapeake",
    "from": 1676,
    "to": 1700,
    "value": 9234,
    "unit": "people landed",
-   "text": "SlaveVoyages estimate for the whole Chesapeake, Virginia and Maryland together; Virginia took the larger share (that split is from memory). Direct Atlantic voyages only, not people brought from the West Indies.",
+   "text": "SlaveVoyages estimate for the whole Chesapeake, Virginia and Maryland together. Not a Virginia figure.",
    "source_ids": [
     "slavevoyages"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "1676-1700: 9,234 people landed in Chesapeake (region group: Mainland North America).",
+   "recalled_part": "Virginia took the larger share. The estimates cover Atlantic voyages from Africa, not people brought from the West Indies."
   },
   {
    "commodity": "enslaved Africans",
    "from_place": "african_origins",
-   "to_place": "virginia",
+   "to_place": "chesapeake",
    "from": 1701,
    "to": 1725,
    "value": 29971,
    "unit": "people landed",
-   "text": "SlaveVoyages estimate for the whole Chesapeake, Virginia and Maryland together; Virginia took the larger share (that split is from memory). Direct Atlantic voyages only, not people brought from the West Indies.",
+   "text": "SlaveVoyages estimate for the whole Chesapeake, Virginia and Maryland together. Not a Virginia figure.",
    "source_ids": [
     "slavevoyages"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "1701-1725: 29,971 people landed in Chesapeake (region group: Mainland North America).",
+   "recalled_part": "Virginia took the larger share. The estimates cover Atlantic voyages from Africa, not people brought from the West Indies."
   },
   {
    "commodity": "enslaved Africans",
    "from_place": "african_origins",
-   "to_place": "virginia",
+   "to_place": "chesapeake",
    "from": 1726,
    "to": 1750,
    "value": 53913,
    "unit": "people landed",
-   "text": "SlaveVoyages estimate for the whole Chesapeake, Virginia and Maryland together; Virginia took the larger share (that split is from memory). Direct Atlantic voyages only, not people brought from the West Indies.",
+   "text": "SlaveVoyages estimate for the whole Chesapeake, Virginia and Maryland together. Not a Virginia figure.",
    "source_ids": [
     "slavevoyages"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "1726-1750: 53,913 people landed in Chesapeake (region group: Mainland North America).",
+   "recalled_part": "Virginia took the larger share. The estimates cover Atlantic voyages from Africa, not people brought from the West Indies."
   },
   {
    "commodity": "enslaved Africans",
    "from_place": "african_origins",
-   "to_place": "virginia",
+   "to_place": "chesapeake",
    "from": 1751,
    "to": 1775,
    "value": 31051,
    "unit": "people landed",
-   "text": "SlaveVoyages estimate for the whole Chesapeake, Virginia and Maryland together; Virginia took the larger share (that split is from memory). Direct Atlantic voyages only, not people brought from the West Indies.",
+   "text": "SlaveVoyages estimate for the whole Chesapeake, Virginia and Maryland together. Not a Virginia figure.",
    "source_ids": [
     "slavevoyages"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "1751-1775: 31,051 people landed in Chesapeake (region group: Mainland North America).",
+   "recalled_part": "Virginia took the larger share. The estimates cover Atlantic voyages from Africa, not people brought from the West Indies."
   },
   {
    "commodity": "enslaved Africans",
@@ -2654,7 +2670,7 @@
    "to": 1736,
    "value": 3166,
    "unit": "people",
-   "text": "Naval office lists, direct from Africa to Virginia ports.",
+   "text": "Naval office lists, direct from Africa to Virginia ports. Already inside the Chesapeake total for 1726-50; do not add the two.",
    "source_ids": [
     "hs_z"
    ],
@@ -2669,7 +2685,7 @@
    "to": 1671,
    "value": 1500,
    "unit": "people per year",
-   "text": "Berkeley: about 1,500 a year, mostly English, few Scots and fewer Irish. In seven years only two or three slave ships had come.",
+   "text": "Berkeley: about 1,500 a year, mostly English, few Scots and fewer Irish. In seven years only two or three slave ships had come. The same estimate is a flow in table_us_population; count it once.",
    "source_ids": [
     "hening2"
    ],
@@ -2693,7 +2709,7 @@
   },
   {
    "commodity": "pig iron",
-   "from_place": "virginia",
+   "from_place": "chesapeake",
    "to_place": "england",
    "from": 1730,
    "to": 1730,
@@ -2708,7 +2724,7 @@
   },
   {
    "commodity": "pig iron",
-   "from_place": "virginia",
+   "from_place": "chesapeake",
    "to_place": "england",
    "from": 1760,
    "to": 1760,
@@ -2723,7 +2739,7 @@
   },
   {
    "commodity": "pig iron",
-   "from_place": "virginia",
+   "from_place": "chesapeake",
    "to_place": "england",
    "from": 1770,
    "to": 1770,
@@ -2741,62 +2757,68 @@
   {
    "year": 1607,
    "title": "Jamestown founded",
-   "text": "About a hundred men and boys settled on land of the Paspahegh, in the territory of Wahunsenacah. By September disease and hunger had killed about half.",
+   "text": "The first summer went badly. George Percy wrote that the men fell to disease, to war and, for the most part, to 'meere famine'.",
    "source_ids": [
     "tyler"
    ],
    "verification": "read_in_source",
-   "evidence": "There were never Englishmen left in a forreigne Coxmtrey in such miserie as wee were in this new discovered Virginia"
+   "evidence": "for the most part they died of meere famine. There were never Englishmen left in a forreigne Coxmtrey in such miserie as wee were in this new discovered Virginia",
+   "recalled_part": "About a hundred men and boys settled on land of the Paspahegh, in the territory of Wahunsenacah. By September about half were dead."
   },
   {
    "year": 1610,
    "title": "Starving Time",
-   "text": "Through the winter of 1609-10 the settlement collapsed to about sixty people, who ate horses, roots and in some cases the dead.",
+   "text": "Of about five hundred colonists, some sixty were alive six months after John Smith left. They ate roots, acorns, the skins of their horses and, Smith's book says, in some cases the dead.",
    "source_ids": [
     "smith"
    ],
    "verification": "read_in_source",
-   "evidence": "This was that time, which still to this day we called the starving time"
+   "evidence": "of five hundred within six moneths after Captaine Smiths departure, there remained not past sixtie men, women and children, most miserable and poore creatures; and those were preserved for the most part, by roots, herbes, acornes, walnuts, berries, now and then a little fish: they that had startch in these extremities, made no small use of it ; yea, even the very skinnes of our horses. Nay, so great was our famine, that a Salvage we slew, and buried, the poorer sort tooke [IV. 106.] him up againe and eat him",
+   "recalled_part": "The winter of 1609-10."
   },
   {
    "year": 1614,
    "title": "Peace of Pocahontas",
-   "text": "Pocahontas married John Rolfe and her father made peace. The wedding was in April 1614; Beverley dates it 1613.",
+   "text": "Pocahontas married John Rolfe and a firm peace followed with her father. Beverley dates it 1613.",
    "source_ids": [
     "beverley"
    ],
    "verification": "read_in_source",
-   "evidence": "Pocahontas being thus married in the Year 161 $, a firm Peace was concluded with her Father"
+   "evidence": "Pocahontas being thus married in the Year 161 $, a firm Peace was concluded with her Father",
+   "recalled_part": "The wedding was in April 1614."
   },
   {
    "year": 1618,
    "title": "Death of Wahunsenacah (Powhatan)",
-   "text": "He died in April. His brother Itoyatan and then Opechancanough led the confederacy.",
+   "text": "He died in April. His brother Itoyatan (Smith's 'Itopatin') succeeded him, and he and Opechancanough confirmed the peace with the English.",
    "source_ids": [
     "smith"
    ],
    "verification": "read_in_source",
-   "evidence": "Powhatan died this last Aprill, yet the Indians continue in peace"
+   "evidence": "Powhatan died this last Aprill, yet the Indians continue in peace. Itopatin his second brother succeeds him, and both hee and Opechankanough have confirmed our former league",
+   "recalled_part": "Opechancanough soon became the stronger of the two."
   },
   {
    "year": 1619,
    "title": "First recorded Africans; first Assembly",
-   "text": "In late August a privateer sold about twenty captive Africans to the colony. A month earlier the first elected assembly in English America had met at Jamestown.",
+   "text": "At the end of August a Dutch warship, as John Rolfe described it, sold about twenty captive Africans to the colony.",
    "source_ids": [
     "tyler"
    ],
    "verification": "read_in_source",
-   "evidence": "About the last of August came in a dutch man of warre that sold us twenty Negars"
+   "evidence": "About the last of August came in a dutch man of warre that sold us twenty Negars",
+   "recalled_part": "The ship was the English privateer White Lion. A month earlier the first elected assembly in English America had met at Jamestown."
   },
   {
    "year": 1622,
    "title": "Opechancanough's attack",
-   "text": "Coordinated strikes on 22 March killed 347 colonists, more than a quarter of the English population.",
+   "text": "Coordinated strikes on 22 March killed 347 colonists.",
    "source_ids": [
     "smith"
    ],
    "verification": "read_in_source",
-   "evidence": "three hundred forty seven men, women and children, most by their owne weapons"
+   "evidence": "three hundred forty seven men, women and children, most by their owne weapons",
+   "recalled_part": "That was more than a quarter of the English population."
   },
   {
    "year": 1624,
@@ -2808,22 +2830,23 @@
   {
    "year": 1644,
    "title": "Second great attack",
-   "text": "Opechancanough, by then very old, struck again and killed about 400 to 500 colonists. He was captured and shot by a guard in 1646.",
+   "text": "Opechancanough struck again. Beverley says his people resented the governor's land grants, and that nearly five hundred colonists died, most heavily south of the James and at the heads of the other rivers.",
    "source_ids": [
     "beverley"
    ],
    "verification": "read_in_source",
-   "evidence": "by Surprize, they cut off near five hundred Chriftians more"
+   "evidence": "They faw the Englijh uneafie and difunited among themfelves, and by the Di- rection of Oppechancanough their King, laid the Ground-work of another Maffacre > wherein by Surprize, they cut off near five hundred Chriftians more. But this Execution did not take fo general Effect as formerly ; becaufe the Indians were not fo frequently fuffer'd to come among the inner Ha- bitations of the Englifi. And therefore the Maf* fiacre fell fevered on the South-fide of James River, and on the Heads of the other Rivers",
+   "recalled_part": "Modern accounts say about 400. Opechancanough, by then very old, was captured in 1646 and shot in the back by a guard."
   },
   {
    "year": 1646,
    "title": "Treaty with Necotowance",
-   "text": "The Powhatan became tributaries and lost the lower peninsula between the James and the York.",
+   "text": "Necotowance acknowledged that he held his kingdom from the king of England, and gave up the land between the James and the York below the falls.",
    "source_ids": [
     "hening1"
    ],
    "verification": "read_in_source",
-   "evidence": "Necotowance do acknowledge to hold his kingdome from the King's Ma'tie of England"
+   "evidence": "free that tract of land betweene Yorke river and James river, from the falls of both the rivers to Kequotan, to the English to inhabitt on, and that neither he the said Necotowance nor any Indians do repaire to or make a- ny abode vpon the said tractof land, vponpaineof death"
   },
   {
    "year": 1662,
@@ -2848,12 +2871,13 @@
   {
    "year": 1676,
    "title": "Bacon's Rebellion",
-   "text": "War on Native people, friendly and hostile alike, turned into civil war against Governor Berkeley. Jamestown was burned in September and the rising fell apart after Bacon died of dysentery in October.",
+   "text": "Bacon's men burned Jamestown, two of the leaders firing their own houses first.",
    "source_ids": [
     "andrews"
    ],
    "verification": "read_in_source",
-   "evidence": "laid the whole Town (with Church and Statehouse) in Ashes"
+   "evidence": "laid the whole Town (with Church and Statehouse) in Ashes",
+   "recalled_part": "War on Native people, friendly and hostile alike, turned into civil war against Governor Berkeley. The town burned in September, and the rising fell apart after Bacon died of dysentery in October."
   },
   {
    "year": 1677,
@@ -2868,12 +2892,13 @@
   {
    "year": 1705,
    "title": "Slave code consolidated",
-   "text": "A general revision of the laws gathered earlier acts into one code. It barred Black and Native people from office, disqualified them as witnesses, defined 'mulatto', and made enslaved people real estate for purposes of inheritance.",
+   "text": "The Assembly barred Black and Native people from office, disqualified them as witnesses, defined 'mulatto', and made enslaved people real estate.",
    "source_ids": [
     "hurd"
    ],
    "verification": "read_in_source",
-   "evidence": "An act declaring the negro, mulatto, and Indian slaves within this dominion to he real estate"
+   "evidence": "convict negroes, mulattoes, and Indian servants and others, not being Christians, shaU be deemed and taken to be persons incapable in law to be witnesses in any cases whatsoever.\" c. 23. — An act declaring the negro, mulatto, and Indian slaves within this dominion to he real estate",
+   "recalled_part": "The general revision was meant to gather earlier acts into one code. Making people real estate served chiefly the law of inheritance."
   },
   {
    "year": 1730,
@@ -2908,12 +2933,13 @@
   {
    "year": 1778,
    "title": "Slave imports banned",
-   "text": "The new state outlawed bringing enslaved people in by sea or land, with a fine of a thousand pounds for each person. Slavery itself and the internal trade continued.",
+   "text": "The new state outlawed bringing enslaved people in by sea or land, with a fine of a thousand pounds for each person. Anyone brought in against the law was to be free.",
    "source_ids": [
     "hening9"
    ],
    "verification": "read_in_source",
-   "evidence": "ho slave or slaves shall hereafter be imported into this"
+   "evidence": "ho slave or slaves shall hereafter be imported into this \"'*^^'^' commonwealth by sea or land, nor shall any slaves so imported be sold or bought by any person whatsoever. II. Every person hereafter importing slaves into this commonwealth contrary to this act shall forfeit and pay *^^°^1^-^S' the sum of one thousand pounds for every slave so im- ported [...] shall, upon such im- ^^^''^^ \"*^®- portation become free",
+   "recalled_part": "Slavery itself and the internal trade continued."
   },
   {
    "year": 1781,
@@ -2991,7 +3017,8 @@
    "source_ids": [
     "andrews"
    ],
-   "verification": "read_in_source"
+   "verification": "read_in_source",
+   "evidence": "interlacing (with a high shrill Voice and vehe- ment passion) these Words, Tatapatamoi Chepiack, i. e. Tata- pamoi dead"
   },
   {
    "text": "The whole commerce between master and slave is a perpetual exercise of the most boisterous passions, the most unremitting despotism on the one part, and degrading submissions on the other.",
@@ -3002,7 +3029,8 @@
    "source_ids": [
     "jefferson"
    ],
-   "verification": "read_in_source"
+   "verification": "read_in_source",
+   "evidence": "The whole commerce between master and slave is a perpetual exercise of the most boisterous passions, the most unremitting despotism on the one part, and degrading submissions on the other"
   }
  ],
  "sources": [
@@ -3177,7 +3205,8 @@
    "id": "slavevoyages",
    "citation": "SlaveVoyages, Trans-Atlantic Slave Trade Estimates, disembarked, by 25-year period; saved in this repository as research/data/slavevoyages_dest_by_25yr.json",
    "type": "dataset",
-   "url": "https://www.slavevoyages.org/assessment/estimates"
+   "url": "https://www.slavevoyages.org/assessment/estimates",
+   "ref": "local:slavevoyages_estimates"
   },
   {
    "id": "dhr",
@@ -3228,6 +3257,7 @@
   "Tobacco prices for 1618-1633 are cut off in the scan, and the series after 1658 is for Maryland. Menard's published articles would fill both.",
   "The 1624-25 muster, the best early head count, was not opened. Hotten's Original Lists of Persons of Quality prints it.",
   "In the economy section the `labour` entries for wheat, provisions, iron and coal are general knowledge, not drawn from the passages quoted.",
-  "The Valley and western counties, settled by Germans and Ulster Scots from the 1730s, are thinly covered here."
+  "The Valley and western counties, settled by Germans and Ulster Scots from the 1730s, are thinly covered here.",
+  "Figures scoped 'Virginia and Maryland combined' or 'Chesapeake' (tobacco into England, exports and imports by value, farm prices, pig iron) cannot be split between the two colonies from English customs books. Do not chart them as Virginia alone."
  ]
 }

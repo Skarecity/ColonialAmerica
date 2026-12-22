@@ -124,7 +124,7 @@
    "value": 8000,
    "unit": "people",
    "scope": "Alutiiq (Sugpiaq) people of the Kodiak Island group, by the memory of its oldest people",
-   "note": "A rough floor. Others put it at 15,000 or more. Shelikhov's 50,000 is not credible; see disputes.",
+   "note": "A rough floor. Others put it at 15,000 or more. Shelikhov's 50,000 is not credible; see disputes. A rival estimate for the same year is 15,000: show the pair as a range, never as two points or a sum.",
    "derived": true,
    "formula": "Lisiansky's 4,000 for 1805, doubled, because the elders said the population had been 'double what it is now'",
    "source_ids": [
@@ -140,7 +140,7 @@
    "value": 15000,
    "unit": "people",
    "scope": "Alutiiq (Sugpiaq) people of the Kodiak Island group, Captain Golovnin's later estimate",
-   "note": "Made decades after the event.",
+   "note": "Made decades after the event. A rival estimate for the same year is 8,000: show the pair as a range, never as two points or a sum.",
    "source_ids": [
     "bancroft"
    ],
@@ -857,7 +857,7 @@
    "from": 1741,
    "to": 1741,
    "nature": "trade",
-   "text": "Near Sitka, two canoes came out to Chirikov's ship, a week after he had lost fifteen men ashore. The paddlers called \"Agai, Agai\" twice, then turned back.",
+   "text": "Near Sitka, two canoes came out to Chirikov's ship, the day after he sent his last boat ashore. Two boats with fifteen men had gone in within a week and never came back. The paddlers called \"Agai, Agai\" twice, then turned back.",
    "recalled_part": "This is usually taken as the first recorded sight of Tlingit people by Europeans. Nobody knows what became of the fifteen men. They may have drowned or been killed or captured.",
    "source_ids": [
     "golder1"
@@ -1020,7 +1020,7 @@
     "lisiansky"
    ],
    "verification": "read_in_source",
-   "evidence": "They were about six hundred in number, and were all provided with fire-arms. Though the attack was wholly unexpected, the few Russians in the fort courageously defended it. - But vain was defence against such numbers: it was quickly taken by storm. The assault commenced at noon, and in a few hours the place was leveled to the ground."
+   "evidence": "They were about six hundred in number, and were all provided with fire-arms. Though the attack was wholly unexpected, the few Russians in the fort courageously defended it. - But vain was defence against such numbers: it was quickly taken by storm. The assault commenced at noon, and in a few hours the place was leveled to the ground. [...] The place was so rich in merchandise, that two thousand sea-otter skins, and other articles of value, were saved by the Sitcans from the con- flagration."
   },
   {
    "parties": [
@@ -1100,10 +1100,10 @@
    "recalled_part": "It built no government in the islands and left the work to private merchants."
   },
   {
-   "from": 1766,
+   "from": 1769,
    "to": 1788,
    "text": "After Captain Krenitsyn's report, the Crown forbade fur hunters and Cossacks to collect tribute from Native people.",
-   "recalled_part": "Krenitsyn and Levashev surveyed the islands in 1768-69. Bancroft notes that Berg dates the ban to 1779. The ban did little on the islands.",
+   "recalled_part": "Krenitsyn and Levashev surveyed the islands in 1768-69, so the ban is later than that. The exact year is uncertain; Bancroft notes that Berg gives 1779. The ban did little on the islands.",
    "source_ids": [
     "bancroft"
    ],
@@ -1193,7 +1193,7 @@
    "value": 86644,
    "unit": "skins (total for the period)",
    "text": "The Russian-American Company under its first charter.",
-   "note": "That is about 3,600 a year, against about 2,100 a year in 1745-97 (our arithmetic).",
+   "note": "That is about 3,600 a year, against about 2,100 a year in 1745-97 (our arithmetic). Many of these furs were sold on to China and appear again, by value, in the Kiakhta and Canton flows for 1797-1820. Do not add the two.",
    "source_ids": [
     "dall"
    ],
@@ -1231,7 +1231,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "Fur seal 557,024 1,767,340 377,642 758,502 372,894 3,833,402",
-   "recalled_part": "Most came from the Pribilof Islands."
+   "recalled_part": "Most came from the Pribilof Islands.",
+   "note": "Many of these furs were sold on to China and appear again, by value, in the Kiakhta and Canton flows for 1797-1820. Do not add the two."
   },
   {
    "commodity": "furs, all kinds",
@@ -1246,7 +1247,8 @@
     "bancroft"
    ],
    "verification": "read_in_source",
-   "evidence": "furs were sold or exchanged for other commodities at Kiakhta to the amount of 16,376,696 roubles [...] At Kiakhta furs were usually exchanged for tea, Chinese cloth"
+   "evidence": "furs were sold or exchanged for other commodities at Kiakhta to the amount of 16,376,696 roubles [...] At Kiakhta furs were usually exchanged for tea, Chinese cloth",
+   "note": "Many of these furs are also in the 1797-1821 skin counts shown going to Russia. Do not add the two."
   },
   {
    "commodity": "furs, all kinds",
@@ -1257,7 +1259,7 @@
    "value": 3648002,
    "unit": "paper roubles (total for the period)",
    "text": "Sold at Canton through foreign ships.",
-   "note": "One sentence, split by a page break and footnotes in the scan.",
+   "note": "One sentence, split by a page break and footnotes in the scan. Many of these furs are also in the 1797-1821 skin counts shown going to Russia. Do not add the two.",
    "source_ids": [
     "bancroft"
    ],
@@ -1267,13 +1269,13 @@
   {
    "commodity": "sea otter skins",
    "from_place": "russian_america",
-   "to_place": "united_states",
+   "to_place": "china",
    "from": 1805,
    "to": 1818,
    "value": 8000,
    "unit": "skins per year (round estimate)",
    "text": "American ships bought these from the Tlingit and their neighbours for guns and rum.",
-   "recalled_part": "Most went straight to Canton. They did not go to the United States first.",
+   "recalled_part": "The destination is from general knowledge: most went straight to Canton, not first to the United States.",
    "note": "A round figure for the later Baranov years. It covers the wider Northwest Coast, not only land Russia claimed.",
    "source_ids": [
     "bancroft"
@@ -1437,12 +1439,13 @@
   {
    "year": 1812,
    "title": "Ross founded in California",
-   "text": "The company's farming and hunting post north of San Francisco was named on 30 August by the Russian calendar, 10 September by the Western one.",
+   "text": "The company's farming and hunting post north of San Francisco was named on 30 August by the Russian calendar.",
    "source_ids": [
     "bancroft"
    ],
    "verification": "read_in_source",
-   "evidence": "on September 10th, or, according to the Russian calendar, on August 30th, the new colony was named Ross"
+   "evidence": "on September 10th, or, according to the Russian calendar, on August 30th, the new colony was named Ross",
+   "note": "Bancroft gives 10 September as the Western date. The two calendars were twelve days apart in 1812, so it should be 11 September."
   },
   {
    "year": 1818,

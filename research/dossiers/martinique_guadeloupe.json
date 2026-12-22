@@ -2,7 +2,7 @@
  "id": "martinique_guadeloupe",
  "name": "Martinique and Guadeloupe",
  "kind": "colony",
- "summary": "Martinique and Guadeloupe were Kalinago islands until French settlers landed in 1635. The newcomers lived first on Kalinago food, then made war for it, and by 1658 had driven the last Kalinago communities off Martinique, partly because these sheltered Africans escaping slavery. Sugar followed, worked by captives whom Dutch and later French and British ships brought in. In 1664 Martinique had about as many whites as Africans; a century later the enslaved were more than four in five. More than 226,000 Africans were landed alive before 1801, yet in 1790 the two islands held perhaps 165,000 enslaved people. The Code Noir of 1685 made them property in law, and trade rules bound every barrel to France. Martinique was the market town of the French Caribbean; Guadeloupe grew in its shadow until the British occupation of 1759. Then the islands parted. From 1794 Guadeloupe had freedom without wages while Martinique, under Britain, kept slavery. In 1802 Bonaparte's army took that freedom back by force.",
+ "summary": "Martinique and Guadeloupe were Kalinago islands until French settlers landed in 1635. The newcomers lived first on Kalinago food, then made war for it, and by 1658 had driven the last Kalinago communities off Martinique, partly because these sheltered Africans escaping slavery. Sugar followed, worked by captives whom Dutch and later French and British ships brought in. In 1664 Martinique had about as many whites as Africans; a century later more than four in five people were enslaved. About 226,000 Africans were landed alive by 1800, yet the last counts before the Revolution show only some 164,000 enslaved people on both islands, a declared and probably low number. The Code Noir of 1685 made them property in law, and trade rules were meant to send every barrel to France. Martinique was the market town of the French Caribbean; Guadeloupe grew in its shadow until the British occupation of 1759. Then the islands parted. From 1794 Guadeloupe had freedom without wages while Martinique, under Britain, kept slavery. In 1802 Bonaparte's army took that freedom back by force.",
  "observations": [
   {
    "metric": "population",
@@ -153,7 +153,7 @@
    "value": 71438,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "1788 census as given in a search digest of a blog post. Probably a declared number and so too low.",
+   "note": "1788 census as given in a search digest of a blog post. Probably a declared number and so too low. Weakly sourced: see disputes before charting.",
    "source_ids": [
     "tanlistwa"
    ],
@@ -207,7 +207,7 @@
    "value": 11619,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "The white population. Fewer than the figure for 1742: small planters were leaving or being bought out.",
+   "note": "The white population. If the 1742 figure is right, the white population had shrunk by a quarter.",
    "source_ids": [
     "daney4"
    ],
@@ -364,7 +364,9 @@
     "satineau"
    ],
    "verification": "read_in_source",
-   "evidence": "alors que la population n'était encore quo de 14.975 habitants dont 4.689 blancs, 580 libres et 9.70G esclaves"
+   "evidence": "alors que la population n'était encore quo de 14.975 habitants dont 4.689 blancs, 580 libres et 9.70G esclaves",
+   "derived": true,
+   "formula": "14,975 total - 4,689 whites - 580 free people of colour"
   },
   {
    "metric": "population",
@@ -830,7 +832,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "la colonie produisait par an « 80 à 100 milliers de livres de tabac » et une quantité équivalente de coton et de gin- gembre",
-   "recalled_part": "General knowledge, not in the cited passage: tobacco's place as the first cash crop and its dates.",
+   "recalled_part": "General knowledge, not in the cited passage: tobacco's place as the first cash crop and as money, its dates, and that sugar had passed it.",
    "from": 1635,
    "to": 1700
   },
@@ -975,7 +977,7 @@
   {
    "aspect": "work",
    "period": "c. 1640s-1650s",
-   "text": "French servants bound for three years could be worked to death too. Du Tertre knew of a master in Guadeloupe who had buried more than fifty of them on his land.",
+   "text": "French servants bound for three years could be worked to death too. Du Tertre knew of a master in Guadeloupe who had buried more than fifty of them on his land. Planters spared the enslaved more, he says, because they owned them for life.",
    "source_ids": [
     "dutertre2"
    ],
@@ -995,13 +997,12 @@
   {
    "aspect": "food",
    "period": "from the 1650s",
-   "text": "Dutch refugees from Brazil brought the custom of the free Saturday. They gave the enslaved no food or clothes, only one day a week to feed themselves from their own gardens. French planters copied it.",
+   "text": "Dutch refugees from Brazil brought the custom of the free Saturday. They gave the enslaved no food or clothes, only Saturday and a plot to feed themselves. Some French planters copied it to save money, and Du Tertre says hunger then drove people to steal.",
    "source_ids": [
     "dutertre2"
    ],
    "verification": "read_in_source",
-   "evidence": "neleur donnentny nourriture ny habits,ny quoy que ce foit: maisauffilsleurlaiflencla liberté : .detravailler pour eux le Samedy de chaquefemaine",
-   "recalled_part": "General knowledge: that French planters widely adopted the custom, which royal orders tried to forbid."
+   "evidence": "neleur donnentny nourriture ny habits,ny quoy que ce foit: maisauffilsleurlaiflencla liberté : .detravailler pour eux le Samedy de chaquefemaine"
   },
   {
    "aspect": "learning",
@@ -1014,7 +1015,7 @@
    "evidence": "chantent ordinairement chacun en fon particulier quandils travaillent une chanfon, dans Jaquelle il repetent tout ce que leurs Maiftres ou leur Commandeurs leur font de bien ou de mal"
   },
   {
-   "aspect": "towns",
+   "aspect": "learning",
    "period": "c. 1700",
    "text": "The favourite dance was the calenda, which Labat, a slave-owning priest, traced to the Guinea coast. People left the sugar works at midnight on Saturday and walked three or four leagues to reach one.",
    "source_ids": [
@@ -1087,12 +1088,12 @@
   {
    "aspect": "towns",
    "period": "1779",
-   "text": "White Martinique prized honour, cards and display. Daney reports seventeen men killed in duels in seventeen months.",
+   "text": "Whites were not one class. Daney sorts Martinique's 11,619 whites into planters, then merchants, agents and officials, and last the petits blancs, the poorer whites. He also counts seventeen men killed in duels in seventeen months.",
    "source_ids": [
     "daney4"
    ],
    "verification": "read_in_source",
-   "evidence": "En 1779, on compta dix-sept victimes de duels, eii dîx-sept mois"
+   "evidence": "Elle se divisait en trois catégories : les habitans ou planteurs, puis les négocians , commissîonnai]:es , enaployés d ad- ministration et 'enfin les petits blancs"
   },
   {
    "aspect": "food",
@@ -1220,7 +1221,7 @@
     "French planters"
    ],
    "nature": "resistance",
-   "text": "In 1656 Africans in Guadeloupe planned to kill the masters and set up two kings of their own. The plan broke when men from Cape Verde did not join the Angolans. The two leaders were torn apart by horses, others broken alive or hanged.",
+   "text": "In 1656 men from Angola, led by Pedre and Jean le Blanc, planned to kill the masters of Guadeloupe and set up two kings of their own. Those from Cape Verde, whose people were at war with Angola's, did not come. The two leaders were quartered, others broken alive or hanged.",
    "source_ids": [
     "dutertre1"
    ],
@@ -1235,7 +1236,7 @@
     "Superior Council of Martinique"
    ],
    "nature": "treaty",
-   "text": "Four to five hundred maroons in Martinique followed a man known as Francisque Fabulé. The colony chose to bargain: he got his freedom and 1,000 pounds of tobacco, and his people were not to be punished.",
+   "text": "Four to five hundred maroons in Martinique followed a man known as Francisque Fabulé. The colony chose to bargain: he got his freedom and 1,000 pounds of tobacco, and his people were not to be punished. In 1671, after he took to the woods again, a court order sent him to the galleys for life.",
    "source_ids": [
     "peytraud"
    ],
@@ -1250,7 +1251,7 @@
     "Colonial officials"
    ],
    "nature": "flight",
-   "text": "Running away never stopped. A royal letter of 1713 admits that most maroons were driven to it by the injustice, greed and harshness of their masters. Guadeloupe counted 351 absent in 1739, Martinique 400 to 500 in the 1760s.",
+   "text": "Running away never stopped. In 1713 the governor-general himself wrote that most maroons were driven to it by the injustice, greed and harshness of their masters. Guadeloupe counted 351 absent in 1739, Martinique 400 to 500 in the 1760s.",
    "source_ids": [
     "peytraud"
    ],
@@ -1327,7 +1328,7 @@
     "French army under Richepance"
    ],
    "nature": "war",
-   "text": "In May 1802 Black and mixed-race soldiers fought the army Bonaparte had sent. After their defeat an order of 17 July put Black people back into slavery and stripped people of colour of citizenship.",
+   "text": "In May 1802 Black and mixed-race soldiers fought the army Bonaparte had sent. After their defeat Richepance, by an order of 17 July, put Black people back into slavery and stripped people of colour of citizenship.",
    "source_ids": [
     "lacour3"
    ],
@@ -1339,13 +1340,13 @@
  ],
  "mother_country": [
   {
-   "text": "The islands began as company property and were then sold like estates. In 1649 Guadeloupe went to Boisseret and his partner Houël for 73,000 livres; in 1650 Du Parquet bought Martinique with three other islands for 60,000.",
+   "text": "The islands began as company property and were then sold like estates. In 1649 Guadeloupe went to Boisseret and his partner Houël for 73,000 livres; in 1650 Du Parquet bought Martinique, St Lucia, Grenada and the Grenadines for 60,000.",
    "source_ids": [
     "raynal6"
    ],
    "verification": "read_in_source",
    "evidence": "Boiflferet purchafed, for feventy-three thoufand livres Guadalupe, Marigalante, the ifland called The Saints",
-   "recalled_part": "General knowledge: the Company of the Isles of America, founded in 1635, and Colbert's company of 1664.",
+   "recalled_part": "General knowledge: the Company of the Isles of America, founded in 1635, and that Boisseret bought in partnership with Houël.",
    "from": 1635,
    "to": 1664
   },
@@ -1371,7 +1372,7 @@
    "to": 1784
   },
   {
-   "text": "White planters could defy the king. In May 1717 the militia of Martinique arrested the governor and the intendant, who had come to enforce trade rules and stop new sugar works, and shipped them back to France. The colonists protested their loyalty all the while.",
+   "text": "White planters could defy the king. In May 1717 the militia of Martinique arrested the governor and the intendant, who had cracked down on foreign trade and banned new sugar works, and shipped them back to France. The colonists protested their loyalty all the while.",
    "source_ids": [
     "daney3"
    ],
@@ -1612,7 +1613,7 @@
   {
    "year": 1656,
    "title": "Rising in Guadeloupe",
-   "text": "Forty determined Africans met on the appointed day to begin a revolt meant to take the island. Others stayed away. The leaders were put to death with great cruelty.",
+   "text": "Forty determined Africans met on the appointed day, seized a plantation and its weapons, and took to the woods for about two weeks. Du Tertre, though hostile, says they fought for their liberty. The leaders were put to death with great cruelty.",
    "source_ids": [
     "dutertre1"
    ],
@@ -1711,7 +1712,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "Ce drame terrible, dans lequel six hommes, dont un vieillard et treize femmes, enfants ou jeunes filles, ont été égorgés",
-   "recalled_part": "General knowledge: that the rebels said they had acted against a royalist plot."
+   "recalled_part": "General knowledge: that they said they had acted against a royalist plot, and that they were not punished at once."
   },
   {
    "year": 1794,
@@ -1727,18 +1728,18 @@
   {
    "year": 1802,
    "title": "Delgrès at Matouba",
-   "text": "Louis Delgrès, a Martinique-born officer of colour, led the fight against the army sent by Bonaparte. Surrounded at Matouba, he and his companions blew themselves up rather than return to slavery.",
+   "text": "Louis Delgrès, a Martinique-born officer of colour, led the fight against the army sent by Bonaparte. Surrounded at Matouba, he and his companions blew themselves up rather than surrender.",
    "source_ids": [
     "lacour3"
    ],
    "verification": "read_in_source",
    "evidence": "il avait fait miner la belle et vaste maison de l'habitation d'Anglemont",
-   "recalled_part": "General knowledge: the date, 28 May 1802, and the number, about 300."
+   "recalled_part": "General knowledge: his birth in Martinique, the date, 28 May 1802, and the number of dead, about 300."
   },
   {
    "year": 1802,
    "title": "Slavery restored",
-   "text": "A consular order of 16 July 1802, applied next day in Guadeloupe, ended eight years of freedom. Solitude, a woman of colour who had joined the rebels while pregnant, was put to death on 29 November, after giving birth.",
+   "text": "On 17 July 1802 Richepance, commanding Bonaparte's army in Guadeloupe, issued an order that ended eight years of freedom. The consuls in Paris had signed their own order only the day before, so his did not wait for it. Solitude, a woman of colour who had joined the rebels while pregnant, was put to death on 29 November, after giving birth.",
    "source_ids": [
     "lacour3"
    ],
@@ -1748,12 +1749,12 @@
  ],
  "primary_quotes": [
   {
-   "text": "[J'ai] appris des Capitaines de l'isle de la Dominique, que les mots de Galibi & Caraïbe estoient des noms que les Européens leur avoient donnez, & que leur veritable nom estoit Callinago.",
-   "translation": "I learned from the captains of the island of Dominica that the words Galibi and Carib were names the Europeans had given them, and that their true name was Callinago.",
+   "text": "J'ay enfin appris des Capitaines de l'isle de la Dominique, que les mots de Galibi & Caraïbe estoient des noms que les Européens leur avoient donnez, & que leur veritable nom estoit Callinago.",
+   "translation": "I have at last learned from the captains of the island of Dominica that the words Galibi and Carib were names the Europeans had given them, and that their true name was Callinago.",
    "author": "Raymond Breton, Dominican missionary",
    "work": "Dictionaire caraibe-françois",
    "year": 1665,
-   "context": "Breton lived among the Kalinago of Dominica. Spelling lightly repaired from a poor scan; the opening words are supplied.",
+   "context": "Breton lived among the Kalinago of Dominica. Spelling lightly repaired from a poor scan.",
    "source_ids": [
     "breton"
    ],
@@ -1999,7 +2000,8 @@
   "When coffee arrived: Boyer-Peyreleau says de Clieu brought the plants to Martinique in 1723, Raynal says 1726. An official report already counted hundreds of flowering plants in February 1726, which favours 1723 or earlier.",
   "How fast the enslaved died: Peytraud settles on a yearly loss of about 2.5 per cent beyond births. Boyer-Peyreleau, a colonial officer, repeats a much worse estimate of one in fifteen.",
   "Guadeloupe's coffee trees: the 1739 census lists 865,803, while Satineau, citing Ballet, gives only 187,430 for 1740. We leave coffee trees out of the numbers.",
-  "Whether the officers who rose in 1802 fought for general freedom or first of all for their own rank and citizenship is debated by historians such as Frédéric Régent. The proclamation of 10 May speaks of both."
+  "Whether the officers who rose in 1802 fought for general freedom or first of all for their own rank and citizenship is debated by historians such as Frédéric Régent. The proclamation of 10 May speaks of both.",
+  "Martinique's enslaved population on the eve of the Revolution: 71,438 for 1788 comes only from a search digest. Peytraud prints a manuscript note by Moreau de Saint-Méry with 76,000. Peytraud dates that note to about 1780, but its Saint-Domingue figure, 452,000, is the one Moreau printed for 1789. The total of 164,000 for both islands in the summary rests on the lower number."
  ],
  "gaps": [
   "We found no figure for the Kalinago of either island before or during the French conquest, and no account by a Kalinago writer. Their speeches survive only through French missionaries.",
@@ -2007,6 +2009,6 @@
   "No yearly export series was found for Martinique before 1775; Schnakenbourg's Statistiques of 1977 could not be opened.",
   "Trade between the islands is mostly missing. Captives re-sold from Martinique to Guadeloupe, or smuggled from Dominica, Barbados and St Eustatius, are not in the SlaveVoyages numbers.",
   "No birth, death or age tables for enslaved people were found, and no words from an enslaved person of these islands before 1789 except through officials, priests and planters.",
-  "We have no reliable count of those killed, executed or deported from Guadeloupe in 1802. Lacour and Boyer-Peyreleau were both hostile to the rebels."
+  "We have no reliable count of those killed, executed or deported from Guadeloupe in 1802. Lacour, our main source, was hostile to the rebels."
  ]
 }

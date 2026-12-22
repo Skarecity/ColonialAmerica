@@ -360,7 +360,7 @@
    "evidence": "This enumeration, as corre6led by Mr. Felt, gives an aggregate of 4,489."
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "african_all",
    "year": 1708,
    "value": 550,
@@ -422,7 +422,7 @@
    "evidence": "There are not of this people left at this day above three hundred men, besides women and children"
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "indigenous",
    "year": 1674,
    "value": 1100,
@@ -436,7 +436,7 @@
    "evidence": "'Waeuntug [supposed 50 Total -1100"
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "indigenous",
    "year": 1731,
    "value": 3000,
@@ -1506,12 +1506,12 @@
   {
    "commodity": "English migrants",
    "from_place": "england",
-   "to_place": "massachusetts",
+   "to_place": "british_north_america",
    "from": 1628,
    "to": 1643,
    "value": 21200,
    "unit": "persons",
-   "text": "Johnson's figure for the Great Migration, in 298 ships. It covers all New England, not only Massachusetts.",
+   "text": "Johnson's figure for the Great Migration, in 298 ships. It covers all New England, not only Massachusetts, so the place is the wider region.",
    "source_ids": [
     "johnson"
    ],
@@ -1525,10 +1525,10 @@
    "from": 1698,
    "to": 1707,
    "value": 200,
-   "unit": "persons",
-   "text": "Governor Dudley, 1708: about 200 in nine and a half years, all from Barbados, Jamaica, the Leeward Islands and nearby.",
+   "unit": "persons in nine and a half years",
+   "text": "Governor Dudley, 1708: about 200 of the 550 Black people then in the province had arrived in the last nine and a half years, all from Barbados, Jamaica, the Leeward Islands and nearby. This is a total, about 21 a year, not a yearly figure. It leaves out any who had died or been sold away.",
    "derived": true,
-   "formula": "'Two hundred' is written in words",
+   "formula": "'Two hundred' is written in words; 200 / 9.5 = 21 a year",
    "source_ids": [
     "donnan3"
    ],

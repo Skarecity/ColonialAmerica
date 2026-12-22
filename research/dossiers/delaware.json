@@ -2,7 +2,7 @@
  "id": "delaware",
  "name": "New Sweden and Delaware",
  "kind": "colony",
- "summary": "Delaware passed from the Lenape to Sweden, the Dutch and the English within half a century, and often as somebody's side project. A Dutch whaling post at present Lewes was wiped out in 1631 after a quarrel over a tin coat of arms. Sweden built Fort Christina in 1638 for beaver and tobacco. Its colony of Swedes and Finns, never more than about 370 people, leaned on Lenape maize and on furs brought by the Susquehannock, whom Swedes called Minquas. The Dutch took it in 1655, the English in 1664, and William Penn received it in 1682. By the 1720s the three \"Lower Counties\" made their own laws. Farm families raised wheat, corn and livestock, and mills on the Brandywine ground flour after the Native people there had left. Slavery was present from 1639 and grew with the farms. Yet Quakers freed people from the 1770s, and the 1776 constitution opposed further slave imports. In 1790 the census found 8,887 enslaved people and 3,899 free people it did not class as white.",
+ "summary": "Delaware passed from the Lenape to Sweden, the Dutch and the English within half a century, and often as somebody's side project. A Dutch whaling post at present Lewes was wiped out in 1631 after a quarrel over a tin coat of arms. Sweden built Fort Christina in 1638 for beaver and tobacco. Its colony of Swedes and Finns, about 370 people in 1654 with the Dutch among them, leaned on Lenape maize and on furs brought by the Susquehannock, whom Swedes called Minquas. The Dutch took it in 1655, the English in 1664, and William Penn received it in 1682. By the 1720s the three \"Lower Counties\" made their own laws. Farm families raised wheat, corn and livestock, and mills on the Brandywine ground flour after the Native people there had left. Slavery was present from 1639 and grew with the farms. Yet Quakers freed people from the 1770s, and the 1776 constitution opposed further slave imports. In 1790 the census found 8,887 enslaved people and 3,899 free people it did not class as white.",
  "observations": [
   {
    "metric": "population",
@@ -305,12 +305,18 @@
    "value": 59094,
    "unit": "people",
    "scope": "State of Delaware",
-   "note": "First federal census; all of Delaware. Just outside the colonial period, but the first real count.",
+   "note": "First federal census; all of Delaware. Just outside the colonial period, but the first real count. This is the total as first printed; the Census Bureau later corrected the addition to 59,096.",
    "source_ids": [
     "rossiter1909"
    ],
    "verification": "read_in_source",
-   "evidence": "Total. '85,539 141, 8S5 96,540 378,787 68,825 237,946 340,120 184,139 434,373 •59,094 319,728 747,610 73.677 393,751 249,073 82,548 3,893,635"
+   "evidence": "Total. '85,539 141, 8S5 96,540 378,787 68,825 237,946 340,120 184,139 434,373 •59,094 319,728 747,610 73.677 393,751 249,073 82,548 3,893,635",
+   "more_evidence": [
+    {
+     "source_id": "rossiter1909",
+     "evidence": "Corrected figures are 59,096, or 2 more than figures published in 1790, due to error In addition"
+    }
+   ]
   },
   {
    "metric": "population",
@@ -376,15 +382,22 @@
    "year": 1654,
    "value": 370,
    "unit": "people",
-   "scope": "New Sweden, just after a ship brought over 200 settlers",
-   "note": "Rising says only seventy \"Swedes\" were there when he landed in May 1654. The editor writes \"less than a hundred\".",
+   "scope": "New Sweden, Dutch settlers included, just after a ship brought over 200 settlers",
+   "note": "Rising says only seventy \"Swedes\" were there when he landed in May 1654. The editor writes \"less than a hundred\". Johnson quotes Rising's journal for mid-July 1654: 368 people, \"with the Hollanders and all\".",
    "source_ids": [
-    "myers1912"
+    "myers1912",
+    "johnson1911v2"
    ],
    "verification": "read_in_source",
    "evidence": "altogether three hundred and seventy souls, and the Swedes were only seventy when we ar¬ rived here",
    "derived": true,
-   "formula": "\"three hundred and seventy\" written in words in the source"
+   "formula": "\"three hundred and seventy\" written in words in the source",
+   "more_evidence": [
+    {
+     "source_id": "johnson1911v2",
+     "evidence": "making the total population about the middle of July only \"368 souls with the Hollanders and all.\""
+    }
+   ]
   },
   {
    "metric": "settlers sent",
@@ -431,7 +444,7 @@
    "evidence": "I say 307 Tjrdabkt"
   },
   {
-   "metric": "population",
+   "metric": "community_population",
    "group": "indigenous",
    "year": 1722,
    "value": 120,
@@ -445,7 +458,7 @@
    "evidence": "As to the number of Indian natives, it does not exceed 120; they have only a small Settlement on the utmost border of my parish"
   },
   {
-   "metric": "population",
+   "metric": "community_population",
    "group": "african_enslaved",
    "year": 1727,
    "value": 50,
@@ -839,12 +852,13 @@
   {
    "aspect": "towns",
    "period": "1748",
-   "text": "Peter Kalm found Wilmington, founded in 1733, a pretty little town of stone houses, set apart with large open spaces between them. Part of it stood on land owned by the Swedish church.",
+   "text": "Peter Kalm, who dated its founding to 1733, found Wilmington a pretty little town of stone houses, set apart with large open spaces between them. Part of it stood on land owned by the Swedish church.",
    "source_ids": [
     "kalm"
    ],
    "verification": "read_in_source",
-   "evidence": "WILMINGTON is a little town, about thirty 'EngHJh miles fouth-weft from Philadelphia. It was founded in the year 1733. Part of it (lands upon the grounds belonging to the Swedijh church, which annually receives certain rents, out cf which they pay the mimfter's falary, and employ Penfyfaania, Wilmington. 123 employ the reft for other ufes. The houfes arc built of ftone, and look very pretty ; yet they are not built clofe together, but large open places are left between them"
+   "evidence": "WILMINGTON is a little town, about thirty 'EngHJh miles fouth-weft from Philadelphia. It was founded in the year 1733. Part of it (lands upon the grounds belonging to the Swedijh church, which annually receives certain rents, out cf which they pay the mimfter's falary, and employ Penfyfaania, Wilmington. 123 employ the reft for other ufes. The houfes arc built of ftone, and look very pretty ; yet they are not built clofe together, but large open places are left between them",
+   "recalled_part": "The town is usually said to have been laid out in 1731."
   }
  ],
  "relations": [
@@ -1388,13 +1402,19 @@
   {
    "year": 1787,
    "title": "Freeing slaves made easier",
-   "text": "A new act let owners free healthy adults aged eighteen to thirty-five without giving a bond.",
+   "text": "A new act let owners free healthy adults aged eighteen to thirty-five without giving a bond. It also barred freed people from voting, holding office or giving evidence against a white person.",
    "recalled_part": "The act was passed on 3 February 1787, just after the colonial period.",
    "source_ids": [
     "laws2"
    ],
    "verification": "read_in_source",
-   "evidence": "manumit and ſet at li- berty any Negro or Mulatto flave above the age of Eighteen years, and under the age of thirty-five years, who is healthy, and no ways decrepit, or rendered in- capable of getting his or her living, without giving"
+   "evidence": "manumit and ſet at li- berty any Negro or Mulatto flave above the age of Eighteen years, and under the age of thirty-five years, who is healthy, and no ways decrepit, or rendered in- capable of getting his or her living, without giving",
+   "more_evidence": [
+    {
+     "source_id": "laws2",
+     "evidence": "ſhall be entitled to the privilege of voting at elections, or of being elected or appointed to any office of truſt or profit, or to give evidence againſt any white perſon"
+    }
+   ]
   },
   {
    "year": 1787,
@@ -1501,6 +1521,13 @@
    "type": "secondary",
    "ref": "ia:swedishsettlem01john",
    "url": "https://archive.org/details/swedishsettlem01john"
+  },
+  {
+   "id": "johnson1911v2",
+   "citation": "Amandus Johnson, The Swedish Settlements on the Delaware, 1638-1664, vol. II (Philadelphia, 1911).",
+   "type": "secondary",
+   "ref": "ia:swedishsettlem02john",
+   "url": "https://archive.org/details/swedishsettlem02john"
   },
   {
    "id": "printz_instr",

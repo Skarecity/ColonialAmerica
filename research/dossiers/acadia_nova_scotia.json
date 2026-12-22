@@ -188,7 +188,7 @@
    "value": 20000,
    "unit": "quintals",
    "scope": "Canso, New England and British fishery",
-   "note": "Contemporary claim after the raid of 1720; the number is written in words.",
+   "note": "Contemporary claim after the raid of 1720; the number is written in words. It says what would have been exported, not what was, so it should not be charted as output.",
    "source_ids": [
     "akins_a"
    ],
@@ -279,11 +279,11 @@
   {
    "metric": "Population",
    "group": "indigenous",
-   "year": 1611,
+   "year": 1612,
    "value": 2000,
    "unit": "persons (fewer than)",
-   "scope": "the 'Soriquois' (Mi'kmaq) as a Jesuit report of 1611 estimated them",
-   "note": "An upper bound, written in words in the source. Biard gave a higher figure in 1616.",
+   "scope": "the 'Soriquois' (Mi'kmaq) as a Jesuit report of January 1612 estimated them",
+   "note": "An upper bound, written in words in the source. Biard gave a higher figure in 1616. The edition's contents page dates Biard's report 31 January 1612.",
    "source_ids": [
     "jr2"
    ],
@@ -520,15 +520,17 @@
    "metric": "Population, Acadian (French) settlers",
    "group": "european",
    "year": 1737,
-   "value": 7598,
+   "low": 6958,
+   "high": 7598,
    "unit": "persons",
    "scope": "northern part of the Acadian peninsula (Port Royal, Minas, Cobequid, Beaubassin districts)",
-   "note": "French-speaking settlers only; Mi'kmaq are not counted.",
+   "note": "Two official lists print different totals for what looks like the same count: 7,598 in the 1876 census volume and 6,958 in a later list that cites the archive copy. One may be a misprint. French-speaking settlers only; Mi'kmaq are not counted.",
    "source_ids": [
-    "census1871"
+    "census1871",
+    "censuslist"
    ],
    "verification": "read_in_source",
-   "evidence": "French population of the North of the Acadian Peninsula : 7,598."
+   "evidence": "French population of the North of the Acadian Peninsula : 7,598. [...] Acadia, North part of the Acadien Peninsula.- French population: 6,958."
   },
   {
    "metric": "Population, Acadian (French) settlers",
@@ -1306,7 +1308,7 @@
    "to": 1755,
    "value": 1500,
    "unit": "persons",
-   "text": "Acadians shipped to Virginia. Compilers' figures from a French memoir, for the first removals from the peninsula only.",
+   "text": "Acadians shipped to Virginia. The compilers' figures rest on a French memoir, an Acadian letter of 1756 and surviving English records. They cover the first removals from the peninsula only.",
    "recalled_part": "Virginia refused them and sent them on to England in 1756.",
    "source_ids": [
     "census1871"
@@ -1322,7 +1324,7 @@
    "to": 1755,
    "value": 2000,
    "unit": "persons",
-   "text": "Acadians shipped to 'Carolina'. The source does not say which Carolina, so the region id is used. Compilers' figures from a French memoir, for the first removals from the peninsula only.",
+   "text": "Acadians shipped to 'Carolina'. The source does not say which Carolina, so the region id is used. The compilers' figures rest on a French memoir, an Acadian letter of 1756 and surviving English records. They cover the first removals from the peninsula only.",
    "source_ids": [
     "census1871"
    ],
@@ -1337,7 +1339,7 @@
    "to": 1755,
    "value": 1200,
    "unit": "persons",
-   "text": "Acadians shipped to Maryland. Compilers' figures from a French memoir, for the first removals from the peninsula only.",
+   "text": "Acadians shipped to Maryland. The compilers' figures rest on a French memoir, an Acadian letter of 1756 and surviving English records. They cover the first removals from the peninsula only.",
    "source_ids": [
     "census1871"
    ],
@@ -1352,7 +1354,7 @@
    "to": 1755,
    "value": 400,
    "unit": "persons",
-   "text": "Acadians shipped to Pennsylvania. Compilers' figures from a French memoir, for the first removals from the peninsula only.",
+   "text": "Acadians shipped to Pennsylvania. The compilers' figures rest on a French memoir, an Acadian letter of 1756 and surviving English records. They cover the first removals from the peninsula only.",
    "source_ids": [
     "census1871"
    ],
@@ -1367,7 +1369,7 @@
    "to": 1755,
    "value": 900,
    "unit": "persons",
-   "text": "Acadians shipped to Boston. Compilers' figures from a French memoir, for the first removals from the peninsula only.",
+   "text": "Acadians shipped to Boston. The compilers' figures rest on a French memoir, an Acadian letter of 1756 and surviving English records. They cover the first removals from the peninsula only.",
    "source_ids": [
     "census1871"
    ],
@@ -1403,7 +1405,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "The despatches of Governor Parr of Nova Scotia, dated in September and October, 1783, give 20,000 in all as the number of United Empire Loyalists who had taken refuge in that Province, including New Brunswick, which was still part of Nova Scotia",
-   "recalled_part": "His letter of 20 November, printed in Akins's History of Halifax City, says upwards of 25,000."
+   "recalled_part": "His letter of 20 November, printed in Akins's History of Halifax City, says upwards of 25,000.",
+   "note": "This probably already includes some or all of the 880 people the Florida dossier shows leaving East Florida for Nova Scotia. Do not add the two."
   },
   {
    "commodity": "dried cod",
@@ -1864,19 +1867,28 @@
    "citation": "Acadiensis 27:2 (1998), abstract on the Acadian deportation, seen as a search result",
    "type": "secondary",
    "url": "https://releve.erudit.org/fr/revues/acadiensis/1998-v27-n2-acadiensis_27_2/acad27_2art03"
+  },
+  {
+   "id": "censuslist",
+   "citation": "Dominion Bureau of Statistics, Chronological List of Canadian Censuses (Ottawa, early 1930s)",
+   "type": "dataset",
+   "ref": "ia:31761119736411",
+   "url": "https://archive.org/details/31761119736411"
   }
  ],
  "disputes": [
   "How many Acadians were deported in 1755: the Canadian census compilers say 6,000 from the peninsula; Lawrence wrote of 'near 7000' to be removed; a 1998 Acadiensis abstract gives 6,000 to 7,000. Totals for 1755-1763, including Île Saint-Jean and Île Royale, are higher and also vary. (The abstract was seen only as a search result, source acad1998.)",
   "How many Acadians there were in 1755: the census compilers put all regions at 18,500, by adding 2.5% a year to round estimates for 1749. Many modern historians use a lower figure, around 14,000 (recalled, not checked).",
-  "Mi'kmaq numbers: a Jesuit report of 1611, credited to Biard, says fewer than 2,000. Biard's Relation of 1616 says 3,000 to 3,500. Modern estimates for the time before contact run from 3,500 to 26,000.",
+  "Mi'kmaq numbers: Biard's report of January 1612 says fewer than 2,000. Biard's Relation of 1616 says 3,000 to 3,500. Modern estimates for the time before contact run from 3,500 to 26,000.",
   "Acadians in 1714: 1,773 in the Canadian census volume (Port Royal and Minas) against 2,277, or 2,400 with outlying points, in McLennan.",
   "Acadians in 1703: the census volume prints 1,344 in its introduction and 1,244 in its table. The columns add up to 1,244.",
   "Île Royale in 1752: Pichon's letters assume 3,200 people; another memoir says 4,325, besides a garrison of 1,300.",
   "Winslow's list for Grand Pré prints a total of 2,743 people, but its parts (483 men, 387 women, 527 sons, 576 daughters, 820 old and infirm) add up to 2,793. One figure is misread or miscopied.",
-  "Black population: the 1772 estimate of 30 cannot be squared with 104 counted in 1767. Whether those 104 were free or enslaved is also unclear.",
+  "Black population: the 1772 estimate prints 30 in the English text and 20 in the French text of the same volume. Neither can be squared with 104 counted in 1767. Whether those 104 were free or enslaved is also unclear.",
   "Loyalists: 20,000 in Governor Parr's autumn 1783 letters, more than 25,000 in his November letter, and near 30,000 in a later one. The totals include the future New Brunswick.",
-  "The Mi'kmaw letter of 1749 is headed a 'declaration of war' by its nineteenth-century editor. Its words claim the land; how far the priest Maillard shaped it is debated."
+  "The Mi'kmaw letter of 1749 is headed a 'declaration of war' by its nineteenth-century editor. Its words claim the land; how far the priest Maillard shaped it is debated.",
+  "Acadians in 1737: 7,598 in the 1876 census volume, 6,958 in a later official list. We give both.",
+  "Where the deported were sent in 1755: the compilers' five destinations add up to 6,000 and leave no room for other colonies. Connecticut, New York and Georgia also received exiles (recalled, not checked), so the split is a rough guide."
  ],
  "gaps": [
   "No count of the Mi'kmaq or Wolastoqiyik covers the whole period. Missionary censuses in the French colonial archives (series C11D and C11B) would be the place to look.",

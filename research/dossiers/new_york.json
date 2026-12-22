@@ -274,29 +274,51 @@
    "metric": "population_census",
    "group": "total",
    "year": 1749,
-   "value": 73448,
+   "value": 73348,
    "unit": "people",
    "scope": "province, ten counties; official count, Native nations not counted",
-   "note": "62,756 white and 10,692 Black.",
+   "note": "62,756 white and 10,592 Black. The original return prints 73,448 and 10,692. Its five columns for Black people in Queens County add up to 1,323, not the printed 1,423, so both totals are 100 too high. Historical Statistics prints the corrected figures.",
    "source_ids": [
+    "hs",
     "dh1"
    ],
    "verification": "read_in_source",
-   "evidence": "Tota l1 number of w lites 62756 Tots il number ofbl acks 106921 Total number of Inhabitants, white and black, 73,448"
+   "evidence": "73,348 34,688 } 38,660 62,756 30,069",
+   "more_evidence": [
+    {
+     "source_id": "dh1",
+     "evidence": "Tota l1 number of w lites 62756 Tots il number ofbl acks 106921 Total number of Inhabitants, white and black, 73,448"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "Queens county 1630 1508 151 1550 1778 6617 300 386 43 245 349 1423"
+    }
+   ]
   },
   {
    "metric": "population_census",
    "group": "african_all",
    "year": 1749,
-   "value": 10692,
+   "value": 10592,
    "unit": "people",
    "scope": "province, ten counties; official count, Native nations not counted",
-   "note": "The scan reads '106921'; 73,448 minus 62,756 gives 10,692.",
+   "note": "The original return prints 10,692. Its five columns for Black people in Queens County add up to 1,323, not the printed 1,423. Historical Statistics prints the corrected figure.",
    "source_ids": [
+    "hs",
     "dh1"
    ],
    "verification": "read_in_source",
-   "evidence": "Tota l1 number of w lites 62756 Tots il number ofbl acks 106921 Total number of Inhabitants, white and black, 73,448"
+   "evidence": "10 , 592 4,619 5 , 973",
+   "more_evidence": [
+    {
+     "source_id": "dh1",
+     "evidence": "Tota l1 number of w lites 62756 Tots il number ofbl acks 106921 Total number of Inhabitants, white and black, 73,448"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "Queens county 1630 1508 151 1550 1778 6617 300 386 43 245 349 1423"
+    }
+   ]
   },
   {
    "metric": "population_census",
@@ -305,7 +327,7 @@
    "value": 96765,
    "unit": "people",
    "scope": "province, ten counties; official count, Native nations not counted",
-   "note": "Tryon later printed 83,233 whites and a total of 96,775; see disputes.",
+   "note": "Tryon later printed 83,233 whites and a total of 96,775; see disputes. Historical Statistics, with the addition corrected, gives 96,790.",
    "source_ids": [
     "dh1"
    ],
@@ -319,7 +341,7 @@
    "value": 13542,
    "unit": "people",
    "scope": "province, ten counties; official count, Native nations not counted",
-   "note": "About 14% of the total.",
+   "note": "About 14% of the total. Historical Statistics, with the addition corrected, gives 13,548.",
    "source_ids": [
     "dh1"
    ],
@@ -333,7 +355,7 @@
    "value": 168007,
    "unit": "people",
    "scope": "province, including two counties (Cumberland and Gloucester) now in Vermont",
-   "note": "As Governor Tryon printed it. A corrected addition gives 168,017.",
+   "note": "As Governor Tryon printed it. A corrected addition gives 168,017. Historical Statistics gives 163,348 because it leaves the two Vermont counties out.",
    "source_ids": [
     "dh1"
    ],
@@ -347,7 +369,7 @@
    "value": 19883,
    "unit": "people",
    "scope": "province, including two counties now in Vermont",
-   "note": "About 12% of the total: the number kept growing but the share had fallen since 1723.",
+   "note": "About 12% of the total: the number kept growing but the share had fallen since 1723. A corrected addition gives 19,893. Historical Statistics gives 19,874 without the two Vermont counties.",
    "source_ids": [
     "dh1"
    ],
@@ -481,7 +503,7 @@
    "value": 2570,
    "unit": "men",
    "scope": "Five Nations",
-   "note": "Albany's return: Mohawk 270, Oneida 180, Onondaga 500, Cayuga 320, Seneca 1,300. River Indians (250) left out here.",
+   "note": "Albany's return: Mohawk 270, Oneida 180, Onondaga 500, Cayuga 320, Seneca 1,300. River Indians (250) left out here. The printed total for all, River Indians included, is 2,800; the parts add up to 2,820.",
    "source_ids": [
     "dh1"
    ],
@@ -1281,7 +1303,7 @@
    "from": 1712,
    "to": 1712,
    "nature": "resistance",
-   "text": "About 23 enslaved people met around midnight, set fire to an outbuilding and attacked those who came. At most nine colonists were killed. A court condemned 27. Governor Hunter counts 21 executed, though he says one, a pregnant woman, had her execution suspended. People were burned, hanged, broken on the wheel and hung alive in chains.",
+   "text": "About 23 enslaved people met around midnight, set fire to an outbuilding and attacked those who came. At most nine colonists were killed. Six of the rebels killed themselves before they could be tried. A court condemned 27. Governor Hunter counts 21 executed, though he says one, a pregnant woman, had her execution suspended. People were burned, hanged, broken on the wheel and hung alive in chains.",
    "source_ids": [
     "d5"
    ],
@@ -1295,6 +1317,10 @@
     {
      "source_id": "d5",
      "evidence": "the time of meeting was about twelve or one o'clock in the night, when about three and twenty of them were got togeather, one coffee and negroe slave to one Vantilburgh set fire to an out house of his Masters, and then repairing to the place where the rest were they all sallyed out togeather w\"\" their arm's and marched to the fire, by this time the noise of fire spreeding through the town, the people began to flock to it upon the approach of severall the slaves fired and killed them, the noise of the guns gave the allarm, and some escaping their shot soon published the cause of the fire, which was the reason, that not above nine Christians were killed, and about five or six wounded"
+    },
+    {
+     "source_id": "d5",
+     "evidence": "we found all that put the design in execution, six of these having first laid violent hands upon themselves, the rest were forthwith brought to their tryal"
     }
    ],
    "recalled_part": "That several were 'Coromantee', or Akan, from the Gold Coast."
@@ -1500,17 +1526,18 @@
    "to_place": "new_york",
    "from": 1701,
    "to": 1726,
-   "low": 646,
-   "high": 705,
+   "low": 626,
+   "high": 685,
    "unit": "people",
-   "text": "The custom house entered 822 people from 'the coast of Africa'. This leaves out those later found to have come from Madagascar.",
+   "text": "The custom house's yearly entries for 'the coast of Africa' add up to 802 people. Those marked as coming from Madagascar are left out here: 117 in 1721 for the higher figure, and 59 more in 1725 for the lower.",
    "source_ids": [
     "dh1"
    ],
    "verification": "read_in_source",
    "evidence": "AN ACCO’t of what Negro Slaves have been Imported into his Majesties Pro- vince of New York as taken from the Custom House Books betw een the year 1701 & this present year 1726. [Lond. Doc. XXIII.] YEAR. From theWest ! Indies. 1 From the coast | of Africa. | YEAR. 1 From the 1 West Indies. I 1 From the coast of Africa. 1701 36 1717 68 266 1 7( )>» 165 1718 447 70 ] 7,' )3 16 1719 104 1704 8 1720 81 1705 24 1721 76 *117 1710 53 1722 106 1711 55 1723 82 1712 77 1724 61 1714 53 1725 54 *’59 1715 17 38 1726 180 1 7 Uv 19 43 1259 512 314 290 314 290 1573 8(2)2 . t Totall 2395. Should be (0) N. B.' That all the Negroes in the foregoing account have been Imported by Private Traders and that none have been imported dureing that time by the African Company",
    "derived": true,
-   "formula": "low 822 - 117 - 59; high 822 - 117"
+   "formula": "290 + 512 = 802; low 802 - 117 - 59 = 626; high 802 - 117 = 685",
+   "note": "The original account carried the total as 822; the printed volume marks the error with 'Should be (0)'. The grand total is therefore 2,375, not 2,395."
   },
   {
    "commodity": "enslaved people",
@@ -1521,14 +1548,15 @@
    "low": 117,
    "high": 176,
    "unit": "people",
-   "text": "From Madagascar, by the custom-house footnote. Its mark stands against 117 people in 1721 and, in this scan, also against 59 in 1725 or 1726.",
+   "text": "From Madagascar, by the custom-house footnote. Its mark stands against 117 people in 1721 and, in this scan, also against 59 in 1725.",
    "source_ids": [
     "dh1"
    ],
    "verification": "read_in_source",
    "evidence": "AN ACCO’t of what Negro Slaves have been Imported into his Majesties Pro- vince of New York as taken from the Custom House Books betw een the year 1701 & this present year 1726. [Lond. Doc. XXIII.] YEAR. From theWest ! Indies. 1 From the coast | of Africa. | YEAR. 1 From the 1 West Indies. I 1 From the coast of Africa. 1701 36 1717 68 266 1 7( )>» 165 1718 447 70 ] 7,' )3 16 1719 104 1704 8 1720 81 1705 24 1721 76 *117 1710 53 1722 106 1711 55 1723 82 1712 77 1724 61 1714 53 1725 54 *’59 1715 17 38 1726 180 1 7 Uv 19 43 1259 512 314 290 314 290 1573 8(2)2 . t Totall 2395. Should be (0) N. B.' That all the Negroes in the foregoing account have been Imported by Private Traders and that none have been imported dureing that time by the African Company",
    "derived": true,
-   "formula": "low 117; high 117 + 59"
+   "formula": "low 117; high 117 + 59",
+   "note": "176 is the likelier figure, since both entries carry the mark. These people are already taken out of the West African figure."
   },
   {
    "commodity": "enslaved people",
@@ -1550,7 +1578,8 @@
      "source_id": "slavers",
      "evidence": "for the Manhatans in New Nether- land acknowledge to have received between the Decks of my afore- faid Ship, the number of Three hundred Slaves"
     }
-   ]
+   ],
+   "note": "May already be inside the SlaveVoyages estimate for Northern U.S. landings, 1651-1675. Do not add the two."
   },
   {
    "commodity": "Palatine German refugees",
@@ -1558,15 +1587,31 @@
    "to_place": "new_york",
    "from": 1710,
    "to": 1710,
-   "value": 4000,
-   "unit": "people sent",
-   "text": "By the Palatines' own account about 4,000 were sent to New York and about 1,700 of them died aboard or on landing.",
+   "value": 2814,
+   "unit": "people who set out",
+   "text": "Governor Hunter reported that 2,814 Palatines started and 446 died before the end of July 1710. Ten years later the Palatines themselves put it much higher: about 4,000 sent and 1,700 dead aboard or on landing.",
    "source_ids": [
+    "knittle",
     "d5"
    ],
    "verification": "read_in_source",
-   "evidence": "about Four Thousand of them were sent into New York in America, of whom about 1700. Died on Board, or at their landing in that Province",
-   "recalled_part": "The year of arrival and the route by way of England."
+   "evidence": "stated that of the 2., 814 Palatines who had started, 446 had",
+   "recalled_part": "They came from the German Rhineland by way of England.",
+   "more_evidence": [
+    {
+     "source_id": "knittle",
+     "evidence": "died before the end of July. Thirty little newcomers joined on the way over"
+    },
+    {
+     "source_id": "knittle",
+     "evidence": "The statement is an estimate made ten years later and hence is exaggerated"
+    },
+    {
+     "source_id": "d5",
+     "evidence": "about Four Thousand of them were sent into New York in America, of whom about 1700. Died on Board, or at their landing in that Province"
+    }
+   ],
+   "note": "Hunter's letter as reported by Knittle, who calls the petition's figures exaggerated. The scan prints 2,814 as '2., 814'."
   },
   {
    "commodity": "manufactures and other goods",
@@ -1581,7 +1626,8 @@
     "hs"
    ],
    "verification": "read_in_source",
-   "evidence": "1700 395,021 344,341 41,486 91,918 17,567 49,410 4,608"
+   "evidence": "1700 395,021 344,341 41,486 91,918 17,567 49,410 4,608",
+   "note": "The same customs figure also appears among the observations. Do not add them."
   },
   {
    "commodity": "manufactures and other goods",
@@ -1596,7 +1642,8 @@
     "hs"
    ],
    "verification": "read_in_source",
-   "evidence": "1774 1,373,846 2,590,437 112,248 562,476 80,008 437,937"
+   "evidence": "1774 1,373,846 2,590,437 112,248 562,476 80,008 437,937",
+   "note": "The same customs figure also appears among the observations. Do not add them."
   },
   {
    "commodity": "furs, potash, iron and other goods",
@@ -1612,7 +1659,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "1774 1,373,846 2,590,437 112,248 562,476 80,008 437,937",
-   "recalled_part": "The list of goods and how the gap was covered: see the economy section."
+   "recalled_part": "The list of goods and how the gap was covered: see the economy section.",
+   "note": "The same customs figure also appears among the observations. Do not add them."
   },
   {
    "commodity": "flour",
@@ -2049,6 +2097,13 @@
    "url": "https://archive.org/details/cu31924095654384"
   },
   {
+   "id": "knittle",
+   "citation": "Walter Allen Knittle, Early Eighteenth Century Palatine Emigration: A British Government Redemptioner Project to Manufacture Naval Stores (1937)",
+   "type": "secondary",
+   "ref": "ia:earlyeighteenthc00knit",
+   "url": "https://archive.org/details/earlyeighteenthc00knit"
+  },
+  {
    "id": "wiki1741",
    "citation": "Wikipedia, \"New York Conspiracy of 1741\" (seen only as a search result; the split into burned and hanged comes from the same set of results)",
    "type": "secondary",
@@ -2074,12 +2129,12 @@
   }
  ],
  "disputes": [
-  "Population. The Census Bureau's modern series (Z 9) and the counts taken at the time differ: 19,107 for 1700 against 18,067 counted in 1698, and 76,696 for 1750 against 73,448 counted in 1749. We use counts from 1698 to 1771 and the modern series only outside those years.",
-  "1756 census: the table prints 83,223 whites and 96,765 people; Governor Tryon's 1774 report prints 83,233 and 96,775. 1771 census: Tryon prints 168,007; adding the county figures again gives 168,017.",
+  "Population. The Census Bureau's modern series (Z 9) and the counts taken at the time differ: 19,107 for 1700 against 18,067 counted in 1698, and 76,696 for 1750 against 73,348 counted in 1749. We use counts from 1698 to 1771 and the modern series only outside those years.",
+  "1749 census: the return prints 73,448 people, 10,692 of them Black, but Queens County is added up wrongly; we use the corrected 73,348 and 10,592. 1756 census: the table prints 83,223 whites and 96,765 people; Governor Tryon's 1774 report prints 83,233 and 96,775. 1771 census: Tryon prints 168,007; adding the county figures again gives 168,017. Historical Statistics corrects 1756 to 96,790.",
   "1731 census: printed totals of 50,289 and others do not agree with the corrected 50,286 (43,055 white and 7,231 Black) in Historical Statistics, so we left that year out.",
   "Beaver exports. Bellomont was told that 66,000 skins left in one Dutch year, and Dongan spoke of 35,000 to 40,000 as usual before 1687. Both men were complaining of decline and neither gives a record. The only firm counts here are 7,246 (one ship, 1626) and 15,241 (1699-1700).",
   "The ship Gideon, 1664: 300 people were listed at Curacao and 290 reached New Amsterdam. The sources seen do not say what happened to the other ten.",
-  "The Palatines said about 4,000 were sent and about 1,700 died at sea or on landing. This is their own petition; other lists give smaller numbers.",
+  "The Palatine migration of 1710. Governor Hunter wrote that 2,814 started and 446 died before the end of July. The Palatines' own later petition says about 4,000 were sent and about 1,700 died at sea or on landing. Knittle (1937) calls the petition exaggerated, and we chart Hunter's count.",
   "The first settlement on Manhattan: 270 people are given under both 1626 and 1628 in the same Dutch chronicle.",
   "Whether there was a real plot in 1741 is still argued. The record was written by one of the judges, and the confessions were made to escape execution. Some historians see mostly panic; others see real talk of revolt among enslaved people and poor whites in taverns.",
   "Imports from Britain in 1774: Governor Tryon guessed 500,000 pounds sterling a year; the English customs figure is 437,937. The customs figure covers England only and uses fixed prices.",

@@ -327,7 +327,7 @@
    "evidence": "1,600 597 60 458 541 50 4,822"
   },
   {
-   "metric": "population (census)",
+   "metric": "population_census",
    "group": "total",
    "year": 1767,
    "value": 52720,
@@ -341,7 +341,7 @@
    "evidence": "73,097 72 ,423 52,720 52,087 41,016 20,863 14,231 3,436 2,486 36,739"
   },
   {
-   "metric": "population (census)",
+   "metric": "population_census",
    "group": "african_enslaved",
    "year": 1767,
    "value": 633,
@@ -356,7 +356,7 @@
    "evidence": "25,823 15,992 8,467 1,364 633 384 249 7,670"
   },
   {
-   "metric": "population (census)",
+   "metric": "population_census",
    "group": "total",
    "year": 1773,
    "value": 73097,
@@ -370,7 +370,7 @@
    "evidence": "73,097 72 ,423 52,720 52,087 41,016 20,863 14,231 3,436 2,486 36,739"
   },
   {
-   "metric": "population (census)",
+   "metric": "population_census",
    "group": "african_enslaved",
    "year": 1773,
    "value": 674,
@@ -384,7 +384,7 @@
    "evidence": "the number of \" slaves \" in the province was 633 ; the number returned in 1773 was 674 ; the number in 1775, of \" negroes and slaves for life,\" was 657"
   },
   {
-   "metric": "population (census)",
+   "metric": "population_census",
    "group": "total",
    "year": 1775,
    "value": 81300,
@@ -398,7 +398,7 @@
    "evidence": "95,849 81,300 95,452 80,644 1773 Under 16 years"
   },
   {
-   "metric": "population (census)",
+   "metric": "population_census",
    "group": "african_enslaved",
    "year": 1775,
    "value": 656,
@@ -412,18 +412,21 @@
    "evidence": "39,628 46 \" 656 351 18,334 6,263 35,684 22,228 11,887 1,569 379 295"
   },
   {
-   "metric": "population (census)",
+   "metric": "population_census",
    "group": "total",
    "year": 1786,
    "value": 95849,
    "unit": "people",
    "scope": "New Hampshire",
-   "note": "White 95,452, enslaved 46, other 351. The fall in people listed as enslaved, from 656 to 46 in eleven years, is the clearest measure of slavery's collapse here.",
+   "note": "White 95,452, enslaved 46, other 351. Do not read the 46 as the end of slavery: many towns did not separate white, Black and other people that year, and the federal census of 1790 counted 158 enslaved people here.",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "rossiter"
    ],
    "verification": "read_in_source",
-   "evidence": "95,849 81,300 95,452 80,644 1773 Under 16 years"
+   "evidence": "95,849 81,300 95,452 80,644 1773 Under 16 years",
+   "evidence_2": "Many towns did not distinguish whites, Negroes, and others.",
+   "evidence_3": "Slaves. '16 158 None. None. 948 2,764 21,324 11,423 3,737 8,887"
   },
   {
    "metric": "vessels cleared for foreign voyages",
@@ -659,7 +662,7 @@
    "evidence": "802 l39 35 4 3 I 984"
   },
   {
-   "metric": "population of Portsmouth",
+   "metric": "town_population",
    "group": "total",
    "year": 1775,
    "value": 4590,
@@ -727,7 +730,7 @@
    "value": 16587,
    "unit": "bushels",
    "scope": "port of Piscataqua",
-   "note": "Belknap's customs figures. An officer told Belknap that nearly half as much again was smuggled. Other years: 6,498 in 1765 and 4,097 in 1769.",
+   "note": "Belknap's customs figures. Other years: 6,498 in 1765 and 4,097 in 1769.",
    "source_ids": [
     "belknap3"
    ],
@@ -1225,7 +1228,7 @@
    "from": 1728,
    "to": 1728,
    "nature": "law",
-   "text": "The tax law valued enslaved people like livestock: an enslaved man at twenty pounds, an ox at three, a cow at two.",
+   "text": "The tax law valued enslaved people like livestock: every enslaved person at twenty pounds, an ox at three, a cow at two.",
    "evidence_2": "Each ox £3 Each cow £2 Each Horse",
    "source_ids": [
     "pp4"
@@ -1493,8 +1496,8 @@
    "from": 1730,
    "to": 1730,
    "value": 5000,
-   "unit": "pounds per year",
-   "text": "Coasting sloops from Boston took this away each year, five times the value the Council gave for direct timber exports to Europe and the West Indies. The scan garbles 'five'.",
+   "unit": "pounds per year, currency not stated",
+   "text": "Coasting sloops from Boston took this away each year. The Council put direct timber exports to Europe and the West Indies at only about £1,000 sterling, but did not say whether this larger sum was sterling or paper money. The scan garbles 'five'.",
    "derived": true,
    "formula": "'five thousand pounds' written in words",
    "source_ids": [
@@ -1558,13 +1561,14 @@
   {
    "year": 1623,
    "title": "Fishing stations on the Piscataqua",
-   "text": "The Laconia partners sent David Thompson and Edward and William Hilton. One party settled at the river mouth. The Hiltons went eight miles up, to a neck of land Native people called Winnichahannat, now Dover.",
-   "recalled_part": "Later historians date the Hiltons' arrival upriver a few years after 1623.",
+   "text": "Belknap says the Laconia partners sent David Thompson and Edward and William Hilton in the spring of 1623. One party settled at the river mouth. The Hiltons went eight miles up, to a neck of land Native people called Winnichahannat, now Dover.",
+   "recalled_part": "Later historians correct Belknap: Thompson (or Thomson) came under a patent of 1622 in Thomson's own name, and the Laconia Company was formed only in 1629. They date the Hiltons' move upriver a few years after 1623.",
    "source_ids": [
     "belknap1"
    ],
    "verification": "read_in_source",
-   "evidence": "but the Hiltons fet Up their ftages eight miles further up the river toward the northweft, on a n*tck of land"
+   "evidence": "but the Hiltons fet Up their ftages eight miles further up the river toward the northweft, on a n*tck of land",
+   "evidence_2": "in the fpring of the 1 521. following year fent over David Thomp- y^ fon, a Scotfman, Edward and William Hilton, fifhmongers of London"
   },
   {
    "year": 1643,
@@ -1649,7 +1653,7 @@
   {
    "year": 1746,
    "title": "The Mason claim is sold",
-   "text": "John Tufton Mason sold his family's old claim to twelve buyers, among them two Wentworths, for fifteen hundred pounds. They gave up any claim to towns already settled.",
+   "text": "John Tufton Mason sold his family's old claim to twelve buyers, among them two Wentworths, for fifteen hundred pounds in local currency. They gave up any claim to towns already settled.",
    "source_ids": [
     "belknap2"
    ],
@@ -1891,6 +1895,13 @@
    "citation": "Wikipedia, Pennacook, citing David Stewart-Smith (1998) on Merrimack valley population. Seen as a search result only.",
    "type": "secondary",
    "url": "https://en.wikipedia.org/wiki/Pennacook"
+  },
+  {
+   "id": "rossiter",
+   "citation": "W. S. Rossiter, A Century of Population Growth, 1790-1900 (Bureau of the Census, 1909)",
+   "type": "secondary",
+   "ref": "ia:centuryofpopulat00unit",
+   "url": "https://archive.org/details/centuryofpopulat00unit"
   }
  ],
  "disputes": [
@@ -1905,7 +1916,7 @@
  ],
  "gaps": [
   "No year-by-year count of masts, boards or fish leaving the Piscataqua was found. The Naval Office Shipping Lists for New Hampshire (CO 5, National Archives, Kew), Customs 16/1 for 1768-1772 and Joseph Malone, Pine Trees and Politics, would settle it. Albion's appendix of mast imports is unreadable in the scan.",
-  "Trade that left by Boston, Newbury or overland to Connecticut was not counted as New Hampshire's. The 1730 report suggests it was the larger part, so every export figure here is a floor.",
+  "Trade that left by Boston, Newbury or overland to Connecticut was not counted as New Hampshire's. The 1730 report suggests it may have been the larger part, so every export figure here is a floor.",
   "The Native population inside the later borders is unknown for every date. Colin Calloway, The Western Abenakis of Vermont, and David Stewart-Smith's thesis on the Pennacook are the places to look.",
   "How many Africans were landed is unknown. The SlaveVoyages estimates we hold have no separate line for New Hampshire. Portsmouth customs papers and newspaper advertisements, used by Mark Sammons and Valerie Cunningham in Black Portsmouth, would help.",
   "The final vote on the 1779 petition was not seen in the volume we opened. The House journal for the summer of 1780 would show it.",

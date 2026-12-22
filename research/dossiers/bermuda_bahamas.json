@@ -2,7 +2,7 @@
  "id": "bermuda_bahamas",
  "name": "Bermuda and the Bahamas",
  "kind": "colony",
- "summary": "These two English colonies had little soil worth planting and lived from the sea. The Bahamas were home to the Lucayans, whom Spanish slavers carried off to Hispaniola and Cuba; by the 1520s the islands were all but empty. Bermuda had never been inhabited when the English were wrecked there in 1609. It began as a crowded tobacco colony run by a London company. After the Company fell in 1684, Bermudians, free and enslaved, built cedar sloops, carried other colonies' goods, smuggled, and raked salt on the Turks Islands. Bermudians also resettled the Bahamas, at Eleuthera and then New Providence. Neglected by its owners and sacked by Spain, Nassau became a pirate base until a royal governor arrived in 1718. It stayed small and poor, living on wrecks, wood and turtle. Then American Loyalists came after 1783 with thousands of enslaved people. They more than doubled the population, made it mostly Black, and planted cotton that soon failed.",
+ "summary": "These two English colonies had little soil worth planting and lived from the sea. The Bahamas were home to the Lucayans, whom Spanish slavers carried off to Hispaniola and Cuba; by the 1520s the islands were all but empty. Bermuda had never been inhabited when the English were wrecked there in 1609. It began as a crowded tobacco colony run by a London company. After the Company fell in 1684, Bermudians, free and enslaved, built cedar sloops, carried other colonies' goods, smuggled, and raked salt on the Turks Islands. Bermudians also resettled the Bahamas, at Eleuthera and then New Providence. Neglected by its owners and sacked by Spain, Nassau became a pirate base until a royal governor arrived in 1718. It stayed small and poor, living on wrecks, wood and turtle. Then American Loyalists came after 1783 with thousands of enslaved people. They more than doubled the population and planted cotton that soon failed. Black people, already just over half, became about seven in ten.",
  "observations": [
   {
    "metric": "population",
@@ -40,7 +40,7 @@
    "value": 8000,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "The Company's round answer to Whitehall, \"men, women, and children\" and slaves. Probably too high: the 1699 count is lower. See disputes.",
+   "note": "The Company's round answer to Whitehall, \"men, women, and children\" and slaves. Probably too high: the 1699 count is lower. See disputes. The same answers give only 120 births and 20 deaths a year, far too few for 8,000 people.",
    "source_ids": [
     "lefroy2"
    ],
@@ -54,7 +54,7 @@
    "value": 3615,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "Reported on the Wikipedia page \"Demographics of Bermuda\" as the count of 1 January 1699. The Calendar of State Papers prints the return (1699, no. 262 iv) but the scan is too scrambled to read the totals; its 1,762 white children and 529 Black men able to bear arms are legible and the second matches.",
+   "note": "Reported on the Wikipedia page \"Demographics of Bermuda\" as the count of 1 January 1699. The Calendar of State Papers prints the return (1699, no. 262 iv) but the scan is too scrambled to read every total. The legible parts fit 3,615: the parish figures that look like white men add up to 803, and the children reach the printed 1,762 if St George's is 351 and not 851. That leaves 1,050 women.",
    "source_ids": [
     "wiki_bermuda",
     "csp1699"
@@ -68,7 +68,7 @@
    "value": 2247,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "Reported on the Wikipedia page \"Demographics of Bermuda\" as the count of 1 January 1699. The Calendar of State Papers prints the return (1699, no. 262 iv) but the scan is too scrambled to read the totals; its 1,762 white children and 529 Black men able to bear arms are legible and the second matches. The source says \"coloured\"; it covers Black, Native and mixed people, and does not separate free from enslaved.",
+   "note": "Reported on the Wikipedia page \"Demographics of Bermuda\" as the count of 1 January 1699. The Calendar of State Papers prints the return (1699, no. 262 iv) but the scan is too scrambled to read every total. It shows 649 Black women and 1,082 children, which leaves 516 men; yet it lists 529 Black men able to bear arms, so one number is off. The source says \"coloured\"; it covers Black, Native and mixed people, and does not separate free from enslaved.",
    "source_ids": [
     "wiki_bermuda",
     "csp1699"
@@ -288,7 +288,7 @@
    "value": 40000,
    "unit": "people",
    "scope": "Lucayan archipelago, total to the early 1500s",
-   "note": "Claim made by the slave raiders themselves, as Peter Martyr heard it. The year is a midpoint we chose; the raids ran from about 1500 to about 1520.",
+   "note": "Claim made by the slave raiders themselves, as Peter Martyr heard it. The year is a midpoint we chose; the raids ran from about 1500 to about 1520. The same claim appears in the flows; do not add them.",
    "source_ids": [
     "martyr"
    ],
@@ -422,7 +422,7 @@
    "value": 453,
    "unit": "people",
    "scope": "Bahamas, whole colony (islands then settled)",
-   "note": "The scan reads \"80\" for Eleuthera; 30 is needed to reach the 453 that a modern table gives for this list, so we read 30. With 80 the sum would be 503.",
+   "note": "The scan reads \"80\" for Eleuthera; 30 is needed to reach the 453 that a modern table gives for this list, so we read 30. With 80 the sum would be 503. This scan often misreads 3 as 8 (it prints \"28rd\" for \"23rd\"), which supports 30.",
    "source_ids": [
     "csp1731",
     "cob_article"
@@ -647,7 +647,7 @@
    "value": 65,
    "unit": "vessels",
    "scope": "Bermuda, whole colony",
-   "note": "15 to 100 tons, about 300 men; some 20 fewer than six years earlier, mostly lost to Spanish seizures.",
+   "note": "15 to 100 tons, about 300 men; Governor Pitt says this was some 20 fewer than six years earlier, mostly lost to Spanish seizures. But his predecessor reported only 63 vessels in 1723, so the two counts cannot both be complete.",
    "source_ids": [
     "csp1730"
    ],
@@ -769,7 +769,8 @@
     "csp1718"
    ],
    "verification": "read_in_source",
-   "evidence": "It was the practice of some of the Bermuda planters to repair with their slaves to these Islands every year, to make salt, and they did so without molestation from about 1678 to 1710, when they were attacked and driven away by the Spaniards"
+   "evidence": "It was the practice of some of the Bermuda planters to repair with their slaves to these Islands every year, to make salt, and they did so without molestation from about 1678 to 1710, when they were attacked and driven away by the Spaniards",
+   "note": "This is Lefroy's own account of 1879. He says he found no document on the first years."
   },
   {
    "commodity": "palmetto plait and cedar",
@@ -1067,8 +1068,8 @@
    "from": 1644,
    "to": 1655,
    "nature": "enslavement",
-   "text": "In 1655 the Company heard that a captain had taken 30 or 40 free Native people by trickery about eleven years before and that they had been made slaves for life.",
-   "recalled_part": "Their nation is not named. Captives from the Pequot war and other New England wars were also sold in Bermuda, and families on St David's Island claim that descent.",
+   "text": "About 1655 the Company heard that a captain had taken 30 or 40 free Native people by trickery about eleven years before and that they had been made slaves for life.",
+   "recalled_part": "Their nation is not named. Families on St David's Island claim descent from captives of the Pequot war and other New England wars. The one Pequot shipment meant for Bermuda that is well recorded, in 1637, was landed at Providence Island instead.",
    "source_ids": [
     "lefroy2"
    ],
@@ -1349,7 +1350,8 @@
     "martyr"
    ],
    "verification": "read_in_source",
-   "evidence": "explored foiu- hundred and six of these islands, and to have carried off forty thousand of their inhabitants of both sexes as slaves, to satisfy their unquenchable appetite for gold"
+   "evidence": "explored foiu- hundred and six of these islands, and to have carried off forty thousand of their inhabitants of both sexes as slaves, to satisfy their unquenchable appetite for gold",
+   "note": "Overlaps with the 15,000 islanders shown arriving in the Santo Domingo dossier. Do not add them."
   },
   {
    "commodity": "tobacco",
@@ -1455,7 +1457,8 @@
     "siebert"
    ],
    "verification": "read_in_source",
-   "evidence": "it seems safe to say that the Bahama Islands gained between 6,000 and 7,000 inhabitants of both races from June, 1783, to April, 1785"
+   "evidence": "it seems safe to say that the Bahama Islands gained between 6,000 and 7,000 inhabitants of both races from June, 1783, to April, 1785",
+   "note": "Includes the 3,200 or so from East Florida shown in the Florida dossier. Do not add them."
   },
   {
    "commodity": "cotton",
@@ -1465,13 +1468,15 @@
    "to": 1789,
    "value": 1500,
    "unit": "bags of 2 cwt a year (medium export)",
-   "text": "Middling yearly cotton export of the Bahamas. Edwards does not name the port; another writer saw cotton ships loading for London.",
-   "note": "The figure is written in words: \"fifteen hundred bags\".",
+   "text": "Middling yearly cotton export of the Bahamas. Edwards does not name the port; a visitor of 1802-03 saw ships laden with cotton for London.",
+   "note": "The figure is written in words: \"fifteen hundred bags\". 1,500 bags of 2 cwt is 3,000 cwt, the same cotton as the crop figures for 1786-87. Do not add them.",
    "source_ids": [
-    "edwards1"
+    "edwards1",
+    "siebert"
    ],
    "verification": "read_in_source",
-   "evidence": "the only article cultivated for ex- portation is cotton, of which the medium export is fifteen hundred bags of two cwt"
+   "evidence": "the only article cultivated for ex- portation is cotton, of which the medium export is fifteen hundred bags of two cwt",
+   "evidence_2": "with cotton for London, and tells us that during many years previous the exports of this commodity amounted to several hun- dred tons per annum"
   },
   {
    "commodity": "enslaved Africans",
@@ -1933,9 +1938,9 @@
  ],
  "disputes": [
   "Lucayan numbers in 1492 are guesses, usually 20,000 to 45,000. The raiders' claim to have taken 40,000 would mean almost everyone; it was their own boast, reported by Peter Martyr.",
-  "Bermuda, 1677: the Company told Whitehall there were about 8,000 people, but the count of January 1699 found 5,862. Either the Company rounded up or many left. The later figure is a count and is the safer one.",
+  "Bermuda, 1677: the Company told Whitehall there were about 8,000 people, but the count of January 1699 found 5,862. Either the Company rounded up or many left. The later figure is a count and is the safer one. The Company also reported about 120 births and 20 deaths a year, which would be impossibly few for 8,000 people.",
   "New Providence, 1671-1672: a modern table gives 1,097 people for New Providence and Eleuthera in 1671. Governor Wentworth wrote in August 1672 of \"above 500 souls\", 200 of them fighting men. He was pleading for arms and may have counted differently.",
-  "Bahamas, 1731: the printed list, as scanned, gives 80 Black adults on Eleuthera. That makes 503 Black people in all; the modern table has 453, which needs 30. We follow 453.",
+  "Bahamas, 1731: the printed list, as scanned, gives 80 Black adults on Eleuthera. That makes 503 Black people in all; the modern table has 453, which needs 30. We follow 453. The same scan often misreads 3 as 8, which supports 30.",
   "The Bahamas lists of 1731 (925 white, 453 Black) and 1734 (810 white, 491 enslaved, 77 free \"mulattoes\") both add up to exactly 1,378. The parts differ, so this looks like chance, but one may have been fitted to the other.",
   "Bermuda's 5,462 whites and 4,919 Black people are dated 1783 in one modern account; Edwards prints them from the governor's answers of about 1789. The count may be older than the report.",
   "Bahamas before the Loyalists: Edwards gives 2,052 whites and 2,241 Black people for 1773. Siebert cites a 1782 census of 4,002 with less than a quarter Black, which clashes with both 1773 and Craton's 1783 figures and is probably an error.",

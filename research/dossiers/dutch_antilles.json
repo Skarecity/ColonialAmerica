@@ -117,13 +117,13 @@
    "evidence": "9,445 2,469 1.095 3.714 846 12,864 20.988 ( 11.8%) ( 5.2%) ( 17.7%) ( 4.0%) ( 61.3%)"
   },
   {
-   "metric": "population",
+   "metric": "population by religion",
    "group": "european",
    "year": 1789,
    "value": 2469,
    "unit": "people",
    "scope": "Curaçao, whole island: Protestants",
-   "note": "1789 census, which Klooster calls the only reliable census of the eighteenth century. The table gives Protestants, Jews, free non-whites, free servants, slaves and total. This row is Protestants.",
+   "note": "1789 census, which Klooster calls the only reliable census of the eighteenth century. The table gives Protestants, Jews, free non-whites, free servants, slaves and total. This row is Protestants. Part of the 3,564 whites in the combined row; do not add.",
    "source_ids": [
     "klooster94"
    ],
@@ -131,13 +131,13 @@
    "evidence": "9,445 2,469 1.095 3.714 846 12,864 20.988 ( 11.8%) ( 5.2%) ( 17.7%) ( 4.0%) ( 61.3%)"
   },
   {
-   "metric": "population",
+   "metric": "population by religion",
    "group": "european",
    "year": 1789,
    "value": 1095,
    "unit": "people",
    "scope": "Curaçao, whole island: Jews",
-   "note": "1789 census, which Klooster calls the only reliable census of the eighteenth century. The table gives Protestants, Jews, free non-whites, free servants, slaves and total. This row is Jews, listed separately in the census.",
+   "note": "1789 census, which Klooster calls the only reliable census of the eighteenth century. The table gives Protestants, Jews, free non-whites, free servants, slaves and total. This row is Jews, listed separately in the census. Part of the 3,564 whites in the combined row; do not add.",
    "source_ids": [
     "klooster94"
    ],
@@ -207,7 +207,7 @@
    "value": 1089,
    "unit": "people landed in the period",
    "scope": "Curaçao only, 1658-1662",
-   "note": "Total for 1658-1662, placed at the last year. The periods differ in length, so compare yearly averages, not totals. The four periods add up to 102,627.",
+   "note": "Total for 1658-1662, placed at the last year. The periods differ in length, so compare yearly averages, not totals. The four periods add up to 102,627. Jordaan counts Curaçao only. The SlaveVoyages flows cover the same landings, so do not add the two.",
    "source_ids": [
     "jordaan"
    ],
@@ -221,7 +221,7 @@
    "value": 21563,
    "unit": "people landed in the period",
    "scope": "Curaçao only, 1662-1674",
-   "note": "Total for 1662-1674, placed at the last year. The periods differ in length, so compare yearly averages, not totals. The four periods add up to 102,627.",
+   "note": "Total for 1662-1674, placed at the last year. The periods differ in length, so compare yearly averages, not totals. The four periods add up to 102,627. Jordaan counts Curaçao only. The SlaveVoyages flows cover the same landings, so do not add the two.",
    "source_ids": [
     "jordaan"
    ],
@@ -235,7 +235,7 @@
    "value": 66450,
    "unit": "people landed in the period",
    "scope": "Curaçao only, 1674-1730",
-   "note": "Total for 1674-1730, placed at the last year. The periods differ in length, so compare yearly averages, not totals. The four periods add up to 102,627.",
+   "note": "Total for 1674-1730, placed at the last year. The periods differ in length, so compare yearly averages, not totals. The four periods add up to 102,627. Jordaan counts Curaçao only. The SlaveVoyages flows cover the same landings, so do not add the two.",
    "source_ids": [
     "jordaan"
    ],
@@ -249,7 +249,7 @@
    "value": 13525,
    "unit": "people landed in the period",
    "scope": "Curaçao only, 1730-1800",
-   "note": "Total for 1730-1800, placed at the last year. The periods differ in length, so compare yearly averages, not totals. The four periods add up to 102,627.",
+   "note": "Total for 1730-1800, placed at the last year. The periods differ in length, so compare yearly averages, not totals. The four periods add up to 102,627. Jordaan counts Curaçao only. The SlaveVoyages flows cover the same landings, so do not add the two.",
    "source_ids": [
     "jordaan"
    ],
@@ -713,6 +713,22 @@
    ],
    "verification": "read_in_source",
    "evidence": "1b/8.848.845]13.454.922/24.785.601"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1789,
+   "value": 3564,
+   "unit": "people",
+   "scope": "Curaçao, whole island: Protestants and Jews together",
+   "note": "Our sum of the two white groups in the 1789 census. It leaves out 846 free servants, whose colour the table does not give.",
+   "source_ids": [
+    "klooster94"
+   ],
+   "verification": "read_in_source",
+   "evidence": "9,445 2,469 1.095 3.714 846 12,864 20.988 ( 11.8%) ( 5.2%) ( 17.7%) ( 4.0%) ( 61.3%)",
+   "derived": true,
+   "formula": "2,469 + 1,095"
   }
  ],
  "economy": [
@@ -727,7 +743,7 @@
    "source_ids": [
     "jordaan"
    ],
-   "evidence": "Totaal werden meer dan 100.000 slaven op Curacao aangevoerd gedurende de zeventiende en achttiende eeuw (zie tabel 1.9). Het zwaartepunt lag in de tweede helft van de zeventiende eeuw",
+   "evidence": "Totaal werden meer dan 100.000 slaven op Curacao aangevoerd gedurende de zeventiende en achttiende eeuw (zie tabel 1.9). Het zwaartepunt lag in de tweede helft van de zeventiende eeuw; tussen 1662 en 1700 arriveerden iets bijna 69.000 Afrikanen (zie ook tabellen 1.7 en 1.8: tussen 1700 en 1730, de laatste drie decennia van het monopolie van de WIC, kwamen zo’n 19.000 slaven aan en na 1730 gedurende de vrijhandelsperiode nog eens zo’n 11.000 tot 12.000). Het overgrote deel hiervan werd na kortere of langere tijd weer verscheept naar de naburige koloniën",
    "verification": "read_in_source"
   },
   {
@@ -736,12 +752,12 @@
    "to": 1800,
    "rank": 2,
    "labour": "Small sailing vessels; Hering says free Black men commanded them, and by the 1740s about two-thirds of the crews were not white",
-   "destination": "Netherlands and North America",
+   "destination": "Netherlands",
    "text": "Curaçao's small craft went to the Caracas and La Guaira coast and brought back cacao, hides, sugar and tobacco. The trade was always dangerous because of the Spanish coastguards.",
    "source_ids": [
     "hering"
    ],
-   "evidence": "Dees handel, die, uit hoofde van de Spaanfche Kustbewaarders, altoos zeer gevaarlyk is, gefchiedmet een zoort van kleine vaartuigen , die zy Goulets noemen, en door vry- Negers beftuurd worden",
+   "evidence": "zyn de Kusten waar op de Inwooners van Curagao fterken koophandel dryven , in ca- cau, huiden , fuiker , tabak en andere A- merikaanfche produkten , welke, voor Euro- piaanfche en Oost - Indifche goederen , inge¬ ruild, en van daar verder naar Nederland ver¬ zonden worden. Dees handel, die, uit hoofde van de Spaanfche Kustbewaarders, altoos zeer gevaarlyk is, gefchiedmet een zoort van kleine vaartuigen , die zy Goulets noemen, en door vry- Negers beftuurd worden",
    "recalled_part": "The two-thirds figure is from Klooster (1994).",
    "verification": "read_in_source"
   },
@@ -775,7 +791,7 @@
    "commodity": "dyewood",
    "from": 1640,
    "to": 1665,
-   "labour": "Native people of Curaçao cut and hauled it, with horses",
+   "labour": "Native people of Curaçao hauled it with horses",
    "destination": "Netherlands",
    "text": "In the 1650s Native workers complained that the horses could not stand the constant hauling of dyewood from rough, wooded ground, and that they themselves were not used to so much work.",
    "source_ids": [
@@ -790,7 +806,7 @@
    "to": 1665,
    "labour": "Native people of Aruba rounded up the herds",
    "destination": "New Netherland and Caribbean islands",
-   "text": "Aruba and its neighbours were used as horse ranges. In one general hunt Native people on Aruba rounded up 600 mares and about 300 horses.",
+   "text": "The Company used Aruba as a horse range. In one general hunt Native people there rounded up 600 mares and about 300 horses.",
    "source_ids": [
     "curpapers"
    ],
@@ -819,7 +835,7 @@
    "rank": 2,
    "labour": "Grown largely by enslaved people in Virginia, Maryland and South Carolina",
    "destination": "Netherlands",
-   "text": "During the American war, tobacco and indigo came to St Eustatius from the rebelling colonies: some 12,000 hogsheads of tobacco and 1,500,000 ounces of indigo in 1779.",
+   "text": "During the American war, tobacco and indigo came to St Eustatius from the rebelling colonies: some 12,000 hogsheads of tobacco and 1,500,000 ounces of indigo in 1779, by one English observer's estimate.",
    "source_ids": [
     "jameson"
    ],
@@ -831,11 +847,12 @@
    "from": 1774,
    "to": 1780,
    "destination": "North American rebels",
-   "text": "Powder that cost 40 to 42 florins a hundredweight in Holland sold for 240 florins at St Eustatius. The Dutch export ban was widely evaded.",
+   "text": "Powder that cost 40 to 42 florins a hundredweight in Holland sold for 240 florins at St Eustatius. ",
    "source_ids": [
     "jameson"
    ],
    "evidence": "cost in Holland but forty or forty-two florins a hundredweight, brought 240 florins a hundredweight at the island",
+   "recalled_part": "A Dutch ban on exporting war stores, issued in 1775, was widely evaded.",
    "verification": "read_in_source"
   },
   {
@@ -856,7 +873,7 @@
   {
    "aspect": "towns",
    "period": "1775",
-   "text": "Janet Schaw found the town of St Eustatius to be one street a mile long, very narrow, and lined with goods laid out in front of the shops.",
+   "text": "Janet Schaw found the town of St Eustatius to be one street a mile long, 'very narrow and most disagreeable'.",
    "source_ids": [
     "schaw"
    ],
@@ -870,7 +887,7 @@
    "source_ids": [
     "hering"
    ],
-   "evidence": "diepingen hoog , naar het vermogen van den Eigenaar ; beneden heeft men de Pakhuizen , of Magazynen, die zeer gemakkelyk en geryflyk zyn; rondom de eerlle verdieping, loopt eene Gaandery",
+   "evidence": "meest van Steen opgemetzeld; een of twee ver-'” ^ ' diepingen hoog , naar het vermogen van den Eigenaar ; beneden heeft men de Pakhuizen , of Magazynen, die zeer gemakkelyk en geryflyk zyn; rondom de eerlle verdieping, loopt eene Gaandery",
    "verification": "read_in_source"
   },
   {
@@ -928,11 +945,12 @@
   {
    "aspect": "religion",
    "period": "1677-1740",
-   "text": "Spanish priests baptised people in transit, Curaçao's Native people, enslaved people and free people of colour. The Dutch showed little interest in converting them, so most Black people on a Protestant-ruled island became Catholic.",
+   "text": "Spanish priests baptised people in transit, Curaçao's Native people, enslaved people and free people of colour. The Dutch showed little interest in converting them, so their faith, not the Dutch one, spread among Black islanders.",
    "source_ids": [
     "jordaan"
    ],
    "evidence": "Anders dan de Nederlanders, die weinig geïnteresseerd waren in de kerstening en religieuze opvoeding van de slaven, hechtten de Spanjaarden wel belang hieraan. De Spaanse priesters bekeerden en doopten niet alleen de voor doorvoer bestemde Afrikanen, maar ook de Curagaose indianen, slaven en vrije zwarten en gekleurden",
+   "recalled_part": "Jordaan says on the same page that Curaçao's Black and mixed population was largely Catholic, at least in name.",
    "verification": "read_in_source"
   },
   {
@@ -958,8 +976,8 @@
   },
   {
    "aspect": "family",
-   "period": "1719",
-   "text": "Women headed most free Black and mixed households on the 1719 tax list: nine of eleven 'mulatto' households and twenty-three of thirty-seven 'free black' ones, in the list's own categories.",
+   "period": "from 1719",
+   "text": "Single women headed most free Black and mixed households on the tax lists that began in 1719: nine of eleven 'mulatto' households and twenty-three of thirty-seven 'free black' ones, in the list's own categories.",
    "source_ids": [
     "klooster94"
    ],
@@ -1039,11 +1057,11 @@
    "from": 1641,
    "to": 1643,
    "nature": "alliance",
-   "text": "Native people on Aruba sided with the Dutch against raids from the Spanish mainland. Officials credited their 'great service'.",
+   "text": "Native people on Aruba raided the mainland with the Dutch, and Dutch officials credited their 'great service'. People from the mainland had struck back early in 1641, killing their cattle.",
    "source_ids": [
     "curpapers"
    ],
-   "evidence": "Concerning the Indians of the island of Aruba, who have given us great service",
+   "evidence": "Concerning the Indians of the island of Aruba, who have given us great service and of whom more is to be expected if anymore raids are carried out on the mainland where they are well versed according to experience, we find it advisable to ask them whether they still desire to come here with their cattle to live on the island as they requested previously; because it is to be feared that those of the mainland might try to avenge their recent losses on their few cattle, as they did before in the beginning of 1641, killing and destroying all the domestic animals",
    "verification": "read_in_source"
   },
   {
@@ -1118,11 +1136,12 @@
    "from": 1750,
    "to": 1750,
    "nature": "resistance",
-   "text": "Enslaved people at the Company's Hato plantation rose in July 1750. Free Black and mixed-race militias did most of the work of putting the revolt down. The government executed thirty-four people and exiled thirteen, by Klooster's count.",
+   "text": "Enslaved people at the Company's Hato plantation rose in 1750. Free Black and mixed-race militias did most of the work of putting the revolt down. The government executed thirty-four people and exiled thirteen, by Klooster's count.",
    "source_ids": [
     "klooster94"
    ],
-   "evidence": "The revolt was put down - mainly by the free black and mulatto militias - and thirty- four rebels were executed and thirteen exiled",
+   "evidence": "Company slaves of the Hato plantation rose in revolt against an unpopular overseer and killed an unknown number of people, probably five to ten. The revolt was put down - mainly by the free black and mulatto militias - and thirty- four rebels were executed and thirteen exiled",
+   "recalled_part": "The revolt broke out on 5 July. People from several estates took part, not only from Hato.",
    "verification": "read_in_source"
   },
   {
@@ -1138,7 +1157,7 @@
    "source_ids": [
     "jordaan"
    ],
-   "evidence": "een werkweigering van slaven die uitgroeide tot de grote slavenopstand onder leiding van Tula. Het nieuws over de afschaffing van de slavernij in de Franse koloniën een jaar eerder, gekoppeld aan het bericht dat Frankrijk het moederland was binnengevallen had de verwachting gewekt dat ook in Curagao vrijheid binnen bereik was",
+   "evidence": "Nog geen twee weken later begon op de plantage Knip in het oostelijk deel van het eiland een werkweigering van slaven die uitgroeide tot de grote slavenopstand onder leiding van Tula. Het nieuws over de afschaffing van de slavernij in de Franse koloniën een jaar eerder, gekoppeld aan het bericht dat Frankrijk het moederland was binnengevallen had de verwachting gewekt dat ook in Curagao vrijheid binnen bereik was",
    "verification": "read_in_source"
   },
   {
@@ -1184,7 +1203,7 @@
    "source_ids": [
     "jordaan"
    ],
-   "evidence": "terwijl het aantal jaarlijks naar Curagao uitgerede vaartuigen steeg van zeventien naar zevenentwintig",
+   "evidence": "De export van New York naar Curagao steeg van zo’n vijfhonderd ton in het decennium 1715-1725 naar bijna duizend ton in de jaren 1763- 1764, terwijl het aantal jaarlijks naar Curagao uitgerede vaartuigen steeg van zeventien naar zevenentwintig",
    "verification": "read_in_source"
   },
   {
@@ -1217,7 +1236,7 @@
    "source_ids": [
     "jameson"
    ],
-   "evidence": "Our Flag flys current every day in the road. The Merchants here are always complaining of Government untill they would give as much Protection and Indul- gence here to us as the French and Spaniards do",
+   "evidence": "Our Flag flys current every day in the road. The Merchants here are always complaining of Government untill they would give as much Protection and Indul- gence here to us as the French and Spaniards do. . . . The Gov- ernour is daily expressing the greatest desire and Intention to pro- tect a trade",
    "verification": "read_in_source"
   },
   {
@@ -1232,7 +1251,7 @@
    "source_ids": [
     "jameson"
    ],
-   "evidence": "They assembled the next day, to the number of 101. Forthwith they were confined in the weigh-house and strictly guarded. They were stripped, and the linings of their clothes ripped up in search of money. Eight thousand pounds sterling were obtained",
+   "evidence": "they were given but a day's notice for their de- parture, and were told that they were to go without their wives and children. They assembled the next day, to the number of 101. Forthwith they were confined in the weigh-house and strictly guarded. They were stripped, and the linings of their clothes ripped up in search of money. Eight thousand pounds sterling were obtained",
    "verification": "read_in_source"
   }
  ],
@@ -1275,7 +1294,7 @@
    "source_ids": [
     "jordaan"
    ],
-   "evidence": "In 1730 kwam een einde aan het monopolie van de Compagnie op de slavenhandel, waarna deze organisatie nog tenminste zes armazoenen (slaventransporten) op Curagao aanbracht",
+   "evidence": "Na 1716 liep het aantal slaventransporten echter snel terug. In 1730 kwam een einde aan het monopolie van de Compagnie op de slavenhandel, waarna deze organisatie nog tenminste zes armazoenen (slaventransporten) op Curagao aanbracht",
    "verification": "read_in_source"
   },
   {
@@ -1292,11 +1311,12 @@
   {
    "from": 1775,
    "to": 1781,
-   "text": "Under British pressure the States General banned the export of war stores in 1775. The admiralties that should have enforced the ban 'were not too vigilant'.",
+   "text": "On 20 March 1775, at the British envoy's request, the States General banned the export of war stores to the British colonies in America.",
    "source_ids": [
     "jameson"
    ],
-   "evidence": "The States General and the Council of State had issued it, but the \"admiralties,\" who should have executed it, were not too vigilant",
+   "evidence": "as early as March 20, 1775, the States General of the United Netherlands, at Yorke's instance, had issued a proclamation, 1 following upon the British Orders in Council of the preceding October, 2 forbidding the exporta- tion of warlike stores or ammunition to the British colonies in America",
+   "recalled_part": "Jameson adds that the admiralties, who should have enforced it, 'were not too vigilant'.",
    "verification": "read_in_source"
   }
  ],
@@ -1404,7 +1424,7 @@
     "jordaan"
    ],
    "evidence": "Tussen 1663 en 1667 werden circa 3.600 slaven geleverd aan de Spaanse koloniën op de vaste kust",
-   "note": "The one part of the re-export for which this dossier has a figure. The full number sent on to Spanish America is not known.",
+   "note": "The one part of the re-export for which this dossier has a figure. The full number sent on to Spanish America is not known. Overlaps the 4,937 people carried from Curaçao to Portobelo in 1663-74 in the Panama and Cartagena dossier. Do not add them.",
    "verification": "read_in_source"
   },
   {
@@ -1461,7 +1481,7 @@
    "to": 1779,
    "value": 12000,
    "unit": "hogsheads (about)",
-   "text": "Some 12,000 hogsheads of tobacco came to St Eustatius from North America in 1779.",
+   "text": "An English observer declared that some 12,000 hogsheads of tobacco came to St Eustatius from North America in 1779. This is a wartime estimate, not a customs figure (see disputes).",
    "source_ids": [
     "jameson"
    ],
@@ -1493,7 +1513,7 @@
    "source_ids": [
     "jordaan"
    ],
-   "evidence": "Kort na de inname van Curagao door een expeditie onder leiding van Johannes van Walbeeck en Pierre le Grand, werd op een landtong aan de oostzijde van de Sint Annabaai",
+   "evidence": "Kort na de inname van Curagao door een expeditie onder leiding van Johannes van Walbeeck en Pierre le Grand, werd op een landtong aan de oostzijde van de Sint Annabaai, die de Punt (Punda) werd genoemd, een begin gemaakt met de bouw van een versterking die 19 de naam fort Amsterdam kreeg",
    "verification": "read_in_source"
   },
   {
@@ -1513,7 +1533,7 @@
    "source_ids": [
     "jordaan"
    ],
-   "evidence": "In 1659 arriveerden twaalf joodse families, totaal 70 personen, onder leiding van Jeosuah Henriquez vanuit de Republiek op Curagao",
+   "evidence": "In 1659 arriveerden twaalf joodse families, totaal 70 personen, onder leiding van Jeosuah Henriquez vanuit de Republiek op Curagao. De bewindhebbers verzochten de directeur Matthias Beck om hen gronden ter beschikking te stellen en met slaven en paarden te assisteren",
    "verification": "read_in_source"
   },
   {
@@ -1543,17 +1563,17 @@
    "source_ids": [
     "jordaan"
    ],
-   "evidence": "Cassard vertrok uiteindelijk nadat een afkoopsom van 115.000 peso overeengekomen was, te voldoen in geld, goederen en slaven",
+   "evidence": "nadat de Fransen de stad nog enkele dagen hadden gebombardeerd volgde de onvermijdelijke capitulatie. Cassard vertrok uiteindelijk nadat een afkoopsom van 115.000 peso overeengekomen was, te voldoen in geld, goederen en slaven",
    "verification": "read_in_source"
   },
   {
    "year": 1750,
    "title": "Revolt at Hato",
-   "text": "Enslaved people rose at the Company's Hato plantation. The government executed dozens of them.",
+   "text": "Enslaved people rose at the Company's Hato plantation against an unpopular overseer and killed perhaps five to ten people. Thirty-four rebels were executed and thirteen exiled.",
    "source_ids": [
     "klooster94"
    ],
-   "evidence": "Company slaves of the Hato plantation rose in revolt against an unpopular overseer and killed an unknown number of people, probably five to ten",
+   "evidence": "Company slaves of the Hato plantation rose in revolt against an unpopular overseer and killed an unknown number of people, probably five to ten. The revolt was put down - mainly by the free black and mulatto militias - and thirty- four rebels were executed and thirteen exiled",
    "verification": "read_in_source"
   },
   {
@@ -1563,27 +1583,28 @@
    "source_ids": [
     "jameson"
    ],
-   "evidence": "saluted Fort Orange with eleven guns ; and the salute was returned",
+   "evidence": "On the sixteenth of November, 1776, a vessel of the infant Continental navy, the Andrew Doria, Captain Isaiah Robinson, flying the flag of thirteen stripes, dropped anchor in the road of St. Eustatius and saluted Fort Orange with eleven guns ; and the salute was returned",
    "verification": "read_in_source"
   },
   {
    "year": 1781,
    "title": "Rodney captures St Eustatius",
-   "text": "A British force of fifteen ships of the line and 3,000 troops took the island in February 1781. The garrison had only fifty or sixty men.",
+   "text": "A British force of fifteen ships of the line and 3,000 troops took the island.",
    "source_ids": [
     "jameson"
    ],
    "evidence": "fifteen ships of the line and several frigates, accompanied by 3,000 land troops",
+   "recalled_part": "Rodney appeared off the island on 3 February 1781. Jameson puts the Dutch garrison at fifty or sixty men.",
    "verification": "read_in_source"
   },
   {
    "year": 1781,
    "title": "The French retake the island",
-   "text": "Late in 1781 the Marquis de Bouillé landed 1,400 men and overcame the British garrison of 628.",
+   "text": "At the end of 1781 the Marquis de Bouillé landed 1,400 men and overcame the British garrison of 628.",
    "source_ids": [
     "jameson"
    ],
-   "evidence": "The marquis landed 1,400 men at an un- guarded point of the coast, and easily overcame the small force of 628",
+   "evidence": "the end of the year St. Eustatius itself, which he supposed that Vaughan had made impregnable, was taken by the French. The recapture was planned by the principal French merchant of the place, in conjunction with the Marquis de Bouille, the energetic governor of Martinique. The marquis landed 1,400 men at an un- guarded point of the coast, and easily overcame the small force of 628",
    "recalled_part": "The island was later returned to the Dutch.",
    "verification": "read_in_source"
   },
@@ -1600,12 +1621,12 @@
   {
    "year": 1795,
    "title": "Tula leads a revolt",
-   "text": "On 19 September 1795 the last troops came back to Willemstad with Tula as their prisoner. The revolt had lasted about a month.",
+   "text": "On 19 September 1795 the last troops came back to Willemstad with Tula as their prisoner.",
    "source_ids": [
     "jordaan"
    ],
    "evidence": "Op 19 september, ’s morgens om 9 uur, keerden de laatste troepen in triomf terug, de gevangen genomen leider Tula met zich meevoerend",
-   "recalled_part": "The rising began on 17 August 1795.",
+   "recalled_part": "The rising began on 17 August 1795, so it had lasted about a month.",
    "verification": "read_in_source"
   },
   {
@@ -1621,31 +1642,43 @@
   },
   {
    "year": 1800,
-   "title": "War and British occupation",
-   "text": "Troops from Guadeloupe, most of them Black, arrived in July 1800, and many enslaved Curaçaoans joined them. The Dutch governor turned to the British, who occupied the island.",
+   "title": "Enslaved Curaçaoans join a force from Guadeloupe",
+   "text": "In 1800 a large part of Curaçao's enslaved people joined an invading force from French Guadeloupe, most of whose soldiers were Black.",
    "source_ids": [
     "jordaan"
    ],
-   "evidence": "Op 23 juli 1800 verschenen enkele Franse schepen voor de haven van Curagao met zo’n duizend man voornamelijk zwarte troepen uit Guadeloupe",
-   "recalled_part": "That many enslaved people joined is stated elsewhere in Jordaan. The British occupation is given here from general knowledge.",
+   "evidence": "in 1800 een groot deel van de Curagaose slaven zich aansloot bij een voornamelijk uit zwarte troepen bestaande expeditionaire macht van Guadeloupe",
+   "recalled_part": "About a thousand men had arrived in July 1800.",
+   "verification": "read_in_source"
+  },
+  {
+   "year": 1800,
+   "title": "Curaçao comes under British rule",
+   "text": "Two American warships arrived and the French left in a hurry. Curaçao came under British rule and stayed so until 1803.",
+   "source_ids": [
+    "jordaan"
+   ],
+   "evidence": "Kort daarop arriveerden twee Amerikaanse oorlogsschepen, waarna de Fransen overhaast het eiland verlieten. Curacao kwam onder Brits bestuur en bleef dat tot 1803",
    "verification": "read_in_source"
   }
  ],
  "primary_quotes": [
   {
-   "text": "Wij zijn al te zeer mishandeld, wij zoeken niemand kwaad te doen, maar zoeken onze vrijheid",
-   "translation": "We have been treated far too badly. We do not want to harm anyone, but we seek our freedom.",
+   "text": "Wij zijn al te zeer mishandeld, wij zoeken niemand kwaad te doen, maar zoeken onze vrijheid, de fransche negers hebben hunnen vrijheid bekoomen, Holland is ingenomen door de franschen, vervolgens moeten wij ook hier vrij zijn.",
+   "evidence": "Wij zijn al te zeer mishandeld, wij zoeken niemand kwaad te doen, maar zoeken onze vrijheid, de [page break] fransche negers hebben hunnen vrijheid bekoomen, Holland is ingenomen door de franschen, vervolgens moeten wij ook hier vrij zijn.",
+   "translation": "We have been treated far too badly. We do not seek to harm anyone, but we seek our freedom. The French Blacks have been given their freedom, Holland has been taken by the French, and so we too must be free here.",
    "author": "Tula, as reported by Father Jacobus Schinck",
    "work": "Schinck's report on his talks with the rebels, quoted in Jordaan, Slavernij en vrijheid op Curaçao",
    "year": 1795,
-   "context": "Tula's answer to the priest the government sent to negotiate. We have his words only through the priest.",
+   "context": "Tula's answer to the priest the government sent to negotiate. We have his words only through the priest. The sentence runs across a page break with footnotes in the source.",
    "source_ids": [
     "jordaan"
    ],
    "verification": "read_in_source"
   },
   {
-   "text": "Heer Pater koomen alle menschen niet voort uit een vader Adam en Eva? Heb ik kwalijk gedaan dat ik 22 van mijne medebroeders verlost hebbe uit de boeijens, waar in zij onregt- vaardig geworpen waren?",
+   "text": "Heer Pater koomen alle menschen niet voort uit een vader Adam en Eva? Heb ik kwalijk gedaan dat ik 22 van mijne medebroeders verlost hebbe uit de boeijens, waar in zij onregtvaardig geworpen waren?",
+   "evidence": "Heer Pater koomen alle menschen niet voort uit een vader Adam en Eva? Heb ik kwalijk gedaan dat ik 22 van mijne medebroeders verlost hebbe uit de boeijens, waar in zij onregt- vaardig geworpen waren?",
    "translation": "Father, do not all people come from one father, Adam, and Eve? Did I do wrong in freeing 22 of my brothers from the chains into which they had been unjustly thrown?",
    "author": "Tula, as reported by Father Jacobus Schinck",
    "work": "Schinck's report of 7 September 1795, printed in Paula (ed.), 1795: De slavenopstand op Curaçao",
@@ -1657,11 +1690,12 @@
    "verification": "read_in_source"
   },
   {
-   "text": "24500 negroes in seven years, wkich the Spaniards have contracted to reccive from the Dutch at Curacao, on which cursed little barren island they have now 1,500 or 2,000",
+   "text": "24500 negroes in seven years, which the Spaniards have contracted to receive from the Dutch at Curacao, on which cursed little barren island they have now 1,500 or 2,000",
+   "evidence": "24500 negroes in seven years, wkich the Spaniards have contracted to reccive from the Dutch at Curacao, on which cursed little barren island they have now 1,500 or 2,000",
    "author": "Thomas Lynch",
    "work": "Letter to Lord Arlington, 25 May 1664, printed in Hamelberg, Documenten",
    "year": 1664,
-   "context": "An English officer in Jamaica explains to London how Curaçao had captured the supply of captives to Spanish America. Spelling as in the scan: 'wkich' is 'which' and 'reccive' is 'receive'.",
+   "context": "An English officer in Jamaica explains to London how Curaçao had captured the supply of captives to Spanish America. Two scanning errors ('wkich', 'reccive') are corrected in the displayed text.",
    "source_ids": [
     "hamelberg_docs"
    ],
@@ -1679,7 +1713,8 @@
    "verification": "read_in_source"
   },
   {
-   "text": "It had risen, like another Tyre, upon the waves, to communicate to all countries and climates the con- veniences and the necessaries of life.",
+   "text": "It had risen, like another Tyre, upon the waves, to communicate to all countries and climates the conveniences and the necessaries of life.",
+   "evidence": "It had risen, like another Tyre, upon the waves, to communicate to all countries and climates the con- veniences and the necessaries of life.",
    "author": "Edmund Burke",
    "work": "Speech in the House of Commons, 1781, quoted in Jameson",
    "year": 1781,
@@ -1690,11 +1725,12 @@
    "verification": "read_in_source"
   },
   {
-   "text": "This rock, of only six miles in length and three in breadth, has done Eng- land more harm than all the arms of her most potent enemies, and alone supported the infamous American rebellion.",
+   "text": "This rock ... of only six miles in length and three in breadth, has done England more harm than all the arms of her most potent enemies, and alone supported the infamous American rebellion.",
+   "evidence": "\"This rock,\" he afterward declared, \" of only six miles in length and three in breadth, has done Eng- land more harm than all the arms of her most potent enemies, and alone supported the infamous American rebellion.\"",
    "author": "Admiral George Rodney",
-   "work": "Letter of 1781, quoted in Jameson",
+   "work": "Letter to Lady Rodney, quoted in Jameson",
    "year": 1781,
-   "context": "Rodney justifies seizing everything on St Eustatius. Jameson interrupts the sentence with 'he afterward declared' after 'This rock'. The year is inferred from the context.",
+   "context": "Rodney justifies seizing everything on St Eustatius. The dots mark where Jameson breaks in with 'he afterward declared'. The year is inferred from the context.",
    "source_ids": [
     "jameson"
    ],
@@ -1802,7 +1838,7 @@
   }
  ],
  "disputes": [
-  "How many captives came. SlaveVoyages estimates 150,074 people landed in the whole Dutch Caribbean. Jordaan counts 102,627 for Curaçao alone. The two cover different areas, and the first is a statistical estimate. Do not subtract one from the other to get St Eustatius.",
+  "How many captives came. SlaveVoyages estimates 150,074 people landed in the whole Dutch Caribbean. Jordaan counts 102,627 for Curaçao alone. The two cover different areas, and the first is a statistical estimate. Do not subtract one from the other to get St Eustatius. For the first Company's years alone, Jordaan's text gives Postma's total of 24,555, while Jordaan's own table adds up to 22,652.",
   "Curaçao's enslaved population before 1789. Jordaan's dissertation gives 8,000 to 13,000 privately owned people for the first decades of the 1700s in one place, and 7,000 to 12,000 enslaved people for the century in another. He warns that the head-tax lists behind such figures are unreliable.",
   "St Eustatius around 1779-1780. Tax lists give 2,098 people in 1768 and 3,056 in 1779, but about a third may have gone unreported. The 1790 count is 7,830. The often repeated figure of 20,000 to 25,000 has no support in the documents, according to Hartog.",
   "St Eustatius in 1742. Hartog's table has 860 whites and 1,586 enslaved people. Knappert prints the same total for 1742 but 883 and 1,377 for the start of 1743, so the lists were not consistent from year to year.",
@@ -1811,7 +1847,8 @@
   "Where Knip was. Jordaan's text places the plantation in the east of Curaçao. It is usually placed in the west (recalled); this looks like a slip.",
   "The 'first salute' to the American flag. Jameson points out that an American vessel had already been saluted at Danish St Croix in October 1776, before the Andrew Doria reached St Eustatius.",
   "The hurricane of October 1780. A report that it killed four to five thousand people on St Eustatius is hard to square with a population of a few thousand, and should not be charted.",
-  "The last slave ship to Curaçao. Hartog says 1778. Jordaan lists a ship with 98 captives in 1792."
+  "The last slave ship to Curaçao. Hartog says 1778. Jordaan lists a ship with 98 captives in 1792.",
+  "Tobacco through St Eustatius in 1779. An English observer quoted by Jameson says 12,000 hogsheads came in from North America. The official list in Menkman has only 3,668,485 lb going out, 1,200,610 lb of it to the Netherlands. At roughly 1,000 lb a hogshead the first figure is about three times the second. The list may miss smuggled goods, or the observer may have exaggerated."
  ],
  "gaps": [
   "Curaçao's total population between 1665 and 1789. No reliable census survives. The tax lists of 1702-1719 in the West India Company archive (Nationaal Archief, 1.05.01.02) would give households, not people.",
@@ -1821,6 +1858,6 @@
   "St Eustatius's arms trade. The official lists do not show it, so the shipping figures understate the real traffic.",
   "Who the free people of colour on St Eustatius were. Counts before 1790 leave them out or mark them unknown.",
   "Birth and death rates for either island. Only the Company's own enslaved workforce has yearly deaths, in Jordaan's table 1.2.",
-  "Several figures come from machine-read scans of Dutch tables. Totals were checked by addition where the table allowed it. One figure, tobacco to the Netherlands in 1779, did not add up and was left out."
+  "Several figures come from machine-read scans of Dutch tables. Totals were checked by addition where the table allowed it. The total for tobacco sent out in 1779 scans as 13.668.485, but its rows add up to 3,668,485 lb, so the leading 1 is a scanning error."
  ]
 }

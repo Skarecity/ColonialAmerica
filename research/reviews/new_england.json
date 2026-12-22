@@ -1,0 +1,212 @@
+[
+ {
+  "dossier": "connecticut",
+  "item": "flows[7] exports to Africa, 1770, £7,814",
+  "problem": "The figure is in Van Dusen's garbled dissertation scan, but it does not fit. Historical Statistics gives Connecticut £2,567 for southern Europe and Africa together in 1769 (Rhode Island £9,255) and only 180 tons cleared there in 1770. Not found in Macpherson or in Weeden vol. 2. It probably belongs to another colony or to all New England.",
+  "action": "Deleted the flow. Added a dispute that explains the figure."
+ },
+ {
+  "dossier": "connecticut",
+  "item": "flows[1] New Haven trade, £3,000",
+  "problem": "Part of the £55,000 in flows[0], so the same trade was counted twice.",
+  "action": "Deleted the flow. Its figure and evidence moved into flows[0]."
+ },
+ {
+  "dossier": "connecticut",
+  "item": "observations[22], [23] 1790 enslaved and free",
+  "problem": "Steiner's 2,759 and 2,801 disagree with the federal census table, whose columns add up to 694,280 and 59,150. That table gives 2,764 and 2,808 and is what table_us_population uses.",
+  "action": "Fixed. Values, notes, evidence and source changed to Rossiter. disputes[5] rewritten. 'Free' now described as all other free persons, which includes some Native people."
+ },
+ {
+  "dossier": "connecticut",
+  "item": "observations[8], [12], [14], [17], [18], [26]-[29]",
+  "problem": "Governors' guesses shared the metric 'population' with the Historical Statistics series. A chart would have dropped from about 75,500 to 38,000 in 1730, and shown 1,000 Black people in 1749 against about 3,000.",
+  "action": "Fixed. Renamed to population_contemporary_estimate."
+ },
+ {
+  "dossier": "connecticut",
+  "item": "observations[15], [16], [19]-[23], [30]",
+  "problem": "Census counts shared the metric 'population' with the estimate series.",
+  "action": "Fixed. Renamed to population_census. 1756 stays a range: low is the town returns, high is the governor's figure."
+ },
+ {
+  "dossier": "connecticut",
+  "item": "observations[13], [21]",
+  "problem": "Group 'mixed' was used for African and Native people counted together. In this project 'mixed' means mixed descent.",
+  "action": "Fixed. Group changed to 'other'; the notes already explain it."
+ },
+ {
+  "dossier": "connecticut",
+  "item": "relations[6] sale of prisoners to Barbados",
+  "problem": "Dated 'about 1670'. In the printed records the order falls between October 1666 and the Court of Election of 9 May 1667. It concerned two named debts for theft, not a general rule.",
+  "action": "Fixed. Dated 1666, 'to' changed from 1670 to 1666, and the text now says what the order did."
+ },
+ {
+  "dossier": "connecticut",
+  "item": "relations[7] Mashantucket",
+  "problem": "'From' was 1666, but De Forest, the cited source, puts the move in 1667.",
+  "action": "Fixed. Set to 1667; the other common date is noted in recalled_part."
+ },
+ {
+  "dossier": "connecticut",
+  "item": "primary_quotes[4] Browne estate petition",
+  "problem": "Attributed to nine people, but the source's footnote names eight.",
+  "action": "Context now states the mismatch."
+ },
+ {
+  "dossier": "massachusetts",
+  "item": "flows[7] 200 enslaved Africans, 1698-1707",
+  "problem": "A total for nine and a half years could be read as a yearly rate. Dudley also says 200 'of the above said Number', that is, of the 550 then present, so it is a floor.",
+  "action": "Fixed. Unit, text and formula rewritten (about 21 a year)."
+ },
+ {
+  "dossier": "massachusetts",
+  "item": "flows[6] 21,200 migrants",
+  "problem": "Johnson's figure is for all New England but was mapped to Massachusetts. The brief asks for the region id in such cases.",
+  "action": "Fixed. to_place changed to british_north_america; the text explains why."
+ },
+ {
+  "dossier": "massachusetts",
+  "item": "observations[23], [27], [28]",
+  "problem": "Dudley's 550, Gookin's 1,100 and Belcher's 3,000 shared the metric 'population' with the Historical Statistics series.",
+  "action": "Fixed. Renamed to population_contemporary_estimate."
+ },
+ {
+  "dossier": "new_hampshire",
+  "item": "observations[29] 1786 census",
+  "problem": "The note called the fall from 656 to 46 enslaved people 'the clearest measure of slavery's collapse'. Historical Statistics warns that many towns did not separate white, Black and other people in 1786, and the 1790 census counted 158 enslaved people.",
+  "action": "Fixed. Note rewritten, with evidence from both sources."
+ },
+ {
+  "dossier": "new_hampshire",
+  "item": "observations[50] maize imports",
+  "problem": "The note said nearly half as much again was smuggled in. Belknap's remark is about corn smuggled OUT of the state during the war.",
+  "action": "Fixed. Sentence deleted."
+ },
+ {
+  "dossier": "new_hampshire",
+  "item": "flows[6] coasting trade, 5,000 pounds",
+  "problem": "The text compared this with £1,000 sterling as 'five times the value', but the source does not say whether the 5,000 is sterling or paper money.",
+  "action": "Fixed. Comparison removed and unit marked 'currency not stated'. gaps[1] softened to match."
+ },
+ {
+  "dossier": "new_hampshire",
+  "item": "observations, metric 'population (census)'",
+  "problem": "Metric name differed from the other dossiers.",
+  "action": "Fixed. Renamed to population_census; Portsmouth's 1775 figure renamed to town_population."
+ },
+ {
+  "dossier": "new_hampshire",
+  "item": "events[0] first settlement, 1623",
+  "problem": "Repeats Belknap's mistake as fact. Standard scholarship has Thomson come under a patent of 1622 in Thomson's own name, and dates the Laconia Company from 1629.",
+  "action": "Fixed. The claim is now attributed to Belknap and the correction is in recalled_part. The correction is recalled, not read in a source."
+ },
+ {
+  "dossier": "new_hampshire",
+  "item": "relations[11] tax law of 1728",
+  "problem": "Text said 'an enslaved man' at twenty pounds. The vote covers all 'Negroe Indian and Mulatto Slaves', whatever their sex.",
+  "action": "Fixed."
+ },
+ {
+  "dossier": "new_hampshire",
+  "item": "events[9] Mason claim sold",
+  "problem": "The source says fifteen hundred pounds 'currency', not sterling.",
+  "action": "Fixed. Currency stated."
+ },
+ {
+  "dossier": "rhode_island",
+  "item": "economy[5] spermaceti agreement",
+  "problem": "Dated April 1761. The paper was signed on 5 November 1761 and ran seventeen months to 5 April 1763.",
+  "action": "Fixed. Date changed and the signing clause added as evidence."
+ },
+ {
+  "dossier": "rhode_island",
+  "item": "observations[46] rum price of captives",
+  "problem": "Dated 1762 and placed on the Gold Coast. The report is headed Newport, 5 September 1763, and says only 'the Coast of Africa'. The lower figure is 'upwards of 200'.",
+  "action": "Fixed. Year, scope and note changed."
+ },
+ {
+  "dossier": "rhode_island",
+  "item": "disputes[3] rum to Africa",
+  "problem": "Said 9,000 hogsheads went 'in one season' in 1762-63. The report is of September 1763 and covers ships 'sent, and about sending'.",
+  "action": "Fixed."
+ },
+ {
+  "dossier": "rhode_island",
+  "item": "relations[0], events[0] Providence deed",
+  "problem": "'March 1637' misleads. The deed is dated 24 March in the plantation's second year, which is 1638 by modern reckoning and fits 'two yeares since sold'.",
+  "action": "Fixed. Both calendars given."
+ },
+ {
+  "dossier": "rhode_island",
+  "item": "observations[49] 106,544 people carried",
+  "problem": "Search snippet only. It is a cumulative total for 1709-1807 placed at 1807, and most of these people were landed elsewhere.",
+  "action": "No change; already labelled. Do not plot it in a series or add it to landings."
+ },
+ {
+  "dossier": "rhode_island",
+  "item": "population series",
+  "problem": "Skips 1660, 1740 and 1760. The '1770' value, 58,196, is really the 1774 census (54,435 + 3,761).",
+  "action": "No change; explained in disputes[1]. Chart from research/data/us_population_z1_19.csv and flag 1770."
+ },
+ {
+  "dossier": "massachusetts",
+  "item": "population, Black people 1660-70, and total 1780",
+  "problem": "The standard table falls from 422 to 160 between 1660 and 1670, and its 1780 total is below the counts of 1776 and 1784.",
+  "action": "No change; both are in disputes. Flag on any chart."
+ },
+ {
+  "dossier": "massachusetts",
+  "item": "observations[40] Nantucket whale oil, 30,000 barrels",
+  "problem": "Macy prints two lists that disagree (12,754 for 1771 and 7,825 for 1772 in the other).",
+  "action": "No change; in disputes[8]. Do not chart the 1774 point."
+ },
+ {
+  "dossier": "massachusetts",
+  "item": "flows[1], [3] cod and tonnage to the West Indies",
+  "problem": "Placed at british_west_indies although the sources say 'West Indies' and 'Caribbean', which include foreign islands. There is no id for the whole Caribbean.",
+  "action": "No change; the text says so. Label the arrow 'West Indies'."
+ },
+ {
+  "dossier": "massachusetts",
+  "item": "events[9] Acadian exiles",
+  "problem": "Hutchinson says about a thousand reached Boston. The acadia_nova_scotia dossier has 900 from a French memoir, for the first removals only.",
+  "action": "No change; different sources and scope."
+ },
+ {
+  "dossier": "new_hampshire",
+  "item": "population series, Black people about 1708-10",
+  "problem": "A footnote in Donnan has Governor Dudley reporting 70 Black servants in New Hampshire in 1708. Historical Statistics has 150 for 1710.",
+  "action": "No change. The same doubt applies to the early Massachusetts figures."
+ },
+ {
+  "dossier": "new_hampshire",
+  "item": "observations[36] clearances 1770, 142",
+  "problem": "The scan reads 'M2'. The value is a guess from the shape.",
+  "action": "No change; already flagged. Needs a page image."
+ },
+ {
+  "dossier": "connecticut",
+  "item": "observations[44], flows[3] and rhode_island flows[7]",
+  "problem": "British goods for Connecticut (£200,000) and Rhode Island (£120,000) include goods bought through Boston and New York.",
+  "action": "No change; each text says so. Do not add them to Massachusetts or New York imports."
+ },
+ {
+  "dossier": "all four",
+  "item": "slave landings against SlaveVoyages",
+  "problem": "The estimates have one 'Northern U.S.' line (26,951 for all periods) and none per colony. The small direct landings here (Massachusetts 25 and 40-50, Rhode Island 14, New Hampshire 61) fit inside it. Arrivals from Barbados and the islands are second journeys and are not in it.",
+  "action": "No change. Never add the two kinds together."
+ },
+ {
+  "dossier": "all four",
+  "item": "Historical Statistics population cells",
+  "problem": "Every cell used was compared with research/data/us_population_z1_19.csv, and census rows shared with table_us_population were compared too.",
+  "action": "No differences found after the Connecticut 1790 fix."
+ },
+ {
+  "dossier": "all four",
+  "item": "primary quotations",
+  "problem": "All 22 were found in their cited sources and read in context. Scan slips and long s are corrected in the dossier text and said so in the context lines.",
+  "action": "No wording errors found. Attributions stand. The Occom letter (Connecticut) is undated in the source, so its year, 1773, is inferred."
+ }
+]

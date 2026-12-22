@@ -17,7 +17,9 @@
     "charlevoix2"
    ],
    "verification": "read_in_source",
-   "evidence": "on ne comptoit que 2 y o. Perfonnes, & ils n’y faifoient que du Tabac. Au Port Margot , qui eft à 7. lieues , il y a un petit Iflot , lequel a une demie lieues de tour , où il y avoit 6 o. Hommes , & il pouvoir bien y en avoir 80. ou 100. dans la grande terre"
+   "evidence": "on ne comptoit que 2 y o. Perfonnes, & ils n’y faifoient que du Tabac. Au Port Margot , qui eft à 7. lieues , il y a un petit Iflot , lequel a une demie lieues de tour , où il y avoit 6 o. Hommes , & il pouvoir bien y en avoir 80. ou 100. dans la grande terre",
+   "derived": true,
+   "formula": "250 + 60 + 80 to 100 + 120"
   },
   {
    "metric": "population",
@@ -59,7 +61,9 @@
     "peytraud"
    ],
    "verification": "read_in_source",
-   "evidence": "Saint-Domingue....... 1.400 1.499 459 142 82"
+   "evidence": "Saint-Domingue....... 1.400 1.499 459 142 82",
+   "derived": true,
+   "formula": "1,400 + 1,499 + 459"
   },
   {
    "metric": "population",
@@ -263,7 +267,9 @@
     "moreau1"
    ],
    "verification": "read_in_source",
-   "evidence": "On en compta enfuite pins de 6,000 en 1770 & le double dix ans après"
+   "evidence": "On en compta enfuite pins de 6,000 en 1770 & le double dix ans après",
+   "derived": true,
+   "formula": "2 x 6,000"
   },
   {
    "metric": "population",
@@ -277,7 +283,9 @@
     "moreau1"
    ],
    "verification": "read_in_source",
-   "evidence": "Cette furface a environ cinq cens vingt mille individus, divifés en quarante! mille blancs , vingt-huit mille afl^ranchis ou defcendans d'afi^ranchis , & quatre cens cinquante deux mille efcîaves"
+   "evidence": "Cette furface a environ cinq cens vingt mille individus, divifés en quarante! mille blancs , vingt-huit mille afl^ranchis ou defcendans d'afi^ranchis , & quatre cens cinquante deux mille efcîaves",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "metric": "population",
@@ -305,7 +313,9 @@
     "moreau1"
    ],
    "verification": "read_in_source",
-   "evidence": "Cette furface a environ cinq cens vingt mille individus, divifés en quarante! mille blancs , vingt-huit mille afl^ranchis ou defcendans d'afi^ranchis , & quatre cens cinquante deux mille efcîaves"
+   "evidence": "Cette furface a environ cinq cens vingt mille individus, divifés en quarante! mille blancs , vingt-huit mille afl^ranchis ou defcendans d'afi^ranchis , & quatre cens cinquante deux mille efcîaves",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "metric": "population",
@@ -319,7 +329,9 @@
     "moreau1"
    ],
    "verification": "read_in_source",
-   "evidence": "Cette furface a environ cinq cens vingt mille individus, divifés en quarante! mille blancs , vingt-huit mille afl^ranchis ou defcendans d'afi^ranchis , & quatre cens cinquante deux mille efcîaves"
+   "evidence": "Cette furface a environ cinq cens vingt mille individus, divifés en quarante! mille blancs , vingt-huit mille afl^ranchis ou defcendans d'afi^ranchis , & quatre cens cinquante deux mille efcîaves",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "metric": "population",
@@ -327,7 +339,7 @@
    "year": 1788,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "Official returns, rounded by Stoddard, who warns they are too low because planters evaded the head tax.",
+   "note": "Official returns, rounded by Stoddard, who warns they are too low because planters evaded the head tax. A different basis from Moreau's 1789 figures; do not join them in one line.",
    "value": 28000,
    "source_ids": [
     "stoddard"
@@ -341,7 +353,7 @@
    "year": 1788,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "Official returns, rounded by Stoddard, who warns they are too low because planters evaded the head tax.",
+   "note": "Official returns, rounded by Stoddard, who warns they are too low because planters evaded the head tax. A different basis from Moreau's 1789 figures; do not join them in one line.",
    "value": 22000,
    "source_ids": [
     "stoddard"
@@ -355,7 +367,7 @@
    "year": 1788,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "Official returns, rounded by Stoddard, who warns they are too low because planters evaded the head tax.",
+   "note": "Official returns, rounded by Stoddard, who warns they are too low because planters evaded the head tax. A different basis from Moreau's 1789 figures; do not join them in one line.",
    "value": 405000,
    "source_ids": [
     "stoddard"
@@ -369,7 +381,7 @@
    "year": 1790,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "434,429 counted on the rolls plus about 46,000 domestic servants and artisans in the towns.",
+   "note": "434,429 counted on the rolls plus about 46,000 domestic servants and artisans in the towns. A different basis from Moreau's 1789 figures; do not join them in one line.",
    "value": 480000,
    "source_ids": [
     "edwards1797"
@@ -389,7 +401,9 @@
     "moreau1"
    ],
    "verification": "read_in_source",
-   "evidence": "on peut compter à-peu-près feize mille Blancs de tout âge , dont plus des deux tiers font du fexe mafculin ; neuf mille gens de couleur libres , prefqu'en nombre égal dans chaque fexe, & cent foixante- dix 'mille efclaves"
+   "evidence": "on peut compter à-peu-près feize mille Blancs de tout âge , dont plus des deux tiers font du fexe mafculin ; neuf mille gens de couleur libres , prefqu'en nombre égal dans chaque fexe, & cent foixante- dix 'mille efclaves",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "metric": "population",
@@ -417,7 +431,9 @@
     "moreau1"
    ],
    "verification": "read_in_source",
-   "evidence": "on peut compter à-peu-près feize mille Blancs de tout âge , dont plus des deux tiers font du fexe mafculin ; neuf mille gens de couleur libres , prefqu'en nombre égal dans chaque fexe, & cent foixante- dix 'mille efclaves"
+   "evidence": "on peut compter à-peu-près feize mille Blancs de tout âge , dont plus des deux tiers font du fexe mafculin ; neuf mille gens de couleur libres , prefqu'en nombre égal dans chaque fexe, & cent foixante- dix 'mille efclaves",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "metric": "population",
@@ -431,7 +447,9 @@
     "moreau2"
    ],
    "verification": "read_in_source",
-   "evidence": "contiennent à-peu-près , quatorze mille Blancs de tout âge , dont deux tiers font du fexe mafculin ; douze mille cinq cens gens de couleur libres , … oent fcixante-huit mille efclaves"
+   "evidence": "contiennent à-peu-près , quatorze mille Blancs de tout âge , dont deux tiers font du fexe mafculin ; douze mille cinq cens gens de couleur libres , … oent fcixante-huit mille efclaves",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "metric": "population",
@@ -445,7 +463,9 @@
     "moreau2"
    ],
    "verification": "read_in_source",
-   "evidence": "contiennent à-peu-près , quatorze mille Blancs de tout âge , dont deux tiers font du fexe mafculin ; douze mille cinq cens gens de couleur libres , … oent fcixante-huit mille efclaves"
+   "evidence": "contiennent à-peu-près , quatorze mille Blancs de tout âge , dont deux tiers font du fexe mafculin ; douze mille cinq cens gens de couleur libres , … oent fcixante-huit mille efclaves",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "metric": "population",
@@ -459,7 +479,9 @@
     "moreau2"
    ],
    "verification": "read_in_source",
-   "evidence": "contiennent à-peu-près , quatorze mille Blancs de tout âge , dont deux tiers font du fexe mafculin ; douze mille cinq cens gens de couleur libres , … oent fcixante-huit mille efclaves"
+   "evidence": "contiennent à-peu-près , quatorze mille Blancs de tout âge , dont deux tiers font du fexe mafculin ; douze mille cinq cens gens de couleur libres , … oent fcixante-huit mille efclaves",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "metric": "population",
@@ -632,16 +654,18 @@
   {
    "metric": "cultivators at work",
    "group": "african_free",
-   "year": 1801,
+   "year": 1802,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "Upper limit attributed to Humboldt for the plantation workforce under Toussaint, legally free but bound to estates. The year is approximate.",
+   "note": "Upper limit attributed to Humboldt for the plantation workforce under Toussaint, legally free but bound to estates. Franklin dates the estimate to 1802, when Humboldt put the whole population at 375,000.",
    "value": 290000,
    "source_ids": [
     "franklin"
    ],
    "verification": "read_in_source",
-   "evidence": "According to Mr. Humboldt, the cultivators em- ployed to carry on the whole of the works of agri- culture, and to produce the above exports, did not exceed two hundred and ninety thousand"
+   "evidence": "According to Mr. Humboldt, the cultivators em- ployed to carry on the whole of the works of agri- culture, and to produce the above exports, did not exceed two hundred and ninety thousand",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "metric": "working life",
@@ -655,7 +679,9 @@
     "hilliard1"
    ],
    "verification": "read_in_source",
-   "evidence": "la vie laborieufe d'un Nègre fait au pays , ne peut pas être évaluée à plus de quinze ans"
+   "evidence": "la vie laborieufe d'un Nègre fait au pays , ne peut pas être évaluée à plus de quinze ans",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "metric": "deaths of newly arrived Africans within three years",
@@ -669,7 +695,9 @@
     "hilliard1"
    ],
    "verification": "read_in_source",
-   "evidence": "le tiers des Nègres de Guinée meurt ordinairement dans les trois premières années de la tranfplantation"
+   "evidence": "le tiers des Nègres de Guinée meurt ordinairement dans les trois premières années de la tranfplantation",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "metric": "excess of deaths over births",
@@ -683,7 +711,9 @@
     "stoddard"
    ],
    "verification": "read_in_source",
-   "evidence": "The annual excess of deaths was fully two and one half per cent, — over 11,000 persons, reckoning on the conservative basis of 450,000"
+   "evidence": "The annual excess of deaths was fully two and one half per cent, — over 11,000 persons, reckoning on the conservative basis of 450,000",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "metric": "sale price of a newly landed African",
@@ -848,10 +878,10 @@
    "note": "Exports to France in the last year before the war destroyed the plantations.",
    "value": 93177512,
    "source_ids": [
-    "edwards1801"
+    "edwards1797"
    ],
    "verification": "read_in_source",
-   "evidence": "70,227,708 93.i77.5'2 68,1 51,180 6,2»6,iz6 930,016 150,000"
+   "evidence": "Total - - -{ 70,227,708) 93,177,512 Café."
   },
   {
    "metric": "coffee exported",
@@ -879,7 +909,9 @@
     "edwards1801"
    ],
    "verification": "read_in_source",
-   "evidence": "70,227,708 93.i77.5'2 68,1 51,180 6,2»6,iz6 930,016 150,000"
+   "evidence": "70,227,708 93.i77.5'2 68,1 51,180 6,2»6,iz6 930,016 150,000",
+   "derived": true,
+   "formula": "the scan reads \"6,2»6,iz6\"; the port rows of the same table fit 6,286,126"
   },
   {
    "metric": "indigo exported",
@@ -949,7 +981,9 @@
     "moreau1"
    ],
    "verification": "read_in_source",
-   "evidence": "La Partie du Nord renferme à elle feule, 288 fucre- ries j 443 indigcteries j 66 cotonneries , 2,009 cafeteries"
+   "evidence": "La Partie du Nord renferme à elle feule, 288 fucre- ries j 443 indigcteries j 66 cotonneries , 2,009 cafeteries",
+   "derived": true,
+   "formula": "288 + 314 + 191"
   }
  ],
  "economy": [
@@ -1329,7 +1363,7 @@
    "from": 1785,
    "to": 1791,
    "nature": "treaty",
-   "text": "In May 1785 envoys counted 130 maroons, 125 of them French or of French descent, under a chief named Santyague. France pardoned and freed them if they moved to French soil and returned other runaways. They stopped raiding but refused to move.",
+   "text": "In May 1785 envoys counted 130 maroons, 125 of them from the French colony or descended from people who had fled it, under a chief named Santyague. France pardoned and freed them if they moved to French soil and returned other runaways. They stopped raiding but refused to move.",
    "source_ids": [
     "moreau2"
    ],
@@ -1375,7 +1409,7 @@
    "from": 1770,
    "to": 1791,
    "nature": "enslavement",
-   "text": "Free people of colour were also planters. Their spokesmen claimed in 1789 to own a third of the land and a quarter of movable wealth, enslaved people included. That is an advocate's figure, but the property was real, and it shaped which side many took in 1791.",
+   "text": "Free people of colour were also planters. Royal officials who wanted their support argued in 1789 that they owned a third of the land and a quarter of the movable wealth. That is an advocate's figure, reported by Lacroix, but the property was real, and it shaped which side many took in 1791.",
    "source_ids": [
     "lacroix1"
    ],
@@ -1636,7 +1670,8 @@
     "edwards1801"
    ],
    "verification": "read_in_source",
-   "evidence": "In 1787, 30,839 Negroes were imported into the French Part of St. Domingo"
+   "evidence": "In 1787, 30,839 Negroes were imported into the French Part of St. Domingo",
+   "note": "One year inside the SlaveVoyages total for 1776-1800. Do not add."
   },
   {
    "commodity": "enslaved people",
@@ -1678,10 +1713,10 @@
    "unit": "lb (livres weight as printed)",
    "text": "Legal exports in 1791, the last great year.",
    "source_ids": [
-    "edwards1801"
+    "edwards1797"
    ],
    "verification": "read_in_source",
-   "evidence": "70,227,708 93.i77.5'2 68,1 51,180 6,2»6,iz6 930,016 150,000"
+   "evidence": "Total - - -{ 70,227,708) 93,177,512 Café."
   },
   {
    "commodity": "coffee",
@@ -1711,7 +1746,9 @@
     "edwards1801"
    ],
    "verification": "read_in_source",
-   "evidence": "70,227,708 93.i77.5'2 68,1 51,180 6,2»6,iz6 930,016 150,000"
+   "evidence": "70,227,708 93.i77.5'2 68,1 51,180 6,2»6,iz6 930,016 150,000",
+   "derived": true,
+   "formula": "the scan reads \"6,2»6,iz6\"; the port rows of the same table fit 6,286,126"
   },
   {
    "commodity": "indigo",
@@ -1741,7 +1778,9 @@
     "hilliard1"
    ],
    "verification": "read_in_source",
-   "evidence": "544 Sucreries ont produit 56, 112 m. . .80, 728 m."
+   "evidence": "544 Sucreries ont produit 56, 112 m. . .80, 728 m.",
+   "derived": true,
+   "formula": "56,112,000 + 80,728,000"
   },
   {
    "commodity": "manufactures, wine, flour and other goods",
@@ -1760,30 +1799,29 @@
   },
   {
    "commodity": "flour, rice, butter, salt meat and fish, timber",
-   "from_place": "massachusetts",
+   "from_place": "british_north_america",
    "to_place": "saint_domingue",
    "from": 1770,
    "to": 1776,
    "value": 4000000,
    "unit": "colonial livres a year, value (estimate)",
-   "text": "Hilliard says only 'the English colonies'. We place the flow at Massachusetts as the nearest single unit; Pennsylvania and New York shared the trade.",
-   "placement": "approximate",
+   "text": "Hilliard says only 'the English colonies'. Massachusetts, Pennsylvania and New York shared the trade.",
    "source_ids": [
     "hilliard1"
    ],
    "verification": "read_in_source",
-   "evidence": "nous payons aux Colonies Anglaifes pour de la farine , du ris , du beurre , des viandes & poiifons falés , des planches & des ftrremens , quatre millions"
+   "evidence": "nous payons aux Colonies Anglaifes pour de la farine , du ris , du beurre , des viandes & poiifons falés , des planches & des ftrremens , quatre millions",
+   "recalled_part": "General knowledge, not in the cited passage: which colonies took part."
   },
   {
    "commodity": "syrup (molasses)",
    "from_place": "saint_domingue",
-   "to_place": "massachusetts",
+   "to_place": "british_north_america",
    "from": 1770,
    "to": 1776,
    "value": 2000000,
    "unit": "colonial livres a year, value (estimate)",
-   "text": "Nearly half of what the English colonies sold was paid for in syrup, much of it for distilling into rum. Same approximate placement.",
-   "placement": "approximate",
+   "text": "Nearly half of what the English colonies sold was paid for in syrup, much of it for distilling into rum.",
    "source_ids": [
     "hilliard1"
    ],
@@ -2207,7 +2245,7 @@
  ],
  "disputes": [
   "Enslaved population about 1789: 405,000 (official 1788 return, in Stoddard), 452,000 (Moreau), 455,000 (1791 valuation in Edwards), 480,000 (Edwards for 1790, including town servants), 500,000 declared and 700,000 claimed (Malenfant, a planter). Owners hid people to avoid the head tax. We use Moreau because his provincial figures add up.",
-  "Whites about 1789: 28,000 (official) to 40,000 (Moreau). Edwards counts 30,831 without soldiers and sailors. Free people of colour: 20,000 (the intendant Marbois, in Edwards), 24,000 (Edwards), 28,000 (Moreau), 36,000 (Malenfant).",
+  "Whites about 1789: 28,000 (official) to 40,000 (Moreau). Edwards counts 30,831 without soldiers and sailors. Free people of colour: 20,000 (the intendant Marbois for 1787, in Edwards), 26,600 (the same Marbois for 1789, in Stoddard), 24,000 (Edwards), 28,000 (Moreau), 36,000 (Malenfant).",
   "1720s: Charlevoix gives 30,000 free people and 100,000 enslaved for 1726, while the census figure quoted by Popkin is 79,545 enslaved in 1730. We treat Charlevoix's as a rhetorical round number.",
   "Mid-century: an official memoir gives 230,000 enslaved in 1754, yet the 1763 rolls list 206,539. War, famine and under-registration may each explain part of it.",
   "Free or mixed people in 1681: Stoddard reads 210 'mulattoes', Moreau 480 including Native people. Moreau adds that only whites were then free.",
@@ -2224,7 +2262,7 @@
   "No testimony by a person while enslaved in the colony was found. Everything on daily life comes from planters, officials, travellers and, later, Vastey. Runaway advertisements in the Affiches américaines and court interrogations would come closest.",
   "Death, birth and sickness rates rest on contemporaries' estimates. Plantation accounts studied by Gabriel Debien and David Geggus would give measured rates.",
   "The African origins of people landed here are not quantified. The saved SlaveVoyages table gives regions only for the French Caribbean as a whole.",
-  "Trade with Spanish Santo Domingo in cattle and mules was large, but no figure was found. Smuggled exports are also unmeasured.",
+  "Trade with Spanish Santo Domingo in cattle and mules was large. This dossier has no figure for it; the Santo Domingo dossier gives Moreau's estimate of about 12,000 head of cattle a year in the 1780s. Smuggled exports are unmeasured.",
   "Numbers of Native people enslaved in the colony are not known to us; Moreau mentions descendants without counting them.",
   "Women are thinly covered, both the market women and the free women of colour who owned property. Notarial records are the source to use.",
   "The scope begins in 1659, but nothing opened gives a population before 1665."

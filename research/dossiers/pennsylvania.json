@@ -159,7 +159,7 @@
    "evidence": "597 60 458 541 50 4,822 » 2,671 ? 5,885 21,054 10,460 7,855 2,996 80,515 220,582 91,000 97,000 20,831 7,200 1,500"
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "african_all",
    "year": 1721,
    "unit": "people",
@@ -174,7 +174,7 @@
    "evidence": "Apparently one of the best estimates was that made in 1721, which stated the number of blacks at anywhere between 2,500 and 5,000"
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "african_all",
    "year": 1730,
    "unit": "people",
@@ -243,7 +243,7 @@
    "verification": "search_snippet"
   },
   {
-   "metric": "population",
+   "metric": "population_contemporary_estimate",
    "group": "total",
    "year": 1755,
    "unit": "people",
@@ -276,7 +276,7 @@
    "year": 1749,
    "unit": "people in one year",
    "scope": "port of Philadelphia",
-   "note": "25 ships. The low figure is a count, the high one a contemporary round number that Proud also gives.",
+   "note": "25 ships. The low figure is a count, the high one a contemporary round number that Proud also gives. Chart 7,049. The same arrivals appear among the flows; do not add them.",
    "low": 7049,
    "high": 12000,
    "source_ids": [
@@ -291,7 +291,7 @@
    "year": 1776,
    "unit": "people",
    "scope": "all ships from nearly the first settlement to about 1776",
-   "note": "Proud's total from ship lists. A Historical Society of Pennsylvania guide gives about 65,000 for 1727-1775. Spelled out in the source.",
+   "note": "Proud's total from ship lists. A Historical Society of Pennsylvania guide gives about 65,000 for 1727-1775. Spelled out in the source. Far below the later count, so not safe to chart as a total.",
    "value": 39000,
    "source_ids": [
     "proud"
@@ -300,12 +300,12 @@
    "evidence": "which have arrived at Philadelphia, with German, alone, nearly from the firſt ſettlement of the pro. vince, till about the year 1776, when their im. portation ceaſed, the number of the latter appears to be about thirty- nine thouſand"
   },
   {
-   "metric": "population",
+   "metric": "population_lenape_homeland",
    "group": "indigenous",
    "year": 1600,
    "unit": "people",
    "scope": "Lenape, whole homeland on both sides of the Delaware",
-   "note": "\"At least 8,000\". Other search results ran from 7,500 to over 20,000.",
+   "note": "\"At least 8,000\". Other search results ran from 7,500 to over 20,000. The New Jersey dossier carries the same figure for the same homeland. Count it once.",
    "value": 8000,
    "source_ids": [
     "fj"
@@ -313,12 +313,12 @@
    "verification": "search_snippet"
   },
   {
-   "metric": "population",
+   "metric": "population_lenape_homeland",
    "group": "indigenous",
    "year": 1670,
    "unit": "people",
    "scope": "Lenape, whole homeland on both sides of the Delaware",
-   "note": "About 3,000, a decade before Penn's charter.",
+   "note": "About 3,000, a decade before Penn's charter. The New Jersey dossier carries the same figure for the same homeland. Count it once.",
    "value": 3000,
    "source_ids": [
     "fj"
@@ -572,7 +572,7 @@
    "year": 1772,
    "unit": "barrels",
    "scope": "port of Philadelphia",
-   "note": "Proud says these barrels averaged about two hundredweight. 1771 was 252,744 barrels and 1773 was 265,967.",
+   "note": "Proud says these barrels averaged about two hundredweight. 1771 was 252,744 barrels and 1773 was 265,967. Flour from New Jersey and Delaware also left through this port.",
    "value": 284872,
    "source_ids": [
     "proud"
@@ -600,7 +600,7 @@
    "year": 1772,
    "unit": "ships",
    "scope": "port of Philadelphia",
-   "note": "44,822 tons. The first year column of the table; the parts add exactly to the total.",
+   "note": "44,822 tons. The first year column of the table; the parts add exactly to the total. Proud's table gives 46,841 tons for 1772.",
    "value": 759,
    "source_ids": [
     "hs"
@@ -790,12 +790,13 @@
    "rank": 4,
    "labour": "enslaved Africans, servants, free workers",
    "destination": "local use, other colonies, England",
-   "text": "Ironworks wanted enslaved workers because much of the work was rough. Turner thought this unusual in a colony that relied mainly on indentured white servants.",
+   "text": "Some ironworks sought enslaved workers. Turner, writing in 1911, put this down to rough work that needed little skill. He thought it unusual in a colony that relied mainly on indentured white servants.",
    "source_ids": [
     "turner"
    ],
    "verification": "read_in_source",
-   "evidence": "where the work was rough and needed little skill, slaves could answer every purpose. For this reason at the old K In 1790 the numbers were as follows: New York, 21,324 slaves, 4,654 free, total 25,978; New Jersey, 11,423 slaves, 4,402 free, total 15,825; Pennsylvania, 3,737 slaves, 6,537 free, total 10,274. 47 On Pennsylvania's amazing commercial and industrial activity see Anderson, Historical and Chronological Deductions of the Origin of Com- merce, etc. (1762), III, 75-77. THE INTRODUCTION OF NEGROES 15 ironworks negroes were in demand.48 As a rule, how- ever, this was not the case. It was because of its indus- trial character that Pennsylvania was peculiarly the colony of indentured white servants"
+   "evidence": "where the work was rough and needed little skill, slaves could answer every purpose. For this reason at the old K In 1790 the numbers were as follows: New York, 21,324 slaves, 4,654 free, total 25,978; New Jersey, 11,423 slaves, 4,402 free, total 15,825; Pennsylvania, 3,737 slaves, 6,537 free, total 10,274. 47 On Pennsylvania's amazing commercial and industrial activity see Anderson, Historical and Chronological Deductions of the Origin of Com- merce, etc. (1762), III, 75-77. THE INTRODUCTION OF NEGROES 15 ironworks negroes were in demand.48 As a rule, how- ever, this was not the case. It was because of its indus- trial character that Pennsylvania was peculiarly the colony of indentured white servants",
+   "note": "Turner's 'little skill' is his own dated judgement. Across the river in New Jersey, ironworks owners advertised enslaved forge men who understood making and drawing iron; see the New Jersey dossier."
   },
   {
    "commodity": "shipbuilding",
@@ -1312,7 +1313,8 @@
     "kalm1"
    ],
    "verification": "read_in_source",
-   "evidence": "343789 16 o 969049 i 6 1312838"
+   "evidence": "343789 16 o 969049 i 6 1312838",
+   "note": "A 25-year total that already contains the yearly figure for 1740 among the observations. Do not add them."
   },
   {
    "commodity": "manufactures and re-exports",
@@ -1451,7 +1453,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "In 1749 alone 25 ships reached that port with 7,049 ; others say 12,000",
-   "recalled_part": "Most sailed from Rotterdam and came from the Palatinate, Wuerttemberg, Baden and Switzerland."
+   "recalled_part": "Most sailed from Rotterdam and came from the Palatinate, Wuerttemberg, Baden and Switzerland.",
+   "note": "Chart 7,049, the count. The same arrivals appear among the observations; do not add them."
   },
   {
    "commodity": "German-speaking migrants",
