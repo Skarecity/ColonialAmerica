@@ -1,0 +1,3771 @@
+{
+ "id": "flow_cacao_coffee_cotton_hides",
+ "name": "Cacao, coffee, cotton, hides, yerba and mercury",
+ "kind": "flow",
+ "summary": "These six goods earned less than sugar or silver, but they tied far regions together and reached daily life. Cacao from Caracas went to Mexico before it went to Spain, and much left by smuggling through Dutch Curaçao. Guayaquil cacao was banned in Mexico and Guatemala and went anyway. Saint-Domingue's enslaved workers grew over 30,000 tonnes of coffee a year by 1788, and France sold four fifths of its island coffee abroad. Maranhão's cotton rose from 10 tonnes in 1760 to over 3,000 by 1810, as enslaved Africans were landed there and British mills grew. The Río de la Plata shipped some 750,000 hides a year in the 1790s. Paraguay's yerba stayed inside South America and killed many Guaraní who carried it. Mercury from Huancavelica and Almadén made silver refining possible, at the cost of drafted Andean men, convicts and enslaved people. Merchants, chartered companies and Crowns took most of the gain. The registered figures leave out contraband.",
+ "observations": [
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1623,
+   "value": 25,
+   "unit": "fanegas in that year",
+   "scope": "province of Caracas, registered",
+   "note": "Treasury books. Other years were also tiny: 1,224 in 1664 and 792 in 1687. These are single years, not averages.",
+   "normalized": {
+    "value": 1.2,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "ascoli"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en 1623 no se exportaron sino 25 fanegas; 1.224 únicamente en 1664; tan sólo 792 en 1687 y el propio año 1700 la ” exportación que hubo en realidad, muy diferente del dato meramente estimativo de Codazzi, fue de 3.782 fanegas. Estas cifras son de una seri"
+  },
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1683,
+   "value": 23470,
+   "unit": "fanegas in that year",
+   "scope": "province of Caracas, registered",
+   "note": "The best year of the century in the treasury books.",
+   "normalized": {
+    "value": 1174,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "ascoli"
+   ],
+   "verification": "read_in_source",
+   "evidence": "FANEGAS Exportación Cacao Producción legal Contrabando 1683 102 23.470 1720 103 67.125 1700 a 1728 10% 59.100 (65.000 q) 19.090 (21.000 q) 1730 a 1748 105 (promedio anual) 47.700 1735 106 59.160 (65.000 q) 1763 106 110.599 (110.659 q) 1797 105 135.000 87.000 15.000 102. Arcila Farías. Revista de Hacienda N* 16. p. 45. 103. Informe Olavarriaga citado por Moll. En este caso, como en los siguientes, el da"
+  },
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1700,
+   "value": 3782,
+   "unit": "fanegas in that year",
+   "scope": "province of Caracas, registered",
+   "note": "Treasury books, a poor year.",
+   "normalized": {
+    "value": 189,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "ascoli"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en 1623 no se exportaron sino 25 fanegas; 1.224 únicamente en 1664; tan sólo 792 en 1687 y el propio año 1700 la ” exportación que hubo en realidad, muy diferente del dato meramente estimativo de Codazzi, fue de 3.782 fanegas. Estas cifras son de una seriedad indudable puesto que provienen, según lo indica Arcila, de los Libros de Real Hacienda y es muy significativo obser- var que, cuando"
+  },
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1715,
+   "value": 21440,
+   "unit": "fanegas a year",
+   "scope": "province of Caracas, registered, average 1701-1730",
+   "note": "The Company's own count, printed in 1765. It wanted the years before it to look poor.",
+   "normalized": {
+    "value": 1072,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "643,215 fanegas / 30 years; the source writes the total in words",
+   "source_ids": [
+    "noticias1765"
+   ],
+   "verification": "read_in_source",
+   "evidence": "íeiícientas qua- , t renta y tres mil doíciencas y ,( quince fanegas, y once libras"
+  },
+  {
+   "metric": "cacao_production",
+   "group": "n/a",
+   "year": 1714,
+   "value": 59100,
+   "unit": "fanegas a year",
+   "scope": "province of Caracas, crop, average 1700-1728",
+   "note": "Set beside registered exports of 19,090. About two thirds of the crop is unaccounted for. Depons thought most of it was smuggled; some was drunk at home.",
+   "normalized": {
+    "value": 2955,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "ascoli"
+   ],
+   "verification": "read_in_source",
+   "evidence": "FANEGAS Exportación Cacao Producción legal Contrabando 1683 102 23.470 1720 103 67.125 1700 a 1728 10% 59.100 (65.000 q) 19.090 (21.000 q) 1730 a 1748 105 (promedio anual) 47.700 1735 106 59.160 (65.000 q) 1763 106 110.599 (110.659 q) 1797 105 135.000 87.000 15.000 102. Arcila Farías. Revista de Hacienda N* 16. p. 45. 103. Informe Olavarriaga citado por Moll. En este caso, como en los siguientes, el da"
+  },
+  {
+   "metric": "cacao_production",
+   "group": "n/a",
+   "year": 1720,
+   "value": 67125,
+   "unit": "fanegas a year",
+   "scope": "province of Caracas, crop",
+   "note": "From the inspector Olavarriaga's report.",
+   "normalized": {
+    "value": 3356,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "ascoli"
+   ],
+   "verification": "read_in_source",
+   "evidence": "FANEGAS Exportación Cacao Producción legal Contrabando 1683 102 23.470 1720 103 67.125 1700 a 1728 10% 59.100 (65.000 q) 19.090 (21.000 q) 1730 a 1748 105 (promedio anual) 47.700 1735 106 59.160 (65.000 q) 1763 106 110.599 (110.659 q) 1797 105 135.000 87.000 15.000 102. Arcila Farías. Revista de Hacienda N* 16. p. 45. 103. Informe Olavarriaga citado por Moll. En este caso, como en los siguientes, el da"
+  },
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1740,
+   "value": 48291,
+   "unit": "fanegas a year",
+   "scope": "province of Caracas, registered, average 1731-1748",
+   "note": "First Company years.",
+   "normalized": {
+    "value": 2415,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "869,2xx fanegas / 18 years; the source writes the total in words",
+   "source_ids": [
+    "noticias1765"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Que en los diez y ocho -^ ^b añoSjdeíHe el de mil fetecientos o treinta y uno^que empezó a prc ..,!;> ducir la Compañía , hafta el de luí y ,í:bi.a mil ícteclcntos quarenra y ocho .-jvoíI inclufive , han falído por ver- ?? dadero Regiftro ochocientas íe- 'l fenca y nueve mil doícientas . . '-j sb T 2, ■ qua- 14* ^f» quarenta y fiete fanegas"
+  },
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1757,
+   "value": 58445,
+   "unit": "fanegas a year",
+   "scope": "province of Caracas, registered, average 1749-1764",
+   "note": "",
+   "normalized": {
+    "value": 2922,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "887,192 fanegas / 15.18 years; the source writes the total in words",
+   "source_ids": [
+    "noticias1765"
+   ],
+   "verification": "read_in_source",
+   "evidence": "defde quince de 0£tubre de mil íccecientos quarenta y nueve, hafta diez y nuc^ ve de Diciembre de mil fetecicntos fefenta y Í|uairo , fe cargaron, y extrageron de la expref- ada Provincia por verdadero Regirtro ocho- cientas ochenta y fíete mil ciento y noven- ta y dos fanegas , y fetenta y feis libras"
+  },
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1763,
+   "value": 80659,
+   "unit": "fanegas in that year",
+   "scope": "province of Caracas, registered",
+   "note": "All destinations. See the four 1763 flows, which add up to this total.",
+   "normalized": {
+    "value": 4033,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "humboldt2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the exportation of cacao from Caracas scarcely amounted, at the beginning of the eighteenth century, to thirty thousand fanegas a-year. From 1730 to 1748, the company sent to Spain eight hundred and fifty-eight thousand nine hundred and seventy-eight fanegas, which make, on an average, forty-seven thousand seven hundred fanegas a-year; the price of the fanega fell, in 1732, to forty-five piastres, when it had before kept at eighty piastres. In 1763 the cultivation had so much augmented, that the exportation rose to eighty thousand six hundred and fifty-nine fanegas"
+  },
+  {
+   "metric": "cacao_production",
+   "group": "n/a",
+   "year": 1795,
+   "value": 135000,
+   "unit": "fanegas a year",
+   "scope": "province of Caracas, official estimate of the crop",
+   "note": "The paper is undated; the 1790s is a guess from its place in the text. 33,000 fanegas were drunk at home.",
+   "normalized": {
+    "value": 6750,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "humboldt2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In an official document, taken from the papers of the minister of finance, the annual produce (la cosecha) of the province of Caracas is estimated at a hundred and thirty-five thousand fanegas of cacao; thirty-three thousand of which are for home consumption, ten thousand for other Spanish colonies, seventy-seven thousand for the mother-country, fifteen thousand for the illicit commerce with the French, English, Dutch, and Danish colonies. From 1789 to 1793, the importation of cacao from Caracas into Spain was, on an average, seventy-seven thousand seven"
+  },
+  {
+   "metric": "cacao_smuggled",
+   "group": "n/a",
+   "year": 1795,
+   "value": 15000,
+   "unit": "fanegas a year",
+   "scope": "province of Caracas, official estimate",
+   "note": "Smuggled to French, English, Dutch and Danish colonies: 11 percent of the crop by the officials' own guess.",
+   "normalized": {
+    "value": 750,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "humboldt2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In an official document, taken from the papers of the minister of finance, the annual produce (la cosecha) of the province of Caracas is estimated at a hundred and thirty-five thousand fanegas of cacao; thirty-three thousand of which are for home consumption, ten thousand for other Spanish colonies, seventy-seven thousand for the mother-country, fifteen thousand for the illicit commerce with the French, English, Dutch, and Danish colonies. From 1789 to 1793, the importation of cacao from Caracas into Spain was, on an average, seventy-seven thousand seven"
+  },
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1801,
+   "value": 168000,
+   "unit": "fanegas a year",
+   "scope": "Venezuela, Maracaibo, Cumaná and Barcelona, average 1799-1803",
+   "note": "145,000 + 18,000 + 5,000. Humboldt asked on the spot. His translator prints \"coffee\" by mistake for cacao.",
+   "normalized": {
+    "value": 8400,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "145,000 + 18,000 + 5,000",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "from 1799 to 1803, I found the annual exportation of coffee to be, Fanegas. In the Provinces of Venezuela and Maracaybo - 145,000 In the Province of New Andalusia (Cumana) - 18,000 In the Province of New Barcelona - - ~ - 5,000 In the Kingdom of Quito, from the Port of } 60,000 ~ Guayaquil - - e = - x The value of these eleven millions and a half of kilogrammes of cocoa, amounts in Eu- rope in time"
+  },
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1801,
+   "value": 60000,
+   "unit": "fanegas a year",
+   "scope": "port of Guayaquil, average 1799-1803",
+   "note": "",
+   "normalized": {
+    "value": 3000,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "from 1799 to 1803, I found the annual exportation of coffee to be, Fanegas. In the Provinces of Venezuela and Maracaybo - 145,000 In the Province of New Andalusia (Cumana) - 18,000 In the Province of New Barcelona - - ~ - 5,000 In the Kingdom of Quito, from the Port of } 60,000 ~ Guayaquil - - e = - x The value of these eleven millions and a half of kilogrammes of cocoa, amounts in Eu- rope in time"
+  },
+  {
+   "metric": "cacao_production",
+   "group": "n/a",
+   "year": 1733,
+   "value": 32000,
+   "unit": "cargas of 81 lb a year",
+   "scope": "Baba district, Guayaquil province",
+   "note": "Average for 1729-1736.",
+   "normalized": {
+    "value": 1194,
+    "unit": "tonnes per year",
+    "formula": "cargas x 81 Castilian lb x 0.460 kg"
+   },
+   "derived": true,
+   "formula": "the source prints \"32.\" and drops the thousands; 160,000 pesos at 5 pesos a carga = 32,000",
+   "source_ids": [
+    "alsedo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "lares delde el año de 1729. hafta el de 1736; de 32. cargas , de ochenta y una libras cada una , que al precio medio de cinco pelos , ha- cen 160p. pefosen cada un año"
+  },
+  {
+   "metric": "cacao_production",
+   "group": "n/a",
+   "year": 1740,
+   "value": 50000,
+   "unit": "cargas of 81 lb a year",
+   "scope": "Guayaquil province",
+   "note": "\"At least\" this much, by Juan and Ulloa.",
+   "normalized": {
+    "value": 1865,
+    "unit": "tonnes per year",
+    "formula": "cargas x 81 Castilian lb x 0.460 kg"
+   },
+   "source_ids": [
+    "ju_voyage"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The quantity gathered throughout the whole jurifdiction of a amounts at Jeaft to 50,000 cargas."
+  },
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1650,
+   "value": 25000,
+   "unit": "cargas of 60 lb a year",
+   "scope": "kingdom of Guatemala, 17th century",
+   "note": "García Peláez worked this out in 1852 from sale values and prices. It is an estimate, not a record.",
+   "normalized": {
+    "value": 690,
+    "unit": "tonnes per year",
+    "formula": "cargas x 60 Castilian lb x 0.460 kg"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "pelaez2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "resultan diez mil cargas; y como también salia de Nicaragua y Costa-Rica por la mar del sur á Panamá, y por el desaguadero del norte para Portobelo, como también de San Salvador, Honduras y Guatema- la por Trujillo, Puerto Caballos, Santo Tomas y Golfo-dulce, pa- gando en estos puertos primero dos reales el fardo y después cua- tro, según consta de reclamaciones del ayuntamiento de los años de 38 y 45; puede hacerse cómputo de quince mil cargas mas anual- mente, y por todas veinte y cinco mil importantes 750 mil pesos. RESTR"
+  },
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1742,
+   "value": 15000,
+   "unit": "cargas of 60 lb a year",
+   "scope": "kingdom of Guatemala",
+   "note": "Echevers, 1742: 10,000 cargas from named provinces and 5,000 more, contraband included.",
+   "normalized": {
+    "value": 414,
+    "unit": "tonnes per year",
+    "formula": "cargas x 60 Castilian lb x 0.460 kg"
+   },
+   "derived": true,
+   "formula": "10,000 + 5,000 cargas; the scan prints \"1 5 mil\"",
+   "source_ids": [
+    "pelaez2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en 600 mil libras, que hacen 10 mil cargas de 60 libras, á que añadiendo otras 5 mil cargas del resto de Guatemala, Gualan, Ni- caragua, y contrabando de las costas de Honduras, y Matina, re- sultan 1 5 m"
+  },
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1762,
+   "value": 56300,
+   "unit": "arrobas sold in Lisbon that year",
+   "scope": "Company cargoes, nearly all Pará cacao",
+   "note": "A series for 1760-1776 is in the maranhao_para dossier.",
+   "normalized": {
+    "value": 828,
+    "unit": "tonnes per year",
+    "formula": "Portuguese arrobas x 14.7 kg"
+   },
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Ai 56.300 6.775 1.969 4.186 - 87 2.082 1763). + é 23.991 1.695"
+  },
+  {
+   "metric": "cacao_exports",
+   "group": "n/a",
+   "year": 1775,
+   "value": 70900,
+   "unit": "arrobas sold in Lisbon that year",
+   "scope": "Company cargoes, nearly all Pará cacao",
+   "note": "",
+   "normalized": {
+    "value": 1042,
+    "unit": "tonnes per year",
+    "formula": "Portuguese arrobas x 14.7 kg"
+   },
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "w75 70.900 4.005 1.530 22.100 118.200 12.958"
+  },
+  {
+   "metric": "cacao_landed",
+   "group": "n/a",
+   "year": 1802,
+   "value": 20693,
+   "unit": "fanegas in that year",
+   "scope": "port of Veracruz, from Maracaibo and Caracas",
+   "note": "18,709 from Maracaibo and 1,984 from Caracas. Another 6,952 came from Tabasco, inside New Spain.",
+   "normalized": {
+    "value": 1035,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "18,709 + 1,984",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1.984 fanegas cacao de Caracas lOt.234 18.709 id. id. de Maracaibo .... 687.928 6.952 id. id. de Tabasto 315.902 1.746 arrobas almidón....... 2.550 28.019 qaints. palo de Campeche 38.958 4.910 libras añil • 4.910 6.586"
+  },
+  {
+   "metric": "cacao_landed",
+   "group": "n/a",
+   "year": 1803,
+   "value": 7965,
+   "unit": "fanegas in that year",
+   "scope": "port of Veracruz, from Maracaibo",
+   "note": "Tabasco sent 12,551.",
+   "normalized": {
+    "value": 398,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "7.965 fanegas cacao Maracaybo. | 235.040 12.551^ id. id. de Tabasco 470.229 474 quintales café 10.720 26.470 arrob"
+  },
+  {
+   "metric": "cacao_landed",
+   "group": "n/a",
+   "year": 1804,
+   "value": 8209.5,
+   "unit": "fanegas in that year",
+   "scope": "port of Veracruz, from Maracaibo and Caracas",
+   "note": "8,141 from Maracaibo and 68.5 from Caracas.",
+   "normalized": {
+    "value": 410,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "8,141 + 68.5",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "18.482 fanegas cacao tabasco. . . •$ 661.845 8.141 id. Maracaybo 806.097 68| id. Caracas 2.055 37.814 arrobas cera de la Habana, 576.886 1.928"
+  },
+  {
+   "metric": "cacao_used",
+   "group": "n/a",
+   "year": 1803,
+   "value": 30000,
+   "unit": "fanegas a year",
+   "scope": "New Spain",
+   "note": "Humboldt's estimate of what Mexico drank.",
+   "normalized": {
+    "value": 1500,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "This consumption appears to amount annually to 30,000 janegas, of the weight of 50 kilogrammes each.* The"
+  },
+  {
+   "metric": "cacao_price",
+   "group": "n/a",
+   "year": 1732,
+   "value": 45,
+   "unit": "piastres (pesos) per fanega",
+   "scope": "Caracas",
+   "note": "The price had been 80. It fell once the Company was the chief buyer.",
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "humboldt2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the price of the fanega fell, in 1732, to forty-five piastres, when it had before kept at eighty piastres. In 1763 the cultivation had so much augment"
+  },
+  {
+   "metric": "coffee_production",
+   "group": "n/a",
+   "year": 1767,
+   "value": 15600000,
+   "unit": "French livres weight",
+   "scope": "Saint-Domingue",
+   "note": "",
+   "normalized": {
+    "value": 7636,
+    "unit": "tonnes per year",
+    "formula": "French livres x 0.4895 kg"
+   },
+   "derived": true,
+   "formula": "15,600 milliers (thousands of livres)",
+   "source_ids": [
+    "hilliard1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en 1767 on ea ^ recueilli 15600 inilliers. Ejîlmatl"
+  },
+  {
+   "metric": "coffee_production",
+   "group": "n/a",
+   "year": 1774,
+   "value": 29700000,
+   "unit": "French livres weight",
+   "scope": "Saint-Domingue",
+   "note": "Hilliard's estimate. He called 48 million for 1775 far too high.",
+   "normalized": {
+    "value": 14538,
+    "unit": "tonnes per year",
+    "formula": "French livres x 0.4895 kg"
+   },
+   "derived": true,
+   "formula": "29,700 milliers (thousands of livres)",
+   "source_ids": [
+    "hilliard1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "récolte de 1774 à 2,9,700 milliers , mais à peine pourrait ► on évaluer cette"
+  },
+  {
+   "metric": "coffee_exports",
+   "group": "n/a",
+   "year": 1775,
+   "value": 45933941,
+   "unit": "French livres weight",
+   "scope": "Saint-Domingue to France",
+   "note": "Carried with other goods on 353 ships.",
+   "normalized": {
+    "value": 22485,
+    "unit": "tonnes per year",
+    "formula": "French livres x 0.4895 kg"
+   },
+   "derived": true,
+   "formula": "459,339 quintals 41 livres, written in words, x 100",
+   "source_ids": [
+    "raynal7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "quatre cens cinquante- neuf mille trois cens trente -neuf quintaux quarante-une liv. de café , qui valu- rent 21,81 8,62 il. 1 9 f. 6 den. ; dix-huit"
+  },
+  {
+   "metric": "coffee_production",
+   "group": "n/a",
+   "year": 1783,
+   "value": 44573400,
+   "unit": "French livres weight",
+   "scope": "Saint-Domingue",
+   "note": "Humboldt: price 50 francs a quintal.",
+   "normalized": {
+    "value": 21819,
+    "unit": "tonnes per year",
+    "formula": "French livres x 0.4895 kg"
+   },
+   "derived": true,
+   "formula": "445,734 quintals x 100",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The French part of St. Domingo produced in 1783 only 445,734 quintals of coffee; but five years afterwards it produced 762,865. And yet the price in 1783 was 50 francs the quintal, and 94 francs in 1788; which proves how much the use of coffee has been spreading in Europe - notwithstanding the advanced price. Yemen furnis"
+  },
+  {
+   "metric": "coffee_exports",
+   "group": "n/a",
+   "year": 1788,
+   "value": 68151181,
+   "unit": "French livres weight",
+   "scope": "Saint-Domingue",
+   "note": "The government's own accounts, printed in 1790. Edwards prints the same figure under 1791: see disputes.",
+   "normalized": {
+    "value": 33360,
+    "unit": "tonnes per year",
+    "formula": "French livres x 0.4895 kg"
+   },
+   "source_ids": [
+    "marbois"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fur les denrées exportées de la Colonie pendant l'année 178B (b) . S A V O I R : Ihr 70,227,709 Sucre blanc, à 36 93''77'S''^ Sucre brut , à 18 68,151,181 Café à 18 6,286,126 Coton à 12 930,0 r &i indigo. ... à. ., 5,1 SSjCuirsenban. à 2 7,807 C"
+  },
+  {
+   "metric": "coffee_exports",
+   "group": "n/a",
+   "year": 1788,
+   "value": 71663187,
+   "unit": "French livres weight a year",
+   "scope": "Saint-Domingue, average 1787-1789",
+   "note": "",
+   "normalized": {
+    "value": 35079,
+    "unit": "tonnes per year",
+    "formula": "French livres x 0.4895 kg"
+   },
+   "source_ids": [
+    "edwards1801"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Coffee lbs. 71,663,187 - 71,663,187"
+  },
+  {
+   "metric": "coffee_production",
+   "group": "n/a",
+   "year": 1801,
+   "value": 43420270,
+   "unit": "French livres weight",
+   "scope": "Saint-Domingue under Toussaint Louverture",
+   "note": "After ten years of war and the end of slavery, still over 60 percent of the 1788 figure.",
+   "normalized": {
+    "value": 21254,
+    "unit": "tonnes per year",
+    "formula": "French livres x 0.4895 kg"
+   },
+   "source_ids": [
+    "lacroix2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5o,ooo 5o,ooo 20,000 120,000 43,420,270 Caropêche. 47,i6i 1,392,407 5,329,066"
+  },
+  {
+   "metric": "coffee_exports",
+   "group": "n/a",
+   "year": 1740,
+   "value": 4971246,
+   "unit": "Dutch pounds",
+   "scope": "Suriname",
+   "note": "",
+   "normalized": {
+    "value": 2456,
+    "unit": "tonnes per year",
+    "formula": "Dutch pounds x 0.494 kg"
+   },
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "24228 4,971.246"
+  },
+  {
+   "metric": "coffee_exports",
+   "group": "n/a",
+   "year": 1773,
+   "value": 16315138,
+   "unit": "Dutch pounds",
+   "scope": "Suriname",
+   "note": "The peak in this series.",
+   "normalized": {
+    "value": 8060,
+    "unit": "tonnes per year",
+    "formula": "Dutch pounds x 0.494 kg"
+   },
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "16981 16315.138"
+  },
+  {
+   "metric": "coffee_exports",
+   "group": "n/a",
+   "year": 1785,
+   "value": 9787300,
+   "unit": "Dutch pounds",
+   "scope": "Suriname",
+   "note": "",
+   "normalized": {
+    "value": 4835,
+    "unit": "tonnes per year",
+    "formula": "Dutch pounds x 0.494 kg"
+   },
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "9,787*300"
+  },
+  {
+   "metric": "coffee_exports",
+   "group": "n/a",
+   "year": 1793,
+   "value": 3983576,
+   "unit": "pounds",
+   "scope": "Jamaica",
+   "note": "",
+   "normalized": {
+    "value": 1807,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "renny"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1802*|129,544|15,405|2,403|145,632|2,073|| 23] 2,079) 420] 9,108]/13,029| 3,983,576"
+  },
+  {
+   "metric": "coffee_exports",
+   "group": "n/a",
+   "year": 1802,
+   "value": 17961923,
+   "unit": "pounds",
+   "scope": "Jamaica",
+   "note": "Up more than four times in nine years, as Saint-Domingue fought its war.",
+   "normalized": {
+    "value": 8147,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "renny"
+   ],
+   "verification": "read_in_source",
+   "evidence": "648] 14,08 4 13,401,468 591| 7,793 17,961,923"
+  },
+  {
+   "metric": "coffee_reexports",
+   "group": "n/a",
+   "year": 1791,
+   "value": 962977,
+   "unit": "pounds",
+   "scope": "United States, foreign coffee",
+   "note": "Coffee grown elsewhere and carried on by United States ships.",
+   "normalized": {
+    "value": 437,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1791 74,504 962,977 492 8,322 2,840,310 1792 1,176,156"
+  },
+  {
+   "metric": "coffee_reexports",
+   "group": "n/a",
+   "year": 1793,
+   "value": 17580049,
+   "unit": "pounds",
+   "scope": "United States, foreign coffee",
+   "note": "Eighteen times the 1791 figure.",
+   "normalized": {
+    "value": 7974,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1793 4,539,809 17,580,049 14,361 234,875 4,110,240 1794"
+  },
+  {
+   "metric": "coffee_reexports",
+   "group": "n/a",
+   "year": 1796,
+   "value": 62385117,
+   "unit": "pounds",
+   "scope": "United States, foreign coffee",
+   "note": "By weight, about 85 percent of what Saint-Domingue shipped in 1788. The table does not say which islands grew it.",
+   "normalized": {
+    "value": 28297,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1796 34,848,644 62,385,117 491,330 928,107 6,794,346 1797"
+  },
+  {
+   "metric": "coffee_reexports",
+   "group": "n/a",
+   "year": 1801,
+   "value": 45106494,
+   "unit": "pounds",
+   "scope": "United States, foreign coffee",
+   "note": "",
+   "normalized": {
+    "value": 20460,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1801 97,565,732 45,106,494 3,153,139 7,012,155 17,159,016"
+  },
+  {
+   "metric": "cotton_exports",
+   "group": "n/a",
+   "year": 1760,
+   "value": 651,
+   "unit": "arrobas in that year",
+   "scope": "São Luís do Maranhão",
+   "note": "",
+   "normalized": {
+    "value": 9.6,
+    "unit": "tonnes per year",
+    "formula": "Portuguese arrobas x 14.7 kg"
+   },
+   "derived": true,
+   "formula": "the scan prints \"65 1\"",
+   "source_ids": [
+    "gaioso"
+   ],
+   "verification": "read_in_source",
+   "evidence": "pois principiando por 65 1 arrobas"
+  },
+  {
+   "metric": "cotton_exports",
+   "group": "n/a",
+   "year": 1769,
+   "value": 25470,
+   "unit": "arrobas in that year",
+   "scope": "São Luís do Maranhão",
+   "note": "",
+   "normalized": {
+    "value": 374,
+    "unit": "tonnes per year",
+    "formula": "Portuguese arrobas x 14.7 kg"
+   },
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "25.470 arrôbas de algodão, 130 de cera, 1.107 de gengibre, 555 de arroz"
+  },
+  {
+   "metric": "cotton_exports",
+   "group": "n/a",
+   "year": 1777,
+   "value": 40553,
+   "unit": "arrobas in that year",
+   "scope": "São Luís do Maranhão",
+   "note": "",
+   "normalized": {
+    "value": 596,
+    "unit": "tonnes per year",
+    "formula": "Portuguese arrobas x 14.7 kg"
+   },
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "40.553 arrôbas de algodão, 293 de cacau, 941 de gengibre"
+  },
+  {
+   "metric": "cotton_exports",
+   "group": "n/a",
+   "year": 1788,
+   "value": 63510,
+   "unit": "arrobas in that year",
+   "scope": "São Luís do Maranhão",
+   "note": "11,354 bags in 36 ships.",
+   "normalized": {
+    "value": 934,
+    "unit": "tonnes per year",
+    "formula": "Portuguese arrobas x 14.7 kg"
+   },
+   "derived": true,
+   "formula": "the scan prints \"635io\"",
+   "source_ids": [
+    "gaioso"
+   ],
+   "verification": "read_in_source",
+   "evidence": "sacas de algodão com 635io arrobas 1 5 libras em pluma"
+  },
+  {
+   "metric": "cotton_exports",
+   "group": "n/a",
+   "year": 1809,
+   "value": 226898,
+   "unit": "arrobas a year",
+   "scope": "São Luís do Maranhão, average 1805-1812",
+   "note": "42,341 bags.",
+   "normalized": {
+    "value": 3335,
+    "unit": "tonnes per year",
+    "formula": "Portuguese arrobas x 14.7 kg"
+   },
+   "source_ids": [
+    "gaioso"
+   ],
+   "verification": "read_in_source",
+   "evidence": "media do algodão , nos ditos 8 annos , foi de 423i4 i sacas , com 226898 arrobas 16 libras de algodão em pluma, h"
+  },
+  {
+   "metric": "cotton_exports",
+   "group": "n/a",
+   "year": 1775,
+   "value": 2689282,
+   "unit": "French livres weight",
+   "scope": "Saint-Domingue to France",
+   "note": "",
+   "normalized": {
+    "value": 1316,
+    "unit": "tonnes per year",
+    "formula": "French livres x 0.4895 kg"
+   },
+   "derived": true,
+   "formula": "26,892 quintals 82 livres, written in words, x 100",
+   "source_ids": [
+    "raynal7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "vingt-fix mille huit cens quatre-vingt douze quintaux quatre-vingt-deux livres de coton , qui valu- rent 6,723,205 1. ; quatorze mille cent v"
+  },
+  {
+   "metric": "cotton_exports",
+   "group": "n/a",
+   "year": 1788,
+   "value": 6286126,
+   "unit": "French livres weight",
+   "scope": "Saint-Domingue",
+   "note": "More than double 1775.",
+   "normalized": {
+    "value": 3077,
+    "unit": "tonnes per year",
+    "formula": "French livres x 0.4895 kg"
+   },
+   "source_ids": [
+    "marbois"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fur les denrées exportées de la Colonie pendant l'année 178B (b) . S A V O I R : Ihr 70,227,709 Sucre blanc, à 36 93''77'S''^ Sucre brut , à 18 68,151,181 Café à 18 6,286,126 Coton à 12 930,0 r &i indigo. ... à. ., 5,1 SSjCuirsenban. à 2 7,807 C"
+  },
+  {
+   "metric": "cotton_imports",
+   "group": "n/a",
+   "year": 1786,
+   "value": 19900000,
+   "unit": "pounds",
+   "scope": "England, all origins",
+   "note": "15 million from the Americas, 5 million from Smyrna and Turkey. The parts add to 19.9 million.",
+   "normalized": {
+    "value": 9026,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "baines"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From the British West Indies .... 5,800,000 lbs. . . French and Spanish Colonies . 5,500,000 . . Dutch Colonies ..... 1,600,000 . . Portuguese Colonies .... 2,000,000 . . Smyrna and Turkey . . . £,000,000 Total . . . . 19,900,000 lbs. * Evidence of Mr. J. Kempton, an American, before the Select"
+  },
+  {
+   "metric": "cotton_imports",
+   "group": "n/a",
+   "year": 1787,
+   "value": 22600000,
+   "unit": "pounds",
+   "scope": "Great Britain, all origins",
+   "note": "16.8 million pounds came from American colonies.",
+   "normalized": {
+    "value": 10251,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "derived": true,
+   "formula": "6.6 + 6.0 + 1.7 + 2.5 + 0.1 + 5.7 million",
+   "source_ids": [
+    "macpherson4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "British West-Indies* 6,600,000 French and Spanish colonies 6,000,000 Dutch ditto - - 1,700,000 Portuguese ditto - 2,500,000 East-India, procured from Ostend - - 100,000 Worked up in pounds. Candle wicks - - 1,500,000 Hosiery - - 1,500,000 Cotton goods mixed with silk or linen - - 2,000,000 Fustians - - 6,000,000 Calicoes and muslins - 11,600,000 Smyrna or Turkey 5,700,000 22,600,000 22,600,000 At this time the number of water mills, or machines, for fpinning twill cotton yarn for warps, as near as intelligence could be obtained, was as follows. Berk-shire T"
+  },
+  {
+   "metric": "cotton_exports",
+   "group": "n/a",
+   "year": 1794,
+   "value": 1601760,
+   "unit": "pounds",
+   "scope": "United States",
+   "note": "Cotton of all kinds, some of it foreign.",
+   "normalized": {
+    "value": 727,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1794 1,601,760 1795 6,276,300 1796 6,106,729 179"
+  },
+  {
+   "metric": "cotton_exports",
+   "group": "n/a",
+   "year": 1801,
+   "value": 20911201,
+   "unit": "pounds",
+   "scope": "United States",
+   "note": "From general knowledge: the cotton gin dates from 1793-1794, and most of this crop was picked by enslaved people.",
+   "normalized": {
+    "value": 9485,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1801 20,911,201 1802 - 27,501,075 5,250,000"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1587,
+   "value": 35444,
+   "unit": "hides in one fleet",
+   "scope": "Santo Domingo to Seville",
+   "note": "",
+   "source_ids": [
+    "acosta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the fleet, the yere 1587, there came from Santo Domingo 35444 hides, and from New Spaine 64350, which they value at 96532 peeces, so as when they discharge one of these fleetes it is admirable to behold the river of Seville, and in the arsenall (where they vnlade) so many hides and so much marchandize. There are also gr"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1587,
+   "value": 64350,
+   "unit": "hides in one fleet",
+   "scope": "New Spain to Seville",
+   "note": "Acosta values these at 96,532 pesos, or 1.5 pesos each.",
+   "source_ids": [
+    "acosta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the fleet, the yere 1587, there came from Santo Domingo 35444 hides, and from New Spaine 64350, which they value at 96532 peeces, so as when they discharge one of these fleetes it is admirable to behold the river of Seville, and in the arsenall (where they vnlade) so many hides and so much marchandize. There are also gr"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1612,
+   "value": 20000,
+   "unit": "hides a year",
+   "scope": "eastern Cuba, governor of Santiago's estimate",
+   "note": "Hides taken, not exports counted. The scan says early \"xvi\", but the governor named served in the 1610s.",
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "leriverend"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en los primeros años del xvi el gobernador de San- tiago, Navia Castrillón, estimaba en veinte mil los cueros beneficiados por año, es preciso admitir que la pérdida de carnes, por falta d"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1749,
+   "value": 60000,
+   "unit": "hides a year",
+   "scope": "Cuba, output of the colony",
+   "note": "Output, not exports.",
+   "source_ids": [
+    "leriverend"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hacia 1749 se estimaban en 60,000 los cueros. producidos por la colonia y su importancia hacía de este ramo u"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1711,
+   "value": 110000,
+   "unit": "half-hides of tanned sole leather a year",
+   "scope": "Brazil to Portugal",
+   "note": "50,000 from Bahia, 40,000 from Pernambuco, 20,000 from Rio. Two halves make a hide. Some of Rio's came from the Portuguese post at Colonia on the Plata.",
+   "derived": true,
+   "formula": "the source writes the number in words: 50,000 + 40,000 + 20,000",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "vão cada anno da Bahia para o Reino até cin- coenta mil meios de sola; de Pernambuco quarenta mil; e do Rio de Janeiro (não sei se computando os que vinhão da nova Colonia, ou só os do mesmo rio, e outras capitanias do Sul) até vinte mil meios de sola : que vem a ser por todas,"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1658,
+   "low": 286000,
+   "high": 308000,
+   "unit": "hides in one season, contraband",
+   "scope": "Río de la Plata in 22 foreign ships",
+   "note": "22 ships with 13,000 or 14,000 hides each.",
+   "derived": true,
+   "formula": "22 ships x 13,000 or 14,000",
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The 22 Dutch Ships that we found at Buenos Ayres were each of them laden with 13 or 14000 Bull-hides 7 at upthe R.delaPlata. 21 at leaft"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1750,
+   "value": 150000,
+   "unit": "hides a year",
+   "scope": "Río de la Plata to Spain, average 1748-1753",
+   "note": "Worth 3,240,000 French livres.",
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "raynal4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cent cinquante mille 2> e s& eux Indes. 2$j cuirs qui rendirent 3,240,000 livres. Tout"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1783,
+   "value": 1400000,
+   "unit": "hides in that year",
+   "scope": "Río de la Plata",
+   "note": "Far above every other year. Probably cargoes held back by the war with Britain.",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1783 no less than 1,400,000 hides were officially registered for exportation, besides a vast number clandestinely shipped"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1792,
+   "value": 825609,
+   "unit": "hides in that year",
+   "scope": "Río de la Plata to Spain only",
+   "note": "Leaves out hides taken away by slave ships.",
+   "source_ids": [
+    "wilcocke"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1792, no less than 825,609 hides were shipped for Spain alone, exclusive of those which were taken by such slave-ships as had sold their cargoes there, in purs"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1794,
+   "value": 758117,
+   "unit": "hides a year",
+   "scope": "Río de la Plata to Spain, average 1792-1796",
+   "note": "",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El cuadro adjunto presenta un estado del comercio marítimo de todos los puertos del río de la Plata, to- mando el término medio de los cinco últimos años de paz que han transcurrido durante mi estancia en el país … Detalle de las mercancías exportadas en los 47 buques. Cueros de, toro en pelolais OS o eN IRAN 758.117"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1799,
+   "value": 174000,
+   "unit": "ox hides a year",
+   "scope": "Venezuela, customs books",
+   "note": "Smuggled hides are not in the books, says Humboldt.",
+   "source_ids": [
+    "humboldt2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the exportation of hides from the whole capitania-general of Caracas amounted annually to 174,000 skins of oxen, and 11,500 of goats. When we reflect, that these documents are taken from the books of the custom-houses, where no mention is made of the fraudulent dealings in hides, we are tempted to believe that the estimate of 1,"
+  },
+  {
+   "metric": "yerba_exports",
+   "group": "n/a",
+   "year": 1713,
+   "value": 75000,
+   "unit": "arrobas a year",
+   "scope": "Paraguay to Peru and Chile",
+   "note": "More than 50,000 to Peru and 25,000 to Chile. One third of the Peru share was the fine caaminí grade.",
+   "normalized": {
+    "value": 862,
+    "unit": "tonnes per year",
+    "formula": "Spanish arrobas x 11.5 kg"
+   },
+   "derived": true,
+   "formula": "50,000 + 25,000",
+   "source_ids": [
+    "frezier"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There comes yearly from Paraguay into Peru above 50000 Arrovaty being 12000 Hundred Weight of both Sorts j whereof the South- Sea. 2^3 whereof, at leaft, one Third is of the Camini, withoue reckoning 25000 Arrovas, of that of Polos for Chili. They pay for each Parcel, containing"
+  },
+  {
+   "metric": "yerba_exports",
+   "group": "n/a",
+   "year": 1726,
+   "value": 50000,
+   "unit": "arrobas in that year",
+   "scope": "Paraguay",
+   "note": "Azara gives 12,500 quintales.",
+   "normalized": {
+    "value": 575,
+    "unit": "tonnes per year",
+    "formula": "Spanish arrobas x 11.5 kg"
+   },
+   "derived": true,
+   "formula": "12,500 quintales x 4 arrobas",
+   "source_ids": [
+    "azara"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el año de 1726 se estra- geron del Paraguay 12.500 quintales de ella, y el de 1798, 50.000."
+  },
+  {
+   "metric": "yerba_exports",
+   "group": "n/a",
+   "year": 1790,
+   "value": 195102,
+   "unit": "arrobas a year",
+   "scope": "Paraguay, average 1788-1792",
+   "note": "181,955 to Buenos Aires, 9,759 to Santa Fe, 3,388 to Corrientes.",
+   "normalized": {
+    "value": 2244,
+    "unit": "tonnes per year",
+    "formula": "Spanish arrobas x 11.5 kg"
+   },
+   "source_ids": [
+    "azara"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Yerba arrobas. . 181.955 9.759 3.388 0 195.102"
+  },
+  {
+   "metric": "yerba_exports",
+   "group": "n/a",
+   "year": 1798,
+   "value": 200000,
+   "unit": "arrobas in that year",
+   "scope": "Paraguay",
+   "note": "Four times the 1726 figure.",
+   "normalized": {
+    "value": 2300,
+    "unit": "tonnes per year",
+    "formula": "Spanish arrobas x 11.5 kg"
+   },
+   "derived": true,
+   "formula": "50,000 quintales x 4 arrobas",
+   "source_ids": [
+    "azara"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el año de 1726 se estra- geron del Paraguay 12.500 quintales de ella, y el de 1798, 50.000."
+  },
+  {
+   "metric": "mercury_output",
+   "group": "n/a",
+   "year": 1570,
+   "value": 1305,
+   "unit": "quintals a year",
+   "scope": "Huancavelica, Peru, average 1570-1576",
+   "note": "",
+   "normalized": {
+    "value": 60.0,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "derived": true,
+   "formula": "9,137 / 7 years",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From 1570 to 1576 9,137 bape 1576 1586 60,000"
+  },
+  {
+   "metric": "mercury_output",
+   "group": "n/a",
+   "year": 1577,
+   "value": 6000,
+   "unit": "quintals a year",
+   "scope": "Huancavelica, Peru, average 1577-1586",
+   "note": "",
+   "normalized": {
+    "value": 276,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "derived": true,
+   "formula": "60,000 / 10 years",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1576 1586 60,000"
+  },
+  {
+   "metric": "mercury_output",
+   "group": "n/a",
+   "year": 1590,
+   "value": 6650,
+   "unit": "quintals a year",
+   "scope": "Huancavelica, Peru, average 1590-1598",
+   "note": "",
+   "normalized": {
+    "value": 306,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "derived": true,
+   "formula": "59,850 / 9 years",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1590 1598 59,850"
+  },
+  {
+   "metric": "mercury_output",
+   "group": "n/a",
+   "year": 1611,
+   "value": 7455,
+   "unit": "quintals a year",
+   "scope": "Huancavelica, Peru, average 1611-1622",
+   "note": "",
+   "normalized": {
+    "value": 343,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "derived": true,
+   "formula": "(30,000 + 59,463) / 12 years",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1611: 1615. 30,000 1616 1622 59,463"
+  },
+  {
+   "metric": "mercury_output",
+   "group": "n/a",
+   "year": 1623,
+   "value": 4200,
+   "unit": "quintals a year",
+   "scope": "Huancavelica, Peru, average 1623-1645",
+   "note": "",
+   "normalized": {
+    "value": 193,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "derived": true,
+   "formula": "96,600 / 23 years",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1623 1645 96,600"
+  },
+  {
+   "metric": "mercury_output",
+   "group": "n/a",
+   "year": 1667,
+   "value": 8171,
+   "unit": "quintals a year",
+   "scope": "Huancavelica, Peru, average 1667-1672",
+   "note": "",
+   "normalized": {
+    "value": 376,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "derived": true,
+   "formula": "49,026 / 6 years",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From 1667 to 1672 49,026 quintals"
+  },
+  {
+   "metric": "mercury_output",
+   "group": "n/a",
+   "year": 1713,
+   "value": 3440,
+   "unit": "quintals a year",
+   "scope": "Huancavelica, Peru, average 1713-1724",
+   "note": "",
+   "normalized": {
+    "value": 158,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "derived": true,
+   "formula": "41,283 / 12 years",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From 1713.to 1724 41,283 quintals"
+  },
+  {
+   "metric": "mercury_output",
+   "group": "n/a",
+   "year": 1737,
+   "value": 5452,
+   "unit": "quintals a year",
+   "scope": "Huancavelica, Peru, average 1737-1748",
+   "note": "",
+   "normalized": {
+    "value": 251,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "derived": true,
+   "formula": "65,426 / 12 years",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1737. 1748 65,426"
+  },
+  {
+   "metric": "mercury_output",
+   "group": "n/a",
+   "year": 1790,
+   "value": 2021,
+   "unit": "quintals in that year",
+   "scope": "Huancavelica, Peru",
+   "note": "After the upper works fell in.",
+   "normalized": {
+    "value": 93.0,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1790 - + 2021 quintals"
+  },
+  {
+   "metric": "mercury_landed",
+   "group": "n/a",
+   "year": 1768,
+   "value": 8001,
+   "unit": "quintals in one fleet",
+   "scope": "Veracruz, from Cádiz, for the Crown",
+   "note": "",
+   "normalized": {
+    "value": 368,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "POR CUENTTA DE S. M. 8.001 Quinttales de azogue. 010 cañ"
+  },
+  {
+   "metric": "mercury_landed",
+   "group": "n/a",
+   "year": 1802,
+   "value": 34000,
+   "unit": "quintals in that year",
+   "scope": "Veracruz, for the Crown",
+   "note": "Probably stocks held back by the war with Britain.",
+   "normalized": {
+    "value": 1564,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "34.000 quintales de azogue para las minas, y otros muchos ar"
+  },
+  {
+   "metric": "mercury_landed",
+   "group": "n/a",
+   "year": 1803,
+   "value": 50000,
+   "unit": "quintals in that year",
+   "scope": "Veracruz, for the Crown",
+   "note": "One scan of Lerdo reads 60,000. A second scan and Humboldt's French text both read 50,000.",
+   "normalized": {
+    "value": 2300,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "no se han incluido 50.000 quintales de azogue, 280.000 resm"
+  },
+  {
+   "metric": "mercury_landed",
+   "group": "n/a",
+   "year": 1804,
+   "value": 20000,
+   "unit": "quintals in that year, at least",
+   "scope": "Veracruz, for the Crown",
+   "note": "",
+   "normalized": {
+    "value": 920,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ha introducido mas de 20.000 qq, de azogne para las minas,"
+  },
+  {
+   "metric": "mercury_used",
+   "group": "n/a",
+   "year": 1772,
+   "value": 9570,
+   "unit": "quintals a year",
+   "scope": "New Spain, average 1762-1781",
+   "note": "191,405 quintals in all.",
+   "normalized": {
+    "value": 440,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "derived": true,
+   "formula": "191,405 / 20 years",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Upon the whole, from 1762 to 1781, the amalgamation works of New Spain, destroyed the enormous sum of 191,405 quin- * For these mines and those of Almadenejos, see the in- teresting researches of M.Coquebert de Montbret, in the Journal des Mines, No. 17, p. 396, CHAP. KI.] KINGDOM OF NEW SPAIN. — ~ 283 tals *, of wh"
+  },
+  {
+   "metric": "mercury_used",
+   "group": "n/a",
+   "year": 1803,
+   "value": 25000,
+   "unit": "quintals a year, more than",
+   "scope": "New Spain, Peru, Chile and the Plata",
+   "note": "",
+   "normalized": {
+    "value": 1150,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "source_ids": [
+    "humboldt3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the whole of Spanish America, namely, Mexico, Peru, Chili, and the Kingdom of Buenos Ayres, (for elsewhere the process of amalgamation is unknown) annually consume more than 25,000 quintals"
+  },
+  {
+   "metric": "mita_draft",
+   "group": "indigenous",
+   "year": 1618,
+   "value": 2200,
+   "unit": "men on the draft list",
+   "scope": "Andean provinces bound to Huancavelica",
+   "note": "620 by 1645.",
+   "derived": true,
+   "formula": "2,000 in the general draft + 200 more",
+   "source_ids": [
+    "mem1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en todos los arrendamientos pasados se sacaban 200 Indios de las gruesas para obras y desmontes, y otros se pagaban de la Real Hacienda, y considerando que estos mismos podian servir en la labor y beneficio, capitulé con los mineros que repartiéndose estos 200 Indios mas, se obligasen á meter en los almace- nes 600 quintales demás de los 6,000 que están obligados por los 2,000 Indios del repartimiento general"
+  },
+  {
+   "metric": "mita_draft",
+   "group": "indigenous",
+   "year": 1724,
+   "value": 447,
+   "unit": "men actually obtained",
+   "scope": "Andean provinces bound to Huancavelica",
+   "note": "620 were owed. Year approximate.",
+   "source_ids": [
+    "mem3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fue el de 620 Indios , pero este muchos años há que ha sido deseado y nunca cumplido : y el que en el goviemo que se ha referido tubo el Marqués de Casaconcha se pudo conseguir , fue solamente de 447"
+  },
+  {
+   "metric": "captives_landed",
+   "group": "african_enslaved",
+   "year": 1751,
+   "value": 22927,
+   "unit": "people",
+   "scope": "Amazonia (Maranhão and Pará), 1751-1775",
+   "note": "Up from 1,668 in the 25 years before.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1751-1775: 22,927 people landed in Amazonia (region group: Brazil). 1751-1775: 176,071 peo"
+  },
+  {
+   "metric": "captives_landed",
+   "group": "african_enslaved",
+   "year": 1776,
+   "value": 44630,
+   "unit": "people",
+   "scope": "Amazonia (Maranhão and Pará), 1776-1800",
+   "note": "",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1776-1800: 44,630 people landed in Amazonia (region group: Brazil). 1776-1800: 223,793 peo"
+  },
+  {
+   "metric": "captives_landed",
+   "group": "african_enslaved",
+   "year": 1776,
+   "value": 339685,
+   "unit": "people",
+   "scope": "Saint-Domingue, 1776-1800",
+   "note": "The table does not say which crops they were sent to.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1776-1800: 339,685 people landed in Saint-Domingue (region group: French Caribbean). 1776-1800:"
+  },
+  {
+   "metric": "cotton_imports_share",
+   "group": "n/a",
+   "year": 1796,
+   "value": 40,
+   "unit": "percent of raw cotton landed",
+   "scope": "Liverpool, cotton from Brazil, 1791-1801",
+   "note": "The year shown is the midpoint. About equal to the West Indies. One port, not all Britain.",
+   "source_ids": [
+    "pereira"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "mercury_released",
+   "group": "n/a",
+   "year": 1687,
+   "value": 17000,
+   "unit": "tonnes over 1564-1810",
+   "scope": "Huancavelica smelters, mercury vapour",
+   "note": "A modern estimate for the whole period; the year shown is its midpoint. The same study puts losses at Potosí's silver mills at about 39,000 tonnes.",
+   "source_ids": [
+    "robins"
+   ],
+   "verification": "search_snippet"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "cacao (Caracas)",
+   "from": 1620,
+   "to": 1810,
+   "rank": 1,
+   "labour": "Native encomienda workers, then enslaved Africans",
+   "destination": "Mexico first, then Spain; Curaçao by smuggling",
+   "text": "In the 17th century cacao moved the province from Native encomienda labour to African slavery.",
+   "source_ids": [
+    "ferry"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "commodity": "cacao (Pará)",
+   "from": 1650,
+   "to": 1777,
+   "rank": 1,
+   "labour": "Mission peoples of the Amazon, drafted as paddlers and gatherers",
+   "destination": "Lisbon",
+   "text": "Missionaries used the Native people in their charge to gather cacao, cinnamon, vanilla and sarsaparilla in the forest. Hemming credits their woodcraft: they knew the trees and could march for days.",
+   "source_ids": [
+    "hemming"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The missionaries also used the Indians in their care to extract the ‘spices of the sertao’ — cacao, cinnamon, vanilla, sarsaparilla and other plants. The Indians’ great skills as woodsmen, their feel for the forest, the ability to recognise every tree and bush, and the endurance to march for days on end without tiring, all made them far better gatherers than whites or blacks. As early as 1699 the settlers complained that the missionaries ‘keep their Indians continually occupied in extracting spices, refusing [Indians] to the settlers or even to the royal service’. The King then ordered the missionaries ‘n"
+  },
+  {
+   "commodity": "cacao (Guayaquil)",
+   "from": 1600,
+   "to": 1810,
+   "rank": 1,
+   "labour": "",
+   "destination": "Mexico, Lima, Spain",
+   "text": "By the 1620s growers around Guayaquil had many cacao groves along the rivers, and the trees had made many of them rich.",
+   "recalled_part": "Enslaved and free people of African descent and Native workers all tended the groves.",
+   "source_ids": [
+    "vazquez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "por las riberas tienen los vezinos de Guayaquil muchas arboledas, o chacras, de arboles de cacao cargados de masorcas de cacao, y otras frutas muy buenas, naranjas en abundancia, y limas, estos arboles del cacao no se crian con la delicadeza y enfado que los de la Nueua Esparia, y Hon- duras, despues que los an sembrado an enrriquisido a muchos y en- grosado los diesmos, y rentas"
+  },
+  {
+   "commodity": "coffee (Saint-Domingue)",
+   "from": 1735,
+   "to": 1803,
+   "rank": 2,
+   "labour": "Enslaved Africans",
+   "destination": "France, which sold most of it abroad",
+   "text": "The North alone had 2,009 coffee estates when Moreau de Saint-Méry counted them, against 288 sugar estates.",
+   "recalled_part": "It could be grown on slopes that sugar could not use. Free people of colour owned many of the smaller estates.",
+   "source_ids": [
+    "moreau1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La Partie du Nord renferme à elle feule, 288 fucre- ries j 443 indigcteries j 66 cotonneries , 2,009 cafeteries , 46 guildiverie"
+  },
+  {
+   "commodity": "cotton (Maranhão)",
+   "from": 1760,
+   "to": 1812,
+   "rank": 1,
+   "labour": "Enslaved Africans",
+   "destination": "Lisbon and Porto, then British mills",
+   "text": "From 651 arrobas in 1760, São Luís reached 226,898 a year in 1805-1812.",
+   "recalled_part": "A Crown-chartered company began the trade in 1755 by selling captives to planters on credit.",
+   "source_ids": [
+    "gaioso"
+   ],
+   "verification": "read_in_source",
+   "evidence": "principiando por 65 1 arrobas, apenas … media do algodão , nos ditos 8 annos , foi de 423i4 i sacas , com 226898 arrobas 16 libras de algodão em pluma, h"
+  },
+  {
+   "commodity": "ox hides (Río de la Plata)",
+   "from": 1600,
+   "to": 1810,
+   "rank": 2,
+   "labour": "Mounted hunters and herders: Native, enslaved, free Black and Spanish",
+   "destination": "Spain; Portugal and the Netherlands by smuggling",
+   "text": "Hides were the ranchers' main source of money at Montevideo. They sold for 6 to 9 reales each by size.",
+   "recalled_part": "Silver, not hides, was most of the value leaving Buenos Aires.",
+   "source_ids": [
+    "concolor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El principal renglón de que sacan dinero los hacendados es el de los cueros de toros, novillos y vacas, que regular¬ mente venden allí de seis á nueve reales, á proporción del ta"
+  },
+  {
+   "commodity": "yerba mate (Paraguay)",
+   "from": 1600,
+   "to": 1810,
+   "rank": 1,
+   "labour": "Guaraní and other Native men, later also hired free men in debt",
+   "destination": "Chile, Peru, Buenos Aires",
+   "text": "Many thousands of men worked all year in the far forests. Those who hired them seldom grew rich and the workers lived in \"constant wretchedness\". Dobrizhoffer says only the merchants who took it to Peru and Chile gained.",
+   "source_ids": [
+    "dobr"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the remotest forests, many thousands of men are employed unceasingly in the preparation of this herb during every part of the year, and many thousands of oxen are annually consumed in these labours. But who shall number the multitude of mules, not only occupied in transporting the herb, but destroyed by the asperities and the length of the journey? Hence they who hire the labourers that collect the herb, who supply oxen, mules, and the various iron implements, seldom grow rich, and they who are hired for this business live amidst constant wretchedness. The merchants who import it into Peru and Chili are the only gainers, and their gains are immense. If in all Paraguay there are a few opulent men, they have amassed their wealth from dealing in the Herb of Paraguay, an"
+  },
+  {
+   "commodity": "mercury (Huancavelica and Almadén)",
+   "from": 1570,
+   "to": 1810,
+   "rank": 1,
+   "labour": "Andean men drafted by the mita; convicts and enslaved people in Spain",
+   "destination": "Silver mills of Potosí and Mexico",
+   "text": "The Crown sold the mercury. Almadén mercury was a third cheaper than Idria's, so handing it out was a favour, and officials favoured the richest. The poorest miners could get none.",
+   "recalled_part": "Refiners needed mercury to pull silver out of ore, so mercury sales also let the Crown check how much silver a miner should be declaring.",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "They know very well that to distri- bute mercury, and especially that of Almaden, which is one third cheaper than that of Idria, is conceding a favour; .and in the colonies as every where. else, it is profitable to favour the richest and most powerful individuals. From this state of things, the poorest miners, those of Tasco, Temascaltepec,. or Copala, cannot procure mercury, when the great works of Guanaxuato and Real del Monte have it in abundance. cuaP.xt.] | KINGDOM OF NEW SPAIN. 285 - The ‘general superintendency of the mines in S"
+  },
+  {
+   "commodity": "Caracas Company profits",
+   "from": 1748,
+   "to": 1753,
+   "rank": 1,
+   "labour": "",
+   "destination": "San Sebastián and Cádiz",
+   "text": "The Company took goods worth 3.2 million livres to the colony each year and sold what it brought back for 6.8 million. After costs and duties its real gain was 1.7 million. Cacao was 5.3 million of its sales.",
+   "source_ids": [
+    "raynal4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Depuis 1748 jufqu'en 175 3 , la compagnie porta tous les ans dans la colo- nie pour 3,157,327 livres en marchandifes. Tous les ans elle en retira 239,144 livres en argent; trente - fept mille quintaux de cacao quelle vendit 5,332,000 livres; deux mille cinq cens quintaux de tabac qu'elle vendit 178,200 livres ; cent cinquante-fept quintaux d'indigo qu'elle vendit 198,990 liv. vingt-deux mille cuirs en poil qu'elle vendit 356,400 livres ; du dividi qu'elle vendit 27,000 livres : de forte que fes retours mon- tèrent à 6,83 1,734 liv. Le bénéfice apparent fut donc de 3,634,407 livres. Nous difons apparent, parce que fur cette fomme les frais & les droits confommèrent 1,932,500 1. La compagnie n'eut de gain réel que 1 ,70 1 ,897 1. Toutes ces branches de commerce ont"
+  },
+  {
+   "commodity": "French resale of colonial coffee",
+   "from": 1775,
+   "to": 1775,
+   "rank": 1,
+   "labour": "",
+   "destination": "Buyers outside France",
+   "text": "France took in colonial goods worth 126 million livres in 1775 and used only 53 million. It sold the rest abroad. Coffee alone earned 23.7 million livres.",
+   "source_ids": [
+    "raynal7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cinq cens foixante-deux navires 126)378,155 liv. 18 f. 8 deniers. Le royaume ne confomma de ces produc- tions que pour 52,793,763 1. 5 f. 8 deniers. l! en vendit donc à l'étranger pour 73 ,5 84,392 L 13 fols. Cette grande exportation fut formée pat tm million quarante mille neuf cens quatre- vingt-dJLX-hiiit quintaux foixante-fix livres dé DES DEVX Indes, 223 fucfe , qui rendirent 38,703,463 liv. ; par cinq cens mille cinq cens quatre-vingt-deux quintaux quarante-iix livres de café, qui ren- dirent 23,727,608 liv. 13 fols; par onze mille trois cens fix quintaux trente-huit livres d'in- digo, qui rendirent ^,610,423 liv.; par fept miliv; neuf cens vingt-deux quintaux foixante- quinze liv. de cacao, qui rendirent 554,592!. 10 fols; par quinze cens trente-un quintaux f"
+  }
+ ],
+ "life": [
+  {
+   "aspect": "food",
+   "period": "about 1803",
+   "text": "Chocolate was not a luxury in the Spanish colonies but a basic need, Humboldt wrote.",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the Spanish Colonies, cho- colate is not considered an object of luxury, but of prime necessity. It is, in fact, a very healthy and nutritive al"
+  },
+  {
+   "aspect": "food",
+   "period": "1760s",
+   "text": "In the coast valleys of Venezuela people drank cacao at all hours, mostly sweetened with raw brown sugar.",
+   "source_ids": [
+    "cisneros"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El Cacao que se consume en el País, es con tanto excesso, que se hace increíble, porque se tiene por preciso alimento: Unos lo toman en Chocolate, otros (y son los más) sin Cane- la, ni Azúcar, sólo con Papelón, que es una especie de Azúcar prieto; y en todos los Valles de la Costa del Mar, y Ciudades de Tierra adentro lo toman sin ninguna especie de dul- ce, que llaman Cerrero, y á todas horas del día, por cuya razón debemos considerar con- sumidas en el propio País 34.109 fanegas, y 90 libras"
+  },
+  {
+   "aspect": "work",
+   "period": "about 1800",
+   "text": "Free Black and mulatto porters waded waist-deep through the surf at La Guaira to load cacao.",
+   "source_ids": [
+    "humboldt1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The free mulattoes and negroes, who carry the cacao on board the ships, are a class of men remarkable for muscular strength. They wade up to their waists through the water"
+  },
+  {
+   "aspect": "food",
+   "period": "1750s",
+   "text": "People of every rank, age and sex drank yerba mate in Paraguay. Dobrizhoffer compares it to chocolate, coffee, tea and spirits elsewhere.",
+   "source_ids": [
+    "dobr"
+   ],
+   "verification": "read_in_source",
+   "evidence": "This nectar of Paraguay is relished by every rank, age, and sex, and is to them what chocolate, coffee, Chinese tea, and spirits are to other nations. The herb, after hav"
+  },
+  {
+   "aspect": "work",
+   "period": "early 1600s",
+   "text": "Yerba workers ate only mushrooms, fruit and wild roots. An overseer met any rest with angry words and sometimes blows. Eight or nine men then carried out one or two hundred quintales, each with five or six arrobas (about 60 kg) on his back.",
+   "source_ids": [
+    "montoya2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "omer en todo el dia mas que los hongos,frutas,o raizes filneftres , que fu ventura les ofrece por los mantes,eftan en continua accion, y trabajo, tenien- do fobrefi vn comirre, queapenas el pobre Indio fe fentó wn poco a tomarrelvello, quamlo fiente fu iraembue'tarn palabras, y a vezesen muy gensiles palos, Tienc la labor de 6queíta yerva confumidos nv:chos millares de Indios, tefti- go foy de auer vilto poraquellos montes olfirios bien grá- desde Indios, quetatima avidaelverlos, y quiebra el cor ragon faber que los mas murieron Gaatiles, defeseriados por aquellos montes,en bulcad: fabindijos, (apos , y cule bras, y como aun delto no hailan, beuen mucha de aquelia yeru rada que fe hinchanlos pies. piernas, yvientre,mollrane do el roftro foJos los huefíos, y la palidez, la ñyura dela muerte. Hechos ya en cada alojamiento, aduar dellos, cien to,y decientos quintales, con ocho,o nueue Indios los 4C2= rreansllenando acueftas cada vno cinco, y lejs arrobas.d:ez, quinze, y veinte, y mas leguas, pefando el Indio mucho mia. ños que fu carga(fín darle cofaalgnna para fu luftento) y no han faltado curiofos que hiziefen la e"
+  },
+  {
+   "aspect": "work",
+   "period": "1790s",
+   "text": "Laborie, a coffee planter, set a daily task of a hundred pounds of coffee for each enslaved picker.",
+   "source_ids": [
+    "laborie"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Each negroe is required to pick a handled pounds of coffec pcr day"
+  },
+  {
+   "aspect": "health",
+   "period": "1770s",
+   "text": "Three fifths of the captives added between 1767 and 1773 went to coffee. Hilliard says the new estates killed many people just brought from Africa, put too soon to harsh work in foggy mountains, often without proper food.",
+   "source_ids": [
+    "hilliard1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Il y a donc eu une augmentation réelle de près de 40 mille Negres en fix ans; les trois E îij 70 Considérations cinquièmes de cette quantité ont été employés à la culture du café , & Ton a établi depuis 1767 , une infinité de cafeyeres; elles ont coûté la vie a beaucoup de Nègres nouvellement pris en Guinée, qui ont été livrés trop-tôt à de rudes travaux dans des montagnes couvertes de brouil- lards , où ils ne pouvaient trouver qu un climat ennemi , & fouvent point de vivres convenables. C'efl ce qui a re"
+  },
+  {
+   "aspect": "health",
+   "period": "1712-14",
+   "text": "Mercury got into the bodies of Huancavelica's miners. Most of them trembled, Frézier wrote, and died with dulled minds.",
+   "source_ids": [
+    "frezier"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Work at the Mines has contributed much towards it, efpe- cially thofe of Guancavelica, becaufe, when they have been there a while, the Quickfilver does fo penetrate into them, that moft of them have a Quaking, and die ftupid"
+  },
+  {
+   "aspect": "housing",
+   "period": "1770s",
+   "text": "Around Montevideo every hut was roofed and fitted out with hides.",
+   "source_ids": [
+    "concolor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Todas las chozas se techan y guarnecen de cueros, y"
+  },
+  {
+   "aspect": "health",
+   "period": "1566-1593",
+   "text": "About 24 percent of the convicts at Almadén died before their terms ended, mostly from mercury poisoning.",
+   "source_ids": [
+    "almaden_wiki"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "aspect": "family",
+   "period": "1700s",
+   "text": "Mission men on the Amazon were sent off to gather cacao for six to eight months. Many died there. Those who came back were badly paid and mistreated.",
+   "source_ids": [
+    "hemming"
+   ],
+   "verification": "read_in_source",
+   "evidence": "gather cinnamon, sarsaparilla or cacao. Such expeditions plunged deep into the interior and lasted ‘over six, seven or eight months. Many [Indians] remain there dead and others almost dead, and those who return are discontented because they are badly rewarded and mistreated.’ Jodo Daniel also wrote that it was ‘very normal"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Guaraní",
+    "Spanish settlers of Asunción and Villarrica"
+   ],
+   "from": 1580,
+   "to": 1640,
+   "nature": "forced_labour",
+   "text": "Montoya wrote that yerba work had killed many thousands of Native people and that he had seen great heaps of their bones in the forests.",
+   "source_ids": [
+    "garay",
+    "montoya"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tiene la labor de aquesta yerba consumidos muchos millares de indios; tes- tigo soy de haber visto por aquellos montes osa- rios bien grandes de indios"
+  },
+  {
+   "parties": [
+    "Guaraní",
+    "Spanish Crown"
+   ],
+   "from": 1611,
+   "to": 1611,
+   "nature": "law",
+   "text": "The judge Alfaro forbade Native men to go to Maracayú for yerba even if they wanted to, \"for the many deaths\". A man who went faced a hundred lashes; the Spaniard, a fine of a hundred pesos.",
+   "recalled_part": "The ban was widely ignored.",
+   "source_ids": [
+    "hern2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en ninguna numera se les permite que, aunque sea su voluntad, pueda el indio ir d Maracayú, á sacar yerba, por las muchas muertes y daños que de ello se siguen; sopeña de cien aso- tes al indio que fuere: y el español cien pesos, y la justicia que lo consintiere, privación de"
+  },
+  {
+   "parties": [
+    "Quechua and other Andean communities",
+    "Spanish Crown"
+   ],
+   "from": 1571,
+   "to": 1812,
+   "nature": "forced_labour",
+   "text": "Villages had to send men to the Huancavelica mercury mine. In 1621 the viceroy wrote that those villages were fast dying out.",
+   "source_ids": [
+    "mem1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "digo que es inmenso el trabajo que los Indios padecen; y así ha mostrado la expe- riencia, que se van acabando muy á priesa los repartimientos que enteran esta mina"
+  },
+  {
+   "parties": [
+    "Peoples of the Amazon missions",
+    "Portuguese missionaries and governors"
+   ],
+   "from": 1680,
+   "to": 1757,
+   "nature": "forced_labour",
+   "text": "Governors demanded Native workers for royal service, then sent them into the forest for cacao and other goods. Many died there.",
+   "source_ids": [
+    "hemming"
+   ],
+   "verification": "read_in_source",
+   "evidence": "demand Indians for royal service, but then send them off into the forests to gather cinnamon, sarsaparilla or cacao. Such expeditions plunged deep into the interior and lasted ‘over six, seven or eight months. Many [Indians] remain there dead and others almost dead, and those who return are discontented because they are badly rewarded and mistreated.’ Jodo Daniel also wrote that it was ‘very normal in those Por"
+  },
+  {
+   "parties": [
+    "Enslaved Africans",
+    "Planters of Saint-Domingue"
+   ],
+   "from": 1751,
+   "to": 1791,
+   "nature": "enslavement",
+   "text": "About 340,000 captives were landed in Saint-Domingue in 1776-1800.",
+   "recalled_part": "These were the years of the coffee boom. Nearly all were landed before the rising of August 1791.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1776-1800: 339,685 people landed in Saint-Domingue (region group: French Caribbean). 1776-1800:"
+  },
+  {
+   "parties": [
+    "Growers of Caracas",
+    "Guipúzcoa (Caracas) Company"
+   ],
+   "from": 1749,
+   "to": 1752,
+   "nature": "resistance",
+   "text": "Juan Francisco de León marched into Caracas with six thousand men and called for the Company to be thrown out.",
+   "recalled_part": "Canary Island growers, Native people and people of African descent marched with him.",
+   "source_ids": [
+    "rojas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en 1749 seis mil hombres al mando del Capitán León eutran en Caracas y piden la ex- pulsión de la Compañía"
+  },
+  {
+   "parties": [
+    "Dutch of Curaçao",
+    "Growers and traders of Venezuela"
+   ],
+   "from": 1650,
+   "to": 1770,
+   "nature": "trade",
+   "text": "Dutch traders at Tucacas gathered the country's crops for their own goods, as freely as if they were at home.",
+   "recalled_part": "Spanish law called all of this smuggling. A Jewish community from Curaçao lived and traded at Tucacas.",
+   "source_ids": [
+    "cisneros"
+   ],
+   "verification": "read_in_source",
+   "evidence": "hacían un Comercio grande, con los Olandeses, que tenían en Tucacas, pa- rage de grandes Poblaciones, donde iban re- cogiendo los Frutos, en cambio de sus géneros, CiSNBROS: Descripción de Venexuela. 7 98 JOSEPH LUIS DE CISNEROS con tanta libertad como si estubieran en sus propios Dominios"
+  },
+  {
+   "parties": [
+    "Peoples of the Chilean cordillera",
+    "Spanish settlers of the Pampas"
+   ],
+   "from": 1700,
+   "to": 1800,
+   "nature": "trade",
+   "text": "People of the cordillera came several times a year to take large herds from the Pampas of Buenos Aires and sold them in Chile. Azara calls them \"infidels\".",
+   "recalled_part": "Azara means the Mapuche, Pehuenche and their neighbours.",
+   "source_ids": [
+    "azara_m"
+   ],
+   "verification": "read_in_source",
+   "evidence": "que I03 infieles de la cordillera de Chile, veniaii repelidas veces al añoá recoger grandes partidas de ganadp en las Pampas de Buenos Aires, llevándole á vender en Chile; que los vecinos de Mendoz"
+  },
+  {
+   "parties": [
+    "Guaraní of the Yapeyú and San Miguel missions",
+    "Spanish officials"
+   ],
+   "from": 1770,
+   "to": 1801,
+   "nature": "trade",
+   "text": "About three hundred men from each town went out every year to hunt cattle on the northern plains.",
+   "source_ids": [
+    "azara_m"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Que los ludios dé los pueblos de los departamentos de } a- peyu y San Miguel sallan y salen lodos los años en nú- pero como de trescientos de cada pueblo, á pillar ga- nados en los campos del Norte: que lo propio pract"
+  },
+  {
+   "parties": [
+    "Charrúa",
+    "Settlers of Montevideo"
+   ],
+   "from": 1730,
+   "to": 1800,
+   "nature": "land_loss",
+   "text": "Spanish forces pushed the Charrúa north. Settlers turned the land into cattle ranches, taken and held \"at the cost of much blood\".",
+   "source_ids": [
+    "azara_d"
+   ],
+   "verification": "read_in_source",
+   "evidence": "zaron á los Charrúas á alejarse hacia el Nortea dejando machos campos libres que poUaroa los de Montevideo con dehesas ó estancias de ganados, ganándolas y sosteniéndolas á costa de mucha sangre"
+  },
+  {
+   "parties": [
+    "Miskito",
+    "Growers of Matina, Costa Rica"
+   ],
+   "from": 1701,
+   "to": 1780,
+   "nature": "war",
+   "text": "From 1701 the Miskito raided villages and the Matina cacao groves almost every year for a decade, because captives and cacao sold well in Jamaica.",
+   "source_ids": [
+    "floyd"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they preferred raiding small frontier villages and the Matina cacao plantations, for they found that slaves and cacao commanded a good market on Jamaica. To acquire these, they began attacks in 1701, which were repeated annually for at least ten years; the attacks occurred sporadically thereafter. The Sambos attacked the"
+  }
+ ],
+ "mother_country": [
+  {
+   "from": 1720,
+   "to": 1728,
+   "text": "Spain was short of cacao from its own colonies and bought it from foreigners who, the king said, got it \"unlawfully and fraudulently\". In 1720 he cut the duties on cacao carried by Spaniards.",
+   "recalled_part": "In 1728 he went further and chartered the Guipúzcoa Company to trade with Caracas.",
+   "source_ids": [
+    "blanco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "remediar la esca- sez de Cucao, que se experimentaba en estos mis Reynos, ocasionada de la tibieza do mis Vasallos, en aplicarse al tráfico de este gó- nero, con las Provincias de la América, que lo producen, por causa de ser excesi- vos los derechos, que estaban impuestos en él, y facilitar al comun de España el ali- vio, de que sin pender del arbitrio de Jis- trangeros, que indebida, y fraudulenta- mente le disfrutaban, y por cuya mano se compraba el Cucuo en ella, se lograse por la de los Comerciantes Españoles, intere- sandose al mismo tiempo mi leal Ilacien- da en los derechos lteales, que por la deca- dencia deeste trafico dexaba de percibir ; resolvi por Despacho de veinte de setiem- bre, y primero de octubre del año pasado de mil setecientos y veinte, entre otras providencias, la de moderar la contribu- cion de los dercclioos Reales en el Cacao, que por mano"
+  },
+  {
+   "from": 1685,
+   "to": 1789,
+   "text": "A royal order of 21 May 1685 barred Guayaquil cacao from Guatemala. When 3,020 loads were turned away at Sonsonate they paid duties and went on to New Spain. The port official was fined for it.",
+   "source_ids": [
+    "pelaez2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Al fin se impetró la prohibición en cédula de 2 1 de mayo de 685. En consecuencia, repelidas en Sonsonate tres rail veinte car- gas que venían en un buque de Guayaquil, pagados derechos pa- saron á Nueva-España, y por ello el oficial del puerto fué multa- do en óOO pesos en cédula de 16 de diciembre de 687. El procura- dor de la ciudad en España en carta de 18 del mismo escribe al ayunta"
+  },
+  {
+   "from": 1610,
+   "to": 1774,
+   "text": "Guayaquil cacao was officially banned in New Spain, yet it flowed in steadily from the early 1600s.",
+   "source_ids": [
+    "fruto"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "from": 1774,
+   "to": 1774,
+   "text": "Spain opened trade between its Pacific ports. Guayaquil cacao, long banned in Mexico, could now enter at Acapulco by law.",
+   "source_ids": [
+    "delvalle"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "from": 1755,
+   "to": 1777,
+   "text": "In 22 years, company and private ships carried 838,571 arrobas of cacao from Belém to Portugal.",
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "838.571 arrôbas e 21 arráteis de cacau no valor de",
+   "recalled_part": "Pombal gave the company its monopoly in 1755 and it ended in 1777-1778."
+  },
+  {
+   "from": 1775,
+   "to": 1775,
+   "text": "France used only 53 of the 126 million livres of goods it took from its American islands, and sold the rest abroad.",
+   "source_ids": [
+    "raynal7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cinq cens foixante-deux navires 126)378,155 liv. 18 f. 8 deniers. Le royaume ne confomma de ces produc- tions que pour 52,793,763 1. 5 f. 8 deniers. l! en vendit donc à l'étranger pour 73 ,5 84,392 L 13 fols. Cette grande exportation fut formée pat tm million quarante mille neuf"
+  },
+  {
+   "from": 1570,
+   "to": 1810,
+   "text": "Mercury for silver mining was the Crown's own business. In New Spain the viceroy shared it out, and in 1789 a minister in Madrid tried and failed to do so from there.",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The ‘general superintendency of the mines in Spain, is charged with the sale’ of the mér: = cury in the colonies of’ America. | The minis-— ter” Don Antonio Valdes, conceived the whim-: sical and audacious: project of regulating him- self from Madrid, the distribution’ of mercury among the different mines of Mexico. For this purpose,“ he ordered the viceroy in 1789, to draw up statistical tables of all the mines of New - Spain, and’ to send to Europe specimens of’ the veins which were worked. The impossibility of executing the order of the Minister was felt in - Mexico ; not a single specimen was ever sent to Madrid; and the distribution of the mercury remained as formerly entrusted to the viceroy of of New Spain. The following table* proves the influence of the price of mercury on its consumption. The diminution of this price, and the freedom of trade with"
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "cacao",
+   "from_place": "venezuela",
+   "to_place": "spain",
+   "from": 1763,
+   "to": 1763,
+   "value": 50319,
+   "unit": "fanegas in that year",
+   "text": "Registered shipments in one year. 62 percent of the 80,659 fanegas that left.",
+   "normalized": {
+    "value": 2516,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "depons2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in 1763i^ there were embark-r ed> directly QuiDtak. , For Spain • . • • 50,319 Far y«ra Crux * - . • 36,8g4 For the Canaries - - • ll^lSo For St. Domingo, Porto-Rico 7 and Havaaoa 3 2,316 Local consumptioa ... 30,000 Total * - - * r 110,659' During the same interval, the plains to the south of Caraccas, w"
+  },
+  {
+   "commodity": "cacao",
+   "from_place": "venezuela",
+   "to_place": "central_mexico",
+   "from": 1763,
+   "to": 1763,
+   "value": 16864,
+   "unit": "fanegas in that year",
+   "text": "Registered shipments in one year. To Veracruz, 21 percent.",
+   "recalled_part": "In the 17th century Mexico, not Spain, bought most Caracas cacao.",
+   "normalized": {
+    "value": 843,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "cisneros"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Para Veracruz 16.864 Para Canarias 11.160"
+  },
+  {
+   "commodity": "cacao",
+   "from_place": "venezuela",
+   "to_place": "atlantic_islands",
+   "from": 1763,
+   "to": 1763,
+   "value": 11160,
+   "unit": "fanegas in that year",
+   "text": "Registered shipments in one year. To the Canary Islands, 14 percent.",
+   "normalized": {
+    "value": 558,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "cisneros"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Para Veracruz 16.864 Para Canarias 11.160"
+  },
+  {
+   "commodity": "cacao",
+   "from_place": "venezuela",
+   "to_place": "cuba",
+   "from": 1763,
+   "to": 1763,
+   "value": 2316,
+   "unit": "fanegas in that year",
+   "text": "Registered shipments in one year. To Santo Domingo, Puerto Rico and Havana together, 3 percent.",
+   "normalized": {
+    "value": 116,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "depons2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in 1763i^ there were embark-r ed> directly QuiDtak. , For Spain • . • • 50,319 Far y«ra Crux * - . • 36,8g4 For the Canaries - - • ll^lSo For St. Domingo, Porto-Rico 7 and Havaaoa 3 2,316 Local consumptioa ... 30,000 Total * - - * r 110,659' During the same interval, the plains to the south of Caraccas, w"
+  },
+  {
+   "commodity": "cacao",
+   "from_place": "venezuela",
+   "to_place": "spain",
+   "from": 1789,
+   "to": 1793,
+   "value": 77719,
+   "unit": "fanegas a year",
+   "text": "Cacao from Caracas landed in Spain, yearly average.",
+   "normalized": {
+    "value": 3886,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "humboldt2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From 1789 to 1793, the importation of cacao from Caracas into Spain was, on an average, seventy-seven thousand seven hundred and nineteen fanegas a-year"
+  },
+  {
+   "commodity": "cacao (smuggled)",
+   "from_place": "venezuela",
+   "to_place": "dutch_antilles",
+   "from": 1795,
+   "to": 1795,
+   "value": 15000,
+   "unit": "fanegas a year",
+   "text": "An official guess at what was smuggled to French, English, Dutch and Danish colonies together. Drawn to the Dutch islands for the map only. The paper is undated.",
+   "normalized": {
+    "value": 750,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "humboldt2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In an official document, taken from the papers of the minister of finance, the annual produce (la cosecha) of the province of Caracas is estimated at a hundred and thirty-five thousand fanegas of cacao; thirty-three thousand of which are for home consumption, ten thousand for other Spanish colonies, seventy-seven thousand for the mother-country, fifteen thousand for the illicit commerce with the French, English, Dutch, and Danish colonies. From 1789 to 1793, the importation of cacao from Caracas into Spain was, on an average, seventy-seven thousand seven"
+  },
+  {
+   "commodity": "cacao (sold on)",
+   "from_place": "spain",
+   "to_place": "europe",
+   "from": 1789,
+   "to": 1793,
+   "value": 11953,
+   "unit": "fanegas a year",
+   "text": "Caracas cacao that Spain sold on to France, Italy and Germany. Spain drank the other 65,766.",
+   "normalized": {
+    "value": 598,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "humboldt2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From 1789 to 1793, the importation of cacao from Caracas into Spain was, on an average, seventy-seven thousand seven hundred and nineteen fanegas a-year, of which sixty-five thousand seven hundred and sixty-six were consumed in the country, and eleven thousand nine hundred and fifty-three exported to France, Italy, and Germany. The late wars have had much m"
+  },
+  {
+   "commodity": "cacao",
+   "from_place": "quito",
+   "to_place": "spanish_america",
+   "from": 1799,
+   "to": 1803,
+   "value": 60000,
+   "unit": "fanegas a year",
+   "text": "Shipped from the port of Guayaquil.",
+   "recalled_part": "Most went to Mexico through Acapulco, to Lima, and on to Spain.",
+   "normalized": {
+    "value": 3000,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "from 1799 to 1803, I found the annual exportation of coffee to be, Fanegas. In the Provinces of Venezuela and Maracaybo - 145,000 In the Province of New Andalusia (Cumana) - 18,000 In the Province of New Barcelona - - ~ - 5,000 In the Kingdom of Quito, from the Port of } 60,000 ~ Guayaquil - - e = - x The value of these eleven millions and a half of kilogrammes of cocoa, amounts in Eu- rope in time"
+  },
+  {
+   "commodity": "cacao (contraband)",
+   "from_place": "quito",
+   "to_place": "central_america",
+   "from": 1680,
+   "to": 1680,
+   "value": 6000,
+   "unit": "fanegas in two small ships, more than",
+   "text": "Landed at Sonsonate and Amapala on its way to New Spain. The papers showed 200 fanegas.",
+   "normalized": {
+    "value": 300,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "pelaez2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "gruesa cantidad de cacao de Guayaquil de mas de seis mil fanegas de las villas de Sonsonate y Amapal que vino en dos fra- gatillas que llegaron á dichos puertos del reyno del Perú ,que de- mas de ser género prohibido y de contrabando en este reyno, y que con pretesto de 200 fanegas que vienen registradas quieren pasar las dichas seis mil, es irreparable"
+  },
+  {
+   "commodity": "cacao (Guayaquil)",
+   "from_place": "central_mexico",
+   "to_place": "spain",
+   "from": 1804,
+   "to": 1804,
+   "value": 18801,
+   "unit": "fanegas in that year",
+   "text": "Guayaquil cacao sent on from Veracruz. It outweighed all the Maracaibo cacao sent on that year, 1,351 fanegas.",
+   "normalized": {
+    "value": 940,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1.351 fanegas cacao Maracaybo • 47.677 18.801 id. id. GuayaquU 460.585 Al frente $ 8.eiL2T7 Del frente"
+  },
+  {
+   "commodity": "cacao",
+   "from_place": "peru",
+   "to_place": "spain",
+   "from": 1748,
+   "to": 1753,
+   "value": 31000,
+   "unit": "French quintals a year",
+   "text": "Carried home by the Lima ships. Sold in Europe for 3,240,000 livres.",
+   "recalled_part": "It was almost certainly grown around Guayaquil.",
+   "normalized": {
+    "value": 1517,
+    "unit": "tonnes per year",
+    "formula": "French quintals of 100 livres x 48.95 kg"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "raynal4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "trente & un mille quintaux de cacao , qui furent vendus en Europe 3,240,000"
+  },
+  {
+   "commodity": "cacao",
+   "from_place": "maranhao_para",
+   "to_place": "portugal",
+   "from": 1756,
+   "to": 1777,
+   "value": 838571,
+   "unit": "arrobas over 22 years",
+   "text": "Company and private cargoes from Belém.",
+   "normalized": {
+    "value": 560,
+    "unit": "tonnes per year",
+    "formula": "Portuguese arrobas x 14.7 kg / 22 years"
+   },
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "838.571 arrôbas e 21 arráteis de cacau no valor de"
+  },
+  {
+   "commodity": "cacao",
+   "from_place": "central_america",
+   "to_place": "central_mexico",
+   "from": 1601,
+   "to": 1700,
+   "value": 10000,
+   "unit": "cargas of 60 lb a year",
+   "text": "García Peláez worked this out from a trade worth 300,000 pesos a year and a price of 30 pesos.",
+   "normalized": {
+    "value": 276,
+    "unit": "tonnes per year",
+    "formula": "cargas x 60 Castilian lb x 0.460 kg"
+   },
+   "derived": true,
+   "formula": "300,000 pesos / 30 pesos; the source writes 10,000 in words",
+   "source_ids": [
+    "pelaez2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "lo estima en cantidad de trescientos mil pesos annuales. Como no expresa el número de cargas que eran exportadas deben sacarse por el precio que ellas tuvieron en su venta durante el mismo siglo. Este se encuentra vario, y en su fluctuación se vé subir desde 17 hasta 46 pesos, y descender á 21, así en remates públicos como en ventas privadas, según aparece en acuerdos de justicia de 24 de febrero de 620 y 23 de marzo de 645, y en acta de cabildo de 7 de jubo de 693: de que tomado un medio, que es el de 30 pesos, los cuales se ven ya es- tablecidos el año de 39 en libro del gasto del convento de Coban, y vigentes en el de 69 en"
+  },
+  {
+   "commodity": "cacao",
+   "from_place": "venezuela",
+   "to_place": "central_mexico",
+   "from": 1802,
+   "to": 1802,
+   "value": 20693,
+   "unit": "fanegas in that year",
+   "text": "Landed at Veracruz from Maracaibo and Caracas.",
+   "normalized": {
+    "value": 1035,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "derived": true,
+   "formula": "18,709 + 1,984",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1.984 fanegas cacao de Caracas lOt.234 18.709 id. id. de Maracaibo .... 687.928 6.952 id. id. de Tabasto 315.902 1.746 arrobas almidón....... 2.550 28.019 qaints. palo de Campeche 38.958 4.910 libras añil • 4.910 6.586"
+  },
+  {
+   "commodity": "coffee",
+   "from_place": "saint_domingue",
+   "to_place": "france",
+   "from": 1775,
+   "to": 1775,
+   "value": 459339,
+   "unit": "French quintals in that year",
+   "text": "Worth 21.8 million livres in France.",
+   "normalized": {
+    "value": 22485,
+    "unit": "tonnes per year",
+    "formula": "French quintals of 100 livres x 48.95 kg"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "raynal7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "quatre cens cinquante- neuf mille trois cens trente -neuf quintaux quarante-une liv. de café , qui valu- rent 21,81 8,62 il. 1 9 f. 6 den. ; dix-huit"
+  },
+  {
+   "commodity": "coffee",
+   "from_place": "martinique_guadeloupe",
+   "to_place": "france",
+   "from": 1775,
+   "to": 1775,
+   "value": 159918,
+   "unit": "French quintals in that year",
+   "text": "Martinique 96,889 and Guadeloupe 63,029.",
+   "normalized": {
+    "value": 7828,
+    "unit": "tonnes per year",
+    "formula": "French quintals of 100 livres x 48.95 kg"
+   },
+   "derived": true,
+   "formula": "96,889 + 63,029; the source writes both in words",
+   "source_ids": [
+    "raynal7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "quatre- vingt-feize mille huit cens quatre-vingt-neuf quintaux foixante-huit li- vres de café, qui furent vendus 4,57 … foixante-trois mille vingt-neuf quintaux deux livres de café, qui rendirent 2,99"
+  },
+  {
+   "commodity": "coffee (sold on)",
+   "from_place": "france",
+   "to_place": "northern_europe",
+   "from": 1775,
+   "to": 1775,
+   "value": 500582,
+   "unit": "French quintals in that year",
+   "text": "Four fifths of the coffee France took from its islands was sold abroad again. Raynal says only \"abroad\".",
+   "normalized": {
+    "value": 24503,
+    "unit": "tonnes per year",
+    "formula": "French quintals of 100 livres x 48.95 kg"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words; share = 500,582 / (459,339 + 96,889 + 63,029 + 658 from Cayenne) = 81 percent",
+   "source_ids": [
+    "raynal7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cinq cens mille cinq cens quatre-vingt-deux quintaux quarante-iix livres de café, qui ren- dirent 23,727,608 liv. 1"
+  },
+  {
+   "commodity": "coffee",
+   "from_place": "saint_domingue",
+   "to_place": "france",
+   "from": 1788,
+   "to": 1788,
+   "value": 68151181,
+   "unit": "French livres weight in that year",
+   "text": "Exports taxed in the colony.",
+   "normalized": {
+    "value": 33360,
+    "unit": "tonnes per year",
+    "formula": "French livres x 0.4895 kg"
+   },
+   "source_ids": [
+    "marbois"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fur les denrées exportées de la Colonie pendant l'année 178B (b) . S A V O I R : Ihr 70,227,709 Sucre blanc, à 36 93''77'S''^ Sucre brut , à 18 68,151,181 Café à 18 6,286,126 Coton à 12 930,0 r &i indigo. ... à. ., 5,1 SSjCuirsenban. à 2 7,807 C"
+  },
+  {
+   "commodity": "coffee",
+   "from_place": "suriname",
+   "to_place": "netherlands",
+   "from": 1775,
+   "to": 1775,
+   "value": 15387000,
+   "unit": "French livres weight in that year",
+   "text": "From 430 plantations. Sold in Holland for 8.6 million livres, a little more than their sugar.",
+   "normalized": {
+    "value": 7532,
+    "unit": "tonnes per year",
+    "formula": "French livres x 0.4895 kg"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "raynal6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "quinze mil- DES DEUX Indes: 403 lions trois cens quatre-vingt-fept mille livres pefant de café, qui furent ven"
+  },
+  {
+   "commodity": "coffee",
+   "from_place": "jamaica",
+   "to_place": "england",
+   "from": 1802,
+   "to": 1802,
+   "value": 17961923,
+   "unit": "pounds in that year",
+   "text": "All destinations; most went to Britain.",
+   "normalized": {
+    "value": 8147,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "renny"
+   ],
+   "verification": "read_in_source",
+   "evidence": "648] 14,08 4 13,401,468 591| 7,793 17,961,923"
+  },
+  {
+   "commodity": "coffee (foreign, sold on)",
+   "from_place": "british_north_america",
+   "to_place": "europe",
+   "from": 1796,
+   "to": 1796,
+   "value": 62385117,
+   "unit": "pounds in that year",
+   "text": "Coffee from other countries' colonies, carried on by United States ships.",
+   "recalled_part": "Neutral ships did this carrying while France and Britain were at war. Much of it was French island coffee, and most went to Europe.",
+   "normalized": {
+    "value": 28297,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1796 34,848,644 62,385,117 491,330 928,107 6,794,346 1797"
+  },
+  {
+   "commodity": "cotton",
+   "from_place": "saint_domingue",
+   "to_place": "france",
+   "from": 1775,
+   "to": 1775,
+   "value": 26892,
+   "unit": "French quintals in that year",
+   "text": "France kept nearly all its colonial cotton: it sold on only 1,020 quintals.",
+   "normalized": {
+    "value": 1316,
+    "unit": "tonnes per year",
+    "formula": "French quintals of 100 livres x 48.95 kg"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "raynal7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "vingt-fix mille huit cens quatre-vingt douze quintaux quatre-vingt-deux livres de coton , qui valu- rent 6,723,205 1. ; quatorze mille cent v"
+  },
+  {
+   "commodity": "cotton",
+   "from_place": "saint_domingue",
+   "to_place": "france",
+   "from": 1788,
+   "to": 1788,
+   "value": 6286126,
+   "unit": "French livres weight in that year",
+   "text": "Exports taxed in the colony.",
+   "normalized": {
+    "value": 3077,
+    "unit": "tonnes per year",
+    "formula": "French livres x 0.4895 kg"
+   },
+   "source_ids": [
+    "marbois"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fur les denrées exportées de la Colonie pendant l'année 178B (b) . S A V O I R : Ihr 70,227,709 Sucre blanc, à 36 93''77'S''^ Sucre brut , à 18 68,151,181 Café à 18 6,286,126 Coton à 12 930,0 r &i indigo. ... à. ., 5,1 SSjCuirsenban. à 2 7,807 C"
+  },
+  {
+   "commodity": "cotton",
+   "from_place": "brazil",
+   "to_place": "portugal",
+   "from": 1770,
+   "to": 1775,
+   "value": 4500,
+   "unit": "French quintals a year",
+   "text": "",
+   "normalized": {
+    "value": 220,
+    "unit": "tonnes per year",
+    "formula": "French quintals of 100 livres x 48.95 kg"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "raynal5"
+   ],
+   "verification": "read_in_source",
+   "evidence": "quatre mille cinq cens quintaux de coton ; vingt mille quintaux de bois de teinture ; cent quatorze mille quatr"
+  },
+  {
+   "commodity": "cotton",
+   "from_place": "maranhao_para",
+   "to_place": "portugal",
+   "from": 1788,
+   "to": 1788,
+   "value": 63510,
+   "unit": "arrobas in that year",
+   "text": "From São Luís to Lisbon and Porto.",
+   "normalized": {
+    "value": 934,
+    "unit": "tonnes per year",
+    "formula": "Portuguese arrobas x 14.7 kg"
+   },
+   "derived": true,
+   "formula": "the scan prints \"635io\"",
+   "source_ids": [
+    "gaioso"
+   ],
+   "verification": "read_in_source",
+   "evidence": "sacas de algodão com 635io arrobas 1 5 libras em pluma"
+  },
+  {
+   "commodity": "cotton",
+   "from_place": "maranhao_para",
+   "to_place": "portugal",
+   "from": 1805,
+   "to": 1812,
+   "value": 226898,
+   "unit": "arrobas a year",
+   "text": "Yearly average from São Luís. After 1808 it could go straight to Britain.",
+   "normalized": {
+    "value": 3335,
+    "unit": "tonnes per year",
+    "formula": "Portuguese arrobas x 14.7 kg"
+   },
+   "source_ids": [
+    "gaioso"
+   ],
+   "verification": "read_in_source",
+   "evidence": "media do algodão , nos ditos 8 annos , foi de 423i4 i sacas , com 226898 arrobas 16 libras de algodão em pluma, h"
+  },
+  {
+   "commodity": "cotton",
+   "from_place": "british_west_indies",
+   "to_place": "england",
+   "from": 1787,
+   "to": 1787,
+   "value": 6600000,
+   "unit": "pounds in that year",
+   "text": "",
+   "normalized": {
+    "value": 2994,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "macpherson4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "British West-Indies* 6,600,000 French and Spanish colonies 6,000,000 Dutch ditto - - 1,700,000 Portuguese ditto - 2,500,000 East-India, procured from Ostend - - 100,000 Worked up in pounds. Ca"
+  },
+  {
+   "commodity": "cotton",
+   "from_place": "french_caribbean",
+   "to_place": "england",
+   "from": 1787,
+   "to": 1787,
+   "value": 6000000,
+   "unit": "pounds in that year",
+   "text": "From French and Spanish colonies, counted together.",
+   "normalized": {
+    "value": 2722,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "macpherson4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "British West-Indies* 6,600,000 French and Spanish colonies 6,000,000 Dutch ditto - - 1,700,000 Portuguese ditto - 2,500,000 East-India, procured from Ostend - - 100,000 Worked up in pounds. Ca"
+  },
+  {
+   "commodity": "cotton",
+   "from_place": "suriname",
+   "to_place": "england",
+   "from": 1787,
+   "to": 1787,
+   "value": 1700000,
+   "unit": "pounds in that year",
+   "text": "From all the Dutch colonies, counted together.",
+   "normalized": {
+    "value": 771,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "macpherson4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "British West-Indies* 6,600,000 French and Spanish colonies 6,000,000 Dutch ditto - - 1,700,000 Portuguese ditto - 2,500,000 East-India, procured from Ostend - - 100,000 Worked up in pounds. Ca"
+  },
+  {
+   "commodity": "cotton",
+   "from_place": "brazil",
+   "to_place": "england",
+   "from": 1787,
+   "to": 1787,
+   "value": 2500000,
+   "unit": "pounds in that year",
+   "text": "From all Portuguese colonies.",
+   "recalled_part": "It came through Lisbon, where British merchants bought it.",
+   "normalized": {
+    "value": 1134,
+    "unit": "tonnes per year",
+    "formula": "English pounds x 0.4536 kg"
+   },
+   "source_ids": [
+    "macpherson4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "British West-Indies* 6,600,000 French and Spanish colonies 6,000,000 Dutch ditto - - 1,700,000 Portuguese ditto - 2,500,000 East-India, procured from Ostend - - 100,000 Worked up in pounds. Ca"
+  },
+  {
+   "commodity": "hides",
+   "from_place": "santo_domingo",
+   "to_place": "spain",
+   "from": 1587,
+   "to": 1587,
+   "value": 35444,
+   "unit": "hides in one fleet",
+   "text": "",
+   "source_ids": [
+    "acosta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the fleet, the yere 1587, there came from Santo Domingo 35444 hides, and from New Spaine 64350, which they value at 96532 peeces, so as when they discharge one of these fleetes it is admirable to behold the river of Seville, and in the arsenall (where they vnlade) so many hides and so much marchandize. There are also gr"
+  },
+  {
+   "commodity": "hides",
+   "from_place": "central_mexico",
+   "to_place": "spain",
+   "from": 1587,
+   "to": 1587,
+   "value": 64350,
+   "unit": "hides in one fleet",
+   "text": "",
+   "source_ids": [
+    "acosta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the fleet, the yere 1587, there came from Santo Domingo 35444 hides, and from New Spaine 64350, which they value at 96532 peeces, so as when they discharge one of these fleetes it is admirable to behold the river of Seville, and in the arsenall (where they vnlade) so many hides and so much marchandize. There are also gr"
+  },
+  {
+   "commodity": "hides (contraband)",
+   "from_place": "rio_de_la_plata",
+   "to_place": "netherlands",
+   "from": 1658,
+   "to": 1658,
+   "low": 286000,
+   "high": 308000,
+   "unit": "hides in one season",
+   "text": "22 Dutch ships at Buenos Aires, against Spanish law.",
+   "derived": true,
+   "formula": "22 ships x 13,000 or 14,000",
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The 22 Dutch Ships that we found at Buenos Ayres were each of them laden with 13 or 14000 Bull-hides 7 at upthe R.delaPlata. 21 at leaft"
+  },
+  {
+   "commodity": "hides",
+   "from_place": "rio_de_la_plata",
+   "to_place": "spain",
+   "from": 1748,
+   "to": 1753,
+   "value": 150000,
+   "unit": "hides a year",
+   "text": "",
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "raynal4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cent cinquante mille 2> e s& eux Indes. 2$j cuirs qui rendirent 3,240,000 livres. Tout"
+  },
+  {
+   "commodity": "hides",
+   "from_place": "rio_de_la_plata",
+   "to_place": "spain",
+   "from": 1792,
+   "to": 1792,
+   "value": 825609,
+   "unit": "hides in that year",
+   "text": "",
+   "source_ids": [
+    "wilcocke"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1792, no less than 825,609 hides were shipped for Spain alone, exclusive of those which were taken by such slave-ships as had sold their cargoes there, in purs"
+  },
+  {
+   "commodity": "hides (tanned halves)",
+   "from_place": "brazil",
+   "to_place": "portugal",
+   "from": 1711,
+   "to": 1711,
+   "value": 110000,
+   "unit": "half-hides a year",
+   "text": "From Bahia, Pernambuco and Rio de Janeiro.",
+   "derived": true,
+   "formula": "the source writes the number in words: 50,000 + 40,000 + 20,000",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "vão cada anno da Bahia para o Reino até cin- coenta mil meios de sola; de Pernambuco quarenta mil; e do Rio de Janeiro (não sei se computando os que vinhão da nova Colonia, ou só os do mesmo rio, e outras capitanias do Sul) até vinte mil meios de sola : que vem a ser por todas,"
+  },
+  {
+   "commodity": "hides",
+   "from_place": "brazil",
+   "to_place": "portugal",
+   "from": 1770,
+   "to": 1775,
+   "value": 114420,
+   "unit": "hides a year",
+   "text": "",
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "raynal5"
+   ],
+   "verification": "read_in_source",
+   "evidence": "quatre mille cinq cens quintaux de coton ; vingt mille quintaux de bois de teinture ; cent quatorze mille quatre cens vingt cuirs; d'au- tres objets moins importans formèren"
+  },
+  {
+   "commodity": "hides",
+   "from_place": "venezuela",
+   "to_place": "british_west_indies",
+   "from": 1799,
+   "to": 1804,
+   "value": 174000,
+   "unit": "ox hides a year",
+   "text": "The source says \"the West India islands\" without naming whose. Drawn to the British islands for the map only.",
+   "source_ids": [
+    "humboldt6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "At the period of my travels, the annual exportation of Venezuela to the West India islands amounted to 30,000 mules, 174,000 ox hides, and 140,000 arrobes (of 25 pounds) of fasajo * or dried meat a little * The meat on the"
+  },
+  {
+   "commodity": "yerba mate",
+   "from_place": "paraguay",
+   "to_place": "peru",
+   "from": 1712,
+   "to": 1714,
+   "value": 50000,
+   "unit": "arrobas a year, more than",
+   "text": "Carts from Santa Fe to Jujuy, then mules to Potosí. The trip more than doubled the price.",
+   "normalized": {
+    "value": 575,
+    "unit": "tonnes per year",
+    "formula": "Spanish arrobas x 11.5 kg"
+   },
+   "source_ids": [
+    "frezier"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There comes yearly from Paraguay into Peru above 50000 Arrovaty being 12000 Hundred Weight of both Sorts j whereof the South- Sea. 2^3 whereof, at leaft, one Third is of the Camini, withoue reckoning 25000 Arrovas, of that of Polos for Chili. They pay for each Parcel, containing fix or feven Arrows, four Royals for the Duty call'd Alcavala, being a Rate upon all Goods fold ; which, with the Charge of Carriage, being above 600 Leagues, double the fir ft Price, which is about two Pieces of Eight ; fo that at Potofi it comes to about five Pieces of Eight the Arrova. The Carriage is commonly by Carts, which carry 150 Arrovas from Santa Fe to Ju- }uy9 the laft Town of the Province of Tucuman ; and from thence to Potofi, which is 100 Leagues farther, it i"
+  },
+  {
+   "commodity": "yerba mate",
+   "from_place": "paraguay",
+   "to_place": "chile",
+   "from": 1712,
+   "to": 1714,
+   "value": 25000,
+   "unit": "arrobas a year",
+   "text": "The coarser grade, de palos.",
+   "normalized": {
+    "value": 288,
+    "unit": "tonnes per year",
+    "formula": "Spanish arrobas x 11.5 kg"
+   },
+   "source_ids": [
+    "frezier"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There comes yearly from Paraguay into Peru above 50000 Arrovaty being 12000 Hundred Weight of both Sorts j whereof the South- Sea. 2^3 whereof, at leaft, one Third is of the Camini, withoue reckoning 25000 Arrovas, of that of Polos for Chili. They pay for each Parcel, containing"
+  },
+  {
+   "commodity": "yerba mate",
+   "from_place": "paraguay",
+   "to_place": "rio_de_la_plata",
+   "from": 1788,
+   "to": 1792,
+   "value": 195102,
+   "unit": "arrobas a year",
+   "text": "93 percent went to Buenos Aires.",
+   "normalized": {
+    "value": 2244,
+    "unit": "tonnes per year",
+    "formula": "Spanish arrobas x 11.5 kg"
+   },
+   "source_ids": [
+    "azara"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Yerba arrobas. . 181.955 9.759 3.388 0 195.102"
+  },
+  {
+   "commodity": "mercury",
+   "from_place": "peru",
+   "to_place": "charcas",
+   "from": 1603,
+   "to": 1603,
+   "value": 5750,
+   "unit": "quintals a year",
+   "text": "Drawn from the royal store at Potosí.",
+   "normalized": {
+    "value": 264,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "source_ids": [
+    "rgi2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se sacan cada año del alma- cén real, como consta de los libros reales, 5 mili 750 quintales de azo- gue, que á 70 pesos ensayados cada quintal"
+  },
+  {
+   "commodity": "mercury",
+   "from_place": "peru",
+   "to_place": "central_mexico",
+   "from": 1674,
+   "to": 1678,
+   "value": 3500,
+   "unit": "quintals in the period",
+   "text": "Sent to Mexico's mines when Spain's mercury fell short.",
+   "normalized": {
+    "value": 32.2,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg / 5 years"
+   },
+   "source_ids": [
+    "mem1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "los 3,500 quintales remitidos á la Nueva España"
+  },
+  {
+   "commodity": "mercury",
+   "from_place": "spain",
+   "to_place": "central_mexico",
+   "from": 1768,
+   "to": 1768,
+   "value": 8001,
+   "unit": "quintals in one fleet",
+   "text": "Crown cargo. It also brought cannon and shot.",
+   "normalized": {
+    "value": 368,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "POR CUENTTA DE S. M. 8.001 Quinttales de azogue. 010 cañones de Bronze de á 24. 012"
+  },
+  {
+   "commodity": "mercury",
+   "from_place": "spain",
+   "to_place": "central_mexico",
+   "from": 1802,
+   "to": 1802,
+   "value": 34000,
+   "unit": "quintals in that year",
+   "text": "Crown cargo for the mines.",
+   "normalized": {
+    "value": 1564,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "34.000 quintales de azogue para las minas, y otros muchos ar"
+  },
+  {
+   "commodity": "mercury",
+   "from_place": "spain",
+   "to_place": "central_mexico",
+   "from": 1700,
+   "to": 1750,
+   "low": 5000,
+   "high": 6000,
+   "unit": "quintals a year",
+   "text": "What Almadén sent before Huancavelica failed. After that it dug 6,000 to 18,000 a year. The dates are my reading.",
+   "normalized": {
+    "low": 230,
+    "high": 276,
+    "unit": "tonnes per year",
+    "formula": "Spanish quintals x 46 kg"
+   },
+   "derived": true,
+   "formula": "the source writes the number in words",
+   "source_ids": [
+    "bowles"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La de Almadén surtía solamente i las de México , para donde se sacaban cada año de cinco á seis mil quin- tales 5 pero viendo el Ministerio que era necesario en* viar también al Peni , ordenó que se labrase mayor cantidad de azogue : y así de Almadén y de Alma- denejos se empezaron á sacar desde seis hasta diez y ocho mil quintales por año í pero la"
+  },
+  {
+   "commodity": "cacao",
+   "from_place": "venezuela",
+   "to_place": "central_mexico",
+   "from": 1632,
+   "to": 1632,
+   "value": 2000,
+   "unit": "fanegas in that year",
+   "text": "Early shipments from Caracas to New Spain.",
+   "normalized": {
+    "value": 100,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "hal"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "commodity": "cacao",
+   "from_place": "venezuela",
+   "to_place": "central_mexico",
+   "from": 1640,
+   "to": 1650,
+   "value": 5000,
+   "unit": "fanegas a year, about",
+   "text": "Early shipments from Caracas to New Spain, until 1650.",
+   "normalized": {
+    "value": 250,
+    "unit": "tonnes per year",
+    "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
+   },
+   "source_ids": [
+    "hal"
+   ],
+   "verification": "search_snippet"
+  }
+ ],
+ "events": [
+  {
+   "year": 1570,
+   "title": "Huancavelica worked for the Crown",
+   "text": "The Crown began to work Peru's mercury mine in September 1570. The Incas had already dug its red cinnabar for body paint.",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The discovery of the great quicksilver-mine, is generally attributed to the Indian Gonzalo Abincopa or Navimcopa ; but it is certain that it goes back to a period long before 1567, since the Incas made use of cinnabar (limbi) in painting themselves, and procured it from the mountains of Palcas. The working of the mine of the Cerro de Santa Barbara on account of the Crown, began how- ever only in the month of September 1570"
+  },
+  {
+   "year": 1587,
+   "title": "A fleet of hides",
+   "text": "One fleet brought Seville 35,444 hides from Santo Domingo and 64,350 from New Spain.",
+   "source_ids": [
+    "acosta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the fleet, the yere 1587, there came from Santo Domingo 35444 hides, and from New Spaine 64350, which they value at 96532 peeces, so as when they discharge one of these fleetes it is admirable to behold the river of Seville, and in the arsenall (where they vnlade) so many hides and so much marchandize. There are also gr"
+  },
+  {
+   "year": 1658,
+   "title": "Twenty-two foreign ships at Buenos Aires",
+   "text": "Acarete found 22 Dutch ships loading hides, silver and wool at Buenos Aires, though Spaniards were forbidden to trade with them.",
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "where we found 22 Dutch Ships, and among them 2 Exglif, Laden homewards with Bulls-hides , Plate, and Spanifh-wool, which they, > had receiv'd in exchange for their Com= -modities … caufe all Spaniards are Prohibited from Trading upon Forreign Veffels, and‘ from Tranfporting Silverto any other place be- fides Spain"
+  },
+  {
+   "year": 1680,
+   "title": "Six thousand fanegas on 200 papers",
+   "text": "Two small ships from Peru landed over 6,000 fanegas of Guayaquil cacao in Central America. Only 200 were registered.",
+   "source_ids": [
+    "pelaez2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "gruesa cantidad de cacao de Guayaquil de mas de seis mil fanegas de las villas de Sonsonate y Amapal que vino en dos fra- gatillas que llegaron á dichos puertos del reyno del Perú ,que de- mas de ser género prohibido y de contrabando en este reyno, y que con pretesto de 200 fanegas que vienen registradas quieren pasar las dichas seis mil, es irreparable"
+  },
+  {
+   "year": 1749,
+   "title": "León marches on Caracas",
+   "text": "Six thousand men entered Caracas and demanded an end to the Company.",
+   "source_ids": [
+    "rojas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en 1749 seis mil hombres al mando del Capitán León eutran en Caracas y piden la ex- pulsión de la Compañía"
+  },
+  {
+   "year": 1781,
+   "title": "Brazilian cotton reaches England",
+   "text": "The first came from Maranhão, \"in a very dirty state\". Spinners soon ranked Pernambuco cotton above that of Demerara.",
+   "recalled_part": "Cleaner, longer fibre suited the new spinning machines.",
+   "source_ids": [
+    "baines"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Brazilian cotton was first imported from Maranham in the year 1781, in a very dirty state ; but soon after it was found that the Pernambuco cotton exceeded even that of D"
+  },
+  {
+   "year": 1786,
+   "title": "The mercury mine falls in",
+   "text": "Pillars had been cut away at Huancavelica to raise output fast, and the upper works collapsed. Officials and miners blamed each other.",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "yielded to the pressure; the roof tumbled in, and as this falling in took place in the greater part of the upper pertinencia, that of the Brocal, Comedio, and Cochapata, were also obliged tobe given up. The master miners accused the intendant, of having removed the pillars to ingratiate himself with the Court of Madrid, _ by procuring in a very few years a great quantity of mercury. The intendant on his part affirmed that he had acted altogether with the consent ofthe master miners"
+  },
+  {
+   "year": 1791,
+   "title": "Coffee and freedom in Saint-Domingue",
+   "text": "Enslaved people rose in August 1791. Edwards wrote that in two months about 180 sugar estates and some 900 coffee, cotton and indigo plantations were destroyed.",
+   "recalled_part": "The North was the largest coffee region. Other countries and colonies planted coffee to fill the gap.",
+   "source_ids": [
+    "edwards1797"
+   ],
+   "verification": "read_in_source",
+   "evidence": "one hundred and eighty fugar plantations, and about nine hundred.coffee, .cotton, , (b) lt was difcovered afterwards, that great quantities-of powder and ball were - ftolen by the negroes in the town of Cape Francois from the king’s arfenaly'and » fecretly conveyed to the rebels. Moft of the fire-arms at firft in their pofleffion were fuppofed to have been part of Ogé’s importation. But it grieves me to add, that . the rebels were afterwards abundantly fupplied, by fmall-veflels from North Ame- ‘rica3 the mafters of which felt no feruple to receive in payment fugar and rum, . ‘from eftates of which the owners had-been murdered by the men with whom they . trafficked. Eek okt 5 and: CHAP. VI. HISTORY OF and indigo fettlements had been deftroyed (th"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "it is admirable to behold the river of Seville, and in the arsenall (where they vnlade) so many hides and so much marchandize",
+   "author": "José de Acosta, Jesuit, in Edward Grimston's English of 1604",
+   "work": "The Natural and Moral History of the Indies",
+   "year": 1590,
+   "context": "On the fleet of 1587, which brought almost 100,000 hides.",
+   "source_ids": [
+    "acosta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the fleet, the yere 1587, there came from Santo Domingo 35444 hides, and from New Spaine 64350, which they value at 96532 peeces, so as when they discharge one of these fleetes it is admirable to behold the river of Seville, and in the arsenall (where they vnlade) so many hides and so much marchandize. There are also gr"
+  },
+  {
+   "text": "Tiene la labor de aquesta yerba consumidos muchos millares de indios; testigo soy de haber visto por aquellos montes osarios bien grandes de indios",
+   "author": "Antonio Ruiz de Montoya, Jesuit missionary",
+   "work": "Conquista espiritual",
+   "year": 1639,
+   "context": "On the yerba forests of Maracayú in Paraguay.",
+   "translation": "The labour of this yerba has consumed many thousands of Indians; I am witness to having seen in those forests great bone-heaps of Indians.",
+   "source_ids": [
+    "garay",
+    "montoya"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tiene la labor de aquesta yerba consumidos muchos millares de indios; tes- tigo soy de haber visto por aquellos montes osa- rios bien grandes de indios"
+  },
+  {
+   "text": "digo que es inmenso el trabajo que los Indios padecen; y así ha mostrado la experiencia, que se van acabando muy á priesa los repartimientos que enteran esta mina",
+   "author": "The outgoing viceroy of Peru, prince of Esquilache",
+   "work": "Report to the next viceroy",
+   "year": 1621,
+   "context": "On the men drafted for the Huancavelica mercury mine.",
+   "translation": "I say that the toil the Indians suffer is immense; and so experience has shown that the drafts that supply this mine are very quickly dying out.",
+   "source_ids": [
+    "mem1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "digo que es inmenso el trabajo que los Indios padecen; y así ha mostrado la expe- riencia, que se van acabando muy á priesa los repartimientos que enteran esta mina"
+  },
+  {
+   "text": "se debe entrar en cuenta las grandes porciones que ocultamente salen para Portugal y la multitud que se gasta en el país",
+   "author": "Concolorcorvo (Alonso Carrió de la Vandera)",
+   "work": "El lazarillo de ciegos caminantes",
+   "year": 1773,
+   "context": "Why the hides shipped to Spain do not show how many cattle were killed.",
+   "translation": "One must count the large lots that leave in secret for Portugal, and the multitude used up in the country.",
+   "source_ids": [
+    "concolor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se debe entrar en cuenta las grandes porciones que ocultamente salen para Portugal y la mul¬ titud que se gasta en el país. Tod"
+  },
+  {
+   "text": "they who are hired for this business live amidst constant wretchedness. The merchants who import it into Peru and Chili are the only gainers, and their gains are immense.",
+   "author": "Martin Dobrizhoffer, Jesuit missionary",
+   "work": "An Account of the Abipones",
+   "year": 1784,
+   "context": "On who gained from yerba mate.",
+   "source_ids": [
+    "dobr"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they who are hired for this business live amidst constant wretchedness. The merchants who import it into Peru and Chili are the only gainers, and their gains are immense. If in all"
+  },
+  {
+   "text": "In the Spanish Colonies, chocolate is not considered an object of luxury, but of prime necessity.",
+   "author": "Alexander von Humboldt",
+   "work": "Political Essay on the Kingdom of New Spain",
+   "year": 1811,
+   "context": "On why Mexico needed cacao from Venezuela, Guayaquil and Guatemala.",
+   "source_ids": [
+    "humboldt_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the Spanish Colonies, cho- colate is not considered an object of luxury, but of prime necessity. It is, in fact, a very heal"
+  }
+ ],
+ "sources": [
+  {
+   "id": "humboldt2",
+   "citation": "Alexander von Humboldt and Aimé Bonpland, Personal Narrative of Travels to the Equinoctial Regions of America, vol. 2, trans. Thomasina Ross (London, 1852); travels of 1799-1804",
+   "type": "primary",
+   "ref": "gut:7014",
+   "url": "https://www.gutenberg.org/ebooks/7014"
+  },
+  {
+   "id": "humboldt_ns3",
+   "citation": "Alexander von Humboldt, Political Essay on the Kingdom of New Spain, vol. 3, trans. John Black (London, 1811)",
+   "type": "primary",
+   "ref": "ia:10912704bsb",
+   "url": "https://archive.org/details/10912704bsb"
+  },
+  {
+   "id": "humboldt6",
+   "citation": "Alexander von Humboldt, Personal Narrative, vol. 6 (London, 1826), appendix tables of La Guaira trade",
+   "type": "primary",
+   "ref": "ia:personalnarrati6humb",
+   "url": "https://archive.org/details/personalnarrati6humb"
+  },
+  {
+   "id": "noticias1765",
+   "citation": "Real Compañía Guipuzcoana de Caracas, Noticias historiales prácticas de los sucesos y adelantamientos de esta Compañía (1765)",
+   "type": "primary",
+   "ref": "ia:realcompaiaguip00caragoog",
+   "url": "https://archive.org/details/realcompaiaguip00caragoog"
+  },
+  {
+   "id": "ascoli",
+   "citation": "Carlos A. D'Ascoli, Del mito del Dorado a la economía del café (Caracas, 1980), table built from Eduardo Arcila Farías, Olavarriaga, Depons and Codazzi",
+   "type": "secondary",
+   "ref": "ia:del-mito-del-dorado-a-la-economia-del-cafe-carlos-a.-d-ascoli",
+   "url": "https://archive.org/details/del-mito-del-dorado-a-la-economia-del-cafe-carlos-a.-d-ascoli"
+  },
+  {
+   "id": "raynal4",
+   "citation": "Guillaume-Thomas Raynal, Histoire philosophique et politique des deux Indes, vol. 4 (Geneva, 1780)",
+   "type": "primary",
+   "ref": "ia:histoirephilosop04raynuoft",
+   "url": "https://archive.org/details/histoirephilosop04raynuoft"
+  },
+  {
+   "id": "raynal5",
+   "citation": "Guillaume-Thomas Raynal, Histoire philosophique et politique des deux Indes, vol. 5 (Geneva, 1780)",
+   "type": "primary",
+   "ref": "ia:histoirephilosop05raynuoft",
+   "url": "https://archive.org/details/histoirephilosop05raynuoft"
+  },
+  {
+   "id": "raynal6",
+   "citation": "Guillaume-Thomas Raynal, Histoire philosophique et politique des deux Indes, vol. 6 (Geneva, 1780)",
+   "type": "primary",
+   "ref": "ia:histoirephilosop06raynuoft",
+   "url": "https://archive.org/details/histoirephilosop06raynuoft"
+  },
+  {
+   "id": "raynal7",
+   "citation": "Guillaume-Thomas Raynal, Histoire philosophique et politique des deux Indes, vol. 7 (Geneva, 1780)",
+   "type": "primary",
+   "ref": "ia:histoirephilosop07raynuoft",
+   "url": "https://archive.org/details/histoirephilosop07raynuoft"
+  },
+  {
+   "id": "lerdo",
+   "citation": "Miguel Lerdo de Tejada, Comercio esterior de México (Mexico City, 1853), reprinting the yearly trade balances of the Veracruz merchant guild",
+   "type": "primary",
+   "ref": "ia:comercioesterio00tejagoog",
+   "url": "https://archive.org/details/comercioesterio00tejagoog"
+  },
+  {
+   "id": "pelaez2",
+   "citation": "Francisco de Paula García Peláez, Memorias para la historia del antiguo reyno de Guatemala, vol. 2 (Guatemala, 1852), quoting council minutes and royal orders",
+   "type": "secondary",
+   "ref": "ia:memoriaslahistor00franguat",
+   "url": "https://archive.org/details/memoriaslahistor00franguat"
+  },
+  {
+   "id": "marbois",
+   "citation": "François Barbé-Marbois, État des finances de Saint-Domingue (Paris, Imprimerie royale, 1790), accounts for 1788",
+   "type": "primary",
+   "ref": "ia:tatdesfinances01barb",
+   "url": "https://archive.org/details/tatdesfinances01barb"
+  },
+  {
+   "id": "hilliard1",
+   "citation": "Michel-René Hilliard d'Auberteuil, Considérations sur l'état présent de la colonie française de Saint-Domingue, vol. 1 (Paris, 1776)",
+   "type": "primary",
+   "ref": "ia:considrationss00hill",
+   "url": "https://archive.org/details/considrationss00hill"
+  },
+  {
+   "id": "edwards1801",
+   "citation": "Bryan Edwards, An Historical Survey of the Island of Saint Domingo (London, 1801 edition), tables",
+   "type": "primary",
+   "ref": "ia:historicalsurvey02edwa",
+   "url": "https://archive.org/details/historicalsurvey02edwa"
+  },
+  {
+   "id": "pitkin",
+   "citation": "Timothy Pitkin, A Statistical View of the Commerce of the United States (1816), from Treasury returns",
+   "type": "primary",
+   "ref": "ia:statisticalviewo00pitkuoft",
+   "url": "https://archive.org/details/statisticalviewo00pitkuoft"
+  },
+  {
+   "id": "baines",
+   "citation": "Edward Baines, History of the Cotton Manufacture in Great Britain (London, 1835)",
+   "type": "secondary",
+   "ref": "ia:cottonmanufact00bain",
+   "url": "https://archive.org/details/cottonmanufact00bain"
+  },
+  {
+   "id": "macpherson4",
+   "citation": "David Macpherson, Annals of Commerce, vol. 4 (London, 1805)",
+   "type": "primary",
+   "ref": "ia:annalsofcommerc04macp",
+   "url": "https://archive.org/details/annalsofcommerc04macp"
+  },
+  {
+   "id": "acosta",
+   "citation": "José de Acosta, The Natural and Moral History of the Indies (1590), trans. Edward Grimston 1604, ed. Clements Markham (London, 1880)",
+   "type": "primary",
+   "ref": "ia:naturalmoralhis00markgoog",
+   "url": "https://archive.org/details/naturalmoralhis00markgoog"
+  },
+  {
+   "id": "leriverend",
+   "citation": "Julio Le Riverend, Historia económica de Cuba (Havana, 1974 edition)",
+   "type": "secondary",
+   "ref": "ia:le-riverend-j.-historia-economica-de-cuba-ocr-1974",
+   "url": "https://archive.org/details/le-riverend-j.-historia-economica-de-cuba-ocr-1974"
+  },
+  {
+   "id": "antonil",
+   "citation": "André João Antonil, Cultura e opulência do Brasil (1711; Rio de Janeiro edition of 1837)",
+   "type": "primary",
+   "ref": "ia:b29329358",
+   "url": "https://archive.org/details/b29329358"
+  },
+  {
+   "id": "wilcocke",
+   "citation": "Samuel Hull Wilcocke, History of the Viceroyalty of Buenos Ayres (London, 1807)",
+   "type": "primary",
+   "ref": "ia:historyofviceroy00wilcuoft",
+   "url": "https://archive.org/details/historyofviceroy00wilcuoft"
+  },
+  {
+   "id": "concolor",
+   "citation": "Concolorcorvo (Alonso Carrió de la Vandera), El lazarillo de ciegos caminantes (1773)",
+   "type": "primary",
+   "ref": "ia:ellazarillodecie00conc_0",
+   "url": "https://archive.org/details/ellazarillodecie00conc_0"
+  },
+  {
+   "id": "azara_m",
+   "citation": "Félix de Azara, Memoria sobre el estado rural del Río de la Plata (1801)",
+   "type": "primary",
+   "ref": "ia:memoriassobreel00azargoog",
+   "url": "https://archive.org/details/memoriassobreel00azargoog"
+  },
+  {
+   "id": "frezier",
+   "citation": "Amédée-François Frézier, A Voyage to the South-Sea in the years 1712, 1713 and 1714 (London, 1717)",
+   "type": "primary",
+   "ref": "ia:voyagetosouthsea00frzi",
+   "url": "https://archive.org/details/voyagetosouthsea00frzi"
+  },
+  {
+   "id": "dobr",
+   "citation": "Martin Dobrizhoffer, An Account of the Abipones, vol. 1, trans. Sara Coleridge (London, 1822; Latin original 1784)",
+   "type": "primary",
+   "ref": "gut:50629",
+   "url": "https://www.gutenberg.org/ebooks/50629"
+  },
+  {
+   "id": "montoya2",
+   "citation": "Antonio Ruiz de Montoya, Conquista espiritual (Madrid, 1639)",
+   "type": "primary",
+   "ref": "ia:conquista-espiritual-hecha-por-los-religiosos-de-la-compania-de-iesus",
+   "url": "https://archive.org/details/conquista-espiritual-hecha-por-los-religiosos-de-la-compania-de-iesus"
+  },
+  {
+   "id": "hern2",
+   "citation": "Pablo Hernández, Organización social de las doctrinas guaraníes, vol. 2 (Barcelona, 1913), quoting the Alfaro ordinances",
+   "type": "secondary",
+   "ref": "ia:organizacinsocia02hern",
+   "url": "https://archive.org/details/organizacinsocia02hern"
+  },
+  {
+   "id": "bowles",
+   "citation": "William Bowles, Introducción a la historia natural y a la geografía física de España (Madrid, 1775)",
+   "type": "primary",
+   "ref": "ia:introduccinlah00bowluoft",
+   "url": "https://archive.org/details/introduccinlah00bowluoft"
+  },
+  {
+   "id": "hemming",
+   "citation": "John Hemming, Red Gold: The Conquest of the Brazilian Indians, 1500-1760 (London, 1978)",
+   "type": "secondary",
+   "ref": "ia:hemming-john.-red-gold.-the-conquest-of-the-brazilian-indians-1500-1760-ocr-1978",
+   "url": "https://archive.org/details/hemming-john.-red-gold.-the-conquest-of-the-brazilian-indians-1500-1760-ocr-1978"
+  },
+  {
+   "id": "sv",
+   "citation": "SlaveVoyages, Estimates of the Trans-Atlantic Slave Trade, table read 2026-12-22",
+   "type": "dataset",
+   "ref": "local:slavevoyages_estimates",
+   "url": "https://www.slavevoyages.org/assessment/estimates"
+  },
+  {
+   "id": "robins",
+   "citation": "Nicholas Robins and Nicole Hagan, Mercury production and use in colonial Andean silver production (Environmental Health Perspectives, 2012)",
+   "type": "secondary",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3346781"
+  },
+  {
+   "id": "almaden_wiki",
+   "citation": "Almadén, English Wikipedia, seen in search results; it does not name its source for the death rate",
+   "type": "secondary",
+   "url": "https://en.wikipedia.org/wiki/Almad%C3%A9n"
+  },
+  {
+   "id": "fruto",
+   "citation": "Jorge Hernández Jaimes, El fruto prohibido: el cacao de Guayaquil y el mercado novohispano, Estudios de Historia Novohispana 39 (2008)",
+   "type": "secondary",
+   "url": "https://novohispana.historicas.unam.mx/index.php/ehn/article/download/3683/3236"
+  },
+  {
+   "id": "delvalle",
+   "citation": "Guillermina del Valle Pavón, work on Guayaquil cacao and the South Sea trade, El Colegio de México repository",
+   "type": "secondary",
+   "url": "https://repositorio.colmex.mx/downloads/70795b36h"
+  },
+  {
+   "id": "pereira",
+   "citation": "The Rise of the Brazilian Cotton Trade in Britain during the Industrial Revolution, working paper version (2016)",
+   "type": "secondary",
+   "url": "https://ideas.repec.org/p/spa/wpaper/2016wpecon9.html"
+  },
+  {
+   "id": "alsedo",
+   "citation": "Dionisio de Alsedo y Herrera, Compendio histórico de la provincia, partidos, ciudades, astilleros, ríos y puerto de Guayaquil (Madrid, 1741)",
+   "type": "primary",
+   "ref": "ia:compendiohistori00alse",
+   "url": "https://archive.org/details/compendiohistori00alse"
+  },
+  {
+   "id": "ju_voyage",
+   "citation": "Jorge Juan and Antonio de Ulloa, A Voyage to South America, vol. 1, English translation (London, 1806 printing); the authors were in the Audiencia of Quito between 1736 and 1744",
+   "type": "primary",
+   "ref": "ia:voyagetosouthame01ullo",
+   "url": "https://archive.org/details/voyagetosouthame01ullo"
+  },
+  {
+   "id": "dias1",
+   "citation": "Manuel Nunes Dias, Fomento e mercantilismo: a Companhia Geral do Grao Para e Maranhao (1755-1778), vol. 1, 1970. Prints Company cargo lists from Lisbon archives",
+   "type": "secondary",
+   "ref": "ia:companhia-geral-do-grao-para-e-maranhao",
+   "url": "https://archive.org/details/companhia-geral-do-grao-para-e-maranhao"
+  },
+  {
+   "id": "lacroix2",
+   "citation": "Pamphile de Lacroix, Mémoires pour servir à l'histoire de la révolution de Saint-Domingue, vol. 2 (Paris, 1819)",
+   "type": "primary",
+   "ref": "ia:mmoirespourser02lacr",
+   "url": "https://archive.org/details/mmoirespourser02lacr"
+  },
+  {
+   "id": "essai",
+   "citation": "[David Nassy and the regents of the Portuguese Jewish community], Essai historique sur la colonie de Surinam (Paramaribo, 1788), with export tables for 1700-1787",
+   "type": "primary",
+   "ref": "ia:bub_gb_1-cKAQAAIAAJ_2",
+   "url": "https://archive.org/details/bub_gb_1-cKAQAAIAAJ_2"
+  },
+  {
+   "id": "essaib",
+   "citation": "Essai historique sur la colonie de Surinam (Paramaribo, 1788), second scan, used where the first is unreadable",
+   "type": "primary",
+   "ref": "ia:essaihistorique00unkngoog",
+   "url": "https://archive.org/details/essaihistorique00unkngoog"
+  },
+  {
+   "id": "renny",
+   "citation": "Robert Renny, An History of Jamaica (London, 1807), with export tables",
+   "type": "primary",
+   "ref": "ia:b33519894",
+   "url": "https://archive.org/details/b33519894"
+  },
+  {
+   "id": "gaioso",
+   "citation": "Raimundo Jose de Sousa Gaioso, Compendio historico-politico dos principios da lavoura do Maranhao, Paris, 1818 (facsimile 1970)",
+   "type": "primary",
+   "ref": "ia:compendio1970maran",
+   "url": "https://archive.org/details/compendio1970maran"
+  },
+  {
+   "id": "acarete",
+   "citation": "Acarete du Biscay, 'An Account of a Voyage up the River de la Plata, and thence over Land to Peru', in Voyages and Discoveries in South-America (London, 1698). Voyage of 1657-59.",
+   "type": "primary",
+   "ref": "ia:voyagesdiscoveri00acun",
+   "url": "https://archive.org/details/voyagesdiscoveri00acun"
+  },
+  {
+   "id": "parish",
+   "citation": "Woodbine Parish, Buenos Ayres and the Provinces of the Rio de la Plata (London, 1839)",
+   "type": "secondary",
+   "ref": "gut:47169",
+   "url": "https://www.gutenberg.org/ebooks/47169"
+  },
+  {
+   "id": "azara_v",
+   "citation": "Felix de Azara, Viajes por la America meridional, vol. II (Madrid, Calpe, 1923; Spanish translation of the French edition of 1809). Azara was in the region 1781-1801.",
+   "type": "primary",
+   "ref": "ia:viajesporlaameri02azar",
+   "url": "https://archive.org/details/viajesporlaameri02azar"
+  },
+  {
+   "id": "azara",
+   "citation": "Félix de Azara, Descripción é historia del Paraguay y del Río de la Plata, vol. I (Madrid, 1847)",
+   "type": "primary",
+   "ref": "ia:descripcionehist01azar",
+   "url": "https://archive.org/details/descripcionehist01azar"
+  },
+  {
+   "id": "humboldt3",
+   "citation": "Alexander von Humboldt, Political Essay on the Kingdom of New Spain, vol. 3, trans. John Black (London, 1822 printing; first published 1811)",
+   "type": "primary",
+   "ref": "ia:politicalessayon03humb",
+   "url": "https://archive.org/details/politicalessayon03humb"
+  },
+  {
+   "id": "mem1",
+   "citation": "Memorias de los vireyes que han gobernado el Perú, vol. 1 (Lima, 1859): reports of Montesclaros, Esquilache (1621) and Castellar (1678).",
+   "type": "primary",
+   "ref": "ia:memoriasdelosvir001peru",
+   "url": "https://archive.org/details/memoriasdelosvir001peru"
+  },
+  {
+   "id": "mem3",
+   "citation": "Memorias de los vireyes, vol. 3 (Lima, 1859): report of the marquis of Castelfuerte (1736).",
+   "type": "primary",
+   "ref": "ia:memoriasdelosvi00lemogoog",
+   "url": "https://archive.org/details/memoriasdelosvi00lemogoog"
+  },
+  {
+   "id": "depons2",
+   "citation": "François Depons, Travels in South America, vol. 2 (London, 1807)",
+   "type": "primary",
+   "ref": "ia:travelsinsoutha00ponsgoog",
+   "url": "https://archive.org/details/travelsinsoutha00ponsgoog"
+  },
+  {
+   "id": "moreau1",
+   "citation": "Médéric Moreau de Saint-Méry, Description topographique, physique, civile, politique et historique de la partie française de l'isle Saint-Domingue, vol. 1 (Philadelphia, 1797)",
+   "type": "primary",
+   "ref": "ia:descriptiontopog00more",
+   "url": "https://archive.org/details/descriptiontopog00more"
+  },
+  {
+   "id": "floyd",
+   "citation": "Troy S. Floyd, The Anglo-Spanish Struggle for Mosquitia (Albuquerque, 1967)",
+   "type": "secondary",
+   "ref": "ia:the-anglo-spanish-struggle-for-mosquitia",
+   "url": "https://archive.org/details/the-anglo-spanish-struggle-for-mosquitia"
+  },
+  {
+   "id": "edwards1797",
+   "citation": "Bryan Edwards, An Historical Survey of the French Colony in the Island of St. Domingo (London, 1797)",
+   "type": "primary",
+   "ref": "ia:gpl_1104905",
+   "url": "https://archive.org/details/gpl_1104905"
+  },
+  {
+   "id": "blanco",
+   "citation": "José Félix Blanco and Ramón Azpurúa, Documentos para la historia de la vida pública del Libertador, vol. 1 (Caracas, 1875), printing the royal order of 1728",
+   "type": "primary",
+   "ref": "ia:documentos-para-la-historia-de-la-vida-publica-del-libertador-vol-I",
+   "url": "https://archive.org/details/documentos-para-la-historia-de-la-vida-publica-del-libertador-vol-I"
+  },
+  {
+   "id": "cisneros",
+   "citation": "Joseph Luis de Cisneros, Descripción exacta de la provincia de Benezuela (1764)",
+   "type": "primary",
+   "ref": "ia:benezuelaprov00cisnrich",
+   "url": "https://archive.org/details/benezuelaprov00cisnrich"
+  },
+  {
+   "id": "rgi2",
+   "citation": "Relaciones geograficas de Indias: Peru, vol. 2, ed. M. Jimenez de la Espada. Madrid, 1885. Includes the anonymous description of Potosi (1603), the Pacajes report (1586) and Diego Gualpa's statement.",
+   "type": "primary",
+   "ref": "ia:b24871771_0002",
+   "url": "https://archive.org/details/b24871771_0002"
+  },
+  {
+   "id": "hal",
+   "citation": "Study of cacao in New Spain on the HAL archive (hal-03403372), citing Eduardo Arcila Farías, Economía colonial de Venezuela, vol. 1, p. 142",
+   "type": "secondary",
+   "url": "https://hal.sorbonne-universite.fr/hal-03403372/document"
+  },
+  {
+   "id": "ferry",
+   "citation": "Robert J. Ferry, The Colonial Elite of Early Caracas (Berkeley, 1989)",
+   "type": "secondary",
+   "url": "https://publishing.cdlib.org/ucpressebooks/view?docId=ft5r29n9wb"
+  },
+  {
+   "id": "vazquez",
+   "citation": "Antonio Vázquez de Espinosa, Compendio y descripción de las Indias Occidentales (written c. 1628), ed. Charles Upson Clark, Smithsonian Miscellaneous Collections 108 (Washington, 1948)",
+   "type": "primary",
+   "ref": "ia:smithsonianmisce1081948smit_202607",
+   "url": "https://archive.org/details/smithsonianmisce1081948smit_202607"
+  },
+  {
+   "id": "humboldt1",
+   "citation": "Alexander von Humboldt, Personal Narrative of Travels to the Equinoctial Regions of America, 1799-1804, trans. Thomasina Ross, vol. 1",
+   "type": "primary",
+   "ref": "gut:6322",
+   "url": "https://www.gutenberg.org/ebooks/6322"
+  },
+  {
+   "id": "laborie",
+   "citation": "P. J. Laborie, The Coffee Planter of Saint Domingo (London, 1798)",
+   "type": "primary",
+   "ref": "ia:coffeeplanterofs00labo",
+   "url": "https://archive.org/details/coffeeplanterofs00labo"
+  },
+  {
+   "id": "garay",
+   "citation": "Blas Garay, El comunismo de las misiones (Asunción edition of 1921); hostile to the Jesuits",
+   "type": "secondary",
+   "ref": "ia:elcomunismodelas00gara",
+   "url": "https://archive.org/details/elcomunismodelas00gara"
+  },
+  {
+   "id": "montoya",
+   "citation": "Antonio Ruiz de Montoya, Conquista espiritual hecha por los religiosos de la Compañía de Jesús (Madrid, 1639)",
+   "type": "primary",
+   "ref": "ia:A1100623",
+   "url": "https://archive.org/details/A1100623"
+  },
+  {
+   "id": "rojas",
+   "citation": "Aristides Rojas, Estudios historicos: origenes venezolanos (Caracas, 1891)",
+   "type": "secondary",
+   "ref": "ia:estudioshistrico00roja",
+   "url": "https://archive.org/details/estudioshistrico00roja"
+  },
+  {
+   "id": "azara_d",
+   "citation": "Felix de Azara, Descripcion e historia del Paraguay y del Rio de la Plata, vol. I (Madrid, 1847)",
+   "type": "primary",
+   "ref": "ia:descripcionhist01azargoog",
+   "url": "https://archive.org/details/descripcionhist01azargoog"
+  }
+ ],
+ "disputes": [
+  "Saint-Domingue coffee and cotton, 1788 or 1791. Edwards (1801) prints 68,151,180 lb of coffee and 6,286,126 lb of cotton as the exports of 1791, and the saint_domingue dossier follows him. The colony's own accounts, printed in Paris in 1790, give the same figures (68,151,181 and 6,286,126) for 1788. A book printed in 1790 cannot report 1791, so the 1791 label is wrong. The same table gives sugar and indigo, so those 1791 figures are suspect too.",
+  "Saint-Domingue coffee in the 1770s. Hilliard put the 1774 crop at 29.7 million livres and called 48 million for 1775 far too high. Raynal lists 45.9 million landed in France in 1775, down to the pound. His figure reads like a customs count and is used here.",
+  "Saint-Domingue coffee in 1788. Humboldt says 76.3 million livres were produced; the colony's accounts tax 68.2 million; the intendant's average for 1787-1789 is 71.7 million. Coffee was smuggled past the tax, so the lowest figure is a floor.",
+  "Hides in the fleet of 1587. Acosta's English text gives 35,444 from Santo Domingo and 64,350 from New Spain. The central_mexico dossier has 64,340 (Humboldt quoting Acosta) and santo_domingo has 'more than 35,000' (Moreau). They are one source copied three ways.",
+  "Río de la Plata hides. Azara says exports never passed 800,000 a year. Wilcocke prints 825,609 to Spain alone in 1792, and Parish 1,400,000 registered in 1783. Azara's own average for 1792-1796 is 758,117. The 1783 figure is probably several years' cargo.",
+  "How much Caracas cacao was smuggled. For 1700-1728 D'Ascoli sets a crop of 59,100 fanegas against 19,090 legally exported, so up to two thirds left by other ways or was drunk at home. An official paper of about the 1790s guesses 15,000 of 135,000, or 11 percent. The Company's own book says smugglers and other traders took out more cacao than it did.",
+  "Whether smuggling built the cacao trade. Humboldt says Dutch smugglers from Curaçao woke up cacao growing after 1650. Arcila Farías thought this wrong, because the treasury books show exports as early as 1607. D'Ascoli answers that those early exports were tiny.",
+  "Caracas cacao in the 1600s. García Peláez says 15,000 to 25,000 fanegas a year. The treasury books in D'Ascoli show 1,224 in 1664, 792 in 1687 and 23,470 in the best year, 1683. The low years are either real or heavily smuggled.",
+  "Maranhão cotton about 1770. Gaioso says exports had grown to only 4,055 arrobas by 1771 (poor scan). The Company's records in Dias show 25,470 in 1769 and 15,542 in 1770. The Company figures are used here.",
+  "Health at Almadén. Bowles (1775), writing for the Spanish government, said the convicts did light work and enjoyed 'robust health'. A search result gives 24 percent dead before release in 1566-1593. Bowles wrote about a later time, but his is an official defence."
+ ],
+ "gaps": [
+  "No poundage for cacao shipped from Curaçao to Amsterdam. Wim Klooster's dataset of cacao ships, 1701-1755, was found but could not be opened. It would measure the largest smuggled flow here.",
+  "No yearly series of yerba exports for 1640-1780. Juan Carlos Garavaglia's Mercado interno y economía colonial (1983) has one; it was not available.",
+  "No full series of cacao from Pará before 1756. Dauril Alden's 1976 article has one; it was not opened.",
+  "Río de la Plata hides between 1660 and 1745, and all hides that left by the Portuguese post at Colonia do Sacramento, are missing. Moutoukias and Moraes and Stalla would help.",
+  "No yearly Guayaquil series before 1799. Carlos Contreras's table for 1765-1825 is cited but was not seen.",
+  "No year-by-year series of mercury from Almadén to Veracruz. The figures here are single fleets and one 20-year total.",
+  "Seville hide imports after 1587 (Chaunu) were not reached.",
+  "Few records name the people who grew Guayaquil cacao or Pernambuco cotton, or say what share were enslaved, free or Native.",
+  "Hides are left as counts. They ranged from 20 to 50 French pounds each, so any figure in tonnes would be a guess.",
+  "Some spellings and digits come from poor scans. Where a digit was unclear, the item is marked as derived and says how it was read."
+ ]
+}

@@ -1,0 +1,1481 @@
+{
+ "id": "taino_kalinago",
+ "name": "Taíno, Lucayan, Kalinago and Garifuna",
+ "kind": "nation",
+ "summary": "In 1492 the islands were a connected world. Taíno chiefs, women among them, ruled towns on Hispaniola, Puerto Rico, Jamaica and Cuba. Lucayans held the Bahamas. Kalinago held the Lesser Antilles and raided and traded by canoe. Spain took gold, land and people. Forced mining, hunger, flight, slaving and then smallpox broke the Taíno towns within about thirty years. Ships emptied the Bahamas. How many people lived there first is still disputed: claims for Hispaniola run from tens of thousands to millions. The people did not vanish. Taíno fled, fought, married and were often left out of counts. Indian towns in Cuba went to court for their land into the 1800s. The Kalinago fought England and France for over a century and kept Dominica and St Vincent by war and treaty. On St Vincent, Kalinago and free Africans became the Garifuna, whom Britain defeated and deported in 1797. Kalinago, Garifuna and Taíno descendants live today. Nearly every page of the written record comes from outsiders, many of them enemies.",
+ "observations": [
+  {
+   "metric": "population claim",
+   "group": "indigenous",
+   "year": 1495,
+   "value": 1100000,
+   "unit": "persons",
+   "scope": "Hispaniola: only the people around the Cibao mines and the great Vega",
+   "note": "Columbus's count, told to Archbishop Deza, who told Las Casas. Third-hand. It is often quoted for the whole island, but Las Casas says it covered one region. 'Un cuento y cien mil' is one million one hundred thousand. The year is approximate: the count is tied to the gold tribute.",
+   "source_ids": [
+    "lc3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "dijome el Arzobispo de Sevilla, D. Diego de Deza, que fué de aquellos tiempos, que le habia dicho el mismo Almirante, que habia contado un cuento y cien mil ánimas. Pero estas fueron solas aquellas que estaban al rededor de las minas de Cibao"
+  },
+  {
+   "metric": "population ceiling implied by ancient DNA",
+   "group": "indigenous",
+   "year": 1492,
+   "low": 15300,
+   "high": 81500,
+   "unit": "persons",
+   "scope": "Hispaniola and Puerto Rico together",
+   "note": "The study puts the largest likely breeding population at 1,530 to 8,150, and says a head count is unlikely to be more than ten times that. A model with wide error, and it speaks for the generations before contact. Other readings of the DNA allow more people.",
+   "derived": true,
+   "formula": "10 x 1,530 and 10 x 8,150",
+   "source_ids": [
+    "fernandes2021"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "effective population size (genetic)",
+   "group": "indigenous",
+   "year": 1492,
+   "low": 500,
+   "high": 8150,
+   "unit": "breeding-size units, not heads",
+   "scope": "Hispaniola and Puerto Rico together",
+   "note": "Lowest to highest estimate in the study. Not a population count.",
+   "source_ids": [
+    "fernandes2021"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "men in one town",
+   "group": "indigenous",
+   "year": 1492,
+   "value": 2000,
+   "unit": "men",
+   "scope": "Town of the chief Guacanagarí, north coast of Hispaniola, December 1492",
+   "note": "An impression by Columbus's crew, 'over 2,000 men'. Women and children not counted.",
+   "source_ids": [
+    "columbus_journal"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The population numbered over 2,000 men"
+  },
+  {
+   "metric": "principal chiefdoms",
+   "group": "indigenous",
+   "year": 1494,
+   "value": 5,
+   "unit": "principal kings",
+   "scope": "Hispaniola",
+   "note": "Las Casas calls Caonabo one of the five principal kings. The source writes the number in words. There were many lesser chiefs.",
+   "source_ids": [
+    "lc2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "prendió al gran rey Caonabo, uno de los cinco principales reyes y señores desta isla"
+  },
+  {
+   "metric": "chiefs bringing tribute",
+   "group": "indigenous",
+   "year": 1497,
+   "value": 32,
+   "unit": "chiefs (caciques)",
+   "scope": "Xaraguá, western Hispaniola: chiefs gathered at the seat of Anacaona's family",
+   "note": "The source writes the number in words. The year is approximate.",
+   "source_ids": [
+    "martyr1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "caciques were assembled in the house of Anacauchoa, where they had brought their tribute"
+  },
+  {
+   "metric": "rowers seen in one canoe",
+   "group": "indigenous",
+   "year": 1493,
+   "value": 78,
+   "unit": "rowers",
+   "scope": "Large trading canoes of the islands",
+   "note": "Columbus's letter: 'as many as seventy-eight'. The source writes the number in words.",
+   "source_ids": [
+    "major"
+   ],
+   "verification": "read_in_source",
+   "evidence": "with these they cross to the other islands, which are of countless number, to carry on traffic with the people. I saw some of these canoes that held as many as seventy-eight rowers"
+  },
+  {
+   "metric": "people enslaved and shipped to Castile",
+   "group": "indigenous",
+   "year": 1495,
+   "value": 500,
+   "unit": "persons",
+   "scope": "Hispaniola, in Antonio de Torres's four ships",
+   "note": "'More than 500'. Las Casas, following Ferdinand Columbus.",
+   "source_ids": [
+    "lc2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fueron presos y enviados á Castilla con los cuatro navios que llevó Antonio de Torres, más de 500 esclavos"
+  },
+  {
+   "metric": "price of a captive Lucayan, set price",
+   "group": "indigenous",
+   "year": 1510,
+   "value": 4,
+   "unit": "gold pesos",
+   "scope": "Hispaniola",
+   "note": "The price fixed so that raiders could recover their costs. The source writes the number in words. The year is approximate.",
+   "source_ids": [
+    "lc3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cada pieza, como si fueran piezas ó cabezas de ganado, por cuatro pesos de oro, y no más"
+  },
+  {
+   "metric": "price of a captive Lucayan, as pearl diver",
+   "group": "indigenous",
+   "year": 1515,
+   "low": 100,
+   "high": 150,
+   "unit": "gold pesos",
+   "scope": "Sold for the pearl beds off Venezuela",
+   "note": "'And more'. The price rose because Lucayans were expert divers. The year is approximate.",
+   "source_ids": [
+    "lc3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se vendian cuasi públicamente, con ciertas cautelas, no á + pesos como al principio se habia ordenado, sino a 100 y a 150 pesos de oro, y á más cada uno de los lu— cayos"
+  },
+  {
+   "metric": "Lucayans found in a three-year search",
+   "group": "indigenous",
+   "year": 1520,
+   "value": 11,
+   "unit": "persons",
+   "scope": "All the Bahamas, searched by Pedro de Isla's ship",
+   "note": "Las Casas saw them land at Puerto de Plata. He gives no year; about 1520 is recalled from modern writers. It counts those found, not everyone alive.",
+   "source_ids": [
+    "lc3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tardaron en ello tres años, y al cabo dellos, hecha la diligencia dicha, solamente hallaron 11 personas, que yo con mis ojos corporales vide, porque vinieron a desembarcar al Puerto de Plata, donde yo al presente vivia"
+  },
+  {
+   "metric": "fighters in one night attack",
+   "group": "indigenous",
+   "year": 1513,
+   "value": 7000,
+   "unit": "persons with bows",
+   "scope": "Cuba: attack on Pánfilo de Narváez's camp",
+   "note": "'Close to 7,000'. A Spanish estimate made in the dark, likely too high. The year is approximate.",
+   "source_ids": [
+    "lc4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Juntáronse de toda la provincia cerca de 7.000 indios con sus arcos y flechas"
+  },
+  {
+   "metric": "people assigned with one woman chief",
+   "group": "indigenous",
+   "year": 1514,
+   "value": 38,
+   "unit": "persons of working age",
+   "scope": "Hispaniola: the chief (cacica) Luisa",
+   "note": "19 men and 19 women. Old people and children were listed apart as 'not for service'. The source writes the numbers in words.",
+   "source_ids": [
+    "cdi1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Encomendósele mas la cacica Luisa, con treinta ó ocho personas de servicio: hombres diez é nueve, é mujeres diez é nueve"
+  },
+  {
+   "metric": "fighting men",
+   "group": "indigenous",
+   "year": 1672,
+   "value": 1500,
+   "unit": "bowmen",
+   "scope": "St Vincent, St Lucia and Dominica together",
+   "note": "An English governor's guess at an enemy's strength. It includes the 600 African-descended men listed next. Bowmen only; the whole people would be several times larger.",
+   "source_ids": [
+    "csp1669"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Indians in St. Vincent, Sta, Lucia, and Dominica are 1,500 bowmen, whereof 600 are negroes"
+  },
+  {
+   "metric": "fighting men",
+   "group": "african_free",
+   "year": 1672,
+   "value": 600,
+   "unit": "bowmen",
+   "scope": "St Vincent, St Lucia and Dominica: Africans living among the Kalinago",
+   "note": "Part of the 1,500 above. The source's word is 'negroes'. They were free people, not enslaved.",
+   "source_ids": [
+    "csp1669"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Indians in St. Vincent, Sta, Lucia, and Dominica are 1,500 bowmen, whereof 600 are negroes"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1676,
+   "value": 600,
+   "unit": "persons",
+   "scope": "St Vincent: people who had escaped slavery",
+   "note": "From an English account of Barbados. A second report of 1676 gives 3,000.",
+   "source_ids": [
+    "csp1675"
+   ],
+   "verification": "read_in_source",
+   "evidence": "St. Lucia, St. Vincent, Dominica, Grenada, Bequia, inhabited by 1,500 Indians strong in bowmen ; in St. Vincent are 600 escaped negroes"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1676,
+   "value": 3000,
+   "unit": "persons",
+   "scope": "St Vincent: African-descended inhabitants",
+   "note": "From Colonel Philip Warner, who led the killing of Thomas 'Indian' Warner's people in 1674. Five times the other English figure of the same year. It may count women and children where the other does not.",
+   "source_ids": [
+    "csp1675"
+   ],
+   "verification": "read_in_source",
+   "evidence": "St. Vincent is possessed by the French, where are about 3,000 negro inhabitants, and in no other island, are as many Indians"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1700,
+   "value": 2000,
+   "unit": "persons",
+   "scope": "Dominica: Kalinago",
+   "note": "Father Labat's estimate after 17 days on the island, 'not much more than two thousand', two thirds of them women and children. The source writes the number in words.",
+   "source_ids": [
+    "labat"
+   ],
+   "verification": "read_in_source",
+   "evidence": "tout ce qu'il y a de ''\"'^^^^ gens dans cette Ifle ,,6c je ne croi pas que le nombre ex^ede beaucoup celui de deux milk ames , dont les deux tiers font: femmes 6cenfans"
+  },
+  {
+   "metric": "armed men at a parley",
+   "group": "indigenous",
+   "year": 1723,
+   "value": 100,
+   "unit": "persons",
+   "scope": "St Vincent: the Kalinago chief's guard",
+   "note": "'About a hundred'. The nearest had muskets, the rest bows. The source writes the number in words.",
+   "source_ids": [
+    "uring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "amidſt a Guard of about a Hundred Jr. © dians; thoſe neareſt his Perſon had all Muſ. * quets, the reſt Bows and Arrows"
+  },
+  {
+   "metric": "armed men at a parley",
+   "group": "indigenous",
+   "year": 1723,
+   "value": 500,
+   "unit": "persons",
+   "scope": "St Vincent: men with the brother of the Garifuna chief",
+   "note": "Most had guns. The source calls them 'Negroes'; they were Garifuna, of African and Kalinago descent. The source writes the number in words.",
+   "source_ids": [
+    "uring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Brother of the Chief of the Negroes was arrived with Five Hundred Negroes, moſt armed with Fuzees"
+  },
+  {
+   "metric": "damages won in court",
+   "group": "indigenous",
+   "year": 1793,
+   "value": 40,
+   "unit": "pounds",
+   "scope": "St Vincent: paid to the Garifuna chief Chatoyer for trespass on his land",
+   "note": "Someone had cut wood on his land. The source writes the number in words. The year is approximate.",
+   "source_ids": [
+    "young1795"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a single instance of trespass in the cutting some wood on the lands of Chatoyér, the attorney - general, Mr. Keane was ordered to prosecute, and Chatoyér received forty pounds da- mages"
+  },
+  {
+   "metric": "Garifuna houses burnt",
+   "group": "indigenous",
+   "year": 1796,
+   "value": 1000,
+   "unit": "houses",
+   "scope": "St Vincent, windward side",
+   "note": "'More than 1000 were burnt in a few days' by British troops.",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the troops in various detachments de- stroyed their houses; more than 1000 were burnt in a few days"
+  },
+  {
+   "metric": "deportees",
+   "group": "indigenous",
+   "year": 1797,
+   "value": 2026,
+   "unit": "persons",
+   "scope": "Garifuna landed on the Bay Islands of Honduras",
+   "note": "The Ceded Islands dossier has 2,248 put aboard ship. The gap may be deaths at sea, or a different count.",
+   "source_ids": [
+    "crawford1983"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "people listed as Indians in a census",
+   "group": "indigenous",
+   "year": 1787,
+   "value": 2300,
+   "unit": "persons",
+   "scope": "Puerto Rico",
+   "note": "'About 2,300'. The next census, in 1802, has no Indian column at all.",
+   "source_ids": [
+    "natgeo2019"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "land set aside",
+   "group": "indigenous",
+   "year": 1763,
+   "value": 232,
+   "unit": "acres",
+   "scope": "Dominica: land at Salybia left to the Kalinago",
+   "note": "Other accounts say 233 acres, or 1764.",
+   "source_ids": [
+    "wiki_kalinago"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "land set aside",
+   "group": "indigenous",
+   "year": 1805,
+   "value": 250,
+   "unit": "acres",
+   "scope": "St Vincent, near Morne Ronde: for people who had avoided deportation",
+   "note": "An American traveller writing in 1880. The source writes the number in words.",
+   "source_ids": [
+    "ober"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1805, the few remaining Caribs were pardoned, and a tract of two hundred and fifty acres, near Morne Ronde, was granted them"
+  },
+  {
+   "metric": "share with Native maternal ancestry",
+   "group": "indigenous",
+   "year": 2001,
+   "value": 52.6,
+   "unit": "percent of a sample",
+   "scope": "Puerto Rico",
+   "note": "Mitochondrial DNA, passed from mother to child. It shows that many Native women have descendants today. It is not a measure of identity.",
+   "source_ids": [
+    "martinez2001"
+   ],
+   "verification": "search_snippet"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "cassava and garden crops",
+   "rank": 1,
+   "labour": "Kalinago family labour, mostly women's",
+   "destination": "own use",
+   "text": "Kalinago planted their food gardens in the woods, away from their houses.",
+   "from": 1640,
+   "to": 1660,
+   "source_ids": [
+    "dutertre2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tousleursjardins où ils plantent leurs viutes fonc dans: les bois feparez de leur demeure ordinaire",
+   "recalled_part": "Hidden gardens were harder for raiders to burn. Cassava bread was the staple across all the islands. Taíno farmers grew it in raised mounds."
+  },
+  {
+   "commodity": "canoe trade between islands",
+   "rank": 2,
+   "labour": "free",
+   "destination": "other islands",
+   "text": "Large canoes crossed between the islands to trade with their people.",
+   "from": 1492,
+   "to": 1500,
+   "source_ids": [
+    "major"
+   ],
+   "verification": "read_in_source",
+   "evidence": "with these they cross to the other islands, which are of countless number, to carry on traffic with the people. I saw some of these canoes that held as many as seventy-eight rowers"
+  },
+  {
+   "commodity": "cotton cloth and hammocks",
+   "rank": 3,
+   "labour": "free, women weavers",
+   "destination": "own use and exchange",
+   "text": "In a Kalinago town on Guadeloupe in 1493, a Spanish doctor saw cotton cloth as well woven as any at home.",
+   "from": 1493,
+   "to": 1660,
+   "source_ids": [
+    "major"
+   ],
+   "verification": "read_in_source",
+   "evidence": "many cotton slieets_, so well woven as to be no way inferior to those of our country",
+   "recalled_part": "Du Tertre describes Kalinago women weaving cotton hammocks in the 1600s."
+  },
+  {
+   "commodity": "gold",
+   "rank": 4,
+   "labour": "forced: Taíno and Lucayan captives",
+   "destination": "Spain",
+   "text": "At its height, forced Native labour on Hispaniola yielded about 450,000 to 460,000 gold pesos a year.",
+   "note": "The scan prints '430 y 60.000'. Las Casas adds that the smeltings shrank as the workers died.",
+   "from": 1503,
+   "to": 1512,
+   "source_ids": [
+    "lc3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se sacaban por entónces de toda esta isía cada año, 430 y 60.000 pesos, ó castellanos de oro, pocos más ó pocos ménos"
+  },
+  {
+   "commodity": "pearls",
+   "rank": 5,
+   "labour": "forced: enslaved Lucayan divers",
+   "destination": "Spain",
+   "text": "Spaniards sent Lucayans to dive for pearls because they were such strong swimmers.",
+   "from": 1510,
+   "to": 1530,
+   "source_ids": [
+    "lc3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Acordaron los españoles de enviar á sacar perlas los indios lucayos, por ser grandes nadadores todos ellos en universal, como las per- las se saquen zabulléndose los hombres dos y tres y cuatro estados, donde las ostias, que las perlas contienen, se hallan",
+   "recalled_part": "The beds lay off Cubagua, near Venezuela. Las Casas says the work soon killed them."
+  },
+  {
+   "commodity": "barter with Europeans",
+   "rank": 6,
+   "labour": "free",
+   "destination": "French and other traders",
+   "text": "Father Breton's word list has the talk of trade in Kalinago: 'What did you gain by your trading?' 'Nothing. I made no profit.'",
+   "from": 1640,
+   "to": 1660,
+   "source_ids": [
+    "breton"
+   ],
+   "verification": "read_in_source",
+   "evidence": "quas tu profité 9taporté j pour ta traiteî Macouyoüagleénrina 5 rien > ie n ay point fait de profit",
+   "recalled_part": "Kalinago sold hammocks, turtle, pigs, fruit and canoes for iron tools, cloth, beads and rum."
+  },
+  {
+   "commodity": "tobacco",
+   "rank": 7,
+   "labour": "Garifuna family labour",
+   "destination": "Martinique",
+   "text": "The Garifuna sold tobacco to French Martinique. In about 1793 the British governor's council offered to pay them for it instead.",
+   "from": 1763,
+   "to": 1795,
+   "source_ids": [
+    "young1795"
+   ],
+   "verification": "read_in_source",
+   "evidence": "compensation of- fered them for any tobacco or other ar- ticles they proposed selling at Martinique",
+   "recalled_part": "Trading with the French broke Britain's treaty terms. It also gave the Garifuna guns and allies."
+  }
+ ],
+ "life": [
+  {
+   "aspect": "religion",
+   "period": "1490s",
+   "text": "Taíno families kept cemis: sacred figures. Some held the bones of parents and ancestors. Others were stone or wood. Some made crops grow and some brought rain.",
+   "note": "Written by a friar who was trying to convert them.",
+   "source_ids": [
+    "pane"
+   ],
+   "verification": "read_in_source",
+   "evidence": "One has the bones«of his father and his mother, and kindred and ancestors; (and there are others) which are made of stone or of wood. And many have them of both kinds; some (those) which speak; and others (those) which make the things grow which they eat; and others which bring rain"
+  },
+  {
+   "aspect": "religion",
+   "period": "1490s",
+   "text": "Guabancex was a female power. When she was angry she raised wind and rain, threw down houses and shook the trees.",
+   "source_ids": [
+    "pane"
+   ],
+   "verification": "read_in_source",
+   "evidence": "This cemi is a woman and they say there are two others in her company. One is a crier, the other the gatherer or governor of the waters. And when Guabancex is angry, they say, that she raises the wind and brings rain, and throws down houses and shakes the trees",
+   "recalled_part": "Her storms were called hurakán, the source of the word hurricane."
+  },
+  {
+   "aspect": "learning",
+   "period": "1490s",
+   "text": "Taíno law and history were held in old songs. People sang them to a hollow wooden drum.",
+   "source_ids": [
+    "pane"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they have their laws reduced to ancient songs ;§ by which they are ruled as the Moors are by their scripture. And when they wish to sing these songs of theirs, they play upon a certain instrument which is called maiohauau",
+   "recalled_part": "Pané adds that leading men learned the drum and the songs from childhood. These gatherings of song and dance were called areítos."
+  },
+  {
+   "aspect": "learning",
+   "period": "c. 1497",
+   "text": "In Xaraguá, King Behechio and his sister Anacaona led their people out singing and dancing areítos to receive Bartholomew Columbus.",
+   "source_ids": [
+    "lc2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "salen infinitas gentes, y muchos señores y nobleza, que se ayuntaron de toda la provincia con el rey Behechio y la Reina, su hermana, Anacaona, cantando sus cantares y haciendo sus bailes, que llamaban areitos",
+   "recalled_part": "Anacaona was a ruler and a famous composer. Governor Ovando had her hanged in 1503."
+  },
+  {
+   "aspect": "law",
+   "period": "1514",
+   "text": "Women were chiefs. The Spanish allotment of 1514 assigns whole communities under a cacica, such as Luisa with 38 people.",
+   "source_ids": [
+    "cdi1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Encomendósele mas la cacica Luisa, con treinta ó ocho personas de servicio: hombres diez é nueve, é mujeres diez é nueve",
+   "recalled_part": "Rank could pass through the mother's line."
+  },
+  {
+   "aspect": "family",
+   "period": "c. 1510-1516",
+   "text": "Under forced labour some women ended their pregnancies, because their children would be slaves to the Christians. Royal law called them free; they were worked beyond what free people could bear.",
+   "note": "Reported from Spain by a court writer who never crossed the ocean.",
+   "source_ids": [
+    "martyr1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "women take drugs to produce abortion, knowing that the children they bear will become the slaves of the Christians. Although a royal decree has declared all the islanders to be free, they are forced to work more than is fit for free men"
+  },
+  {
+   "aspect": "health",
+   "period": "1494-1496",
+   "text": "By Las Casas's account, not a third of Hispaniola's people were left after two years of war, hunger, sickness and grief.",
+   "note": "He says 'as was believed'. It is a claim, not a count. This was more than twenty years before smallpox came.",
+   "source_ids": [
+    "lc2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "no quedaron de las multitudes que en esta isla, de gentes, habia, desde el año de 94 hasta el de 6, segun se creia, la tercera parte de todas ellas"
+  },
+  {
+   "aspect": "housing",
+   "period": "1640s-1650s",
+   "text": "Each Kalinago hamlet built one large shared house, the carbet, 60 or 80 feet long, among the family houses.",
+   "source_ids": [
+    "dutertre2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ilsen fontune grande commune qu'ils appel- lent Carbet , lequel a coufours foixante ou quatre-vingt pieds delongueur",
+   "recalled_part": "Men met, ate and received guests there."
+  },
+  {
+   "aspect": "work",
+   "period": "1640s-1650s",
+   "text": "Kalinago women could spend a whole year weaving one cotton hammock.",
+   "note": "The scan is badly blurred here; 'une année entière' is our reading.",
+   "source_ids": [
+    "dutertre2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Eeurs fémmes employent quelquefois. unanentieriafaire un decesliéts"
+  },
+  {
+   "aspect": "dress",
+   "period": "1493",
+   "text": "Kalinago women on Guadeloupe wore two woven cotton bands on each leg, below the knee and at the ankle.",
+   "note": "From Dr Chanca, who called the Kalinago brutal.",
+   "source_ids": [
+    "major"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Caribbees wearing on each leg two bands of woven cotton, the one fastened round the knee, and the other round the ankle"
+  },
+  {
+   "aspect": "towns",
+   "period": "1700",
+   "text": "Father Labat wrote that Kalinago and escaped Africans on St Vincent could be seen as one people.",
+   "note": "Labat was a French priest and slaveholder. He says the Kalinago had once returned escaped people to their owners or sold them, and now regretted the change. He also says the Africans had grown stronger and had taken the windward side of the island.",
+   "source_ids": [
+    "labat"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a les regarder comme ne faifant qu'un meme pcuple"
+  },
+  {
+   "aspect": "family",
+   "period": "1640s-1650s",
+   "text": "Kalinago already had a word for the children of Kalinago men and African women by the 1650s: yabouloupou.",
+   "source_ids": [
+    "breton"
+   ],
+   "verification": "read_in_source",
+   "evidence": "font les enfans engendrez* des San- uages & des Negrejfes, qui font nommez, uinfi",
+   "recalled_part": "These families are among the first ancestors of the Garifuna."
+  },
+  {
+   "aspect": "law",
+   "period": "1760s",
+   "text": "On St Vincent, families held forest land in common, from river to river. If one person sold it, the others would reject the sale.",
+   "note": "Young's father ran the British land sales. He wrote to defend taking this land.",
+   "source_ids": [
+    "young1795"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The large tracts of woodlands, from river to river, were claimed by families or tribes of Charaibs in common, and the sales made by one, would probably be disavowed by every other"
+  },
+  {
+   "aspect": "towns",
+   "period": "1700-1800s",
+   "text": "In 1700 Miguel Rodríguez, 'el Indio', won legal standing for the Indian town of Jiguaní in eastern Cuba. It had its own Native council and fought land-grabbers in court into the 1800s.",
+   "source_ids": [
+    "kacike"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "aspect": "learning",
+   "period": "1870s",
+   "text": "By the 1870s only a few older Kalinago could still speak the island language.",
+   "note": "Ober counted 'pure' families, a racial idea that hid many Kalinago.",
+   "source_ids": [
+    "ober"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In Dominica there are but twenty families of pure Caribs ; in St. Vincent less than six ; and but a few, of the older men and women, can speak the original language",
+   "recalled_part": "Garifuna, a close relative of that language, is still spoken in Central America."
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Taíno of Marién (Guacanagarí)",
+    "Spain"
+   ],
+   "nature": "alliance",
+   "text": "When Columbus's ship ran aground, Guacanagarí wept and sent his people in large canoes to save the cargo.",
+   "from": 1492,
+   "to": 1495,
+   "source_ids": [
+    "columbus_journal"
+   ],
+   "verification": "read_in_source",
+   "evidence": "They reported that he wept when he heard the news, and he sent all his people with large canoes to unload the ship",
+   "recalled_part": "He wanted an ally against rival chiefs and Kalinago raids. His people were later put to tribute and forced labour like the others."
+  },
+  {
+   "parties": [
+    "Kalinago of Guadeloupe",
+    "Taíno and other islanders"
+   ],
+   "nature": "war",
+   "text": "In 1493 most men of a Kalinago town on Guadeloupe were away. Captive women said ten canoes had gone to raid other islands.",
+   "note": "Seen through captives and a hostile doctor.",
+   "from": 1490,
+   "to": 1500,
+   "source_ids": [
+    "major"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ten canoes having gone to make an attack upon other islands"
+  },
+  {
+   "parties": [
+    "Taíno of the Vega (Guarionex)",
+    "Spain"
+   ],
+   "nature": "tribute",
+   "text": "The gold tax fell due every three months. Lords and people of the Vega begged King Guarionex to rise, saying they could not bear it or the beatings and the taking of their wives and daughters.",
+   "from": 1495,
+   "to": 1498,
+   "source_ids": [
+    "lc2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "los señores y gentes de la Vega y de las provincias comarca— nas, no pudiendo sufrir la importuna carga de los tributos del oro que cada tres meses se les pedia, y la más onerosa y á ellos más intolerable, y aspérrima conversacion de los cris 144 HISTORIA tianos, de comerles cuanto tenian, y no se contentar con lo que se les daban, sino, con malos tratamientos, miedos, ame— nazas, palos y bofetadas, llevarlos de unas partes á otras car- gados, andarles tras las hijas é las mujeres, é otras vejaciones é injusticias semejantes, acordaron de se quejar al rey Guario- nex y á inducirle á que mirase y considerase su universal cap-- tiverio y opresion, y vida tan malaventurada que pasaban con aquellos cristianos, que trabajasen de matarlos si pudiesen y li- bertarse"
+  },
+  {
+   "parties": [
+    "Ciguayo (Mayobanex)",
+    "Taíno of the Vega (Guarionex)",
+    "Spain"
+   ],
+   "nature": "resistance",
+   "text": "Guarionex fled to the Ciguayo king Mayobanex. Told to hand him over, Mayobanex refused and swore to drive the Christians out.",
+   "from": 1498,
+   "to": 1499,
+   "source_ids": [
+    "lc2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Guarionex es hombre bueno y virtuoso, nunca hizo mal á nadie, como es público y notorio, y por eso dignisimo es de compasion de ser en sus necesidades y corrimiento ayudado, socorrido y defendido; ellos, empero son malos hombres, ti- ranos, que no vienen sino á usurpar las tierras ajenas, y no 168 HISTORIA saben sino derramar la sangre de los que nunca los ofendie= ron, y por eso, decidles que ni quiero su amistad, ni verlos, ni. oirlos, ántes, en cuanto yo pudiere, con mi gente, favores= ciendo á Guarionex, tengo de trabajar de destruirlos y echarlos desta tierra",
+   "recalled_part": "Both kings were captured. Guarionex drowned in 1502 on a ship bound for Spain."
+  },
+  {
+   "parties": [
+    "Kalinago",
+    "Spain"
+   ],
+   "nature": "enslavement",
+   "text": "Queen Isabella licensed anyone to seize and sell 'cannibals' who refused to receive her captains.",
+   "note": "The label paid. Any island called 'Carib' could be raided for slaves.",
+   "from": 1503,
+   "to": 1503,
+   "source_ids": [
+    "navarrete2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "todavía los dichos Caníbales resistieren, é non quisieren rescibir é acoger en sus tierras á los Capitanes é gentes que por mi mandado fue- ren A facer los dichos viages, é oirlos para ser dotrinados en las cosas de nuestra Santa Fe Católica, 6 estar en mi servicio é so mi obediencia, los puedan cautivar é cautiven para los llevar á las tierras é Islas donde fueren, é para que los puedan traer 6 traigan á estos mis Reinos é Señoríos, é á otras cualesquier parles é logares do (¡uisieren é por bien tovieren, pagándonos la parte ([ue dellos nos pertcnesca, é para que los puedan vender é apro- vecharse dellos, sin que por ello cajan nin incurran en pena al- guna",
+   "recalled_part": "The order is dated 30 October 1503."
+  },
+  {
+   "parties": [
+    "Kalinago",
+    "Spain"
+   ],
+   "nature": "law",
+   "text": "In 1520 Judge Figueroa ruled that every island without Christian settlers was 'Carib' and an enemy, except Trinidad, the Lucayos, Barbados, the Gigantes and Margarita.",
+   "note": "Friendly people were called guatiaos. The line followed Spanish interest, not language or custom.",
+   "from": 1520,
+   "to": 1520,
+   "source_ids": [
+    "cdi1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "todas las islas que no están pobladas de cristianaos, escepto las islas de la Trinidad, é de los Lucayos, é Barbados, é Gigantes é de la Margarita, las debo declarar é declaro ser de cari- bes é gentes bárbaras, enemigos de los cristianos, repug- nante la conversación de ellos, é tales qué comen carne humana"
+  },
+  {
+   "parties": [
+    "Taíno of Bahoruco (Enriquillo)",
+    "Spain"
+   ],
+   "nature": "treaty",
+   "text": "Enriquillo and the emperor's envoy embraced and sat down together on a cotton cloth under a tree to settle peace.",
+   "from": 1533,
+   "to": 1533,
+   "source_ids": [
+    "oviedo1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "alli un árbol grande de buena sombra, é debaxo dél estaba una manta de algodon tendida en tierra; é assi cómo se vieron, fué el uno para el otro, é se abracaron con mucho placer, é assidos de las manos, se fueron -á sentar sobre aquella manta",
+   "recalled_part": "Enriquillo's people had held the Bahoruco mountains from 1519 to 1533. The Santo Domingo dossier tells the story in full."
+  },
+  {
+   "parties": [
+    "Lucayans",
+    "Spanish slave raiders"
+   ],
+   "nature": "enslavement",
+   "text": "On these ships a third or a quarter of the captives died and were thrown into the sea, by Las Casas's account.",
+   "from": 1509,
+   "to": 1520,
+   "source_ids": [
+    "lc3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la tercia ó la cuarta parte de los que salteaban y embarcaban",
+   "recalled_part": "King Ferdinand allowed the raids from about 1509. Raiders told Lucayans they would meet their dead parents and kin on Hispaniola."
+  },
+  {
+   "parties": [
+    "Kalinago of St Vincent",
+    "European settlers"
+   ],
+   "nature": "resistance",
+   "text": "Breton's dictionary teaches a verb with the sentence: 'The people of St Vincent have driven back the Christians.'",
+   "from": 1640,
+   "to": 1660,
+   "source_ids": [
+    "breton"
+   ],
+   "verification": "read_in_source",
+   "evidence": "chakimain nhanhanum ioutoamaina balâna- nagîéj la Saunages de l’IJJe de S. Vincent ont repou fez^ tes fhrefitens"
+  },
+  {
+   "parties": [
+    "Kalinago of St Vincent and St Lucia",
+    "England"
+   ],
+   "nature": "treaty",
+   "text": "In March 1668 captains including Nicholas, Aloons and Rebura signed with Lord Willoughby. The English text says they accept the king and will be friends to his friends. They kept the right to come and go in English islands.",
+   "note": "Known only from the English copy. The calendar says Willoughby made it because he could not beat them. It also asked them to return people who had escaped slavery in Barbados.",
+   "from": 1668,
+   "to": 1668,
+   "source_ids": [
+    "csp1661"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Indians of St. A'incent and St. Lucia .shall ever acknowledge themselves sub- ject to the King of England, and be friends to all in amity with the Enoiish and enemies to their enemies"
+  },
+  {
+   "parties": [
+    "Kalinago of St Vincent",
+    "England"
+   ],
+   "nature": "enslavement",
+   "text": "Jamaica's governor admitted in 1670 that Kalinago from St Vincent, taken in Lord Willoughby's war, had been sold there as slaves.",
+   "from": 1666,
+   "to": 1670,
+   "source_ids": [
+    "csp1669"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Modyford has never suffered any Indians to be sold in Jamaica for slaves, except the Caribbees of St. Vincent, with whom Lord Willoughby had war"
+  },
+  {
+   "parties": [
+    "Kalinago of Dominica (Thomas 'Indian' Warner)",
+    "England"
+   ],
+   "nature": "war",
+   "text": "English officers from Antigua invited Thomas Warner and 60 or 70 Kalinago to a feast, got them drunk and killed all or most of them. Colonel Warner gave the signal.",
+   "from": 1674,
+   "to": 1674,
+   "source_ids": [
+    "csp1675"
+   ],
+   "verification": "read_in_source",
+   "evidence": "invited said Thomas Warner and the Indians with him to the number of 60 or 70 men, women, and children to an entertainment of thanks for their good service, and having made them drunk, the English, upon signal from Col. Warner, fell upon Thomas Warner and his company and killed all or the greater part of them",
+   "recalled_part": "Thomas Warner was the son of an English governor and a Kalinago woman. Colonel Philip Warner was his English half-brother."
+  },
+  {
+   "parties": [
+    "Garifuna and Kalinago of St Vincent",
+    "Britain",
+    "France"
+   ],
+   "nature": "resistance",
+   "text": "In 1723 St Vincent's leaders told a British captain that they would trust no Europeans. They took French protection, but had lately killed Frenchmen who used force.",
+   "from": 1719,
+   "to": 1723,
+   "source_ids": [
+    "uring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they would ttuſt no Europeans; that they owned themſelves under the Pro- © rection of the French, but would as ſoon * oppoſe their ſettling amongſt em, or any Act of Force from em, as us; as they had © lately given an Example, by killing ſeveral : And they further told me, it was by very * large Preſents the French ever got in their * Favour again: But they reſolved never to put it in their Power, or any European, to hurt em"
+  },
+  {
+   "parties": [
+    "Garifuna of St Vincent",
+    "Britain"
+   ],
+   "nature": "land_loss",
+   "text": "The treaty that ended the First Carib War drew a line at the Byera river. The Garifuna kept the north. All other land they had lived on went to the king.",
+   "from": 1773,
+   "to": 1773,
+   "source_ids": [
+    "young1795"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A portion of lands, hereafter ‘mentioned, to be allotted for the resi- ‘dence of the Charaibs, viz. from the ‘river Byera to. Point Espagniol on the ‘* one side, and from the river Analibou “to Point Espagniol on the other side, ‘according to lines to be drawn by his «© Majesty’s surveyors, from the sources “ of the rivers to the tops of the’ moun- ‘* tains; the rest of the lands, formerly « inhabited by Charaibs, for the future to ‘belong entirely to his Majesty",
+   "recalled_part": "Signed in February 1773, after British troops failed to win outright."
+  },
+  {
+   "parties": [
+    "Garifuna of St Vincent",
+    "Britain"
+   ],
+   "nature": "resistance",
+   "text": "In July 1796, told to surrender for removal, 200 Garifuna held a height and declared that they never would submit to the English.",
+   "from": 1796,
+   "to": 1796,
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "200 of them in possession of an eminence, from whence they ‘ordered him to,withdraw, instantly, declaring, at the same time, that they never would submit to the English"
+  }
+ ],
+ "mother_country": [
+  {
+   "text": "Taíno told Pané of an old prophecy: a clothed people would come, rule them and kill them, and they would die of hunger. They came to believe it meant Columbus.",
+   "note": "Recorded after the invasion had begun.",
+   "from": 1495,
+   "to": 1498,
+   "source_ids": [
+    "pane"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they would see in their country a people clothed which was to rule them and to slay them and that they would die of hunger. At first they thought these would be the Canibales;J but reflecting that they only plundered and fled they believed that it must be another people that the cemi spoke of. Wherefore they now believe that it was the Admiral and the people he brought with him"
+  },
+  {
+   "text": "Spain's crown declared the islanders free. Colonists worked them as slaves all the same.",
+   "from": 1500,
+   "to": 1542,
+   "source_ids": [
+    "martyr1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Although a royal decree has declared all the islanders to be free, they are forced to work more than is fit for free men",
+   "recalled_part": "The Laws of Burgos (1512) and New Laws (1542) limited forced labour on paper."
+  },
+  {
+   "text": "'Carib' was a European category. It sorted people into friend and enemy, and said little about how islanders saw themselves. Places Europeans mapped as Carib villages were also trading sites, lookouts and refuges.",
+   "from": 1492,
+   "to": 1800,
+   "source_ids": [
+    "lenik2012"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "text": "Britain removed the Garifuna to Roatán, off Honduras, with tools and food to last until their first crops.",
+   "from": 1763,
+   "to": 1797,
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From Baliseau, the Caribs were removed, by order of government, to the island of Rattan in the. Bay of Honduras, ‘Implements of husbandry were given them, and provisions suffi- cient to maintain them until their own crops should be ready",
+   "recalled_part": "It had been trying to survey and sell their land since the 1760s."
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "captive Lucayans",
+   "from_place": "bermuda_bahamas",
+   "to_place": "santo_domingo",
+   "value": 40000,
+   "unit": "people taken",
+   "text": "More than 40,000 in four or five years. Elsewhere in the same book Las Casas says over a million in ten years, which cannot be right for these small islands.",
+   "note": "Las Casas knew Peter Martyr's same figure, so these may not be two separate witnesses.",
+   "from": 1509,
+   "to": 1514,
+   "source_ids": [
+    "lc3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En obra de cua- tro Ó cinco años trujeron á esta isla, de hombres, y mujeres, y chicos, y grandes, sobre 40.000 ánimas"
+  },
+  {
+   "commodity": "enslaved Taíno",
+   "from_place": "santo_domingo",
+   "to_place": "spain",
+   "value": 500,
+   "unit": "people shipped",
+   "text": "More than 500 people seized in reprisal and sent in four ships.",
+   "from": 1495,
+   "to": 1495,
+   "source_ids": [
+    "lc2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fueron presos y enviados á Castilla con los cuatro navios que llevó Antonio de Torres, más de 500 esclavos",
+   "recalled_part": "Many died at sea or soon after landing."
+  },
+  {
+   "commodity": "enslaved Taíno",
+   "from_place": "santo_domingo",
+   "to_place": "spain",
+   "value": 300,
+   "unit": "people shipped",
+   "text": "Bartholomew Columbus filled three returning ships with captives. Las Casas calls them '300 innocent Indians'.",
+   "from": 1496,
+   "to": 1496,
+   "source_ids": [
+    "lc2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "determinó de despacharlos con brevedad, hinchirlos de indios, hechos esclavos con la justicia y razon que arriba se ha di- cho (y estos fueron 300 inocentes indios"
+  },
+  {
+   "commodity": "Garifuna deportees",
+   "from_place": "ceded_islands",
+   "to_place": "central_america",
+   "value": 2026,
+   "unit": "people landed",
+   "text": "Landed on the Bay Islands. Other accounts give 2,248 put aboard.",
+   "from": 1797,
+   "to": 1797,
+   "source_ids": [
+    "crawford1983"
+   ],
+   "verification": "search_snippet"
+  }
+ ],
+ "events": [
+  {
+   "year": 1492,
+   "title": "Guacanagarí saves Columbus's cargo",
+   "text": "Taíno canoes unload the wrecked Santa María.",
+   "source_ids": [
+    "columbus_journal"
+   ],
+   "verification": "read_in_source",
+   "evidence": "They reported that he wept when he heard the news, and he sent all his people with large canoes to unload the ship"
+  },
+  {
+   "year": 1496,
+   "title": "Burned for burying images",
+   "text": "Men of Guarionex's people bury Christian images in a field, saying the crop will be good. Bartholomew Columbus has them burned in public.",
+   "note": "Pané calls it mockery. The year is approximate.",
+   "source_ids": [
+    "pane"
+   ],
+   "verification": "read_in_source",
+   "evidence": "When they came out of the house of prayer, they threw the images down on the ground and covered them with dirt and then made water upon them saying: \"Now your fruits will be good and great.\" And this because they buried them in a tilled field saying that the fruit would be good which was planted there, and this all in mockery. And when the boys saw this that had charge of the house of prayer by com- mand of the catechumens they ran to their elders who were on their lands and told them, that the men of Guarionex had torn the images to tatters and mocked them. And when they understood the matter from them they left their work and ran crying out to give an account of it to Don Bartholomew Columbus who was then governor in place of the Admiral his brother, who had gone to Castile. He as lieutenant of the viceroy and governor of the islands had the offenders tried and the truth being made known he had them publicly burnt",
+   "recalled_part": "Taíno buried cemis in fields to make crops grow, so they may have been testing the new images in good faith."
+  },
+  {
+   "year": 1498,
+   "title": "Mayobanex refuses to betray Guarionex",
+   "text": "The Ciguayo king shelters a hunted Taíno king and rejects Spanish friendship.",
+   "source_ids": [
+    "lc2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "respondió: «decidles á los cristianos, que Guarionex es hombre bueno y virtuoso, nunca hizo mal á nadie, como es público y notorio, y por eso dignisimo es de compasion de ser en sus necesidades y corrimiento ayudado, socorrido y defendido; ellos, empero son malos hombres, ti- ranos, que no vienen sino á usurpar las tierras ajenas, y no 168 HISTORIA saben sino derramar la sangre de los que nunca los ofendie= ron, y por eso, decidles que ni quiero su amistad, ni verlos, ni. oirlos, ántes, en cuanto yo pudiere, con mi gente, favores= ciendo á Guarionex, tengo de trabajar de destruirlos y echarlos desta tierra"
+  },
+  {
+   "year": 1512,
+   "title": "Hatuey refuses heaven",
+   "text": "Tied to the stake in Cuba, the chief Hatuey is told that good Christians go to heaven. He says he does not want to go there. They burn him.",
+   "note": "The year is approximate.",
+   "source_ids": [
+    "lc4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "tornó á preguntar si iban al cielo cristianos, dijo el Padre que sí iban los que eran buenos: concluyó diciendo que no queria ir allá, pues ellos allá iban y estaban. Esto acaeció al tiempo que lo querian quemar, y así luégo pusie— ron á la leña fuego y lo quemaron"
+  },
+  {
+   "year": 1513,
+   "title": "Night attack in Cuba",
+   "text": "Thousands of Taíno attack Narváez's camp after midnight.",
+   "note": "The year is approximate.",
+   "source_ids": [
+    "lc4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Juntáronse de toda la provincia cerca de 7.000 indios con sus arcos y flechas"
+  },
+  {
+   "year": 1520,
+   "title": "Eleven Lucayans",
+   "text": "A ship searches the Bahamas for three years and finds eleven people.",
+   "note": "The year is approximate; Las Casas gives none.",
+   "source_ids": [
+    "lc3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tardaron en ello tres años, y al cabo dellos, hecha la diligencia dicha, solamente hallaron 11 personas, que yo con mis ojos corporales vide, porque vinieron a desembarcar al Puerto de Plata, donde yo al presente vivia"
+  },
+  {
+   "year": 1654,
+   "title": "Jesuits killed on St Vincent",
+   "text": "Kalinago kill two Jesuit priests on an island where, Breton says, only Kalinago live.",
+   "note": "Breton gives the year 1654 beside this entry.",
+   "source_ids": [
+    "breton"
+   ],
+   "verification": "read_in_source",
+   "evidence": "[ouloumain , S. Vincent Un y a que des Sauuages en cette lfle qui tuèrent deux Peres de la Compa- gnie de lefus",
+   "recalled_part": "Both sides had been killing since French settlers took land on Martinique and Grenada."
+  },
+  {
+   "year": 1660,
+   "title": "Fifteen Kalinago leaders make peace",
+   "text": "Leaders from St Vincent and Dominica, and some driven out of Martinique, meet the French at Basse-Terre in Guadeloupe.",
+   "source_ids": [
+    "dutertre1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "il fe trouva quinze Sauvages des plus renom- mez des Tfles de Saint Vincent, de la Dominique, & de ceux qui avoient efté chaffez de celle de la Martinique",
+   "recalled_part": "France and England agreed to leave Dominica and St Vincent to the Kalinago. The Martinique and Guadeloupe dossier has the treaty."
+  },
+  {
+   "year": 1668,
+   "title": "St Vincent treaty with England",
+   "text": "Captains of St Vincent make terms with Lord Willoughby.",
+   "source_ids": [
+    "csp1661"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Copy of a Treaty between Wm. Lord Willoughby and several of the chief captains of St. Vincent, viz., Captains Nicholas, Aloons, Rebura"
+  },
+  {
+   "year": 1674,
+   "title": "Killing of Thomas 'Indian' Warner",
+   "text": "English officers kill Kalinago guests at a feast on Dominica.",
+   "source_ids": [
+    "csp1675"
+   ],
+   "verification": "read_in_source",
+   "evidence": "invited said Thomas Warner and the Indians with him to the number of 60 or 70 men, women, and children to an entertainment of thanks for their good service, and having made them drunk, the English, upon signal from Col. Warner, fell upon Thomas Warner and his company and killed all or the greater part of them"
+  },
+  {
+   "year": 1700,
+   "title": "Jiguaní founded",
+   "text": "Native people of the Bayamo region of Cuba set up their own legal town.",
+   "source_ids": [
+    "kacike"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "year": 1723,
+   "title": "St Vincent turns away the British",
+   "text": "Kalinago and Garifuna leaders, with some 600 armed men between them, refuse a British settlement.",
+   "source_ids": [
+    "uring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Brother of the Chief of the Negroes was arrived with Five Hundred Negroes, moſt armed with Fuzees"
+  },
+  {
+   "year": 1796,
+   "title": "Garifuna villages burnt",
+   "text": "British troops burn more than 1,000 houses and send the captured people to a small dry island.",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the troops in various detachments de- stroyed their houses; more than 1000 were burnt in a few days, and several canoes of dimensions unheard of before among them. The whole force of the island was directed against the fugitives, who were soon compelled to yield, and then transported to Baliseau"
+  },
+  {
+   "year": 1797,
+   "title": "Garifuna exile",
+   "text": "The survivors are shipped to Roatán. Their descendants build towns along the Central American coast.",
+   "note": "Southey tells this under 1796; the voyage was in early 1797.",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From Baliseau, the Caribs were removed, by order of government, to the island of Rattan in the. Bay of Honduras"
+  },
+  {
+   "year": 1903,
+   "title": "Kalinago Territory",
+   "text": "Dominica's colonial government sets aside 3,700 acres for about 400 Kalinago. Kalinago still govern land there.",
+   "source_ids": [
+    "wiki_kalinago"
+   ],
+   "verification": "search_snippet"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "author": "Kalinago sentence written down by Raymond Breton, Dominican missionary",
+   "work": "Dictionaire caraibe-françois",
+   "year": 1665,
+   "translation": "There is only one island left from which the Kalinago have not been driven out.",
+   "context": "Breton lived on Dominica in the 1640s and 1650s. He used this as an example sentence. The people name themselves in it: callínago. The French is given with scan errors corrected. The Kalinago line reads, in the poor scan, 'IbanaJic iénrou oubao nbâbou caliinâgoiunt akimpa keinom'; check it against the page image before showing it. The French has 'Sauvages' where the Kalinago line has callínago.",
+   "source_ids": [
+    "breton"
+   ],
+   "verification": "read_in_source",
+   "evidence": "IbanaJic iénrou oubao nbâbou caliinâgoiunt akimpa keinom ,, U ny a plus quvne Ijle cïoh lés Satmagesnayent efi ex. chaffer",
+   "text": "Il n'y a plus qu'une Isle d'où les Sauvages n'ayent esté ex-chassez."
+  },
+  {
+   "author": "Mayobanex, king of the Ciguayo, as reported by Las Casas",
+   "work": "Historia de las Indias",
+   "year": 1498,
+   "translation": "Tell the Christians that Guarionex is a good and virtuous man. He never harmed anyone, as all know, and so he deserves pity, help and defence. But they are bad men and tyrants, who come only to seize the lands of others, and know only how to shed the blood of those who never offended them. So tell them I want neither their friendship, nor to see them, nor to hear them. With my people, as far as I can, I will side with Guarionex and work to destroy them and throw them out of this land.",
+   "context": "Answer to Bartholomew Columbus. Las Casas polished the words, but says Peter Martyr also has the speech.",
+   "source_ids": [
+    "lc2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "decidles á los cristianos, que Guarionex es hombre bueno y virtuoso, nunca hizo mal á nadie, como es público y notorio, y por eso dignisimo es de compasion de ser en sus necesidades y corrimiento ayudado, socorrido y defendido; ellos, empero son malos hombres, ti- ranos, que no vienen sino á usurpar las tierras ajenas, y no 168 HISTORIA saben sino derramar la sangre de los que nunca los ofendie= ron, y por eso, decidles que ni quiero su amistad, ni verlos, ni. oirlos, ántes, en cuanto yo pudiere, con mi gente, favores= ciendo á Guarionex, tengo de trabajar de destruirlos y echarlos desta tierra",
+   "text": "Decidles á los cristianos, que Guarionex es hombre bueno y virtuoso, nunca hizo mal á nadie, como es público y notorio, y por eso dignísimo es de compasion de ser en sus necesidades y corrimiento ayudado, socorrido y defendido; ellos, empero, son malos hombres, tiranos, que no vienen sino á usurpar las tierras ajenas, y no saben sino derramar la sangre de los que nunca los ofendieron, y por eso, decidles que ni quiero su amistad, ni verlos, ni oirlos, ántes, en cuanto yo pudiere, con mi gente, favoresciendo á Guarionex, tengo de trabajar de destruirlos y echarlos desta tierra."
+  },
+  {
+   "author": "Hatuey, Taíno chief from Hispaniola, as reported by Las Casas",
+   "work": "Historia de las Indias",
+   "year": 1511,
+   "translation": "Look: for all I have said, let us not keep this lord of the Christians anywhere. Even if we have him in our guts, they will pull him out. So let us throw him in this river, under the water, and they will not know where he is.",
+   "context": "Hatuey had fled to Cuba. He showed his people a basket of gold and called it the god the Christians served. Speech written down years later by a Spanish friar.",
+   "source_ids": [
+    "lc3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Mirad, con todo ésto que he dicho, no guardemos á este Señor de los cristianos en ninguna parte, porque, aunque lo tengamos en'las tripas, nos lo han de sacar; por eso, eché- moslo en este rio, debajo del agua, y no sabrán dónde está",
+   "text": "Mirad, con todo ésto que he dicho, no guardemos á este Señor de los cristianos en ninguna parte, porque, aunque lo tengamos en las tripas, nos lo han de sacar; por eso, echémoslo en este rio, debajo del agua, y no sabrán dónde está."
+  },
+  {
+   "author": "A Kalinago speaker, as reported by Charles de Rochefort",
+   "work": "The History of the Caribby-Islands (London, 1666)",
+   "year": 1666,
+   "context": "A complaint said to be made often to Europeans. Rochefort is unreliable and shaped the speech. Long s and scan errors corrected.",
+   "source_ids": [
+    "rochefort"
+   ],
+   "verification": "read_in_source",
+   "evidence": "thou threatneft me every day to take away that cc little which is left me : What (hall become of the poor mife- cc rable Caribbian } Muft he go and lire in the Sea with the cc fifhes } Thy Country muft needs be a wretched one, (ince cc thou leaveft it to come and take away mine",
+   "text": "Thou threatnest me every day to take away that little which is left me: What shall become of the poor miserable Caribbian? Must he go and live in the Sea with the fishes? Thy Country must needs be a wretched one, since thou leavest it to come and take away mine."
+  },
+  {
+   "author": "Garifuna and Kalinago leaders of St Vincent, as reported by Captain Braithwaite",
+   "work": "Nathaniel Uring, A Relation of the Late Intended Settlement (London, 1725)",
+   "year": 1723,
+   "context": "Said on board a British warship. Reported speech, printed by the British side. Long s and scan errors corrected; one passage on killing several Frenchmen is cut.",
+   "source_ids": [
+    "uring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they would ttuſt no Europeans; that they owned themſelves under the Pro- © rection of the French, but would as ſoon * oppoſe their ſettling amongſt em, or any Act of Force from em, as us; as they had © lately given an Example, by killing ſeveral : And they further told me, it was by very * large Preſents the French ever got in their * Favour again: But they reſolved never to put it in their Power, or any European, to hurt em",
+   "text": "They would trust no Europeans; that they owned themselves under the Protection of the French, but would as soon oppose their settling amongst 'em, or any Act of Force from 'em, as us [...] But they resolved never to put it in their Power, or any European, to hurt 'em."
+  },
+  {
+   "author": "Guaicavanú, baptised John, a Taíno convert, as reported by Ramón Pané",
+   "work": "Pané's report, in Bourne (1906)",
+   "year": 1497,
+   "translation": "I am a servant of God.",
+   "context": "Said as he was killed, by the account of people who were there. Pané's text prints it as 'Dio Aboriadacha'; a note in the book gives Las Casas's spelling, used here. One of very few whole sentences left in the Taíno language. Naboria was the Taíno word for a dependent servant; Spaniards later used it for bound workers.",
+   "source_ids": [
+    "pane"
+   ],
+   "verification": "read_in_source",
+   "evidence": "This phrase one the very few extant belonging to the Taino or Haytian language is given by Las Casas as \"Dios naboria daca.",
+   "text": "Dios naboria daca."
+  }
+ ],
+ "sources": [
+  {
+   "id": "pane",
+   "citation": "Ramón Pané, report on the beliefs of the people of Hispaniola (c. 1496-1498), in Edward Gaylord Bourne, Columbus, Ramon Pane and the Beginnings of American Anthropology (Worcester, 1906). The Spanish original is lost; this is English from the Italian of 1571",
+   "type": "primary",
+   "ref": "ia:columbusramonpan00bour",
+   "url": "https://archive.org/details/columbusramonpan00bour"
+  },
+  {
+   "id": "lc2",
+   "citation": "Bartolomé de las Casas, Historia de las Indias, vol. 2 (Madrid, 1875; written c. 1527-1561)",
+   "type": "primary",
+   "ref": "ia:historiadelasind15casa_0",
+   "url": "https://archive.org/details/historiadelasind15casa_0"
+  },
+  {
+   "id": "lc3",
+   "citation": "Bartolomé de las Casas, Historia de las Indias, vol. 3 (Madrid, 1875; written c. 1527-1561)",
+   "type": "primary",
+   "ref": "ia:historiadelasind15casa_1",
+   "url": "https://archive.org/details/historiadelasind15casa_1"
+  },
+  {
+   "id": "lc4",
+   "citation": "Bartolomé de las Casas, Historia de las Indias, vol. 4 (Madrid, 1876; written c. 1527-1561)",
+   "type": "primary",
+   "ref": "ia:historiadelasind15casa_2",
+   "url": "https://archive.org/details/historiadelasind15casa_2"
+  },
+  {
+   "id": "martyr1",
+   "citation": "Peter Martyr d'Anghera, De Orbe Novo, trans. F. A. MacNutt, vol. 1 (New York, 1912)",
+   "type": "primary",
+   "ref": "ia:deorbenovoeightd01angh",
+   "url": "https://archive.org/details/deorbenovoeightd01angh"
+  },
+  {
+   "id": "columbus_journal",
+   "citation": "The Journal of Christopher Columbus, trans. Clements Markham (London: Hakluyt Society, 1893)",
+   "type": "primary",
+   "ref": "ia:journalofchristo00colu_0",
+   "url": "https://archive.org/details/journalofchristo00colu_0"
+  },
+  {
+   "id": "major",
+   "citation": "R. H. Major (ed.), Select Letters of Christopher Columbus (London: Hakluyt Society, 1847), with Dr Chanca's letter on the second voyage",
+   "type": "primary",
+   "ref": "ia:selectlettersofc00colu_0",
+   "url": "https://archive.org/details/selectlettersofc00colu_0"
+  },
+  {
+   "id": "navarrete2",
+   "citation": "Martín Fernández de Navarrete, Colección de los viages y descubrimientos, vol. 2 (Madrid)",
+   "type": "primary",
+   "ref": "ia:coleccindelosv_a02nava",
+   "url": "https://archive.org/details/coleccindelosv_a02nava"
+  },
+  {
+   "id": "oviedo1",
+   "citation": "Gonzalo Fernández de Oviedo, Historia general y natural de las Indias, first part (written 1535-1549; Madrid: Real Academia de la Historia, 1851)",
+   "type": "primary",
+   "ref": "ia:mobot31753000521671",
+   "url": "https://archive.org/details/mobot31753000521671"
+  },
+  {
+   "id": "dutertre1",
+   "citation": "Jean-Baptiste Du Tertre, Histoire générale des Antilles habitées par les François, vol. 1 (Paris, 1667)",
+   "type": "primary",
+   "ref": "ia:b33275944_0001",
+   "url": "https://archive.org/details/b33275944_0001"
+  },
+  {
+   "id": "cdi1",
+   "citation": "Colección de documentos inéditos relativos al descubrimiento, conquista y colonización de las posesiones españolas en América y Oceanía, vol. 1 (Madrid, 1864). Contains the allotment of 1514 and Judge Figueroa's ruling of 1520",
+   "type": "primary",
+   "ref": "ia:coleccindedocu01cruoft",
+   "url": "https://archive.org/details/coleccindedocu01cruoft"
+  },
+  {
+   "id": "breton",
+   "citation": "Raymond Breton, Dictionaire caraibe-françois (Auxerre, 1665)",
+   "type": "primary",
+   "ref": "ia:dictionairecarai00bret",
+   "url": "https://archive.org/details/dictionairecarai00bret"
+  },
+  {
+   "id": "dutertre2",
+   "citation": "Jean-Baptiste Du Tertre, Histoire générale des Antilles habitées par les François, vol. 2 (Paris, 1667)",
+   "type": "primary",
+   "ref": "ia:b33275944_0002",
+   "url": "https://archive.org/details/b33275944_0002"
+  },
+  {
+   "id": "rochefort",
+   "citation": "[Charles de Rochefort], The History of the Caribby-Islands, trans. John Davies (London, 1666)",
+   "type": "primary",
+   "ref": "ia:historyofcaribby00roch",
+   "url": "https://archive.org/details/historyofcaribby00roch"
+  },
+  {
+   "id": "csp1661",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1661-1668 (London, 1880)",
+   "type": "primary",
+   "ref": "ia:calendarofstatep166168grea",
+   "url": "https://archive.org/details/calendarofstatep166168grea"
+  },
+  {
+   "id": "csp1669",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1669-1674 (London, 1889)",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1669-1674",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1669-1674"
+  },
+  {
+   "id": "csp1675",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1675-1676 (London, 1893)",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1675-1676",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1675-1676"
+  },
+  {
+   "id": "labat",
+   "citation": "Jean-Baptiste Labat, Nouveau voyage aux isles de l'Amérique, vol. 2 (The Hague, 1724)",
+   "type": "primary",
+   "ref": "ia:nouveauvoyageaux01laba",
+   "url": "https://archive.org/details/nouveauvoyageaux01laba"
+  },
+  {
+   "id": "uring",
+   "citation": "Nathaniel Uring, A Relation of the Late Intended Settlement of the Islands of St. Lucia and St. Vincent (London, 1725), with Captain Braithwaite's report",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_a-relation-of-the-late-i_uring-nathaniel_1725",
+   "url": "https://archive.org/details/bim_eighteenth-century_a-relation-of-the-late-i_uring-nathaniel_1725"
+  },
+  {
+   "id": "young1795",
+   "citation": "Sir William Young, An Account of the Black Charaibs in the Island of St Vincent's (London, 1795)",
+   "type": "primary",
+   "ref": "ia:accountofblackch00youn",
+   "url": "https://archive.org/details/accountofblackch00youn"
+  },
+  {
+   "id": "southey3",
+   "citation": "Thomas Southey, Chronological History of the West Indies, vol. 3 (London, 1827)",
+   "type": "secondary",
+   "ref": "ia:india.history.resource.35486",
+   "url": "https://archive.org/details/india.history.resource.35486"
+  },
+  {
+   "id": "ober",
+   "citation": "Frederick A. Ober, Camps in the Caribbees (Boston, 1880)",
+   "type": "secondary",
+   "ref": "ia:campsincaribbees00oberiala",
+   "url": "https://archive.org/details/campsincaribbees00oberiala"
+  },
+  {
+   "id": "fernandes2021",
+   "citation": "D. M. Fernandes et al., \"A genetic history of the pre-contact Caribbean\", Nature 590 (2021) (seen as abstract and summaries)",
+   "type": "secondary",
+   "url": "https://doi.org/10.1038/s41586-020-03053-2"
+  },
+  {
+   "id": "schroeder2018",
+   "citation": "H. Schroeder et al., \"Origins and genetic legacies of the Caribbean Taino\", PNAS 115 (2018) (abstract, seen through PubMed)",
+   "type": "secondary",
+   "url": "https://doi.org/10.1073/pnas.1716839115"
+  },
+  {
+   "id": "martinez2001",
+   "citation": "J. C. Martínez-Cruzado et al., on mitochondrial DNA in Puerto Rico, Human Biology 73 (2001) (abstract, seen through PubMed)",
+   "type": "secondary",
+   "url": "https://doi.org/10.1353/hub.2001.0056"
+  },
+  {
+   "id": "henige1978",
+   "citation": "David Henige, critique of the contact population of Hispaniola, Hispanic American Historical Review 58 (1978) (abstract)",
+   "type": "secondary",
+   "url": "https://doi.org/10.1215/00182168-58.2.217"
+  },
+  {
+   "id": "livibacci2006",
+   "citation": "Massimo Livi-Bacci, \"The Depopulation of Hispanic America after the Conquest\", Population and Development Review 32 (2006) (abstract)",
+   "type": "secondary",
+   "url": "https://doi.org/10.1111/j.1728-4457.2006.00116.x"
+  },
+  {
+   "id": "kacike",
+   "citation": "Kacike journal papers: Lynne Guitar, \"Documenting the Myth of Taíno Extinction\"; Jason Yaremko, \"Gente bárbara\"; and an essay by P. Ferbel (read as text files on the Internet Archive, outside the checker's reach)",
+   "type": "secondary",
+   "url": "https://archive.org/details/KacikeJournal_34"
+  },
+  {
+   "id": "natgeo2019",
+   "citation": "National Geographic, \"Meet the survivors of a 'paper genocide'\" (2019) (seen as a search result)",
+   "type": "secondary",
+   "url": "https://www.nationalgeographic.com/history/article/meet-survivors-taino-tribe-paper-genocide"
+  },
+  {
+   "id": "crawford1983",
+   "citation": "M. H. Crawford, on the anthropological genetics of the Black Caribs (Garifuna), Yearbook of Physical Anthropology 26 (1983) (abstract)",
+   "type": "secondary",
+   "url": "https://doi.org/10.1002/ajpa.1330260508"
+  },
+  {
+   "id": "lenik2012",
+   "citation": "Stephan Lenik, \"Carib as a Colonial Category\", Ethnohistory 59 (2012) (abstract)",
+   "type": "secondary",
+   "url": "https://doi.org/10.1215/00141801-1435401"
+  },
+  {
+   "id": "wiki_kalinago",
+   "citation": "Wikipedia, \"Kalinago Territory\" (seen as a search result)",
+   "type": "secondary",
+   "url": "https://en.wikipedia.org/wiki/Kalinago_Territory"
+  }
+ ],
+ "disputes": [
+  "How many people lived on Hispaniola in 1492? Zuazo (1518) says 1,130,000. Las Casas says over three million. Columbus's 1,100,000 is often read as the same count as Zuazo's, but Las Casas says it covered only the people near the Cibao mines. The Santo Domingo dossier recalls Livi Bacci's 200,000-300,000. Ancient DNA (Fernandes and others, 2021) points to tens of thousands for Hispaniola and Puerto Rico together.",
+  "David Henige (1978) attacked the high modern estimates for Hispaniola as resting on weak evidence. No surviving document is a real count of the island before 1508, so every 1492 figure here is a guess or a model.",
+  "The DNA result is a model, not a count. A Lucayan genome studied in 2018 suggested a fairly large and connected population, which pulls the other way. Show a range, not a single number.",
+  "Peter Martyr's total: the 1912 translation prints 'more than twelve millions'. Las Casas, citing Martyr's seventh Decade, gives a million and 200,000 (un cuento y 200.000). The Latin formula is usually read as 1.2 million. Twelve million is most likely a slip in translation.",
+  "Lucayans taken: Las Casas says over 40,000 in four or five years, and also over a million in ten. Modern estimates in the Bahamas dossier put the whole Lucayan people at 20,000-45,000, so even 40,000 may be raiders' boasting.",
+  "What killed the Taíno? The first losses came in the 1490s, long before smallpox reached Hispaniola in 1518-1519. Livi Bacci argues for many causes together: forced labour, hunger, broken families, flight and disease, not disease alone.",
+  "Did the Taíno die out? Spanish officials wrote that they had, and Puerto Rico's 1582 report found almost none. But counts covered only those in Spanish hands. A 1787 census of Puerto Rico still lists about 2,300 Indians. Guitar shows that rural and mixed families went uncounted. About half of a Puerto Rican sample carried Native maternal DNA in 2001.",
+  "Were the Kalinago cannibals? Columbus first heard it from their enemies and did not believe it. Later writers repeated it as fact. From 1503 the word made slave raiding legal, so Spanish claims are not neutral evidence.",
+  "African-descended people on St Vincent in 1676: 600 in one English report and 3,000 in another. The story that they all came from one shipwreck is also too simple: Labat and English officials say many escaped from Barbados.",
+  "Garifuna landed in Honduras in 1797: 2,026 (Crawford) or 2,248 put aboard (Ceded Islands dossier).",
+  "Kalinago on Dominica: about 2,000 (Labat, 1700), then 938 in the French count of 1732. Part of the fall may be the different way of counting. Labat guessed; the French counted those they could reach.",
+  "Dates and sizes differ for the Dominica reserve (232 or 233 acres; 1763 or 1764) and for Jiguaní (1700 or 1701)."
+ ],
+ "gaps": [
+  "No text written by a Taíno, Lucayan or Kalinago person before 1800 was found. Every quotation passed through a Spanish, French or English writer. Pané's report survives only in a corrupt Italian translation.",
+  "No reliable population series exists for the Kalinago before 1700. English figures count bowmen, not people.",
+  "Jamaica's Taíno are nearly invisible here. See the Jamaica dossier for the little there is.",
+  "The number of Kalinago enslaved under the 1503 licence is unknown. See the dossier on Native enslavement.",
+  "Women chiefs in the 1514 allotment were seen but not counted properly. A careful count from a clean edition would be valuable.",
+  "Modern estimates by Cook and Borah, Rosenblat, Moya Pons and others were not checked in their own books, so their figures are left out.",
+  "Breton's dictionary was read from poor scanned text. Kalinago words need checking against the page image or the 1999 edition, and with Garifuna and Kalinago language keepers.",
+  "The views of today's Taíno, Kalinago and Garifuna communities on how this story should be told were not sought."
+ ]
+}

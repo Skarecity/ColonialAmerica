@@ -1,0 +1,2514 @@
+{
+ "id": "flow_tobacco",
+ "name": "Tobacco",
+ "kind": "flow",
+ "summary": "Native peoples of the Americas bred tobacco long before Europeans carried it off. The English Chesapeake came to ship the most: in 1771 some 107 million pounds, about 49,000 tonnes, reached Britain. By then enslaved people did most of the field work. Britain smoked little of it. In 1772 its customs books show 97 pounds in every 100 going on to France, the Netherlands and other markets. Bahia shipped far less, but its rolls were wanted in two distant places. On the Mina Coast of Africa they bought captives, and on Hudson Bay they bought furs. Spain turned Cuban and Mexican leaf into royal monopolies. Mexico alone cleared about 3 million pesos a year in the 1780s. The state often took more than the grower: in 1783 the duty on leaf used in Britain was six to eight times its price. So smuggling was normal, and official figures are minimums. Growers fought back in Virginia, Cuba and New Granada.",
+ "unit_conversions": {
+  "lb (English)": "0.45359237 kg",
+  "arroba, Portuguese (Bahia)": "14.688 kg, 32 arráteis of 0.459 kg",
+  "arroba, Castilian (Cuba, New Spain)": "11.502 kg, 25 libras of 0.46009 kg",
+  "livre, French": "0.4895 kg",
+  "hogshead": "about 1,000 lb by the later 1700s, but 400 to 900 lb earlier; never convert early hogsheads at 1,000 lb",
+  "basis": "metrology is general knowledge, not checked in a source this session"
+ },
+ "observations": [
+  {
+   "metric": "tobacco imported by England",
+   "group": "n/a",
+   "year": 1620,
+   "value": 119.0,
+   "unit": "thousand lb",
+   "scope": "all English America to England",
+   "note": "Legal entries only, from all English America. Placed in its year by position in a scrambled table; checked by adding London 118.0 + other ports 1.0. Bermuda supplied nearly as much as Virginia.",
+   "series": "england_legal_imports",
+   "normalized": {
+    "value": 54.0,
+    "unit": "tonnes per year",
+    "formula": "119.0 thousand lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "178.7 552,9 376.9 333.1 131.8 203,0 134,6 61,6 73.8 119.0 45.8 49.7 18.8 2,5"
+  },
+  {
+   "metric": "tobacco imported by England",
+   "group": "n/a",
+   "year": 1628,
+   "value": 552.9,
+   "unit": "thousand lb",
+   "scope": "all English America to England",
+   "note": "Legal entries only, from all English America. Placed in its year by position in a scrambled table; checked by adding London 420.1 + other ports 132.8.",
+   "series": "england_legal_imports",
+   "normalized": {
+    "value": 251,
+    "unit": "tonnes per year",
+    "formula": "552.9 thousand lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "178.7 552,9 376.9 333.1 131.8 203,0 134,6 61,6 73.8 119.0 45.8 49.7 18.8 2,5"
+  },
+  {
+   "metric": "tobacco imported by England",
+   "group": "n/a",
+   "year": 1638,
+   "value": 3134.0,
+   "unit": "thousand lb",
+   "scope": "English America to London only",
+   "note": "London only; no figure survives for other ports. It is double the year before, perhaps because the Channel was better watched.",
+   "series": "england_legal_imports",
+   "normalized": {
+    "value": 1422,
+    "unit": "tonnes per year",
+    "formula": "3134.0 thousand lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "11,943.0 12,983.0 14,455.0 11,735.0 11,127.0 10,539.0 9,037.3 7,371.1 1,257.0 1,345.0 3,134.0 1,537.0 209.7 360.6"
+  },
+  {
+   "metric": "tobacco imported by England",
+   "group": "n/a",
+   "year": 1672,
+   "value": 17559.0,
+   "unit": "thousand lb",
+   "scope": "all English America to England",
+   "note": "Legal entries only, from all English America. Placed in its year by position in a scrambled table; checked by adding London 10,539.0 + other ports 7,020.0.",
+   "series": "england_legal_imports",
+   "normalized": {
+    "value": 7965,
+    "unit": "tonnes per year",
+    "formula": "17559.0 thousand lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "17,559.0 15,039.6 7,020.0 6,002.3"
+  },
+  {
+   "metric": "tobacco imported by England",
+   "group": "n/a",
+   "year": 1688,
+   "value": 28385.5,
+   "unit": "thousand lb",
+   "scope": "all English America to England",
+   "note": "Legal entries only, from all English America. Placed in its year by position in a scrambled table; London 14,890.5 + other ports 13,495.0. The ports' share is an average for several years.",
+   "series": "england_legal_imports",
+   "normalized": {
+    "value": 12875,
+    "unit": "tonnes per year",
+    "formula": "28385.5 thousand lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "28,385.5 27,567.0 28,036.5 13,495.0"
+  },
+  {
+   "metric": "tobacco imported by England",
+   "group": "n/a",
+   "year": 1700,
+   "value": 37840,
+   "unit": "thousand lb",
+   "scope": "all origins to England",
+   "note": "Series Z 441, legal entries, all origins; the mainland colonies supply almost all. Scotland is not in it. The scan lists years and values in separate columns; the year was matched by position.",
+   "series": "england_legal_imports",
+   "normalized": {
+    "value": 17164,
+    "unit": "tonnes per year",
+    "formula": "37840 thousand lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "19,780 15,661 34,864 20,075 37,209 32,189 37,840 31,253"
+  },
+  {
+   "metric": "tobacco imported by England",
+   "group": "n/a",
+   "year": 1705,
+   "value": 15661,
+   "unit": "thousand lb",
+   "scope": "all origins to England",
+   "note": "Series Z 441, legal entries, all origins; the mainland colonies supply almost all. Scotland is not in it. The scan lists years and values in separate columns; the year was matched by position. War with France and Spain cut the trade by more than half.",
+   "series": "england_legal_imports",
+   "normalized": {
+    "value": 7104,
+    "unit": "tonnes per year",
+    "formula": "15661 thousand lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "19,780 15,661 34,864 20,075 37,209 32,189 37,840 31,253"
+  },
+  {
+   "metric": "tobacco imported by England",
+   "group": "n/a",
+   "year": 1725,
+   "value": 21046,
+   "unit": "thousand lb",
+   "scope": "all origins to England",
+   "note": "Series Z 441, legal entries, all origins; the mainland colonies supply almost all. Scotland is not in it. The scan lists years and values in separate columns; the year was matched by position.",
+   "series": "england_legal_imports",
+   "normalized": {
+    "value": 9546,
+    "unit": "tonnes per year",
+    "formula": "21046 thousand lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "43,275 32,311 21,046 26,634"
+  },
+  {
+   "metric": "tobacco imported by England",
+   "group": "n/a",
+   "year": 1750,
+   "value": 51339,
+   "unit": "thousand lb",
+   "scope": "all origins to England",
+   "note": "Series Z 441, legal entries, all origins; the mainland colonies supply almost all. Scotland is not in it. The scan lists years and values in separate columns; the year was matched by position.",
+   "series": "england_legal_imports",
+   "normalized": {
+    "value": 23287,
+    "unit": "tonnes per year",
+    "formula": "51339 thousand lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "57,250 45,979 51,339 44,648"
+  },
+  {
+   "metric": "tobacco imported by Great Britain",
+   "group": "n/a",
+   "year": 1761,
+   "value": 71114167,
+   "unit": "lb",
+   "scope": "British colonies to England and Scotland",
+   "note": "England 47,065,787 + Scotland 24,048,380. Legal entries.",
+   "series": "great_britain_legal_imports",
+   "normalized": {
+    "value": 32257,
+    "unit": "tonnes per year",
+    "formula": "71,114,167 lb x 0.45359237 / 1000"
+   },
+   "derived": true,
+   "formula": "47,065,787 + 24,048,380",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "47,065,787 36,788,944 24,048,380 23,525,326"
+  },
+  {
+   "metric": "tobacco imported by Great Britain",
+   "group": "n/a",
+   "year": 1768,
+   "value": 68807135,
+   "unit": "lb",
+   "scope": "British colonies to England and Scotland",
+   "note": "England 35,545,708 + Scotland 33,261,427. Legal entries.",
+   "series": "great_britain_legal_imports",
+   "normalized": {
+    "value": 31210,
+    "unit": "tonnes per year",
+    "formula": "68,807,135 lb x 0.45359237 / 1000"
+   },
+   "derived": true,
+   "formula": "35,545,708 + 33,261,427",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35,545,708 30,864,536 33,261,427 32,488,543"
+  },
+  {
+   "metric": "tobacco imported by Great Britain",
+   "group": "n/a",
+   "year": 1771,
+   "value": 107391329,
+   "unit": "lb",
+   "scope": "British colonies to England and Scotland",
+   "note": "England 58,079,183 + Scotland 49,312,146. Legal entries.",
+   "series": "great_britain_legal_imports",
+   "normalized": {
+    "value": 48712,
+    "unit": "tonnes per year",
+    "formula": "107,391,329 lb x 0.45359237 / 1000"
+   },
+   "derived": true,
+   "formula": "58,079,183 + 49,312,146",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "58,079,183 41,439,386 49,312,146 48,488,681"
+  },
+  {
+   "metric": "tobacco imported by Great Britain",
+   "group": "n/a",
+   "year": 1745,
+   "value": 55,
+   "unit": "million lb",
+   "scope": "American tobacco to England and Scotland",
+   "note": "England 41 + Scotland 14. Rounded to millions in the source (Z 449).",
+   "series": "great_britain_legal_imports",
+   "normalized": {
+    "value": 24948,
+    "unit": "tonnes per year",
+    "formula": "55 million lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1745 55 41 22 19 14 43 33 10"
+  },
+  {
+   "metric": "tobacco imported by Great Britain",
+   "group": "n/a",
+   "year": 1775,
+   "value": 102,
+   "unit": "million lb",
+   "scope": "American tobacco to England and Scotland",
+   "note": "England 56 + Scotland 46. The last pre-war crop, near the colonial peak of 105 in 1771.",
+   "series": "great_britain_legal_imports",
+   "normalized": {
+    "value": 46266,
+    "unit": "tonnes per year",
+    "formula": "102 million lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1775 102 56 46 74 44 30"
+  },
+  {
+   "metric": "tobacco imported by Great Britain",
+   "group": "n/a",
+   "year": 1783,
+   "value": 18,
+   "unit": "million lb",
+   "scope": "American tobacco to England and Scotland",
+   "note": "England 16 + Scotland 2. The first year of peace, before the trade restarted.",
+   "series": "great_britain_legal_imports",
+   "normalized": {
+    "value": 8165,
+    "unit": "tonnes per year",
+    "formula": "18 million lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1783 18 16 2"
+  },
+  {
+   "metric": "tobacco imported by Great Britain",
+   "group": "n/a",
+   "year": 1790,
+   "value": 58,
+   "unit": "million lb",
+   "scope": "American tobacco to England and Scotland",
+   "note": "England 47 + Scotland 11. Britain never got back its old share: Americans could now ship to any country.",
+   "series": "great_britain_legal_imports",
+   "normalized": {
+    "value": 26308,
+    "unit": "tonnes per year",
+    "formula": "58 million lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1790 58 47 11 37 28 9"
+  },
+  {
+   "metric": "share of tobacco imports sent on to foreign buyers",
+   "group": "n/a",
+   "year": 1705,
+   "value": 61,
+   "unit": "percent",
+   "scope": "England, yearly average of ten years ending 1709",
+   "note": "17,598,007 lb exported of 28,858,666 lb imported.",
+   "series": "reexport_share",
+   "derived": true,
+   "formula": "17,598,007 / 28,858,666",
+   "source_ids": [
+    "macp"
+   ],
+   "verification": "read_in_source",
+   "evidence": "yearly, 28,858,666 Exported, on a like medium, - • - 17,598,007 Confumed at home, (pounds weight), - - 11,260,"
+  },
+  {
+   "metric": "share of tobacco imports sent on to foreign buyers",
+   "group": "n/a",
+   "year": 1761,
+   "value": 84.8,
+   "unit": "percent",
+   "scope": "England and Scotland",
+   "note": "60,314,270 lb exported of 71,114,167 lb imported. If some of it was secretly landed again to dodge duty, the true share was lower.",
+   "series": "reexport_share",
+   "derived": true,
+   "formula": "(36,788,944 + 23,525,326) / (47,065,787 + 24,048,380)",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "47,065,787 36,788,944 24,048,380 23,525,326"
+  },
+  {
+   "metric": "share of tobacco imports sent on to foreign buyers",
+   "group": "n/a",
+   "year": 1772,
+   "value": 97.2,
+   "unit": "percent",
+   "scope": "England and Scotland",
+   "note": "92,590,557 lb exported of 95,241,937 lb imported. If some of it was secretly landed again to dodge duty, the true share was lower.",
+   "series": "reexport_share",
+   "derived": true,
+   "formula": "(49,784,009 + 42,806,548) / (51,493,522 + 43,748,415)",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "51,493,522 49,784,009 43,748,415 42,806,548"
+  },
+  {
+   "metric": "tobacco exported by the mainland colonies",
+   "group": "n/a",
+   "year": 1771,
+   "value": 112921.2,
+   "unit": "thousand lb",
+   "scope": "all mainland colonies, all destinations",
+   "note": "Series Z 460, year ending 4 January 1772. The largest crop shipped before the Revolution; 99.6 percent went to Great Britain.",
+   "series": "colonial_exports",
+   "normalized": {
+    "value": 51220,
+    "unit": "tonnes per year",
+    "formula": "112921.2 thousand lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "106,979.4 106,574.0 178.0 194.4 33.0 2 87.4 112,921.2 112,508.6 181.7 197.5 33.4 141.5 89,744.3 89,321.4 165.4 248.2 9.3 158.7 84,207.3 83,945.2 102.3 155.2 4.6 95.2 69,683.1 69,519.1"
+  },
+  {
+   "metric": "tobacco that left America for Britain but is missing from British import books",
+   "group": "n/a",
+   "year": 1772,
+   "value": 42310,
+   "unit": "thousand lb over five years",
+   "scope": "1768-1772 added together",
+   "note": "American books show 461,868.3 thousand lb leaving for Britain; British books show 419,558.7 thousand arriving, 9.2 percent less. The gap mixes losses at sea, rot, late arrivals, under-weighing and smuggling. It is a rough outer limit, not a smuggling figure.",
+   "series": "missing_tobacco",
+   "derived": true,
+   "formula": "sum of Z 460 'Great Britain' 1768-72 (461,868.3) minus sum of English and Scottish imports 1768-72 in Pitkin (419,558.7)",
+   "source_ids": [
+    "hs_z",
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "106,979.4 106,574.0 178.0 194.4 33.0 2 87.4 112,921.2 112,508.6 181.7 197.5 33.4 141.5 89,744.3 89,321.4 165.4 248.2 9.3 158.7 84,207.3 83,945.2 102.3 155.2 4.6 95.2 69,683.1 69,519.1"
+  },
+  {
+   "metric": "tobacco exported by the United States",
+   "group": "n/a",
+   "year": 1791,
+   "value": 101272,
+   "unit": "hogsheads",
+   "scope": "United States, all destinations",
+   "note": "Hogsheads were not of one weight; 1,000 lb is a common reckoning for this period.",
+   "series": "colonial_exports",
+   "normalized": {
+    "value": 45936,
+    "unit": "tonnes per year",
+    "formula": "101,272 hogsheads x 1,000 lb (assumed) x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1791 - 101,272 81,122 - 15,689 1792 - 112,428 - 117"
+  },
+  {
+   "metric": "farm price of tobacco",
+   "group": "n/a",
+   "year": 1635,
+   "value": 5.0,
+   "unit": "pence sterling per lb",
+   "scope": "Chesapeake",
+   "note": "Farm price from Menard's series. The scan splits years and prices into columns; matched by position. Very few quotations a year.",
+   "series": "farm_price",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1.50 2.55 1.80 4.20 2.50 3.00 3,00 3.00 5.35 5.00"
+  },
+  {
+   "metric": "farm price of tobacco",
+   "group": "n/a",
+   "year": 1659,
+   "value": 1.65,
+   "unit": "pence sterling per lb",
+   "scope": "Maryland",
+   "note": "Farm price from Menard's series. The scan splits years and prices into columns; matched by position.",
+   "series": "farm_price",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1.05 1.15 1.15 1.25 1.10 .90 1.10 1.35 1.55 1.60 1.50 1.50 1.65"
+  },
+  {
+   "metric": "farm price of tobacco",
+   "group": "n/a",
+   "year": 1666,
+   "value": 0.9,
+   "unit": "pence sterling per lb",
+   "scope": "Maryland",
+   "note": "Farm price from Menard's series. The scan splits years and prices into columns; matched by position. A year of glut.",
+   "series": "farm_price",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1.05 1.15 1.15 1.25 1.10 .90 1.10 1.35 1.55 1.60 1.50 1.50 1.65"
+  },
+  {
+   "metric": "farm price of tobacco",
+   "group": "n/a",
+   "year": 1694,
+   "value": 0.75,
+   "unit": "pence sterling per lb",
+   "scope": "Maryland",
+   "note": "Farm price from Menard's series. The scan splits years and prices into columns; matched by position.",
+   "series": "farm_price",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "0.90 .85 .75 .75 .75 .80 .80 .80 .70 .75 .85 1.00 1.00"
+  },
+  {
+   "metric": "farm price of tobacco",
+   "group": "n/a",
+   "year": 1710,
+   "value": 0.85,
+   "unit": "pence sterling per lb",
+   "scope": "Maryland",
+   "note": "Farm price from Menard's series. The scan splits years and prices into columns; matched by position. The scan drops the years for this column (1698-1710).",
+   "series": "farm_price",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "0.85 .90 .90 .90 .80 .80 .90 .85 1.00 .95 1.00 1.05 1.00"
+  },
+  {
+   "metric": "farm price of tobacco",
+   "group": "n/a",
+   "year": 1747,
+   "value": 0.45,
+   "unit": "pence sterling per lb",
+   "scope": "Maryland, Western Shore",
+   "note": "Yearly mean from probate records of two Maryland counties (Earle). Not the same source as the farm prices to 1710. Year matched by position against the exchange-rate column. Printed as .45. The lowest year from 1744 to 1775, and the year Maryland passed its inspection act.",
+   "series": "farm_price",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1.67 1.41 1.38 1.64 1.44 1.64 1.90 2.06 2.23 1.81 1.63 1.45 1.33 1.26 1.10 1.39 1.54 1.60 2.05 1.29 1.16 1.07 .85 1.04 1.16 1.48 1.16 1.16 .76 .67 .45 .61 .56 .63"
+  },
+  {
+   "metric": "farm price of tobacco",
+   "group": "n/a",
+   "year": 1769,
+   "value": 2.23,
+   "unit": "pence sterling per lb",
+   "scope": "Maryland, Western Shore",
+   "note": "Yearly mean from probate records of two Maryland counties (Earle). Not the same source as the farm prices to 1710. Year matched by position against the exchange-rate column. The highest year from 1744 to 1775.",
+   "series": "farm_price",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1.67 1.41 1.38 1.64 1.44 1.64 1.90 2.06 2.23 1.81 1.63 1.45 1.33 1.26 1.10 1.39 1.54 1.60 2.05 1.29 1.16 1.07 .85 1.04 1.16 1.48 1.16 1.16 .76 .67 .45 .61 .56 .63"
+  },
+  {
+   "metric": "net duty on tobacco kept by the government",
+   "group": "n/a",
+   "year": 1771,
+   "value": 433328,
+   "unit": "pounds sterling",
+   "scope": "England",
+   "note": "After repayments on re-exported leaf. Year matched by position and checked: leaf kept at home times about 6 pence a lb gives the same sum. Scotland paid only about 23,901.",
+   "series": "state_revenue",
+   "source_ids": [
+    "macp"
+   ],
+   "verification": "read_in_source",
+   "evidence": "iUct duty, £ 267,626 199,389 6:i 1 ,079 0,765 239,197 208,76; 71,360 121,905 260,181 154,911 433,328 -14,519 145,780 292,150 Scotland. imported poun"
+  },
+  {
+   "metric": "net duty on tobacco kept by the government",
+   "group": "n/a",
+   "year": 1761,
+   "value": 267626,
+   "unit": "pounds sterling",
+   "scope": "England",
+   "note": "After repayments on re-exported leaf.",
+   "series": "state_revenue",
+   "source_ids": [
+    "macp"
+   ],
+   "verification": "read_in_source",
+   "evidence": "iUct duty, £ 267,626 199,389 6:i 1 ,079 0,765 239,197 208,76; 71,360 121,905 260,181 154,911 433,328 -14,519 145,780 292,150 Scotland. imported poun"
+  },
+  {
+   "metric": "customs income from tobacco",
+   "group": "n/a",
+   "year": 1680,
+   "value": 100000,
+   "unit": "pounds sterling a year, average",
+   "scope": "England",
+   "note": "The average quoted about 1680 to argue against stopping planting for a year.",
+   "series": "state_revenue",
+   "derived": true,
+   "formula": "the scan prints the sum as 'ioo,- ooo'",
+   "source_ids": [
+    "beer_old"
+   ],
+   "verification": "read_in_source",
+   "evidence": "pointed out that the average customs receipts in Eng- land on tobacco during the preceding years had been £ioo,- ooo; and that, if planting were stopped for a year, the greater part of this revenue would be lost, and furth"
+  },
+  {
+   "metric": "British duty on one hogshead of tobacco",
+   "group": "n/a",
+   "year": 1783,
+   "low": 63,
+   "high": 66,
+   "unit": "pounds sterling per hogshead",
+   "scope": "leaf used in Britain",
+   "note": "The leaf itself cost 8 to 10 pounds. So the state took six to eight times the price of the leaf. The scan reads '661' for 66 l.",
+   "series": "state_revenue",
+   "source_ids": [
+    "sheff"
+   ],
+   "verification": "read_in_source",
+   "evidence": "which have been from 63 to 661. on a hogſhead of tobacco, which coſts from eight to ten pounds ſterling. The firſt price is from 12d. to 21d. p"
+  },
+  {
+   "metric": "tobacco used in a year",
+   "group": "n/a",
+   "year": 1785,
+   "value": 24000000,
+   "unit": "French pounds",
+   "scope": "France",
+   "note": "Jefferson's 'most probable' figure; he gives a range of fifteen to thirty millions. In words.",
+   "series": "consumption",
+   "normalized": {
+    "value": 11748,
+    "unit": "tonnes per year",
+    "formula": "24,000,000 livres-weight x 0.4895 / 1000"
+   },
+   "derived": true,
+   "formula": "number written in words",
+   "source_ids": [
+    "jeff1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "I find the consumption of tobacco in France estimated at from fifteen to thirty millions of pounds. The most probable estimate, however, places it at twenty-four millions. This costing eight sous the pound, delivered in a port of France, amounts to...............9,600,000 livres. Allow six sous a pound, as the average cost of the different manufactures.....................7,200,000 The revenue which the King derives from this, is something less than.......................30,000,000 Which would make the cost of the whole... 46,800,000 But it is sold to the consumers at an average of three livres the pound....................72,000,000 There remain then for the expenses of collection............................ 25,200,000 livres. This is within a sixth as much as the King receives, and so gives nearly one half for collecting the other. It would be presumption in me, a stranger, to suppose my numbers perfectly accurate. I have taken them from the best and most disinterested authorities I could find. Your Excellency will know how far they are wrong; and should you find them c"
+  },
+  {
+   "metric": "royal income from the tobacco monopoly",
+   "group": "n/a",
+   "year": 1785,
+   "value": 30000000,
+   "unit": "livres a year, something less than",
+   "scope": "France",
+   "note": "Buyers paid 72,000,000 livres for leaf that cost 9,600,000 landed. The king got under half of the difference, the collectors most of the rest.",
+   "series": "state_revenue",
+   "source_ids": [
+    "jeff1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "I find the consumption of tobacco in France estimated at from fifteen to thirty millions of pounds. The most probable estimate, however, places it at twenty-four millions. This costing eight sous the pound, delivered in a port of France, amounts to...............9,600,000 livres. Allow six sous a pound, as the average cost of the different manufactures.....................7,200,000 The revenue which the King derives from this, is something less than.......................30,000,000 Which would make the cost of the whole... 46,800,000 But it is sold to the consumers at an average of three livres the pound....................72,000,000 There remain then for the expenses of collection............................ 25,200,000 livres. This is within a sixth as much as the King receives, and so gives nearly one half for collecting the other. It would be presumption in me, a stranger, to suppose my numbers perfectly accurate. I have taken them from the best and most disinterested authorities I could find. Your Excellency will know how far they are wrong; and should you find them c"
+  },
+  {
+   "metric": "net income of the tobacco monopoly",
+   "group": "n/a",
+   "year": 1767,
+   "value": 417732,
+   "unit": "pesos",
+   "scope": "New Spain",
+   "note": "Gross sales 1,469,478 pesos. Reales dropped.",
+   "series": "state_revenue",
+   "source_ids": [
+    "fonseca2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1.469.478 5 5 1.051.746 1 6 417.732 3 11 1768"
+  },
+  {
+   "metric": "net income of the tobacco monopoly",
+   "group": "n/a",
+   "year": 1783,
+   "value": 3285918,
+   "unit": "pesos",
+   "scope": "New Spain",
+   "note": "Gross sales 6,631,846 pesos. Reales dropped. The scan prints 3.2S5.918; the sum confirms the digits.",
+   "series": "state_revenue",
+   "derived": true,
+   "formula": "6,631,846 - 3,345,928",
+   "source_ids": [
+    "fonseca2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6.631. 846 i V 3.345.928 1 2 3.2S5.918 6 6 17S4 6.705"
+  },
+  {
+   "metric": "net income of the tobacco monopoly",
+   "group": "n/a",
+   "year": 1789,
+   "value": 3610210,
+   "unit": "pesos",
+   "scope": "New Spain",
+   "note": "Gross sales 6,293,181 pesos. Reales dropped.",
+   "series": "state_revenue",
+   "source_ids": [
+    "fonseca2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6.293.181 5 7 2.6S2.97I 1 4 3.610.210 4 3 17"
+  },
+  {
+   "metric": "net income of the tobacco monopoly, added up",
+   "group": "n/a",
+   "year": 1790,
+   "value": 52437074,
+   "unit": "pesos, start of the monopoly to 1790",
+   "scope": "New Spain",
+   "note": "Gross sales 110,797,358 pesos; costs 58,360,284. Reales dropped. The yearly profits in the table add up to this within about 2,000 pesos; one early row is damaged in the scan.",
+   "series": "state_revenue",
+   "source_ids": [
+    "fonseca2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "110.797.358 7 8 58.360.284 5 1 52.437.074 2 7"
+  },
+  {
+   "metric": "net income of the tobacco monopoly",
+   "group": "n/a",
+   "year": 1802,
+   "value": 4092629,
+   "unit": "pesos",
+   "scope": "New Spain",
+   "note": "Sales 7,686,834 pesos. Growers were paid 594,229 pesos, less than the 794,586 spent on officials' salaries.",
+   "series": "state_revenue",
+   "source_ids": [
+    "humb_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tobacco manufactured in New} In 180].] In 1802, Spain. Piastres, | Piastres. I ore Value of Tobacco manu- factured marceably to sales- - - - - 17,825 913; 7, 686,834 Expence of manufacture 1,299,411]1,285,199 Salaries of Officers - - 798,452| 794,586! Price of Tobacco purcha-}, sed from the Mexican ; husbandmen - . « 626,319} 594,229 Net Revenue (liquido) o : * the Crown, on the sule of ; Tobacco - - - - [8,993,834 4,092,629 On my passage through Queretaro, I visited _ the: oe manufactory of cegars (fabrica de * £253,060 Sterling. Zrans. -cuar.xi.] KINGDOM OF NEW SPAIN. 467 puros y cigarros),in which 3000 people, inclu- ding 1900 women are employed. The hii"
+  },
+  {
+   "metric": "people on the payroll of the tobacco monopoly",
+   "group": "total",
+   "year": 1790,
+   "value": 17256,
+   "unit": "people",
+   "scope": "New Spain",
+   "note": "Of these, 12,028 were foremen, day workers and cigar makers in the factories. Numbers written in words. The scan damages the last words of the total.",
+   "series": "labour",
+   "derived": true,
+   "formula": "diez y siete mil doscientos cincuenta y seis",
+   "source_ids": [
+    "fonseca2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Agregado este número de personas á doce mil veintiocho man- dones, jornaleros y elaborantes de la fábrica de cigarros, estableci- dos en la renta, resulta el total de diez y áiete mil dosciento cin- cue4tp,j^;seis,ifijiivjíÍuof"
+  },
+  {
+   "metric": "workers in the Querétaro cigar factory",
+   "group": "total",
+   "year": 1803,
+   "value": 3000,
+   "unit": "people",
+   "scope": "Querétaro",
+   "note": "1,900 of them were women. The rooms were neat but small, badly aired and very hot. The year is that of Humboldt's visit.",
+   "series": "labour",
+   "source_ids": [
+    "humb_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cegars (fabrica de * £253,060 Sterling. Zrans. -cuar.xi.] KINGDOM OF NEW SPAIN. 467 puros y cigarros),in which 3000 people, inclu- ding 1900 women are employed. The hiils are very neat, but badly-aired, very small, and"
+  },
+  {
+   "metric": "tobacco harvest",
+   "group": "n/a",
+   "year": 1720,
+   "value": 600000,
+   "unit": "arrobas",
+   "scope": "Cuba",
+   "note": "From a report written in 1806, so not a count made at the time. The scan prints '6009' for 600 followed by a sign for thousands; the text says the harvest later fell and had not yet recovered at 500,000.",
+   "series": "cuba_output",
+   "normalized": {
+    "value": 6901,
+    "unit": "tonnes per year",
+    "formula": "600,000 Castilian arrobas x 11.502 kg / 1000"
+   },
+   "derived": true,
+   "formula": "600 thousand",
+   "source_ids": [
+    "sagra"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Begun un informe del año de 1806^ la consQcha general dé la Isla habia^ ascendido en 1720 á 6009 arrobas: acabamos de ver, que en el año de 1811 fué de 371.560^ y que en 1827 ha sido de 500.000; de consiguiente parece que des- pués de sufrir una disminución por las trabas, del estanco, el cultivo vuelve á 3U antigoii prosper"
+  },
+  {
+   "metric": "tobacco harvest",
+   "group": "n/a",
+   "year": 1793,
+   "value": 315000,
+   "unit": "arrobas, in good years before 1794",
+   "scope": "Cuba",
+   "note": "Of this 128,000 arrobas went to Spain. The scan misspells some words; the figures are clear.",
+   "series": "cuba_output",
+   "normalized": {
+    "value": 3623,
+    "unit": "tonnes per year",
+    "formula": "315,000 Castilian arrobas x 11.502 kg / 1000"
+   },
+   "source_ids": [
+    "humb_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ay that Island sear cely supplies 150,000 grrabas, whereas before 1794, in good years, the crop was estimated at 315,000 arrobas, (7,875,000 poundst) of which 160,000 arrobas were ¢pnsymed in the [sland, and 128,000 sent to Spain. This branch of co- lonial industry is of the yery greatest impor- tance, eyen im its actual state of monopoly"
+  },
+  {
+   "metric": "tobacco harvest",
+   "group": "n/a",
+   "year": 1803,
+   "value": 150000,
+   "unit": "arrobas, scarcely",
+   "scope": "Cuba",
+   "note": "Humboldt's figure for his own day. Harsh buying rules and the pull of coffee had halved the crop.",
+   "series": "cuba_output",
+   "normalized": {
+    "value": 1725,
+    "unit": "tonnes per year",
+    "formula": "150,000 Castilian arrobas x 11.502 kg / 1000"
+   },
+   "source_ids": [
+    "humb_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ay that Island sear cely supplies 150,000 grrabas, whereas before 1794, in good years, the crop was estimated at 315,000 arrobas, (7,875,000 poundst) of which 160,000 arrobas were ¢pnsymed in the [sland, and 128,000 sent to Spain. This branch of co- lonial industry is of the yery greatest impor- tance, eyen im its actual state of monopoly"
+  },
+  {
+   "metric": "tobacco harvest",
+   "group": "n/a",
+   "year": 1811,
+   "value": 371560,
+   "unit": "arrobas",
+   "scope": "Cuba",
+   "note": "By 1827, after the monopoly ended, 500,000.",
+   "series": "cuba_output",
+   "normalized": {
+    "value": 4274,
+    "unit": "tonnes per year",
+    "formula": "371,560 Castilian arrobas x 11.502 kg / 1000"
+   },
+   "source_ids": [
+    "sagra"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Begun un informe del año de 1806^ la consQcha general dé la Isla habia^ ascendido en 1720 á 6009 arrobas: acabamos de ver, que en el año de 1811 fué de 371.560^ y que en 1827 ha sido de 500.000; de consiguiente parece que des- pués de sufrir una disminución por las trabas, del estanco, el cultivo vuelve á 3U antigoii prosper"
+  },
+  {
+   "metric": "salaries of tobacco officials",
+   "group": "n/a",
+   "year": 1804,
+   "value": 511000,
+   "unit": "dollars (pesos) a year",
+   "scope": "royal Factoría, Havana",
+   "note": "Keeping 120 enslaved workers and running the factory cost under 12,000. Humboldt cites the office's own report of April 1804.",
+   "series": "state_revenue",
+   "source_ids": [
+    "humb_cuba"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The maintenance of 120 slaves, and the expenses of manufacture, did not exceed $12,000 yearly ; but the salaries of the officers of the \"Factoria\" amounted to $511,000. The value of the 12"
+  },
+  {
+   "metric": "tobacco exported",
+   "group": "n/a",
+   "year": 1711,
+   "value": 25000,
+   "unit": "rolls a year",
+   "scope": "Bahia to Lisbon",
+   "note": "In words. Antonil gives eight arrobas to a roll.",
+   "series": "brazil_exports",
+   "normalized": {
+    "value": 2938,
+    "unit": "tonnes per year",
+    "formula": "25,000 rolls x 8 arrobas x 14.688 kg / 1000"
+   },
+   "derived": true,
+   "formula": "vinte e cinco mil",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Dão ordinariamente cada anno da Bahia vinte e cinco mil rolos de tabaco : e a"
+  },
+  {
+   "metric": "tobacco exported",
+   "group": "n/a",
+   "year": 1711,
+   "value": 13000,
+   "unit": "arrobas a year",
+   "scope": "Bahia to the Mina Coast (West Africa)",
+   "note": "The amount the Crown allowed, in about 5,000 small rolls of three arrobas. That would make 15,000, so one of the numbers is loose. In words. This fills a gap in the Bahia dossier.",
+   "series": "brazil_exports",
+   "normalized": {
+    "value": 191,
+    "unit": "tonnes per year",
+    "formula": "13,000 arrobas x 14.688 kg / 1000"
+   },
+   "derived": true,
+   "formula": "treze mil",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Deste tabaco se permitte a extração de treze mil arrobas para a navegação da costa de Mina , que se arrumão em cinco mil rolos pequenos de Ires arrobas ; os quacs também pagão setenta réis por cada rolo para o sobredito contracto da camara , c imporlã mil cruzados. Destas Ires mil ar"
+  },
+  {
+   "metric": "tobacco exported",
+   "group": "n/a",
+   "year": 1798,
+   "value": 380053,
+   "unit": "arrobas",
+   "scope": "Bahia to Portugal",
+   "note": "23,448 rolls and 326 bales. Leaf sent to Africa is not in it.",
+   "series": "brazil_exports",
+   "normalized": {
+    "value": 5582,
+    "unit": "tonnes per year",
+    "formula": "380,053 arrobas x 14.688 kg / 1000"
+   },
+   "source_ids": [
+    "vilhena1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tabaco, Fardos 326, Rollos 23.448 Arrobas 380.053 668:863*750 Taboados de diver"
+  },
+  {
+   "metric": "royal income from the tobacco contract",
+   "group": "n/a",
+   "year": 1711,
+   "value": 2200000,
+   "unit": "cruzados a year",
+   "scope": "Portugal",
+   "note": "In words. Antonil says no prince in Europe had a richer contract.",
+   "series": "state_revenue",
+   "derived": true,
+   "formula": "dous milhões, e duzentos mil",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El-Rei tira deste con- tracto cada anno, são dous milhões, e duzentos mil cruzados. Nem hoje tem osPrincipes daEuropa contracto de maior ren- dimento, pela muita quantidade de tabaco , que se gasta em todas as cidades, e vilks."
+  },
+  {
+   "metric": "tobacco made by one worker in a year",
+   "group": "n/a",
+   "year": 1619,
+   "value": 1143,
+   "unit": "lb",
+   "scope": "Virginia",
+   "note": "Gray's reckoning from a claim that one man's labour earned 200 pounds. Others at the time made about 700.",
+   "series": "labour",
+   "source_ids": [
+    "gray"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1619 the labor of one man was said to have produced £200 when tobacco was worth 3 shillings 6 pence per pound,** indicating a product of 1,143 pounds per worker. About the same time on"
+  },
+  {
+   "metric": "tobacco made by one worker in a year",
+   "group": "n/a",
+   "year": 1770,
+   "low": 1000,
+   "high": 2700,
+   "unit": "lb",
+   "scope": "Chesapeake",
+   "note": "Third quarter of the century. Contemporaries disagreed widely; most also grew their own maize.",
+   "series": "labour",
+   "source_ids": [
+    "gray"
+   ],
+   "verification": "read_in_source",
+   "evidence": "third quarter of the eighteenth century an estimate averaging 23 hogsheads, besides provisions, was given as the product “‘per head.” This would amount to about 2,200 to 2,700 pounds of tobacco. About the same time the product per worker was stated by two other writers at 1,000 pounds.“ PACKING AND SHIPPING In the early years tobacco was shipped in bulk, either loose or wrapped in rolls"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1700,
+   "value": 19617,
+   "unit": "people",
+   "scope": "Virginia and Maryland together",
+   "note": "A scholars' estimate. Free and enslaved people together; nearly all were enslaved. Not all worked in tobacco.",
+   "series": "labour",
+   "derived": true,
+   "formula": "Maryland 3,227 + Virginia 16,390",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "0 430 135 3,227 16,390 415 2,444"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1750,
+   "value": 144902,
+   "unit": "people",
+   "scope": "Virginia and Maryland together",
+   "note": "A scholars' estimate. Free and enslaved people together; nearly all were enslaved. Not all worked in tobacco.",
+   "series": "labour",
+   "derived": true,
+   "formula": "Maryland 43,450 + Virginia 101,452",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": ",872 1,496 43,450 101,452 19,800 39,00"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1770,
+   "value": 251423,
+   "unit": "people",
+   "scope": "Virginia and Maryland together",
+   "note": "A scholars' estimate. Free and enslaved people together; nearly all were enslaved. Not all worked in tobacco.",
+   "series": "labour",
+   "derived": true,
+   "formula": "Maryland 63,818 + Virginia 187,605",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": ",761 1,836 63,818 187,605 69,600 75,17"
+  },
+  {
+   "metric": "tobacco smuggled out in a year",
+   "group": "n/a",
+   "year": 1688,
+   "value": 250000,
+   "unit": "lb",
+   "scope": "Bermuda",
+   "note": "The governor's own estimate. It left the yearly Company ship with under half a cargo.",
+   "series": "smuggling",
+   "normalized": {
+    "value": 113,
+    "unit": "tonnes per year",
+    "formula": "250,000 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "beer_old"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Governor Robinson reported in 1688 that, notwithstanding all possible care, 250,000 pounds of tobacco had been smuggled out of the colony and that, as a result, the magazine ship had not half a cargo. Ibid. p. 556. 2 I"
+  },
+  {
+   "metric": "tobacco recorded as kept for home use",
+   "group": "n/a",
+   "year": 1771,
+   "value": 823465,
+   "unit": "lb",
+   "scope": "Scotland",
+   "note": "England's figure that year was 16,639,797 lb. Scots probably used far more than this without paying duty (our inference).",
+   "series": "smuggling",
+   "normalized": {
+    "value": 374,
+    "unit": "tonnes per year",
+    "formula": "823,465 lb x 0.45359237 / 1000"
+   },
+   "derived": true,
+   "formula": "49,312,146 - 48,488,681",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "58,079,183 41,439,386 49,312,146 48,488,681"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "Chesapeake leaf",
+   "from": 1612,
+   "to": 1791,
+   "rank": 1,
+   "labour": "English servants and small planters at first; from about 1700 mainly enslaved Africans and their descendants",
+   "destination": "England and Scotland, then on to France, the Netherlands and Germany",
+   "text": "By 1772 Britain sent abroad 92.6 million of the 95.2 million pounds it took in. The planters' real customers were smokers and snuff-takers on the Continent.",
+   "recalled_part": "The labour and destinations are general knowledge here; see the Virginia and Maryland dossiers.",
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "51,493,522 49,784,009 43,748,415 42,806,548"
+  },
+  {
+   "commodity": "Bahian rolls, first grade",
+   "from": 1600,
+   "to": 1808,
+   "rank": 2,
+   "labour": "Enslaved Africans and small farmers' families",
+   "destination": "Lisbon, the royal contract, Asia",
+   "text": "Everyone on the farm worked at it, great and small, men and women, overseers and servants. Skilled Black masters pruned the plants and twisted the rope.",
+   "recalled_part": "The dates are general knowledge.",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "nella trabalhão grandes, e pequenos, homens, e mu- lheres , feitores , e servos. Mas nem todos servem para qual- quer ministério dos que acima ficão referidos. Para semear, e plantar a folha , he necessário, que seja pessoa que entenda disso, para que se guarde bem o modo, a direitura, a distan- — 126 — cia assim dos regos , como das covas. O cavar as covas per-"
+  },
+  {
+   "commodity": "Bahian rolls, refused grade",
+   "from": 1680,
+   "to": 1815,
+   "rank": 2,
+   "labour": "The same farms",
+   "destination": "The Mina Coast of West Africa, for captives",
+   "text": "Leaf refused for Lisbon was made into much smaller rolls and shipped to Guinea, and the ships came back loaded with enslaved people.",
+   "recalled_part": "The dates are general knowledge.",
+   "source_ids": [
+    "vilhena1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Para os differentes Portos da Costa de Guiné, Ilhas do Príncipe e S. Thomé se exporta daqui muito Tabaco, do refugo do que se manda para Lisboa, e índia por conta de S. Magestade, reduzido a Rollos muito mais pequenos ; bem como muita agoardente e búzio, que serve de moeda entre os negros ; e em troca destes géneros vem as embarcaçoens carregadas de Es- cravos, bem como trazem algumas libras de ou"
+  },
+  {
+   "commodity": "Cuban leaf and snuff",
+   "from": 1614,
+   "to": 1817,
+   "rank": 1,
+   "labour": "Free small farmers, many from the Canary Islands, with some enslaved workers",
+   "destination": "The royal factory at Seville",
+   "text": "A Cádiz merchant contracted in 1734 to deliver three million pounds of Havana tobacco a year to the Seville factory.",
+   "recalled_part": "The labour is from the Cuba dossier. We have not seen whether the full amount was ever delivered.",
+   "source_ids": [
+    "sagra"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En 17 de agosto de 1734 D. Antonio Tallapiedra, negociante de Cádiz, hizo asiento con S; M. de entregar anualmente 3 millones de libras de tabaco ha- bano para la fabrica de Sevilla. En 17"
+  },
+  {
+   "commodity": "Mexican leaf, cigars and cigarettes",
+   "from": 1765,
+   "to": 1810,
+   "rank": 1,
+   "labour": "Licensed growers at Orizaba and Córdoba; thousands of factory workers, many of them women",
+   "destination": "Smokers inside New Spain",
+   "text": "The Crown banned planting everywhere except a few districts near Veracruz. Humboldt saw guards tour the country pulling up tobacco grown outside them.",
+   "source_ids": [
+    "humb_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cultivation is even limited solely to the environs of the towns of Orizaba and Cordoba, and the partidos of FIuatusco and Songolica, situated in the in- tendancy of Vera Cruz. Officers with the title of ‘guardas de’ iabaco, travel the country for the purpose of pulling up whatever to- bacco they find planted beyond those districts which we have named, and fining those’ far- mers who think proper to cultivate what is necessary for their own consumption. It was believed the contraband trade would be di"
+  },
+  {
+   "commodity": "Caracas and Barinas leaf",
+   "from": 1777,
+   "to": 1810,
+   "rank": 4,
+   "labour": "Small growers under licence",
+   "destination": "Royal shops (estancos)",
+   "text": "In 1779 planting was stopped at once and all tobacco called in to the king's warehouses. Depons says people who had lived by it fell into 'the most frightful misery'.",
+   "source_ids": [
+    "depons2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The plantations were instantly suspended. All those who had tobacco received an order to carry it to the warehouses of the king, to be delivered in at a very moderate price. The sale and trade of tobacco, prohibited under very severfe p"
+  },
+  {
+   "commodity": "Louisiana leaf",
+   "from": 1778,
+   "to": 1789,
+   "rank": 3,
+   "labour": "Settlers and enslaved Africans",
+   "destination": "The monopoly in New Spain",
+   "text": "The king ordered two million pounds bought there, half for Spain and half for New Spain. Mexican officials called the tobacco they tested useless and costly. Twenty-six percent of what was sent was lost to rot and shrinkage.",
+   "recalled_part": "The labour is general knowledge.",
+   "source_ids": [
+    "fonseca2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se vio ser inservible, y que amas de los defectos que se le encontraron, era mayor su costo y considerable la merma que de ella resultaba. 3fi8 ESTABI.KOTMIKNTO DK LA. KF.NTA. 98. Todo lo que fué haciendo presente la dirección al gobierno en sus debidos tiempos: pero habiendo solicilado el de la Lusiana se le en- viasen caudales (como se verificó) para la compra de dos millones de libras que debía verificar, en virtud de real orden, uno para Es- paña y otro para este reino; y pedídose infoime á dicha dirección sobre las existencias de este tabaco, uiaüifestó con un estado que acompañó en 30 de Setiembre de 89, que los remitidos de la Nueva Otleans desde el año de 1778 en que se recibió la primera remesa hasta el de 8S inclusive, ascendieron A cinco millones seiscientos si?- senta y cuatro mil novecientas quince libras diez onzas, y el con- sumo de ellos en el referido tiempo á tres millones ochenta y seis mil catorce libras dos onzas, ref ultando la crecida existencia de un millón doscientos sesenta mil ciento cincuenta y cuatro libras, y eso porque el un millón trescientos diez y ocho mil ciento cuarenta y sie- te libras ocho onzas, habian tenido la merma en la navegación, ca- minos de tiena y pudricion. ;\\ que debian agregarse ciento cuai an- ta y seis mil novecientos cincuenta y ocho libras que también tuvo de merma en los almacenes de la Nueva Orleans, y ambas partidas sobre el número enviado, ascendian á un veintiséis por ciento de pérdida. Que los caudales remitidos hasta aquel dia importaban ochoci"
+  }
+ ],
+ "life": [
+  {
+   "aspect": "religion",
+   "period": "1580s",
+   "text": "The Algonquian people of coastal Carolina called it uppówoc. They cast the powder on holy fires, and on the water in a storm, to please or calm their gods.",
+   "source_ids": [
+    "harriot"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Vppówoc is of so precious estimation amongest then, that they thinke their gods are maruelously delighted therwith: Wherupon sometime they make hallowed fires & cast some of the pouder therein for a sacrifice: being in a storme vppon the waters, to pacifie their gods, they cast some vp into the aire and into the water: so a weare for"
+  },
+  {
+   "aspect": "work",
+   "period": "about 1711, Bahia",
+   "text": "The whole workforce picked caterpillars off the leaves twice a day, before dawn and after sunset, and hung leaves to dry, often at night. Boys carried seedlings and passed leaves to the twister.",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Toda a gente se occupa em catar a lagarta duas vezes no dia , a saber ; pela madru- gada , e depois de estar o sol posto : porque de dia está de- baixo da terra , e o sinal de estar ahi he o achar-se alguma folha cortada de noite. Chegar-lhe a terra com enxada , he trabalho dos grandes. Capar a planta já crescida , isto he , tirar-lhe o olho , ou grelo na ponta da hastea , he ofíicio de negros mestres. Desolhar, que vem a ser, tirar os outros olhos, que nascem entre cada folha, e a hastea, fazem peque- nos , e grandes. Apanhar , ou colher as folhas , hc de quem sabe conhecer quando he tempo , pelo sinal , que tem as fo- lhas, aonde se pega com a hastea, que he o scr ahi de côr pre- ta. Toda a gente de serviço se occupa em dependurar as folhas nos altos: e isto se íaz commummente de noite. Pinicar, ou espinicar , que tudo hc o mesmo, c vem a ser tirar o talo ás folhas do tabaco; he trabalho leve de pequenos, e grandes. Torcer as folhas fazendo delias a corda, cncommenda-se a algum, negro mestre : e o que anda com a roda ou engenho de torcer, hade ser negro robusto"
+  },
+  {
+   "aspect": "work",
+   "period": "about 1800, Bahia",
+   "text": "Vilhena, writing in Bahia, thought tobacco far harder work than sugar.",
+   "source_ids": [
+    "vilhena1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Asseverote, meu amigo, que apezar de ser tão penozo o trabalho de fazer o assucar, o d© Tabaco excede muito. Ha nesta"
+  },
+  {
+   "aspect": "food",
+   "period": "about 1800, Maryland and Virginia",
+   "text": "On worn-out tobacco farms, Ball wrote, many enslaved people got only a peck of corn a week, without a salt herring or even salt.",
+   "source_ids": [
+    "ball"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There, in many places, nothing is allow- ed to the poor negro, but his peck of corn per week, without the sauce of a salt herring, or even a little salt itself. Wretched as may"
+  },
+  {
+   "aspect": "work",
+   "period": "about 1800, Maryland and Virginia",
+   "text": "Winter brought some respite, spent on cutting wood, mending fences and clearing new ground for the next crop.",
+   "source_ids": [
+    "ball"
+   ],
+   "verification": "read_in_source",
+   "evidence": "to occupy themselves in cutting wood for the house, makinir rails and repairing fen- ces, and in clearing new land, to raise the tobacco plants for the next year ; but as there is usually tinie enough, and to spare, for the completion of all this work, before the season arrives fo"
+  },
+  {
+   "aspect": "towns",
+   "period": "about 1803, Querétaro",
+   "text": "Humboldt walked through a royal cigar factory of 3,000 people, 1,900 of them women, in small, hot, airless rooms.",
+   "source_ids": [
+    "humb_ns3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cegars (fabrica de * £253,060 Sterling. Zrans. -cuar.xi.] KINGDOM OF NEW SPAIN. 467 puros y cigarros),in which 3000 people, inclu- ding 1900 women are employed. The hiils are very neat, but badly-aired, very small, and"
+  },
+  {
+   "aspect": "law",
+   "period": "about 1711, Brazil and Portugal",
+   "text": "Tobacco moved without papers cost the smuggler the leaf, the boat and five years' exile in Angola. Penalties in Portugal were heavier still.",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Qualquer descaminho do tabaco, por qualquer destas par- tes do Brazil , íbra do registo , e guias, debaixo do que tudo vai despachado, tem por pena a perda do tabaco, e da em- barcação , em que se achar , e mais cinco annos de degredo para Angola ao autor desta culpa. Porém muito maiores são as penas , que tem os transgressores do bando em Portugal. E em outros reinos s"
+  },
+  {
+   "aspect": "health",
+   "period": "1604, England",
+   "text": "King James attacked smoking as harmful to the brain and dangerous to the lungs. He taxed it all the same.",
+   "recalled_part": "The tax, a steep new duty of 1604, is general knowledge.",
+   "source_ids": [
+    "james"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A custome lothsome to the eye, hatefull to the Nose, harmefull to the braine, dangerous to the Lungs, and in the blacke stinking fume thereof, neerest resembling the horrible Stigian"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Powhatan",
+    "English at Jamestown"
+   ],
+   "from": 1607,
+   "to": 1614,
+   "nature": "trade",
+   "text": "Tobacco was already a Powhatan crop, called apooke, small and yellow-flowered. Strachey found it poor, weak and biting beside the tall tobacco of Trinidad and the Orinoco.",
+   "recalled_part": "The leaf that made Virginia rich was the southern kind, itself bred by Native growers. As planting spread, it took Powhatan land.",
+   "source_ids": [
+    "strachey"
+   ],
+   "verification": "read_in_source",
+   "evidence": "great store of tobacco, which the salvages call apooke ; howbeit yt is not of the best kynd, yt is but poore and weake, and of a byting tast, yt growes not fully a yard above ground, bearing a little yellowe flower, like to henne- 1 Lycoperdon solidum of Linneus. “Ad panem conficiendum Indi utuntur, vulgo Tuckahoo.”—Clayton. 2 Anchusa Virginiana of Linnzeus, “ Puccoon indigenis dicta, qua se pingunt Americani.”—Plukenet. But it appears from Clayton that the natives gave the same name to the “ blood-root,” sanguinaria canadensis . of Linnzus. Perhaps one or other of these (and more probably the latter"
+  },
+  {
+   "parties": [
+    "African brokers and buyers of the Bight of Benin",
+    "Bahian merchants"
+   ],
+   "from": 1680,
+   "to": 1815,
+   "nature": "trade",
+   "text": "The taste for Brazil tobacco was stronger at Porto Novo than anywhere else on the coast. Raynal says it gave the Portuguese the upper hand, while English and French captains loaded what they left.",
+   "recalled_part": "African demand set the terms: buyers wanted the sweet, syrup-soaked roll. The dates are general knowledge; Raynal wrote in the 1770s and 1780s.",
+   "source_ids": [
+    "raynal5"
+   ],
+   "verification": "read_in_source",
+   "evidence": "e paflion for the tobacco of Brazil, which is ftill more prevailing at this place than in any other part of the coaft, gives a confiderable fuperiority to the Portugueze. The Eno-lilh and French are obliged to form their cargoes from the refufe of their’s. Badagry is only at three leagues"
+  },
+  {
+   "parties": [
+    "British governors on the Gold Coast",
+    "Dutch at Elmina"
+   ],
+   "from": 1771,
+   "to": 1771,
+   "nature": "enslavement",
+   "text": "Two British governors sold many captives to the Dutch at Elmina to get Portuguese tobacco, a good that 'commands the trade' with African sellers. A rival trader, Richard Brew, complained of it.",
+   "source_ids": [
+    "donnan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "common practice of the committee’s governors, Messrs. Mill and Bell in par¬ ticular, which is their selling great number of slaves to the general and fiscal of Elmina, for Portuguese tobacco, whenever that article is in great demand, the consequence of which is extremely prejudicial to the shipping; first, by getting supplied with a commodity which commands the trade from the natives, and secondly, by disposing"
+  },
+  {
+   "parties": [
+    "Cree, Assiniboine and their neighbours",
+    "Hudson's Bay Company",
+    "French traders"
+   ],
+   "from": 1754,
+   "to": 1800,
+   "nature": "trade",
+   "text": "On the Saskatchewan in 1755 a Company man saw French traders beat him in everything but one. If they had Brazil tobacco, he wrote, they 'would entirely cut off our trade'.",
+   "recalled_part": "The leaf went from Bahia by way of Lisbon and London to Hudson Bay. The nations named are general knowledge; the passage says only 'the Indians'.",
+   "source_ids": [
+    "henday"
+   ],
+   "verification": "read_in_source",
+   "evidence": "before the wind, but not else, The French . talk Several Languages to perfection: they have the advantage ‘of us “A in every ‘shape; and if they had Brazile tobacco,1 which they have not, <\" ~ would entirely cut off: our tr"
+  },
+  {
+   "parties": [
+    "Hudson's Bay Company",
+    "Cree, Blackfoot and other nations trading with the Company"
+   ],
+   "from": 1799,
+   "to": 1800,
+   "nature": "trade",
+   "text": "In wartime, with little hope of getting Brazil tobacco, the Company had a copy made in London to match its colour, size and taste. The work doubled the cost.",
+   "recalled_part": "The nations named are general knowledge; the passage says 'the Indians'.",
+   "source_ids": [
+    "hbrs26"
+   ],
+   "verification": "read_in_source",
+   "evidence": "difficult to obtain under war conditions. There was no French brandy to be had and rum was not altogether acceptable as a substitute. The situation was aggravated in 1796 when, following a series of bad harvests, it became necessary for Parliament to place a temporary ban on the distillation of spirits not only from grain but also from molasses, sugar and potatoes.® And in the winter of 1799-1800 the hopes of getting Brazil tobacco were so slender that Tomison and William Bolland from Eastmain Factory, then both in London, supervised the making of ‘Spencers Twist’ to resemble in colour, size, quality and flavour the Brazil tobacco which the Indians so much preferred. But this processing doubled the cost of the tobacco and requests for economy in its expenditure inevitably followed.® Besides the usual war-time need to get embargoes taken off ships, to make convoy arrangements for their outward and homeward passages, and to secure s"
+  },
+  {
+   "parties": [
+    "Tobacco farmers of Cuba (vegueros)",
+    "Spanish Crown"
+   ],
+   "from": 1717,
+   "to": 1723,
+   "nature": "resistance",
+   "text": "In February 1723 more than a thousand growers gathered to march on Havana. At dawn on the 21st cavalry charged them near Santiago. Twelve prisoners were hanged that morning and their bodies left all day on the trees at Jesús del Monte.",
+   "recalled_part": "Pezuela wrote for the Spanish side and called the hangings healthy. There had been earlier risings in 1717 and 1720. Other historians see farmers defending a fair price.",
+   "source_ids": [
+    "pezuela2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "los sediciosos pasaban ya de mil, distri- buidos desde el puente de Calabazal hasta Santiago, con miras de marchar sobre la plaza. Resuelto Guazo á ano- nadar la_ sedición de un solo golpe , no permitió esta ^ vez que la aplacaran con pláticas ni condiciones. Dis- puso que á las nueve de la noche del 20 de febrero de ' 1723, el capitán de caballos D. Ignacio Barrutia con su fuerza montada y dos compañías de infantería, marchara sobre Santiago silenciosamente y por veredas desusadas, debiendo caer al aclarar sobre los sublevados. Barrutia cumplió sus instrucciones con vigor y diligencia. Al amanecer del 21 , así que descubrió junto á Santiago á la chusma que , sin ordenamiento ni concierto , se disponía á marchar para la Habana , se adelantó con algunos gi- netes á intimar á los sediciosos que en el acto y sin con- dición regresaran á sus casas, entregando sus arcabuces y escopetas. Contestáronle con una descarga á quema ropa que solo le mató un caballo é hirió á un hom- bre; y en el acto salieron de una emboscada los demás ginetes á caer espada en mano sobre el paisanaje mu- cho antes de que llegaran los infantes. La precipitación S32 HIStORÍA con que se dispersaron huyendo en todas direcciones los vegueros, no permitió que resultaran de la carga mas que un muerto , algunos heridos y doce prisioneros ^^ A estos los declaró al instante Guazo incursos en las penas señaladas en sus bandos contra los que opusieran resistencia á las armas de S. M. Fueron ahorcados en presencia de Barrutia en la misma mañana del 21 ; y no contribuyó poco el espectáculo de sus cuerpos pendien- tes todo un dia de los árboles de Jesús del Monte, á que renacieran para siempre la obediencia y la sumisión en- tre los campesinos. Ejemplar sensible , pero saludable, que preservó de una vez á la isla entera de un género de co"
+  },
+  {
+   "parties": [
+    "Tobacco growers of Simacota and La Robada, in the Socorro district",
+    "Crown of Spain in New Granada"
+   ],
+   "from": 1780,
+   "to": 1781,
+   "nature": "resistance",
+   "text": "The Crown banned tobacco planting here outright. Orders were to pull up the crop and burn the seed, though growers said they had taken it up on official orders.",
+   "recalled_part": "Anger over it fed the Comunero rising of 1781; ending the monopoly was among its terms.",
+   "source_ids": [
+    "comuneros"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en que se prohibe absolutamente la siembra de Tabacos en los territorios de Simacota y la Ro- bada, y se manda arrancar los que estuviesen sembrados y quemar y consumir las semillas, no obstante á que, comoma- nifestaron los interesados^ se habían aplicado á su cclti vo POR ORDEN SUPERIOR, fui tan inexorable en el cumplimien to de aquélla^ que la preferí uo solamente al odio y á la per- secución que indispensa"
+  },
+  {
+   "parties": [
+    "Virginia planters",
+    "Glasgow merchants"
+   ],
+   "from": 1740,
+   "to": 1784,
+   "nature": "trade",
+   "text": "Glasgow firms kept agents in Virginia, and the planters fell deep into debt to them. Sheffield repeats a claim that this debt was 'no small motive' for the Revolution.",
+   "recalled_part": "The dates are approximate.",
+   "source_ids": [
+    "sheff"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Glaſgow had, in a great 15 meaſure, commanded the tobacco trade; her merchants bad their factors in Virginia; the planters were deeply in debt to the merchants of Glaſgow; and if the latter \\ | had not fortunately had a large ſtock in hand when the war broke out, (the value of which roſe extremely) they muſt have been ruined. | It has been aid, that the great debt of the planters to in was no {mall motive towards the quarrel, . The value of tobacco, at 2d; 234. and 23. per pound, exported from North America! in the year 1770, amounted to 906, 637I. 188. d. The quantity im- ported into Great Britain, and, from thence exported to all parts, diſtinguiſhing the ſeveral countries, and, the quantity ſent to each place, may be fou in the tabl"
+  },
+  {
+   "parties": [
+    "Enslaved field workers",
+    "Overseers in Maryland and Virginia"
+   ],
+   "from": 1785,
+   "to": 1805,
+   "nature": "forced_labour",
+   "text": "Charles Ball, who had worked the crop in Maryland, wrote that 'great cruelties' were done in the tobacco fields, more often by overseers than owners. From planting until the leaf was housed there was no rest.",
+   "recalled_part": "The dates, and his own field work there, are approximate, from what is known of Ball's life.",
+   "source_ids": [
+    "ball"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the tobacco fields of Maryland and Virginia, great cruelties are prac- tised— not so frequently by the owners, as by the overseers of the slaves ; but yet, the tasks are not so excessive as in the cotton region, nor is the press of labour so incessant throughout the year. It is true, that from the period wlien the tobacco plants are set in the field, there is no resting time until it is housed ; bu"
+  },
+  {
+   "parties": [
+    "Virginia planters",
+    "Dutch merchants"
+   ],
+   "from": 1643,
+   "to": 1660,
+   "nature": "trade",
+   "text": "The Dutch captain De Vries found four Dutch ships among thirty English ones loading tobacco in 1643. In 1648 two London merchants said the Dutch had fitted out twenty-five.",
+   "source_ids": [
+    "beer_or"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in 1648, when there was in effect a general embargo, two London merchants petitioned Parliament that their ves- sels be permitted to sail to Virginia, pointing out that the embargo was very detrimental to England, as the Dutch had fitted out twenty-five ships with merchandise for the colony.^ As a result of all these factors, the economic ties binding England and the colonies became gradually of less and less importance, until finally, toward the end of the war, the Dutch controlled to some extent the most impor- tant branches of the English colonial trade. In 1643, the Dutch trader, De Vries, found in Virginia thirty English ships ready to take in cargoes of tobacco, and only \"four Holland ships, which make a great trade here every year.\" ^ Some impediments were, however, still placed on foreign shipping,^ but at this time these were removed. In this year Virginia passed"
+  },
+  {
+   "parties": [
+    "Farmers-general of France",
+    "British tobacco merchants"
+   ],
+   "from": 1744,
+   "to": 1763,
+   "nature": "trade",
+   "text": "Through two wars the two enemies issued passes so that ships could go on carrying tobacco from England to France.",
+   "source_ids": [
+    "gray"
+   ],
+   "verification": "read_in_source",
+   "evidence": "So important was the trade that during the War of the Austrian Succession and again during the Seven Years’ War the belligerents agreed to issue special passes to British or neutral vessels exempting from capture ships engaged in transporting tobacco from England to France, a curious instance of a continuance of trade relations between two warring countries. The arrangement probably helped to prevent the colonial industr"
+  }
+ ],
+ "mother_country": [
+  {
+   "from": 1658,
+   "to": 1660,
+   "text": "Virginia taxed tobacco at ten shillings instead of two if it went anywhere but England and its lands in Europe. Leaf earned by bringing in enslaved people was exempt.",
+   "recalled_part": "Tariff law thus paid planters to buy captives from Dutch and other ships.",
+   "source_ids": [
+    "beer_or"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1658 and 1660, Virginia imposed a heavy surtax, ten shillings instead of two shillings, on tobacco shipped to any place but England and its dominions in Europe.* ^ While there existed a general tendency to restrict the colonial export trade to the metropolis, no regulation of this nature was formulated by the interregnum government. Tobacco was shipped directly from the colonies in English bottoms to continental Europe^ and elsewhere, and New ' \"'Tis true, the people of themselves, some of them at least, have (this year) endeavoured their own relief by secret trade with the Dutch (conveying their tobacco with the Dutch plantation).\" ' Hazard, Collections I, pp. 599-602 ; Thurloe V, p. 80. See on this trade, Records of New Amsterdam I, p. 302 et passim. ' Hening I, p. 469. * Ibid, act 74, 1658; ibid. pp. 535, 536, acts 9 and 10, 1660. Tobacco exported in vessels belonging wholly to Virginians was exempted from this tax. In addition, tobacco acquired through the importation of slaves was exempted. Ibid. p. 540. * Cf. Va. Mag. IV, p. 40; Cal. Dom. 1656-165 7, p. 339; ibid. 1659-"
+  },
+  {
+   "from": 1764,
+   "to": 1791,
+   "text": "In New Spain the whole net profit of the tobacco monopoly was sent to Spain. Officials wrote in 1791 that 104,500 pesos of it went as leaf from Havana and Louisiana and the rest as coin and silver bars.",
+   "source_ids": [
+    "fonseca2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ilípdp que el producto líquido de esta renta se; remite íntegrp á Espapa, en virtud de las rieales órdenes que van citadas; con solo la diferencia de que los ciento. cuaír o mil quinientos pesos deben, ijr en tabacos de la Haban?L y la J.AUSiana, y lo restante en moneda, y barras jie_ piala. — México, 2S de. Diciembre -de -1791. — Car"
+  },
+  {
+   "from": 1767,
+   "to": 1804,
+   "text": "Mexico paid for Cuba's crop. The king set aside 400,000 pesos from the Mexican treasury for the Havana tobacco office, later raised to 500,000.",
+   "recalled_part": "The scan prints '4009' and '5009' for 400 and 500 with a sign for thousands.",
+   "source_ids": [
+    "sagra"
+   ],
+   "verification": "read_in_source",
+   "evidence": "prohibiendo la estraccion de tabaco para los países es- trangeros y consignando 4009 ps. sobre las cajas de Méjico. En los años de 1783 y 1793 sé dio á la Factoría diversas formas, se aumentó el situado k 5009 ps. se prohibió la fabricación k los"
+  },
+  {
+   "from": 1614,
+   "to": 1701,
+   "text": "From 1614 Cuba had orders to send its spare tobacco to Seville. In 1701 a royal accountant in Havana still had that duty.",
+   "recalled_part": "Seville was meant to make and sell the tobacco and Cuba to grow it. That reading is Laura Náter's, seen in a search result, not read.",
+   "source_ids": [
+    "sagra"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En 1614 se dio orden para remitir á Sevilla el sobrante de esta Isla, * y consta que en 1701 corria con este encargo el Contador de cuentas D. Ma* n"
+  },
+  {
+   "from": 1674,
+   "to": 1791,
+   "text": "France sold the sole right to buy tobacco to a company of tax-farmers. Jefferson told the French minister that this kept American traders away and sent French coin to England.",
+   "recalled_part": "The dates of the French monopoly are general knowledge.",
+   "source_ids": [
+    "jeff1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The monopoly of the purchase of tobacco in France, discourages both the French and American merchant from bringing it here, and from taking in exchange the manufactures and productions of France. It is contrary to the spirit of tr"
+  },
+  {
+   "from": 1779,
+   "to": 1779,
+   "text": "The town councils of Venezuela could have paid a yearly sum and kept tobacco free. They refused it as a tribute that put Spaniards on a level with Indians, and got the monopoly instead.",
+   "source_ids": [
+    "depons2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "for this annual sum might even have demanded the entire immunity of tobacco. This advantage was ^ot perceived. The common council of Caraccas, and after them, all those of the different provinces, beheld this imposition under the hideous aspect of a tribute, which assimilated Spani- ards tp Indians, or pf a poll-tax that confounded all Digitized by Google \\^ 141 in the class of plebeians. Of two sides, they chose the worst. They sacrificed every thing to vanity^ nothing to interest; all to anger, nothing to reason. They haughtily preferred the exclusive sale of tobac- co to a contribution which they viewed as the Mseal of slavery and dishonour. The intendant judged of the resolutions of the other common councils by that which the common council of Caraccas took and sent to him on the 26(h of April, 1779, and he judged well. Without uselessly wasting his time in waiting for them, he the very next morning adopted decisive measures for estab- lishing"
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "tobacco",
+   "from_place": "chesapeake",
+   "to_place": "england",
+   "from": 1761,
+   "to": 1761,
+   "value": 47065787,
+   "unit": "lb",
+   "text": "English customs entries, all British colonies; nearly all from Virginia and Maryland.",
+   "normalized": {
+    "value": 21349,
+    "unit": "tonnes per year",
+    "formula": "47,065,787 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "47,065,787 36,788,944 24,048,380 23,525,326"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "chesapeake",
+   "to_place": "scotland",
+   "from": 1761,
+   "to": 1761,
+   "value": 24048380,
+   "unit": "lb",
+   "text": "Scottish customs entries, almost all through Glasgow.",
+   "normalized": {
+    "value": 10908,
+    "unit": "tonnes per year",
+    "formula": "24,048,380 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "47,065,787 36,788,944 24,048,380 23,525,326"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "england",
+   "to_place": "europe",
+   "from": 1761,
+   "to": 1761,
+   "value": 36788944,
+   "unit": "lb",
+   "text": "Re-exports from England. Do not add to the imports: this is the same leaf moving on.",
+   "normalized": {
+    "value": 16687,
+    "unit": "tonnes per year",
+    "formula": "36,788,944 lb x 0.45359237 / 1000"
+   },
+   "reexport": true,
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "47,065,787 36,788,944 24,048,380 23,525,326"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "scotland",
+   "to_place": "europe",
+   "from": 1761,
+   "to": 1761,
+   "value": 23525326,
+   "unit": "lb",
+   "text": "Re-exports from Scotland. Do not add to the imports: this is the same leaf moving on.",
+   "normalized": {
+    "value": 10671,
+    "unit": "tonnes per year",
+    "formula": "23,525,326 lb x 0.45359237 / 1000"
+   },
+   "reexport": true,
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "47,065,787 36,788,944 24,048,380 23,525,326"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "chesapeake",
+   "to_place": "england",
+   "from": 1771,
+   "to": 1771,
+   "value": 58079183,
+   "unit": "lb",
+   "text": "English customs entries, all British colonies; nearly all from Virginia and Maryland.",
+   "normalized": {
+    "value": 26344,
+    "unit": "tonnes per year",
+    "formula": "58,079,183 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "58,079,183 41,439,386 49,312,146 48,488,681"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "chesapeake",
+   "to_place": "scotland",
+   "from": 1771,
+   "to": 1771,
+   "value": 49312146,
+   "unit": "lb",
+   "text": "Scottish customs entries, almost all through Glasgow.",
+   "normalized": {
+    "value": 22368,
+    "unit": "tonnes per year",
+    "formula": "49,312,146 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "58,079,183 41,439,386 49,312,146 48,488,681"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "england",
+   "to_place": "europe",
+   "from": 1771,
+   "to": 1771,
+   "value": 41439386,
+   "unit": "lb",
+   "text": "Re-exports from England. Do not add to the imports: this is the same leaf moving on.",
+   "normalized": {
+    "value": 18797,
+    "unit": "tonnes per year",
+    "formula": "41,439,386 lb x 0.45359237 / 1000"
+   },
+   "reexport": true,
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "58,079,183 41,439,386 49,312,146 48,488,681"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "scotland",
+   "to_place": "europe",
+   "from": 1771,
+   "to": 1771,
+   "value": 48488681,
+   "unit": "lb",
+   "text": "Re-exports from Scotland. Do not add to the imports: this is the same leaf moving on.",
+   "normalized": {
+    "value": 21994,
+    "unit": "tonnes per year",
+    "formula": "48,488,681 lb x 0.45359237 / 1000"
+   },
+   "reexport": true,
+   "source_ids": [
+    "pitkin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "58,079,183 41,439,386 49,312,146 48,488,681"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "england",
+   "to_place": "france",
+   "from": 1750,
+   "to": 1760,
+   "value": 20000,
+   "unit": "hogsheads a year",
+   "text": "What the French state buyers took from English merchants shortly after 1750. Re-export of Chesapeake leaf; part of the England to Europe total.",
+   "normalized": {
+    "value": 9072,
+    "unit": "tonnes per year",
+    "formula": "20,000 hogsheads x 1,000 lb (assumed) x 0.45359237 / 1000"
+   },
+   "reexport": true,
+   "source_ids": [
+    "gray"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Shortly after the middle of the eighteenth century the French monopoly was purchasing 20,000 hogsheads a year from English merchants. So important was the trade that du"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "scotland",
+   "to_place": "netherlands",
+   "from": 1765,
+   "to": 1767,
+   "low": 8000,
+   "high": 10000,
+   "unit": "hogsheads a year",
+   "text": "From Glasgow. English west-coast ports sent about as many again, and London about 5,000. Four-fifths went to Rotterdam. Dates approximate: the report also cites 1764.",
+   "normalized": {
+    "low": 3629,
+    "high": 4536,
+    "unit": "tonnes per year",
+    "formula": "hogsheads x 1,000 lb (assumed) x 0.45359237 / 1000"
+   },
+   "reexport": true,
+   "source_ids": [
+    "macp"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Holland received annually from 8,000 to 10,000 hogdieads of tobacco from Glaigow, about as many from Whitehaven, Liverpool, and Brif- tol, and it was iuppofed, about 5,000 from London. Four fifths of the whole tobacco went to Roterdam, and the reft to Amfterdam. From Cowes there cam"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "bahia",
+   "to_place": "portugal",
+   "from": 1711,
+   "to": 1711,
+   "value": 25000,
+   "unit": "rolls a year",
+   "text": "An ordinary year. Eight arrobas to a roll.",
+   "normalized": {
+    "value": 2938,
+    "unit": "tonnes per year",
+    "formula": "25,000 rolls x 8 arrobas x 14.688 kg / 1000"
+   },
+   "derived": true,
+   "formula": "vinte e cinco mil",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Dão ordinariamente cada anno da Bahia vinte e cinco mil rolos de tabaco : e a"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "bahia",
+   "to_place": "bight_of_benin",
+   "from": 1711,
+   "to": 1711,
+   "value": 13000,
+   "unit": "arrobas a year",
+   "text": "The legal allowance for the Mina Coast, in small rolls. What really went was probably more (our inference). The Mina Coast is taken here as the Bight of Benin.",
+   "normalized": {
+    "value": 191,
+    "unit": "tonnes per year",
+    "formula": "13,000 arrobas x 14.688 kg / 1000"
+   },
+   "derived": true,
+   "formula": "treze mil",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Deste tabaco se permitte a extração de treze mil arrobas para a navegação da costa de Mina , que se arrumão em cinco mil rolos pequenos de Ires arrobas ; os quacs também pagão setenta réis por cada rolo para o sobredito contracto da camara , c imporlã mil cruzados. Destas Ires mil ar"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "pernambuco",
+   "to_place": "portugal",
+   "from": 1711,
+   "to": 1711,
+   "value": 2500,
+   "unit": "rolls a year",
+   "text": "From the Alagoas, then part of Pernambuco. Dearer than Bahian leaf because it was better.",
+   "normalized": {
+    "value": 294,
+    "unit": "tonnes per year",
+    "formula": "2,500 rolls x 8 arrobas (Antonil's Bahian weight) x 14.688 kg / 1000"
+   },
+   "derived": true,
+   "formula": "dous mil e quinhentos",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Dão ordinariamente cada anno das Alagoas de Pernambuco dous mil e quinhentos rolos: e a 16^)620 rs. por ser melhor o tabaco 41 :55o$>ooo Imp"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "bahia",
+   "to_place": "portugal",
+   "from": 1798,
+   "to": 1798,
+   "value": 380053,
+   "unit": "arrobas",
+   "text": "One year, worth 668,863 milréis, a quarter of Bahia's exports to Portugal (2,688,354).",
+   "normalized": {
+    "value": 5582,
+    "unit": "tonnes per year",
+    "formula": "380,053 arrobas x 14.688 kg / 1000"
+   },
+   "source_ids": [
+    "vilhena1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tabaco, Fardos 326, Rollos 23.448 Arrobas 380.053 668:863*750 Taboados de diverças qualidades 1:838*000 Varas para parreiras 39*000 Rs. 2.6S8:354>OC.n Importação que"
+  },
+  {
+   "commodity": "captive Africans",
+   "from_place": "bight_of_benin",
+   "to_place": "bahia",
+   "from": 1798,
+   "to": 1798,
+   "value": 4903,
+   "unit": "people",
+   "text": "Captives brought from the Mina Coast in one year, valued at 490,300 milréis. Do not add to SlaveVoyages figures.",
+   "recalled_part": "Tobacco was the main good that bought them. The Mina Coast is taken here as the Bight of Benin.",
+   "source_ids": [
+    "vilhena1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Costa da Mina Quantidades Importância Escravos 4.903 490:300* 00 Fannos da Costa 4:800*000 Azei"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "cuba",
+   "to_place": "spain",
+   "from": 1761,
+   "to": 1812,
+   "value": 3986522,
+   "unit": "arrobas in 52 years",
+   "text": "Crown shipments, leaf and snuff, about 76,664 arrobas a year. Humboldt gives 128,000 a year in good years. The scan misprints 1812 as 1612.",
+   "normalized": {
+    "value": 882,
+    "unit": "tonnes per year",
+    "formula": "3,986,522 / 52 years x 11.502 kg / 1000"
+   },
+   "source_ids": [
+    "sagra"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1.^ Tabaco en tama y polvo remitido por la Factoría á las administra* cienes de Earopa* d^sde el año de 1761 hasta fin de 1612; consignación que ha entrado anualmente en su tesorería; principal y costos de su elaboración; valor que se supone habrá producido su venta en Europa, graduando á 40 rs. vn* Ubra, y utilidad liquida que habrá producido á la Real Hacienda. Costos de fabrica' Productot de la Utilidad líquida á Arrohaa remitidas^ eionr vento, la Real Hacienda* Consignación. X^ ' J •^\" 3.986.522 $ 22.713.045 $ 199.612.720 $ 176,899"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "cuba",
+   "to_place": "spanish_america",
+   "from": 1761,
+   "to": 1812,
+   "value": 637255,
+   "unit": "arrobas of leaf in 52 years",
+   "text": "To royal shops elsewhere in America. About 103,000 arrobas of snuff went too, a figure the scan damages.",
+   "normalized": {
+    "value": 141,
+    "unit": "tonnes per year",
+    "formula": "637,255 / 52 years x 11.502 kg / 1000"
+   },
+   "source_ids": [
+    "sagra"
+   ],
+   "verification": "read_in_source",
+   "evidence": "rama como en polvo á las direcciones y ad- ministraciones de América en los mismos anos. En rama* En polvo. Reintegro ¿ hiena cuenta. <^>< 1 '^' - \" P. m 637.255 arrobas* 103.&53 arrobas. 3.299t423 pesos."
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "louisiana_illinois",
+   "to_place": "new_spain",
+   "from": 1778,
+   "to": 1788,
+   "value": 5664915,
+   "unit": "lb in eleven years",
+   "text": "From New Orleans to the Mexican monopoly. Only about 3.1 million pounds had been used by 1788. In words.",
+   "normalized": {
+    "value": 237,
+    "unit": "tonnes per year",
+    "formula": "5,664,915 / 11 years x 0.46009 kg / 1000"
+   },
+   "derived": true,
+   "formula": "cinco millones seiscientos sesenta y cuatro mil novecientas quince",
+   "source_ids": [
+    "fonseca2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "los remitidos de la Nueva Otleans desde el año de 1778 en que se recibió la primera remesa hasta el de 8S inclusive, ascendieron A cinco millones seiscientos si?- senta y cuatro mil novecientas quince libras diez onzas, y el con- sumo de ellos en el referido tiempo á tres millones"
+  }
+ ],
+ "events": [
+  {
+   "year": 1612,
+   "title": "Rolfe tries a crop",
+   "text": "Ralph Hamor credits John Rolfe with the first trial of tobacco by the English in Virginia.",
+   "recalled_part": "The seed probably came from Trinidad or the Orinoco. The scan prints the year as 161a.",
+   "source_ids": [
+    "hamor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "which firft tooke the pains to to make triall thereof, his name Mr Iohn Rolfe, Anno Domini 161a, partly for the loue he hath a long ti"
+  },
+  {
+   "year": 1682,
+   "title": "Virginians cut down their own crop",
+   "text": "Planters in Gloucester County resolved that no tobacco should be planted that year. They cut up their own plants, then went from farm to farm destroying others', by force if refused. Troops took twenty-two of them.",
+   "recalled_part": "The aim was to raise a ruinous price. The rising was in May 1682 and spread to New Kent.",
+   "source_ids": [
+    "csp1682"
+   ],
+   "verification": "read_in_source",
+   "evidence": "They have entered into a resolution to force a law of their own wills that no tobacco should be planted this year. To effect this the more readily they began operations on the Ist of this month by cutting up their own plants, and thence proceeded from plantation to plantation, telling the planters that if they were unwilling to have their plants cut up they would create willingness in them by force. In an hour's time they destroy as many plants as would have employed twenty men for a whole summer to bring to perfection. These outrages were in progress near three days before the Lieutenant-Governor had any intelligence thereof. The Council, which was sitting in General Court at Jamestown, at once issued proclamations to restrain such proceedings, and, to make them the more effectual, sent Colonel Kemp, of the Gloucester Militia, a Councillor and a worthy gentleman, with orders to march with such a force of horse and foot as might be necessary to suppress the mutineers. The 5th instant he marched with a party of horse, came upon a party of two and twenty of the mutineers, surrounded them with his troops, and took every one of them in the very act of destroying plants. Two of the principals, in- corrigible rogues, are committed, the rest submitting and giving assurance of good behaviour, were"
+  },
+  {
+   "year": 1723,
+   "title": "Tobacco growers hanged at Havana",
+   "text": "Twelve tobacco farmers, taken when cavalry charged their gathering, were condemned on the spot by the governor and hanged on the morning of 21 February.",
+   "source_ids": [
+    "pezuela2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "algunos heridos y doce prisioneros ^^ A estos los declaró al instante Guazo incursos en las penas señaladas en sus bandos contra los que opusieran resistencia á las armas de S. M. Fueron ahorcados en presencia de Barrutia en la misma mañana del 21 ; y no contribuyó poco el espectáculo de sus cuerpos pendien- tes todo un dia de los árboles de Jesús del Mo"
+  },
+  {
+   "year": 1764,
+   "title": "New Spain bans free planting",
+   "text": "A royal instruction of 30 July 1764 set up the monopoly. Planting was forbidden outside the districts of Córdoba, Orizaba and Teutitlán.",
+   "recalled_part": "The third place is printed 'Teuxitlan' in the scan.",
+   "source_ids": [
+    "fonseca2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fué una la prohibición general de la siembra de esta planta en todas las jurisdicciones y parajes donde se cose- chaba a escepcion de las de Córdoba Orizava y Teuxitlan, que vi- nieron espresampnte señaladas en la real instrucción de 30 de Ju- lio de 1764, como suficientes á cubrir"
+  },
+  {
+   "year": 1775,
+   "title": "The last colonial crop",
+   "text": "Britain took in 102 million pounds as war began. By 1783 the figure was 18 million.",
+   "recalled_part": "The 1783 figure is in the observations.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1775 102 56 46 74 44 30"
+  },
+  {
+   "year": 1785,
+   "title": "One American supplies the French monopoly",
+   "text": "Robert Morris contracted to supply the French monopoly with 60,000 hogsheads. Jefferson worked against the monopoly behind the deal: merchants, he argued, will not bring goods to a market where only one person may buy.",
+   "recalled_part": "The contract ran for three years.",
+   "source_ids": [
+    "jeff2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ar. Before the receipt of your letter, Morris's contract for sixty thousand hogsheads of tobacco was concluded with the Farmers General. I have been for some time occupied in endeavoring to destroy the root of the evils, which the tobacco trade encounters in this country, by making the ministers sensible, that merchants will not bring a commodity to a market, where but one person is allowed to buy it; and that so long as that single purchaser is obliged t"
+  },
+  {
+   "year": 1789,
+   "title": "Mexico stops buying Louisiana leaf",
+   "text": "On 27 October the viceroy halted shipments from New Orleans. Stocks had piled up unsold.",
+   "recalled_part": "It ruined many planters around Natchez.",
+   "source_ids": [
+    "fonseca2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Este informe produjo la orden del Exmo. Sr. virey actual, do 27 de Octubre de 1789, en que participa á la dirección general, que hecho cargo de los graves fundamentos que repetidas veces habia representado sobre los })erjuicios que los tabacos de la Lusiana cau- san á la renta de este reino, habia dispuesto cesasen desde luego las remesas hasta la soberana"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "tortured into barrenness by the double curse of slavery and tobacco",
+   "author": "Charles Ball",
+   "work": "Slavery in the United States",
+   "year": 1837,
+   "context": "Ball, enslaved in Maryland from birth, describes the ruined tobacco lands of Virginia and Maryland about 1805.",
+   "source_ids": [
+    "ball"
+   ],
+   "verification": "read_in_source",
+   "evidence": "tortured into barrenness by the double curse of slavery and tobacco, stands — a"
+  },
+  {
+   "text": "The Vppówoc is of so precious estimation amongest then, that they thinke their gods are maruelously delighted therwith",
+   "author": "Thomas Harriot",
+   "work": "A Briefe and True Report of the New Found Land of Virginia",
+   "year": 1588,
+   "context": "On the Algonquian people of coastal Carolina. Their word for tobacco is uppówoc. 'Then' is the old printing for 'them'.",
+   "source_ids": [
+    "harriot"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Vppówoc is of so precious estimation amongest then, that they thinke their gods are maruelously delighted therwith: Wheru"
+  },
+  {
+   "text": "A custome lothsome to the eye, hatefull to the Nose, harmefull to the braine, dangerous to the Lungs",
+   "author": "King James I",
+   "work": "A Counterblaste to Tobacco",
+   "year": 1604,
+   "context": "Written three years before Jamestown. The colony was soon living on the thing he hated.",
+   "source_ids": [
+    "james"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A custome lothsome to the eye, hatefull to the Nose, harmefull to the braine, dangerous to the Lungs, and"
+  },
+  {
+   "text": "the planters were a species of property, annexed to certain mercantile houses in London",
+   "author": "Thomas Jefferson",
+   "work": "Answers to questions from M. de Meusnier for the Encyclopédie Méthodique",
+   "year": 1786,
+   "context": "Jefferson, himself in debt to such houses, on planters' inherited debts. The people who really were property are not mentioned in the line.",
+   "source_ids": [
+    "jeff1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the planters were a species of property, annexed to certain mercantile houses in London. 5. The mem"
+  },
+  {
+   "text": "não faltou quem lhe désse lugar até dentro de humas imagens occas de santos",
+   "author": "André João Antonil",
+   "work": "Cultura e opulencia do Brasil",
+   "year": 1711,
+   "context": "One of many ways of smuggling tobacco from Brazil. Others were cannon barrels, sugar chests and false-bottomed trunks.",
+   "translation": "there were even those who found room for it inside hollow images of saints",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "não faltou quem lhe désse lugar até dentro de humas imagens occas de santos ; assim c"
+  },
+  {
+   "text": "if they had Brazile tobacco, which they have not, would entirely cut off our trade",
+   "author": "Anthony Henday",
+   "work": "Journal, 1754-55",
+   "year": 1755,
+   "context": "A Hudson's Bay Company man on his French rivals. Leaf grown by enslaved people in Bahia decided the fur trade of the northern plains.",
+   "source_ids": [
+    "henday"
+   ],
+   "verification": "read_in_source",
+   "evidence": "if they had Brazile tobacco,1 which they have not, <\" ~ would entirely cut off: our trade."
+  }
+ ],
+ "sources": [
+  {
+   "id": "hs_z",
+   "citation": "U.S. Bureau of the Census, Historical Statistics of the United States, Colonial Times to 1970 (Washington, 1975), chapter Z: tobacco trade Z 441-472 (Jacob M. Price, Lawrence Harper and others), tobacco prices Z 578-584 (Earle, Menard), population Z 13-14",
+   "type": "dataset",
+   "ref": "local:hist_stats_chapter_Z"
+  },
+  {
+   "id": "macp",
+   "citation": "David Macpherson, Annals of Commerce, vol. 3 (London, 1805), with tobacco imports, re-exports and duties of England and Scotland, 1761-1775, from customs-house returns, printed under 1775",
+   "type": "primary",
+   "ref": "ia:annalsofcommerce03macp",
+   "url": "https://archive.org/details/annalsofcommerce03macp"
+  },
+  {
+   "id": "pitkin",
+   "citation": "Timothy Pitkin, A Statistical View of the Commerce of the United States of America (Hartford, 1816)",
+   "type": "primary",
+   "ref": "ia:statisticalviewo00pitk",
+   "url": "https://archive.org/details/statisticalviewo00pitk"
+  },
+  {
+   "id": "sheff",
+   "citation": "John, Lord Sheffield, Observations on the Commerce of the American States (London, 1784)",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784",
+   "url": "https://archive.org/details/bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784"
+  },
+  {
+   "id": "gray",
+   "citation": "Lewis C. Gray, History of Agriculture in the Southern United States to 1860, vol. 1 (1933)",
+   "type": "secondary",
+   "ref": "ia:historyagricult1gray",
+   "url": "https://archive.org/details/historyagricult1gray"
+  },
+  {
+   "id": "beer_old",
+   "citation": "George Louis Beer, The Old Colonial System, 1660-1754, part 1 (New York, 1912)",
+   "type": "secondary",
+   "ref": "ia:oldcolonialsyste01beer",
+   "url": "https://archive.org/details/oldcolonialsyste01beer"
+  },
+  {
+   "id": "beer_or",
+   "citation": "George Louis Beer, The Origins of the British Colonial System, 1578-1660 (New York, 1908)",
+   "type": "secondary",
+   "ref": "ia:cu31924020330076",
+   "url": "https://archive.org/details/cu31924020330076"
+  },
+  {
+   "id": "antonil",
+   "citation": "André João Antonil, Cultura e opulencia do Brasil (Lisbon, 1711; edition of 1837), part 2, on tobacco",
+   "type": "primary",
+   "ref": "ia:b29329358",
+   "url": "https://archive.org/details/b29329358"
+  },
+  {
+   "id": "vilhena1",
+   "citation": "Luís dos Santos Vilhena, Recopilação de noticias soteropolitanas e brasilicas, vol. 1 (written about 1798-1802; Bahia, 1921)",
+   "type": "primary",
+   "ref": "ia:recopilaodenotic01vilh",
+   "url": "https://archive.org/details/recopilaodenotic01vilh"
+  },
+  {
+   "id": "raynal5",
+   "citation": "Abbé Raynal, A Philosophical and Political History of the Settlements and Trade of the Europeans in the East and West Indies, vol. 5 (English translation, 1783)",
+   "type": "primary",
+   "ref": "ia:b2877100x_0005",
+   "url": "https://archive.org/details/b2877100x_0005"
+  },
+  {
+   "id": "donnan",
+   "citation": "Elizabeth Donnan, ed., Documents Illustrative of the History of the Slave Trade to America: Richard Brew to the merchants of Liverpool, Castle Brew, 1 October 1771",
+   "type": "primary",
+   "ref": "ia:DocumentsIllustrativeOfTheSlaveTradeDonnanVols14COMPLETE",
+   "url": "https://archive.org/details/DocumentsIllustrativeOfTheSlaveTradeDonnanVols14COMPLETE"
+  },
+  {
+   "id": "sagra",
+   "citation": "Ramón de la Sagra, Historia económico-política y estadística de la isla de Cuba (Havana, 1831)",
+   "type": "primary",
+   "ref": "ia:historiaeconomi00sagrgoog",
+   "url": "https://archive.org/details/historiaeconomi00sagrgoog"
+  },
+  {
+   "id": "humb_cuba",
+   "citation": "Alexander von Humboldt, The Island of Cuba, trans. J. S. Thrasher (New York, 1856)",
+   "type": "primary",
+   "ref": "ia:islandofcuba00humb",
+   "url": "https://archive.org/details/islandofcuba00humb"
+  },
+  {
+   "id": "humb_ns3",
+   "citation": "Alexander von Humboldt, Political Essay on the Kingdom of New Spain, vol. 3 (London, 1811)",
+   "type": "primary",
+   "ref": "ia:india.history.resource.15132",
+   "url": "https://archive.org/details/india.history.resource.15132"
+  },
+  {
+   "id": "pezuela2",
+   "citation": "Jacobo de la Pezuela, Historia de la isla de Cuba, vol. 2 (Madrid, 1868)",
+   "type": "secondary",
+   "ref": "ia:historiadelaisla00pezu",
+   "url": "https://archive.org/details/historiadelaisla00pezu"
+  },
+  {
+   "id": "fonseca2",
+   "citation": "Fabián de Fonseca and Carlos de Urrutia, Historia general de real hacienda, vol. 2 (compiled about 1791; Mexico, 1845), section on the tobacco revenue",
+   "type": "primary",
+   "ref": "ia:historiagenerald02fons",
+   "url": "https://archive.org/details/historiagenerald02fons"
+  },
+  {
+   "id": "depons2",
+   "citation": "F. Depons, Travels in South America, vol. 2 (London, 1807)",
+   "type": "primary",
+   "ref": "ia:travelsinsoutha00ponsgoog",
+   "url": "https://archive.org/details/travelsinsoutha00ponsgoog"
+  },
+  {
+   "id": "comuneros",
+   "citation": "Los Comuneros: documents on the rising of 1781 in New Granada, including the Capuchin Joaquín de Finestrad and the trial of José Antonio Galán (edition scanned by Google)",
+   "type": "primary",
+   "ref": "ia:loscomuneros01orjugoog",
+   "url": "https://archive.org/details/loscomuneros01orjugoog"
+  },
+  {
+   "id": "csp1682",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1681-1685",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1681-1685",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1681-1685"
+  },
+  {
+   "id": "harriot",
+   "citation": "Thomas Harriot, A Briefe and True Report of the New Found Land of Virginia (1588)",
+   "type": "primary",
+   "ref": "gut:4247",
+   "url": "https://www.gutenberg.org/ebooks/4247"
+  },
+  {
+   "id": "strachey",
+   "citation": "William Strachey, The Historie of Travaile into Virginia Britannia (written about 1612; London, 1849)",
+   "type": "primary",
+   "ref": "ia:10465826bsb",
+   "url": "https://archive.org/details/10465826bsb"
+  },
+  {
+   "id": "hamor",
+   "citation": "Ralph Hamor, A True Discourse of the Present Estate of Virginia (London, 1615; reprint of 1860)",
+   "type": "primary",
+   "ref": "ia:truediscourseofp00hamo",
+   "url": "https://archive.org/details/truediscourseofp00hamo"
+  },
+  {
+   "id": "james",
+   "citation": "James I, A Counterblaste to Tobacco (London, 1604)",
+   "type": "primary",
+   "ref": "gut:17008",
+   "url": "https://www.gutenberg.org/ebooks/17008"
+  },
+  {
+   "id": "ball",
+   "citation": "Charles Ball, Slavery in the United States: A Narrative of the Life and Adventures of Charles Ball, a Black Man (1837 edition)",
+   "type": "primary",
+   "ref": "ia:slaveryinuniteds00ball",
+   "url": "https://archive.org/details/slaveryinuniteds00ball"
+  },
+  {
+   "id": "jeff1",
+   "citation": "Memoir, Correspondence, and Miscellanies, from the Papers of Thomas Jefferson, vol. 1: to the Count de Vergennes, Paris, 15 August 1785",
+   "type": "primary",
+   "ref": "gut:16781",
+   "url": "https://www.gutenberg.org/ebooks/16781"
+  },
+  {
+   "id": "jeff2",
+   "citation": "Memoir, Correspondence, and Miscellanies, from the Papers of Thomas Jefferson, vol. 2: letters from Paris, 1786-1787",
+   "type": "primary",
+   "ref": "gut:16782",
+   "url": "https://www.gutenberg.org/ebooks/16782"
+  },
+  {
+   "id": "henday",
+   "citation": "York Factory to the Blackfeet Country: the journal of Anthony Hendry (Henday), 1754-55, printed 1907",
+   "type": "primary",
+   "ref": "ia:P000035",
+   "url": "https://archive.org/details/P000035"
+  },
+  {
+   "id": "hbrs26",
+   "citation": "Hudson's Bay Record Society vol. XXVI, Edmonton House journals, introduction",
+   "type": "secondary",
+   "ref": "ia:P000062",
+   "url": "https://archive.org/details/P000062"
+  },
+  {
+   "id": "nash",
+   "citation": "Robert C. Nash, 'The English and Scottish Tobacco Trades in the Seventeenth and Eighteenth Centuries: Legal and Illegal Trade', Economic History Review 35:3 (1982), 354-372. Citation seen; article not read",
+   "type": "secondary",
+   "url": "https://econpapers.repec.org/RePEc:bla:ehsrev:v:35:y:1982:i:3:p:354-372"
+  },
+  {
+   "id": "nater",
+   "citation": "Laura Náter, 'Cuba and Tobacco in the Spanish Empire in the Seventeenth and Eighteenth Centuries', Harvard Atlantic History Seminar working paper. Abstract seen in search results; paper not read",
+   "type": "secondary",
+   "url": "https://atlantic.fas.harvard.edu/Nater%20WP-99021"
+  }
+ ],
+ "disputes": [
+  "Virginia's peak. Jefferson says Virginia alone made 70,000 hogsheads in 1758 (Virginia dossier). At about 1,000 lb each that equals everything Britain booked from all colonies that year, 70 million lb. Burnaby's 50,000 to 60,000 hogsheads of 800 to 1,000 lb come to 40 to 60 million lb for Virginia. British books for 1759 show 50 million from all colonies, so only his low end fits. Hogshead weights, crop-year timing, colonial use and smuggling may explain part of it.",
+  "Exports or imports. For 1768-72 the American customs books (used in the Virginia, Maryland and North Carolina dossiers) show 462 million lb leaving for Britain. The British books show 420 million arriving. Do not mix the two in one line.",
+  "English imports in 1640. The Virginia dossier gives 1,257 thousand lb for 1640 under all of England. In the source table the 1637 to 1640 figures stand in the London column only, so the true total was higher.",
+  "English imports in 1773. Pitkin prints 65,928,957 lb, Macpherson 55,928,957. Price's series has 55,929 thousand, so Pitkin's 6 is a misprint.",
+  "Scottish imports in 1775. Pitkin and Macpherson print 55,927,542 lb. Lord Sheffield gives about 45.9 million and Price 46 million. The lower figure is likely right.",
+  "Cuba. The Cuba dossier gives 3,986,522 arrobas sent to Europe from 1761 to 1812, about 77,000 a year. Humboldt gives 128,000 a year for good years before 1794. Both can be true if later years were very poor.",
+  "Bahia to Africa. The Bahia dossier notes that its 25,000 rolls leave out Africa. Antonil gives 13,000 arrobas for the Mina Coast, in 5,000 rolls of three arrobas, which multiplies to 15,000.",
+  "What Mexico paid for Cuban leaf. Sagra says 400,000 and later 500,000 pesos a year were charged to the Mexican treasury. Fonseca and Urrutia record 100,000 a year out of the tobacco profit, under an order of 2 December 1767. The larger sum may have come from other Mexican funds.",
+  "St Eustatius in 1779. The Dutch Antilles dossier sets out two figures that cannot both hold: 12,000 hogsheads arriving, and 3.7 million lb leaving. We found nothing to settle it.",
+  "How much was smuggled into Britain. Nash (1982) compares the legal and illegal trades, but we have seen only the citation. We give no smuggling total. The 9 percent gap between American and British books for 1768-72 is an outer hint, not an answer."
+ ],
+ "gaps": [
+  "A yearly series for tobacco from Bahia to the Mina Coast. We have one legal allowance for about 1711 and nothing after. J. B. Nardi, O fumo brasileiro no período colonial (1996), and Pierre Verger's work print the figures; neither could be opened.",
+  "Spanish trade before 1717: Venezuelan, Dominican and Cuban leaf reaching Seville, and what English and Dutch smugglers took from Trinidad and the Orinoco. Marcy Norton's work and the Seville registers would fill this.",
+  "What Seville bought from Virginia and Brazil. Laura Náter's papers have it.",
+  "British re-exports by country. Sheffield says his appendix lists them for 1770, but we did not find the table in the scan. Jacob Price, France and the Chesapeake (1973), is the standard source.",
+  "British re-exports for 1697-1740 exist (series Z 453-456), but the scan scrambles them past safe use.",
+  "Maryland prices for 1711-1743: the scan has 31 prices for 33 years, so no year can be matched with confidence.",
+  "Early French island tobacco, about 1630 to 1700, in tonnes. The Saint-Domingue dossier describes it without figures.",
+  "Tobacco grown and used by Native nations themselves, and by colonists at home. No customs book counted it.",
+  "The voices of the women in the Mexican factories. Susan Deans-Smith, Bureaucrats, Planters, and Workers (1992), would help."
+ ],
+ "annual_series": {
+  "note": "Full yearly runs for charts. Read from the same scans as the observations, matched to years by position; the observations carry the quoted evidence for sample years.",
+  "england_imports_thousand_lb": {
+   "source_ids": [
+    "hs_z"
+   ],
+   "unit": "thousand lb",
+   "scope": "all origins to England, legal entries, Scotland excluded",
+   "note": "Series Z 441. The scan garbles 1773; Macpherson's 55,928,957 lb confirms it. Customs years to 1698 end at Michaelmas; 8,478 more came in from 29 September to 24 December 1698.",
+   "values": {
+    "1697": 35632,
+    "1698": 23052,
+    "1699": 31253,
+    "1700": 37840,
+    "1701": 32189,
+    "1702": 37209,
+    "1703": 20075,
+    "1704": 34864,
+    "1705": 15661,
+    "1706": 19780,
+    "1707": 28088,
+    "1708": 28975,
+    "1709": 34547,
+    "1710": 23498,
+    "1711": 28122,
+    "1712": 30523,
+    "1713": 21598,
+    "1714": 29264,
+    "1715": 17810,
+    "1716": 28316,
+    "1717": 29600,
+    "1718": 31840,
+    "1719": 33684,
+    "1720": 34526,
+    "1721": 37292,
+    "1722": 28543,
+    "1723": 29297,
+    "1724": 26634,
+    "1725": 21046,
+    "1726": 32311,
+    "1727": 43275,
+    "1728": 42588,
+    "1729": 39951,
+    "1730": 35080,
+    "1731": 41595,
+    "1732": 30891,
+    "1733": 40085,
+    "1734": 35563,
+    "1735": 40069,
+    "1736": 37904,
+    "1737": 50208,
+    "1738": 40120,
+    "1739": 46724,
+    "1740": 36002,
+    "1741": 59449,
+    "1742": 43467,
+    "1743": 56767,
+    "1744": 41434,
+    "1745": 41073,
+    "1746": 39990,
+    "1747": 51289,
+    "1748": 50695,
+    "1749": 44648,
+    "1750": 51339,
+    "1751": 45979,
+    "1752": 57250,
+    "1753": 62686,
+    "1754": 58867,
+    "1755": 49084,
+    "1756": 33291,
+    "1757": 42232,
+    "1758": 43969,
+    "1759": 34782,
+    "1760": 52347,
+    "1761": 47075,
+    "1762": 44111,
+    "1763": 65179,
+    "1764": 54433,
+    "1765": 48320,
+    "1766": 43318,
+    "1767": 39145,
+    "1768": 35555,
+    "1769": 33797,
+    "1770": 39188,
+    "1771": 58093,
+    "1772": 51501,
+    "1773": 55929,
+    "1774": 56057,
+    "1775": 55968
+   }
+  },
+  "britain_imports_and_reexports_lb": {
+   "source_ids": [
+    "pitkin",
+    "macp"
+   ],
+   "unit": "lb",
+   "columns": [
+    "England imports",
+    "England re-exports",
+    "Scotland imports",
+    "Scotland re-exports"
+   ],
+   "note": "1773 England imports corrected from Pitkin's misprint. 1775 left out because Scottish figures conflict.",
+   "values": {
+    "1761": [
+     47065787,
+     36788944,
+     24048380,
+     23525326
+    ],
+    "1762": [
+     44102491,
+     36445951,
+     27339433,
+     26694999
+    ],
+    "1763": [
+     65173752,
+     40940312,
+     31613170,
+     30613738
+    ],
+    "1764": [
+     54433318,
+     54058336,
+     26310219,
+     25902170
+    ],
+    "1765": [
+     48306593,
+     39121423,
+     33889565,
+     33379201
+    ],
+    "1766": [
+     43307453,
+     32986790,
+     32175223,
+     31723205
+    ],
+    "1767": [
+     39140639,
+     36400398,
+     29385343,
+     28871522
+    ],
+    "1768": [
+     35545708,
+     30864536,
+     33261427,
+     32488543
+    ],
+    "1769": [
+     33784208,
+     23793272,
+     35920685,
+     34714630
+    ],
+    "1770": [
+     39187037,
+     33238437,
+     39226354,
+     38498522
+    ],
+    "1771": [
+     58079183,
+     41439386,
+     49312146,
+     48488681
+    ],
+    "1772": [
+     51493522,
+     49784009,
+     43748415,
+     42806548
+    ],
+    "1773": [
+     55928957,
+     50349967,
+     44485194,
+     43595102
+    ],
+    "1774": [
+     56048393,
+     44829835,
+     40157589,
+     39533552
+    ]
+   }
+  },
+  "colonial_exports_thousand_lb": {
+   "source_ids": [
+    "hs_z"
+   ],
+   "unit": "thousand lb",
+   "columns": [
+    "all destinations",
+    "Great Britain"
+   ],
+   "note": "Series Z 460.",
+   "values": {
+    "1768": [
+     69683.1,
+     69519.1
+    ],
+    "1769": [
+     84207.3,
+     83945.2
+    ],
+    "1770": [
+     89744.3,
+     89321.4
+    ],
+    "1771": [
+     112921.2,
+     112508.6
+    ],
+    "1772": [
+     106979.4,
+     106574.0
+    ]
+   }
+  },
+  "new_spain_monopoly_net_pesos": {
+   "source_ids": [
+    "fonseca2"
+   ],
+   "unit": "pesos",
+   "note": "Reales dropped. A few digits damaged in the scan were restored by sales minus costs. These years add to 52,195,932. The printed total to 1790 is 52,437,074, which leaves about 241,000 for the start to 1766; the scan shows a damaged 239,097.",
+   "values": {
+    "1767": 417732,
+    "1768": 807381,
+    "1769": 980763,
+    "1770": 816093,
+    "1771": 886757,
+    "1772": 959588,
+    "1773": 1249388,
+    "1774": 1241538,
+    "1775": 1250957,
+    "1776": 1514790,
+    "1777": 1943194,
+    "1778": 2433151,
+    "1779": 2657180,
+    "1780": 2985216,
+    "1781": 2953862,
+    "1782": 3240929,
+    "1783": 3285918,
+    "1784": 3357844,
+    "1785": 3286528,
+    "1786": 3091643,
+    "1787": 2921065,
+    "1788": 2906240,
+    "1789": 3610210,
+    "1790": 3397965
+   }
+  }
+ }
+}

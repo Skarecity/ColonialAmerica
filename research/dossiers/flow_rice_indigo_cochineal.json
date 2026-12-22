@@ -1,0 +1,2993 @@
+{
+ "id": "flow_rice_indigo_cochineal",
+ "name": "Rice, indigo, cochineal and dyewoods",
+ "kind": "flow",
+ "summary": "Four American dyes and one grain fed Europe's cloth mills and kitchens. Rice was the bulky one. Enslaved Africans in Carolina and Georgia raised exports from almost nothing in 1698 to 84 million pounds, about 38,000 tonnes, in 1770. English law sent most of it through England, and four fifths went on to other countries. Indigo was light and dear, and suited wartime. Carolina planters made it with enslaved labour and a British bounty; in Guatemala, Native workers died making a better dye. Cochineal, a red insect dye, came from Native farmers in Oaxaca. Its registry shows 1.56 million pounds in 1774, then half that or less after 1783. Brazilwood was cut first by Tupi traders, later by enslaved gangs. Logwood was cut on Maya land by English intruders, and the Dutch took much of the profit. Ships moved with war and peace, so exports in one year seldom show that year's harvest.",
+ "unit_conversions": {
+  "lb (English)": "0.45359237 kg",
+  "cwt (English)": "112 lb, 50.802 kg",
+  "ton (English)": "2,240 lb, 1.01605 tonnes",
+  "libra (Castilian)": "0.46009 kg",
+  "arroba (Castilian)": "25 libras, 11.502 kg",
+  "quintal (Portuguese)": "128 arráteis, about 58.75 kg",
+  "rice barrel": "525 lb for 1755-1774; about 350 lb before 1720. Never convert early barrels at 525",
+  "basis": "Barrel weights are from Historical Statistics. The other weights are general knowledge, not checked in a source this session"
+ },
+ "observations": [
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1700,
+   "value": 394130,
+   "unit": "lb",
+   "scope": "South Carolina and Georgia, all destinations",
+   "normalized": {
+    "value": 179,
+    "unit": "tonnes per year",
+    "formula": "394,130 lb x 0.45359237 / 1000"
+   },
+   "note": "South Carolina and Georgia together. Estimated by the source from English import ledgers.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1,600,983 1,510,679 675,327 561,185 267,309 759,536 694,493 612,646 194,618 394,130 131,207 10,407"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1710,
+   "value": 1600983,
+   "unit": "lb",
+   "scope": "South Carolina and Georgia, all destinations",
+   "normalized": {
+    "value": 726,
+    "unit": "tonnes per year",
+    "formula": "1,600,983 lb x 0.45359237 / 1000"
+   },
+   "note": "South Carolina and Georgia together. Estimated by the source from English import ledgers.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1,600,983 1,510,679 675,327 561,185 267,309 759,536 694,493 612,646 194,618 394,130 131,207 10,407"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1720,
+   "value": 6485662,
+   "unit": "lb",
+   "scope": "South Carolina and Georgia, all destinations",
+   "normalized": {
+    "value": 2942,
+    "unit": "tonnes per year",
+    "formula": "6,485,662 lb x 0.45359237 / 1000"
+   },
+   "note": "South Carolina and Georgia together. Estimated by the source from English import ledgers.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "8,654,447 8,797,304 9,732,377 7,963,615 6,485,662 4,001,210 2,956,727 2,881,335 4,584,927 2,367,605 3,139,361 3,850,533 1,181,430"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1730,
+   "value": 18774900,
+   "unit": "lb",
+   "scope": "South Carolina and Georgia, all destinations",
+   "normalized": {
+    "value": 8516,
+    "unit": "tonnes per year",
+    "formula": "18,774,900 lb x 0.45359237 / 1000"
+   },
+   "note": "South Carolina and Georgia together. Counted in barrels; the source turns barrels into pounds at an assumed weight.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "32,167,800 16,327,350 20,201,400 24,804,000 21,259,800 13,991,850 23,245,200 16,866,000 21,753,450 18,774,900 14,248,960 12,884,950 11,291,280 9,442,710 7,093,600"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1740,
+   "value": 43326000,
+   "unit": "lb",
+   "scope": "South Carolina and Georgia, all destinations",
+   "normalized": {
+    "value": 19652,
+    "unit": "tonnes per year",
+    "formula": "43,326,000 lb x 0.45359237 / 1000"
+   },
+   "note": "South Carolina and Georgia together. Counted in barrels; the source turns barrels into pounds at an assumed weight.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35,327,250 30,472,575 38,527,650 33,976,950 45,344,250 59,057,775 49,179,520 19,747,675 42,245,850 32,751,270 27,372,500 21,381,030 28,368,550 27,643,060 27,335,040 29,813,375 39,963,630 35,935,200 22,706,060 38,720,955 43,326,000"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1745,
+   "value": 29813375,
+   "unit": "lb",
+   "scope": "South Carolina and Georgia, all destinations",
+   "normalized": {
+    "value": 13523,
+    "unit": "tonnes per year",
+    "formula": "29,813,375 lb x 0.45359237 / 1000"
+   },
+   "note": "South Carolina and Georgia together. Counted in barrels; the source turns barrels into pounds at an assumed weight. War year: insurance rose and prices fell, so the crop sat on the wharf (see life and events).",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35,327,250 30,472,575 38,527,650 33,976,950 45,344,250 59,057,775 49,179,520 19,747,675 42,245,850 32,751,270 27,372,500 21,381,030 28,368,550 27,643,060 27,335,040 29,813,375 39,963,630 35,935,200 22,706,060 38,720,955 43,326,000"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1750,
+   "value": 27372500,
+   "unit": "lb",
+   "scope": "South Carolina and Georgia, all destinations",
+   "normalized": {
+    "value": 12416,
+    "unit": "tonnes per year",
+    "formula": "27,372,500 lb x 0.45359237 / 1000"
+   },
+   "note": "South Carolina and Georgia together. Counted in barrels; the source turns barrels into pounds at an assumed weight.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35,327,250 30,472,575 38,527,650 33,976,950 45,344,250 59,057,775 49,179,520 19,747,675 42,245,850 32,751,270 27,372,500 21,381,030 28,368,550 27,643,060 27,335,040 29,813,375 39,963,630 35,935,200 22,706,060 38,720,955 43,326,000"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1760,
+   "value": 35327250,
+   "unit": "lb",
+   "scope": "South Carolina and Georgia, all destinations",
+   "normalized": {
+    "value": 16024,
+    "unit": "tonnes per year",
+    "formula": "35,327,250 lb x 0.45359237 / 1000"
+   },
+   "note": "South Carolina and Georgia together. Counted in barrels; the source turns barrels into pounds at an assumed weight.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "35,327,250 30,472,575 38,527,650 33,976,950 45,344,250 59,057,775 49,179,520 19,747,675 42,245,850 32,751,270 27,372,500 21,381,030 28,368,550 27,643,060 27,335,040 29,813,375 39,963,630 35,935,200 22,706,060 38,720,955 43,326,000"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1770,
+   "value": 83708625,
+   "unit": "lb",
+   "scope": "South Carolina and Georgia, all destinations",
+   "normalized": {
+    "value": 37970,
+    "unit": "tonnes per year",
+    "formula": "83,708,625 lb x 0.45359237 / 1000"
+   },
+   "note": "South Carolina and Georgia together. Counted in barrels; the source turns barrels into pounds at an assumed weight. Highest year in the colonial series.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "76,265,700 81,476,325 69,218,625 81,755,100 83,708,625 73,078,950 77,284,200 63,465,150 48,396,600 65,710,575 55,937,250 61,959,450 47,435,325 58,430,275"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1774,
+   "value": 76265700,
+   "unit": "lb",
+   "scope": "South Carolina and Georgia, all destinations",
+   "normalized": {
+    "value": 34594,
+    "unit": "tonnes per year",
+    "formula": "76,265,700 lb x 0.45359237 / 1000"
+   },
+   "note": "South Carolina and Georgia together. Counted in barrels; the source turns barrels into pounds at an assumed weight.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "76,265,700 81,476,325 69,218,625 81,755,100 83,708,625 73,078,950 77,284,200 63,465,150 48,396,600 65,710,575 55,937,250 61,959,450 47,435,325 58,430,275"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1783,
+   "value": 24255,
+   "unit": "barrels",
+   "scope": "Charleston, all destinations, after independence",
+   "normalized": {
+    "value": 5776,
+    "unit": "tonnes per year",
+    "formula": "24,255 barrels x 525 lb x 0.45359237 / 1000; the 525 lb barrel is the source's weight for 1755-1774, carried forward here"
+   },
+   "note": "Charleston only, so do not join it to the earlier two-colony line.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "100,000 82,400 65,195 66,557 63,732 61,974 24,255"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1789,
+   "value": 100000,
+   "unit": "barrels",
+   "scope": "Charleston, all destinations, after independence",
+   "normalized": {
+    "value": 23814,
+    "unit": "tonnes per year",
+    "formula": "100,000 barrels x 525 lb x 0.45359237 / 1000; the 525 lb barrel is the source's weight for 1755-1774, carried forward here"
+   },
+   "note": "Charleston only, so do not join it to the earlier two-colony line. Round number in the source; crop of 1788.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "100,000 82,400 65,195 66,557 63,732 61,974 24,255"
+  },
+  {
+   "metric": "rice imported into England",
+   "group": "n/a",
+   "year": 1773,
+   "value": 457122,
+   "unit": "cwt",
+   "scope": "all origins, Custom House count",
+   "normalized": {
+    "value": 23223,
+    "unit": "tonnes per year",
+    "formula": "457,122 cwt x 50.802 / 1000"
+   },
+   "note": "Historical Statistics gives 457,073 cwt for the same year: the two agree to one part in 9,000.",
+   "source_ids": [
+    "sheff83b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1773 = = = = 457122 1 23 1774 = = = 425359 3 20"
+  },
+  {
+   "metric": "rice imported into England",
+   "group": "n/a",
+   "year": 1777,
+   "value": 13016,
+   "unit": "cwt",
+   "scope": "all origins, Custom House count",
+   "normalized": {
+    "value": 661,
+    "unit": "tonnes per year",
+    "formula": "13,016 cwt x 50.802 / 1000"
+   },
+   "note": "War: American ports closed to Britain.",
+   "source_ids": [
+    "sheff83"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1 7 7 3 - - - - 169245 1774 - - — 425359 3 20 1 774 - \" “ “ 2384I5 t775 - 57 7 1 49 0 22 1 775 - - - ~ 198053 1 7 76 - - — 6436 0 27 1776 ----- 211147 1 777 — 13016 1 20 1 7 7 7 - - - - 194159 1778 - - — 11431 0 3 1778 *30255 1779 - 6 5 0 14 1 779 - - - - 100891 1780 - — - 822 n 3 J4 1780 - - - - 99057 1781 - - 40146 2 1 2 1781 - - - 124566 17S2 - - - 2716 2 2 1 782 - - - - 104216"
+  },
+  {
+   "metric": "rice sent on from England to other countries",
+   "group": "n/a",
+   "year": 1773,
+   "value": 361334,
+   "unit": "cwt",
+   "scope": "England, Custom House count",
+   "normalized": {
+    "value": 18357,
+    "unit": "tonnes per year",
+    "formula": "361,334 cwt x 50.802 / 1000"
+   },
+   "note": "The scan splits the number as \"361 334\".",
+   "source_ids": [
+    "sheff83"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1773 73933 2 5 287401 I J3 361 334 n 0 18 3 774 67536 0 18 236651 2 8 304187 2 26 1775 59782 r 1 323698 O 18 383480 1 *9 1776 36420 0 8 6682 3 if 43102 3 23 3 777 20047 1 25 5477 1 6 25524 3 3 1778 5°49 2 21 4861 2 2 2 99 1 1"
+  },
+  {
+   "metric": "share of England's rice imports sent on to other countries",
+   "group": "n/a",
+   "year": 1773,
+   "value": 79,
+   "unit": "percent",
+   "scope": "England",
+   "note": "Rice was landed in England because the law said so, not because the English ate it.",
+   "source_ids": [
+    "sheff83"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1773 73933 2 5 287401 I J3 361 334 n 0 18 3 774 67536 0 18 236651 2 8 304187 2 26 1775 59782 r 1 323698 O 18 383480 1 *9 1776 36420 0 8 6682 3 if 43102 3 23 3 777 20047 1 25 5477 1 6 25524 3 3 1778 5°49 2 21 4861 2 2 2 99 1 1",
+   "derived": true,
+   "formula": "361,334 / 457,122 cwt = 0.79"
+  },
+  {
+   "metric": "indigo exported",
+   "group": "n/a",
+   "year": 1747,
+   "value": 138.3,
+   "unit": "thousand lb",
+   "scope": "South Carolina",
+   "normalized": {
+    "value": 62.7,
+    "unit": "tonnes per year",
+    "formula": "138.3 thousand lb x 0.45359237"
+   },
+   "note": "First year of the series.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "129.6 28.5 3.8 19.9 63.1 138.3 62.2 138.3"
+  },
+  {
+   "metric": "indigo exported",
+   "group": "n/a",
+   "year": 1752,
+   "value": 3.8,
+   "unit": "thousand lb",
+   "scope": "South Carolina",
+   "normalized": {
+    "value": 1.7,
+    "unit": "tonnes per year",
+    "formula": "3.8 thousand lb x 0.45359237"
+   },
+   "note": "The trade almost died when peace returned.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "129.6 28.5 3.8 19.9 63.1 138.3 62.2 138.3"
+  },
+  {
+   "metric": "indigo exported",
+   "group": "n/a",
+   "year": 1757,
+   "value": 894.5,
+   "unit": "thousand lb",
+   "scope": "South Carolina and Georgia",
+   "normalized": {
+    "value": 405.7,
+    "unit": "tonnes per year",
+    "formula": "894.5 thousand lb x 0.45359237"
+   },
+   "note": "Seven Years War peak.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "517.7 (NA) 2 506.2 351.9 543.2 447.7 264.4 385.6 519.3 696.2 572.6 894.5 232.1 308.0"
+  },
+  {
+   "metric": "indigo exported",
+   "group": "n/a",
+   "year": 1770,
+   "value": 573.1,
+   "unit": "thousand lb",
+   "scope": "South Carolina and Georgia",
+   "normalized": {
+    "value": 260.0,
+    "unit": "tonnes per year",
+    "formula": "573.1 thousand lb x 0.45359237"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "759.8 454.1 573.1 416.6 2833.5 2 974.1 2 757.1 2 626.2 2 713.9 2 3289.5 1,122.2 747.2 720.6"
+  },
+  {
+   "metric": "indigo exported",
+   "group": "n/a",
+   "year": 1772,
+   "value": 759.8,
+   "unit": "thousand lb",
+   "scope": "South Carolina and Georgia",
+   "normalized": {
+    "value": 344.6,
+    "unit": "tonnes per year",
+    "formula": "759.8 thousand lb x 0.45359237"
+   },
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "759.8 454.1 573.1 416.6 2833.5 2 974.1 2 757.1 2 626.2 2 713.9 2 3289.5 1,122.2 747.2 720.6"
+  },
+  {
+   "metric": "indigo exported",
+   "group": "n/a",
+   "year": 1775,
+   "value": 1122.2,
+   "unit": "thousand lb",
+   "scope": "South Carolina",
+   "normalized": {
+    "value": 509.0,
+    "unit": "tonnes per year",
+    "formula": "1122.2 thousand lb x 0.45359237"
+   },
+   "note": "Only about six and a half months, to 24 February: a rush before trade closed.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "759.8 454.1 573.1 416.6 2833.5 2 974.1 2 757.1 2 626.2 2 713.9 2 3289.5 1,122.2 747.2 720.6"
+  },
+  {
+   "metric": "indigo exported",
+   "group": "n/a",
+   "year": 1787,
+   "value": 974.1,
+   "unit": "thousand lb",
+   "scope": "Charleston only",
+   "normalized": {
+    "value": 441.8,
+    "unit": "tonnes per year",
+    "formula": "974.1 thousand lb x 0.45359237"
+   },
+   "note": "After independence, without the British bounty.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "759.8 454.1 573.1 416.6 2833.5 2 974.1 2 757.1 2 626.2 2 713.9 2 3289.5 1,122.2 747.2 720.6",
+   "recalled_part": "Loss of the bounty at independence is general knowledge."
+  },
+  {
+   "metric": "indigo exported",
+   "group": "n/a",
+   "year": 1800,
+   "value": 3400,
+   "unit": "lb",
+   "scope": "South Carolina",
+   "normalized": {
+    "value": 1.54,
+    "unit": "tonnes per year",
+    "formula": "3,400 lb x 0.45359237 / 1000"
+   },
+   "note": "Down from 96,000 lb in 1797. Cotton took the land.",
+   "source_ids": [
+    "gray2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Exports of indigo from South Carolina, amounting to 96,000 pounds in 1797, had dropped to 3,400 pounds by 1800"
+  },
+  {
+   "metric": "indigo imported into England",
+   "group": "n/a",
+   "year": 1773,
+   "value": 1518552,
+   "unit": "lb",
+   "scope": "all origins, Custom House count",
+   "normalized": {
+    "value": 689,
+    "unit": "tonnes per year",
+    "formula": "1,518,552 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "sheff83"
+   ],
+   "verification": "read_in_source",
+   "evidence": "INDIGO Imported into England. Years Pounds Wt. 1773 \" - - - 1518552 1774 - - — - 1917 c-»; 5 1 77 5 “ “ — - 2454811 1776 - - — - 78567 1 1 7 7 7 “ ~ - — 81 8458 1778 - - - - 756798 1779 - - — - 73373° 1780 - - - - 51 1 549 1781 - - — — 1032610 17S2 - - - - 569443"
+  },
+  {
+   "metric": "indigo imported into England",
+   "group": "n/a",
+   "year": 1775,
+   "value": 2454811,
+   "unit": "lb",
+   "scope": "all origins, Custom House count",
+   "normalized": {
+    "value": 1113,
+    "unit": "tonnes per year",
+    "formula": "2,454,811 lb x 0.45359237 / 1000"
+   },
+   "note": "Stocking up before the war. The scan prints \"77 5\" for the year.",
+   "source_ids": [
+    "sheff83"
+   ],
+   "verification": "read_in_source",
+   "evidence": "INDIGO Imported into England. Years Pounds Wt. 1773 \" - - - 1518552 1774 - - — - 1917 c-»; 5 1 77 5 “ “ — - 2454811 1776 - - — - 78567 1 1 7 7 7 “ ~ - — 81 8458 1778 - - - - 756798 1779 - - — - 73373° 1780 - - - - 51 1 549 1781 - - — — 1032610 17S2 - - - - 569443"
+  },
+  {
+   "metric": "indigo imported into England",
+   "group": "n/a",
+   "year": 1780,
+   "value": 511549,
+   "unit": "lb",
+   "scope": "all origins, Custom House count",
+   "normalized": {
+    "value": 232,
+    "unit": "tonnes per year",
+    "formula": "511,549 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "sheff83"
+   ],
+   "verification": "read_in_source",
+   "evidence": "INDIGO Imported into England. Years Pounds Wt. 1773 \" - - - 1518552 1774 - - — - 1917 c-»; 5 1 77 5 “ “ — - 2454811 1776 - - — - 78567 1 1 7 7 7 “ ~ - — 81 8458 1778 - - - - 756798 1779 - - — - 73373° 1780 - - - - 51 1 549 1781 - - — — 1032610 17S2 - - - - 569443"
+  },
+  {
+   "metric": "indigo harvest",
+   "group": "n/a",
+   "year": 1740,
+   "value": 400000,
+   "unit": "libras",
+   "scope": "Kingdom of Guatemala (mostly today's El Salvador)",
+   "normalized": {
+    "value": 184,
+    "unit": "tonnes per year",
+    "formula": "400,000 libras x 0.46009 / 1000"
+   },
+   "note": "Written in words. A merchant looking back 80 years; Edward Long independently gives the same 400,000 lb for 1742.",
+   "source_ids": [
+    "gonzalez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se laboraban ya por los años de 40 del si- glo pasado,, quatro cieatas mil libras",
+   "recalled_part": "That most indigo came from what is now El Salvador is general knowledge."
+  },
+  {
+   "metric": "indigo harvest",
+   "group": "n/a",
+   "year": 1792,
+   "value": 1300000,
+   "unit": "libras",
+   "scope": "Kingdom of Guatemala",
+   "normalized": {
+    "value": 598,
+    "unit": "tonnes per year",
+    "formula": "1,300,000 libras x 0.46009 / 1000"
+   },
+   "note": "Average for about 1790-1794. Of this, 1,007,000 lb went out by the Golfo Dulce.",
+   "source_ids": [
+    "gonzalez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Por el Golfo dulce- se extrageron á ra» zon de un m ilion y siete mil. -.libras; á las. que agregando las que- fueron al Perú y- re|oo de México, y las que .se ¡consumieron en las. fabricas, del país, puede canutarse- la 'cosecha de cada un año- en un millón y trescientas mjl libras",
+   "derived": true,
+   "formula": "number words (\"un millón y trescientas mil\") turned into figures"
+  },
+  {
+   "metric": "price of indigo at the works",
+   "group": "n/a",
+   "year": 1590,
+   "low": 10,
+   "high": 14,
+   "unit": "reales per lb",
+   "scope": "Guatemala",
+   "note": "Early years of the trade, about 1590.",
+   "source_ids": [
+    "autos1636"
+   ],
+   "verification": "read_in_source",
+   "evidence": "al principio, una libra de añil valía entre 10 y 14 reales, según fuera la calidad"
+  },
+  {
+   "metric": "price of indigo at the works",
+   "group": "n/a",
+   "year": 1630,
+   "low": 3,
+   "high": 4,
+   "unit": "reales per lb",
+   "scope": "Guatemala",
+   "note": "Output rose and price fell by about two thirds.",
+   "source_ids": [
+    "autos1636"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el precio de una libra de añil llegó a estar entre 3 y 4 reales"
+  },
+  {
+   "metric": "cochineal shipped to Spain",
+   "group": "n/a",
+   "year": 1587,
+   "value": 5677,
+   "unit": "arrobas",
+   "scope": "one fleet from New Spain",
+   "normalized": {
+    "value": 65.3,
+    "unit": "tonnes per year",
+    "formula": "5,677 arrobas x 11.502 / 1000"
+   },
+   "note": "Written in words: \"five thousand sixe hundred seventy seven\". Worth 283,750 pesos.",
+   "source_ids": [
+    "acosta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the fleete, the yeare 1587, they did bring five thousand sixe hundred seventy seven arrobas, which amounted to two hundred foure score three thousand seven hundred and fifty peeces, and commonly there comes every yeare as great a wealth",
+   "derived": true,
+   "formula": "number words turned into figures"
+  },
+  {
+   "metric": "cochineal registered at Oaxaca",
+   "group": "n/a",
+   "year": 1758,
+   "value": 675562,
+   "unit": "libras",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 311,
+    "unit": "tonnes per year",
+    "formula": "675,562 libras x 0.46009 / 1000"
+   },
+   "note": "First year of the registry. Half pounds dropped.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1758 •\" 675,562 16| rs. $ 1.393,346"
+  },
+  {
+   "metric": "cochineal registered at Oaxaca",
+   "group": "n/a",
+   "year": 1760,
+   "value": 1067625,
+   "unit": "libras",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 491,
+    "unit": "tonnes per year",
+    "formula": "1,067,625 libras x 0.46009 / 1000"
+   },
+   "note": "Half pounds dropped.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1760 1.067,625 16 » 2.135,250"
+  },
+  {
+   "metric": "cochineal registered at Oaxaca",
+   "group": "n/a",
+   "year": 1771,
+   "value": 1050187,
+   "unit": "libras",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 483,
+    "unit": "tonnes per year",
+    "formula": "1,050,187 libras x 0.46009 / 1000"
+   },
+   "note": "Price at its 1700s peak, 32 reales a pound. Half pounds dropped.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1771 1.050,1874 32 33 4.200,750"
+  },
+  {
+   "metric": "cochineal registered at Oaxaca",
+   "group": "n/a",
+   "year": 1774,
+   "value": 1558125,
+   "unit": "libras",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 717,
+    "unit": "tonnes per year",
+    "formula": "1,558,125 libras x 0.46009 / 1000"
+   },
+   "note": "Highest year on record. The scan garbles the year label; its place in the column and the price check fix it. Half pounds dropped.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "2 1.558,125 174 33 3.408,398"
+  },
+  {
+   "metric": "cochineal registered at Oaxaca",
+   "group": "n/a",
+   "year": 1780,
+   "value": 1385437,
+   "unit": "libras",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 637,
+    "unit": "tonnes per year",
+    "formula": "1,385,437 libras x 0.46009 / 1000"
+   },
+   "note": "Half pounds dropped.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1780 1.385,4374 17 33 2.944,054"
+  },
+  {
+   "metric": "cochineal registered at Oaxaca",
+   "group": "n/a",
+   "year": 1788,
+   "value": 317662,
+   "unit": "libras",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 146,
+    "unit": "tonnes per year",
+    "formula": "317,662 libras x 0.46009 / 1000"
+   },
+   "note": "Lowest year of the 1780s. Half pounds dropped.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1788 317,662 16 33 635,324"
+  },
+  {
+   "metric": "cochineal registered at Oaxaca",
+   "group": "n/a",
+   "year": 1794,
+   "value": 655550,
+   "unit": "libras",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 302,
+    "unit": "tonnes per year",
+    "formula": "655,550 libras x 0.46009 / 1000"
+   },
+   "note": "Half pounds dropped.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1794 655.550 104 33 860,409"
+  },
+  {
+   "metric": "cochineal registered at Oaxaca",
+   "group": "n/a",
+   "year": 1796,
+   "value": 207450,
+   "unit": "libras",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 95.4,
+    "unit": "tonnes per year",
+    "formula": "207,450 libras x 0.46009 / 1000"
+   },
+   "note": "War with Britain begins; Atlantic shipping stops. Half pounds dropped.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1796 207,450 174 rs. $ 453,796",
+   "recalled_part": "The war is general knowledge."
+  },
+  {
+   "metric": "cochineal registered at Oaxaca",
+   "group": "n/a",
+   "year": 1800,
+   "value": 374400,
+   "unit": "libras",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 172,
+    "unit": "tonnes per year",
+    "formula": "374,400 libras x 0.46009 / 1000"
+   },
+   "note": "Half pounds dropped.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1800 374,400 19 33 889,200"
+  },
+  {
+   "metric": "cochineal registered at Oaxaca",
+   "group": "n/a",
+   "year": 1805,
+   "value": 191250,
+   "unit": "libras",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 88.0,
+    "unit": "tonnes per year",
+    "formula": "191,250 libras x 0.46009 / 1000"
+   },
+   "note": "Trafalgar year. Half pounds dropped.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1S05 191,250 23 33 549,843",
+   "recalled_part": "The war is general knowledge."
+  },
+  {
+   "metric": "cochineal registered at Oaxaca",
+   "group": "n/a",
+   "year": 1810,
+   "value": 545727,
+   "unit": "libras",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 251,
+    "unit": "tonnes per year",
+    "formula": "545,727 libras x 0.46009 / 1000"
+   },
+   "note": "Price near its highest: war had cut supply. Half pounds dropped.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1810 545,7274 29 33 1.978,261",
+   "recalled_part": "The war is general knowledge."
+  },
+  {
+   "metric": "cochineal registered at Oaxaca",
+   "group": "n/a",
+   "year": 1819,
+   "value": 493200,
+   "unit": "libras",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 227,
+    "unit": "tonnes per year",
+    "formula": "493,200 libras x 0.46009 / 1000"
+   },
+   "note": "Half pounds dropped.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1819 493,200 274 33 1.695,375"
+  },
+  {
+   "metric": "cochineal registered at Oaxaca, five-year average",
+   "group": "n/a",
+   "year": 1775,
+   "value": 1046185,
+   "unit": "libras per year",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 481,
+    "unit": "tonnes per year",
+    "formula": "1,046,185 libras x 0.46009 / 1000"
+   },
+   "note": "1773-1777, placed at the middle year. The highest of the five-year blocks counted from 1758.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1771 1.050,1874 32 33 4.200,750 1809 343,350 33 33 1.416,318 6 1772 839,6774 30 33 3.148,790 5 1810 545,7274 29 33 1.978,261 74 1772 782,4374 254 33 2.494, OIS 1811 478,9124 284 33 1.706,069 4 H-J 2 1.558,125 174 33 3.408,398 34 1812 199,800 20 33 449,500 1775 837,000 16 33 1.674,000 1813 178,875 15 33 335,390 5 1776 808,550 17 33 1.718,168 6 1814 327,9374 25 33 1.024,804 54 1777 1.244,8124 15 33 2.334,023",
+   "derived": true,
+   "formula": "mean of the five yearly totals 1773-1777"
+  },
+  {
+   "metric": "cochineal registered at Oaxaca, five-year average",
+   "group": "n/a",
+   "year": 1790,
+   "value": 447742,
+   "unit": "libras per year",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 206,
+    "unit": "tonnes per year",
+    "formula": "447,742 libras x 0.46009 / 1000"
+   },
+   "note": "1788-1792, placed at the middle year. Less than half the 1770s.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1788 317,662 16 33 635,324 1827 610,1874 18 33 1.395,420 6 1789 478,125 154 33 926,367 14 1828 398,1874 144 33 721,714 7 1790 471,150 16 33 942,300 1829 498,8624 13 33 810,657 4 1791 538,650 164 33 1.410,340 3 1830 400,4374 124 33 625,683 5 1792 433,125 15 33 839,085",
+   "derived": true,
+   "formula": "mean of the five yearly totals 1788-1792"
+  },
+  {
+   "metric": "cochineal registered at Oaxaca, five-year average",
+   "group": "n/a",
+   "year": 1800,
+   "value": 435792,
+   "unit": "libras per year",
+   "scope": "Province of Oaxaca, official registry",
+   "normalized": {
+    "value": 201,
+    "unit": "tonnes per year",
+    "formula": "435,792 libras x 0.46009 / 1000"
+   },
+   "note": "1798-1802, placed at the middle year. This is the level when Humboldt wrote, about 17,400 arrobas a year.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "179S 512,325 18 33 1.152,731 2 1761 78S,625 15 33 1.478,671 7 1799 452,675 194 33 1,103,395 24 1762 832,500 14| 33 1.534,921 7 1800 374,400 19 33 889,200 1763 599,625 154 33 1.161,773 34 1S01 406,0124 18 33 913,528 1 1764 898,875 - 194 33 2.191,007 64 1802 433,550 19 33 1.029,681",
+   "derived": true,
+   "formula": "mean of the five yearly totals 1798-1802"
+  },
+  {
+   "metric": "price of cochineal at Oaxaca",
+   "group": "n/a",
+   "year": 1758,
+   "value": 16.5,
+   "unit": "reales per lb",
+   "scope": "Oaxaca, mean price for the year",
+   "note": "Checked: price times weight gives the printed value. The scan prints the half as \"4\" or \"|\".",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1758 •\" 675,562 16| rs. $ 1.393,346",
+   "derived": true,
+   "formula": "value in pesos x 8 / pounds = 16.5"
+  },
+  {
+   "metric": "price of cochineal at Oaxaca",
+   "group": "n/a",
+   "year": 1771,
+   "value": 32,
+   "unit": "reales per lb",
+   "scope": "Oaxaca, mean price for the year",
+   "note": "Checked: price times weight gives the printed value.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1771 1.050,1874 32 33 4.200,750"
+  },
+  {
+   "metric": "price of cochineal at Oaxaca",
+   "group": "n/a",
+   "year": 1794,
+   "value": 10.5,
+   "unit": "reales per lb",
+   "scope": "Oaxaca, mean price for the year",
+   "note": "Checked: price times weight gives the printed value. The scan prints the half as \"4\" or \"|\".",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1794 655.550 104 33 860,409",
+   "derived": true,
+   "formula": "value in pesos x 8 / pounds = 10.5"
+  },
+  {
+   "metric": "price of cochineal at Oaxaca",
+   "group": "n/a",
+   "year": 1809,
+   "value": 33,
+   "unit": "reales per lb",
+   "scope": "Oaxaca, mean price for the year",
+   "note": "Checked: price times weight gives the printed value.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1809 343,350 33 33 1.416,318"
+  },
+  {
+   "metric": "cochineal shipped from Veracruz to Spain",
+   "group": "n/a",
+   "year": 1801,
+   "value": 3848,
+   "unit": "arrobas",
+   "scope": "fine cochineal only",
+   "normalized": {
+    "value": 44.3,
+    "unit": "tonnes per year",
+    "formula": "3,848 arrobas x 11.502 / 1000"
+   },
+   "note": "War with Britain: the crop waited in store. Years matched by position in the column; 1802-1804 checked against the yearly balances.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6,112 838 12,220 40,602 5,150 3,848 43,277 27,251 11,737 144,894,190 4,254 2,823 7,374 21,560 20,415 11,215 7,664 6,381 2,993 21,006 11,434 14,640 4,961 21,704 15,956",
+   "recalled_part": "The state of the war is general knowledge."
+  },
+  {
+   "metric": "cochineal shipped from Veracruz to Spain",
+   "group": "n/a",
+   "year": 1802,
+   "value": 43277,
+   "unit": "arrobas",
+   "scope": "fine cochineal only",
+   "normalized": {
+    "value": 498,
+    "unit": "tonnes per year",
+    "formula": "43,277 arrobas x 11.502 / 1000"
+   },
+   "note": "Peace: several years' stock left at once. Not a normal year. Years matched by position in the column; 1802-1804 checked against the yearly balances.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6,112 838 12,220 40,602 5,150 3,848 43,277 27,251 11,737 144,894,190 4,254 2,823 7,374 21,560 20,415 11,215 7,664 6,381 2,993 21,006 11,434 14,640 4,961 21,704 15,956",
+   "recalled_part": "The state of the war is general knowledge."
+  },
+  {
+   "metric": "cochineal shipped from Veracruz to Spain",
+   "group": "n/a",
+   "year": 1809,
+   "value": 21560,
+   "unit": "arrobas",
+   "scope": "fine cochineal only",
+   "normalized": {
+    "value": 248,
+    "unit": "tonnes per year",
+    "formula": "21,560 arrobas x 11.502 / 1000"
+   },
+   "note": "Spain and Britain now allies. Years matched by position in the column; 1802-1804 checked against the yearly balances.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6,112 838 12,220 40,602 5,150 3,848 43,277 27,251 11,737 144,894,190 4,254 2,823 7,374 21,560 20,415 11,215 7,664 6,381 2,993 21,006 11,434 14,640 4,961 21,704 15,956",
+   "recalled_part": "The state of the war is general knowledge."
+  },
+  {
+   "metric": "cochineal imported into England",
+   "group": "n/a",
+   "year": 1773,
+   "value": 169245,
+   "unit": "lb",
+   "scope": "all origins, Custom House count",
+   "normalized": {
+    "value": 76.8,
+    "unit": "tonnes per year",
+    "formula": "169,245 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "sheff83"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1 7 7 3 - - - - 169245 1774 - - — 425359 3 20 1 774 - \" “ “ 2384I5 t775 - 57 7 1 49 0 22 1 775 - - - ~ 198053 1 7 76 - - — 6436 0 27 1776 ----- 211147 1 777 — 13016 1 20 1 7 7 7 - - - - 194159 1778 - - — 11431 0 3 1778 *30255 1779 - 6 5 0 14 1 779 - - - - 100891 1780 - — - 822 n 3 J4 1780 - - - - 99057 1781 - - 40146 2 1 2 1781 - - - 124566 17S2 - - - 2716 2 2 1 782 - - - - 104216"
+  },
+  {
+   "metric": "cochineal imported into England",
+   "group": "n/a",
+   "year": 1776,
+   "value": 211147,
+   "unit": "lb",
+   "scope": "all origins, Custom House count",
+   "normalized": {
+    "value": 95.8,
+    "unit": "tonnes per year",
+    "formula": "211,147 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "sheff83"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1 7 7 3 - - - - 169245 1774 - - — 425359 3 20 1 774 - \" “ “ 2384I5 t775 - 57 7 1 49 0 22 1 775 - - - ~ 198053 1 7 76 - - — 6436 0 27 1776 ----- 211147 1 777 — 13016 1 20 1 7 7 7 - - - - 194159 1778 - - — 11431 0 3 1778 *30255 1779 - 6 5 0 14 1 779 - - - - 100891 1780 - — - 822 n 3 J4 1780 - - - - 99057 1781 - - 40146 2 1 2 1781 - - - 124566 17S2 - - - 2716 2 2 1 782 - - - - 104216"
+  },
+  {
+   "metric": "cochineal imported into England",
+   "group": "n/a",
+   "year": 1780,
+   "value": 99057,
+   "unit": "lb",
+   "scope": "all origins, Custom House count",
+   "normalized": {
+    "value": 44.9,
+    "unit": "tonnes per year",
+    "formula": "99,057 lb x 0.45359237 / 1000"
+   },
+   "note": "Britain was at war with Spain.",
+   "source_ids": [
+    "sheff83"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1 7 7 3 - - - - 169245 1774 - - — 425359 3 20 1 774 - \" “ “ 2384I5 t775 - 57 7 1 49 0 22 1 775 - - - ~ 198053 1 7 76 - - — 6436 0 27 1776 ----- 211147 1 777 — 13016 1 20 1 7 7 7 - - - - 194159 1778 - - — 11431 0 3 1778 *30255 1779 - 6 5 0 14 1 779 - - - - 100891 1780 - — - 822 n 3 J4 1780 - - - - 99057 1781 - - 40146 2 1 2 1781 - - - 124566 17S2 - - - 2716 2 2 1 782 - - - - 104216",
+   "recalled_part": "The war is general knowledge."
+  },
+  {
+   "metric": "taxes on cochineal from Oaxaca to foreign buyers",
+   "group": "n/a",
+   "year": 1820,
+   "value": 41.3,
+   "unit": "pesos per arroba",
+   "scope": "all Spanish duties added up: leaving Oaxaca and Veracruz, entering Spain, leaving Spain",
+   "note": "In words: 41 pesos 30 centavos. About 1.6 pesos a pound.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la grana d cochinilla, que era el efecto mas valioso de cuantos se esportaban entonces de esta colonia, estaba tan recargada de impuestos, que el total de los derechos que con diversas de- nominaciones pagaba á su salida de Oajaca y Veracruz, á su importación en España y á su estraccion de allí para los países estranjeros, ascendía en 1820 á la estraordinaria suma de cuarenta y un pesos treinta centavos por cada arroba",
+   "derived": true,
+   "formula": "number words turned into figures"
+  },
+  {
+   "metric": "people working on cochineal",
+   "group": "indigenous",
+   "year": 1793,
+   "low": 25000,
+   "high": 30000,
+   "unit": "people",
+   "scope": "Province of Oaxaca",
+   "note": "Viceroy's estimate; written \"de 25 á 30.000 personas\".",
+   "source_ids": [
+    "revilla"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Solo de la grana he tenido noticias individuar* les, de que cada año se cosechan 23.600 tirrobás, ea ^cuyo cultivóse emplean de 25 á 30.000 personas, y < giran en su connercio dentro de la provincia de Oaxa:- ca como 1.000.000 de pesos, que invierten puramen- te para su cultivo, de los cuales suele sacar solo d cultivador un 9 por 100; ganancia muy moderada",
+   "recalled_part": "He does not say who they were. Most were Mixtec and Zapotec villagers."
+  },
+  {
+   "metric": "logwood imported into Britain",
+   "group": "n/a",
+   "year": 1713,
+   "value": 2189,
+   "unit": "tons",
+   "scope": "from Campeche and Honduras, Board of Trade count",
+   "normalized": {
+    "value": 2224,
+    "unit": "tonnes per year",
+    "formula": "2,189 long tons x 1.01605"
+   },
+   "note": "Odd hundredweights dropped.",
+   "source_ids": [
+    "mac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the year 17 13, 2189 tons, 15 cwt. In 1714, 4878 tons, 14 cwt. In 1715, 5863 tons, 12 cwt. and in 171 6, 2032 tons, 17 cwt. being, one year with another, 3741 tons ; which cannot be computed at lefs than L6o,ooo per an- num, though the price at prefent be reduced from L40 to L16 per ton"
+  },
+  {
+   "metric": "logwood imported into Britain",
+   "group": "n/a",
+   "year": 1714,
+   "value": 4878,
+   "unit": "tons",
+   "scope": "from Campeche and Honduras, Board of Trade count",
+   "normalized": {
+    "value": 4956,
+    "unit": "tonnes per year",
+    "formula": "4,878 long tons x 1.01605"
+   },
+   "note": "Odd hundredweights dropped.",
+   "source_ids": [
+    "mac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the year 17 13, 2189 tons, 15 cwt. In 1714, 4878 tons, 14 cwt. In 1715, 5863 tons, 12 cwt. and in 171 6, 2032 tons, 17 cwt. being, one year with another, 3741 tons ; which cannot be computed at lefs than L6o,ooo per an- num, though the price at prefent be reduced from L40 to L16 per ton"
+  },
+  {
+   "metric": "logwood imported into Britain",
+   "group": "n/a",
+   "year": 1715,
+   "value": 5863,
+   "unit": "tons",
+   "scope": "from Campeche and Honduras, Board of Trade count",
+   "normalized": {
+    "value": 5957,
+    "unit": "tonnes per year",
+    "formula": "5,863 long tons x 1.01605"
+   },
+   "note": "Odd hundredweights dropped.",
+   "source_ids": [
+    "mac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the year 17 13, 2189 tons, 15 cwt. In 1714, 4878 tons, 14 cwt. In 1715, 5863 tons, 12 cwt. and in 171 6, 2032 tons, 17 cwt. being, one year with another, 3741 tons ; which cannot be computed at lefs than L6o,ooo per an- num, though the price at prefent be reduced from L40 to L16 per ton"
+  },
+  {
+   "metric": "logwood imported into Britain",
+   "group": "n/a",
+   "year": 1716,
+   "value": 2032,
+   "unit": "tons",
+   "scope": "from Campeche and Honduras, Board of Trade count",
+   "normalized": {
+    "value": 2065,
+    "unit": "tonnes per year",
+    "formula": "2,032 long tons x 1.01605"
+   },
+   "note": "Odd hundredweights dropped. The scan splits the year as \"171 6\".",
+   "source_ids": [
+    "mac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the year 17 13, 2189 tons, 15 cwt. In 1714, 4878 tons, 14 cwt. In 1715, 5863 tons, 12 cwt. and in 171 6, 2032 tons, 17 cwt. being, one year with another, 3741 tons ; which cannot be computed at lefs than L6o,ooo per an- num, though the price at prefent be reduced from L40 to L16 per ton"
+  },
+  {
+   "metric": "logwood exported",
+   "group": "n/a",
+   "year": 1774,
+   "value": 20000,
+   "unit": "tons",
+   "scope": "Bay of Honduras, all destinations",
+   "normalized": {
+    "value": 20321,
+    "unit": "tonnes per year",
+    "formula": "20,000 long tons x 1.01605"
+   },
+   "note": "An informant's figure, given to argue that the trade was lost to the Dutch. Treat as high.",
+   "source_ids": [
+    "long1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the yearly export from the bay at 20,000 tons ef wood, which I am informed by a very intelligent perfon is the amount now fhipped. If we fuppofe three fourths of this quantity to be fhipped on Dutch bottoms, the prime-coft of 15,000 tons"
+  },
+  {
+   "metric": "price of logwood in Britain",
+   "group": "n/a",
+   "year": 1716,
+   "value": 16,
+   "unit": "pounds sterling per ton",
+   "scope": "Britain",
+   "note": "Down from £40, and from £100 before English cutters settled the bays.",
+   "source_ids": [
+    "mac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the year 17 13, 2189 tons, 15 cwt. In 1714, 4878 tons, 14 cwt. In 1715, 5863 tons, 12 cwt. and in 171 6, 2032 tons, 17 cwt. being, one year with another, 3741 tons ; which cannot be computed at lefs than L6o,ooo per an- num, though the price at prefent be reduced from L40 to L16 per ton"
+  },
+  {
+   "metric": "brazilwood that contractors might cut",
+   "group": "n/a",
+   "year": 1618,
+   "value": 10000,
+   "unit": "quintais per year",
+   "scope": "Brazil, legal maximum",
+   "normalized": {
+    "value": 588,
+    "unit": "tonnes per year",
+    "formula": "10,000 quintais x 58.75 / 1000"
+   },
+   "note": "A legal cap, not a count of cargo. Written in words.",
+   "source_ids": [
+    "dialogos"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se paga de arrendamento por elle no Reino á fazenda de Sua Magestade quarenta mil cruzados pouco mais ou menos, com declaração que os contratadores não po- derão tirar em cada um anno deste Estado, especialmente das ca- pitanias que tenho apontado, mais de dez mil quintaes de pão",
+   "derived": true,
+   "formula": "number words turned into figures"
+  },
+  {
+   "metric": "brazilwood cut in Pernambuco and its neighbours",
+   "group": "n/a",
+   "year": 1629,
+   "value": 10000,
+   "unit": "quintais per year",
+   "scope": "Pernambuco, Itamaracá and Paraíba, before the Dutch conquest",
+   "normalized": {
+    "value": 588,
+    "unit": "tonnes per year",
+    "formula": "10,000 quintais x 58.75 / 1000"
+   },
+   "note": "A round claim by the Olinda council in 1637, looking back. It matches the 1618 legal cap, so it may simply repeat it. Written in words.",
+   "source_ids": [
+    "varnhagen"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Dez mil quintaes de páo Brazil de 128 lib. cada quintal que tantos se tirauão todos os annos destas",
+   "derived": true,
+   "formula": "number words turned into figures"
+  },
+  {
+   "metric": "price of brazilwood on the Brazilian shore",
+   "group": "n/a",
+   "year": 1618,
+   "low": 700,
+   "high": 800,
+   "unit": "réis per quintal",
+   "scope": "Pernambuco",
+   "note": "\"Seven and eight tostões\"; one tostão was 100 réis.",
+   "source_ids": [
+    "dialogos"
+   ],
+   "verification": "read_in_source",
+   "evidence": "o vendem por preço de sete e oito tostões o quintal",
+   "derived": true,
+   "formula": "7 to 8 tostões x 100 réis",
+   "recalled_part": "The value of the tostão is general knowledge."
+  },
+  {
+   "metric": "price of brazilwood in Lisbon",
+   "group": "n/a",
+   "year": 1618,
+   "low": 4000,
+   "high": 5000,
+   "unit": "réis per quintal",
+   "scope": "Lisbon",
+   "note": "\"Four and sometimes five thousand réis\": about six times the shore price.",
+   "source_ids": [
+    "dialogos"
+   ],
+   "verification": "read_in_source",
+   "evidence": "aonde se vende a quatro, e ás vezes a cinco mil reis o quintal",
+   "derived": true,
+   "formula": "number words turned into figures"
+  },
+  {
+   "metric": "cochineal shipped to Spain",
+   "group": "n/a",
+   "year": 1600,
+   "low": 150000,
+   "high": 300000,
+   "unit": "lb per year",
+   "scope": "New Spain to Spain",
+   "normalized": {
+    "low": 68,
+    "high": 136,
+    "unit": "tonnes per year",
+    "formula": "150,000 to 300,000 lb x 0.45359237 / 1000"
+   },
+   "note": "Two popular histories disagree: 150,000 lb in one, 250,000-300,000 lb in the other. Neither names an archive. Acosta's 1587 fleet (about 65 tonnes) fits the lower one.",
+   "source_ids": [
+    "distill",
+    "whe"
+   ],
+   "verification": "search_snippet"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "rice",
+   "from": 1695,
+   "to": 1800,
+   "rank": 1,
+   "labour": "enslaved Africans",
+   "destination": "Holland, Germany and Scandinavia by way of England; Portugal and Spain direct",
+   "text": "Three barrels in four went to northern Europe in the 1730s. Britain and its islands kept about 6 per cent.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "only about 17.6 per cent of South Carolina rice exports went to Portugal, Spain, and Gibraltar; less than 2 per cent to France; only about 6 per cent to Great Britain, Ireland, and the British West Indies; while more than 74 per cent went to Hol- land, Hamburg, Bremen, Sweden, and Denmark",
+   "recalled_part": "The dates and the labour are from the other sources here."
+  },
+  {
+   "commodity": "indigo (Carolina and Georgia)",
+   "from": 1747,
+   "to": 1800,
+   "rank": 2,
+   "labour": "enslaved Africans, who made rice and indigo by turns",
+   "destination": "England",
+   "text": "Glen saw the profit in it: indigo work ended in summer, so the same people could be put to cleaning rice in winter. That left them no slack season.",
+   "source_ids": [
+    "glen"
+   ],
+   "verification": "read_in_source",
+   "evidence": "how conveniently and profitably, as to the Charge of Labour, both Indigo and Rice may be managed by the fame Perfons ; for the Labour attending Indigo being over in the Summer Months, thofe who were employed in it may afterwards manufacture Rice, in the enfuing Part of the Year, when it becomes moll laborious",
+   "recalled_part": "The last sentence is our inference."
+  },
+  {
+   "commodity": "indigo under the British bounty",
+   "from": 1748,
+   "to": 1777,
+   "rank": 3,
+   "labour": "enslaved Africans in Carolina, Georgia and Florida",
+   "destination": "England",
+   "text": "Parliament paid a bounty on colonial indigo. Planters were said to double their capital every three or four years while it lasted.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a bounty was granted on all indigo of the growth of the British-American Colonies, provided it was good and merchantable and worth at least three fourths as much per pound as the best French.” This gave a tremendous impetus to the indus- try. (It is said that while it continued the indigo planters doubled their capital every three or four years",
+   "recalled_part": "Labour and places are from other sources."
+  },
+  {
+   "commodity": "cochineal",
+   "from": 1550,
+   "to": 1821,
+   "rank": 1,
+   "labour": "Native families of Oaxaca, on their own cactus plots",
+   "destination": "Spain, then dyers across Europe",
+   "text": "A viceroy reckoned that about a million pesos a year went into the trade inside Oaxaca, and that the grower cleared about 9 per cent.",
+   "source_ids": [
+    "revilla"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Solo de la grana he tenido noticias individuar* les, de que cada año se cosechan 23.600 tirrobás, ea ^cuyo cultivóse emplean de 25 á 30.000 personas, y < giran en su connercio dentro de la provincia de Oaxa:- ca como 1.000.000 de pesos, que invierten puramen- te para su cultivo, de los cuales suele sacar solo d cultivador un 9 por 100; ganancia muy moderada",
+   "recalled_part": "Dates and the family plots are general knowledge."
+  },
+  {
+   "commodity": "indigo (Guatemala)",
+   "from": 1570,
+   "to": 1821,
+   "rank": 2,
+   "labour": "Native workers, often drafted against the law; also Black and mixed-race workers",
+   "destination": "Spain and Peru",
+   "text": "About 1790-1794 it paid for the kingdom's imports, worth over 1.5 million pesos a year. By the 1810s output was far lower as Bengal and other rivals grew.",
+   "source_ids": [
+    "gonzalez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "pasó de millón y medio de pesos en año común y éñ pago con añiles* Por el Golfo dulce- se extrageron á ra» zon de un m ilion y siete mil. -.libras; á las. que agregando las que- fueron al Perú y- re|oo de México, y las que .se ¡consumieron en las. fabricas, del país, puede canutarse- la 'cosecha de cada un año- en un millón y trescientas mjl libras",
+   "recalled_part": "Labour, dates and the later fall come from other passages and general knowledge."
+  },
+  {
+   "commodity": "logwood",
+   "from": 1660,
+   "to": 1798,
+   "rank": 4,
+   "labour": "English cutters; later gangs of enslaved Africans",
+   "destination": "Britain and the Netherlands",
+   "text": "Dutch buyers took half the cargo as freight and set the price. Long wanted the Navigation Acts enforced to stop them.",
+   "source_ids": [
+    "long1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "one half of the cargo being allowed for the freight alone; whereby the property of the chief baymen is Jodged in Holland, and the Dutch enabled to fupply the foreign Eu- ropean markets with logwood far cheaper than the Britifh merchant is able todo, great part of the remittances being made in Dutch goods; fo that they have the market in their own hands"
+  },
+  {
+   "commodity": "brazilwood",
+   "from": 1502,
+   "to": 1650,
+   "rank": 5,
+   "labour": "Tupi axemen at first; by 1618 enslaved Africans and Native people",
+   "destination": "Portugal, then dyers in the Low Countries",
+   "text": "By 1618 the trees stood 12 to 20 leagues from Pernambuco's coast. Gangs of enslaved people felled and trimmed them, and oxen hauled the wood out.",
+   "source_ids": [
+    "dialogos"
+   ],
+   "verification": "read_in_source",
+   "evidence": "guas distante da capitania de Pernambuco, aonde ha o maior con- curso delle; porque se não se póde achar mais perto pelo muito que é buscado, e alli, entre grandes matas, o acham, o qual tem uma folha miuda e alguns espinhos pelo tronco; e estes homens oc- cupados neste exercicio, levam comsigo pera a feitura do pão mui- tos escravos de Guiné e da terra, que, a golpes de machado, derri- bam a arvore",
+   "recalled_part": "The early Tupi labour and the dates are from other sources."
+  }
+ ],
+ "life": [
+  {
+   "aspect": "health",
+   "period": "1775",
+   "text": "People stood in rice mud up to the middle of the leg, under a burning sun. This guide to colonial farming called the work dreadful.",
+   "source_ids": [
+    "amhus"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the cultivation of it is dreadful : - for if a work could be imagined peculiarly. unwholefome, and even fatal to health, it mutt be that of ftanding, like the negross, ancle, and even mid-leg deep in water, which floats an ouzy mud ; and expofed all the while to a burning fun, which makes the ¢ 394 AMERICAN HusBaNDRY. / the very air they breathe hotter than-the: human blood; thefe poor »wretches are. then.in a furnace of ftinking putrid efflu- via za more horrible employment can -hard- ly be imagined, not far fhort. of digging in Potofi"
+  },
+  {
+   "aspect": "work",
+   "period": "1775",
+   "text": "After harvest came the mortar. People pounded the rice with a pestle to strip its skin, in mortars that held half a bushel.",
+   "source_ids": [
+    "amhus"
+   ],
+   "verification": "read_in_source",
+   "evidence": "put intoa mortar large enough to hold half a bufhel, in which it is beat with a peftle by negroes, to free it from its thick fin 5 this is a very laborious work"
+  },
+  {
+   "aspect": "food",
+   "period": "1700s",
+   "text": "Carolina rice sold at a premium in Europe. The enslaved people who grew it were fed the broken grains.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "much of the broken and inferior grain was fed to slaves",
+   "recalled_part": "The premium price is told elsewhere in Gray."
+  },
+  {
+   "aspect": "dress",
+   "period": "1744-1748",
+   "text": "War choked the rice trade. A hundredweight of rice bought a yard of coarse Welsh cloth, so Carolina planters had cotton and wool woven at home to clothe enslaved people.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The frequent captures of our shipping in the Spanish and French war in 1744, raising the insurance to and from this place 33 p. cent whereby the price of our rice which ... was 6%\"-6¢ sterling the hundred, sunk so low that one hundred weight of rice was often bartered for a yard or less of Welsh Plains, that cost in England 124 or 144 the yard.” He declared that during this period “the people of Carolina were driven by this distress to the necessity of weaving coarse cloths of cotton and wool for their negroes"
+  },
+  {
+   "aspect": "work",
+   "period": "1820s",
+   "text": "Women in Oaxaca bent over the cactus for hours, brushing each leaf clean with a squirrel's tail.",
+   "source_ids": [
+    "ward"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in the Cochineal districts the Indian women are seen bending over them for hours together, and brushing them lightly with a squirrel’s tail"
+  },
+  {
+   "aspect": "work",
+   "period": "1777",
+   "text": "Some growers in Oaxaca were free Black farmers. Thiéry admired a fine cactus garden there and learned that a Black man owned it.",
+   "source_ids": [
+    "thiery"
+   ],
+   "verification": "read_in_source",
+   "evidence": "les nopals étoient plantés très -épais à quatre pieds de diftance fur des lignes éloignées de fix pieds les unes des autres^ j'appris que cette nopalerie appartenoit à un nègre qui n'y étoit pas alors ^ je me promis bien de lui acheter du nopal",
+   "recalled_part": "That the owner was free is implied by his owning the garden."
+  },
+  {
+   "aspect": "health",
+   "period": "1636",
+   "text": "An indigo master of 40 years told a judge how the plant burned workers' flesh. They sweated, he said, as if shut in a steam bath.",
+   "source_ids": [
+    "autos1636"
+   ],
+   "verification": "read_in_source",
+   "evidence": "como esta hierba, demás de la maleza que ella tiene en sí, es como fuego, les abrasa las carnes y se les entra el calor en los huesos, y andan sudando de ordinario como si estuviesen dentro de estufas tomando sudores"
+  },
+  {
+   "aspect": "family",
+   "period": "1636",
+   "text": "Whole towns had emptied near the indigo works. Tecoluca and Zacatecoluca, once said to hold 2,000 households, were left as names.",
+   "source_ids": [
+    "autos1636"
+   ],
+   "verification": "read_in_source",
+   "evidence": "lo que generalmente hablando son obrajes fueron pueblos de indios ya extintos y acabados que no se ve sino solo el sitio que tuvieron los dichos pueblos y otros muy numerosos de gente como en la provincia de San Salvador, los de Tecoluca y Zacatecoluca, y los demás que tenían a 2,000 y más vecinos cdgunos de ellos y hoy tienen sólo los nombres de lugares vacíos de gente consumida y acabada",
+   "recalled_part": "Disease also emptied these towns; the witnesses stress the indigo."
+  },
+  {
+   "aspect": "work",
+   "period": "1660",
+   "text": "Before the English came, Maya men near Campeche cut logwood for a real a day. A ton then sold for £90 to £110.",
+   "source_ids": [
+    "damp"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Native Ivdians that lived hereabouts, were hired to ‘cut it for a Ryal a Day, it then being worth go, oo or110/. per Tun"
+  },
+  {
+   "aspect": "work",
+   "period": "1800s",
+   "text": "In Honduras Bay, wood was cut by gangs of 10 to 50 enslaved men.",
+   "source_ids": [
+    "hend"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The gangs of negroes employed in this work consist of from ten to fifty each; few exceed the latter number",
+   "recalled_part": "Henderson is describing mahogany gangs; logwood crews were smaller."
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "enslaved Africans",
+    "South Carolina and Georgia planters"
+   ],
+   "from": 1700,
+   "to": 1800,
+   "nature": "enslavement",
+   "text": "Rice needed labour nobody would sell. One observer in 1775 put the enslaved at about 70,000, with 40,000 of them planting.",
+   "source_ids": [
+    "amhus"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the proportion, between the domeftic and other negroes and plant- img ones, is as 30,000 to 40,009, when the total is 70,000",
+   "recalled_part": "The first sentence is our summary. South Carolina had about 75,000 enslaved people by 1770."
+  },
+  {
+   "parties": [
+    "Oaxaca villages",
+    "Spanish district magistrates (alcaldes mayores)"
+   ],
+   "from": 1650,
+   "to": 1821,
+   "nature": "trade",
+   "text": "Magistrates advanced money and were repaid in cochineal. Older books call this forced; Jeremy Baskes argues it was credit that villagers chose to take. See disputes.",
+   "source_ids": [
+    "revilla"
+   ],
+   "verification": "read_in_source",
+   "evidence": "giran en su connercio dentro de la provincia de Oaxa:- ca como 1.000.000 de pesos, que invierten puramen- te para su cultivo, de los cuales suele sacar solo d cultivador un 9 por 100; ganancia muy moderada",
+   "recalled_part": "The advances are described in the scholarship, not in this passage, which gives only the money in the trade and the grower's gain."
+  },
+  {
+   "parties": [
+    "Native cultivators of New Spain",
+    "Spanish encomenderos"
+   ],
+   "from": 1521,
+   "to": 1600,
+   "nature": "tribute",
+   "text": "Encomenderos forced growers to sell at low prices. Cochineal farming died out nearly everywhere except Oaxaca.",
+   "source_ids": [
+    "humboldt3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the low price at which the encomen- deros forced the cultivators to sell the co- chineal, occasioned this branch of Indian in- dustry to be every where neglected, except- ing in the intendancy of Oaxaca"
+  },
+  {
+   "parties": [
+    "Maya of Yucatán",
+    "cochineal merchants"
+   ],
+   "from": 1760,
+   "to": 1770,
+   "nature": "resistance",
+   "text": "One night all the cochineal cactus in Yucatán was cut down. The whites said the Maya did it, in protest at the merchants' price. The Maya said the government did it, to protect Oaxaca.",
+   "source_ids": [
+    "humboldt3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In a single night, all the nopals,: on which the cochineal lives, were cut down. The Indians pretend that the government took this violent resolution to raise the value of a commodity, of which they wished to secure the exclusive property to the inhabitants of Misteca. On the other hand, the whites maintain that the natives irritated and discontent ed with the price fixed by the merchants on the cochineal, came to. a general understanding, to destroy at once, both the insect and the nopals",
+   "note": "Dated only as \"scarcely 40 years\" before Humboldt wrote."
+  },
+  {
+   "parties": [
+    "Native towns of San Salvador and San Miguel",
+    "Spanish indigo makers"
+   ],
+   "from": 1580,
+   "to": 1700,
+   "nature": "forced_labour",
+   "text": "The Crown banned Native labour in indigo works. Owners ignored the ban, paid the fines and bribed inspectors, then in 1631 offered the king 40,000 pesos to lift it.",
+   "source_ids": [
+    "autos1636"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en nombre de los añileros solicitaron al rey levantar la prohibición de contratar indios en los obrajes añileros, y pidieron la suspensión de los Jueces de Visita, comprometiéndose a hacer un donativo a la corona de 40,000 pesos",
+   "recalled_part": "The dates and the evasion are from other passages in the same record."
+  },
+  {
+   "parties": [
+    "Tupi",
+    "French and Portuguese traders"
+   ],
+   "from": 1502,
+   "to": 1560,
+   "nature": "trade",
+   "text": "Tupi men cut and carried brazilwood and took cloth, knives, scissors and mirrors for it. An old man asked Léry why anyone would need so much.",
+   "source_ids": [
+    "lery"
+   ],
+   "verification": "read_in_source",
+   "evidence": "un tel feul achètera tout le bois de Breûl dont pluûenrs navires s'en retournent chargez de ton pays",
+   "recalled_part": "Who cut the wood, and the list of goods, come from the sentences just before this one."
+  },
+  {
+   "parties": [
+    "enslaved Africans and Native people",
+    "brazilwood contractors"
+   ],
+   "from": 1600,
+   "to": 1640,
+   "nature": "enslavement",
+   "text": "Sixty years after Léry the cutting had passed to enslaved gangs.",
+   "source_ids": [
+    "dialogos"
+   ],
+   "verification": "read_in_source",
+   "evidence": "levam comsigo pera a feitura do pão mui- tos escravos de Guiné e da terra, que, a golpes de machado, derri- bam a arvore"
+  },
+  {
+   "parties": [
+    "English Baymen",
+    "Maya towns of the Campeche coast"
+   ],
+   "from": 1665,
+   "to": 1680,
+   "nature": "enslavement",
+   "text": "Logwood cutters raided Maya towns, kept the women at their huts and sent the men to be sold in Jamaica.",
+   "source_ids": [
+    "damp"
+   ],
+   "verification": "read_in_source",
+   "evidence": "where they plundred, and brought away the Indian Women to ferve them at their Huts, and fent their Husbands to be fold at Jamaica"
+  },
+  {
+   "parties": [
+    "English Baymen",
+    "Spain"
+   ],
+   "from": 1670,
+   "to": 1786,
+   "nature": "treaty",
+   "text": "Britain argued that treaty and long use gave its subjects the right to cut logwood. Spain never agreed that this gave them the land.",
+   "source_ids": [
+    "mac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "that the fubjedts of this your majelly's kingdom, for fome years before, as well as after the American treaty of 1 670, did enjoy an un- interrupted liberty of cutting logwood in thofe parts of the bay of Campeachy not inhabited by Spaniards",
+   "recalled_part": "Spain's view and the closing date are general knowledge."
+  },
+  {
+   "parties": [
+    "Spain",
+    "France"
+   ],
+   "from": 1777,
+   "to": 1780,
+   "nature": "trade",
+   "text": "Industrial theft. The botanist Thiéry de Menonville bought living cochineal insects in Oaxaca, posing as a plant collector, and took them to Saint-Domingue.",
+   "source_ids": [
+    "thiery"
+   ],
+   "verification": "read_in_source",
+   "evidence": "botanifte françois , bravant plus de dangers qu'on n'en fauroit imaginer , Ta enlevée (la cochenille) à Oaxaca même , & l'a tranfplantée à Saint-Domingue",
+   "recalled_part": "The disguise is told in his own travel account."
+  }
+ ],
+ "mother_country": [
+  {
+   "from": 1704,
+   "to": 1730,
+   "text": "England made all Carolina rice pass through its own ports first, and pay duty there. New Englanders found the way round: reload the rice and sail for Portugal.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Considerable illicit trade developed, principally by way of New England, where it was the practice to reload the rice and proceed to Portugal as soon as the bonds given in South Carolina had been cancelled",
+   "recalled_part": "The 1704 act and the duty are in the lines just before."
+  },
+  {
+   "from": 1730,
+   "to": 1774,
+   "text": "From 29 September 1730 rice could sail straight to Spain, Portugal and the Mediterranean. Georgia got the same right in 1735.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Parliament provided that after September 29, 1730 South Carolina rice might be carried direct to any part of Europe south of Cape Finisterre",
+   "recalled_part": "Georgia's date is a few lines on."
+  },
+  {
+   "from": 1748,
+   "to": 1777,
+   "text": "The indigo bounty was meant for good dye only. By 1775 officials thought seven eighths of Carolina indigo got it, while a third at most deserved it.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "about seven eighths of the amount coming from South Carolina had, by reason of loose inter- pretation of the law, received the bounty, whereas not more than one fifth to one third of the total quantity imported was considered entitled to it"
+  },
+  {
+   "from": 1758,
+   "to": 1821,
+   "text": "Spain set up a registry at Oaxaca to check cochineal for fraud after English merchants complained. That paperwork is why we have yearly figures.",
+   "source_ids": [
+    "ward"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the year 1758, a government registry office was established at Oaxaca, in consequence of the complaints of some English merchants, who had re¬ ceived cargoes of adulterated Cochineal, in which all the Cochineal produced in the province was ordered to be examined and registered",
+   "recalled_part": "The last sentence is our comment."
+  },
+  {
+   "from": 1503,
+   "to": 1649,
+   "text": "Brazilwood was the king's own. In 1618 a contractor paid about 40,000 cruzados a year for the right to cut it.",
+   "source_ids": [
+    "dialogos"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se paga de arrendamento por elle no Reino á fazenda de Sua Magestade quarenta mil cruzados pouco mais ou menos",
+   "recalled_part": "The dates are general knowledge."
+  },
+  {
+   "from": 1796,
+   "to": 1808,
+   "text": "War with Britain cut Guatemala's usual sea route, so indigo went by mule to Veracruz at great cost.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "advirtiéndose que la crecida estraccion de añil procede de las remesas que de Guatemala se han hecho por tierra á Vera-Cruz, con motivo de la guerra, á mucha costa",
+   "recalled_part": "The dates and the mules are general knowledge."
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "rice",
+   "from_place": "south_carolina",
+   "to_place": "england",
+   "from": 1773,
+   "to": 1773,
+   "value": 370290,
+   "unit": "cwt",
+   "text": "Carolina rice landed in England. Four fifths of all rice landed there was then sent on.",
+   "normalized": {
+    "value": 18812,
+    "unit": "tonnes per year",
+    "formula": "370,290 cwt x 50.802 / 1000"
+   },
+   "source_ids": [
+    "sheff84c"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Carolina - = - 1370290 2 § _ 8492 % 27 one 76 3 19) — — caak 1107660",
+   "note": "The scan runs a column rule into the number (\"1370290\"). The row is labelled only \"Carolina\"."
+  },
+  {
+   "commodity": "rice",
+   "from_place": "england",
+   "to_place": "northern_europe",
+   "from": 1773,
+   "to": 1773,
+   "value": 361334,
+   "unit": "cwt",
+   "text": "Rice sent on from England, mostly to the Dutch and German ports.",
+   "normalized": {
+    "value": 18357,
+    "unit": "tonnes per year",
+    "formula": "361,334 cwt x 50.802 / 1000"
+   },
+   "source_ids": [
+    "sheff83"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1773 73933 2 5 287401 I J3 361 334 n 0 18 3 774 67536 0 18 236651 2 8 304187 2 26 1775 59782 r 1 323698 O 18 383480 1 *9 1776 36420 0 8 6682 3 if 43102 3 23 3 777 20047 1 25 5477 1 6 25524 3 3 1778 5°49 2 21 4861 2 2 2 99 1 1",
+   "recalled_part": "The table gives the total sent on; the ports are from Gray's account of the trade."
+  },
+  {
+   "commodity": "rice",
+   "from_place": "british_north_america",
+   "to_place": "mediterranean",
+   "from": 1768,
+   "to": 1770,
+   "value": 32873,
+   "unit": "barrels per year",
+   "text": "Rice sent straight to Portugal, Spain and other ports in the south of Europe, yearly average.",
+   "normalized": {
+    "value": 7828,
+    "unit": "tonnes per year",
+    "formula": "32,873 barrels x 525 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "sheff84"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Rice annually exported from North America, on an average of three years, Viz. 1768, 17695 and 1770, was as follows, viz. To Great Britin, - - 82,088 barrels. To ſouth parts of n 32,873",
+   "recalled_part": "The scan garbles the words \"of Europe\"; another printing shows them."
+  },
+  {
+   "commodity": "rice",
+   "from_place": "british_north_america",
+   "to_place": "british_west_indies",
+   "from": 1770,
+   "to": 1770,
+   "value": 38066,
+   "unit": "barrels",
+   "text": "Rice to the West Indies, British and foreign islands together. Much of it fed enslaved people.",
+   "normalized": {
+    "value": 9065,
+    "unit": "tonnes per year",
+    "formula": "38,066 barrels x 525 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "sheff84"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Rice * — 74073 barrels, at 2l. 5s. — [166661 5 || — — — 36296 & barrels — 81667 2 6 11 bls. _ 263 5 38066 z | ditto — 87674 12 6 [149453",
+   "recalled_part": "Who ate it is general knowledge."
+  },
+  {
+   "commodity": "indigo",
+   "from_place": "south_carolina",
+   "to_place": "england",
+   "from": 1773,
+   "to": 1773,
+   "value": 1107660,
+   "unit": "lb",
+   "text": "Carolina supplied nearly three quarters of the indigo England imported.",
+   "normalized": {
+    "value": 502,
+    "unit": "tonnes per year",
+    "formula": "1,107,660 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "sheff84c"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Carolina - = - 1370290 2 § _ 8492 % 27 one 76 3 19) — — caak 1107660",
+   "note": "1,107,660 of 1,518,552 lb = 73 per cent. Historical Statistics gives only 720,600 lb exported that year; see disputes."
+  },
+  {
+   "commodity": "cochineal",
+   "from_place": "central_mexico",
+   "to_place": "spain",
+   "from": 1587,
+   "to": 1587,
+   "value": 5677,
+   "unit": "arrobas",
+   "text": "Cochineal in one yearly fleet, worth 283,750 pesos.",
+   "normalized": {
+    "value": 65.3,
+    "unit": "tonnes per year",
+    "formula": "5,677 arrobas x 11.502 / 1000"
+   },
+   "source_ids": [
+    "acosta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the fleete, the yeare 1587, they did bring five thousand sixe hundred seventy seven arrobas, which amounted to two hundred foure score three thousand seven hundred and fifty peeces, and commonly there comes every yeare as great a wealth",
+   "derived": true,
+   "formula": "number words turned into figures"
+  },
+  {
+   "commodity": "indigo",
+   "from_place": "new_spain",
+   "to_place": "spain",
+   "from": 1587,
+   "to": 1587,
+   "value": 5263,
+   "unit": "arrobas",
+   "text": "Indigo in the same fleet, worth \"so many peeces\".",
+   "normalized": {
+    "value": 60.5,
+    "unit": "tonnes per year",
+    "formula": "5,263 arrobas x 11.502 / 1000"
+   },
+   "source_ids": [
+    "acosta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "there came in the fleete I mentioned 5263 arrobasj or ther- abouts, which amounted to so many peeces"
+  },
+  {
+   "commodity": "cochineal",
+   "from_place": "central_mexico",
+   "to_place": "spain",
+   "from": 1802,
+   "to": 1802,
+   "value": 43277,
+   "unit": "arrobas",
+   "text": "The rush after peace. Two to three years of Oaxaca's crop left Veracruz in one year, worth 3.3 million pesos.",
+   "normalized": {
+    "value": 498,
+    "unit": "tonnes per year",
+    "formula": "43,277 arrobas x 11.502 / 1000"
+   },
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "43.277 arrobas grana fina 3.303.470 2.355 id. granilla 50.472 1.322 id. polvos de grana 14.615 1.480.570 libras añil 3.229.796"
+  },
+  {
+   "commodity": "indigo",
+   "from_place": "central_america",
+   "to_place": "spain",
+   "from": 1802,
+   "to": 1802,
+   "value": 1480570,
+   "unit": "libras",
+   "text": "Guatemalan indigo carried overland to Veracruz because of the war, then shipped to Spain.",
+   "normalized": {
+    "value": 681,
+    "unit": "tonnes per year",
+    "formula": "1,480,570 libras x 0.46009 / 1000"
+   },
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "43.277 arrobas grana fina 3.303.470 2.355 id. granilla 50.472 1.322 id. polvos de grana 14.615 1.480.570 libras añil 3.229.796",
+   "recalled_part": "The table counts all indigo leaving Veracruz; the same balance says the great increase was Guatemalan."
+  },
+  {
+   "commodity": "cochineal",
+   "from_place": "central_mexico",
+   "to_place": "england",
+   "from": 1776,
+   "to": 1776,
+   "value": 211147,
+   "unit": "lb",
+   "text": "Mexican cochineal reaching England, by way of Spain.",
+   "normalized": {
+    "value": 95.8,
+    "unit": "tonnes per year",
+    "formula": "211,147 lb x 0.45359237 / 1000"
+   },
+   "source_ids": [
+    "sheff83"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1 7 7 3 - - - - 169245 1774 - - — 425359 3 20 1 774 - \" “ “ 2384I5 t775 - 57 7 1 49 0 22 1 775 - - - ~ 198053 1 7 76 - - — 6436 0 27 1776 ----- 211147 1 777 — 13016 1 20 1 7 7 7 - - - - 194159 1778 - - — 11431 0 3 1778 *30255 1779 - 6 5 0 14 1 779 - - - - 100891 1780 - — - 822 n 3 J4 1780 - - - - 99057 1781 - - 40146 2 1 2 1781 - - - 124566 17S2 - - - 2716 2 2 1 782 - - - - 104216",
+   "recalled_part": "The table does not name the origin or the route."
+  },
+  {
+   "commodity": "logwood",
+   "from_place": "yucatan",
+   "to_place": "netherlands",
+   "from": 1774,
+   "to": 1774,
+   "value": 15000,
+   "unit": "tons",
+   "text": "Three quarters of the Honduras Bay cut, by Long's estimate, left in Dutch ships.",
+   "normalized": {
+    "value": 15241,
+    "unit": "tonnes per year",
+    "formula": "15,000 long tons x 1.01605"
+   },
+   "source_ids": [
+    "long1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "If we fuppofe three fourths of this quantity to be fhipped on Dutch bottoms, the prime-coft of 15,000 tons",
+   "note": "A supposition in the source, not a count."
+  },
+  {
+   "commodity": "brazilwood",
+   "from_place": "brazil",
+   "to_place": "netherlands",
+   "from": 1633,
+   "to": 1634,
+   "value": 72000,
+   "unit": "guilders",
+   "text": "Brazilwood sent home by the Dutch in Pernambuco, January 1633 to August 1634. Sugar in the same ships was worth 1,655,700 guilders.",
+   "source_ids": [
+    "netscher"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Sous le gouvemement de van Ceulen et Gysse- lingh rjanvier 1633 — aoflt 1634) on avait transports en Hollande *) Voir aux Archives du Royanme leLivre des Brertta {Ommissie'bodc) desEtats- gi^ndraax, 1626—1629. — 72 — pour 1,655,700 fl. de sucre et pour 72,000 fl. de bois de Bresil"
+  }
+ ],
+ "events": [
+  {
+   "year": 1587,
+   "title": "The dye fleet",
+   "text": "One fleet brought Spain 5,677 arrobas of cochineal, about 65 tonnes. Acosta says as much came every year.",
+   "source_ids": [
+    "acosta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the fleete, the yeare 1587, they did bring five thousand sixe hundred seventy seven arrobas, which amounted to two hundred foure score three thousand seven hundred and fifty peeces, and commonly there comes every yeare as great a wealth"
+  },
+  {
+   "year": 1628,
+   "title": "Piet Heyn takes the silver fleet",
+   "text": "The Dutch captured 2,270 chests of Guatemala indigo and 735 of Mixteca indigo along with the silver.",
+   "source_ids": [
+    "netscher"
+   ],
+   "verification": "read_in_source",
+   "evidence": "177,537 livres d'argent en barres et lingots. 735 caisses et balles d'indigo de Mistica. 2,270 caisses d'indigo de Guatemala. 37,375 peaux des Indes-Occidentales. 1,000 perles. 135 livres d'or. 7,961 pieces de bois de campeche",
+   "recalled_part": "The commander and year are general knowledge."
+  },
+  {
+   "year": 1730,
+   "title": "The Prince Frederick comes home",
+   "text": "The South Sea Company's ship reached London from Veracruz with 190,000 lb of cochineal, 47,000 lb of indigo and 167 tons of logwood.",
+   "source_ids": [
+    "mac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "great Ihip the Prince Frederick, which had been long detained at La Vera Cruz, by the differences between Great Britain and Spain, arrived this year in the Thames with 400,000 dol- lars, or Spanifli pieces of eight, in fpecie, 190,000 lib. of cochineal*, 47,000 lib. weight of indigo, and 167 tons of logwood"
+  },
+  {
+   "year": 1741,
+   "title": "Eliza Lucas's frosted indigo",
+   "text": "Frost killed the seed crop on her father's Carolina plantation. She saved the best of it and tried again.",
+   "source_ids": [
+    "ravenel"
+   ],
+   "verification": "read_in_source",
+   "evidence": "we had a fine crop of Indigo Seed upon the ground and since informed you the frost took it before it was dry. I picked out the best of it and had it planted but there is not more than a hundred bushes",
+   "recalled_part": "The year is from other news in the letter. Enslaved people did the field work."
+  },
+  {
+   "year": 1744,
+   "title": "War sinks the price of rice",
+   "text": "Captures at sea raised insurance to 33 per cent. Rice fell so low that planters turned to other crops.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The frequent captures of our shipping in the Spanish and French war in 1744, raising the insurance to and from this place 33 p. cent whereby the price of our rice which ... was 6%\"-6¢ sterling the hundred, sunk so low that one hundred weight of rice was often bartered for a yard or less of Welsh Plains",
+   "recalled_part": "The turn to other crops, above all indigo, is told elsewhere in Gray."
+  },
+  {
+   "year": 1758,
+   "title": "Oaxaca opens its cochineal registry",
+   "text": "Every pound had to be inspected and written down.",
+   "source_ids": [
+    "ward"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the year 1758, a government registry office was established at Oaxaca, in consequence of the complaints of some English merchants, who had re¬ ceived cargoes of adulterated Cochineal, in which all the Cochineal produced in the province was ordered to be examined and registered"
+  },
+  {
+   "year": 1774,
+   "title": "Oaxaca's record year",
+   "text": "1,558,125 libras were registered, about 717 tonnes. It was never matched again.",
+   "source_ids": [
+    "lerdo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "2 1.558,125 174 33 3.408,398",
+   "recalled_part": "\"Never matched\" is from our reading of the whole table to 1834."
+  },
+  {
+   "year": 1777,
+   "title": "Cochineal smuggled out alive",
+   "text": "Thiéry de Menonville carried living insects from Oaxaca to Saint-Domingue. He argued that the law banned only the export of dried cochineal.",
+   "source_ids": [
+    "thiery"
+   ],
+   "verification": "read_in_source",
+   "evidence": "quelque févères que foient les loix prohibiti- ves de l'exportation de la cochenille sèche , il E'y en a aucunes qui défendent de l'emporter vivante",
+   "recalled_part": "The year is from his travel account."
+  },
+  {
+   "year": 1783,
+   "title": "Loyalists take indigo to Jamaica",
+   "text": "More than ten thousand people enslaved by Loyalists were taken to Jamaica. Many were put to making indigo there.",
+   "source_ids": [
+    "sheff84"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Upwards of ten thouſand ſlaves, belonging to the Loyaliſts, were Indices. In order to get immediate ſubfiſtance' for them in Jamaica, their maſters at firſt let them out for hire, to be employed in the public works then carrying on for the defence of the",
+   "recalled_part": "The indigo work is in the next lines. The year is approximate."
+  },
+  {
+   "year": 1800,
+   "title": "Guatemala indigo reaches London",
+   "text": "In wartime the governor let a merchant ship 103,576 lb by Jamaica to London in a British ship. It cost 136,602 pesos and sold for 78,676.",
+   "source_ids": [
+    "apunt_b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En el año de 1800 en que estábamos ea guerra, un Comerciante de esta Capital, a virtud de los permisos concedidos por el Xefe entonces de este Reyno, remitió 484 zurrones de á 214 1. de añiles desde el Golfo de Honduras á Jamayca, y desde esta á Londres en barco ingles. Componíase ti surtimiento de 89.570 Is. Corte. . • . 10.700 Sobresaliente. •••••• 3.306 Flor, . . , , , 103.576 libras Cuyo principal y gastos puetas á bordo en el Golfo importaron. Ps. 136.602.2.7 Produxeron en venta en Londres •••78.676.6» Y por consiguiente de perdida- . Ps. 57",
+   "recalled_part": "Spain and Britain were at war with each other."
+  },
+  {
+   "year": 1800,
+   "title": "Carolina indigo ends",
+   "text": "Exports fell from 96,000 lb in 1797 to 3,400 lb. Cotton took its place.",
+   "source_ids": [
+    "gray2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Exports of indigo from South Carolina, amounting to 96,000 pounds in 1797, had dropped to 3,400 pounds by 1800",
+   "recalled_part": "The switch to cotton is in the lines just before."
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "if a work could be imagined peculiarly unwholesome, and even fatal to health, it must be that of standing, like the negroes, ancle, and even mid-leg deep in water, which floats an ouzy mud; and exposed all the while to a burning sun … a more horrible employment can hardly be imagined, not far short of digging in Potosi.",
+   "author": "anonymous",
+   "work": "American Husbandry",
+   "year": 1775,
+   "context": "On growing rice in South Carolina. The author goes straight on to say that Carolina still \"breeds more negroes than\" it destroys.",
+   "source_ids": [
+    "amhus"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the cultivation of it is dreadful : - for if a work could be imagined peculiarly. unwholefome, and even fatal to health, it mutt be that of ftanding, like the negross, ancle, and even mid-leg deep in water, which floats an ouzy mud ; and expofed all the while to a burning fun, which makes the ¢ 394 AMERICAN HusBaNDRY. / the very air they breathe hotter than-the: human blood; thefe poor »wretches are. then.in a furnace of ftinking putrid efflu- via za more horrible employment can -hard- ly be imagined, not far fhort. of digging in Potofi"
+  },
+  {
+   "text": "Que veut dire que vous autres Mairs et Peros, c'est à dire François et Portugais, veniez de si loin quérir du bois pour vous chauffer? N'en y a-il pas en vostre pays?",
+   "author": "an old Tupi man, reported by Jean de Léry",
+   "work": "Histoire d'un voyage faict en la terre du Brésil",
+   "year": 1578,
+   "context": "Guanabara Bay, about 1557. He goes on to ask who gets a rich man's goods when he dies, and calls the French great fools. His words reach us only through Léry, who used him to criticise European greed.",
+   "translation": "What does it mean that you Mairs and Peros, that is, French and Portuguese, come from so far to fetch wood to warm yourselves? Is there none in your own country?",
+   "source_ids": [
+    "lery"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Que veut dire que vous autres Mairs 6 Peros, deà à dire François & Portugais, veniez de û loin quérir du bois pour vous chaufier ? N'en y a il pas en voftre pays"
+  },
+  {
+   "text": "levam comsigo pera a feitura do pão muitos escravos de Guiné e da terra, que, a golpes de machado, derribam a arvore",
+   "author": "attributed to Ambrósio Fernandes Brandão",
+   "work": "Diálogos das Grandezas do Brasil",
+   "year": 1618,
+   "context": "How brazilwood was cut by then. \"Pão\" here means \"pau\", wood.",
+   "translation": "To make the wood they take with them many slaves from Guinea and from this land, who bring down the tree with blows of the axe.",
+   "source_ids": [
+    "dialogos"
+   ],
+   "verification": "read_in_source",
+   "evidence": "levam comsigo pera a feitura do pão mui- tos escravos de Guiné e da terra, que, a golpes de machado, derri- bam a arvore"
+  },
+  {
+   "text": "Y como esta hierba, demás de la maleza que ella tiene en sí, es como fuego, les abrasa las carnes y se les entra el calor en los huesos, y andan sudando de ordinario como si estuviesen dentro de estufas tomando sudores.",
+   "author": "Juan Resino de Cabrera, indigo master",
+   "work": "Autos on the indigo works, Audiencia of Guatemala",
+   "year": 1636,
+   "context": "Testimony to an inquiry into why Native towns near the indigo works were dying out.",
+   "translation": "And as this plant, besides the harm it has in itself, is like fire, it burns their flesh and the heat enters their bones, and they go about sweating as if they were inside steam baths.",
+   "source_ids": [
+    "autos1636"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Y como esta hierba, demás de la maleza que ella tiene en sí, es como fuego, les abrasa las carnes y se les entra el calor en los huesos, y andan sudando de ordinario como si estuviesen dentro de estufas tomando sudores"
+  },
+  {
+   "text": "Solo de la grana he tenido noticias individuales, de que cada año se cosechan 23.600 arrobas, en cuyo cultivo se emplean de 25 á 30.000 personas",
+   "author": "Conde de Revillagigedo, viceroy",
+   "work": "Instrucción reservada",
+   "year": 1794,
+   "context": "The viceroy tells his successor that cochineal is the one crop he has good figures for. The Oaxaca registry shows less: about 18,000 arrobas a year.",
+   "translation": "Only for cochineal have I had detailed reports: that 23,600 arrobas are harvested each year, in whose growing 25,000 to 30,000 people are employed.",
+   "source_ids": [
+    "revilla"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Solo de la grana he tenido noticias individuar* les, de que cada año se cosechan 23.600 tirrobás, ea ^cuyo cultivóse emplean de 25 á 30.000 personas"
+  },
+  {
+   "text": "large quantities have been sent every year to Holland upon freight, on advantageous terms to the Dutch, one half of the cargo being allowed for the freight alone; whereby the property of the chief baymen is lodged in Holland",
+   "author": "Edward Long",
+   "work": "The History of Jamaica",
+   "year": 1774,
+   "context": "On logwood from Honduras Bay: British cutters, Dutch profits.",
+   "source_ids": [
+    "long1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "large quantities have been fent every year to Holland upon freight, on ad- vantageous terms to the Dutch, one half of the cargo being allowed for the freight alone; whereby the property of the chief baymen is Jodged in Holland"
+  }
+ ],
+ "sources": [
+  {
+   "id": "hs_z",
+   "citation": "U.S. Bureau of the Census, Historical Statistics of the United States, Colonial Times to 1970 (Washington, 1975), chapter Z: indigo and silk Z 432-435, rice Z 481-499",
+   "type": "dataset",
+   "ref": "local:hist_stats_chapter_Z"
+  },
+  {
+   "id": "lerdo",
+   "citation": "Miguel Lerdo de Tejada, Comercio esterior de México desde la conquista hasta hoy (Mexico, 1853). Prints fleet manifests, the Veracruz consulado trade balances and, as document 55, the Oaxaca cochineal registry year by year",
+   "type": "primary",
+   "ref": "ia:comercioesterior00lerguat",
+   "url": "https://archive.org/details/comercioesterior00lerguat"
+  },
+  {
+   "id": "ward",
+   "citation": "H. G. Ward, Mexico in 1827, vol. 1 (London, 1828), by the British chargé d'affaires, using Oaxaca registry and Veracruz consulado returns",
+   "type": "primary",
+   "ref": "ia:dli.bengal.10689.21904",
+   "url": "https://archive.org/details/dli.bengal.10689.21904"
+  },
+  {
+   "id": "revilla",
+   "citation": "Conde de Revillagigedo, Instrucción reservada to his successor as viceroy, 1794 (printed Mexico, 1831)",
+   "type": "primary",
+   "ref": "ia:instruccionrese02mexigoog",
+   "url": "https://archive.org/details/instruccionrese02mexigoog"
+  },
+  {
+   "id": "humboldt3",
+   "citation": "Alexander von Humboldt, Political Essay on the Kingdom of New Spain, tr. John Black, vol. 3 (London, 1811)",
+   "type": "primary",
+   "ref": "ia:india.history.resource.15132",
+   "url": "https://archive.org/details/india.history.resource.15132"
+  },
+  {
+   "id": "acosta",
+   "citation": "José de Acosta, The Natural and Moral History of the Indies, tr. Edward Grimston, 1604 (Hakluyt Society, 1880)",
+   "type": "primary",
+   "ref": "ia:naturalmoralhist01acos",
+   "url": "https://archive.org/details/naturalmoralhist01acos"
+  },
+  {
+   "id": "sheff83",
+   "citation": "John Holroyd, Lord Sheffield, Observations on the Commerce of the American States (London, 1783), with Custom House tables for 1772-1782",
+   "type": "primary",
+   "ref": "ia:observationsonco0000john",
+   "url": "https://archive.org/details/observationsonco0000john"
+  },
+  {
+   "id": "sheff83b",
+   "citation": "The same 1783 work, second scan; its rice column reads more clearly",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1783",
+   "url": "https://archive.org/details/bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1783"
+  },
+  {
+   "id": "sheff84",
+   "citation": "Lord Sheffield, Observations on the Commerce of the American States (1784 edition), with tables of American exports in 1770",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784",
+   "url": "https://archive.org/details/bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784"
+  },
+  {
+   "id": "sheff84c",
+   "citation": "The same work, another 1784 printing, with a table of English imports in 1773 by place of origin",
+   "type": "primary",
+   "ref": "ia:cihm_40675",
+   "url": "https://archive.org/details/cihm_40675"
+  },
+  {
+   "id": "gray1",
+   "citation": "Lewis Cecil Gray, History of Agriculture in the Southern United States to 1860, vol. 1 (Washington, 1933)",
+   "type": "secondary",
+   "ref": "ia:historyagricult1gray",
+   "url": "https://archive.org/details/historyagricult1gray"
+  },
+  {
+   "id": "gray2",
+   "citation": "The same work, vol. 2",
+   "type": "secondary",
+   "ref": "ia:historyagricult2gray",
+   "url": "https://archive.org/details/historyagricult2gray"
+  },
+  {
+   "id": "amhus",
+   "citation": "American Husbandry, by an American (London, 1775), vol. 1",
+   "type": "primary",
+   "ref": "ia:10296080bsb",
+   "url": "https://archive.org/details/10296080bsb"
+  },
+  {
+   "id": "glen",
+   "citation": "James Glen, A Description of South Carolina (London, 1761), written by the governor about 1749",
+   "type": "primary",
+   "ref": "ia:descriptionofsou00glen",
+   "url": "https://archive.org/details/descriptionofsou00glen"
+  },
+  {
+   "id": "ravenel",
+   "citation": "Harriott Horry Ravenel, Eliza Pinckney (New York, 1896), printing letters of Eliza Lucas",
+   "type": "primary",
+   "ref": "ia:elizapinckney00rave",
+   "url": "https://archive.org/details/elizapinckney00rave"
+  },
+  {
+   "id": "long1",
+   "citation": "Edward Long, The History of Jamaica, vol. 1 (London, 1774). Long was a slaveholding planter and defended slavery",
+   "type": "primary",
+   "ref": "ia:historyofjamaica01long",
+   "url": "https://archive.org/details/historyofjamaica01long"
+  },
+  {
+   "id": "mac",
+   "citation": "David Macpherson, Annals of Commerce, vol. 3 (London, 1805). Prints the Board of Trade report of 1717 on logwood",
+   "type": "primary",
+   "ref": "ia:annalsofcommerce03macp",
+   "url": "https://archive.org/details/annalsofcommerce03macp"
+  },
+  {
+   "id": "damp",
+   "citation": "William Dampier, Voyages and Descriptions, vol. 2, part 2: Two Voyages to Campeachy (London, 1699)",
+   "type": "primary",
+   "ref": "ia:voyagesdescripti00damp",
+   "url": "https://archive.org/details/voyagesdescripti00damp"
+  },
+  {
+   "id": "hend",
+   "citation": "George Henderson, An Account of the British Settlement of Honduras (London, 1809)",
+   "type": "primary",
+   "ref": "ia:McGillLibrary-108928-152",
+   "url": "https://archive.org/details/McGillLibrary-108928-152"
+  },
+  {
+   "id": "dialogos",
+   "citation": "Diálogos das Grandezas do Brasil (1618), attributed to Ambrósio Fernandes Brandão (Academia Brasileira edition, 1930)",
+   "type": "primary",
+   "ref": "ia:dialogos-das-grandezas-do-brasil-pela-pr",
+   "url": "https://archive.org/details/dialogos-das-grandezas-do-brasil-pela-pr"
+  },
+  {
+   "id": "varnhagen",
+   "citation": "Francisco Adolfo de Varnhagen, História das lutas com os Hollandezes no Brazil (1871), with the Olinda council's petition of 1637",
+   "type": "primary",
+   "ref": "ia:historiadaslutas00varnuoft",
+   "url": "https://archive.org/details/historiadaslutas00varnuoft"
+  },
+  {
+   "id": "netscher",
+   "citation": "P. M. Netscher, Les Hollandais au Brésil (The Hague, 1853), from the Dutch West India Company archive",
+   "type": "secondary",
+   "ref": "ia:leshollandaisau00netsgoog",
+   "url": "https://archive.org/details/leshollandaisau00netsgoog"
+  },
+  {
+   "id": "lery",
+   "citation": "Jean de Léry, Histoire d'un voyage faict en la terre du Brésil (first published 1578; ed. Paul Gaffarel, Paris, 1880), vol. 2",
+   "type": "primary",
+   "ref": "ia:histoiredunvoya01gaffgoog",
+   "url": "https://archive.org/details/histoiredunvoya01gaffgoog"
+  },
+  {
+   "id": "thiery",
+   "citation": "Nicolas-Joseph Thiéry de Menonville, Traité de la culture du nopal et de l'éducation de la cochenille (Cap-Français, 1787), with a preface by the Cercle des Philadelphes",
+   "type": "primary",
+   "ref": "ia:traitdelacultu01thi",
+   "url": "https://archive.org/details/traitdelacultu01thi"
+  },
+  {
+   "id": "gonzalez",
+   "citation": "Miguel González, Memoria sobre el estado actual del comercio de Guatemala (Guatemala, 1823), written for the Consulado",
+   "type": "primary",
+   "ref": "ia:memoriasobreeles00gonz",
+   "url": "https://archive.org/details/memoriasobreeles00gonz"
+  },
+  {
+   "id": "apunt_b",
+   "citation": "Apuntamientos sobre la agricultura y comercio del Reyno de Guatemala (Guatemala, 1811)",
+   "type": "primary",
+   "ref": "ia:apuntamientossob00larr",
+   "url": "https://archive.org/details/apuntamientossob00larr"
+  },
+  {
+   "id": "autos1636",
+   "citation": "Horacio Cabezas Carcache, Jiquilite-Añil: Inicio del Barroco en Guatemala (2016), with a modernised transcription of the 1636 Autos on indigo works",
+   "type": "primary",
+   "ref": "ia:JiquiliteAnyilInicioDelBarrocoEnGuatemalaHoracioCabezasCarcache",
+   "url": "https://archive.org/details/JiquiliteAnyilInicioDelBarrocoEnGuatemalaHoracioCabezasCarcache"
+  },
+  {
+   "id": "baskes",
+   "citation": "Jeremy Baskes, \"Colonial Institutions and Cross-Cultural Trade: Repartimiento Credit and Indigenous Production of Cochineal in Eighteenth-Century Oaxaca, Mexico\", Journal of Economic History 65:1 (2005), 186-210. Abstract and reviews seen in search results only",
+   "type": "secondary",
+   "url": "https://www.cambridge.org/core/journals/journal-of-economic-history/article/colonial-institutions-and-crosscultural-trade-repartimiento-credit-and-indigenous-production-of-cochineal-in-eighteenthcentury-oaxaca-mexico/24106311260A39C29358EBDE32B13F22"
+  },
+  {
+   "id": "whe",
+   "citation": "World History Encyclopedia, \"Cochineal\". Seen in search results only",
+   "type": "reference",
+   "url": "https://www.worldhistory.org/Cochineal"
+  },
+  {
+   "id": "distill",
+   "citation": "Distillations (Science History Institute), \"Red All Over the World\". Seen in search results only",
+   "type": "reference",
+   "url": "https://www.sciencehistory.org/stories/magazine/red-the-world-over/"
+  }
+ ],
+ "disputes": [
+  "How big was Oaxaca's crop about 1800? Humboldt's \"usual\" 32,000 arrobas a year, used in the Nahua and Maya dossier, is nearly twice the registry's average of about 17,400 for 1798-1802. Viceroy Revillagigedo's 23,600 is also above the registry, which averages about 17,900 for 1788-1792. The registry may miss smuggled dye, or the two men may have repeated older, better years.",
+  "Humboldt's 46,964 arrobas for 1802 is right as a count (Lerdo prints 43,277 of fine grade, plus lower grades) but is not a yearly norm. Only 3,848 arrobas left in 1801. The Veracruz merchants' own report said trade in 1802 ran far above a normal peace year.",
+  "How much cochineal was smuggled? Ward says at least a third. But he compared the average crop of 1758-1815 with exports of 1796-1820, when crops were far smaller. For 1796-1819 the registry adds up to about 348,000 arrobas, against his 352,843 exported in 1796-1820. On those years the gap vanishes. This is our own comparison; dye that was never registered would not show in either figure.",
+  "Guatemalan indigo about 1800: the Central America dossier gives 951,915 lb a year for 1798-1802. That counts only ships from the Golfo Dulce to Cádiz. Veracruz shipped another 1,480,570 lb to Spain in 1802 alone, much of it Guatemalan and part of it stock held back by war. Neither figure is the whole trade.",
+  "Carolina rice in the 1730s: Governor Glen's table gives 499,525 barrels for 1730-1739. The Historical Statistics series adds up to about 465,000 for the two colonies. Barrel sizes and year-ends differ.",
+  "Carolina indigo in 1773: English customs count 1,107,660 lb arriving from Carolina. The American series shows only 720,600 lb leaving South Carolina in the year to 11 November. North Carolina, different year-ends and re-shipped foreign indigo may explain some of it.",
+  "Logwood: British customs counted about 3,700 tons a year for 1713-1716. Long was told 20,000 tons a year left Honduras Bay about 1774, three quarters of it in Dutch ships. If he is even half right, British import figures miss most of the trade.",
+  "Were Oaxaca's growers forced? The older view is that magistrates pushed cash advances on villages and took cochineal back at low prices. Jeremy Baskes argues it was credit that villagers wanted, and that output fell after 1780 because European demand fell. We have read only the abstract and reviews."
+ ],
+ "gaps": [
+  "No yearly series for Guatemalan indigo. Robert S. Smith's 1959 article in the Hispanic American Historical Review should have one; we could not read it.",
+  "No shipment series for brazilwood. The 10,000 quintals a year is a legal limit and a round claim by the Olinda council, not a count.",
+  "Cochineal before 1758 rests on single fleets (1587) and round numbers. Seville and Cádiz registers would fill this.",
+  "Rice by destination is known only for scattered years. The Historical Statistics table (Z 486-492) is too garbled in our scan to use.",
+  "Logwood after 1716 has no steady count, and Dutch import records were not found.",
+  "The voices of growers and field workers are nearly absent. We have a Tupi elder through a French writer and indigo workers through Spanish witnesses. No enslaved rice grower or Oaxaca nopal farmer speaks here in their own words.",
+  "Smuggling is only ever guessed at: rice by way of New England, Louisiana and Carolina indigo passed both ways, and cochineal at Veracruz."
+ ],
+ "annual_series": {
+  "note": "Full yearly runs for charts. Read from the same scans as the observations and matched to years by position; the observations carry the quoted evidence for sample years.",
+  "rice_exported_lb": {
+   "source_ids": [
+    "hs_z"
+   ],
+   "unit": "lb",
+   "scope": "South Carolina and Georgia, all destinations",
+   "note": "Series Z 481. No figure for 1705 or 1712. 1698-1724 estimated from English ledgers. Barrels taken as 350 lb to 1720, rising to 525 lb from 1755. The source thinks the totals are within 5 per cent, except 1713-1731.",
+   "values": {
+    "1698": 10407,
+    "1699": 131207,
+    "1700": 394130,
+    "1701": 194618,
+    "1702": 612646,
+    "1703": 694493,
+    "1704": 759536,
+    "1706": 267309,
+    "1707": 561185,
+    "1708": 675327,
+    "1709": 1510679,
+    "1710": 1600983,
+    "1711": 1181430,
+    "1713": 3850533,
+    "1714": 3139361,
+    "1715": 2367605,
+    "1716": 4584927,
+    "1717": 2881335,
+    "1718": 2956727,
+    "1719": 4001210,
+    "1720": 6485662,
+    "1721": 7963615,
+    "1722": 9732377,
+    "1723": 8797304,
+    "1724": 8654447,
+    "1725": 7093600,
+    "1726": 9442710,
+    "1727": 11291280,
+    "1728": 12884950,
+    "1729": 14248960,
+    "1730": 18774900,
+    "1731": 21753450,
+    "1732": 16866000,
+    "1733": 23245200,
+    "1734": 13991850,
+    "1735": 21259800,
+    "1736": 24804000,
+    "1737": 20201400,
+    "1738": 16327350,
+    "1739": 32167800,
+    "1740": 43326000,
+    "1741": 38720955,
+    "1742": 22706060,
+    "1743": 35935200,
+    "1744": 39963630,
+    "1745": 29813375,
+    "1746": 27335040,
+    "1747": 27643060,
+    "1748": 28368550,
+    "1749": 21381030,
+    "1750": 27372500,
+    "1751": 32751270,
+    "1752": 42245850,
+    "1753": 19747675,
+    "1754": 49179520,
+    "1755": 59057775,
+    "1756": 45344250,
+    "1757": 33976950,
+    "1758": 38527650,
+    "1759": 30472575,
+    "1760": 35327250,
+    "1761": 58430275,
+    "1762": 47435325,
+    "1763": 61959450,
+    "1764": 55937250,
+    "1765": 65710575,
+    "1766": 48396600,
+    "1767": 63465150,
+    "1768": 77284200,
+    "1769": 73078950,
+    "1770": 83708625,
+    "1771": 81755100,
+    "1772": 69218625,
+    "1773": 81476325,
+    "1774": 76265700
+   }
+  },
+  "rice_exported_charleston_barrels_1783_1789": {
+   "source_ids": [
+    "hs_z"
+   ],
+   "unit": "barrels",
+   "scope": "Charleston only",
+   "note": "Different scope from the line above. Do not join them.",
+   "values": {
+    "1783": 24255,
+    "1784": 61974,
+    "1785": 63732,
+    "1786": 66557,
+    "1787": 65195,
+    "1788": 82400,
+    "1789": 100000
+   }
+  },
+  "indigo_exported_thousand_lb": {
+   "source_ids": [
+    "hs_z"
+   ],
+   "unit": "thousand lb",
+   "scope": "South Carolina and Georgia 1755-1772; South Carolina alone 1747-1754 and 1773-1775",
+   "note": "Series Z 432-433. 1767 missing. 1773 is the year to 11 November, 1774 the 11 months to 6 October, and 1775 only six and a half months to 24 February. The scan blurs the note numbers; we matched them by the dates.",
+   "values": {
+    "1747": 138.3,
+    "1748": 62.2,
+    "1749": 138.3,
+    "1750": 63.1,
+    "1751": 19.9,
+    "1752": 3.8,
+    "1753": 28.5,
+    "1754": 129.6,
+    "1755": 308.0,
+    "1756": 232.1,
+    "1757": 894.5,
+    "1758": 572.6,
+    "1759": 696.2,
+    "1760": 519.3,
+    "1761": 385.6,
+    "1762": 264.4,
+    "1763": 447.7,
+    "1764": 543.2,
+    "1765": 351.9,
+    "1766": 506.2,
+    "1768": 517.7,
+    "1769": 416.6,
+    "1770": 573.1,
+    "1771": 454.1,
+    "1772": 759.8,
+    "1773": 720.6,
+    "1774": 747.2,
+    "1775": 1122.2
+   }
+  },
+  "indigo_exported_charleston_thousand_lb_1783_1788": {
+   "source_ids": [
+    "hs_z"
+   ],
+   "unit": "thousand lb",
+   "scope": "Charleston only",
+   "note": "1783 is 827 casks at 350 lb.",
+   "values": {
+    "1783": 289.5,
+    "1784": 713.9,
+    "1785": 626.2,
+    "1786": 757.1,
+    "1787": 974.1,
+    "1788": 833.5
+   }
+  },
+  "cochineal_registered_oaxaca": {
+   "source_ids": [
+    "lerdo"
+   ],
+   "unit": "libras; mean price in reales per libra; value in pesos",
+   "scope": "Province of Oaxaca",
+   "note": "Document 55. Half pounds dropped. The scan misprints several years and halves; every row was tested as price x weight / 8 = value. Rows that miss by more than 0.2 per cent: 1766, 1782, 1784, 1791, 1804, 1807, 1812, 1816. For 1784 the weight is probably 585,900, not 535,900. 1820 is missing.",
+   "values": {
+    "1758": {
+     "libras": 675562,
+     "reales": 16.5,
+     "pesos": 1393346
+    },
+    "1759": {
+     "libras": 686812,
+     "reales": 16.5,
+     "pesos": 1416549
+    },
+    "1760": {
+     "libras": 1067625,
+     "reales": 16,
+     "pesos": 2135250
+    },
+    "1761": {
+     "libras": 788625,
+     "reales": 15,
+     "pesos": 1478671
+    },
+    "1762": {
+     "libras": 832500,
+     "reales": 14.75,
+     "pesos": 1534921
+    },
+    "1763": {
+     "libras": 599625,
+     "reales": 15.5,
+     "pesos": 1161773
+    },
+    "1764": {
+     "libras": 898875,
+     "reales": 19.5,
+     "pesos": 2191007
+    },
+    "1765": {
+     "libras": 1082250,
+     "reales": 18.5,
+     "pesos": 2502753
+    },
+    "1766": {
+     "libras": 932625,
+     "reales": 19.5,
+     "pesos": 2073273
+    },
+    "1767": {
+     "libras": 849375,
+     "reales": 19.5,
+     "pesos": 2070351
+    },
+    "1768": {
+     "libras": 621000,
+     "reales": 22.5,
+     "pesos": 1746562
+    },
+    "1769": {
+     "libras": 1024312,
+     "reales": 24.5,
+     "pesos": 3136957
+    },
+    "1770": {
+     "libras": 1043437,
+     "reales": 25,
+     "pesos": 3260742
+    },
+    "1771": {
+     "libras": 1050187,
+     "reales": 32,
+     "pesos": 4200750
+    },
+    "1772": {
+     "libras": 839677,
+     "reales": 30,
+     "pesos": 3148790
+    },
+    "1773": {
+     "libras": 782437,
+     "reales": 25.5,
+     "pesos": 2494018
+    },
+    "1774": {
+     "libras": 1558125,
+     "reales": 17.5,
+     "pesos": 3408398
+    },
+    "1775": {
+     "libras": 837000,
+     "reales": 16,
+     "pesos": 1674000
+    },
+    "1776": {
+     "libras": 808550,
+     "reales": 17,
+     "pesos": 1718168
+    },
+    "1777": {
+     "libras": 1244812,
+     "reales": 15,
+     "pesos": 2334023
+    },
+    "1778": {
+     "libras": 1057800,
+     "reales": 16,
+     "pesos": 2115000
+    },
+    "1779": {
+     "libras": 842625,
+     "reales": 15,
+     "pesos": 1579921
+    },
+    "1780": {
+     "libras": 1385437,
+     "reales": 17,
+     "pesos": 2944054
+    },
+    "1781": {
+     "libras": 464625,
+     "reales": 17,
+     "pesos": 987318
+    },
+    "1782": {
+     "libras": 1035675,
+     "reales": 17,
+     "pesos": 2265539
+    },
+    "1783": {
+     "libras": 990000,
+     "reales": 18,
+     "pesos": 2227500
+    },
+    "1784": {
+     "libras": 535900,
+     "reales": 16,
+     "pesos": 1171800
+    },
+    "1785": {
+     "libras": 537750,
+     "reales": 17,
+     "pesos": 1142718
+    },
+    "1786": {
+     "libras": 610875,
+     "reales": 16.5,
+     "pesos": 1259929
+    },
+    "1787": {
+     "libras": 451125,
+     "reales": 16,
+     "pesos": 902250
+    },
+    "1788": {
+     "libras": 317662,
+     "reales": 16,
+     "pesos": 635324
+    },
+    "1789": {
+     "libras": 478125,
+     "reales": 15.5,
+     "pesos": 926367
+    },
+    "1790": {
+     "libras": 471150,
+     "reales": 16,
+     "pesos": 942300
+    },
+    "1791": {
+     "libras": 538650,
+     "reales": 16.5,
+     "pesos": 1410340
+    },
+    "1792": {
+     "libras": 433125,
+     "reales": 15.5,
+     "pesos": 839085
+    },
+    "1793": {
+     "libras": 334250,
+     "reales": 13.5,
+     "pesos": 564053
+    },
+    "1794": {
+     "libras": 655550,
+     "reales": 10.5,
+     "pesos": 860409
+    },
+    "1795": {
+     "libras": 584125,
+     "reales": 12,
+     "pesos": 876187
+    },
+    "1796": {
+     "libras": 207450,
+     "reales": 17.5,
+     "pesos": 453796
+    },
+    "1797": {
+     "libras": 493425,
+     "reales": 15.5,
+     "pesos": 956010
+    },
+    "1798": {
+     "libras": 512325,
+     "reales": 18,
+     "pesos": 1152731
+    },
+    "1799": {
+     "libras": 452675,
+     "reales": 19.5,
+     "pesos": 1103395
+    },
+    "1800": {
+     "libras": 374400,
+     "reales": 19,
+     "pesos": 889200
+    },
+    "1801": {
+     "libras": 406012,
+     "reales": 18,
+     "pesos": 913528
+    },
+    "1802": {
+     "libras": 433550,
+     "reales": 19,
+     "pesos": 1029681
+    },
+    "1803": {
+     "libras": 559350,
+     "reales": 21,
+     "pesos": 1468229
+    },
+    "1804": {
+     "libras": 346500,
+     "reales": 28.5,
+     "pesos": 1134406
+    },
+    "1805": {
+     "libras": 191250,
+     "reales": 23,
+     "pesos": 549843
+    },
+    "1806": {
+     "libras": 251550,
+     "reales": 27,
+     "pesos": 848981
+    },
+    "1807": {
+     "libras": 341550,
+     "reales": 29,
+     "pesos": 1143118
+    },
+    "1808": {
+     "libras": 358200,
+     "reales": 29,
+     "pesos": 1298475
+    },
+    "1809": {
+     "libras": 343350,
+     "reales": 33,
+     "pesos": 1416318
+    },
+    "1810": {
+     "libras": 545727,
+     "reales": 29,
+     "pesos": 1978261
+    },
+    "1811": {
+     "libras": 478912,
+     "reales": 28.5,
+     "pesos": 1706069
+    },
+    "1812": {
+     "libras": 199800,
+     "reales": 20,
+     "pesos": 449500
+    },
+    "1813": {
+     "libras": 178875,
+     "reales": 15,
+     "pesos": 335390
+    },
+    "1814": {
+     "libras": 327937,
+     "reales": 25,
+     "pesos": 1024804
+    },
+    "1815": {
+     "libras": 283275,
+     "reales": 24,
+     "pesos": 849825
+    },
+    "1816": {
+     "libras": 358687,
+     "reales": 32,
+     "pesos": 1410748
+    },
+    "1817": {
+     "libras": 315000,
+     "reales": 29,
+     "pesos": 1141875
+    },
+    "1818": {
+     "libras": 250412,
+     "reales": 28.5,
+     "pesos": 892092
+    },
+    "1819": {
+     "libras": 493200,
+     "reales": 27.5,
+     "pesos": 1695375
+    }
+   }
+  },
+  "cochineal_veracruz_to_spain_arrobas": {
+   "source_ids": [
+    "lerdo"
+   ],
+   "unit": "arrobas",
+   "scope": "fine cochineal",
+   "note": "Printed as a column without years in the scan; years placed by order, and 1802-1804 confirmed by the yearly balances. 1805 has no entry. 1803 reads 27,251 here.",
+   "values": {
+    "1796": 6112,
+    "1797": 838,
+    "1798": 12220,
+    "1799": 40602,
+    "1800": 5150,
+    "1801": 3848,
+    "1802": 43277,
+    "1803": 27251,
+    "1804": 11737,
+    "1806": 4254,
+    "1807": 2823,
+    "1808": 7374,
+    "1809": 21560,
+    "1810": 20415,
+    "1811": 11215,
+    "1812": 7664,
+    "1813": 6381,
+    "1814": 2993,
+    "1815": 21006,
+    "1816": 11434,
+    "1817": 14640,
+    "1818": 4961,
+    "1819": 21704,
+    "1820": 15956
+   }
+  },
+  "england_customs_1773_1782": {
+   "source_ids": [
+    "sheff83",
+    "sheff83b"
+   ],
+   "unit": "rice in cwt; indigo and cochineal in lb",
+   "scope": "imports into England, all origins, years ending at Christmas",
+   "note": "Indigo for 1774, 1776 and 1779 is not legible in either scan.",
+   "values": {
+    "rice": {
+     "1773": 457122,
+     "1774": 425359,
+     "1775": 577149,
+     "1776": 6436,
+     "1777": 13016,
+     "1778": 11431,
+     "1779": 65,
+     "1780": 822,
+     "1781": 40146,
+     "1782": 2716
+    },
+    "indigo": {
+     "1773": 1518552,
+     "1775": 2454811,
+     "1777": 818458,
+     "1778": 756798,
+     "1780": 511549,
+     "1781": 1032610,
+     "1782": 569443
+    },
+    "cochineal": {
+     "1773": 169245,
+     "1774": 238415,
+     "1775": 198053,
+     "1776": 211147,
+     "1777": 194159,
+     "1778": 130255,
+     "1779": 100891,
+     "1780": 99057,
+     "1781": 124566,
+     "1782": 104216
+    }
+   }
+  }
+ }
+}
