@@ -1,0 +1,18 @@
+# Research corpus
+
+94 dossiers on the colonial Americas, 1492–1804, with their fact-check reviews.
+
+- `BRIEF.md`: the rules every researcher followed, and the dossier format
+- `units.json`: the list of dossiers and shared place ids
+- `dossiers/`: one JSON file per colony, people, trade flow or theme
+- `reviews/`: what the independent fact-checkers found, changed and left open
+- `data/`: reconciled tables
+- `tools/`: `src.py` fetches and searches public texts; `check.py` confirms that quoted evidence is in the cited text
+
+`verification` on each item means: `read_in_source` (passage found in an opened text), `search_snippet` (seen in a search
+result or abstract) or `recalled` (general knowledge, unchecked). `evidence` is raw scan text; show readers `text`.
+
+**Credits.** Slave trade estimates: SlaveVoyages, www.slavevoyages.org, read 22 December 2026, used under its
+non-commercial Creative Commons terms (CC BY-NC 3.0 as reported on its site). Colonial statistics: U.S. Census Bureau,
+*Historical Statistics of the United States, Colonial Times to 1970*, chapter Z. Each dossier lists its own sources. Some
+short evidence passages come from modern editions; confirm terms before republishing them.
