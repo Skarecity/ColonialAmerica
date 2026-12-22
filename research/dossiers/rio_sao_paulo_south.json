@@ -1,0 +1,1716 @@
+{
+ "id": "rio_sao_paulo_south",
+ "name": "Rio de Janeiro, São Paulo and the south",
+ "kind": "colony",
+ "summary": "This was three linked places. São Paulo, a poor town behind the coastal mountains, lived by capturing Native people. Its raiders, many of mixed Tupi descent and most of them marching with Tupi allies, emptied the Guarani missions of Guairá around 1630 and were stopped by a Guarani army in 1641. Rio de Janeiro was won from the French and the Tamoio in the 1560s. It made sugar, then became the gate to the gold of Minas Gerais after 1695, and the capital of Brazil in 1763. It was also one of the largest slave ports in the Americas. Landings in the south-east rose from about 72,000 in the last quarter of the 1600s to 270,000 a century later. The far south, contested with Spain and home to Guarani, Charrua and Minuano peoples, was held by forts, Azorean farmers and cattle. By 1805 it sent out over 570,000 arrobas of dried beef a year, prepared in salting works by enslaved Africans. The arrival of the Portuguese court in 1808 made Rio the seat of an empire.",
+ "observations": [
+  {
+   "metric": "births of enslaved children",
+   "group": "african_enslaved",
+   "year": 1798,
+   "value": 781,
+   "unit": "births",
+   "scope": "City of Rio de Janeiro",
+   "note": "The 1,349 are free births.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Pessoas livres nascidas neste ano Escravos Total 1 .349 781 2.130"
+  },
+  {
+   "metric": "communicants",
+   "group": "total",
+   "year": 1749,
+   "value": 24397,
+   "unit": "people of communion age",
+   "scope": "City of Rio de Janeiro",
+   "note": "Leaves out young children and anyone not on the church lists.",
+   "derived": true,
+   "formula": "written in words: 24,397",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "contained twenty-four thousand three hun- dred and ninety-seven communicants"
+  },
+  {
+   "metric": "deaths of enslaved people",
+   "group": "african_enslaved",
+   "year": 1798,
+   "value": 1360,
+   "unit": "deaths",
+   "scope": "City of Rio de Janeiro",
+   "note": "Against 781 births to enslaved mothers in the same table. The almanac does not say how many were African-born.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Escravos falecidos 1.360 Total dos mortos 2.296"
+  },
+  {
+   "metric": "deaths on the ocean crossing",
+   "group": "african_enslaved",
+   "year": 1792,
+   "value": 875,
+   "unit": "people",
+   "scope": "Ships reaching Rio de Janeiro",
+   "note": "About 9.4% of those shipped, if the 875 are extra to the 8,412 landed.",
+   "derived": true,
+   "formula": "written in words: 875; rate = 875 / (8,412 + 875)",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the importation of slaves in that year was eight thousand four hundred and twelve, and eight hundred and seventy-five Negroes died upon the passage"
+  },
+  {
+   "metric": "dried and salted meat received from Rio Grande",
+   "group": "n/a",
+   "year": 1798,
+   "value": 143425,
+   "unit": "arrobas",
+   "scope": "City of Rio de Janeiro",
+   "note": "The almanac says only 'meat of Rio Grande'. That it was preserved is our inference from the distance.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Ditas de carne do Rio Grande 143.425"
+  },
+  {
+   "metric": "dried beef exported",
+   "group": "n/a",
+   "year": 1805,
+   "value": 574051,
+   "unit": "arrobas",
+   "scope": "Rio Grande do Sul, as exports by sea",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "No ano de 1805, exportaram-se do Rio Grande 196.762 couros de boi, 574.051 arrobas de catne-seca"
+  },
+  {
+   "metric": "dried beef exported",
+   "group": "n/a",
+   "year": 1807,
+   "value": 600135,
+   "unit": "arrobas",
+   "scope": "Rio Grande do Sul, as exports by sea",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Em 1807, 231.784 couros de boi, 600.135 arrobas de carne-seca"
+  },
+  {
+   "metric": "dried beef exported",
+   "group": "n/a",
+   "year": 1808,
+   "value": 494102,
+   "unit": "arrobas",
+   "scope": "Rio Grande do Sul, as exports by sea",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Em 1808, 141.456 couros de boi, 494.102 arrobas de carne-seca"
+  },
+  {
+   "metric": "dried beef exported",
+   "group": "n/a",
+   "year": 1811,
+   "value": 713953,
+   "unit": "arrobas",
+   "scope": "Rio Grande do Sul, as exports by sea",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Em 1811, 230.870 couros de boi, 5.802 couros de égua, 713.953 arrobas de carne-seca"
+  },
+  {
+   "metric": "enslaved Africans landed in one year",
+   "group": "african_enslaved",
+   "year": 1792,
+   "value": 8412,
+   "unit": "people",
+   "scope": "Port of Rio de Janeiro",
+   "derived": true,
+   "formula": "written in words: 8,412",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the importation of slaves in that year was eight thousand four hundred and twelve, and eight hundred and seventy-five Negroes died upon the passage"
+  },
+  {
+   "metric": "gold bars declared",
+   "group": "n/a",
+   "year": 1798,
+   "value": 1317605410,
+   "unit": "réis",
+   "scope": "Rio de Janeiro Intendancy",
+   "note": "12,105 bars. Declared gold only. Smuggled gold is not in it.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Barras de ouro que se manifestaram na Inten- dência desta cidade 12.105 que importaram em 1 .31 7: 605 $410"
+  },
+  {
+   "metric": "households",
+   "group": "european",
+   "year": 1585,
+   "value": 150,
+   "unit": "households (vizinhos)",
+   "scope": "City of Rio de Janeiro",
+   "note": "Households of Portuguese only. Native and African residents are left out. Cardim gives the same figure.",
+   "source_ids": [
+    "anchieta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "terá 150 vizi- nhos de Portugueses (572) e tem seu vigario"
+  },
+  {
+   "metric": "households",
+   "group": "european",
+   "year": 1585,
+   "value": 100,
+   "unit": "households (vizinhos)",
+   "scope": "Port of Santos",
+   "note": "Households of Portuguese only. Native and African residents are left out. Cardim says 80.",
+   "source_ids": [
+    "anchieta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Nesta mesma ilha está outra vila que se diz Santos e é porto de mar, aonde entram as naus ainda grandes, tem 100 vizinhos"
+  },
+  {
+   "metric": "households",
+   "group": "european",
+   "year": 1585,
+   "value": 120,
+   "unit": "households (fogos)",
+   "scope": "Town of São Paulo (Piratininga)",
+   "note": "Households of Portuguese only. Native and African residents are left out. Cardim gives the same figure.",
+   "source_ids": [
+    "anchieta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "titulada vila de S. Paulo, situada junto a um rio caudal; terá 120 fogos de Portugueses"
+  },
+  {
+   "metric": "mission village population",
+   "group": "indigenous",
+   "year": 1585,
+   "value": 1000,
+   "unit": "people",
+   "scope": "Two Jesuit-run Native villages near São Paulo, Pinheiros and São Miguel",
+   "note": "A round figure from the Jesuits who ran them.",
+   "source_ids": [
+    "anchieta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Entre ambas terão 1.000 pessoas"
+  },
+  {
+   "metric": "ox hides exported",
+   "group": "n/a",
+   "year": 1805,
+   "value": 196762,
+   "unit": "hides",
+   "scope": "Rio Grande do Sul, as exports by sea",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "No ano de 1805, exportaram-se do Rio Grande 196.762 couros de boi, 574.051 arrobas de catne-seca"
+  },
+  {
+   "metric": "ox hides exported",
+   "group": "n/a",
+   "year": 1807,
+   "value": 231784,
+   "unit": "hides",
+   "scope": "Rio Grande do Sul, as exports by sea",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Em 1807, 231.784 couros de boi, 600.135 arrobas de carne-seca"
+  },
+  {
+   "metric": "ox hides exported",
+   "group": "n/a",
+   "year": 1808,
+   "value": 141456,
+   "unit": "hides",
+   "scope": "Rio Grande do Sul, as exports by sea",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Em 1808, 141.456 couros de boi, 494.102 arrobas de carne-seca"
+  },
+  {
+   "metric": "ox hides exported",
+   "group": "n/a",
+   "year": 1811,
+   "value": 230870,
+   "unit": "hides",
+   "scope": "Rio Grande do Sul, as exports by sea",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Em 1811, 230.870 couros de boi, 5.802 couros de égua, 713.953 arrobas de carne-seca"
+  },
+  {
+   "metric": "ox hides received from Rio Grande",
+   "group": "n/a",
+   "year": 1798,
+   "value": 170886,
+   "unit": "hides",
+   "scope": "City of Rio de Janeiro",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Couros em cabelo do Rio Grande 170.886"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1799,
+   "value": 43000,
+   "unit": "people",
+   "scope": "City of Rio de Janeiro",
+   "note": "Rounded by the encyclopedia.",
+   "source_ids": [
+    "encyc"
+   ],
+   "verification": "search_snippet",
+   "evidence": "By 1799, its population was about 43,000, of which one-third were slaves."
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1808,
+   "low": 60000,
+   "high": 100000,
+   "unit": "people",
+   "scope": "City of Rio de Janeiro",
+   "note": "Low is Luccock's own estimate. High is Mawe's: 'estimated at a hundred thousand souls'.",
+   "derived": true,
+   "formula": "low from Luccock in words; high from Mawe in words",
+   "source_ids": [
+    "luccock",
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Rio was said to contain eighty thousand inhabitants; but it appeared to me that the estimate was considerably too high. On counting the streets, and the number of houses in many of them, I thought that there might be about four thousand dwellings ; the average number of persons in each was probably fifteen; making a population of sixty thousand"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1807,
+   "low": 15000,
+   "high": 20000,
+   "unit": "people",
+   "scope": "City of São Paulo",
+   "note": "A visitor's estimate, written in words.",
+   "derived": true,
+   "formula": "fifteen thousand to twenty thousand",
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The population of this place amounts to full fifteen thousand souls : perhaps nearer twenty thousand"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1801,
+   "value": 60000,
+   "unit": "people",
+   "scope": "Rio Grande do Sul",
+   "note": "Probably too high; see disputes.",
+   "derived": true,
+   "formula": "sixty thousand",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "whole population of this province was about sixty-thou-— Jwetige. 820d in 1801"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1820,
+   "value": 32000,
+   "unit": "people",
+   "scope": "Rio Grande do Sul captaincy, with the Missions",
+   "note": "Reported to Saint-Hilaire in July 1820 by the customs inspector. The figures may describe an earlier count, about 1814. The source's words are 'free men of colour' and 'enslaved men of colour'.",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "população se ele- va a 32.000 brancos, 5.399 homens de cor livres, 20.611 homens de cor escravizados, e 8.655 índios"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1820,
+   "value": 5399,
+   "unit": "people",
+   "scope": "Rio Grande do Sul captaincy, with the Missions",
+   "note": "Reported to Saint-Hilaire in July 1820 by the customs inspector. The figures may describe an earlier count, about 1814. The source's words are 'free men of colour' and 'enslaved men of colour'.",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "população se ele- va a 32.000 brancos, 5.399 homens de cor livres, 20.611 homens de cor escravizados, e 8.655 índios"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1820,
+   "value": 20611,
+   "unit": "people",
+   "scope": "Rio Grande do Sul captaincy, with the Missions",
+   "note": "Reported to Saint-Hilaire in July 1820 by the customs inspector. The figures may describe an earlier count, about 1814. The source's words are 'free men of colour' and 'enslaved men of colour'.",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "população se ele- va a 32.000 brancos, 5.399 homens de cor livres, 20.611 homens de cor escravizados, e 8.655 índios"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1820,
+   "value": 8655,
+   "unit": "people",
+   "scope": "Rio Grande do Sul captaincy, with the Missions",
+   "note": "Reported to Saint-Hilaire in July 1820 by the customs inspector. The figures may describe an earlier count, about 1814. The source's words are 'free men of colour' and 'enslaved men of colour'.",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "população se ele- va a 32.000 brancos, 5.399 homens de cor livres, 20.611 homens de cor escravizados, e 8.655 índios"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1795,
+   "value": 30000,
+   "unit": "people",
+   "scope": "Santa Catarina",
+   "note": "'More than' 30,000, so a floor. The year is that of the São Paulo figure in the same sentence.",
+   "derived": true,
+   "formula": "30 mil = 30,000",
+   "source_ids": [
+    "varnhagen"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a de Minas se orçava em 450 mil e Santa Catharina em mais de 30 mil"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1795,
+   "value": 160000,
+   "unit": "people",
+   "scope": "São Paulo captaincy",
+   "note": "An estimate, not a count.",
+   "derived": true,
+   "formula": "160 mil = 160,000",
+   "source_ids": [
+    "varnhagen"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A população de S. Paulo em 1795 se orçava em 160 mil habitantes, com um augmento annual de quatro mil almas"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1765,
+   "value": 45656,
+   "unit": "people",
+   "scope": "São Paulo captaincy, without the capital",
+   "note": "Too low. It left out almost all enslaved people and some free ones. Do not join it to the later points.",
+   "source_ids": [
+    "marcilio_web"
+   ],
+   "verification": "search_snippet",
+   "evidence": "el censo de 1765 registra unos 45.656 habitantes, pero es el único levantamiento que casi no incluye a la población esclava"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1798,
+   "value": 141041,
+   "unit": "people",
+   "scope": "São Paulo captaincy, without the capital",
+   "note": "22,751 households, 6.2 people each.",
+   "source_ids": [
+    "marcilio_web"
+   ],
+   "verification": "search_snippet",
+   "evidence": "1798 141.041 22.751 6 .2"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1808,
+   "value": 170754,
+   "unit": "people",
+   "scope": "São Paulo captaincy, without the capital",
+   "note": "27,633 households, 6.1 people each.",
+   "source_ids": [
+    "marcilio_web"
+   ],
+   "verification": "search_snippet",
+   "evidence": "1808 170.754 27.633 6.1"
+  },
+  {
+   "metric": "price of best white sugar",
+   "group": "n/a",
+   "year": 1711,
+   "value": 72340,
+   "unit": "réis per box of 35 arrobas",
+   "scope": "Rio de Janeiro, value delivered",
+   "note": "The scan reads some zeros as the letter o.",
+   "derived": true,
+   "formula": "72$340 = 72,340 réis",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Por 5,6oo caixas debranco rnachoa 72$34o réis"
+  },
+  {
+   "metric": "ships entering port",
+   "group": "n/a",
+   "year": 1792,
+   "value": 629,
+   "unit": "vessels",
+   "scope": "Port of Rio de Janeiro",
+   "derived": true,
+   "formula": "written in words: 629",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "six hundred and twenty-nine vessels entered its port; twenty of these were from Africa, three from the Azores, thirty-four from Portugal ; the rest were from the other ports of Brazil"
+  },
+  {
+   "metric": "sugar brought into the city by sea",
+   "group": "n/a",
+   "year": 1798,
+   "value": 714583,
+   "unit": "arrobas",
+   "scope": "City of Rio de Janeiro",
+   "note": "Arrivals from outside the bar only. Overland supplies were not counted.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Caixas de açúcar 14.769, com arrobas 714.583"
+  },
+  {
+   "metric": "sugar made in a year",
+   "group": "n/a",
+   "year": 1711,
+   "value": 10220,
+   "unit": "boxes of 35 arrobas",
+   "scope": "Rio de Janeiro captaincy",
+   "note": "A normal year. Bahia made 14,500 boxes and Pernambuco 12,300 by the same account.",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "São 10,220 caixas , e importão em Rs. 63o:796$400"
+  },
+  {
+   "metric": "sugar mills",
+   "group": "n/a",
+   "year": 1585,
+   "value": 3,
+   "unit": "mills",
+   "scope": "Rio de Janeiro captaincy",
+   "source_ids": [
+    "anchieta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "abastada de gados e fari- unhas e outros mantimentos, tem três engenhos de assucar"
+  },
+  {
+   "metric": "sugar mills",
+   "group": "n/a",
+   "year": 1711,
+   "value": 136,
+   "unit": "mills",
+   "scope": "Rio de Janeiro captaincy",
+   "note": "Written out in words. Printed in 1711, so the count is a few years older.",
+   "derived": true,
+   "formula": "cento e trinta e seis = 136",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "e os do Rio de Janeiro a cento e trinta e seis"
+  },
+  {
+   "metric": "sugar mills",
+   "group": "n/a",
+   "year": 1798,
+   "value": 616,
+   "unit": "mills",
+   "scope": "Rio de Janeiro captaincy, ten districts",
+   "note": "The ten districts add up correctly. More than half the mills (324) stood in Campos dos Goitacazes. The 253 are rum distilleries.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Campos Goitacazes 324 4 Total 616 253"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "gold in transit",
+   "from": 1695,
+   "to": 1808,
+   "rank": 1,
+   "labour": "Mined by enslaved Africans in Minas Gerais",
+   "destination": "Lisbon",
+   "text": "Crown smelting houses to collect the royal fifth stood at Taubaté, São Paulo, Paraty and Rio de Janeiro.",
+   "recalled_part": "Rio became the chief gold port once the New Road to the mines opened in the early 1700s.",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Houve até agora casa de quintar em Taubaté, na villa de S. Paulo, cm Paraty , e no Rio de Janeiro"
+  },
+  {
+   "commodity": "sugar",
+   "from": 1532,
+   "to": 1808,
+   "rank": 2,
+   "labour": "Enslaved Native people first, enslaved Africans later",
+   "destination": "Portugal",
+   "text": "Of 10,220 boxes made in Rio in a normal year around 1711, 10,100 went to Portugal and 120 stayed for local use.",
+   "recalled_part": "Rio ranked third among Brazil's sugar captaincies. Growth after 1750 came mostly from Campos dos Goitacazes.",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "No Rio de Janeiro fazem-se hum anno por outro dez mil e duzentas o vinte. As dez mil e qem vão para o Reino, a saber ; cinco mil e seiscentas de branco macho, duas mil e quinhen- tas de mascavado macho , mil e duzentas de branco balido , — 109 — ♦ oitocentas de mascavado balido, e ficão na terra cento c vinlé de varias castas, para o gasto delia"
+  },
+  {
+   "commodity": "Native captives",
+   "from": 1532,
+   "to": 1758,
+   "rank": 3,
+   "labour": "Paulistas and their Tupi allies did the raiding",
+   "destination": "Farms of the São Paulo plateau; some to Rio",
+   "text": "Carrying was one use of captives. Montoya says Paulistas sent meat and other goods down to the coast on the backs of Native men and women, 'who carry them like mules'.",
+   "recalled_part": "Before the gold strikes of the 1690s this was São Paulo's main business. Wheat grown by captives fed the coast in the 1600s. John Monteiro argued that this farm labour, and not a search for mines, drove most raids.",
+   "source_ids": [
+    "montoya"
+   ],
+   "verification": "read_in_source",
+   "evidence": "carnes ^e vaca y puerco, y esto se beneficia, y lleva á tender por la costa acuestas de indios y de indias, que como muías los cargan, aunque tengan hijos que criar"
+  },
+  {
+   "commodity": "imported goods for the mines",
+   "from": 1700,
+   "to": 1808,
+   "rank": 4,
+   "labour": "Muleteers, many of them enslaved",
+   "destination": "Minas Gerais, Goiás, Cuiabá, São Paulo, Curitiba",
+   "text": "Rio supplied the interior. Mule trains went as far as 1,500 or 2,000 miles, and went home loaded chiefly with salt for cattle and iron for the mines.",
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "This city is the chief mart of Brazil, and especially of the pro- vinces of Minas Geraes, St. Paul's, Goyazes, Cuyaba and Corritiva. The mining districts, being most populous, require the greatest pro- portion of consumable goods, and in return send the most valu- able articles of commerce, hence innumerable troops of mules are continually travelling to and from those districts ; their com- mon burden is about three cwt. each, which they carry to the almost incredible distance of 1500 or 2000 miles. Their homeward freight consists chiefly of salt for the consumption of the cattle, and iron for the working of the mines"
+  },
+  {
+   "commodity": "dried beef and hides",
+   "from": 1737,
+   "to": 1808,
+   "rank": 5,
+   "labour": "Mounted herders; enslaved Africans in the salting works",
+   "destination": "Rio, Bahia, Pernambuco, Havana",
+   "text": "The south's beef works grew on drought elsewhere. When dry years stopped Ceará from supplying meat, buyers tried Rio Grande's. Enslaved Black workers came with the salting works.",
+   "source_ids": [
+    "capistrano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "O Ceará não poude mais fornecer 288 a carne a que acostumara parte da gente do littcral, e experimentou-se o xarque do Rio Grande; diz-se que cearenses concorreram para a fundação de S. Fran- cisco de Paula, mais tarde Pelotas. Abriu-se assim uma fonte de riqueza, o gado cresceu de valor e as estan- cias, tambem aqui estabelecidas geralmente nas emi- nencias, começaram a ter alguma crganisação. Com as xarqueadas foram introduzidos os negros, que chega-. ram a muitas dezenas de mil"
+  },
+  {
+   "commodity": "mules",
+   "from": 1730,
+   "to": 1808,
+   "rank": 6,
+   "labour": "Drovers",
+   "destination": "Minas Gerais by way of Sorocaba",
+   "text": "A mule cost one or two milréis in Rio Grande. Tolls there, in São Paulo and in Minas took nearly eight times its first cost.",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In Rio Grande, where the greater number were bred, they cost from one to two milreis each; one milrea was paid at a registry in that Captaincy, three and a half here in S. Paulo, and when they reached Minas Geraes, a third impost was levied equal to the — other two; so that the whole tax amounted nearly toeighttimesas muchas the original cost"
+  },
+  {
+   "commodity": "wheat",
+   "from": 1737,
+   "to": 1808,
+   "rank": 7,
+   "labour": "Azorean settlers' farms, some enslaved labour",
+   "destination": "Rio de Janeiro",
+   "text": "Rio received 69,313 alqueires of Rio Grande wheat in 1798.",
+   "recalled_part": "Rust disease and cheap imports ruined the crop after about 1815.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Alqueires de trigo do Rio Grande 69.313"
+  },
+  {
+   "commodity": "whale oil",
+   "from": 1603,
+   "to": 1808,
+   "rank": 8,
+   "labour": "Enslaved crews and free harpooners",
+   "destination": "Lamps and mills of Brazil",
+   "text": "The whaling stations killed 239 whales in 1798 and made 3,292 pipes of oil.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Baleias que se mataram nas diferentes armações 239 Pipas de azeite que produziram 3.292"
+  }
+ ],
+ "life": [
+  {
+   "aspect": "dress",
+   "period": "1585",
+   "text": "Men in São Paulo wore coarse brown and blue wool in a style already old-fashioned in Portugal, and went to Sunday mass in rough cloaks.",
+   "source_ids": [
+    "cardim"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Vestem-se de burel, e pellótes pardos e azuejs, de pertinas compridas, como antigamente se vestiam"
+  },
+  {
+   "aspect": "food",
+   "period": "1585",
+   "text": "The plateau grew vines, figs and quinces. People drank the wine before it had finished fermenting.",
+   "source_ids": [
+    "cardim"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tem muitas vinhas e fazem vi- nho, e o bebem antes de ferver de to- dbyGoogk — lófr— lio : nunca vi ^em Portugal tantas uvas juntas, x5omo vi nestas vinhas : lem gFan* des figueiras de toda sorle de figos, l>err jaçotes, beberas, e ou Iras castas, mui- tos marmeleiros"
+  },
+  {
+   "aspect": "learning",
+   "period": "1585",
+   "text": "Six Jesuits in São Paulo taught boys to read and write and served as the settlers' only priests.",
+   "source_ids": [
+    "anchieta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Aqui residem seis dos nossos (601): Padres quatro e dois Tr- mãos: têm uma casa com oito camaras de sobrado forradas e suas oficinas bem acomodadas. Todo o edificio é novo, feito de taipa, a igreja não é muito grande. Tem cêrca cheia de frutos da terra e marmelos, rosas, cravinas, etc., e no claustro um poço de boa agua (602). Suas ocupações são: confessar e prêgar, ensinar os meninos a ler e escrever, e são como curas dos Portugueses"
+  },
+  {
+   "aspect": "family",
+   "period": "1620s-1630s",
+   "text": "Raiders stayed out two or three years, sometimes ten or twelve. Montoya says some came home to find wives who had thought them dead and had married again.",
+   "source_ids": [
+    "montoya"
+   ],
+   "verification": "read_in_source",
+   "evidence": "tal vez han estado diez j doce años, y volviendo á sus casas hallaron hijos nuevos, de los que teniéndolos ya á ellos por muer- tos, se hablan casado con sus mujeres"
+  },
+  {
+   "aspect": "work",
+   "period": "1696",
+   "text": "A royal letter split the time of Native workers under Paulista 'administration'. One week went to the administrator for pay, the next to their own fields and families.",
+   "recalled_part": "This was the rule on paper. Many Paulistas went on treating these workers as property.",
+   "source_ids": [
+    "taunay4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "dividindo-se este trabalho a sema- nas, de maneira que uma servirão aos administradores, e ou- tra ficarão nas aldèas para cuidar de suas roças e famílias"
+  },
+  {
+   "aspect": "family",
+   "period": "1738-1798",
+   "text": "Rio's foundling house had taken in 3,638 abandoned children since it opened in 1738.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Teve princípio esta administração em 14 de janeiro de 1738 pelo primeiro instituidor Romão de Matos Duarte, e desde o dito ano até o presente tem recebido a Santa Casa Expostos 3.638"
+  },
+  {
+   "aspect": "housing",
+   "period": "1807",
+   "text": "São Paulo was built of rammed earth, beaten down inside plank frames, then smoothed and coloured. Some such houses had lasted two hundred years.",
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "I have seen some houses thus built that have lasted two hundred years, and most of them have several stories"
+  },
+  {
+   "aspect": "work",
+   "period": "1807",
+   "text": "Native potters lived on the edge of São Paulo city and made cooking pots and large decorated water jars for sale.",
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In the out-skirts of the city live a number of Creolian Indians, who make earthen-ware for"
+  },
+  {
+   "aspect": "health",
+   "period": "1807",
+   "text": "Smallpox had lately killed many in São Paulo. Free vaccination was offered in a hall belonging to the governor.",
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The small-pox formerly, and indeed of late, made great havoc among the inhabi- tants, but its progress has been checked by the introduction of vaccine innoculation. Professors attended at a large hall belonging to the governor, to which the public were invited, and the operation was performed gratis"
+  },
+  {
+   "aspect": "housing",
+   "period": "1808",
+   "text": "In Rio, enslaved people hired out by day slept on the floors and in the passages of their owners' houses, rolled in blankets.",
+   "source_ids": [
+    "luccock"
+   ],
+   "verification": "read_in_source",
+   "evidence": "returned in the evening and slept there, requiring little more than shelter, and reposing on the floors or in the passages of the houses, rolled up in blankets or coverlets"
+  },
+  {
+   "aspect": "food",
+   "period": "1808",
+   "text": "In many Rio households enslaved people ate beans with a little boiled beef or bacon. Sun-dried beef from the country was the common meat.",
+   "source_ids": [
+    "luccock"
+   ],
+   "verification": "read_in_source",
+   "evidence": "had, with their.regular allowance of feijam, a small quantity of boiled beef or bacon"
+  },
+  {
+   "aspect": "work",
+   "period": "about 1809",
+   "text": "In the town of Rio Grande, owners had enslaved men taught carpentry or shoemaking and hired them out for profit.",
+   "source_ids": [
+    "luccock"
+   ],
+   "verification": "read_in_source",
+   "evidence": "to have one of them mstructed in the part of a carpenter, another taught to make and mend shoes, and the rest qualified for some distinct useful occupation; and by hiring them out"
+  },
+  {
+   "aspect": "work",
+   "period": "1820",
+   "text": "In the beef-salting works enslaved people were treated 'with much harshness'. Saint-Hilaire's host counted as one of the kinder owners, yet his slaves seemed to tremble before him.",
+   "source_ids": [
+    "sthilaire"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Nas charqueadas os negros são tratados com muito rigor. O Sr. Chaves é considerado um dos charqueadores mais humanos, no entanto ele e sua mulher só falam a seus escravos com extrema severidade, e estes pare- cem tremer diante dos seus patrões"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Tupiniquim",
+    "Portuguese of São Vicente"
+   ],
+   "from": 1532,
+   "to": 1562,
+   "nature": "alliance",
+   "text": "Staden found the Portuguese of São Vicente allied with the Tupiniquim. The Tupiniquim had enemies on both sides: the Carijó (Guarani) to the south and the Tupinambá to the north.",
+   "recalled_part": "Portuguese men married into Tupi families, João Ramalho being the best known. The alliance gave settlers captives, and gave the Tupiniquim help in their own wars.",
+   "source_ids": [
+    "staden"
+   ],
+   "verification": "read_in_source",
+   "evidence": "And the Portnguese who live therein have for allies a tribe of Brazilians who are called the Tuppin Ikin,' and the territory of this nation extends some eighty miles inwards, and about forty miles along the sea-coast, This tribe has on both sides enemies, on the south side and also on the north side. Their foes on the south side arc called the Carios, and those on the north side are known as the Tuppin Imba"
+  },
+  {
+   "parties": [
+    "Tamoio (Tupinambá of Guanabara Bay)",
+    "French"
+   ],
+   "from": 1555,
+   "to": 1567,
+   "nature": "alliance",
+   "text": "Villegaignon reached Rio in November 1555 and settled on an island in the bay. He counted on the friendship of the Native people around it.",
+   "recalled_part": "The Tamoio had their own reason to want French trade and arms: Portuguese slave raids from São Vicente.",
+   "source_ids": [
+    "capistrano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "posição esplendida contra os indios com cuja ami- zade contava, impropria, pela falta de agua a resistir aos Portuguezes"
+  },
+  {
+   "parties": [
+    "Tupi of the São Paulo plateau",
+    "Portuguese and Jesuits",
+    "Christian Tupi led by Tibiriçá"
+   ],
+   "from": 1562,
+   "to": 1562,
+   "nature": "war",
+   "text": "Tupi villages rose against São Paulo in 1562. Converts from seven or eight villages came in to defend the town against their own kin.",
+   "source_ids": [
+    "anchieta"
+   ],
+   "verification": "read_in_source",
+   "evidence": "vieram de sete ou oito aldeias, em que estavam esparzidos, a meter-se comnosco, não todos, mas sô- mente aqueles que amam a Deus"
+  },
+  {
+   "parties": [
+    "Tamoio",
+    "Portuguese of São Vicente"
+   ],
+   "from": 1563,
+   "to": 1563,
+   "nature": "treaty",
+   "text": "The Jesuits Nóbrega and Anchieta spent months among the Tamoio at Iperoig and won a peace in September 1563. The peace freed settlers to help Estácio de Sá attack Rio.",
+   "recalled_part": "The Tamoio around Guanabara and Cabo Frio were killed, enslaved or driven inland by 1575.",
+   "source_ids": [
+    "capistrano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "No anno seguinte Nobrega poude realisar o plano longamente amadurecido de entabolar pazes com Os Tamoyos, que navegando pela Bertioga traziam em con- tinuo sobresalto os moradores de Santo Amaro é de S. Vicente. Em companhia de José Anchieta, joven je- suita vindo com D. Duarte da Costa, e já muito conhe- cedor da lingua geral, embarcou para Iperoig, nas cer- “canias da hodierna Ubatuba, e depois de alguns mezes de assistencia dramatica, em que mais de uma vez a vida de ambos correu perigo, lograram o almejado escopo ( Setembro 63). Desafrontado o sertão, desopprimida a marinha do Norte, o povo da capitania poude auxiliar Estacio de Sá"
+  },
+  {
+   "parties": [
+    "Paulistas and allied Tupi",
+    "Guarani of the Guairá missions"
+   ],
+   "from": 1628,
+   "to": 1632,
+   "nature": "enslavement",
+   "text": "Montoya, who was there, says raiders entered the missions of San Antonio and San Miguel in military order and hacked people down with machetes. Those who ran into the church were killed there 'like cows in a slaughterhouse'.",
+   "source_ids": [
+    "montoya"
+   ],
+   "verification": "read_in_source",
+   "evidence": "milicia en las dos reducciones de San Antonio y San Miguel destrozando indios á machetazos. Acudie- ron los pobres indios á guarecerse en la iglesia, en donde (como en el matadero vacas) los mata- ban"
+  },
+  {
+   "parties": [
+    "Paulistas and allied Tupi",
+    "Guarani of the Guairá missions"
+   ],
+   "from": 1628,
+   "to": 1632,
+   "nature": "war",
+   "text": "Disease broke out among the captives in the raiders' camp and killed many. When the raiders marched off they set fire to the straw huts, burning a great many people inside.",
+   "recalled_part": "Montoya says the people left behind were the sick and disabled.",
+   "source_ids": [
+    "montoya"
+   ],
+   "verification": "read_in_source",
+   "evidence": "pe- garon fuego á las chozas, que todas son pajizas, donde quemaron con inhumanidad de bestias mu- chísima gente"
+  },
+  {
+   "parties": [
+    "Guarani of the Jesuit missions",
+    "Paulistas and allied Tupi"
+   ],
+   "from": 1641,
+   "to": 1641,
+   "nature": "resistance",
+   "text": "A Paulista army of about 400 white men and 2,500 to 3,000 Tupi was crushed at Mbororé in March 1641.",
+   "recalled_part": "The Guarani fought with firearms that the Jesuits had won leave to give them, and with cannon made of thick cane. The defeat ended the big raids on the missions.",
+   "source_ids": [
+    "taunay2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Eram uns 400 homens brancos e uns 2.500 a 3000 tupys que partiam para assaltar os pueblos da Companhia e em março! de 1641 deviam1 soffrer ;a derrota terrível de Mbororé"
+  },
+  {
+   "parties": [
+    "Paulistas",
+    "Jesuits"
+   ],
+   "from": 1640,
+   "to": 1653,
+   "nature": "law",
+   "text": "A papal letter was read out in Rio and caused a riot. In São Paulo the townsmen threw the Jesuits out. The Jesuits came back only years later, after long bargaining.",
+   "source_ids": [
+    "capistrano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "as lettras pontificias no Rio, alborotou-se a população, e a bulla ficou sus- pensa. A irritação propagou-se pela marinha e inten- sificou-se em serra acima. Defendidos por seu cami- nho inexpugnavel, os paulistas expulsaram os Jesuitas que só voltaram annos depois, à força de negociações e concessões",
+   "recalled_part": "The letter threatened excommunication for enslaving Native people. The Jesuits returned in 1653."
+  },
+  {
+   "parties": [
+    "Carijó workers of Luís Castanho",
+    "Luís Castanho and his sons"
+   ],
+   "from": 1671,
+   "to": 1671,
+   "nature": "resistance",
+   "text": "On a raid in 1671, Castanho's own Carijó workers, worn down by hunger and hardship, banded together to kill him and his sons. He died of an arrow wound after 24 hours.",
+   "source_ids": [
+    "taunay4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fez ultima entrada em 1671. levando so- mente dois filhos legítimos e dois bastardos, com um corpo dos seus Carijós chamados naquelle tempo administrados, os quaes não se accomodando com a vida penosa de fomes e ou- tras necessidades, se uniram todos para matarem o seu admi- nistrador Luiz Castanho, e aos filhos. Para este eífeito, lhes lembrou roubarem as armas de fogo que tinham os brancos: e sendo presentido o ladrão com alguns companheiros, en- traram a dar-lhe porretadas os filhos de Luiz Castanho, o qual ouvindo este estrondo abriu a porta do seu quarto, tra- zendo uma luz de candêa de cera na mão. quando de fóra lhe dispararam uma frecha que lhe penetrou o vasio e durou com vida 24 horas"
+  },
+  {
+   "parties": [
+    "Enslaved Africans from Angola and Benguela",
+    "Rio merchants"
+   ],
+   "from": 1798,
+   "to": 1798,
+   "nature": "enslavement",
+   "text": "In 1798 Rio's almanac listed captives in its yearly table of goods: 3,609 people from Angola and 3,822 from Benguela, on the lines between the sheep and the whales.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Carneiros 123 Escravos vindos de Angola 3 . 609 Ditos de Benguela 3.822 Baleias que se mataram"
+  },
+  {
+   "parties": [
+    "Guarani of the seven eastern missions",
+    "Portugal",
+    "Spain"
+   ],
+   "from": 1750,
+   "to": 1756,
+   "nature": "land_loss",
+   "text": "The 1750 treaty gave Portugal seven Guarani mission towns in exchange for Colônia do Sacramento. The people had to leave, taking only what they could move.",
+   "recalled_part": "The Guarani fought removal and were beaten by a joint Spanish and Portuguese army in 1756. The treaty was cancelled in 1761. Luso-Brazilian fighters took the seven towns in 1801.",
+   "source_ids": [
+    "capistrano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Em troca da colonia do Sacramento e navegação exclusiva do Prata, a Espanha cedera a Portugal a na- vegação do Uruguay com os sete povos das missões je- suiticas: São Nicolau, São Miguel, São Luiz Gonzaga, São Borja, São Lourenço, São João e Santo Angelo, fundados entre 1687 e 17/07, alguns com os restos de reducções que escaparam à sanha dos mamalucos. Ceder terras com habitantes é amputação dolorosa, ainda hoje 257 praticada; entregar as terras, deixando os bens de raiz, levando os moradores apenas os moveis e semoventes"
+  },
+  {
+   "parties": [
+    "Native peoples the settlers called 'Bugres'",
+    "Paulistas"
+   ],
+   "from": 1700,
+   "to": 1808,
+   "nature": "war",
+   "text": "At the time of the court's move in 1808, unconquered Native peoples whom settlers called 'Bugres' lived in the country between the Tietê and the Uruguay. They grew maize and pulses, hunted, and stored pine nuts.",
+   "recalled_part": "'Bugre' was an insult. These were chiefly Kaingang and Xokleng. A royal order of November 1808 declared war on them and let captors hold prisoners for 15 years. The scan is damaged here, so parts of Southey's sentence are missing.",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "not cleared their own Captaincy of the savag sometimes crossed the Parana, to annoy the and the country between the 'Tieté and the U: the time of the Removal, ee by 0 IIISTORY OF BRAZIL. 855 name of Bugres. The men were entirely naked; the women CHAP - made for themselves a short petticoat with the thread of the acroa. ‘They broke the ground with wooden instruments (which they wrought with stone tools), and cultivated maize, pulse, and other esculents: but they trusted much to the chace for their subsistence, and to the wild fruits, especially the pine nuts"
+  }
+ ],
+ "mother_country": [
+  {
+   "from": 1609,
+   "to": 1611,
+   "text": "A law of 30 July 1609 declared all Native people of Brazil free. After protests from the governor and settlers, a second law followed on 10 September 1611.",
+   "recalled_part": "The 1611 law again allowed the enslavement of captives taken in 'just war', which left Paulistas a wide loophole.",
+   "source_ids": [
+    "taunay1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Dispunha este decreto que, aos indios todos, declarava o soberano «por livres conforme o direito e seu nas- cimento natural» impondo-se ao mesmo tempo penas severas"
+  },
+  {
+   "from": 1639,
+   "to": 1640,
+   "text": "Spain's king, who then also ruled Portugal, declared the Paulista raids contrary to all human and divine law and ordered the captives freed.",
+   "recalled_part": "São Paulo ignored the order. The edict answered Montoya's petition in Madrid.",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "contrary to all laws, human and ‘divine, ‘and: cognizable by: the Holy Office. ‘I'he enslaved Indians were ordered ie liberty"
+  },
+  {
+   "from": 1696,
+   "to": 1758,
+   "text": "The crown gave Paulistas legal 'administration' of Native workers. The workers were free in name but bound to serve.",
+   "recalled_part": "Pombal's laws of 1755-58 ended the system on paper.",
+   "source_ids": [
+    "taunay4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Serão livres no temporal mas Obrigados a trabalhar e servir aos administradores"
+  },
+  {
+   "from": 1763,
+   "to": 1808,
+   "text": "The crown moved the capital of Brazil from Bahia to Rio, because Rio was nearer the mines and the Plata frontier and better fortified.",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "That city, being nearer both to the Mines and mdm w to the Plata, was become of greater importance than Bahia, and i 4 had moreover the advantage of greater security ; for its port was ; . strongly fortified"
+  },
+  {
+   "from": 1789,
+   "to": 1808,
+   "text": "Some other parts of the captaincy were forbidden to ship from any port but Santos, a rule Southey called 'injurious and obnoxious'.",
+   "recalled_part": "Governor Bernardo José de Lorena imposed the rule in 1789.",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "an injurious and obnoxious privilege, by whicE = ; ‘some other parts of the Captaincy were prohibited from sending * dees. their produce to any other port"
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1576,
+   "to": 1600,
+   "value": 4770,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all south-east Brazil. It leaves out those who died at sea. The estimate for 1551-1575 is zero.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1576-1600: 4,770 people landed in South-east Brazil (region group: Brazil)."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1601,
+   "to": 1625,
+   "value": 32395,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all south-east Brazil. It leaves out those who died at sea.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1601-1625: 32,395 people landed in South-east Brazil (region group: Brazil)."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1626,
+   "to": 1650,
+   "value": 48317,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all south-east Brazil. It leaves out those who died at sea.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1626-1650: 48,317 people landed in South-east Brazil (region group: Brazil)."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1651,
+   "to": 1675,
+   "value": 68247,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all south-east Brazil. It leaves out those who died at sea.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1651-1675: 68,247 people landed in South-east Brazil (region group: Brazil)."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1676,
+   "to": 1700,
+   "value": 72123,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all south-east Brazil. It leaves out those who died at sea.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1676-1700: 72,123 people landed in South-east Brazil (region group: Brazil)."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1701,
+   "to": 1725,
+   "value": 121938,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all south-east Brazil. It leaves out those who died at sea.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1701-1725: 121,938 people landed in South-east Brazil (region group: Brazil).",
+   "recalled_part": "Many were sent on to the mines, so this is not a count of who stayed."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1726,
+   "to": 1750,
+   "value": 159524,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all south-east Brazil. It leaves out those who died at sea.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1726-1750: 159,524 people landed in South-east Brazil (region group: Brazil).",
+   "recalled_part": "Many were sent on to the mines, so this is not a count of who stayed."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1751,
+   "to": 1775,
+   "value": 204942,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all south-east Brazil. It leaves out those who died at sea.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1751-1775: 204,942 people landed in South-east Brazil (region group: Brazil).",
+   "recalled_part": "Many were sent on to the mines, so this is not a count of who stayed."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1776,
+   "to": 1800,
+   "value": 270158,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all south-east Brazil. It leaves out those who died at sea.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1776-1800: 270,158 people landed in South-east Brazil (region group: Brazil).",
+   "recalled_part": "Many were sent on to the mines, so this is not a count of who stayed."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1801,
+   "to": 1825,
+   "value": 499565,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all south-east Brazil. It leaves out those who died at sea. The period runs on past 1808.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1801-1825: 499,565 people landed in South-east Brazil (region group: Brazil).",
+   "recalled_part": "Many were sent on to the mines, so this is not a count of who stayed."
+  },
+  {
+   "commodity": "enslaved Guarani",
+   "from_place": "paraguay",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1628,
+   "to": 1639,
+   "value": 30000,
+   "unit": "people, minimum, whole period",
+   "text": "The Spanish king said Paulistas had carried off more than 30,000 people from Guairá alone. The figure rests on Jesuit complaints.",
+   "derived": true,
+   "formula": "thirty thousand",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Paulistas, who. had: carried away more than: thirty thousand slaves from Guayra"
+  },
+  {
+   "commodity": "sugar",
+   "from_place": "rio_sao_paulo_south",
+   "to_place": "portugal",
+   "from": 1711,
+   "to": 1711,
+   "value": 10100,
+   "unit": "boxes of 35 arrobas per year",
+   "text": "Rio's sugar for Portugal in a normal year.",
+   "derived": true,
+   "formula": "dez mil e cem = 10,100",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "dez mil e duzentas o vinte. As dez mil e qem vão para o Reino, a saber ; cinco mil e seiscentas de branco macho"
+  },
+  {
+   "commodity": "enslaved Africans",
+   "from_place": "west_central_africa",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1798,
+   "to": 1798,
+   "value": 3609,
+   "unit": "people",
+   "text": "From Angola. Part of the 25-year landing estimate for 1776-1800, not extra to it.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Escravos vindos de Angola 3 . 609"
+  },
+  {
+   "commodity": "enslaved Africans",
+   "from_place": "west_central_africa",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1798,
+   "to": 1798,
+   "value": 3822,
+   "unit": "people",
+   "text": "From Benguela. Part of the 25-year landing estimate for 1776-1800, not extra to it.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Ditos de Benguela 3.822"
+  },
+  {
+   "commodity": "money remitted by merchants",
+   "from_place": "rio_sao_paulo_south",
+   "to_place": "portugal",
+   "from": 1792,
+   "to": 1792,
+   "value": 254500000,
+   "unit": "réis",
+   "text": "Cash that Rio merchants sent to Portugal to settle their accounts. Southey puts it at about 70,000 pounds sterling.",
+   "derived": true,
+   "formula": "254.5 contos x 1,000,000 réis",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the balance which the merchants remitted in money to Portugal, two hundred and « veeiary Riv de Jae fiity-four contos and a half"
+  },
+  {
+   "commodity": "brandy",
+   "from_place": "portugal",
+   "to_place": "rio_sao_paulo_south",
+   "from": 1798,
+   "to": 1798,
+   "value": 987,
+   "unit": "pipes",
+   "text": "Brandy 'of the Kingdom' landed at Rio, against 3,547 pipes of Brazilian rum.",
+   "source_ids": [
+    "almanac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Pipas de aguardente do Reino 987 Barris de dita : . • • 51 Pipas de aguardente da terra 3.547"
+  },
+  {
+   "commodity": "dried beef",
+   "from_place": "rio_sao_paulo_south",
+   "to_place": "bahia",
+   "from": 1803,
+   "to": 1803,
+   "value": 40,
+   "unit": "ships in the trade, about 250 tons each",
+   "text": "About forty ships carried Rio Grande beef to Bahia. They took back rum, sugar, crockery and European goods, which were traded for smuggled Spanish silver.",
+   "derived": true,
+   "formula": "quarenta = 40",
+   "source_ids": [
+    "capistrano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Na Bahia, por 1803, cerca de quarenta navios de duzentos - cincoenta toneladas cada um emprega- vam-se no commercio do xarque do Rio Grande, que mal 'completavam a viagem dentro de dois annos. Le- vavam da Bahia aguardente, assucar, louça, merca- dorias europeas, principalmente inglezas e allemãs, que passavam por prata de contrabando em Maldonado e Montevidéo"
+  }
+ ],
+ "events": [
+  {
+   "year": 1532,
+   "title": "São Vicente founded",
+   "text": "Martim Afonso de Sousa founded São Vicente, the first lasting Portuguese town in Brazil.",
+   "source_ids": [],
+   "verification": "recalled"
+  },
+  {
+   "year": 1554,
+   "title": "Jesuits settle at Piratininga",
+   "text": "Jesuits opened a school among the Tupi of the plateau. It grew into São Paulo.",
+   "source_ids": [],
+   "verification": "recalled"
+  },
+  {
+   "year": 1555,
+   "title": "French colony in Guanabara Bay",
+   "text": "Villegaignon arrived at Rio in November 1555 and fortified an island.",
+   "source_ids": [
+    "capistrano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Par- tindo de Brest, chegou em Novembro de 55 ao rio de Janeiro, seu destino. Estabeleceu-se n'uma ilha da bahia"
+  },
+  {
+   "year": 1565,
+   "title": "Rio de Janeiro founded",
+   "text": "Estácio de Sá began the town of São Sebastião on 1 March 1565, with ships from Bahia and Native fighters from Espírito Santo.",
+   "recalled_part": "The French and Tamoio were defeated in 1567.",
+   "source_ids": [
+    "capistrano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Com os navios e gente levados da Bahia, com indios tomados no Espirito Santo, canõas e auxiliares colhidos em S. Vicente, Estacio começou a fundar a cidade de S. Sebastião em 1 de Março de 65"
+  },
+  {
+   "year": 1628,
+   "title": "Great raid on Guairá",
+   "text": "Paraguay's new governor heard in São Paulo that 900 men of the town and 3,000 Native fighters had already left to seize Guarani from the missions.",
+   "source_ids": [
+    "taunay2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "expedição des- tinada a apresar os aldeiados do Guayrá, novecentos homens da villa e seu termo, seguidos de tres mil indios"
+  },
+  {
+   "year": 1641,
+   "title": "Guarani victory at Mbororé",
+   "text": "A mission army beat the Paulistas so badly that they stayed away from that region.",
+   "source_ids": [
+    "taunay2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "sof frendo então, ás margens do Mbororé tre- menda derrota que para sempre os afastou daquellas paragens"
+  },
+  {
+   "year": 1648,
+   "title": "Rio fleet retakes Luanda",
+   "text": "Salvador Correia de Sá forced the Dutch in Angola to surrender, though they outnumbered him.",
+   "recalled_part": "The fleet sailed from Rio. Its planters and merchants helped pay for it because they wanted the Angolan slave supply back.",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "all the Dutch in Angola, and above two thousand-men laid down their arms to less than six hundred"
+  },
+  {
+   "year": 1680,
+   "title": "Colônia do Sacramento founded",
+   "text": "Portugal planted a fort across the river from Buenos Aires. The Spanish governor captured it as soon as he learned of it.",
+   "source_ids": [
+    "capistrano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Apenas certificou-se de sua existencia, o gover- nador espanhol atacou-a e tomou-a"
+  },
+  {
+   "year": 1711,
+   "title": "French sack Rio",
+   "text": "Duguay-Trouin took the city and sold it back. The governor offered 600,000 cruzados as ransom, and the French settled for that. Relief was close: 6,000 armed Black men were only a day or two behind the cavalry coming to help.",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Governor therefore offered him six hundred thousand cruzados, protesting that he could collect no larger “ ransom, for much had already fallen into his hands, and much had been carried into the woods and mountains. Du Guay- ‘Trouin rejected the proposal, and gave orders to show the mes- senger who brought it, in what manner he was taking measures cflectually to spoil every thing which could not be destroyed by fire. But he learnt from some Negro deserters, that the troops | trom the Mines were immediately expected, and thata reinforce _ ment had already arrived from ha Grande, and therefore he — drew out his whole force during the night as silently as possible, | cand presented himself at day-break in front of the Portugueze | } position, in hopesof accelerating the agreement, and intimidating. cars them into a larger offer, A Jesuit was sent to conclude the . as he expected ; but the TANSOM Wits ao at the sum Governor, a more honourable resistance would certainly have HISTORY OF BRAZIL. 123 one thousand five hundred horsemen, every man bringing a foot CHAP. soldier behind him for the sake of speed: six thousand armed XXX. Negrocs were onlya day or two behind",
+   "recalled_part": "The relief force came from Minas Gerais under Governor Antônio de Albuquerque. A French raid the year before, under Duclerc, had failed. Other accounts add sugar, cattle and 10,000 more cruzados to the ransom."
+  },
+  {
+   "year": 1737,
+   "title": "Rio Grande fort founded",
+   "text": "José da Silva Paes entered the Patos lagoon in February 1737 and built a fort. Families from the Azores later joined the settlement.",
+   "source_ids": [
+    "capistrano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Em Fevereiro de 1737 entrou José da Silva Paes pelo canal que sangra a lagoa dos Patos e a Mirim"
+  },
+  {
+   "year": 1763,
+   "title": "Capital moves to Rio",
+   "text": "The viceroys moved from Salvador to Rio de Janeiro.",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "was now appointed to that high office, Cone a and instructed to fix his residence at the Rio"
+  },
+  {
+   "year": 1777,
+   "title": "Treaty of Santo Ildefonso",
+   "text": "Spain and Portugal redrew the southern border on 1 October 1777.",
+   "recalled_part": "Spain kept Colônia and the missions. Portugal got back Santa Catarina and kept the Rio Grande coast.",
+   "source_ids": [
+    "capistrano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "tratado de limites firmado em Santo Ildefonso a 1 de Outubro de 1777"
+  },
+  {
+   "year": 1792,
+   "title": "Tiradentes executed in Rio",
+   "text": "Joaquim José da Silva Xavier was hanged in Rio on 21 April 1792 for the Minas Gerais plot against the crown.",
+   "source_ids": [],
+   "verification": "recalled"
+  },
+  {
+   "year": 1807,
+   "title": "Rio Grande becomes a full captaincy",
+   "text": "Varnhagen says a decree of 25 February 1807 raised Rio Grande do Sul to a captaincy general. Its capital, Porto Alegre, then had only 6,035 people.",
+   "source_ids": [
+    "varnhagen"
+   ],
+   "verification": "read_in_source",
+   "evidence": "por decreto de 25 de fevereiro de 1807, elevára todo o districto á cathegoria de capitania geral, com o titulo de Capitania de S. Pedro [...] A capital passou a ser em Porto-Alegre, povoação apenas então de 6.035 almas",
+   "recalled_part": "Other accounts date the change to September 1807."
+  },
+  {
+   "year": 1808,
+   "title": "The court arrives",
+   "text": "Prince João and the Portuguese court, fleeing Napoleon, reached Rio in March 1808. Brazil's ports had just been opened to friendly nations.",
+   "source_ids": [],
+   "verification": "recalled"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "I, your food, have come.",
+   "author": "Hans Staden",
+   "work": "The Captivity of Hans Stade (first printed 1557)",
+   "year": 1557,
+   "context": "A German gunner serving the Portuguese at Bertioga. The Tupinambá who captured him made him shout this, in their language, to the women of the village.",
+   "source_ids": [
+    "staden"
+   ],
+   "verification": "read_in_source",
+   "evidence": "I, your food, have come."
+  },
+  {
+   "text": "à cette heure cognois-ie , que vous autres Mairs, c'est à dire François, estes de grands fols",
+   "author": "Jean de Léry, quoting an old Tupinambá man",
+   "work": "Histoire d'un voyage fait en la terre du Bresil",
+   "year": 1578,
+   "context": "The old man had asked why the French crossed the sea and suffered so much for dyewood and for heirs. The land that fed us, he said, will feed our children too. Printer's long s and scan errors are corrected here.",
+   "translation": "Now I see that you Mairs, that is, you French, are great fools. (our translation)",
+   "source_ids": [
+    "lery"
+   ],
+   "verification": "read_in_source",
+   "evidence": "à cette heure cognois-ie , que vous autres Seménes Mœirs^cdï à direFrâçois.eftes de grands fols"
+  },
+  {
+   "text": "Dos y tres años están en esta caza de hombres, como si fueran bestias",
+   "author": "Antonio Ruiz de Montoya",
+   "work": "Conquista espiritual",
+   "year": 1639,
+   "context": "The Jesuit head of the Paraguay missions on the men of São Paulo. He wrote it in Madrid while asking the king to let the Guarani have guns. Small scan errors are corrected here.",
+   "translation": "They spend two and three years in this hunt for men, as if they were beasts. (our translation)",
+   "source_ids": [
+    "montoya"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Dos y tres años están en esta caza de hombrd|¡f,' como si fueran bestias"
+  },
+  {
+   "text": "me he de salvar á pesar de Dios, porque para salvarse el hombre no ha menester más que creer",
+   "author": "A Paulista raider, as reported by Montoya",
+   "work": "Conquista espiritual",
+   "year": 1639,
+   "context": "His answer to an old priest who threatened him with hell for shooting a Guarani man in the priest's arms.",
+   "translation": "I shall be saved in spite of God, because to be saved a man needs only to believe. (our translation)",
+   "source_ids": [
+    "montoya"
+   ],
+   "verification": "read_in_source",
+   "evidence": "me he de sal- var á pesar de Dios, porque para salvarse el hom- bre no ha menester más que creer"
+  },
+  {
+   "text": "No colonial port in the world is so well situated for general commerce as Rio de Janeiro.",
+   "author": "John Mawe",
+   "work": "Travels in the Interior of Brazil",
+   "year": 1812,
+   "context": "An English mineral dealer who watched the port change as the Portuguese court settled in.",
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "No colonial port in the world is so well situated for general com- merce as Rio de Janeiro"
+  }
+ ],
+ "sources": [
+  {
+   "id": "sv",
+   "citation": "SlaveVoyages, estimates of the trans-Atlantic slave trade, slavevoyages.org, read 2026-12-22",
+   "type": "dataset",
+   "ref": "local:slavevoyages_estimates",
+   "url": "https://www.slavevoyages.org/assessment/estimates"
+  },
+  {
+   "id": "anchieta",
+   "citation": "José de Anchieta, Cartas, informacoes, fragmentos historicos e sermoes (Rio de Janeiro: Civilizacao Brasileira, 1933)",
+   "type": "primary",
+   "ref": "ia:r-19794-v_0000_grav-569_t24-C-R0150",
+   "url": "https://archive.org/details/r-19794-v_0000_grav-569_t24-C-R0150"
+  },
+  {
+   "id": "cardim",
+   "citation": "Fernão Cardim, Narrativa epistolar de uma viagem e missao jesuitica, 1583-1590, ed. Varnhagen (Lisbon, 1847)",
+   "type": "primary",
+   "ref": "ia:narrativaepisto00unkngoog",
+   "url": "https://archive.org/details/narrativaepisto00unkngoog"
+  },
+  {
+   "id": "staden",
+   "citation": "The Captivity of Hans Stade of Hesse in A.D. 1547-1555, among the Wild Tribes of Eastern Brazil, trans. Albert Tootal, notes by Richard Burton (Hakluyt Society, 1874)",
+   "type": "primary",
+   "ref": "ia:captivityhansst00burtgoog",
+   "url": "https://archive.org/details/captivityhansst00burtgoog"
+  },
+  {
+   "id": "lery",
+   "citation": "Jean de Léry, Histoire d'un voyage fait en la terre du Bresil, dite Amerique (1611 printing; first published 1578)",
+   "type": "primary",
+   "ref": "ia:histoiredunvoyag03lryj",
+   "url": "https://archive.org/details/histoiredunvoyag03lryj"
+  },
+  {
+   "id": "montoya",
+   "citation": "Antonio Ruiz de Montoya, Conquista espiritual hecha por los religiosos de la Compania de Jesus en las provincias del Paraguay (1639; Bilbao reprint, 1892)",
+   "type": "primary",
+   "ref": "ia:conquistaespiri00montgoog",
+   "url": "https://archive.org/details/conquistaespiri00montgoog"
+  },
+  {
+   "id": "antonil",
+   "citation": "André João Antonil, Cultura e opulencia do Brazil por suas drogas e minas (Lisbon, 1711; Rio de Janeiro reprint, 1837)",
+   "type": "primary",
+   "ref": "ia:b29329358",
+   "url": "https://archive.org/details/b29329358"
+  },
+  {
+   "id": "almanac",
+   "citation": "Almanaque historico da cidade de S. Sebastião do Rio de Janeiro, 1799 (reprint from the Revista do Instituto Histórico e Geográfico Brasileiro, 1965)",
+   "type": "primary",
+   "ref": "ia:almanhis1965rio",
+   "url": "https://archive.org/details/almanhis1965rio"
+  },
+  {
+   "id": "mawe",
+   "citation": "John Mawe, Travels in the Interior of Brazil (London, 1812)",
+   "type": "primary",
+   "ref": "ia:travelsininteri00mawe",
+   "url": "https://archive.org/details/travelsininteri00mawe"
+  },
+  {
+   "id": "luccock",
+   "citation": "John Luccock, Notes on Rio de Janeiro, and the Southern Parts of Brazil (London, 1820)",
+   "type": "primary",
+   "ref": "ia:notesonriodejan00lucc",
+   "url": "https://archive.org/details/notesonriodejan00lucc"
+  },
+  {
+   "id": "sthilaire",
+   "citation": "Auguste de Saint-Hilaire, Viagem ao Rio Grande do Sul (journey of 1820-21), Portuguese translation",
+   "type": "primary",
+   "ref": "ia:viagem-ao-rio-grande-do-sul-auguste-de-saint-hilaire",
+   "url": "https://archive.org/details/viagem-ao-rio-grande-do-sul-auguste-de-saint-hilaire"
+  },
+  {
+   "id": "southey2",
+   "citation": "Robert Southey, History of Brazil, vol. 2 (London, 1817)",
+   "type": "secondary",
+   "ref": "ia:10220530bsb",
+   "url": "https://archive.org/details/10220530bsb"
+  },
+  {
+   "id": "southey3",
+   "citation": "Robert Southey, History of Brazil, vol. 3 (London, 1819)",
+   "type": "secondary",
+   "ref": "ia:10220531bsb",
+   "url": "https://archive.org/details/10220531bsb"
+  },
+  {
+   "id": "varnhagen",
+   "citation": "F. A. de Varnhagen, Historia Geral do Brazil, 2nd ed., vol. 2 (1877)",
+   "type": "secondary",
+   "ref": "ia:varnhagen-historia-geral-do-brazil-t.-2-1877",
+   "url": "https://archive.org/details/varnhagen-historia-geral-do-brazil-t.-2-1877"
+  },
+  {
+   "id": "capistrano",
+   "citation": "J. Capistrano de Abreu, Capitulos de historia colonial, 1500-1800 (1928 ed.)",
+   "type": "secondary",
+   "ref": "ia:capitulosdehisto00abre",
+   "url": "https://archive.org/details/capitulosdehisto00abre"
+  },
+  {
+   "id": "taunay1",
+   "citation": "Afonso de E. Taunay, Historia Geral das Bandeiras Paulistas, vol. 1 (São Paulo, 1924)",
+   "type": "secondary",
+   "ref": "ia:histbandeirasp1taunay",
+   "url": "https://archive.org/details/histbandeirasp1taunay"
+  },
+  {
+   "id": "taunay2",
+   "citation": "Afonso de E. Taunay, Historia Geral das Bandeiras Paulistas, vol. 2 (São Paulo, 1925)",
+   "type": "secondary",
+   "ref": "ia:histbandeirasp2taunay",
+   "url": "https://archive.org/details/histbandeirasp2taunay"
+  },
+  {
+   "id": "taunay4",
+   "citation": "Afonso de E. Taunay, Historia Geral das Bandeiras Paulistas, vol. 4 (São Paulo, 1928)",
+   "type": "secondary",
+   "ref": "ia:histbandeirasp4taunay",
+   "url": "https://archive.org/details/histbandeirasp4taunay"
+  },
+  {
+   "id": "marcilio_web",
+   "citation": "Table of São Paulo captaincy population after Maria Luiza Marcílio, excluding the capital, as shown in web search results for articles hosted by the University of São Paulo. The search tool did not say which article printed the table; this is the likeliest link.",
+   "type": "secondary",
+   "url": "https://revistas.usp.br/ee/article/download/143266/137992/283110"
+  },
+  {
+   "id": "encyc",
+   "citation": "Encyclopedia.com, 'Rio de Janeiro (City)'",
+   "type": "secondary",
+   "url": "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/rio-de-janeiro-city"
+  }
+ ],
+ "disputes": [
+  "How big was Rio in 1808? Luccock counted houses and reached 60,000. He had been told 80,000. Mawe reports 100,000, and Southey repeats it. An encyclopedia figure of about 43,000 for 1799 makes the lowest estimate the most likely.",
+  "How many people did the raiders take from Guairá? Southey says one nine-month expedition brought back 1,500. The king's edict speaks of more than 30,000 in all. The first may count only one party, and the second rests on Jesuit complaints. Neither is a register.",
+  "How big was the 1628 army? Governor Céspedes said 900 Paulistas and 3,000 Tupi, and Southey says about 2,000 Tupi. Montoya said there were fewer than 250 Paulistas, and that Céspedes had inflated the number to scare the missions out of resisting.",
+  "Rio Grande do Sul's population: Southey gives 60,000 for 1801 and 40,000 Black people alone in 1808. The customs inspector's detailed figures, passed on in 1820, add up to only 66,665, with 20,611 enslaved. Southey's numbers look too high.",
+  "Southey says gold registered at Rio in 1792 weighed 360,000 pounds. That is impossible. He probably misread a value in pounds sterling. We leave it out and use the almanac's figure for 1798.",
+  "Household counts for 1585 differ between two Jesuits writing in the same year. Anchieta gives São Vicente 50 and Santos 100. Cardim gives each 80."
+ ],
+ "gaps": [
+  "No count of Native people held in São Paulo in the 1600s, when they were the main workforce. The printed Inventarios e testamentos, used by John Monteiro in Negros da Terra (1994), would give numbers per estate and prices.",
+  "No full table of Rio city or captaincy by colour and legal status. The parish returns of 1779 and 1799, printed in the journal of the Instituto Histórico e Geográfico Brasileiro, would settle it.",
+  "The São Paulo captaincy series leaves out the capital and was seen only in search results. Marcílio's Crescimento demografico e evolucao agraria paulista (2000) has the full tables.",
+  "No yearly series of gold passing through Rio in the 1700s. Virgílio Noya Pinto and Michel Morineau worked from fleet manifests and consular reports.",
+  "No early southern census was reached. Dario Scott's 2017 study of the Rio Grande population maps of 1780-1810 would replace Southey's round figure.",
+  "The voices of the Tamoio, Guarani and Africans here come through Jesuits, travellers and officials. Letters the Guarani wrote during the war of the 1750s survive and should be added."
+ ]
+}

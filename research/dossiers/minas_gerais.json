@@ -1,0 +1,1730 @@
+{
+ "id": "minas_gerais",
+ "name": "Minas Gerais and the interior",
+ "kind": "colony",
+ "summary": "Minas Gerais was Portugal's gold colony, and it was built inland, by purchase, in one generation. Paulistas found gold in 1693-1695; by about 1709 some thirty thousand people were at the diggings. Most of the digging was done by enslaved Africans, many from the Mina Coast. The Crown wanted a fifth of the gold and kept changing how it took it: lump sums, smelting houses, a tax on every slave, a yearly quota. From about 1730 it also closed off the diamond fields. The royal take peaked in the late 1730s and then slid for seventy years. The people did not leave. They turned to farming, herding and weaving, and many of the enslaved bought or were given freedom. In 1786 nearly half the population was enslaved; by the 1808 count about a third was, and free people of colour were the largest group. Runaway communities, slave plots and settler revolts ran through the whole period. The best known, in 1789, was a plot among men of rank. In 1808 the Crown turned east and declared war on the Botocudo.",
+ "observations": [
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1709,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Contemporary estimate, not a count: \"more than thirty thousand souls\" employed in the mines, from Antonil's informants. Written out in words in the source. The book was printed in 1711; Boxer dates the estimate to 1709.",
+   "value": 30000,
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "os que assistirão nellas nestes últimos annos por largo tempo, c as correrão todas , dizem , que mais de trinta mil almas se occupão, hum as em catar, outras em mandar catar nos ribeiros do ouro; e outras cm negociar, vendendo , e com- prando o que se ha mister não só para a vida , mas para o regalo , mais que nos portos do mar"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1752,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Weak: a chronicle printed in 1898 reports a \"hastily made\" census and names no archive reference. Use as a rough stepping stone only.",
+   "value": 226666,
+   "source_ids": [
+    "rapm3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Por um recenseamento ligeiramente feito na então capitania de Minas, apresenta-se esta com uma população de 226,666 habitantes"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1776,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Official table for 1776. Does not separate free from enslaved. A chronicle in the archive review says parts of the far north around Minas Novas were left out.",
+   "value": 319769,
+   "source_ids": [
+    "eschwege",
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "41677. 40793, 117171,199641 28987 Mu- latten. 41317 Sdiwar- ze. Total der Weib- lichen. 49824 120128.319769"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1776,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "\"Weisse\" (white) in the table. The archive's own rounded version prints 70,769.",
+   "value": 70664,
+   "derived": true,
+   "formula": "white men 41,677 + white women 28,987",
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "41677. 40793, 117171,199641 28987 Mu- latten. 41317 Sdiwar- ze. Total der Weib- lichen. 49824 120128.319769"
+  },
+  {
+   "metric": "population",
+   "group": "mixed",
+   "year": 1776,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "\"Mulatten\" (pardos), free and enslaved together.",
+   "value": 82110,
+   "derived": true,
+   "formula": "men 40,793 + women 41,317",
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "41677. 40793, 117171,199641 28987 Mu- latten. 41317 Sdiwar- ze. Total der Weib- lichen. 49824 120128.319769"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1776,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "\"Schwarze\" (pretos), free and enslaved together; 117,171 were men.",
+   "value": 166995,
+   "derived": true,
+   "formula": "men 117,171 + women 49,824",
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "41677. 40793, 117171,199641 28987 Mu- latten. 41317 Sdiwar- ze. Total der Weib- lichen. 49824 120128.319769"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1786,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Counted by colour and status. The same page adds 30,851 people counted without detail, for a general sum of 393,698.",
+   "value": 362847,
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "— 1786 — Livres Cativos Qualidades Homens Mulheres Todos Homens Mulheres Todos Total Brancos... . Pardos... . 35.917 3^.8» 8 r>.44i 29 747 41 ô<il 23. £98 fo.664 80. 09 42 . 739 > 9 879 106.4-2 i > 10 497 47.347 » 2U.376 153.7.9 65 654 100.685 196.49» Somma... 94.166 94.546 183.71? 116.891 57.844 174.135 362.847"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1786,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "\"Brancos\".",
+   "value": 65664,
+   "derived": true,
+   "formula": "men 35,917 + women 29,747 (the printed total is garbled in the scan)",
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "— 1786 — Livres Cativos Qualidades Homens Mulheres Todos Homens Mulheres Todos Total Brancos... . Pardos... . 35.917 3^.8» 8 r>.44i 29 747 41 ô<il 23. £98 fo.664 80. 09 42 . 739 > 9 879 106.4-2 i > 10 497 47.347 » 2U.376 153.7.9 65 654 100.685 196.49» Somma... 94.166 94.546 183.71? 116.891 57.844 174.135 362.847"
+  },
+  {
+   "metric": "population",
+   "group": "mixed",
+   "year": 1786,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Free \"pardos\" only. Another 20,376 pardos were enslaved and are in the enslaved figure.",
+   "value": 80309,
+   "derived": true,
+   "formula": "all pardos 100,685 - enslaved pardos 20,376",
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "— 1786 — Livres Cativos Qualidades Homens Mulheres Todos Homens Mulheres Todos Total Brancos... . Pardos... . 35.917 3^.8» 8 r>.44i 29 747 41 ô<il 23. £98 fo.664 80. 09 42 . 739 > 9 879 106.4-2 i > 10 497 47.347 » 2U.376 153.7.9 65 654 100.685 196.49» Somma... 94.166 94.546 183.71? 116.891 57.844 174.135 362.847"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1786,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Free \"pretos\" only; free pardos are listed under mixed.",
+   "value": 42739,
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "— 1786 — Livres Cativos Qualidades Homens Mulheres Todos Homens Mulheres Todos Total Brancos... . Pardos... . 35.917 3^.8» 8 r>.44i 29 747 41 ô<il 23. £98 fo.664 80. 09 42 . 739 > 9 879 106.4-2 i > 10 497 47.347 » 2U.376 153.7.9 65 654 100.685 196.49» Somma... 94.166 94.546 183.71? 116.891 57.844 174.135 362.847"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1786,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "All enslaved people of all ages, including 20,376 pardos. Not comparable with the 1735-1749 tax rolls, which left out children.",
+   "value": 174135,
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "— 1786 — Livres Cativos Qualidades Homens Mulheres Todos Homens Mulheres Todos Total Brancos... . Pardos... . 35.917 3^.8» 8 r>.44i 29 747 41 ô<il 23. £98 fo.664 80. 09 42 . 739 > 9 879 106.4-2 i > 10 497 47.347 » 2U.376 153.7.9 65 654 100.685 196.49» Somma... 94.166 94.546 183.71? 116.891 57.844 174.135 362.847"
+  },
+  {
+   "metric": "sex ratio of the enslaved",
+   "group": "african_enslaved",
+   "year": 1786,
+   "unit": "men per 100 women",
+   "scope": "whole captaincy",
+   "note": "Twice as many men as women: a sign of a population built mainly by purchase.",
+   "value": 201,
+   "derived": true,
+   "formula": "(174,135 - 57,844 women) / 57,844 x 100",
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "— 1786 — Livres Cativos Qualidades Homens Mulheres Todos Homens Mulheres Todos Total Brancos... . Pardos... . 35.917 3^.8» 8 r>.44i 29 747 41 ô<il 23. £98 fo.664 80. 09 42 . 739 > 9 879 106.4-2 i > 10 497 47.347 » 2U.376 153.7.9 65 654 100.685 196.49» Somma... 94.166 94.546 183.71? 116.891 57.844 174.135 362.847"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1805,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Total is damaged in the scan; rebuilt from the three colour totals, which are clear.",
+   "value": 407004,
+   "derived": true,
+   "formula": "brancos 78,035 + pardos 117,046 + pretos 211,923",
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Todos 24 997 163.784 188. ;8l Total 78.035 117.046 211.923 407.» 04"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1805,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "\"Brancos\".",
+   "value": 78035,
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Todos 24 997 163.784 188. ;8l Total 78.035 117.046 211.923 407.» 04"
+  },
+  {
+   "metric": "population",
+   "group": "mixed",
+   "year": 1805,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Free \"pardos\" only.",
+   "value": 92049,
+   "derived": true,
+   "formula": "all pardos 117,046 - enslaved pardos 24,997",
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Todos 24 997 163.784 188. ;8l Total 78.035 117.046 211.923 407.» 04"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1805,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Free \"pretos\" only.",
+   "value": 48139,
+   "derived": true,
+   "formula": "all pretos 211,923 - enslaved pretos 163,784",
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Todos 24 997 163.784 188. ;8l Total 78.035 117.046 211.923 407.» 04"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1805,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "All enslaved people, pardo and preto.",
+   "value": 188781,
+   "derived": true,
+   "formula": "enslaved pardos 24,997 + enslaved pretos 163,784",
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Todos 24 997 163.784 188. ;8l Total 78.035 117.046 211.923 407.» 04"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1808,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Counted by colour and status.",
+   "value": 433049,
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "142.128 106.684 129.656 47.937 ^84.^-77 7 857 86 849 7.880 46.1*6 54.066 15.737 133.035 10>.6^4 145.393 180.972 Som ma. . . .41.849 94.706 148.772 433.049"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1808,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "\"Brancos\". Up 37% in three years from the 1805 table, too fast to be natural growth: the two counts were not made alike.",
+   "value": 106684,
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "142.128 106.684 129.656 47.937 ^84.^-77 7 857 86 849 7.880 46.1*6 54.066 15.737 133.035 10>.6^4 145.393 180.972 Som ma. . . .41.849 94.706 148.772 433.049"
+  },
+  {
+   "metric": "population",
+   "group": "mixed",
+   "year": 1808,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Free \"pardos\" only: now the largest free group.",
+   "value": 129656,
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "142.128 106.684 129.656 47.937 ^84.^-77 7 857 86 849 7.880 46.1*6 54.066 15.737 133.035 10>.6^4 145.393 180.972 Som ma. . . .41.849 94.706 148.772 433.049"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1808,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Free \"pretos\" only.",
+   "value": 47937,
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "142.128 106.684 129.656 47.937 ^84.^-77 7 857 86 849 7.880 46.1*6 54.066 15.737 133.035 10>.6^4 145.393 180.972 Som ma. . . .41.849 94.706 148.772 433.049"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1808,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Down 40,009 from the 1805 table. See disputes: slaveholders had reasons to under-report.",
+   "value": 148772,
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "142.128 106.684 129.656 47.937 ^84.^-77 7 857 86 849 7.880 46.1*6 54.066 15.737 133.035 10>.6^4 145.393 180.972 Som ma. . . .41.849 94.706 148.772 433.049"
+  },
+  {
+   "metric": "enslaved people counted for a levy",
+   "group": "african_enslaved",
+   "year": 1728,
+   "value": 52348,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "A head count for a \"voluntary\" gift toward royal marriages. A tax count, so a minimum.",
+   "source_ids": [
+    "russellwood"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "enslaved people on the capitation tax roll",
+   "group": "african_enslaved",
+   "year": 1735,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Enslaved people registered for the head tax. Children were exempt, so this is fewer than all enslaved people. Vila Rica, Mariana, Rio das Mortes, Sabará, Serro Frio. The backlands were not yet listed.",
+   "value": 96541,
+   "derived": true,
+   "formula": "sum of the comarcas: 20,863 + 26,892 + 14,400 + 24,284 + 10,102",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "SIX MONTHS OF 1735 (The capitation tax was inaugurated on July 1, 1735) Place Slaves Free Villa Rica 20,863 316 Mariana 26,892 176 Rio das Mortes 14,400 144 Sabara 24,284 576 Serro Frio 10,102 208"
+  },
+  {
+   "metric": "enslaved people on the capitation tax roll",
+   "group": "african_enslaved",
+   "year": 1738,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Enslaved people registered for the head tax. Children were exempt, so this is fewer than all enslaved people. First half-year. The highest half-year total among those we could read.",
+   "value": 101607,
+   "derived": true,
+   "formula": "sum of the comarcas: 21,012 + 26,532 + 15,096 + 28,082 + 8,166 + 2,719",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1738 (FIRST MATRICULATION) Slaves 21,012 26,532 15,096 28,082 8,166 2,719"
+  },
+  {
+   "metric": "enslaved people on the capitation tax roll",
+   "group": "african_enslaved",
+   "year": 1742,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Enslaved people registered for the head tax. Children were exempt, so this is fewer than all enslaved people. First half-year; the scan prints 15,331 as I5,33I.",
+   "value": 94128,
+   "derived": true,
+   "formula": "sum of the comarcas: 21,492 + 25,491 + 22,335 + 15,331 + 8,123 + 1,356",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1742 (FIRST MATRICULATION ) 21,492 25,491 22,335 I5,33I 8,123 1,356"
+  },
+  {
+   "metric": "enslaved people on the capitation tax roll",
+   "group": "african_enslaved",
+   "year": 1749,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Enslaved people registered for the head tax. Children were exempt, so this is fewer than all enslaved people. First half-year; the scan prints 13,711 as 13,7II.",
+   "value": 88286,
+   "derived": true,
+   "formula": "sum of the comarcas: 18,739 + 20,539 + 20,838 + 13,711 + 6,980 + 6,019 + 1,460",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1749 (FIRST MATRICULATION) 18,739 20,539 20,838 13,7II 6,980 6,019 1,460"
+  },
+  {
+   "metric": "free people of colour paying the head tax on themselves",
+   "group": "african_free",
+   "year": 1735,
+   "unit": "people",
+   "scope": "whole captaincy",
+   "note": "Column headed \"Free\". By the tax rule these were freed people who owned no slaves; it is not a count of all free people of colour.",
+   "value": 1420,
+   "derived": true,
+   "formula": "316 + 176 + 144 + 576 + 208",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "SIX MONTHS OF 1735 (The capitation tax was inaugurated on July 1, 1735) Place Slaves Free Villa Rica 20,863 316 Mariana 26,892 176 Rio das Mortes 14,400 144 Sabara 24,284 576 Serro Frio 10,102 208"
+  },
+  {
+   "metric": "town population",
+   "group": "total",
+   "year": 1809,
+   "unit": "people",
+   "scope": "Vila Rica (Ouro Preto) only",
+   "note": "Traveller's round figure. Mawe adds that it had \"more whites than blacks\", which the captaincy tables make hard to credit.",
+   "value": 20000,
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The town is divided into two parishes, and contains a population of about twenty thousand inhabitants, of whom there are more whites than blacks"
+  },
+  {
+   "metric": "royal gold tax collected",
+   "group": "n/a",
+   "year": 1715,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Gold the Crown collected, in arrobas (about 14.7 kg each). Not output. Lump sum the settlers agreed to pay, 1714-1718.",
+   "value": 30,
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "20 March 1714 19 March 1715 30 20 March 1715 19 March 1716 30"
+  },
+  {
+   "metric": "royal gold tax collected",
+   "group": "n/a",
+   "year": 1723,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Gold the Crown collected, in arrobas (about 14.7 kg each). Not output. Lump sum, raised from 25 two years after the 1720 revolt.",
+   "value": 37,
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "I August 1722 31 July 1723 37"
+  },
+  {
+   "metric": "royal gold tax collected",
+   "group": "n/a",
+   "year": 1738,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Gold the Crown collected, in arrobas (about 14.7 kg each). Not output. Head tax on slaves, shops and trades. The highest single calendar year of the head tax.",
+   "value": 134,
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the whole of 1738 550,464 60 “ 134 12 64 60"
+  },
+  {
+   "metric": "royal gold tax collected",
+   "group": "n/a",
+   "year": 1749,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Gold the Crown collected, in arrobas (about 14.7 kg each). Not output. Head tax.",
+   "value": 124,
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the whole of 1749 509,692 00 i 124 12 124 00"
+  },
+  {
+   "metric": "royal gold tax collected",
+   "group": "n/a",
+   "year": 1754,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Gold the Crown collected, in arrobas (about 14.7 kg each). Not output. True fifth taken at the smelting houses: the peak of that system.",
+   "value": 118,
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1753 107 50 6 7 2a 1754 118 22 4 3 5G"
+  },
+  {
+   "metric": "royal gold tax collected",
+   "group": "n/a",
+   "year": 1764,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Gold the Crown collected, in arrobas (about 14.7 kg each). Not output. Smelting-house fifth. From 1763 on it was below the promised 100 arrobas every year.",
+   "value": 99,
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1764 99 44 I 31 11 61 1765 93 30"
+  },
+  {
+   "metric": "royal gold tax collected",
+   "group": "n/a",
+   "year": 1777,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Gold the Crown collected, in arrobas (about 14.7 kg each). Not output. Smelting-house fifth.",
+   "value": 70,
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1776 76 12 6 64 — ' lOl 3 n 1777: 70 21"
+  },
+  {
+   "metric": "royal gold tax collected",
+   "group": "n/a",
+   "year": 1808,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Gold the Crown collected, in arrobas (about 14.7 kg each). Not output. From accounts again.",
+   "value": 30,
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Angaben aiu den 1808 30 24 4 6f 47 3 32 1810 281"
+  },
+  {
+   "metric": "gold output (contemporary estimate)",
+   "group": "n/a",
+   "year": 1709,
+   "unit": "arrobas of gold per year",
+   "scope": "the mining districts",
+   "note": "Antonil gives both: more than 100 arrobas a year in one chapter, more than 300 in another. Written in words. Smuggling made anything firmer impossible.",
+   "low": 100,
+   "high": 300,
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "bem se deixa ver, que o ouro, que cada anno se tira, sem encarecimento algum, passa de cem arrobas : e que nestes dez annos passa- dos se tem tirado mais de mil arrobas [...] mas he certo, que cada anuo relirão inais de trezentas arrobas"
+  },
+  {
+   "metric": "gold output (Calógeras estimate, 1904)",
+   "group": "n/a",
+   "year": 1712,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Annual average for 1700-1724, plotted at the middle. A modelled figure: the tax record scaled up for smuggling.",
+   "value": 300,
+   "derived": true,
+   "formula": "7,500 arrobas / 25 years",
+   "source_ids": [
+    "calogeras"
+   ],
+   "verification": "read_in_source",
+   "evidence": "foi crescendo acima dos alga- rismos citados por Antonil, e ó comedido quem acceitar este numero como médio ; ahi temos, portanto, uma pro- ducção de 7500 arrobas"
+  },
+  {
+   "metric": "gold output (Calógeras estimate, 1904)",
+   "group": "n/a",
+   "year": 1730,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Annual average for 1725-1735, plotted at the middle. A modelled figure: the tax record scaled up for smuggling.",
+   "value": 591,
+   "derived": true,
+   "formula": "6,500 arrobas / 11 years",
+   "source_ids": [
+    "calogeras"
+   ],
+   "verification": "read_in_source",
+   "evidence": "permittem adoptar para a producção desses onze annos o peso de 6500 arrobas"
+  },
+  {
+   "metric": "gold output (Calógeras estimate, 1904)",
+   "group": "n/a",
+   "year": 1743,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Annual average for 1736-1751, plotted at the middle. A modelled figure: the tax record scaled up for smuggling.",
+   "value": 750,
+   "derived": true,
+   "formula": "12,000 arrobas / 16 years",
+   "source_ids": [
+    "calogeras"
+   ],
+   "verification": "read_in_source",
+   "evidence": "não ha exagero em compu- tar em 12.000 arrobas"
+  },
+  {
+   "metric": "gold output (Calógeras estimate, 1904)",
+   "group": "n/a",
+   "year": 1769,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Annual average for 1752-1787, plotted at the middle. A modelled figure: the tax record scaled up for smuggling.",
+   "value": 500,
+   "derived": true,
+   "formula": "18,000 arrobas / 36 years",
+   "source_ids": [
+    "calogeras"
+   ],
+   "verification": "read_in_source",
+   "evidence": "As queixas continuas contra os extravios permittem adoptar um coeffi- ciente superior a 5 para se conhecer, pelo quinto, o valor 224 PRODUCÇÃO DO OURO NO BRASIL metallico extrahido ' das entranhas do solo mineiro. Esti- mamol-o em 18.000 arrobas"
+  },
+  {
+   "metric": "gold output (Calógeras estimate, 1904)",
+   "group": "n/a",
+   "year": 1794,
+   "unit": "arrobas of gold per year",
+   "scope": "whole captaincy",
+   "note": "Annual average for 1788-1801, plotted at the middle. A modelled figure: the tax record scaled up for smuggling.",
+   "value": 286,
+   "derived": true,
+   "formula": "4,000 arrobas / 14 years",
+   "source_ids": [
+    "calogeras"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De 1788 até 1801, pelas tabeliãs do Dr. Diogo Pereira Ribeiro de Vasconcellos, o quinto rendeo 586 arrobas, 56 marcos, 3 onças, 7 oitavas, 20 grãos e 8/«« Não seria exagerado calcular em 3500 a 4000 arrobas o ouro obtido neste período; adoptamos o ultimo numero"
+  },
+  {
+   "metric": "diamonds mined, legal",
+   "group": "n/a",
+   "year": 1755,
+   "unit": "carats per year",
+   "scope": "Diamond District, Serro do Frio",
+   "note": "Annual average for 1740-1771, plotted at the middle. Dug under six private contracts. Smuggled stones are not counted.",
+   "value": 52080,
+   "derived": true,
+   "formula": "1,666,569 carats / 32 years",
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6ter 704,209 6,108,579,163 1,458,663,563 Summma |1,666,569|"
+  },
+  {
+   "metric": "diamonds mined, legal",
+   "group": "n/a",
+   "year": 1778,
+   "unit": "carats per year",
+   "scope": "Diamond District, Serro do Frio",
+   "note": "Annual average for 1772-1785, plotted at the middle. Dug by the Crown itself. Smuggled stones are not counted.",
+   "value": 41698,
+   "derived": true,
+   "formula": "583,767 carats / 14 years",
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1784 63,038 366,950,283 1785 37,528 369,676,202 Snnuaa 583,767"
+  },
+  {
+   "metric": "diamonds mined, legal",
+   "group": "n/a",
+   "year": 1790,
+   "unit": "carats per year",
+   "scope": "Diamond District, Serro do Frio",
+   "note": "Annual average for 1786-1795, plotted at the middle. Dug by the Crown. Smuggled stones are not counted.",
+   "value": 29316,
+   "derived": true,
+   "formula": "293,162 carats / 10 years",
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "von 1786 bis 1795 sind gewonnen 293,162 Karat - 1796 - 1501 - • 66,794 - - 1802 - 1806 - - 115,689 - 475,645 Karat"
+  },
+  {
+   "metric": "diamonds mined, legal",
+   "group": "n/a",
+   "year": 1804,
+   "unit": "carats per year",
+   "scope": "Diamond District, Serro do Frio",
+   "note": "Annual average for 1802-1806, plotted at the middle. Dug by the Crown. Smuggled stones are not counted.",
+   "value": 23138,
+   "derived": true,
+   "formula": "115,689 carats / 5 years",
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "von 1786 bis 1795 sind gewonnen 293,162 Karat - 1796 - 1501 - • 66,794 - - 1802 - 1806 - - 115,689 - 475,645 Karat"
+  },
+  {
+   "metric": "price of an enslaved man",
+   "group": "african_enslaved",
+   "year": 1703,
+   "unit": "drams of gold",
+   "scope": "mining camps",
+   "note": "In drams (oitavas, about 3.6 g) of gold. From Antonil's price list for the mines in 1703, in Boxer's translation. A \"robust Negro, manly and intelligent\". A skilled Brazilian-born craftsman cost 500 and a \"gifted mulata\" 600 or more. The words are the source's.",
+   "value": 300,
+   "source_ids": [
+    "boxer",
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "For a robust Negro, manly and intelligent, 300 drams. For a black youth (molecão *), 250 drams. For a black boy (moleque *), 120 drams. For a Brazilian-born Negro (crioulo), who is a good craftsman, 500 drams. For a mulatto who is gifted, or a craftsman, 500 drams. For a good trumpeter, 500 drams. For a gifted mulata, 600 drams or more"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1753,
+   "unit": "people",
+   "scope": "Goiás only",
+   "note": "Eschwege's round figure for the 1750s, plotted at 1753, when the Goiás fifth peaked at 44 arrobas; he says 10,000 of these people dug gold.",
+   "value": 30000,
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "bei einer Berolkermig von 30,000 Seelen, wovon 10,000 nnt Golgrilbereien"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1726,
+   "unit": "people",
+   "scope": "Cuiabá (Mato Grosso) only",
+   "note": "About 2,600 of them were enslaved Africans.",
+   "value": 7000,
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the population of Cuiaba comprised some 7,000 souls, of whom about 2,600 were Negro slaves, in 1726"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "gold",
+   "from": 1695,
+   "to": 1808,
+   "rank": 1,
+   "labour": "enslaved Africans; early on also enslaved and dependent Indigenous people; free prospectors of every colour",
+   "destination": "Lisbon, and through Lisbon to London",
+   "text": "By about 1709 more than thirty thousand people were washing gold, directing others to wash it, or trading goods and food to the diggers.",
+   "recalled_part": "Gold was first panned from stream gravels, then dug from river terraces and hillsides with races and sluices. Output peaked around the 1740s.",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "os que assistirão nellas nestes últimos annos por largo tempo, c as correrão todas , dizem , que mais de trinta mil almas se occupão, hum as em catar, outras em mandar catar nos ribeiros do ouro; e outras cm negociar, vendendo , e com- prando o que se ha mister não só para a vida , mas para o regalo , mais que nos portos do mar"
+  },
+  {
+   "commodity": "diamonds",
+   "from": 1729,
+   "to": 1808,
+   "rank": 2,
+   "labour": "enslaved people hired out by their owners",
+   "destination": "Lisbon; cut and sold through London and Amsterdam",
+   "text": "In the Diamond District the Crown did not own its workers. It rented enslaved people from private owners at about eightpence a day and fed them.",
+   "recalled_part": "Private contractors ran the washings from 1740 to 1771; the Crown ran them directly from 1772. Cutting and resale in London and Amsterdam is general knowledge, not from Mawe.",
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The negroes employed in these works are the property of individuals, who let them to hire at the daily rate of three vengtems of gold, equal to about eight-pence, Government supplying them with victuals"
+  },
+  {
+   "commodity": "cattle and provisions brought in",
+   "from": 1695,
+   "to": 1750,
+   "rank": 3,
+   "labour": "drovers, muleteers, enslaved carriers",
+   "destination": "the mining towns",
+   "text": "The mines pulled in the rest of Brazil. Cattle came from Paranaguá, the Rio das Velhas and the plains of Bahia, along with anything else settlers thought would sell.",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Daqui se seguio mandarem-se ás Minas Geraes as boiadas de Para- naguá , e as do Rio das Velhas , as boiadas dos campos da Bahia, e tudo mais que os moradores imaginavão poderia"
+  },
+  {
+   "commodity": "enslaved people, bought on credit",
+   "from": 1700,
+   "to": 1808,
+   "rank": 2,
+   "labour": "n/a",
+   "destination": "mines, farms, households",
+   "text": "The mining economy ran on debt. Goods were sold on trust and paid for four or five years later, and slaves were bought on long credit from merchants at the ports.",
+   "recalled_part": "Most captives came up from Rio de Janeiro and, in the first decades, from Bahia, which had direct access to the Mina Coast.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "whatever 1s offered for sale there, 1s not sold for ready gold but on trust for years; in such wise that the merchandise which arrives from one fleet 1s not paid for until after four or five years have passed. This is why the people of Minas owe such large sums of money to merchants at Rio de Janeiro, Bahia, and Pernambuco.\" To pay their capitation tax on time, most people were forced to borrow still more gold, or else to sell their own plate or their wives' and daughters' jewels. Slaves were all bought on long-term"
+  },
+  {
+   "commodity": "cotton",
+   "from": 1780,
+   "to": 1808,
+   "rank": 4,
+   "labour": "enslaved and free",
+   "destination": "Rio de Janeiro",
+   "text": "By 1809 raw cotton from Minas Novas passed through Tejuco on its way to the capital. Mawe thought the town should be spinning it.",
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cotton from Minas Novas, distant only from sixty to one hundred miles, passes through this place to the capital"
+  },
+  {
+   "commodity": "homespun cloth",
+   "from": 1770,
+   "to": 1785,
+   "rank": 5,
+   "labour": "household looms, largely women and enslaved workers (recalled)",
+   "destination": "local use",
+   "text": "As mining sank, hundreds of looms and small workshops were set up. The source is a patriotic chronicler writing in 1897, and he gives no count.",
+   "source_ids": [
+    "veiga2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "em pouco tempo se installarão, funccionando com êxito animador, cen- tenas de teares e de outras fabricas, refugio dos mineiros desalentados, núcleos de mais eíficazes labores e de novas c melhores esperanças da Capitania, nos transes de crise económica desoladora"
+  }
+ ],
+ "life": [
+  {
+   "aspect": "food",
+   "period": "1697-1701",
+   "text": "In the first rush people starved among the gold. Antonil says quite a few were found dead with a cob of maize in the hand and nothing else to eat.",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "não se póde crer o que padecêrão ao principio os mineiros por falta de man- timentos , achando-se não poucos mortos com huma es- piga de milho na mão , sem terem outro sustento"
+  },
+  {
+   "aspect": "health",
+   "period": "1730s",
+   "text": "A surgeon in the mines, Luís Gomes Ferreira, wrote that enslaved miners sweated with their feet always in cold earth or water, ate and slept there, and fell to pleurisy, fits and pneumonia.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "often there they have to sleep; and since when they work they are bathed in sweat, with their feet always in the cold earth, on stones, or in water, when they rest or eat, their pores close and they become so chilled that they are susceptible to many dangerous illnesses, such as very severe pleurisies, apoplectic, and paralytic fits, convulsions, pneumonia, and many other dis- eases"
+  },
+  {
+   "aspect": "work",
+   "period": "1734",
+   "text": "A royal official reported in 1734 that owners did not normally expect more than twelve years of work from slaves they bought as young men. Few children were born to them, and many of those fell ill.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "stated that the owners did not normally expect to get more than twelve years work out of the slaves they bought as young men. He added that their reproduc- tion rate was very low, \"owing to the small fecundity of the women who are commonly prostitutes, and to the infirmities and diseases among Negro children in their infancy"
+  },
+  {
+   "aspect": "work",
+   "period": "1710-1808",
+   "text": "Some owners let enslaved miners pan for themselves after set hours. A fair number bought their freedom that way.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ome masters allowed their slaves to seek gold for themselves after working a fixed number of hours for their owners. In this way a fair number of slaves were able to buy their freedom, and the hope of so doing was given to many more"
+  },
+  {
+   "aspect": "law",
+   "period": "1700s",
+   "text": "Many bought freedom by instalments, a practice called coartação. A person part-way through the payments could live away from the owner for years.",
+   "source_ids": [
+    "paiva"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "aspect": "religion",
+   "period": "1715-1734",
+   "text": "The Black Brotherhood of Our Lady of the Rosary in Ouro Preto grew wealthy enough to sponsor a printed book, the Triunfo Eucharistico (Lisbon, 1734), and to help stage the festival it describes.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Negro Irmandades, whether bond or free, sometimes amassed considerable wealth, as instanced by the “Black Brethren of the Brotherhood of Our Lady of the Rosary” of Ouro Preto. They sponsored the publication of the Triunfo Eucharistico at Lisbon in 1734, and took a leading part in organizing the costly"
+  },
+  {
+   "aspect": "religion",
+   "period": "1715",
+   "text": "The rules of the Rosary brotherhood, dated 1715, admitted people of all colours and both sexes.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "They were also one of the more genuinely democratic brotherhoods, admitting people of all colors and both sexes in accordance with their Compromisso of 1715"
+  },
+  {
+   "aspect": "family",
+   "period": "1726",
+   "text": "A governor wrote in 1726 that no miner could live without a \"Negress from Mina\", since they were thought lucky at finding gold. Behind the superstition stood West African mining skill and the sexual power of owners.",
+   "recalled_part": "The second sentence is our reading, drawn from modern scholarship, not the governor's words.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "there is not a Mineiro who can live without a Negress from Mina, saying that only with them do they have any luck"
+  },
+  {
+   "aspect": "dress",
+   "period": "c. 1710",
+   "text": "Antonil complained that Black women and mulatas wore more gold chains and earrings than white ladies did. He meant it as a scandal; it also shows who could get hold of gold.",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cordões, arcadas, e outros brincos, dos quaes se vêem hoje carregadas as mulatas de máo viver e as negras, muito mais que as senhoras"
+  },
+  {
+   "aspect": "towns",
+   "period": "1700s",
+   "text": "Vila Rica was built up a mountainside, with conduits, reservoirs and public fountains.",
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Reservoirs were formed, from which water was distributed by means of conduits to all parts, and public fountains were erected in the most convenient and central situations"
+  },
+  {
+   "aspect": "religion",
+   "period": "1809",
+   "text": "After dark in Vila Rica, crowds of poorer people prayed aloud at street-corner shrines of the Virgin lit by candles.",
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "there were groups of the lower order of people offering their prayers ; in a niche above them was a figure of the Virgin, with tapers burning before it. A voice in a low solemn tone uttered the vespers, the responses were made by the multitude"
+  },
+  {
+   "aspect": "work",
+   "period": "1800",
+   "text": "Free men of colour held militia commands. In 1800 a captain of the Regiment of Pardo Men of Vila Rica, Isidoro de Amorim Pereira, reported riches in the Abaeté backlands and guided the official search.",
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Certoens dos Districtos do Abaete e Andava pelos haveres que ali denunciou o Capitão do Regimento dos Homens Pardos desta Capital Izidoro d' Amorim Pereira de que foi Gui"
+  },
+  {
+   "aspect": "learning",
+   "period": "1776",
+   "text": "A new tax, the \"literary subsidy\", was set up in Minas in 1776 to pay for public primary schools.",
+   "source_ids": [
+    "rapm3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "foi estabelecido em Minas o novo e celebre imposto destinado a custear e manter as escolas publicas primarias"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Paulista settlers",
+    "Indigenous people listed as \"Carijó\""
+   ],
+   "from": 1700,
+   "to": 1740,
+   "nature": "enslavement",
+   "text": "Slave lists from Minas name many Indigenous captives, mostly under the catch-all label \"Carijó\". In some years they were the third largest group, after people from Mina and Angola.",
+   "recalled_part": "The Crown forbade Indian slavery; Paulistas called these people \"administered\". \"Carijó\" first meant the Guarani of the south, then almost any Indigenous servant.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In those for the years 1714-1740 which I have cursorily examined, \"Minas\" appeared to be the most numerous, closely followed by slaves from Angola and Benguela. Amerindians, or “Carijós,” for some years occupied the third place, though I doubt whether many of these were used in mining"
+  },
+  {
+   "parties": [
+    "Paulistas",
+    "Emboabas (Portuguese and coastal newcomers)"
+   ],
+   "from": 1708,
+   "to": 1709,
+   "nature": "war",
+   "text": "The Paulistas who had found the gold fought the newcomers who poured in after them. The Crown used the quarrel to take charge.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the unexpected outbreak in 1708 of civil strife between the Paulistas and the later arrivals in that region afforded the Crown both a pretext and an opportunity for effective intervention"
+  },
+  {
+   "parties": [
+    "Mina and Angolan nations among the enslaved",
+    "Portuguese authorities"
+   ],
+   "from": 1719,
+   "to": 1719,
+   "nature": "resistance",
+   "text": "Enslaved people planned a rising for Holy Thursday 1719, when whites would be in church. The governor said they had named a king, a prince and officers. He arrested the men called kings of the Mina and Angola nations.",
+   "recalled_part": "The governor also says the plan came apart when the nations disputed which should rule the others. We have only his side.",
+   "source_ids": [
+    "rapm3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "nomeado entre sy, Rey, Príncipe, e ofilciaes militares [...] fazendo prender e Remeter a esta Y.^ os chamados Ueys das naçois Mina e Angolla o outros que Costão estavão nomea- dos Cabos o orf ciaes da soblevação"
+  },
+  {
+   "parties": [
+    "Quilombo of Ambrósio (free Black community)",
+    "Captaincy of Minas"
+   ],
+   "from": 1741,
+   "to": 1746,
+   "nature": "war",
+   "text": "In 1746 the governor sent ten companies against what the source calls the great quilombo of Ambrósio. After hours of fighting Ambrósio, \"called king\", and many others were dead and 120 were taken, among them children of ten and twelve.",
+   "recalled_part": "The account is a memorial of the Tamanduá town council written decades later to press a border claim against Goiás.",
+   "source_ids": [
+    "rapm2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "deter minou um esquadram de dez companhias com perto de trinta homens oada huma e por chefe o capitam da cavallaria Auxiliar António Joam de Oliveira e para o bastimento muniçoens e armas e mais postos militares Subsidiarão com setecentos e cincoenta mil reis as Camarás de Villa Rica, Sabara, Sam Joam de El Rey e Sam Jozé, Mar- chando com âeis guias o Esquadram e o Capitão Manoel de iSouz^ Pdrtugal accometerão ao grande quilombo de Ambrozio e depois d< êêie horas de hum vigorozo combate e violento fogo com morte d( dito Ambrozio intitulado Rey e de outros muitos se renderam âc&nd< prii^íoneiros cento e vinte com vários negros, e crias que se batizarSu /ití dez e de doze annos"
+  },
+  {
+   "parties": [
+    "Quilombos of the Campo Grande",
+    "Captaincy of Minas"
+   ],
+   "from": 1758,
+   "to": 1760,
+   "nature": "war",
+   "text": "The survivors regrouped. New expeditions were ordered in 1758 and 1759. In 1760 forty armed men burned the quilombo of Canalho to ashes, with heavy loss of life.",
+   "source_ids": [
+    "rapm2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Em vinte e hum de Mayo de mil e sete centos e cincoenta e oito mandou passar o Excelientissimo Jozé António Freire de Andrade Portaria ao Capitam Diogo Bueno para entrar o Campo grande a des- truir as relíquias do Quilombo do Ambrozio que hia principiando a en- grossarse e a fazerse temido e a oito de Junho de de mil e sete centos e cincoenta e nove mandou passar outra a Bartholomeu Bueno do Prado os quaes indo em sete de Agosto de mil e sete centos e secenta abrindo estradas fazendo Pontes picadas té abaixo da Serra vertentes do Rio Sapucahy defronte do destruído Quilombo de Ambrozio e forman do bum corpo de quarenta homens armados os ditos chefes mandarSo- acometer o Quilomoo do Oanalho o qual ílcou reduzido a cinzas com mortandade negros e destrosso grave dos combatentes"
+  },
+  {
+   "parties": [
+    "Runaways",
+    "Bush captains (capitães do mato)"
+   ],
+   "from": 1722,
+   "to": 1808,
+   "nature": "flight",
+   "text": "A rule of 1722 set bounties in gold for catching runaways: four drams near town, up to twenty-five for long distances, and twenty for each person taken in a quilombo.",
+   "source_ids": [
+    "rapm2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "levarfto somen- te quatro outavas de ouro, com declaração que ahy os não poderão prender, só no caso de serem recomendados por seos senhores, ou sendo de outro destricto. Pello negro que prenderem fora da ditta legoa athé dous dias de viagem da parte em q.« forem moradores os d.»* Cap.*» do matto le- varão outo outavas de ouro ; e passados os dittos dous dias de via- gem levaram por cada negro fogido doze outavas de ouro» athé a distancia de quatro dias, e athô a de outo dias de viagem levaram desaseis outavas, e dahy para diante em qualquer distancia q.« for, vinte e cinco outavas, com declaraçam q.** todas estas distancias, e dias de viagem se contarão da parte em que q.® morarem os d.o« Cap.<« como acima se dis. Pellos negros que forem presos em quilombos formados distantes de povoaçam onde estejam acima de quatro negros, com ranchos pi- lões, e modo dç aly se conservarem, haveram por cada negro destes vinte outavas de ouro"
+  },
+  {
+   "parties": [
+    "Runaways",
+    "Portuguese Crown"
+   ],
+   "from": 1741,
+   "to": 1808,
+   "nature": "law",
+   "text": "From 1741 any Black person found living by choice in a quilombo was to be branded with an F on the shoulder. A second flight cost an ear, and a third usually meant death. Some were said to wear the F as a badge of honour.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In March, 1741, in response to representations from the Mineiros, the Crown ordained that all Negroes \"who were found to be living voluntarily in quilombos [...] should be branded with an F on the shoulder,” a branding iron for this purpose to be kept by each town council. Those who were caught after deserting a second time, had an ear cut off, and death was the usual punishment for a third offense of this kind. Desertions still continued on a large scale, however, for many Negroes preferred to take the risk of being hunted down and killed to a life of toil under the lash. Indeed, it was alleged that they were proud of their branded F, regarding it as a badge of honor rather than of infamy"
+  },
+  {
+   "parties": [
+    "Free people of colour",
+    "Portuguese Crown"
+   ],
+   "from": 1735,
+   "to": 1751,
+   "nature": "law",
+   "text": "Under the head tax, freed Black and mulatto men and women who owned no slaves paid for their own bodies at the same rate owners paid for a slave: four and three-quarter drams of gold a year.",
+   "source_ids": [
+    "rapm2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "sem excepção pagasse por cada escravo, qua- \"0 oytavas, e três quartos de ouro por anno, e a mesma quantia os egros, negras, mulatos, e mulatas forras, q.« não tivessem escra"
+  },
+  {
+   "parties": [
+    "Goitacá, Botocudo and other nations",
+    "Portuguese and Paulista settlers of Minas"
+   ],
+   "from": 1757,
+   "to": 1758,
+   "nature": "treaty",
+   "text": "Goitacá, Botocudo and other nations attacked the north and east of the captaincy in 1757. After nearly two years of fighting a peace was made through a priest from Campos, Ângelo Peçanha.",
+   "source_ids": [
+    "rapm3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Os Goytacazes, os Botocudos e outras tribus indígenas accom- mettem nesse anno e no seguinte os povos de Minas Geraes, residen- tes ao norte e leste da capitania^ pelos territórios confinantes com a *erra dos Aymorés e valle do Rio Doce, logares esses donde vêm, re. unidos em hordas ferozes, para atacar 09 brancos, aquelles selvagens. Depois de uma lucta sem tréguas de quasi dous annos, concluiu-se a paz entre os Índios e os portuguczes e paulistas de Minas, devido aos bons auspícios do virtuoso sacerdote campista, o padre Angelo de Jesus Peçanha"
+  },
+  {
+   "parties": [
+    "Goitacá",
+    "Botocudo (Borum)",
+    "Settlers of Minas"
+   ],
+   "from": 1767,
+   "to": 1767,
+   "nature": "alliance",
+   "text": "When the Botocudo came up the Doce valley again in 1767, the Goitacá kept the peace and marched beside the settlers against them.",
+   "recalled_part": "This is a settler chronicle; Goitacá reasons for the choice are not recorded in it.",
+   "source_ids": [
+    "rapm3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ha nova invasão dos Índios caboclos do Rio Doce^ Q8 terriveis Botocudos. Desta vez, porém, conservam-se fieis os Qoytc^. cazeSf que alliados aos mineiros e a outros povos da capitania, como pai^listas e portuguezes, marcharam contra o selvagem aggressor"
+  },
+  {
+   "parties": [
+    "Botocudo (Borum)",
+    "Portuguese Crown"
+   ],
+   "from": 1808,
+   "to": 1808,
+   "nature": "war",
+   "text": "In May 1808 the prince regent ordered an \"offensive war\" on the Botocudo of the Doce valley, renewed every dry season until the Crown was master of their homes.",
+   "source_ids": [
+    "carta1808"
+   ],
+   "verification": "read_in_source",
+   "evidence": "deveis considerar como principiada contra estes índios Antropophagos huma Guerra OíFensiva, que continuareis sempre em todos os annos nas Estações secas, e que não terá fim , senão quando tiverdes a felicidade de vos senhorear das suas Habita"
+  },
+  {
+   "parties": [
+    "Botocudo (Borum)",
+    "Portuguese Crown"
+   ],
+   "from": 1808,
+   "to": 1831,
+   "nature": "enslavement",
+   "text": "The same order gave captured Botocudo to the local commanders for ten years of service, or longer while their \"ferocity\" lasted, in irons if need be. New farms on their land were freed from tithe for ten years.",
+   "recalled_part": "The bondage law was repealed in 1831.",
+   "source_ids": [
+    "carta1808"
+   ],
+   "verification": "read_in_source",
+   "evidence": "que sejão entregues para o serviço do respectivo Commandante por dez annos, e todo o mais tem- po, em que durar sua ferocidade, podendo elle emprega lios em seu serviço particular durante esse tempo , e conservallos com a devida segurança mesmo em ferros [...] infestados pelos índios ficarão isentos por dez annos de pagarem Dizimo"
+  },
+  {
+   "parties": [
+    "Paiaguá",
+    "Cuiabá gold convoys"
+   ],
+   "from": 1725,
+   "to": 1736,
+   "nature": "war",
+   "text": "On the river road to Cuiabá, beyond Minas, Paiaguá canoe fighters destroyed a convoy of some six hundred people in 1725 and took a toll of the traffic for ten years.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On the occasion of their first appearance in 1725, these savages annihilated a convoy of some six hundred people, only one white man and one Negro escaping to tell the tale. For the next ten years not a “monsoon” passed without the Paiaguá taking a greater or lesser toll of the voyagers"
+  }
+ ],
+ "mother_country": [
+  {
+   "from": 1714,
+   "to": 1725,
+   "text": "The Crown was owed a fifth of all gold. For ten years it settled for a lump sum paid by the settlers: 30 arrobas a year, then 25, then 37.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "20 March 1714 19 March 1715 30 20 March 1715 19 March 1716 30 22 July 1716 21 July 1717 30 22 July 1717 21 July 1718 30 22 July 1718 21 July 1719 25 22 July 1719 21 July 1720 25 22 July 1720 21 July 1721 25 22 July 1721 21 July 1722 25 I August 1722 31 July 1723 37"
+  },
+  {
+   "from": 1735,
+   "to": 1751,
+   "text": "From July 1735 the fifth became a head tax on enslaved people, shops and trades. It fell on the old and the sick, on slaves who mined nothing, and on farmers.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a slightly modified version of the Capitation tax was inaugurated in Minas Gerais as from July 1, 1735, by the new governar Gomes Freire de Andrada. m e 2», Z2 E One of the sons for imposing this. new form of of the ifths, since i plied te j ge of people and not to n and fazscadores alone. All slaves of both sexes over the age of twelve were taxed at a flat rate of 4% drams of gold a head, even those who were too old or infirm to do"
+  },
+  {
+   "from": 1752,
+   "to": 1808,
+   "text": "Smelting houses came back with a promise that Minas would yield 100 arrobas a year. Any shortfall could be levied on the whole population, the derrama. It was missed every year from 1763.",
+   "recalled_part": "The missed quota is read from the yearly figures in Eschwege listed under observations. They also show the quota missed in 1758 and 1760.",
+   "source_ids": [
+    "calogeras",
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De 1752 em deante funccionou o systema da quota annual de 100 arrobas"
+  },
+  {
+   "from": 1700,
+   "to": 1809,
+   "text": "To stop smuggling the Crown built checkpoints on the roads, searched every traveller and sent soldiers on patrol. Undeclared gold was seized.",
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "prized of this illicit traffic, established registers in various parts for the examination of all passengers, and stationed soldiers to patrole the roads. By these means, gold in immense quantities was seized and confiscated"
+  },
+  {
+   "from": 1734,
+   "to": 1808,
+   "text": "The Diamond District was cut off from the rest of Brazil by its own law and officials. Early rules set two hundred lashes for carrying a weapon, even a staff, and applied to slave and free alike.",
+   "recalled_part": "The rule is from Governor Lourenço de Almeida, about 1732. The scan garbles the words naming whom it covered; we read \"no Negro or Mulatto\". The district was formally marked out in 1734 under an intendant.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "by a legal and administrative barrier, more effective in its way than the stones and bricks of the Great Wall of China [...] Gerais, whether bond or free, should carry any defensive weapon, \"not even a staff,\" on pain of receiving two hundred lashes"
+  },
+  {
+   "from": 1785,
+   "to": 1808,
+   "text": "In January 1785 Lisbon ordered workshops and factories in Brazil closed. The prince regent lifted the ban on 1 April 1808.",
+   "recalled_part": "Coarse cotton for sacks and for clothing the enslaved was exempt.",
+   "source_ids": [
+    "veiga2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Alvará do príncipe regente, revogando o de 5 de Janeiro de 1785 no qual, de modo violentíssimo, oppres- sivo e bárbaro, se havia prohibido toda e qualquer indus- tria ou fabrica no Brazil"
+  },
+  {
+   "from": 1700,
+   "to": 1750,
+   "text": "Much of the gold did not stay in Portugal. Boxer judged that between half and three quarters of what reached Lisbon in a good year soon went on to England.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "but there are good grounds for thinking that be- tween half and three quarters of the gold which entered the Tagus in an average good year (1,200 arrobas or 38,400 lbs., avoirdupois), soon found its way to England"
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "gold: royal remittance",
+   "from_place": "minas_gerais",
+   "to_place": "portugal",
+   "from": 1724,
+   "to": 1735,
+   "unit": "arrobas of gold (total for the period)",
+   "text": "Royal gold sent to Lisbon as bars and dust from the Minas mint and smelting houses. Coin was sent as well. Private gold is not included.",
+   "value": 918,
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The amount remitted in gold, as shown in column 8, totals 918 arrobas",
+   "note": "The period is from the table itself: its heading opens on 26 August 1724, and its footnote says the last two remittances went in the fleet of 1736."
+  },
+  {
+   "commodity": "gold: head tax",
+   "from_place": "minas_gerais",
+   "to_place": "portugal",
+   "from": 1735,
+   "to": 1749,
+   "unit": "arrobas of gold (total for the period)",
+   "text": "Gold collected by the head tax. It was Crown revenue; the table shows receipts in Minas, not arrivals in Lisbon.",
+   "value": 1888,
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The capitation tax on slaves has yielded from July 1, 1735 to Decem- ber 31, 1749, seven contos, 734,983 drams, 32 grains of gold; which are equivalent to 1,888 arrobas"
+  },
+  {
+   "commodity": "gold: royal fifth",
+   "from_place": "minas_gerais",
+   "to_place": "portugal",
+   "from": 1751,
+   "to": 1777,
+   "unit": "arrobas of gold (total for the period)",
+   "text": "Fifth taken at the Minas smelting houses. Receipts in Minas, not arrivals in Lisbon.",
+   "value": 2433,
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1777: 70 21— — 50l -1 5! 2 ~ Samrai 2433 60"
+  },
+  {
+   "commodity": "diamonds",
+   "from_place": "minas_gerais",
+   "to_place": "portugal",
+   "from": 1740,
+   "to": 1771,
+   "unit": "carats (total for the period)",
+   "text": "Legal output of the six private contracts, sent to Lisbon for sale abroad.",
+   "value": 1666569,
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6ter 704,209 6,108,579,163 1,458,663,563 Summma |1,666,569|"
+  },
+  {
+   "commodity": "diamonds",
+   "from_place": "minas_gerais",
+   "to_place": "portugal",
+   "from": 1772,
+   "to": 1785,
+   "unit": "carats (total for the period)",
+   "text": "Legal output under direct Crown mining.",
+   "value": 583767,
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1784 63,038 366,950,283 1785 37,528 369,676,202 Snnuaa 583,767"
+  },
+  {
+   "commodity": "diamonds",
+   "from_place": "minas_gerais",
+   "to_place": "portugal",
+   "from": 1786,
+   "to": 1806,
+   "unit": "carats (total for the period)",
+   "text": "Legal output under direct Crown mining.",
+   "value": 475645,
+   "source_ids": [
+    "eschwege"
+   ],
+   "verification": "read_in_source",
+   "evidence": "von 1786 bis 1795 sind gewonnen 293,162 Karat - 1796 - 1501 - • 66,794 - - 1802 - 1806 - - 115,689 - 475,645 Karat"
+  },
+  {
+   "commodity": "gold and gold coin, private and royal",
+   "from_place": "rio_sao_paulo_south",
+   "to_place": "portugal",
+   "from": 1749,
+   "to": 1749,
+   "unit": "cruzados (one fleet)",
+   "text": "The Rio fleet of 1749. It carried gold from Goiás and Cuiabá as well as Minas. Overlaps the royal figures above: do not add them.",
+   "value": 13784655,
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "So that this capital in gold totaled 13,784,655 cruzados"
+  },
+  {
+   "commodity": "gold",
+   "from_place": "brazil",
+   "to_place": "portugal",
+   "from": 1720,
+   "to": 1807,
+   "value": 557,
+   "unit": "metric tons (total for the period)",
+   "text": "A modern estimate of gold reaching Lisbon from all Brazil, said to be about 73% of output. Overlaps every other gold line here.",
+   "source_ids": [
+    "scielo_coins"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "commodity": "gold",
+   "from_place": "portugal",
+   "to_place": "england",
+   "from": 1700,
+   "to": 1750,
+   "unit": "arrobas in an average good year",
+   "text": "Share of Lisbon's gold that moved on to England.",
+   "low": 600,
+   "high": 900,
+   "derived": true,
+   "formula": "one half and three quarters of 1,200 arrobas",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "but there are good grounds for thinking that be- tween half and three quarters of the gold which entered the Tagus in an average good year (1,200 arrobas or 38,400 lbs., avoirdupois), soon found its way to England"
+  }
+ ],
+ "events": [
+  {
+   "year": 1693,
+   "title": "Gold found in the highlands",
+   "text": "Parties of Paulistas found gold in several valleys at almost the same time, 1693-1695. In one version a local chief showed them the first site.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "were shown by a local chief the site of the first gold finds in this region.\" However this may have been, the discovery of alluvial gold in the valleys of the Rio das Velhas, Rio das Mortes, and Rio Doce, respectively, occurred at very short intervals in the years 1693-1695"
+  },
+  {
+   "year": 1708,
+   "title": "War of the Emboabas",
+   "text": "Paulistas and newcomers fought for the diggings. Dozens of Paulista fighters, probably mostly Indigenous or mixed, were killed after surrendering at the Capão da Traição.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "about fifty men, most if not all of whom were probably Amerindians and half-breeds, was surrounded in a capão or copse, after firing some shots which wounded a few Emboabas. Bento do Amaral allegedly promised these men quarter if they would lay down their arms. After some hesitation they did so, only to be pitilessly massacred to a man by his orders"
+  },
+  {
+   "year": 1711,
+   "title": "Mining camps become towns",
+   "text": "Governor Albuquerque founded Ribeirão do Carmo, Vila Rica and Sabará within four months.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Ribeirão do Carmo (April 8, 1711), Villa Rica d'Albuquerque (July 8, 1711) and Nossa Senhora da Conceição do Sabará (July 17, 1711)"
+  },
+  {
+   "year": 1719,
+   "title": "A planned slave rising is betrayed",
+   "text": "The governor reported a plot timed for Holy Thursday, when whites would be in church, and made mass arrests.",
+   "source_ids": [
+    "rapm3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ajustado entre Sy q.' a pr.* operação delia fosse em quinta fr.» de Endoenças deste anno por q.* achando sse todos os homens brancos ocapados nas Igrejas, tínhão tempo p.» aRombar as Cazas, tirar as ^rmas delias e investir os brancos"
+  },
+  {
+   "year": 1720,
+   "title": "Revolt at Vila Rica",
+   "text": "Settlers rose against the planned smelting houses. The governor marched in with 1,500 men, had the muleteer Felipe dos Santos garrotted without due trial, and had the ringleaders' houses on the hill set on fire.",
+   "recalled_part": "Minas was split from São Paulo as its own captaincy within the year.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a Minhoto muleteer, Felipe dos Santos, who, with a few others, seems to have con- templated killing or expelling the governor and making Minas Gerais independent of the Crown in all but name. This was a good deal further than most people were prepared to go, and the townspeople of Villa Rica were becoming nervous of the armed bands of Negro slaves whom Pascoal da Silva and the others main- tained to keep them up to the mark. Feeling himself strong enough to strike, the Count of Assumar left Ribeiráo do Carmo at the head of a column of 1,500 men at hrst light on July r4. He occupied Villa Rica without resistance, rounded up several of the ringleaders, paraded them through the streets, and subsequently sent them 1n chains to Rio de Janeiro for deportation to Lisbon. Felipe dos Santos evaded arrest on this occasion but was seized shortly afterwards when trying to raise the countryside. Assumar being resolved to make an example of him, he was summarily tried, sentenced to death without due process of law, and executed by garrotting. His head was exposed on the pillory at Villa Rica and his dismembered limbs by the 194 Rich Town of Black Gold roadside. With the same object of terrorizing the townspeople, the Count had previously ordered the houses of Pascoal da Silva and his adherents to be fired one windy night on the Morro"
+  },
+  {
+   "year": 1730,
+   "title": "Lisbon takes hold of the diamonds",
+   "text": "The Crown scolded the governor for reporting the diamond finds late, since stones had been arriving on the fleets for two years. Rules and a tax followed in June 1730.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "he Crown severely censured Dom Lourenço for not reporting the discovery sooner, since diamonds had been ar- riving regularly from Brazil with passengers on board the fleets of the last two years [...] On June O, 1730, Dot jurenco ac dingly promulgatec the first r guiation | CF -gimen 0) concernir ne CXITACIIO 1 and dis- posal of diamonds"
+  },
+  {
+   "year": 1735,
+   "title": "The head tax begins",
+   "text": "The head tax replaced the fifth on 1 July 1735.",
+   "source_ids": [
+    "boxer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a slightly modified version of the Capitation tax was inaugurated in Minas Gerais as from July 1, 1735, by the new governar Gomes Freire de Andrada"
+  },
+  {
+   "year": 1744,
+   "title": "Town councils beg for relief",
+   "text": "The councils of Minas petitioned against the head tax. São João del-Rei called it the cause of ruin in its district.",
+   "source_ids": [
+    "rapm2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "so nos faz precizo re- ])n)Zontar a V. Mag.*' o mizeravel estado a que se tem reduzido os mor.'^ das Minas, digo desta Gomarca com a capitação"
+  },
+  {
+   "year": 1746,
+   "title": "The quilombo of Ambrósio is destroyed",
+   "text": "An army paid for by four town councils broke the great runaway settlement of Ambrósio.",
+   "source_ids": [
+    "rapm2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "deter minou um esquadram de dez companhias com perto de trinta homens oada huma e por chefe o capitam da cavallaria Auxiliar António Joam de Oliveira e para o bastimento muniçoens e armas e mais postos militares Subsidiarão com setecentos e cincoenta mil reis as Camarás de Villa Rica, Sabara, Sam Joam de El Rey e Sam Jozé, Mar- chando com âeis guias o Esquadram e o Capitão Manoel de iSouz^ Pdrtugal accometerão ao grande quilombo de Ambrozio"
+  },
+  {
+   "year": 1785,
+   "title": "Workshops banned",
+   "text": "Lisbon ordered workshops and factories in Brazil destroyed. Minas, then turning to weaving, felt it hard.",
+   "source_ids": [
+    "veiga2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "alvará régio de 5 de Janeiro de 1785, que ordenou, sob penas barbaras, a completa e immediata destruição das fabricas e estabeleci- mentos industriaes creados na colónia"
+  },
+  {
+   "year": 1789,
+   "title": "The Minas conspiracy",
+   "text": "Men of rank plotted to break with Portugal, counting on anger at a gold levy. One proposed freeing the slaves born in Brazil. An informer, Joaquim Silvério dos Reis, told the governor, who suspended the levy.",
+   "recalled_part": "They hoped for a republic. Several were deep in debt to the Crown, and most owned slaves.",
+   "source_ids": [
+    "southey"
+   ],
+   "verification": "read_in_source",
+   "evidence": "But Alvarenga replied, they would proclaim liberty for the Creole and Mulatto slaves [...] several persons of considerable influence and rank in life appear to have been implicated. Many intimations of inflammatory and dangerous language had reached the Governor, before a complete discovery of the design was made, by a man named Joaquim Silverio dos Reys ; and two other persons shortly afterwards gave information ~ tothe same tenour. One of his first measures was, to‘ make it . known that the proposed assessment was suspended. ‘This was ~ an act, which, by allaying the popular discontent, deprived the conspirators of their great pretext, and of their main hope"
+  },
+  {
+   "year": 1792,
+   "title": "Tiradentes is hanged",
+   "text": "Joaquim José da Silva Xavier, a junior officer, was sentenced to hang and be quartered. His head was to be nailed to a post in Vila Rica.",
+   "recalled_part": "He was the only one executed. The others had their sentences changed to exile in Africa or, for the priests, prison in Portugal. The hanging was in Rio on 21 April 1792.",
+   "source_ids": [
+    "veiga2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Portanto condemnam o rèo Joaquim José da Silva Xavier, por al- cunha o Tiradentes, alferes que foi da tropa paga da capitania de Minas, a que com baraço e pregão seja conduzido pelas ruas publicas ao lugar da forca, e n'ella morra morte natural para sempre, e que depois de morto lhe seja cortada a cabeça e levada á Villa Rica, aon- de em o lugar mais publico d'ella será pregada em um poste alto ató que o tempo a consuma"
+  },
+  {
+   "year": 1808,
+   "title": "War declared on the Botocudo",
+   "text": "The prince regent ordered a campaign against them every dry season. The order is dated at Rio, 13 May 1808.",
+   "source_ids": [
+    "carta1808"
+   ],
+   "verification": "read_in_source",
+   "evidence": "deveis considerar como principiada contra estes índios Antropophagos huma Guerra OíFensiva, que continuareis sempre em todos os annos nas Estações secas [...] Dada no Palácio do Rio de Janeiro em treze de Maio de mil oitocentos e oito"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "Nem ha pessoa prudente que não confesse haver Deos permittido que se descubra nas minas tanto ouro, para castigar com elle ao Brazil",
+   "author": "André João Antonil (Giovanni Antonio Andreoni, SJ)",
+   "work": "Cultura e opulencia do Brasil",
+   "year": 1711,
+   "context": "A Jesuit of Bahia, watching slaves and food drain away from the sugar coast. Text from the 1837 edition.",
+   "translation": "No prudent person will deny that God allowed so much gold to be found in the mines in order to punish Brazil with it.",
+   "source_ids": [
+    "antonil"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Nem ha pessoa prudente que não confesse haver Deos permittido que se descubra nas mi- nas tanto ouro, para castigar com elle ao Brazil"
+  },
+  {
+   "text": "aos que ficão se lhes não podem tirar os pensamentos, e os dezejos naturaes da Liberdade",
+   "author": "Pedro de Almeida, Count of Assumar, governor",
+   "work": "Letter to the king, Vila do Carmo, 20 April 1719",
+   "year": 1719,
+   "context": "After crushing the slave conspiracy of 1719, the governor admits it will be tried again. Abbreviations expanded; the scan garbles several letters.",
+   "translation": "Those who remain cannot be stripped of their thoughts, nor of their natural desire for liberty.",
+   "source_ids": [
+    "rapm3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "podem tirar os pensam.^'' e os dezejos naturaes da Liberd"
+  },
+  {
+   "text": "outras com mais lagrimas que palavras dão alguma pequena pessa de ouro do seu pobre adorno",
+   "author": "Town council of São José (now Tiradentes)",
+   "work": "Petition to the king against the head tax, 30 September 1744",
+   "year": 1744,
+   "context": "On free Black and mixed-race women paying the tax on themselves. Abbreviations expanded.",
+   "translation": "Others, with more tears than words, hand over some small piece of gold from their poor finery.",
+   "source_ids": [
+    "rapm2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "outras com mais lagrimas q.'' palavras dão alguma pequena pessa de ouro do seu pobre adorno"
+  },
+  {
+   "text": "depois de morto lhe seja cortada a cabeça e levada á Villa Rica, aonde em o lugar mais publico d'ella será pregada em um poste alto até que o tempo a consuma",
+   "author": "High court of Rio de Janeiro",
+   "work": "Sentence on Tiradentes, April 1792",
+   "year": 1792,
+   "context": "Joaquim José da Silva Xavier was the only plotter executed. His house was to be razed and the ground salted.",
+   "translation": "After death his head shall be cut off and taken to Vila Rica, where in its most public place it shall be nailed to a tall post until time consumes it.",
+   "source_ids": [
+    "veiga2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "depois de morto lhe seja cortada a cabeça e levada á Villa Rica, aon- de em o lugar mais publico d'ella será pregada em um poste alto ató que o tempo a consuma"
+  },
+  {
+   "text": "When a negro is so fortunate as to find a diamond of the weight of an octavo (17½ carats), much ceremony takes place; he is crowned with a wreath of flowers and carried in procession to the administrator, who gives him his freedom, by paying his owner for it.",
+   "author": "John Mawe",
+   "work": "Travels in the Interior of Brazil",
+   "year": 1812,
+   "context": "Mawe, an English mineralogist, visited the Diamond District in 1809. During the visit a man found a stone one carat too light, and stayed enslaved.",
+   "source_ids": [
+    "mawe"
+   ],
+   "verification": "read_in_source",
+   "evidence": "When a negro is so fortunate as to find a diamond of the weight of an octavo (17^ carats), much ceremony takes place; he is crowned with a wreath of flowers and carried in procession to the administrator, who gives him his freedom, by paying his owner for it"
+  },
+  {
+   "text": "deveis considerar como principiada contra estes Indios Antropophagos huma Guerra Offensiva, que continuareis sempre em todos os annos nas Estações secas",
+   "author": "Prince Regent João",
+   "work": "Royal letter to the governor of Minas Gerais, 13 May 1808",
+   "year": 1808,
+   "context": "The Botocudo (Borum) held the Doce valley. \"Cannibal\" was the legal pretext that let the Crown make war and take captives.",
+   "translation": "You are to consider an offensive war begun against these cannibal Indians, which you shall continue every year in the dry seasons.",
+   "source_ids": [
+    "carta1808"
+   ],
+   "verification": "read_in_source",
+   "evidence": "deveis considerar como principiada contra estes índios Antropophagos huma Guerra OíFensiva, que continuareis sempre em todos os annos nas Estações secas"
+  }
+ ],
+ "sources": [
+  {
+   "id": "antonil",
+   "citation": "André João Antonil, Cultura e opulencia do Brasil por suas drogas e minas (Lisbon, 1711; Rio de Janeiro ed., 1837), part 3",
+   "type": "primary",
+   "ref": "ia:b29329358",
+   "url": "https://archive.org/details/b29329358"
+  },
+  {
+   "id": "boxer",
+   "citation": "C. R. Boxer, The Golden Age of Brazil, 1695-1750 (Berkeley, 1962), with appendices printing tables from the Codice Costa Matoso",
+   "type": "secondary",
+   "ref": "ia:the-golden-age-of-brazil-1695-1750-growing-pains-of-a-colonial",
+   "url": "https://archive.org/details/the-golden-age-of-brazil-1695-1750-growing-pains-of-a-colonial"
+  },
+  {
+   "id": "eschwege",
+   "citation": "W. L. von Eschwege, Pluto Brasiliensis (Berlin, 1833), using the treasury papers of Vila Rica",
+   "type": "primary",
+   "ref": "ia:plutobrasiliens00eschgoog",
+   "url": "https://archive.org/details/plutobrasiliens00eschgoog"
+  },
+  {
+   "id": "mawe",
+   "citation": "John Mawe, Travels in the Interior of Brazil, Particularly in the Gold and Diamond Districts (London, 1812)",
+   "type": "primary",
+   "ref": "ia:travelsininteri00mawe",
+   "url": "https://archive.org/details/travelsininteri00mawe"
+  },
+  {
+   "id": "rapm2",
+   "citation": "Revista do Archivo Publico Mineiro: petitions of the town councils against the head tax (1744); rules for bush captains (1722); memorial of the council of Tamanduá. Volume not legible in the scan; probably II (1897)",
+   "type": "primary",
+   "ref": "ia:revistadoarchiv00minegoog",
+   "url": "https://archive.org/details/revistadoarchiv00minegoog"
+  },
+  {
+   "id": "rapm3",
+   "citation": "Revista do Archivo Publico Mineiro: letters of the Count of Assumar (1719); Ephemerides Mineiras 1606-1806. Volume not legible in the scan; probably III (1898)",
+   "type": "primary",
+   "ref": "ia:revistadoarchiv01minegoog",
+   "url": "https://archive.org/details/revistadoarchiv01minegoog"
+  },
+  {
+   "id": "rapm4",
+   "citation": "Revista do Archivo Publico Mineiro, IV (1899), pp. 294-296: Populacao da Provincia de Minas Geraes; and p. 296 on the Abaeté diamonds",
+   "type": "primary",
+   "ref": "ia:revistadoarchiv02minegoog",
+   "url": "https://archive.org/details/revistadoarchiv02minegoog"
+  },
+  {
+   "id": "calogeras",
+   "citation": "J. Pandiá Calógeras, As minas do Brasil e sua legislacao, I (Rio de Janeiro, 1904)",
+   "type": "secondary",
+   "ref": "ia:asminasdobrasil00calgoog",
+   "url": "https://archive.org/details/asminasdobrasil00calgoog"
+  },
+  {
+   "id": "veiga2",
+   "citation": "José Pedro Xavier da Veiga, Ephemerides Mineiras (1664-1897), II, April-June (Ouro Preto, 1897)",
+   "type": "secondary",
+   "ref": "ia:ephemeridesmine00veiggoog",
+   "url": "https://archive.org/details/ephemeridesmine00veiggoog"
+  },
+  {
+   "id": "carta1808",
+   "citation": "Carta regia to Pedro Maria Xavier de Ataide e Mello, 13 May 1808 (Rio de Janeiro: Impressão Régia)",
+   "type": "primary",
+   "ref": "ia:pedromariaxavier01port",
+   "url": "https://archive.org/details/pedromariaxavier01port"
+  },
+  {
+   "id": "southey",
+   "citation": "Robert Southey, History of Brazil, III (London, 1819)",
+   "type": "secondary",
+   "ref": "ia:10220531bsb",
+   "url": "https://archive.org/details/10220531bsb"
+  },
+  {
+   "id": "russellwood",
+   "citation": "A. J. R. Russell-Wood, \"Technology and Society: The Impact of Gold Mining on the Institution of Slavery in Portuguese America\", Journal of Economic History 37 (1977). Seen only as a search result.",
+   "type": "secondary",
+   "url": "https://cambridge.org/core/journals/journal-of-economic-history/article/technology-and-society-the-impact-of-gold-mining-on-the-institution-of-slavery-in-portuguese-america/1240054183A747C3CAA1DC45A9CB93C7"
+  },
+  {
+   "id": "paiva",
+   "citation": "Eduardo França Paiva on coartação in eighteenth-century Minas Gerais, Revista de Historia (USP) 133. Seen only as a search result.",
+   "type": "secondary",
+   "url": "https://revistas.usp.br/revhistoria/article/view/18768"
+  },
+  {
+   "id": "scielo_coins",
+   "citation": "\"Production, Supply and Circulation of National Gold Coins in Brazil (1703-1807)\", America Latina en la Historia Economica. Seen only as a search result.",
+   "type": "secondary",
+   "url": "https://scielo.org.mx/j/alhe/a/qxH47jsFF65chSHp5LbJc4j/?lang=en"
+  }
+ ],
+ "disputes": [
+  "How many were enslaved in 1742? Eschwege printed 186,868 and argued that slavery had not grown since. The half-yearly rolls that Boxer prints give 94,128 and 92,690 for that year, which add to 186,818. Eschwege seems to have added the same people twice, because the tax was registered every six months. This is our reading of the two tables. The figure near 94,000 is the one to use.",
+  "Total gold output is an estimate, not a record. Calógeras (1904) put Minas alone at 51,500 arrobas (772,500 kg) for 1700-1820 by scaling up the tax for smuggling. Eschwege valued recorded output of all Brazil to 1820 at 974,329,040 cruzados, about 63,400 arrobas at his rate of 15,360 cruzados each. We did not open modern estimates.",
+  "The enslaved population falls from 188,781 (1805) to 148,772 (1808) while whites rise by over a third. Real change was not that fast. A note printed with the tables says of the last count (1823) that people dodged it and left out slaves above all; the same motive was there earlier. Read the direction, not the exact drop.",
+  "The 1776 table gives 70,664 whites in Eschwege and 70,769 in the archive's rounded version. The total, 319,769, is the same.",
+  "Diamonds under the private contracts: the six contracts add to 1,666,569 carats, as Eschwege and Boxer's table say. Boxer's text elsewhere prints 1,166,569, which looks like a slip.",
+  "Eschwege's royal fifth for 1778-1807 is his own smooth guess, since the accounts were missing. Calógeras, using other papers, has the quota system yielding 3,060 arrobas for 1752-1787.",
+  "Some modern authorities claimed 800,000 people came from Portugal between 1705 and 1750. Boxer called this absurd and doubted that more than five or six thousand ever left in a year.",
+  "The head tax began at age twelve according to Boxer. Some other scholarship says fourteen (seen only as a search result), which changes how many enslaved children the rolls miss.",
+  "The massacre at the Capão da Traição grew in the telling. Boxer finds about fifty men killed, not hundreds."
+ ],
+ "gaps": [
+  "No count of the whole population before 1776 that we trust. Parish lists, if they survive in the Arquivo Histórico Ultramarino, would help.",
+  "African origins by number. Boxer says Mina, Angola and Benguela led the slave lists of 1714-1740, but gives no totals. Bergad's 1999 study of slavery in Minas would settle shares, prices and births.",
+  "How many captives reached Minas each year. Port landings are known for south-east Brazil and Bahia, but not how many were marched inland. The road-toll books of the entradas would show it.",
+  "Indigenous numbers. A note printed with the census tables says \"indios silvestres\" (forest peoples) were not counted. Botocudo, Puri, Coroado and Kayapo losses are not measured in anything we read, and almost every source is a settler or Crown one.",
+  "How many people were freed, and how. Notary books of Sabará, Mariana and Vila Rica hold this; see Higgins and Paiva.",
+  "Farm output, cloth and internal trade, which mattered more than gold after about 1770. Teixeira Coelho (1780) and Vieira Couto (1799) are the texts to open; neither was readable here.",
+  "Goiás and Mato Grosso are only touched on, with two figures. They need the Goiás and Cuiabá tax papers and Kayapo and Paiaguá histories.",
+  "Housing, and the testimony of enslaved people themselves, are thin. Inquisition and church court files are the likeliest place."
+ ]
+}

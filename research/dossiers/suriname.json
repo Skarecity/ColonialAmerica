@@ -1,0 +1,1782 @@
+{
+ "id": "suriname",
+ "name": "Suriname",
+ "kind": "colony",
+ "summary": "Suriname was a plantation colony at the edge of a forest that its enslaved people could reach. English settlers from Barbados founded it around 1650, on land where Native nations far outnumbered them. The Dutch took it in 1667 and kept it, and from 1683 it was run by a company whose owners included the city of Amsterdam. Sugar came first; after 1724 coffee joined it, paid for by Amsterdam loans that collapsed in the 1770s. By 1788 most planters lived in Holland. Portuguese Jews held land and their own town and court here, with rights rare in Europe. In 1791 about 53,000 of some 58,000 people counted were enslaved. Punishment was savage even by the standards of the time, and thousands escaped. Their descendants, the Ndyuka and Saramaka, fought the colony until it signed treaties in 1760 and 1762 that recognised them as free. Newer bands under Boni kept up the war. The colony, always short of white settlers, ended the century under British protection, but the Maroon nations remained.",
+ "observations": [
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1643,
+   "value": 300,
+   "unit": "families",
+   "scope": "English settlement under Captain Marshall",
+   "note": "A first English attempt. Harlow says it was wiped out two years later by a Native force.",
+   "source_ids": [
+    "harlow"
+   ],
+   "verification": "read_in_source",
+   "evidence": "founded a flourishing community of three hundred English families in the region of the Surinam and Suramaca rivers. Then suddenly two years afterwards the end came. Through having gone to the assistance of their French neighbours at Cayenne, they attracted the attention of a powerful native force which wiped them out"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1661,
+   "value": 1000,
+   "unit": "inhabitants",
+   "scope": "whole colony, as reported to a London committee",
+   "note": "A round figure given in the minutes of a committee for foreign plantations; it does not say whether enslaved people are included.",
+   "source_ids": [
+    "csp1661"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The King’s interest in Surinam extends to the Orinoco;*the whole tract of land is about 350 square leagues with 1,000 inhabitants"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1672,
+   "value": 200,
+   "unit": "men",
+   "scope": "Dutch garrison, planters, merchants and ship crews",
+   "note": "The Dutch commander’s own count of the men he had left after deaths and sickness. It leaves out the English planters.",
+   "source_ids": [
+    "csp1669"
+   ],
+   "verification": "read_in_source",
+   "evidence": "(by deaths and sickness) he is fallen to 200 men only, counting too the Dutch planters and merchants, and the masters and seamen of their ships"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1674,
+   "value": 300,
+   "unit": "persons",
+   "scope": "English planters’ households still in Suriname",
+   "note": "From a London report on bringing the English away. Governor Lynch of Jamaica put them at no more than 40.",
+   "source_ids": [
+    "csp1669"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ready to bring off the 300 English still there, with 1,100 or 1,200 slaves, besides household stuff"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1674,
+   "low": 1100,
+   "high": 1200,
+   "unit": "persons",
+   "scope": "held by the English planters still in Suriname only",
+   "note": "Not a count of the whole colony.",
+   "source_ids": [
+    "csp1669"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ready to bring off the 300 English still there, with 1,100 or 1,200 slaves, besides household stuff"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1690,
+   "low": 1500,
+   "high": 1750,
+   "unit": "persons",
+   "scope": "whole colony, Christians and Jews",
+   "note": "An estimate made in 1788 from old lists of families. The author rounds it to nearly 1,800.",
+   "derived": true,
+   "formula": "300 to 350 families x 5 persons",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "nous ne pouvons calculer la population que de 300 a 350 Fa« milles en général, ce qui féroit le nombre (5 perfonnes par famille) de presque 1800 habitans"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1690,
+   "low": 560,
+   "high": 575,
+   "unit": "persons",
+   "scope": "Jewish community only",
+   "note": "92 families in the clearer scan of this edition, plus 10 to 12 German Jewish families and about fifty single people. Worked out in 1788 from tax lists.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Cinquantaine de célibataires qui n'appartenoient point à ces familles; de forte qu'en donnant 5 per- fonnes à chaque famille, l'enfemble monteroit a 560 ou 575 perfonnes de la Nation"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1788,
+   "value": 3356,
+   "unit": "persons",
+   "scope": "whole colony, garrison left out",
+   "note": "Of these, 1,311 were Jews. The writer was himself one of the leaders of the Jewish community.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "de forte que dans la totalité de 3356 blancs dans la* Colonie, il s'y trouve le nom- bre de 1 311 Juifs, ce qui fait au de là du tien de la Population des Blancs en général",
+   "recalled_part": "That the authors were the regents of the Portuguese Jewish community, led by David Nassy, is general knowledge."
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1788,
+   "value": 650,
+   "unit": "persons",
+   "scope": "free people of mixed and African descent, town and plantations",
+   "note": "The source’s words are \"Mulâtres\" and \"Nègres libres\". It includes about 100 who were Jewish, and leaves out the militia of freed men. Maroons are not counted.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "entre Mulâtres & Nègres libres le nombre de presque 650"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1788,
+   "low": 45000,
+   "high": 50000,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "The authors say numbers had been falling for years, from deaths, flight and fewer slave ships.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "dant le nombre des efclaves en général , fuivant le calcul le plus exact, tiré de la réunion de plufieunf informations que nous avons eu de diverfes perfon nés, monte de 45 à 50 mille"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1791,
+   "value": 3360,
+   "unit": "persons",
+   "scope": "whole colony, Christians and Jews",
+   "note": "Contemporary estimate. Adds 2,030 Christians and 1,330 Jews.",
+   "derived": true,
+   "formula": "1,080 + 950 + 250 + 620 + 30 + 430",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Christenen, Blanken op de plantaadjes 1,080 Blanken te Paramaribo 950 Portugesche Joden, op de plantaadjes en Joden Savane 250 in de stad Paramaribo 620 Hoogduitsche Joden, op de plantaadjes 30 in de stad Paramaribo 430 Mulatten en vrije negers 1,760 Slaven, op de plantaadjes 45,000 in de stad Paramaribo 8,000"
+  },
+  {
+   "metric": "population",
+   "group": "mixed",
+   "year": 1791,
+   "value": 1760,
+   "unit": "persons",
+   "scope": "free people of colour, whole colony",
+   "note": "The source’s category is \"Mulatten en vrije negers\": people of mixed descent and free Black people together. Maroons are not counted.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Christenen, Blanken op de plantaadjes 1,080 Blanken te Paramaribo 950 Portugesche Joden, op de plantaadjes en Joden Savane 250 in de stad Paramaribo 620 Hoogduitsche Joden, op de plantaadjes 30 in de stad Paramaribo 430 Mulatten en vrije negers 1,760 Slaven, op de plantaadjes 45,000 in de stad Paramaribo 8,000"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1791,
+   "value": 53000,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "45,000 on the plantations and 8,000 in Paramaribo. Contemporary estimate.",
+   "derived": true,
+   "formula": "45,000 + 8,000",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Christenen, Blanken op de plantaadjes 1,080 Blanken te Paramaribo 950 Portugesche Joden, op de plantaadjes en Joden Savane 250 in de stad Paramaribo 620 Hoogduitsche Joden, op de plantaadjes 30 in de stad Paramaribo 430 Mulatten en vrije negers 1,760 Slaven, op de plantaadjes 45,000 in de stad Paramaribo 8,000"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1791,
+   "value": 58120,
+   "unit": "persons",
+   "scope": "whole colony, without Maroons or Native people",
+   "note": "Nine people in ten were enslaved. Contemporary estimate.",
+   "derived": true,
+   "formula": "3,360 + 1,760 + 53,000",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Christenen, Blanken op de plantaadjes 1,080 Blanken te Paramaribo 950 Portugesche Joden, op de plantaadjes en Joden Savane 250 in de stad Paramaribo 620 Hoogduitsche Joden, op de plantaadjes 30 in de stad Paramaribo 430 Mulatten en vrije negers 1,760 Slaven, op de plantaadjes 45,000 in de stad Paramaribo 8,000"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1749,
+   "low": 1500,
+   "high": 1600,
+   "unit": "persons",
+   "scope": "Ndyuka Maroons, eight villages near the Marowijne",
+   "note": "Wolbers’s figure for the villages before the runaways of 1749 and 1757 joined them. The year is approximate. \"African_free\" here means self-freed Maroons.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "zich acht boschnegers-dorpen, wier eerste stichters weggeloopen slaven van de Joden en van zekeren heer Selmers [170] waren; hier bevond zich reeds eene bevolking van 15 à 1600 man"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1760,
+   "low": 8000,
+   "high": 9000,
+   "unit": "persons",
+   "scope": "Ndyuka and Saramaka Maroons together",
+   "note": "The upper bound in the 1788 Essai, built from 900 to 1,000 fighting men and their families. The authors think even this generous.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "que le nombre de ceux de Juca en général en état de porter les armes , ne mon- toit alors que de 350 ou 400, & ceux de Saramaca de 550 à 600. Ce qui fait le nombre tout a plus de 1000 hommes, & en donnant encore â chacuo 5 ou 6 perfonnes pour leurs familles., le réfultat ne montera que presque â tfcoo : ajoutons encore le tiers fil* on veut, & on ne trouvera que presque 8 à 9000 ames"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1788,
+   "low": 1800,
+   "high": 2000,
+   "unit": "persons",
+   "scope": "Ndyuka Maroons",
+   "note": "The Essai’s estimate from its own inquiries.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "bre est actuellement diminué au point , que fuivant les récherches les plus exactes i! y aura a Juca de 1800 â 2000 & à Saramaca 3000 i 4000 ames"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1788,
+   "low": 3000,
+   "high": 4000,
+   "unit": "persons",
+   "scope": "Saramaka Maroons",
+   "note": "The Essai’s estimate from its own inquiries.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "bre est actuellement diminué au point , que fuivant les récherches les plus exactes i! y aura a Juca de 1800 â 2000 & à Saramaca 3000 i 4000 ames"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1803,
+   "value": 5200,
+   "unit": "persons",
+   "scope": "Maroons at peace with the colony: Ndyuka 2,300, Saramaka 2,450, \"Boucou and Musinga\" 450",
+   "note": "From a Dutch official’s memorandum for the British governor. The year is approximate (about 1802-04). The Saramaka men, women and children he lists add up to 2,500, not 2,450.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De bevredigde boschnegers bestonden uit: Auca-negers, p. m. 600 mannen, 700 vrouwen en 1000 kinderen, tezamen 2300 personen; Saramacca-negers, 670 mannen, 630 vrouwen en 1200 kinderen, te zamen 2450 personen; Boucou en Musinga-negers, 120 mannen, 130 vrouwen en 200 kinderen, te zamen 450 personen. Het geheele getal der met het Gouvernement in vriendschap levende, zoogenaamde bevredigde boschnegers, bedroeg alzoo 5200 personen"
+  },
+  {
+   "metric": "land",
+   "group": "n/a",
+   "year": 1663,
+   "low": 40,
+   "high": 50,
+   "unit": "plantations",
+   "scope": "English colony",
+   "note": "Mostly sugar. Wolbers gives no exact year; this is the early 1660s.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Nu werden voor het eerst eigenlijke plantaadjes aangelegd, en weldra beliep hun getal 40 à 50. Hier werd hoofdzakelijk suiker geplant"
+  },
+  {
+   "metric": "land",
+   "group": "n/a",
+   "year": 1730,
+   "value": 400,
+   "unit": "plantations",
+   "scope": "whole colony",
+   "note": "115 of them belonged to Jewish planters.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "zoodat van de 400 plantaadjes, die zich in 1730 in Suriname bevonden, 115 in bezit der Joden waren"
+  },
+  {
+   "metric": "land",
+   "group": "n/a",
+   "year": 1788,
+   "value": 591,
+   "unit": "plantations",
+   "scope": "whole colony, large and small",
+   "note": "139 of these grew only timber and food, leaving 452 growing crops for export. 46 belonged to Jewish planters.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "enfembje le nombre de 591 habitations y compris 139 a bois de charpente & à vivres: de forte que le nombre de celles qui ont de la culture ne monte qu'à 452 habitations"
+  },
+  {
+   "metric": "land",
+   "group": "n/a",
+   "year": 1788,
+   "value": 350,
+   "unit": "plantations owned by people living in Holland",
+   "scope": "the 436 export plantations not owned by Jews",
+   "note": "Four out of five owners did not live in the colony. The other 86 did.",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "de forte qu'il restera 43^- habitatîons appartenantes aux autres habitants, &. ^e ce nombre 350 ont leurs, propriétaires en Hollan- de & 86 iciî"
+  },
+  {
+   "metric": "towns",
+   "group": "n/a",
+   "year": 1683,
+   "value": 30,
+   "unit": "houses",
+   "scope": "Paramaribo",
+   "note": "Mostly inns and smugglers’ taverns.",
+   "derived": true,
+   "formula": "\"dertig\" (thirty) in words",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Het vlek Paramaribo bestond uit slechts dertig huizen, meest herbergen en smokkelkroegen"
+  },
+  {
+   "metric": "towns",
+   "group": "n/a",
+   "year": 1712,
+   "value": 500,
+   "unit": "houses",
+   "scope": "Paramaribo",
+   "note": "All of wood. Wolbers quotes a description from the time of the French attack.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "reeds ten tijde van den inval van Cassard in 1712, en dus groote dertig jaren later, lezen wij [194] van Paramaribo als »omtrent 500 huizen groot, altemaal van hout gebouwd"
+  },
+  {
+   "metric": "exports, sugar",
+   "group": "n/a",
+   "year": 1701,
+   "value": 10550,
+   "unit": "hogsheads (barriques)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight.",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1701 10550"
+  },
+  {
+   "metric": "exports, sugar",
+   "group": "n/a",
+   "year": 1721,
+   "value": 29866,
+   "unit": "hogsheads (barriques)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight. The highest year in the clearer rows for 1701-50 apart from 1750.",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1721 29866!"
+  },
+  {
+   "metric": "exports, sugar",
+   "group": "n/a",
+   "year": 1730,
+   "value": 27100,
+   "unit": "hogsheads (barriques)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1730 27100 503667"
+  },
+  {
+   "metric": "exports, sugar",
+   "group": "n/a",
+   "year": 1740,
+   "value": 24228,
+   "unit": "hogsheads (barriques)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight. The scan garbles the year; the row falls between 1739 and 1741.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "24228 4,971.246"
+  },
+  {
+   "metric": "exports, sugar",
+   "group": "n/a",
+   "year": 1750,
+   "value": 30754,
+   "unit": "hogsheads (barriques)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1750 30754*"
+  },
+  {
+   "metric": "exports, sugar",
+   "group": "n/a",
+   "year": 1761,
+   "value": 22173,
+   "unit": "hogsheads (barriques)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight.",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "'1761 22173} 10,899749"
+  },
+  {
+   "metric": "exports, sugar",
+   "group": "n/a",
+   "year": 1770,
+   "value": 14730,
+   "unit": "hogsheads (barriques)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight.",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "14730 9,866,750"
+  },
+  {
+   "metric": "exports, sugar",
+   "group": "n/a",
+   "year": 1780,
+   "value": 15700,
+   "unit": "hogsheads (barriques)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1780 15700 11,750,000"
+  },
+  {
+   "metric": "exports, sugar",
+   "group": "n/a",
+   "year": 1787,
+   "value": 15744,
+   "unit": "hogsheads (barriques)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1787 15744 i 2 >i*9,750* 802724 925967"
+  },
+  {
+   "metric": "exports, coffee",
+   "group": "n/a",
+   "year": 1727,
+   "value": 207373,
+   "unit": "pounds (Dutch)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). Three years after the first coffee reached Amsterdam.",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "207373 4«S9"
+  },
+  {
+   "metric": "exports, coffee",
+   "group": "n/a",
+   "year": 1730,
+   "value": 503667,
+   "unit": "pounds (Dutch)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788).",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1730 27100 503667"
+  },
+  {
+   "metric": "exports, coffee",
+   "group": "n/a",
+   "year": 1736,
+   "value": 1620365,
+   "unit": "pounds (Dutch)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). The scan drops the year; the row falls between 1735 and 1737.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "255251 1 .620,365"
+  },
+  {
+   "metric": "exports, coffee",
+   "group": "n/a",
+   "year": 1740,
+   "value": 4971246,
+   "unit": "pounds (Dutch)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). The scan garbles the year; the row falls between 1739 and 1741.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "24228 4,971.246"
+  },
+  {
+   "metric": "exports, coffee",
+   "group": "n/a",
+   "year": 1761,
+   "value": 10899749,
+   "unit": "pounds (Dutch)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788).",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "'1761 22173} 10,899749"
+  },
+  {
+   "metric": "exports, coffee",
+   "group": "n/a",
+   "year": 1773,
+   "value": 16315138,
+   "unit": "pounds (Dutch)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). The largest coffee figure in the readable rows, in the year of the Amsterdam credit crash.",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "16981 16315.138"
+  },
+  {
+   "metric": "exports, coffee",
+   "group": "n/a",
+   "year": 1780,
+   "value": 11750000,
+   "unit": "pounds (Dutch)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788).",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1780 15700 11,750,000"
+  },
+  {
+   "metric": "exports, coffee",
+   "group": "n/a",
+   "year": 1785,
+   "value": 9787300,
+   "unit": "pounds (Dutch)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788).",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "9,787*300"
+  },
+  {
+   "metric": "exports, cotton",
+   "group": "n/a",
+   "year": 1770,
+   "value": 168260,
+   "unit": "pounds (Dutch)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788).",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "14730 9,866,750 230547 168260"
+  },
+  {
+   "metric": "exports, cotton",
+   "group": "n/a",
+   "year": 1783,
+   "value": 1125454,
+   "unit": "pounds (Dutch)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788). Cotton was the crop that grew as sugar and coffee fell back.",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "490855 1125454"
+  },
+  {
+   "metric": "exports, cacao",
+   "group": "n/a",
+   "year": 1787,
+   "value": 802724,
+   "unit": "pounds (Dutch)",
+   "scope": "whole colony",
+   "note": "From the export table in the Essai historique (1788).",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1787 15744 i 2 >i*9,750* 802724 925967"
+  },
+  {
+   "metric": "price, enslaved person",
+   "group": "african_enslaved",
+   "year": 1663,
+   "value": 20,
+   "unit": "pounds sterling per person",
+   "scope": "plantation colony under the English",
+   "note": "Aphra Behn’s figure, in a novel set in the early 1660s and published in 1688. People were sold by lot.",
+   "derived": true,
+   "formula": "\"twenty Pound a Head\" in words",
+   "source_ids": [
+    "behn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Those who want Slaves, make a Bargain with a Master, or a Captain of a Ship, and contract to pay him so much apiece, a Matter of twenty Pound a Head, for as many as he agrees for, and to pay for 'em when they shall be deliver'd on such a Plantation: So that when there arrives a Ship laden with Slaves, they who have so contracted, go aboard, and receive their Number by Lot"
+  },
+  {
+   "metric": "price, enslaved person",
+   "group": "african_enslaved",
+   "year": 1712,
+   "value": 350,
+   "unit": "guilders per person",
+   "scope": "value set in the French ransom account",
+   "note": "734 people were handed over to the French at this price.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Alstoen zijn uitgevoerd 734 negerslaven berekend tegen f 350 de persoon"
+  },
+  {
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1738,
+   "value": 13012,
+   "unit": "persons, 12 August 1731 to 24 August 1738",
+   "scope": "landed by the West India Company",
+   "note": "The Company had promised 2,500 a year, or 17,500, and fell 4,488 short.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "toen er van 12 Augustus 1731 tot 24 Augustus 1738 door haar slechts 13,012 negerslaven, in plaats van 17,500 en dus 4488 minder dan waartoe zij zich verbonden had"
+  },
+  {
+   "metric": "mortality",
+   "group": "african_enslaved",
+   "year": 1775,
+   "value": 2500,
+   "unit": "more deaths than births each year",
+   "scope": "whole colony",
+   "note": "Stedman’s own reckoning, from his estimate of 75,000 enslaved people and the yearly landings. His total is too high (see disputes), so treat this as an order of size.",
+   "source_ids": [
+    "sted2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fo that the annual deaths exceed the births by the number of 2,500, though each man negro has a wife or two if he chufes, which is, upon the mafs, juft 5 per cent"
+  },
+  {
+   "metric": "debt",
+   "group": "n/a",
+   "year": 1773,
+   "value": 50000000,
+   "unit": "guilders",
+   "scope": "owed by the colony to merchants in Holland",
+   "note": "Wolbers’s round figure for the early 1770s.",
+   "derived": true,
+   "formula": "\"50 millioen\"",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Zoo werd dan de kolonie Suriname in korten tijd beladen met eene schuld van 50 millioen gulden aan Hollandsche kooplieden"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "sugar",
+   "from": 1651,
+   "to": 1800,
+   "rank": 1,
+   "labour": "Enslaved Africans; in the first years also Native captives and English servants",
+   "destination": "England until 1667, then the Netherlands",
+   "text": "Sugar was the main crop from the start. Of the more than 400 plantations worked in 1730, by far the most still grew it.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Het hoofdbestaan der inwoners was de landbouw, en wel voornamelijk de suikercultuur; deze was langen tijd bijna de eenigste geweest; van de ruim 400 plantaadjes, in 1730 in cultuur, waren verre de meesten voor de suikercultuur ingerigt",
+   "recalled_part": "The labour and destination fields are general knowledge."
+  },
+  {
+   "commodity": "coffee",
+   "from": 1724,
+   "to": 1800,
+   "rank": 2,
+   "labour": "Enslaved Africans and their descendants",
+   "destination": "Amsterdam and Rotterdam",
+   "text": "The first Suriname coffee reached Amsterdam in 1724. Many sugar plantations were broken up to plant it, and indigo was given up.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1724 werd de eerste koffij van Suriname te Amsterdam aangebragt. Vele suikerplantaadjes werden opgebroken om zich op het bouwen der koffij toe te leggen; mede liet men hiervoor nu de indigo-teelt varen",
+   "recalled_part": "By value coffee overtook sugar in the middle of the century."
+  },
+  {
+   "commodity": "cotton and cacao",
+   "from": 1733,
+   "to": 1800,
+   "rank": 3,
+   "labour": "Enslaved Africans and their descendants",
+   "destination": "The Netherlands",
+   "text": "The first cacao was shipped in 1733 and the first cotton in 1735.",
+   "source_ids": [
+    "hart"
+   ],
+   "verification": "read_in_source",
+   "evidence": "zynde in 1733, de cerfte Cacao ,enin 1735, de eerfte Katoen",
+   "recalled_part": "Cotton grew mainly on the coast."
+  },
+  {
+   "commodity": "timber",
+   "from": 1651,
+   "to": 1800,
+   "rank": 4,
+   "labour": "Enslaved woodcutters",
+   "destination": "Mostly used in the colony",
+   "text": "Timber estates supplied the colony’s own building. Enslaved people there had larger food plots and livestock and could sell offcuts in Paramaribo, and they defended those rights.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "waren hun ook eenige voorregten toegestaan als: ruime kostgronden, groote kweekerijen van vee en gevogelte, den afval van het hout, dat hun geoorloofd was van tijd tot tijd te hunnen voordeele naar Paramaribo te zenden en te verkoopen, enz. enz., zoodat zij ruimer en rijkelijker dan andere slaven konden bestaan"
+  },
+  {
+   "commodity": "mortgage loans",
+   "from": 1751,
+   "to": 1775,
+   "rank": 5,
+   "labour": "",
+   "destination": "Amsterdam lenders",
+   "text": "In 1751 the Amsterdam banker Deutz offered a million guilders on mortgage, lending up to five-eighths of an estate’s value. Later loans rested on inflated valuations.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "om een millioen guldens op plantaadjes voor te schieten, op die voorwaarden welke hij in een plan ter negotiatie nader bepaalde. [287] In dit plan van Negotiatie werd bepaald, dat zij die van deze geldleening gebruik wenschten te maken, een eerste hypotheek moesten geven op soliede panden, terwijl geen hoogere sommen zouden worden verstrekt dan 5/8 der waarde van het te verhypothekeren goed",
+   "recalled_part": "The later over-valuation is described elsewhere in Wolbers and in modern scholarship."
+  },
+  {
+   "commodity": "molasses, rum and provisions",
+   "from": 1700,
+   "to": 1800,
+   "rank": 6,
+   "labour": "Enslaved mill and still-house workers",
+   "destination": "North America",
+   "text": "American ships took molasses and brought food. Rum was drunk in the colony, because it could not compete with English rum abroad.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "dus 6000 vaten melassie, waarvan een gedeelte in de Kolonie gebruikt en het verdere naar Amerika, niet naar Holland, werd verzonden. De van de suiker verkregen Rum werd niet uitgevoerd; in Holland verkoos men liever den Arak uit Java, en op vreemde markten kon men niet tegen de Engelschen concurreeren, zoodat de Rum tot binnenlandsch gebruik bleef beperkt",
+   "recalled_part": "The passage describes about 1800. That American ships brought provisions is general knowledge."
+  },
+  {
+   "commodity": "trade with Native peoples",
+   "from": 1651,
+   "to": 1775,
+   "rank": 7,
+   "labour": "Native hunters, weavers, potters and traders",
+   "destination": "Suriname and beyond",
+   "text": "Stedman lists what Native people sold to the Dutch: captives, canoes, hammocks, baskets, dyes, balsam and animals. In return they took cloth, guns, powder, knives, beads and fish-hooks.",
+   "source_ids": [
+    "sted1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The trade or traffic which the Indians of Guiana carry on with the Dutch confifts chiefly in flaves, earthen Jarss, canoes, hammocks; bafkets, Brazil-wood, hiaree-roots, macaws, parrots, monkeys, balfam capivi, arracocerray earaba or erab oi], and arnotta, for which they receive in return ‘checquered cloth, fire-arms, gun - powder, hatchets, knives, {ciffars, different coloured beads, look- ing-glafles, -fifh-hook’s, combs, needles, pins"
+  }
+ ],
+ "life": [
+  {
+   "aspect": "food",
+   "period": "1660s",
+   "text": "Settlers and Native people ate cassava bread, plantains and yams. The English made a cool drink from cane juice, and got meat and fish from New England and Virginia, because heavy rains made hunting and fishing hard.",
+   "source_ids": [
+    "warren"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Of Flelh and Fi(h they receive Conftant Supplies from Ki:w^E»gl.ifid y Virginia ^^ and other places, though the VVopds^nd Rivers are. not unfuriiilh'd of fufficieat quantities, but the iiiceflant Rains , and over-flowes of water hinder their being taken Conliderably",
+   "recalled_part": "Cassava, plantains and yams are described on the pages before."
+  },
+  {
+   "aspect": "health",
+   "period": "1665",
+   "text": "A contagious sickness broke out at Torarica, the chief town, when Lord Willoughby arrived. It spread through the colony and killed many. Settlers began to leave.",
+   "source_ids": [
+    "harlow"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a Con- tagious sickness began at the Towne called Tararica, and spread it selfe all over the Collonie, & swept away many people",
+   "recalled_part": "Departures are mentioned a few lines later."
+  },
+  {
+   "aspect": "family",
+   "period": "1699-1701",
+   "text": "Maria Sibylla Merian was told by enslaved women that they used the seeds of a flowering shrub to end pregnancies, so that their children would not be born into slavery. Some took their own lives, believing they would be reborn free in their own country.",
+   "source_ids": [
+    "merian"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De Indianen, die niet wel gehandeld worden, als ze by de Hollanders in dienft zyn ‚ dryven daar mede haare kinders af , niet willende dat haare kinders Slaven zyn, gelyk als zj De fwarte Slavinnen van Guinea en Ango- la, moeten al heel heuflyk getradteert werden, of fy begeeren geen kinders in dezen haren flaaffen ftaat, krygen ook geen, ja fy brengen haar zelven by wylen om het leven, wegens het gewoonlyke harde traétement dat men haar aandoet, want fy zyn van gevoelen , dat fy in haar Land van haare vrienden in een vreijen taat wederom herbooren zullen werden, gelyk fy my uit haar eigen mond onderrecht hebben",
+   "recalled_part": "The shrub is the peacock flower, Caesalpinia pulcherrima. Merian lived in Suriname from 1699 to 1701."
+  },
+  {
+   "aspect": "religion",
+   "period": "1685-1700",
+   "text": "Portuguese Jews built a town of their own, Jodensavanne, in the upriver savanna. Its brick synagogue of 1685 was ninety feet long, with a cedar ark and brass chandeliers. Families came in from the plantations for the autumn feast of Sukkot.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Het grootste sieraad van het vlek echter was de Synagoge, die daarop in 1685 van tigchelsteen gebouwd werd. Zij was 90 voeten lang, 40 breed",
+   "recalled_part": "The ark, the chandeliers and Sukkot are described in the lines that follow."
+  },
+  {
+   "aspect": "towns",
+   "period": "1712-1750",
+   "text": "Paramaribo grew from a huddle of taverns into a wooden town of streets, canals and squares, with orange trees along the waterfront. It had no walls or gates.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "omtrent 500 huizen groot, altemaal van hout gebouwd,--aan de waterkant het meest met oranjeboomen beplant, dat een heel vermakelijk gezigt geeft.\" Mauricius verklaart in een schrijven aan HH. M. [195] dat het getal der huizen te Paramaribo gedurende den tijd van zijn bestuur bijna een derde is vermeerderd--en uit zijn getuigenis en uit de notulen [196] blijkt, dat de huizen gezamenlijk aldaar ongeveer f 150,000 huur 's jaars opbragten en dat er onder waren die 20 à 30 duizend gulden waarde hadden. [197] Paramaribo was langzamerhand eene geregelde stad geworden, voorzien van straten, grachten, pleinen, en met verscheidene publieke gebouwen versierd, doch zonder poorten"
+  },
+  {
+   "aspect": "housing",
+   "period": "c. 1750",
+   "text": "Town houses stood on stone footings, with hardwood frames, plank walls and roofs of wooden shingles. Windows had shutters or gauze instead of glass. Kitchens, stables and slave quarters opened on to a yard behind.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De gewone bouworde der huizen in Paramaribo was als volgt: op steenen fundamenten werden de posten of het bindwerk van duurzaam hout, b. v. bruinhart, bevestigd en tot omkleedsel diende kopie-hout, terwijl de daken niet met pannen, maar met houten plankjes, singels genaamd, bedekt werden. De meeste huizen bestonden uit twee verdiepingen. Glasramen vond men er weinig in; in plaats hiervan werden jalouzien of raampjes met gaas of doek bespannen, gebruikt, de deur was meermalen om de koelte te bevorderen, van los traliewerk gemaakt. Behalve het hoofdgebouw waren er doorgaans eenige nevengebouwen, als: keuken, bergplaats, negerwoningen, stallen enz., welke alle op eene opene plaats uitkwamen"
+  },
+  {
+   "aspect": "work",
+   "period": "18th century",
+   "text": "In the field, the mill and the boiling house, an enslaved man or woman worked under a white overseer. A Black driver, the bomba or bastiaan, used the whip when strength flagged. Anyone whose task was unfinished at night could be tied up and flogged.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Wanneer de slaaf in het veld aan den arbeid was, of wanneer hij in het stookhuis of den molen zijnen moeijelijken arbeid verrigtte, stond hij steeds onder opzigt van den blankofficier, en op diens bevel was de zwarte Bomba of Bastiaan aanstonds gereed om, mogt zijne lust of ook soms wel zijne krachten eenigzins verflaauwen, deze door eenige zweepslagen op te wekken",
+   "recalled_part": "The evening punishments are in the next paragraph."
+  },
+  {
+   "aspect": "food",
+   "period": "1770s",
+   "text": "Enslaved people lived on a few yams and plantains, with a little salt fish and tobacco perhaps twice a year. Many grew the rest themselves in plots worked after hours.",
+   "source_ids": [
+    "sted2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In Surinam the Haves are kept nearly naked, and their daily food confilts of little more than a few yams and plantains ; perhaps twice a year they may receive afcanty allowance of falt-fifh, with a few leaves of tobacco, which they call fweety-mujfo , and this is all",
+   "recalled_part": "The garden plots are described on the same page and later in the chapter."
+  },
+  {
+   "aspect": "law",
+   "period": "1770s",
+   "text": "The word of a Black person was not accepted as evidence. Stedman tells of relatives who carried the severed heads of two young men to the governor to prove their mistress’s murders. They were called liars and flogged through the streets.",
+   "source_ids": [
+    "sted2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "To this humble and pathetic remonftrance the anfwer waSj that they were all liars, and fhouldj as fuch, oe flogged round the ftreets of Paramaribo; and this moft ini¬ quitous fentence was executed with the greateft feverity. Such is the confequence of the law of the colony, that the teftimony of a negro is never to be taken",
+   "recalled_part": "The story comes to Stedman second-hand."
+  },
+  {
+   "aspect": "law",
+   "period": "1730-1750",
+   "text": "Court records list brandings, cut ears and severed feet for flight and theft. Several times the court ordered people hung alive from an iron hook through the ribs until they died.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "namelijk om ze met een ijzeren haak door de ribben te slaan, en alzoo aan de galg op te hangen, alwaar zij moesten blijven hangen, totdat zij gestorven waren",
+   "recalled_part": "The dated cases, from 1728 to 1750, are listed around this passage."
+  },
+  {
+   "aspect": "religion",
+   "period": "1770s",
+   "text": "The winti dance was banned, with severe penalties, because its priestesses sometimes told people to rise or run away. It went on in secret on the plantations, and openly among the Ndyuka and Saramaka.",
+   "source_ids": [
+    "sted2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "upon pain of the moft rigorous punilhment : yet it is CHAP, often pra£lifed in private places, and is very common amongft the Owca and Seramica negroes, where captains Fredericy and Van Geurick told me they had feen it per¬ formed. It is here called the winty-play",
+   "recalled_part": "\"Winty-play\" in Stedman; winti is the modern name."
+  },
+  {
+   "aspect": "learning",
+   "period": "1735-1780",
+   "text": "Moravian missionaries came in 1735 and settled in 1739. By early 1780 they had baptised 109 Black people in Paramaribo. The son of a Saramaka chief was baptised and became head chief of his people in 1783.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "reeds waren er 109 negers door hen gedoopt en in de gemeente ingelijfd, waaronder slechts 2 kinderen",
+   "recalled_part": "The arrival dates and the chief’s son come from other pages of Wolbers. His name, Alabi, is general knowledge."
+  },
+  {
+   "aspect": "work",
+   "period": "1770s",
+   "text": "Skilled work was done by enslaved and free people of colour. Boys of mixed descent were apprenticed as cabinet-makers, silversmiths and jewellers, and girls learned sewing and embroidery.",
+   "source_ids": [
+    "sted1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Thefe boys are generally placed out to fome good trade;, . fuch as cabinet-makers, filverfmiths, or jewellers; whilft the girls are employed as waiting-women, and taught the arts of fewing, knitting, and embroidery, to perfection"
+  },
+  {
+   "aspect": "dress",
+   "period": "1750s-1770s",
+   "text": "In town, women of colour wore a silk skirt under flowered gauze, a short tight jacket of Indian chintz laced in front, and a beaver hat with a feather or gold button.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Zij bestond gewoonlijk uit een zijden rok waarover een van gebloemd gaas en een engsluitend kort jakje van Oost-Indische chits of zijde, van voren geregen; tusschen dit jakje en den rok kwam een handbreed fijn linnen te voorschijn; het haar min of meer gekroesd, werd door een zwarten of witten beverhoed, die met een veder of een gouden knoop of lis versierd was",
+   "recalled_part": "Wolbers is describing the town around the 1740s and 1750s."
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Native peoples of the Suriname coast",
+    "English under Lord Willoughby"
+   ],
+   "from": 1650,
+   "to": 1667,
+   "nature": "treaty",
+   "text": "Willoughby’s royal grant says he began the colony in 1650 \"by treaty with the natives\". It is an English claim; no Native account survives here.",
+   "source_ids": [
+    "harlow"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in 1650 furnished out a vessel, and by treaty with the natives of that part of Guiana called Suriname, began to settle an English colony"
+  },
+  {
+   "parties": [
+    "Native peoples",
+    "English settlers"
+   ],
+   "from": 1651,
+   "to": 1667,
+   "nature": "trade",
+   "text": "Aphra Behn wrote that the English kept on good terms because they had to. Native people brought most of the fish and game, and far outnumbered the settlers.",
+   "source_ids": [
+    "behn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "So that they being on all Occasions very useful to us, we find it absolutely necessary to caress 'em as Friends, and not to treat 'em as Slaves; nor dare we do otherwise, their Numbers so far surpassing ours in that Continent",
+   "recalled_part": "Behn is thought to have been in Suriname in 1663-64. Oroonoko is a novel."
+  },
+  {
+   "parties": [
+    "Kalina (Carib)",
+    "English settlers",
+    "other Native nations"
+   ],
+   "from": 1651,
+   "to": 1667,
+   "nature": "enslavement",
+   "text": "Carib war parties killed the men they captured and sold the women and children to the English as slaves.",
+   "source_ids": [
+    "warren"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Women and Childicn they preferve for Slaves , and fell them for Trifles to the E^gdfi",
+   "recalled_part": "Kalina is the modern name for the mainland Caribs. Warren writes as a hostile outsider."
+  },
+  {
+   "parties": [
+    "Kalina (Carib)",
+    "Dutch colony"
+   ],
+   "from": 1668,
+   "to": 1686,
+   "nature": "war",
+   "text": "Caribs fought the Dutch for their land and against enslavement. By the late 1670s colonists were begging Holland for troops, with only 50 soldiers in the colony.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "daar slechts 50 man krijgsvolk zich toen in de kolonie bevond. Reeds in 1679 werd, door eenige belanghebbenden in Suriname, een krachtig smeekschrift aan de Algemeene Staten ingezonden, waarin sterk werd aangedrongen op hulp en bijstand tegen de drukkende invallen der Indianen",
+   "recalled_part": "The end date is approximate."
+  },
+  {
+   "parties": [
+    "Kalina (Carib)",
+    "Warao",
+    "Lokono (Arawak)",
+    "Dutch colony"
+   ],
+   "from": 1686,
+   "to": 1800,
+   "nature": "treaty",
+   "text": "After burning five villages, Governor van Sommelsdijck made peace. The three nations were declared free people who could not be enslaved except for crimes. Captives from other nations could still be sold.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "gelukte het den gouverneur met hen eenen voordeeligen vrede te sluiten; waarbij de drie natiën Caraïben, Warauen en Arawakken voor vrije lieden werden verklaard, die nooit dan om misdaden in slavernij zouden worden gebragt",
+   "recalled_part": "The year is usually given as about 1684-86. The point on other captives is in Wolbers’s account of 1712."
+  },
+  {
+   "parties": [
+    "Portuguese Jews",
+    "English, then Dutch government"
+   ],
+   "from": 1665,
+   "to": 1800,
+   "nature": "law",
+   "text": "An English act of 1665 gave Jewish settlers the rights of English-born colonists and full freedom of worship. The Dutch confirmed these in 1667. The community later had its own court at Jodensavanne.",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "geconfenteerd vry. en libre exercitie van haare Religie, Cerenionien en Costumen, in de breed* fte manieren Us zoude kunnen weezen",
+   "recalled_part": "The court and the Dutch confirmation are recorded in Wolbers."
+  },
+  {
+   "parties": [
+    "Jewish planters",
+    "Enslaved Africans"
+   ],
+   "from": 1665,
+   "to": 1800,
+   "nature": "enslavement",
+   "text": "Jewish planters owned sugar estates worked by enslaved people, as their Christian neighbours did. By about 1690 they had 40. They owned 115 plantations in 1730 but only 46 in 1788.",
+   "source_ids": [
+    "essai"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fédoient deja 40 Plantations à Sucre, prèsque tou- tes avec des moulins à bêtes, & au de là de 9000 esclaves noirs",
+   "recalled_part": "The figures for 1730 and 1788 come from Wolbers and a later page of the Essai."
+  },
+  {
+   "parties": [
+    "Enslaved people",
+    "Planters"
+   ],
+   "from": 1712,
+   "to": 1713,
+   "nature": "flight",
+   "text": "When the French attacked in 1712, many enslaved people used the confusion to escape. Others, sent into the forest by their owners to hide from the French, refused to come back.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "dat verscheidene dezer slaven van deze gelegenheid gebruik maakten, om hunne vrijheid te verkrijgen, door in de bosschen te vlugten en zich bij de andere wegloopers te voegen. Hetzelfde was het geval met velen van hen, die door hunne meesters, om ze voor Cassard te verbergen, boschwaarts waren gezonden, maar die na den aftogt van den vrijbuiter geen lust gevoelden, om zich weder onder het juk te krommen"
+  },
+  {
+   "parties": [
+    "Saramaka Maroons",
+    "Dutch colony"
+   ],
+   "from": 1730,
+   "to": 1749,
+   "nature": "war",
+   "text": "Soldiers sent in 1730 found three Maroon villages on the Saramacca, of 100, 300 and 40 houses, ringed by food fields. In 1749 an expedition destroyed four more, but the governor offered terms at the same time.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Een dier dorpen, de zoogenaamde Klaasdorpen, was van 100 huizen, op dezelfde wijze als die op de plantaadjes gebouwd, het middenste bestond uit 300 en het derde uit 40 huizen",
+   "recalled_part": "The 1749 expedition under Creutz is described some pages later. The name Saramaka is general knowledge for these groups."
+  },
+  {
+   "parties": [
+    "Enslaved woodcutters of the Tempati creek",
+    "Planter Martin"
+   ],
+   "from": 1757,
+   "to": 1757,
+   "nature": "resistance",
+   "text": "Timber workers were about to be tied up and moved to another estate. They attacked the manager and soldiers, and 150 armed men left for the forest with their women and children. They later joined the Ndyuka.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "hunne makkers, 150 weerbare mannen, behalve de vrouwen en kinderen, vereenigden zich met hen en weken in het bosch terug"
+  },
+  {
+   "parties": [
+    "Ndyuka Maroons",
+    "Dutch colony"
+   ],
+   "from": 1760,
+   "to": 1800,
+   "nature": "treaty",
+   "text": "The Ndyuka asked for a peace like the one Jamaica’s Maroons had won. In October 1760 the colony recognised them as free, let them live where they chose at a distance from the plantations, and promised yearly goods. In return they agreed to hand back new runaways.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "erkend werden als vrije lieden en hunne woonplaatsen volgens keuze konden regelen, mits op een behoorlijken afstand van de plantaadjes verwijderd; dat zij jaarlijks van de regering eenige geschenken zouden ontvangen, waartegen zij zich verbonden de tot hen vlugtende slaven tegen vastgestelde premiën aan de blanken uit te leveren",
+   "recalled_part": "The Jamaican model and the date are in the pages before. Ndyuka is the modern name; the Dutch said Aukaners."
+  },
+  {
+   "parties": [
+    "Saramaka Maroons",
+    "Dutch colony"
+   ],
+   "from": 1762,
+   "to": 1800,
+   "nature": "treaty",
+   "text": "The Saramaka signed a peace on nearly the same terms on 19 September 1762.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "dat reeds den 19den September 1762 de vrede met deze stammen geteekend werd, welke toen aan de Boven-Saramacca hun verblijf hielden, zich later wel aan de Boven-Suriname vestigden, doch steeds onder den naam van Saramacca-negers bekend bleven"
+  },
+  {
+   "parties": [
+    "Aluku (Boni) Maroons",
+    "Dutch colony",
+    "Black Rangers"
+   ],
+   "from": 1768,
+   "to": 1778,
+   "nature": "war",
+   "text": "Newer Maroon bands under Boni, Baron and Joli-Coeur nearly broke the colony in 1772. It answered by buying and freeing enslaved men to fight them, and with troops from Holland.",
+   "source_ids": [
+    "sted1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in 1772 they had nearly given the: finifhing blow to Surinam. At that period all was hor- ror and confternation-——-nothing but a general maflacre & Was EXPEDITION TO SURINAM. was expected by the majority of the inhabitants, who fled from their eftates, and crouded to the town of Para- maribo for protection. In this fituation of affairs, the inhabitants were obliged to have recourfe to the dan- gerous refolution of forming a regiment of manumitted flaves, to fight againft their own countrymen",
+   "recalled_part": "Dates of the war are approximate. Aluku is the modern name."
+  },
+  {
+   "parties": [
+    "Ndyuka Maroons",
+    "Aluku (Boni) Maroons",
+    "Dutch colony"
+   ],
+   "from": 1791,
+   "to": 1793,
+   "nature": "war",
+   "text": "The colony turned the Ndyuka against Boni by making them prove their loyalty. After Boni’s son raided a Ndyuka village, they attacked his people and Boni was killed.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "trachtte men hen tegen Bonni op te hitsen, en vorderde als een bewijs hunner goede gezindheid, dat zij onze troepen zouden ondersteunen",
+   "recalled_part": "The raid and Boni’s death are in the lines that follow. The death is usually dated 1793."
+  }
+ ],
+ "mother_country": [
+  {
+   "from": 1663,
+   "to": 1667,
+   "text": "Charles II granted Suriname to Lord Willoughby and Laurence Hyde as private proprietors. They owed 2,000 pounds of tobacco a year and a fifth of any gold or silver. Settlers complained that Governor Byam had held on to power past his elected term.",
+   "source_ids": [
+    "harlow"
+   ],
+   "verification": "read_in_source",
+   "evidence": "grants to them all that part of the mainland of Guiana called Surinam . . . to be held in free and common soccage, and to pay 2,000 Ibs. of tobacco of the growth of the said colony into the Custom House at London yearly and one fifth of all ore of gold and silver mined",
+   "recalled_part": "The complaint is Robert Sanford’s petition of 1662, in the Calendar of State Papers."
+  },
+  {
+   "from": 1667,
+   "to": 1674,
+   "text": "Suriname changed hands three times in 1667-68. The Dutch took it in February 1667, the English retook it in October, and it was given back in 1668 under the Treaty of Breda. The Treaty of Westminster confirmed this in 1674.",
+   "source_ids": [
+    "csp1669"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Colony of Surinam, which had surrendered to the Surinam. Dutch fleet in February 1667, was retaken by Lieut.-Col. Henry Willoughby and Sir John Harman in the following October, and became once more an English possession, but, as we have seen in the. last volume of this Calendar, it was again given up to the Dutch in 1668, in accordance with certain Articles of the Treaty of Breda",
+   "recalled_part": "Breda left each side what it held in May 1667, so the Dutch kept Suriname and the English kept New York."
+  },
+  {
+   "from": 1683,
+   "to": 1795,
+   "text": "The West India Company sold two-thirds of the colony in 1683, one share to the city of Amsterdam and one to Cornelis van Aerssen van Sommelsdijck. The three owners ran it as the Chartered Society of Suriname. The States General kept sovereignty and helped to defend it.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "het jaar 1683, dus weinige maanden nadat men de kolonie overgenomen had, 2/3 deel te verkoopen en wel 1/3 aan de stad Amsterdam en 1/3 aan Cornelis van Aerssens, heer van Sommelsdijk, enz. De conditiën van dit koopcontract werden te Amsterdam den 21sten Mei 1683 geteekend. De nieuwe eigenaars noemen zich in dit contract »de geoctroijeerde sociëteit van Suriname",
+   "recalled_part": "The Society was abolished in 1795."
+  },
+  {
+   "from": 1682,
+   "to": 1738,
+   "text": "The Company alone could supply enslaved Africans, and planters complained that it brought too few. From 1738 the Society sent its own ships: 63 to Guinea by 1745.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De West-Indische Compagnie, welke den alleenhandel in slaven bij octrooi had verkregen, was volgens datzelfde octrooi verpligt ten dienste der kolonie »zwarte slaven of negros\" te leveren, ieder jaar zoodanig aantal, »als aldaar zouden worden gerequireerd.\" Bij het octrooi in 1682 werd het getal der door de West-Indische Compagnie aan te voeren slaven »als aldaar zullen worden gerequireerd\" dus onbepaald gesteld; in 1730, bij vernieuwing van het octrooi, verbond zij zich jaarlijks minstens 2500 slaven te leveren, en toen er van 12 Augustus 1731 tot 24 Augustus 1738 door haar slechts 13,012 negerslaven, in plaats van 17,500 en dus 4488 minder dan waartoe zij zich verbonden had, was aangebragt, werden hierover klagten ingeleverd en daarop voor rekening der »sociëteit van Suriname\" van 1738 tot 1745, 63 schepen naar Guinea gezonden"
+  },
+  {
+   "from": 1750,
+   "to": 1788,
+   "text": "Most of the profit went to Holland. By 1788 about four plantations in five had owners there, and Stedman reckoned that lenders, shippers and merchants in the Republic took more from the colony than its inhabitants did.",
+   "source_ids": [
+    "sted2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Which is clear profit to the republic, viz. prin¬ cipally for Amfterdam, Rotterdam, and Zea¬ land. Thus the inhabitants of Surinam get, for their fhare of the above treafure, only",
+   "recalled_part": "The ownership figure is from the Essai historique; see the observations."
+  },
+  {
+   "from": 1759,
+   "to": 1762,
+   "text": "The Society and a group of Amsterdam merchants sent 600 more troops and charged the colony for them, over the protest of the planters’ council, which gave way in 1762.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "het plan hadden gevormd om op nieuw 600 man troepen ter versterking der reeds bestaande krijgsmagt naar de kolonie te zenden",
+   "recalled_part": "The council’s surrender is recorded some pages later."
+  },
+  {
+   "from": 1795,
+   "to": 1800,
+   "text": "News of the Batavian Revolution ended the Society’s rule. In August 1799 a British fleet arrived, and the council placed the colony under British protection.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Den 13den Augustus 1799 vertoonde zich voor den mond der rivier eene Engelsche vloot",
+   "recalled_part": "The Society was replaced by a government committee in The Hague in 1795."
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "suriname",
+   "from": 1651,
+   "to": 1675,
+   "value": 13953,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas. Suriname took most, but Berbice, Demerara and Essequibo are included. Do not count it again under the Guianas.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1651-1675: 13,953 people landed in Dutch Guianas (region group: Dutch Americas)"
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "suriname",
+   "from": 1676,
+   "to": 1700,
+   "value": 26175,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas. Suriname took most, but Berbice, Demerara and Essequibo are included. Do not count it again under the Guianas.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1676-1700: 26,175 people landed in Dutch Guianas (region group: Dutch Americas)"
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "suriname",
+   "from": 1701,
+   "to": 1725,
+   "value": 24244,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas. Suriname took most, but Berbice, Demerara and Essequibo are included. Do not count it again under the Guianas.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1701-1725: 24,244 people landed in Dutch Guianas (region group: Dutch Americas)"
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "suriname",
+   "from": 1726,
+   "to": 1750,
+   "value": 60089,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas. Suriname took most, but Berbice, Demerara and Essequibo are included. Do not count it again under the Guianas.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1726-1750: 60,089 people landed in Dutch Guianas (region group: Dutch Americas)"
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "suriname",
+   "from": 1751,
+   "to": 1775,
+   "value": 101932,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas. Suriname took most, but Berbice, Demerara and Essequibo are included, and by now their share was large. Do not count it again under the Guianas.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1751-1775: 101,932 people landed in Dutch Guianas (region group: Dutch Americas)"
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "suriname",
+   "from": 1776,
+   "to": 1800,
+   "value": 42902,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas. Suriname took most, but Berbice, Demerara and Essequibo are included, and by now their share was large. Do not count it again under the Guianas.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1776-1800: 42,902 people landed in Dutch Guianas (region group: Dutch Americas)"
+  },
+  {
+   "commodity": "sugar",
+   "from_place": "suriname",
+   "to_place": "netherlands",
+   "from": 1750,
+   "to": 1774,
+   "value": 471310,
+   "unit": "hogsheads",
+   "text": "Total of 25 years. Fermin says the list covers Amsterdam only; Rotterdam took a good deal more.",
+   "source_ids": [
+    "fermin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "471,310 barriques -» • de fucre , à IL 60 , fl, 28>278,6oo"
+  },
+  {
+   "commodity": "coffee",
+   "from_place": "suriname",
+   "to_place": "netherlands",
+   "from": 1750,
+   "to": 1774,
+   "value": 227712935,
+   "unit": "pounds (Dutch)",
+   "text": "Total of 25 years. Fermin says the list covers Amsterdam only; Rotterdam took a good deal more.",
+   "source_ids": [
+    "fermin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "227,712,935 livres de café"
+  },
+  {
+   "commodity": "cacao",
+   "from_place": "suriname",
+   "to_place": "netherlands",
+   "from": 1750,
+   "to": 1774,
+   "value": 5262870,
+   "unit": "pounds (Dutch)",
+   "text": "Total of 25 years. Fermin says the list covers Amsterdam only; Rotterdam took a good deal more.",
+   "source_ids": [
+    "fermin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5,262,870 livres de"
+  },
+  {
+   "commodity": "cotton",
+   "from_place": "suriname",
+   "to_place": "netherlands",
+   "from": 1750,
+   "to": 1774,
+   "value": 1600650,
+   "unit": "pounds (Dutch)",
+   "text": "Total of 25 years. Fermin says the list covers Amsterdam only; Rotterdam took a good deal more.",
+   "source_ids": [
+    "fermin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1,600,650 livres de"
+  }
+ ],
+ "events": [
+  {
+   "year": 1650,
+   "title": "Willoughby’s settlers arrive",
+   "text": "Lord Willoughby sent settlers from Barbados. He later came himself and spent, by his own account, nearly £20,000 on the colony.",
+   "source_ids": [
+    "csp1661"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Lord Willoughby has expended at Surinam nearly twenty thousand pounds",
+   "recalled_part": "Sources date the settlement to 1650 or 1651."
+  },
+  {
+   "year": 1667,
+   "title": "The Dutch take Suriname",
+   "text": "Seven ships from Zeeland under Abraham Crijnssen attacked the fort. After two or three hours’ fighting Governor Byam, down to 50 pounds of powder, surrendered.",
+   "source_ids": [
+    "csp1661"
+   ],
+   "verification": "read_in_source",
+   "evidence": "But next day after two or three hours’ fight, the Governor, having but 50 lbs. of powder left, surrendered on the following terms"
+  },
+  {
+   "year": 1667,
+   "title": "The English retake it",
+   "text": "An English fleet landed in October. In the fort were 225 men, of whom 54 were killed or wounded.",
+   "source_ids": [
+    "csp1661"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On 29th September the fleet took leave of the island for Surinam, where it anchored on 3rd October within sight of the fort. Then follows account of the summons to surrender on the 4th, the landing of the English on the 5th, and the battery and surrender on the 7th. In the fort were 24 ordnance and 225 men, whereof 54 were slain and wounded"
+  },
+  {
+   "year": 1675,
+   "title": "English planters leave for Jamaica",
+   "text": "Royal commissioners took about 1,200 people, free and enslaved, to Jamaica. The Dutch refused to let ten Jewish families go with their 322 slaves.",
+   "source_ids": [
+    "hart"
+   ],
+   "verification": "read_in_source",
+   "evidence": "met twaalf honderd Zielen zo Blanken als Negers aankwamen, en door Mytord Vauban ‚ toen Gouverneur, op ’t gemelde Eiland, zeer vriendelyk werden ontvangen, werdende aan hen Land vergunde in de preecinét van St. Elifabeth (0). Desniettegenftaande werden naderhand , naamelyk in den Jaare 1677, klagten door den Engelfchen Ambafladeur gedaan ; wyl men aan tien | | Jood- (a) Refols Holl: 28 May, 28 September, 28 November, 4 December 1669, 22 Maart 1670. Temple Briev. No. 30, 36,39. bladzyde 197, 242. 275» e … (4) Harris’s Voyages 2 vol. in fol, Lond, 1750. WANNE WM EAO NE AE 599 Joodfche Familiën geweigerd ‘had met hunne Slaaven , beftaande in drie honderd twee en twintig Koppen, van daar te vertrekken",
+   "recalled_part": "The voyage is usually dated 1675."
+  },
+  {
+   "year": 1685,
+   "title": "The synagogue at Jodensavanne",
+   "text": "The Jewish community finished its brick synagogue in the upriver savanna.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Het grootste sieraad van het vlek echter was de Synagoge, die daarop in 1685 van tigchelsteen gebouwd"
+  },
+  {
+   "year": 1712,
+   "title": "The French ransom",
+   "text": "Jacques Cassard’s fleet seized the plantations and demanded f 747,350, about a third of all property. It was paid partly in sugar and 734 enslaved people.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De som, door Cassard geëischt, en waarop niet af te dingen viel, was groot en bedroeg ruim een derde deel der bezittingen--f 747,350 Surinaamsch of f 682,800 Holl. cour. De som werd, gelijk uitvoerig bij Hartsinck is opgeteekend, [89] betaald met slaven, suiker, diverse provisiën aan de vloot geleverd, kabeltouwen, koperwerk, ketels als anderzins, zilverwerk, gemunt geld en 22 wisselbrieven à f 37464,16 Holl. Cour. of f 44957,16 pap. geld op Holland. Alstoen zijn uitgevoerd 734 negerslaven berekend tegen f 350 de persoon"
+  },
+  {
+   "year": 1724,
+   "title": "First coffee reaches Amsterdam",
+   "text": "A German silversmith named Hansbach was the first to raise coffee trees in the colony. A planter coaxed seeds from him and made the fortune.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Vrij zeker is het, dat in Suriname zekere zilversmid, genaamd Hansbach, van geboorte een Duitscher, de eerste proeven hiermede heeft genomen",
+   "recalled_part": "The planter, de Neale, is named in the next paragraph."
+  },
+  {
+   "year": 1757,
+   "title": "The Tempati uprising",
+   "text": "Enslaved woodcutters rose rather than be moved, and joined the Maroons.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "de meesten besloten zich met geweld tegen de wegvoering van sommigen hunner te verzetten en op de plantaadje te blijven"
+  },
+  {
+   "year": 1760,
+   "title": "Peace with the Ndyuka",
+   "text": "The Ndyuka did not trust a Christian oath. Both sides drank water mixed with earth and drops of their blood.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Elke partij liet eenige druppels bloed, die men door middel eener kleine operatie in den arm verkreeg, in eene, met zuiver bronwater gevulde calabas vallen, waaronder een weinig drooge aarde werd gemengd. Al de aanwezigen moesten daarvan drinken"
+  },
+  {
+   "year": 1762,
+   "title": "Peace with the Saramaka",
+   "text": "A second treaty was signed on 19 September.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "dat reeds den 19den September 1762 de vrede met deze stammen geteekend werd"
+  },
+  {
+   "year": 1772,
+   "title": "The Black Rangers",
+   "text": "The colony bought 116 enslaved men, freed them, and armed them against the Maroons. The corps soon grew to 300.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Honderd en zestien slaven werden goedgekeurd, getaxeerd en tot een vrijcorps gevormd [494]. Eenige dagen later werd het corps tot 300 man uitgebreid"
+  },
+  {
+   "year": 1773,
+   "title": "Credit crash",
+   "text": "Protested bills flooded the court, and estates passed to lenders in Holland. The colony owed about 50 million guilders.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en hunne goederen gingen over in de handen der geldschieters, die er echter dadelijk aanzienlijk bij verloren",
+   "recalled_part": "The crash is usually tied to the Amsterdam panic of 1772-73."
+  },
+  {
+   "year": 1777,
+   "title": "Fourgeoud’s troops go home",
+   "text": "Of nearly 1,200 soldiers sent from Holland, fewer than a hundred came back. The Maroons they had fought crossed the Marowijne into French territory.",
+   "source_ids": [
+    "sted2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "out of the number of near twelve hundred able-bodied men, not one hundred returned to their friends and their country",
+   "recalled_part": "Stedman left in 1777. The Maroons’ retreat is on an earlier page."
+  },
+  {
+   "year": 1799,
+   "title": "British occupation",
+   "text": "The council surrendered to a British fleet on 16 August or soon after, and put the colony under British protection.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "evidence": "de Colonie Suriname alzoo te stellen onder immediate protectie van Zijne Britsche Majesteit"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "we find it absolutely necessary to caress 'em as Friends, and not to treat 'em as Slaves; nor dare we do otherwise, their Numbers so far surpassing ours in that Continent",
+   "author": "Aphra Behn",
+   "work": "Oroonoko: or, the Royal Slave (first published 1688)",
+   "year": 1688,
+   "context": "On why the English in Suriname had to keep Native peoples as friends. A novel, but its setting draws on Behn’s own stay.",
+   "source_ids": [
+    "behn"
+   ],
+   "verification": "read_in_source"
+  },
+  {
+   "text": "dryven daar mede haare kinders af , niet willende dat haare kinders Slaven zyn",
+   "author": "Maria Sibylla Merian",
+   "work": "Metamorphosis insectorum Surinamensium, plate 45",
+   "year": 1705,
+   "context": "On the seeds of the peacock flower, from what enslaved Native and African women told her.",
+   "source_ids": [
+    "merian"
+   ],
+   "verification": "read_in_source",
+   "translation": "With it they abort their children, not wanting their children to be slaves."
+  },
+  {
+   "text": "Wij bezweren u, uwen Gouverneur en den Raad te zeggen, dat zij, zoo zij geene nieuwe benden wegloopers willen stichten, zorg dragen, dat de planters zelven een wakend oog over hunne eigendommen houden en dezen niet, gelijk gewoonlijk, aan dronken opzigters toevertrouwen, die door onregtvaardig en onbarmhartig straffen der slaven",
+   "author": "A Ndyuka captain, as recorded by the Dutch negotiators",
+   "work": "Speech at the peace talks, 1759-60, in J. Wolbers, Geschiedenis van Suriname (1861)",
+   "year": 1760,
+   "context": "Addressed to the Dutch commissioners in the forest. He told them that planters’ cruelty was making new Maroons.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "translation": "We implore you to tell your Governor and Council that, if they do not want to create new bands of runaways, they must see that the planters keep a watchful eye on their own property and do not, as is usual, entrust it to drunken overseers, who by unjust and merciless punishment of the slaves"
+  },
+  {
+   "text": "that wTe were white Jlaves , hired to be fhot at and ftarved for four-pence a day",
+   "author": "Boni’s Maroons, as reported by John Gabriel Stedman",
+   "work": "Narrative of a Five Years’ Expedition, vol. 2 (1796)",
+   "year": 1775,
+   "context": "Shouted across the forest at night to Dutch troops who had offered them life and freedom to surrender.",
+   "source_ids": [
+    "sted2"
+   ],
+   "verification": "read_in_source"
+  },
+  {
+   "text": "you chriftians have « miffed your aim at laft, and I now care not, were I to « remain thus one month longer",
+   "author": "Neptune, a free Black carpenter, as reported by Stedman",
+   "work": "Narrative of a Five Years’ Expedition, vol. 2 (1796)",
+   "year": 1776,
+   "context": "Said after he had been broken on the rack in Paramaribo for killing an overseer. The year is approximate.",
+   "source_ids": [
+    "sted2"
+   ],
+   "verification": "read_in_source"
+  },
+  {
+   "text": "Wij gruwen er van, en toch vreesden de negers den dood niet",
+   "author": "Julien Wolbers",
+   "work": "Geschiedenis van Suriname (1861)",
+   "year": 1861,
+   "context": "A Dutch abolitionist historian, after listing the hangings by the ribs that he had found in the court minutes.",
+   "source_ids": [
+    "wolbers"
+   ],
+   "verification": "read_in_source",
+   "translation": "We shudder at it, and yet the Blacks did not fear death."
+  }
+ ],
+ "sources": [
+  {
+   "id": "harlow",
+   "citation": "V. T. Harlow (ed.), Colonising Expeditions to the West Indies and Guiana, 1623-1667 (Hakluyt Society, London, 1925), including John Scott’s Description of Guyana",
+   "type": "primary",
+   "ref": "ia:colonisingexpedi0000vtha",
+   "url": "https://archive.org/details/colonisingexpedi0000vtha"
+  },
+  {
+   "id": "csp1661",
+   "citation": "W. N. Sainsbury (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1661-1668 (London, 1880)",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1661-1668",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1661-1668"
+  },
+  {
+   "id": "csp1669",
+   "citation": "W. N. Sainsbury (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1669-1674 (London, 1889)",
+   "type": "primary",
+   "ref": "ia:colonialrecordsc07greauoft",
+   "url": "https://archive.org/details/colonialrecordsc07greauoft"
+  },
+  {
+   "id": "warren",
+   "citation": "George Warren, An Impartial Description of Surinam (London, 1667)",
+   "type": "primary",
+   "ref": "ia:animpartialdesc00warrgoog",
+   "url": "https://archive.org/details/animpartialdesc00warrgoog"
+  },
+  {
+   "id": "behn",
+   "citation": "Aphra Behn, Oroonoko: or, the Royal Slave (1688), in The Works of Aphra Behn, vol. 5, ed. Montague Summers (1915)",
+   "type": "primary",
+   "ref": "gut:29854",
+   "url": "https://www.gutenberg.org/ebooks/29854"
+  },
+  {
+   "id": "merian",
+   "citation": "Maria Sibylla Merian, Metamorphosis insectorum Surinamensium (Amsterdam, 1705), Dutch text",
+   "type": "primary",
+   "ref": "ia:Metamorphosisin00Meri",
+   "url": "https://archive.org/details/Metamorphosisin00Meri"
+  },
+  {
+   "id": "hart",
+   "citation": "Jan Jacob Hartsinck, Beschryving van Guiana, of de Wilde Kust, vol. 2 (Amsterdam, 1770)",
+   "type": "primary",
+   "ref": "ia:beschryvingvangu02hart",
+   "url": "https://archive.org/details/beschryvingvangu02hart"
+  },
+  {
+   "id": "fermin",
+   "citation": "Philippe Fermin, Tableau historique et politique de l’état ancien et actuel de la colonie de Surinam (Maastricht, 1778)",
+   "type": "primary",
+   "ref": "ia:tableauhistoriqu00ferm",
+   "url": "https://archive.org/details/tableauhistoriqu00ferm"
+  },
+  {
+   "id": "essai",
+   "citation": "[David Nassy and the regents of the Portuguese Jewish community], Essai historique sur la colonie de Surinam (Paramaribo, 1788), with export tables for 1700-1787",
+   "type": "primary",
+   "ref": "ia:bub_gb_1-cKAQAAIAAJ_2",
+   "url": "https://archive.org/details/bub_gb_1-cKAQAAIAAJ_2"
+  },
+  {
+   "id": "essaib",
+   "citation": "Essai historique sur la colonie de Surinam (Paramaribo, 1788), second scan, used where the first is unreadable",
+   "type": "primary",
+   "ref": "ia:essaihistorique00unkngoog",
+   "url": "https://archive.org/details/essaihistorique00unkngoog"
+  },
+  {
+   "id": "sted1",
+   "citation": "John Gabriel Stedman, Narrative of a Five Years’ Expedition against the Revolted Negroes of Surinam, vol. 1 (London, 1796). The publisher’s edition altered Stedman’s manuscript",
+   "type": "primary",
+   "ref": "ia:narrativeoffivey11796sted",
+   "url": "https://archive.org/details/narrativeoffivey11796sted"
+  },
+  {
+   "id": "sted2",
+   "citation": "John Gabriel Stedman, Narrative of a Five Years’ Expedition against the Revolted Negroes of Surinam, vol. 2 (London, 1796)",
+   "type": "primary",
+   "ref": "ia:narrativeoffivey02sted_0",
+   "url": "https://archive.org/details/narrativeoffivey02sted_0"
+  },
+  {
+   "id": "wolbers",
+   "citation": "Julien Wolbers, Geschiedenis van Suriname (Amsterdam, 1861), written from the minutes and journals of the governors and council",
+   "type": "secondary",
+   "ref": "gut:56257",
+   "url": "https://www.gutenberg.org/ebooks/56257"
+  },
+  {
+   "id": "sv",
+   "citation": "SlaveVoyages, Trans-Atlantic Slave Trade Estimates: people landed, by region and 25-year period",
+   "type": "dataset",
+   "ref": "local:slavevoyages_estimates",
+   "url": "https://www.slavevoyages.org/assessment/estimates"
+  }
+ ],
+ "disputes": [
+  "How many were enslaved in the 1770s and 1780s: Stedman (1796) says about 75,000 on 800 plantations. The Essai historique (1788) says 45,000 to 50,000 on 591, and an estimate for 1791 says 53,000. The Essai’s authors lived there and give their working, and Stedman’s 800 is a round guess, so the lower figures are used.",
+  "Enslaved people on Jewish estates about 1690: the Essai says more than 9,000 on 40 plantations. That is 225 to an estate, and it does not fit the 26,175 people SlaveVoyages estimates were landed in all the Dutch Guianas in 1676-1700. A Leiden dissertation (seen only in a search result) has about 4,000 in the whole colony in 1684. The 9,000 is left out of the figures.",
+  "White population in 1683: the French geographer Bellin claimed 600 families, or 3,000 people. The authors of the Essai could find only 300 to 350 families about 1690.",
+  "Maroon numbers: at the peace treaties the Dutch and Stedman heard anything from 3,000 to 20,000. The Essai’s authors, after asking Maroon allies, thought 8,000 to 9,000 the most possible for both nations in 1760, and 5,000 to 6,000 in 1788.",
+  "English left in 1674: a London report says 300, with 1,100 to 1,200 slaves. Governor Lynch of Jamaica heard that no more than 40 were alive.",
+  "Exports: Fermin’s table and the Essai’s table differ by year. Fermin counts goods sent to Amsterdam only; the Essai’s figures run higher in many years.",
+  "Stedman’s printed book was rewritten by his publisher, and his 1790 manuscript is harsher on slavery in places and franker about his own conduct. Only the 1796 text was read here."
+ ],
+ "gaps": [
+  "No census of the enslaved between 1674 and 1788 was opened. J. M. Postma’s The Dutch in the Atlantic Slave Trade (1990) and Alex van Stipriaan’s Surinaams contrast (1993) print series from the poll-tax lists; both are the obvious next step.",
+  "No count of Native people was found for any year. The sources say only that they far outnumbered settlers in the 1660s and had been pushed back by the eighteenth century.",
+  "The Maroon side is heard only through Dutch and English writers. Richard Price’s First-Time (1983) and Alabi’s World (1990) set Saramaka oral history beside the archives and would settle much of this.",
+  "The SlaveVoyages figures lump Suriname with Berbice, Demerara and Essequibo. The voyage database, searched by port of landing, would separate them.",
+  "The scans garble many rows of the Essai’s export table, so only years readable in one or both copies are used. A clean copy would give every year from 1700 to 1787.",
+  "Prices for sugar and coffee, death rates by estate, and the number of people freed each year were not found in a usable form."
+ ]
+}

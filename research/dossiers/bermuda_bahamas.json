@@ -1,0 +1,1957 @@
+{
+ "id": "bermuda_bahamas",
+ "name": "Bermuda and the Bahamas",
+ "kind": "colony",
+ "summary": "These two English colonies had little soil worth planting and lived from the sea. The Bahamas were home to the Lucayans, whom Spanish slavers carried off to Hispaniola and Cuba; by the 1520s the islands were all but empty. Bermuda had never been inhabited when the English were wrecked there in 1609. It began as a crowded tobacco colony run by a London company. After the Company fell in 1684, Bermudians, free and enslaved, built cedar sloops, carried other colonies' goods, smuggled, and raked salt on the Turks Islands. Bermudians also resettled the Bahamas, at Eleuthera and then New Providence. Neglected by its owners and sacked by Spain, Nassau became a pirate base until a royal governor arrived in 1718. It stayed small and poor, living on wrecks, wood and turtle. Then American Loyalists came after 1783 with thousands of enslaved people. They more than doubled the population, made it mostly Black, and planted cotton that soon failed.",
+ "observations": [
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1629,
+   "low": 2000,
+   "high": 3000,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Lefroy's index entry for a contemporary estimate; the Bermuda government's census fact sheet gives 2,500 whites plus 300-400 Black and Native people for the same year.",
+   "source_ids": [
+    "lefroy1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Population, 1629, 2,000 to 3,000"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1656,
+   "value": 3000,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Committee for America to the Council of State, 7 October 1656. \"About\"; it does not say whether enslaved people are included.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they contain 1,500 men able to bear arms, and the commands in good hands. About 3,000 inhabitants with but one minister"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1677,
+   "value": 8000,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "The Company's round answer to Whitehall, \"men, women, and children\" and slaves. Probably too high: the 1699 count is lower. See disputes.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "About four Merchants English, noe Strangers, about foure hundred Planters, about eight thousand Men, Women, Children, and Slaves, about a thousand White people able to bear armes"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1699,
+   "value": 3615,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Reported on the Wikipedia page \"Demographics of Bermuda\" as the count of 1 January 1699. The Calendar of State Papers prints the return (1699, no. 262 iv) but the scan is too scrambled to read the totals; its 1,762 white children and 529 Black men able to bear arms are legible and the second matches.",
+   "source_ids": [
+    "wiki_bermuda",
+    "csp1699"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1699,
+   "value": 2247,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Reported on the Wikipedia page \"Demographics of Bermuda\" as the count of 1 January 1699. The Calendar of State Papers prints the return (1699, no. 262 iv) but the scan is too scrambled to read the totals; its 1,762 white children and 529 Black men able to bear arms are legible and the second matches. The source says \"coloured\"; it covers Black, Native and mixed people, and does not separate free from enslaved.",
+   "source_ids": [
+    "wiki_bermuda",
+    "csp1699"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1721,
+   "value": 4850,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Count of 17 April 1721.",
+   "source_ids": [
+    "csp1721"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Number of Inhabitants of the Bermuda Islands, 17th April, 1721. Totals :—Men on the Muster roll, 1078; men otherwise, 91; Women, 1596; boys, 1072; girls, 1013. Blacks; Men, 817, women 965 ; boys 880; girls, 852",
+   "derived": true,
+   "formula": "1078 + 91 men + 1596 women + 1072 boys + 1013 girls"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1721,
+   "value": 3514,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Count of 17 April 1721. Listed as \"Blacks\", free and enslaved not separated.",
+   "source_ids": [
+    "csp1721"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Number of Inhabitants of the Bermuda Islands, 17th April, 1721. Totals :—Men on the Muster roll, 1078; men otherwise, 91; Women, 1596; boys, 1072; girls, 1013. Blacks; Men, 817, women 965 ; boys 880; girls, 852",
+   "derived": true,
+   "formula": "817 men + 965 women + 880 boys + 852 girls"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1723,
+   "value": 4778,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Lists of October 1723.",
+   "source_ids": [
+    "csp1724"
+   ],
+   "verification": "read_in_source",
+   "evidence": "By the lists given in Oct. 1723, there are 4778 white and 3657 black inhabitants; (ix) An increase since 1721 of 71"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1723,
+   "value": 3657,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Lists of October 1723. Free and enslaved not separated.",
+   "source_ids": [
+    "csp1724"
+   ],
+   "verification": "read_in_source",
+   "evidence": "By the lists given in Oct. 1723, there are 4778 white and 3657 black inhabitants; (ix) An increase since 1721 of 71"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1727,
+   "value": 5070,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Parish list. Adult white women (1,768) were nearly twice as many as adult white men (910).",
+   "source_ids": [
+    "csp1728"
+   ],
+   "verification": "read_in_source",
+   "evidence": "List of inhabitants of Bermuda, 1727. By parishes. Totals: Whites, Men, 910, Women, 1768, boys, 1261, girls, 1131. Blacks, men, 787, women, 945, boys 1158, girls, 987",
+   "derived": true,
+   "formula": "910 + 1768 + 1261 + 1131"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1727,
+   "value": 3877,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Parish list. Free and enslaved not separated.",
+   "source_ids": [
+    "csp1728"
+   ],
+   "verification": "read_in_source",
+   "evidence": "List of inhabitants of Bermuda, 1727. By parishes. Totals: Whites, Men, 910, Women, 1768, boys, 1261, girls, 1131. Blacks, men, 787, women, 945, boys 1158, girls, 987",
+   "derived": true,
+   "formula": "787 + 945 + 1158 + 987"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1729,
+   "value": 5086,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "\"An exact account taken 1729.\"",
+   "source_ids": [
+    "csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Number of inhabitants, by an exact account taken 1729, White, 5,086; Blacks, 3,688"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1729,
+   "value": 3688,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "\"An exact account taken 1729.\" Free and enslaved not separated.",
+   "source_ids": [
+    "csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Number of inhabitants, by an exact account taken 1729, White, 5,086; Blacks, 3,688"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1731,
+   "value": 4353,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Governor Pitt blames emigration for the fall.",
+   "source_ids": [
+    "csp1731"
+   ],
+   "verification": "read_in_source",
+   "evidence": "No. of inhabitants, White, 4,353 ; Blacks, 3,248. (ix) They are decreased within these two years 1,173, the chiefest reasons whereof are that the inhabitants daily remove their familys to other Colonys for their better support, and the blacks are often transported"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1731,
+   "value": 3248,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Governor Pitt says Black people were \"often transported\", that is, sent or sold off the island.",
+   "source_ids": [
+    "csp1731"
+   ],
+   "verification": "read_in_source",
+   "evidence": "No. of inhabitants, White, 4,353 ; Blacks, 3,248. (ix) They are decreased within these two years 1,173, the chiefest reasons whereof are that the inhabitants daily remove their familys to other Colonys for their better support, and the blacks are often transported"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1770,
+   "value": 12000,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "Governor Bruere's round estimate: about 6,000 whites and as many Black people or more. Not a count.",
+   "source_ids": [
+    "macpherson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Governor Bruere of Bermuda this year ftated the population of the iflands under his command to be about 6,000 white people of all forts, and full as many, or more, negroes",
+   "derived": true,
+   "formula": "6,000 white + \"full as many, or more\" Black"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1789,
+   "value": 5462,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "The scan gives the numbers in words. Governor Browne's answer to the Privy Council inquiry of about 1789, printed by Edwards; the same figures are elsewhere dated to a census of 1783.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tue number of white people of all ages in Bermudas is five thoufand four hundred and fixty-two ; of blacks four thoufand nine hun- dred and nineteen"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1789,
+   "value": 4919,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "The scan gives the numbers in words. Governor Browne's answer to the Privy Council inquiry of about 1789, printed by Edwards; the same figures are elsewhere dated to a census of 1783. Free and enslaved not separated.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tue number of white people of all ages in Bermudas is five thoufand four hundred and fixty-two ; of blacks four thoufand nine hun- dred and nineteen"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1492,
+   "low": 20000,
+   "high": 45000,
+   "unit": "people",
+   "scope": "Lucayan archipelago (Bahamas with Turks and Caicos)",
+   "note": "Modern estimates only; archaeologists speak of \"tens of thousands\". No count was ever made.",
+   "source_ids": [
+    "lucayan_web"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "people carried off as slaves",
+   "group": "indigenous",
+   "year": 1513,
+   "value": 40000,
+   "unit": "people",
+   "scope": "Lucayan archipelago, total to the early 1500s",
+   "note": "Claim made by the slave raiders themselves, as Peter Martyr heard it. The year is a midpoint we chose; the raids ran from about 1500 to about 1520.",
+   "source_ids": [
+    "martyr"
+   ],
+   "verification": "read_in_source",
+   "evidence": "explored foiu- hundred and six of these islands, and to have carried off forty thousand of their inhabitants of both sexes as slaves, to satisfy their unquenchable appetite for gold"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1670,
+   "value": 300,
+   "unit": "people",
+   "scope": "New Providence only",
+   "note": "Dorrell and Wentworth to Lord Ashley, 17 February 1670.",
+   "source_ids": [
+    "csp1669"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Dorrell, and Wentworth an inhabitant here, have transported most of those people on credit, and given them time for payment until they can raise it off their plantations. There are now about 300 inhabitants"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1671,
+   "value": 1097,
+   "unit": "people",
+   "scope": "New Providence (913) and Eleuthera (184)",
+   "note": "Craton (1986) as cited in a College of The Bahamas journal article. Governor Wentworth put it far lower in 1672. See disputes.",
+   "source_ids": [
+    "cob_article"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1671,
+   "value": 443,
+   "unit": "people",
+   "scope": "New Providence and Eleuthera",
+   "note": "Craton (1986) as cited in a College of The Bahamas journal article.",
+   "source_ids": [
+    "cob_article"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1722,
+   "value": 756,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Governor Phenney's \"near computation\", early 1722.",
+   "source_ids": [
+    "csp1722"
+   ],
+   "verification": "read_in_source",
+   "evidence": "find 470 Whites on Providence, of which 170 may be accounted able to bear arms, 233 Blacks, whereof 90 able to bear arms. On Harbour Island there are 124 whites, of which 28 able to bear arms, and about 5 negroes. On [lathera there are 150 whites, of which 56 fit to bear arms, 34 negroes whereof 23 able to bear arms. On Cat Island there are about 12 Whites, and 2 or 3 able negroes",
+   "derived": true,
+   "formula": "470 + 124 + 150 + 12"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1722,
+   "value": 275,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Governor Phenney's \"near computation\", early 1722; Cat Island is given as 2 or 3.",
+   "source_ids": [
+    "csp1722"
+   ],
+   "verification": "read_in_source",
+   "evidence": "find 470 Whites on Providence, of which 170 may be accounted able to bear arms, 233 Blacks, whereof 90 able to bear arms. On Harbour Island there are 124 whites, of which 28 able to bear arms, and about 5 negroes. On [lathera there are 150 whites, of which 56 fit to bear arms, 34 negroes whereof 23 able to bear arms. On Cat Island there are about 12 Whites, and 2 or 3 able negroes",
+   "derived": true,
+   "formula": "233 + 5 + 34 + 3"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1723,
+   "value": 830,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Rounded figures from Governor Phenney, December 1723.",
+   "source_ids": [
+    "csp1722"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Number of inhabit- ants: about 500 whites and 250 negroes on Providence ; 200 whites and 40 negroes on Islathera; and about 130 whites and 20 negroes on Harbour Island",
+   "derived": true,
+   "formula": "500 + 200 + 130"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1723,
+   "value": 310,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Rounded figures from Governor Phenney, December 1723. A modern table lists the same totals under 1726.",
+   "source_ids": [
+    "csp1722"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Number of inhabit- ants: about 500 whites and 250 negroes on Providence ; 200 whites and 40 negroes on Islathera; and about 130 whites and 20 negroes on Harbour Island",
+   "derived": true,
+   "formula": "250 + 40 + 20"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1731,
+   "value": 925,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Household list sent by Woodes Rogers, October 1731.",
+   "source_ids": [
+    "csp1731"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On Providence, White men, 190, women, 135, children, 308. Able negroes, 237, negroe children, 172. (2) Harbour Island, White men, 31, women, 27, children, 102. Negroes, 8, children, 1. Islathera, White men, 25, women, 28, children, 79. Negroes, 80, children, 5",
+   "derived": true,
+   "formula": "190+135+308 + 31+27+102 + 25+28+79"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1731,
+   "value": 453,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "The scan reads \"80\" for Eleuthera; 30 is needed to reach the 453 that a modern table gives for this list, so we read 30. With 80 the sum would be 503.",
+   "source_ids": [
+    "csp1731",
+    "cob_article"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On Providence, White men, 190, women, 135, children, 308. Able negroes, 237, negroe children, 172. (2) Harbour Island, White men, 31, women, 27, children, 102. Negroes, 8, children, 1. Islathera, White men, 25, women, 28, children, 79. Negroes, 80, children, 5",
+   "derived": true,
+   "formula": "237+172 + 8+1 + 30+5"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1734,
+   "value": 810,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "List dated 25 December 1734.",
+   "source_ids": [
+    "csp1734"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On New Providence, whites, 461 ; mulattoes, free, 77 ; slaves, 443. On Islathera, whites, 198 ; slaves, 38. On Harbour Island, whites, 151, slaves, 10 = whites, 810; slaves, 491 ; mulattoes, 77"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1734,
+   "value": 491,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "List dated 25 December 1734, after a fever and an alleged slave conspiracy that year.",
+   "source_ids": [
+    "csp1734"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On New Providence, whites, 461 ; mulattoes, free, 77 ; slaves, 443. On Islathera, whites, 198 ; slaves, 38. On Harbour Island, whites, 151, slaves, 10 = whites, 810; slaves, 491 ; mulattoes, 77"
+  },
+  {
+   "metric": "population",
+   "group": "mixed",
+   "year": 1734,
+   "value": 77,
+   "unit": "people",
+   "scope": "New Providence",
+   "note": "Free people whom the list calls \"mulattoes\"; the period's own category.",
+   "source_ids": [
+    "csp1734"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On New Providence, whites, 461 ; mulattoes, free, 77 ; slaves, 443. On Islathera, whites, 198 ; slaves, 38. On Harbour Island, whites, 151, slaves, 10 = whites, 810; slaves, 491 ; mulattoes, 77"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1773,
+   "value": 2052,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Printed by Bryan Edwards, in words; the count itself was not seen.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "inhabitants (who in 1773 confifted of two thou- fand and fifty-two whites, and two thoufand two hundred and forty-one blacks"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1773,
+   "value": 2241,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Printed by Bryan Edwards, in words. Free and enslaved not separated.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "inhabitants (who in 1773 confifted of two thou- fand and fifty-two whites, and two thoufand two hundred and forty-one blacks"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1783,
+   "value": 1722,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. Before most Loyalists landed.",
+   "source_ids": [
+    "cob_article"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1783,
+   "value": 2336,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. The table heads this column \"slaves\", but some were free.",
+   "source_ids": [
+    "cob_article"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1786,
+   "value": 2948,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search.",
+   "source_ids": [
+    "cob_article"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1786,
+   "value": 6009,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. The table heads this column \"slaves\".",
+   "source_ids": [
+    "cob_article"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1789,
+   "value": 3300,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search.",
+   "source_ids": [
+    "cob_article"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1789,
+   "value": 8000,
+   "unit": "people",
+   "scope": "Bahamas, whole colony (islands then settled)",
+   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. Includes about 500 free people.",
+   "source_ids": [
+    "cob_article"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "pirates present",
+   "group": "other",
+   "year": 1718,
+   "low": 500,
+   "high": 600,
+   "unit": "people",
+   "scope": "New Providence",
+   "note": "Pirates who surrendered to Woodes Rogers on arrival, beside 200 \"destitute inhabitants\"; about 80 more fled with Charles Vane. From the settling company's petition for money.",
+   "source_ids": [
+    "csp1719"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On the arrival of Governor Rogers there were 200 destitute inhabitants and 5 or 600 pirates who surrendered to him, and about four score who made their escape with Vane the great Pirate"
+  },
+  {
+   "metric": "sloops built per year",
+   "group": "n/a",
+   "year": 1723,
+   "value": 27,
+   "unit": "vessels a year",
+   "scope": "Bermuda, whole colony",
+   "note": "Governor Hope's average from the registers since June 1707: 435 vessels in all.",
+   "source_ids": [
+    "csp1724"
+   ],
+   "verification": "read_in_source",
+   "evidence": "by the registers of sloops built since June 1707 there appears 435 vessells, which is 27 sloops built every year"
+  },
+  {
+   "metric": "vessels belonging to the colony",
+   "group": "n/a",
+   "year": 1677,
+   "low": 13,
+   "high": 14,
+   "unit": "vessels",
+   "scope": "Bermuda, whole colony",
+   "note": "\"Thirteen or fourteen\", in words. Largest about 80 tons, smallest about 20.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There is about thirteen or fourteen ships or vessels belonving to 433 CHAP. AVG . . arr s Tee the Island"
+  },
+  {
+   "metric": "vessels belonging to the colony",
+   "group": "n/a",
+   "year": 1723,
+   "value": 63,
+   "unit": "vessels",
+   "scope": "Bermuda, whole colony",
+   "note": "Two ships, one brigantine and 60 sloops.",
+   "source_ids": [
+    "csp1724"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There are at present belonging to these islands; two ships, one brigantine, 60 sloops",
+   "derived": true,
+   "formula": "2 + 1 + 60"
+  },
+  {
+   "metric": "vessels belonging to the colony",
+   "group": "n/a",
+   "year": 1729,
+   "value": 65,
+   "unit": "vessels",
+   "scope": "Bermuda, whole colony",
+   "note": "15 to 100 tons, about 300 men; some 20 fewer than six years earlier, mostly lost to Spanish seizures.",
+   "source_ids": [
+    "csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "65 vessels of 100 to 15 tons, employing about 300 men. Within last six years the number of vessels has been decreased by about 20, worth witli cargoes about £9000, the major part whereof have been illegally taken and destroyed by the Spaniards"
+  },
+  {
+   "metric": "price of an enslaved person",
+   "group": "african_enslaved",
+   "year": 1677,
+   "value": 15,
+   "unit": "pounds sterling a head (currency not stated)",
+   "scope": "Bermuda, whole colony",
+   "note": "\"Fifteen pounds\", in words. Average for about 50 Black people brought in over the previous seven years.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "About fifty Blacks have been brought in with seaven years past, and sold at about fifteen pounds p head"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1672,
+   "value": 500,
+   "unit": "people",
+   "scope": "New Providence only",
+   "note": "\"Above 500 souls\", 200 of them fighting men; Governor Wentworth to Jamaica, August 1672, asking for arms.",
+   "source_ids": [
+    "csp1672"
+   ],
+   "verification": "read_in_source",
+   "evidence": "They are a party of above 500 souls, of whom 200 fighting men"
+  },
+  {
+   "metric": "cotton crop",
+   "group": "n/a",
+   "year": 1786,
+   "value": 3000,
+   "unit": "cwt",
+   "scope": "Bahamas",
+   "note": "From 3,050 acres.",
+   "source_ids": [
+    "edwards2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1786 - 3,050 3,000"
+  },
+  {
+   "metric": "cotton crop",
+   "group": "n/a",
+   "year": 1787,
+   "value": 4380,
+   "unit": "cwt",
+   "scope": "Bahamas",
+   "note": "From 4,500 acres, after the Loyalists arrived. In 1788 worms destroyed at least 280 tons.",
+   "source_ids": [
+    "edwards2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1787 - 4,500 ny 4,380) Cotton"
+  },
+  {
+   "metric": "salt rakers",
+   "group": "n/a",
+   "year": 1776,
+   "value": 800,
+   "unit": "people",
+   "scope": "Turks Islands",
+   "note": "Of these 750 were Bermudians, according to Bermuda's own memorial. It does not say how many were enslaved.",
+   "source_ids": [
+    "macpherson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they had no other method of employing their people than in raking fait on Turk's iflands, and that of 800 people, now refiding there for that purpofe, 750 were Bermudians"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "tobacco",
+   "from": 1612,
+   "to": 1700,
+   "rank": 1,
+   "labour": "English tenants and servants; enslaved Africans and Native people",
+   "destination": "London, by the Company's yearly ship",
+   "text": "Bermuda began as a tobacco colony. Its yearly Company ship once left with about 60,000 pounds of leaf.",
+   "recalled_part": "The voyage belongs to about 1620. Leaf from Virginia later undersold Bermuda's, and planting faded late in the century.",
+   "source_ids": [
+    "historye"
+   ],
+   "verification": "read_in_source",
+   "evidence": "brought up their to- bacco to the shyppinge, the which being done, and about some sixtie thousand waight therof laded vpon her, after seuen weekes staye, she cleared herselfe of the harbour, and made her waye for England"
+  },
+  {
+   "commodity": "sloops and freight",
+   "from": 1685,
+   "to": 1800,
+   "rank": 1,
+   "labour": "white and enslaved shipwrights and sailors",
+   "destination": "all the American colonies",
+   "text": "By 1724 the main business was building sloops of up to 100 tons and carrying other colonies' goods. Owners hoped to sell the vessel well, come home and build another.",
+   "recalled_part": "Many of the sailors and shipbuilders were enslaved.",
+   "source_ids": [
+    "csp1724"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The trade of these islands consists chiefly in building of sloops of 100 tuns and under, in which they transport the productions of the Plantations in America from the one to the other. They have not substance of their own, nor do these islands (now) produce anything where- withal to employ them, so that they are generally upon freight; and their main view being to bring their vessells to a good market, that they may get home to build another"
+  },
+  {
+   "commodity": "salt",
+   "from": 1678,
+   "to": 1800,
+   "rank": 2,
+   "labour": "enslaved Bermudians and white owners and crews",
+   "destination": "mainland North America",
+   "text": "From about 1678 Bermuda planters took enslaved people to the Turks Islands each year to make salt.",
+   "source_ids": [
+    "lefroy2",
+    "csp1718"
+   ],
+   "verification": "read_in_source",
+   "evidence": "It was the practice of some of the Bermuda planters to repair with their slaves to these Islands every year, to make salt, and they did so without molestation from about 1678 to 1710, when they were attacked and driven away by the Spaniards"
+  },
+  {
+   "commodity": "palmetto plait and cedar",
+   "from": 1677,
+   "to": 1750,
+   "rank": 3,
+   "labour": "household work, free and enslaved",
+   "destination": "London and other colonies",
+   "text": "In 1724 cedar, palmetto and train oil were called the only products. Tobacco, pineapples, oranges, onions and cabbages, once shipped by the load, had become rarities.",
+   "source_ids": [
+    "csp1724"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The only production of these islands is, Cedar trees, palmetto trees, and train oil. The sloops (v. No. 1) are built of the cedar wood etc. Tobacco, pine-apples, oranges, onions, cabages, (formerly the productions of this place in such quantities that they have loaded their 1724. AMERICA AND WEST INDIES. 15 vessells with them,) are no more to be seen but as rarities"
+  },
+  {
+   "commodity": "palmetto plait",
+   "from": 1723,
+   "to": 1723,
+   "rank": 3,
+   "labour": "",
+   "destination": "London",
+   "text": "The governor valued palmetto plait at £15,000 a year in Bermuda money, far above sloop timber at £2,160 or whale oil at £600.",
+   "source_ids": [
+    "csp1724"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Of cedar timber manufactured into sloops, £2,160 of palmetto tops into platt, £15,000; of train oil, £600 (Bermuda money"
+  },
+  {
+   "commodity": "dyewood, salt, turtle and fruit",
+   "from": 1670,
+   "to": 1783,
+   "rank": 1,
+   "labour": "seafaring families and enslaved woodcutters",
+   "destination": "mainland and Caribbean colonies",
+   "text": "Early in the 1720s most Bahamians were seafarers. They cut dyewood and sent it with salt, oil, turtle, shell and fruit to nearby colonies.",
+   "source_ids": [
+    "csp1722"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Our present inhabitants being mostly seafaring men, the trade chiefly con- sists in cutting the dye woods, which with the salt, oyl, turtle and turtle shell and fruits are exported to the neighbouring Colonys"
+  },
+  {
+   "commodity": "wrecking (salvage)",
+   "from": 1670,
+   "to": 1800,
+   "rank": 2,
+   "labour": "small boats out for weeks at a time",
+   "destination": "",
+   "text": "A visitor in 1784 called the search for wrecked ships one of the most important trades of the Bahama islanders.",
+   "source_ids": [
+    "schoepf"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hunting out wrecked ships is finally one of the most important trades of the Bahama islanders"
+  },
+  {
+   "commodity": "mahogany and other wood",
+   "from": 1700,
+   "to": 1790,
+   "rank": 2,
+   "labour": "enslaved woodcutters",
+   "destination": "Nassau, then Europe",
+   "text": "Most Nassau families kept enslaved people constantly cutting wood on other islands. White residents, the same visitor wrote, \"live by the sweat of their slaves\".",
+   "source_ids": [
+    "schoepf"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a considerable source of gain to most of the families here resident, who keep their negroes constantly employed in this way, and send them hither and yon on the business. One is puzzled to see most of the white inhabitants of Provi- dence living well and yet going about in idleness ; but they live by the sweat of their slaves"
+  },
+  {
+   "commodity": "cotton",
+   "from": 1784,
+   "to": 1800,
+   "rank": 1,
+   "labour": "enslaved people brought or bought by Loyalists",
+   "destination": "Britain",
+   "text": "In 1788 worms ate at least 280 tons of Bahamian cotton, on a moderate estimate.",
+   "recalled_part": "Loyalist planters had turned to cotton. Thin soil and insects ruined most plantations by about 1800.",
+   "source_ids": [
+    "edwards2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Bahama iſlands afforded a melancho| inſtance of the uncertainty af this production it 1788; no leſs than 280 tons, on a moderate elt mate, having been devoured by the worm, be tween September and March, in that year"
+  }
+ ],
+ "life": [
+  {
+   "aspect": "housing",
+   "period": "1492",
+   "text": "Lucayan houses were plain and clean inside, Columbus's men reported. Beds were like nets of cotton.",
+   "recalled_part": "These were hammocks. The island was Fernandina, now Long Island.",
+   "source_ids": [
+    "columbus"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they had been in the houses of the natives, and that they were very plain and clean inside. Their beds and bags for holding things1 were like nets of cotton"
+  },
+  {
+   "aspect": "work",
+   "period": "1492",
+   "text": "The largest Lucayan canoes held 40 to 45 people and went, Columbus wrote, \"at a marvellous rate\".",
+   "source_ids": [
+    "columbus"
+   ],
+   "verification": "read_in_source",
+   "evidence": "They are large, some of them holding 40 to 45 men, others smaller, and some only large enough to hold one man. They are propelled with a paddle like a baker’s shovel, and go at a marvellous rate"
+  },
+  {
+   "aspect": "housing",
+   "period": "1677",
+   "text": "Bermuda houses were mostly built of cedar, none higher than two floors and a garret.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The houses are generaly built ot Cedar, none exceeding two floors and Garrets"
+  },
+  {
+   "aspect": "religion",
+   "period": "1677",
+   "text": "Two-thirds of Bermudians were reckoned Presbyterian. The rest were Independents, Anabaptists and Quakers.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Presbiterian Persuasion is most prevalent, they being reckoned to bee two Thirds of the whole, the other being Independents, Anabaptists, and Quakers"
+  },
+  {
+   "aspect": "family",
+   "period": "1658",
+   "text": "When a man and woman with different owners married, a curfew kept them apart. A slave out of the owner's plantation half an hour after sunset faced death without a ticket, so one owner asked to buy the husband.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "hath lately marryed a negro woman belonging to him the said M* Baseden. That forasmuch as those duties of Marriage cannot be performed to each other, which by the Lawes of God and man are comanded, by reason of the distance of their abode and the Lawes now in force in the said Islands, forbidding any negro man or woman whatsoeuer to be out of their masters plantation halfe an hour after sunsett vpon payne of Death vnless they shall have a ticket from their said masters for so doing He therefore prayeth that he may purchase the said negroman"
+  },
+  {
+   "aspect": "family",
+   "period": "1651",
+   "text": "When James and Frances, both Native servants, married in 1651, their two owners signed a contract. One would take the first child, the other the second.",
+   "source_ids": [
+    "lefroy1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "An agreement and contract Betweene Phillipp Lea of th’one ptie and William Williams of the other ptie vppon the Marriadge of their serv’ James and ffrancis, boath Indians August 2 Anno 1651 Imprimis jt is agreed by the said pties vppon the marriadge of the foresd Phillipp & William’s servants That the foresaid William shall haue the first child borne and produceinge from the said Indians, and the said 669 CHAP. Se Wie f - 1650-1652. 670 CHAP. x. ——-— 1650-1652. NOMINATIONS BY THE COUNCIL OF STATE Phillipp to haue the second"
+  },
+  {
+   "aspect": "family",
+   "period": "1727",
+   "text": "Bermuda in 1727 had 1,768 white women and only 910 white men. Black women also outnumbered Black men, 945 to 787.",
+   "recalled_part": "Seafaring, shipwreck and emigration took men away; women ran many households and farms.",
+   "source_ids": [
+    "csp1728"
+   ],
+   "verification": "read_in_source",
+   "evidence": "List of inhabitants of Bermuda, 1727. By parishes. Totals: Whites, Men, 910, Women, 1768, boys, 1261, girls, 1131. Blacks, men, 787, women, 945, boys 1158, girls, 987"
+  },
+  {
+   "aspect": "food",
+   "period": "1718",
+   "text": "Bermuda's governor counted on a third of its defenders being at sea at any time. Without ships the island would starve, he wrote; it could not feed a quarter of its people.",
+   "source_ids": [
+    "csp1718"
+   ],
+   "verification": "read_in_source",
+   "evidence": "what force we can make to oppose them, as yor. Lordps. may be pleased to see by the account of the number of inhabitants I lately trans- mitted, and one third of them att least must always be supposed to be att sea, for without employing our navigation we must starve, this country not produceing sufficient for a quarter part of the people that lives in it"
+  },
+  {
+   "aspect": "work",
+   "period": "about 1800-1812",
+   "text": "Mary Prince stood knee-deep in the salt ponds from four in the morning. The sun raised salt blisters on the skin.",
+   "recalled_part": "Born enslaved in Bermuda about 1788, she was sold to a salt owner on Turks Island.",
+   "source_ids": [
+    "prince"
+   ],
+   "verification": "read_in_source",
+   "evidence": " was given a half barrel and a shovel, and had to stand up to my knees in the water, from four o'clock in the morning till nine, when we were given some Indian corn boiled in water, which we were obliged to swallow as fast as we could for fear the rain should come on and melt the salt. We were then called again to our tasks, and worked through the heat of the day; the sun flaming upon our heads like fire, and raising salt blisters in those parts which were not completely covered"
+  },
+  {
+   "aspect": "housing",
+   "period": "about 1800-1812",
+   "text": "Enslaved salt rakers on Turks Island slept in a long shed split into narrow slips like cattle stalls. Their beds were bare boards on stakes.",
+   "source_ids": [
+    "prince"
+   ],
+   "verification": "read_in_source",
+   "evidence": "We slept in a long shed, divided into narrow slips, like the stalls used for cattle. Boards fixed upon stakes driven into the ground, without mat or covering, were our only beds"
+  },
+  {
+   "aspect": "health",
+   "period": "1733-1734",
+   "text": "A contagious fever ran through the Bahamas for two summers and killed most of the leading inhabitants, the governor wrote.",
+   "source_ids": [
+    "csp1734"
+   ],
+   "verification": "read_in_source",
+   "evidence": "most of the principal inhabitants are dead of a contageous fever, that has been among the people these two summers past, and still rages to so great a degree, that I can scarce hear anything but of people being either taken sick or dead"
+  },
+  {
+   "aspect": "towns",
+   "period": "1784",
+   "text": "Several miles from Nassau stood a village called New Guinea. Most of its people were free Black people and \"mulattoes\".",
+   "source_ids": [
+    "schoepf"
+   ],
+   "verification": "read_in_source",
+   "evidence": "several English miles farther on is a little village, to which the name New-Guinea has been given, most of its inhabitants being free negroes and mulattoes"
+  },
+  {
+   "aspect": "work",
+   "period": "1784",
+   "text": "Some enslaved people in the Bahamas paid their owners a weekly sum and kept what else they earned. Some owned houses and plots; others commanded small vessels.",
+   "recalled_part": "The writer, a German army doctor, was a white visitor and thought Bahamian slavery mild. Mary Prince did not.",
+   "source_ids": [
+    "schoepf"
+   ],
+   "verification": "read_in_source",
+   "evidence": "if they are slaves, by paying a small weekly sum they are left undisturbed in the enjoyment of what they gain by other work. Some of them own houses and planta- tions, and others are even put in command of small vessels"
+  },
+  {
+   "aspect": "learning",
+   "period": "1784",
+   "text": "On the boat to Nassau an African played the \"gambee\", a notched wooden bar braced on a cask and rubbed with sticks, and sang songs of home.",
+   "source_ids": [
+    "schoepf"
+   ],
+   "verification": "read_in_source",
+   "evidence": "several among the negroes on board, native Africans. ST. AUGUSTIN TO BAHAMA ISLANDS 261 One of them would often be entertaining his com- rades with the music and songs of their country. The instrument which he used for the purpose he called Gambee ; a notched bar of wood, one end of which he placed against an empty cask, or some other hollow, reverberant body, and the other against his breast"
+  },
+  {
+   "aspect": "food",
+   "period": "1784",
+   "text": "Turtle took the place of fresh meat in Nassau. Some were killed every day and sold cheaply by the pound.",
+   "source_ids": [
+    "schoepf"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tur- tles are found of an amazing size ; I have seen some of 800 pounds and more. On Providence they form a substitute for fresh butcher's meat, which is every- where a great rarity here. Some of them are killed every day, and sold by the pound weight at a very moderate price"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Lucayans",
+    "Spanish colonists"
+   ],
+   "from": 1500,
+   "to": 1520,
+   "nature": "enslavement",
+   "text": "Spaniards shipped the Lucayans to the gold mines of Hispaniola and Cuba after disease, hunger and overwork had killed the people there. The islands were left deserted.",
+   "source_ids": [
+    "martyr"
+   ],
+   "verification": "read_in_source",
+   "evidence": "were formerly very populous, while now they are deserted. The reason for this is that large numbers of the wretched islanders were transported to the gold-mines of Hispaniola and Femandina, when the native inhabitants there were exterminated, exhausted by disease and famine, as well as by excessive labour"
+  },
+  {
+   "parties": [
+    "Lucayans",
+    "Spanish colonists"
+   ],
+   "from": 1500,
+   "to": 1520,
+   "nature": "resistance",
+   "text": "Lucayans sometimes killed their captors, Peter Martyr wrote.",
+   "source_ids": [
+    "martyr"
+   ],
+   "verification": "read_in_source",
+   "evidence": "It is true that the Lucayans sometimes took vengeance on their oppressors by killing them"
+  },
+  {
+   "parties": [
+    "Lucayans",
+    "Spanish slavers"
+   ],
+   "from": 1500,
+   "to": 1520,
+   "nature": "enslavement",
+   "text": "Some slavers used the Lucayans' own beliefs. They promised to carry them to a land where they would meet their dead parents, children and friends.",
+   "source_ids": [
+    "martyr"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they sought to persuade them to quit their native soil of their own accord and allow themselves to be conducted to the southern islands of Cuba and Hispaniola. They succeeded in convincing them that they would thus reach the country where the}^ would find their dead parents, their children, relatives, and friends, and where they would enjoy every delight in the embraces of their loved ones"
+  },
+  {
+   "parties": [
+    "Native people of the Caribbean",
+    "Bermuda English"
+   ],
+   "from": 1644,
+   "to": 1655,
+   "nature": "enslavement",
+   "text": "In 1655 the Company heard that a captain had taken 30 or 40 free Native people by trickery about eleven years before and that they had been made slaves for life.",
+   "recalled_part": "Their nation is not named. Captives from the Pequot war and other New England wars were also sold in Bermuda, and families on St David's Island claim that descent.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "taken by deceipt & brought unto the Som\" Islands by Capt Preston & 1 Hanged May 9, 1653. LIBERATION OF INDIAN CAPTIVES. others about 11 yeares past 30 or 40 Indians w*\" were freeborn people And ther made perpetual slaves"
+  },
+  {
+   "parties": [
+    "enslaved Africans",
+    "Bermuda Assembly"
+   ],
+   "from": 1623,
+   "to": 1623,
+   "nature": "law",
+   "text": "An act of Bermuda's Assembly in 1623 set punishments for any Black person who carried a weapon by day or walked out late at night.",
+   "recalled_part": "It is often called the first law in English America aimed at Black people.",
+   "source_ids": [
+    "lefroy1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "if any negroe shall here- after weare any weapon in the day tyme, or knowne to walke abroad at any undue houre in the night tyme or any other tyme or tymes go out of the way into any lands in the occupacon of any other p.son then the land of his M* that then the M” or owner of such negroe shall from tyme to tyme make full recompense to the p.son grieued for the value of all such things as the said Negroes or any of them shall purloyne steale or grable, or any other hurt or damage by them done. And shall win three dayes after demand and due proof made thereof upon pains of forfeiture of treble damage to such ptie grieued to be recouered by accon of debt, besides such corporal] punishm* to be inflicted upon such Negroes as the lawe in such case requireth, or as the officer to whom the complainte shalbe made shall thinke fitt"
+  },
+  {
+   "parties": [
+    "enslaved Africans",
+    "Bermuda English"
+   ],
+   "from": 1656,
+   "to": 1656,
+   "nature": "resistance",
+   "text": "In November 1656 a court martial condemned nine Black men for a plot against the English. Two, Black Tom and Cabilecto, were executed.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "are guilty of the conspiracy against the English It is observed that by their confession they were in- struments of the discouery of the plott in generall the Court therefore doth judg them worthy of favour of life Nevertheles there were 9 severall negro men condemned by the Court aforesaid yet there were only 2 of the cheife actors executed, namely Black Tom the servant of Capt Thomas Bur- rowes who was put to death at Georges Gallowes, And the other Cabilecto, servant to M’ Gilbert Hill who was executed"
+  },
+  {
+   "parties": [
+    "free Black Bermudians",
+    "Bermuda government"
+   ],
+   "from": 1656,
+   "to": 1656,
+   "nature": "law",
+   "text": "After the 1656 plot the governor shipped the free Black people off the island. They had asked to go to Eleuthera rather than \"to the Indias\", and he agreed.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "after sent away to Segatoo [Eleutheria] with the rest of the free negroes, who besought the Gouernor that they might be banisht to that Iland rather than to the Indias, w°\" request his his worship w‘\" his counsell did condescend vnto And were afterwards shipt awaie"
+  },
+  {
+   "parties": [
+    "Irish servants",
+    "enslaved Africans",
+    "Bermuda government"
+   ],
+   "from": 1661,
+   "to": 1661,
+   "nature": "resistance",
+   "text": "In 1661 the governor announced that Irish and Black Bermudians had plotted together to kill the English if the Irish were not freed. He set two men in each district to watch every night.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "dangerous plott or combination by the Irish aud Negroes, That if the said Irish cannot have their ffreedom their intentions are, as hath bin made to appear by severall Attes- tations of some of their owne nation, to cutt the throats of our Englishmen: ffor the preventing which soe great and eminent a danger myselfe and Councell haveing debated the businesse, 160 CHAP. XII. ae 1658-1662. IRISH AND NEGROES DISARMED. and as before finding it of dangerous consequence for our In- habitants, and our great chardge and care of and for our said Inhabitants, not being willing to have them destroyed by these bloody people who did use most horrible cruelties to our Eng- lish Protestants in Ireland, which like hath not bin heard of in any nation. Wee say: for prevention of such miseries which may ensue, if not tymelie prevented, also in discharge of our dutie according to the Comaund of God & man, have ordered that there bee a strict watch kept throughout the Islands in everie severall Tribe, for everie Tribe two men everie night"
+  },
+  {
+   "parties": [
+    "enslaved Africans",
+    "Governor Heydon"
+   ],
+   "from": 1669,
+   "to": 1669,
+   "nature": "resistance",
+   "text": "In 1669 enslaved Bermudians petitioned for \"liberty and freedom\". The governor answered that their owners had bought them without condition.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whereas divers petitions have bin exhibited to mee desire- ing liberty and ffreedom. The petitioners not well weighing the iust Interests of their respective Owners and Masters to their persons, being purchased by them without condition or limitation"
+  },
+  {
+   "parties": [
+    "enslaved Africans",
+    "Native captives",
+    "Somers Islands Company"
+   ],
+   "from": 1674,
+   "to": 1684,
+   "nature": "law",
+   "text": "In 1674 the Company ordered that any more slaves brought to Bermuda be seized and sold for its own benefit. Those already there would be left alone if they behaved and did not conspire.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Orders that after six weeks from promulgation, any negroes ete brought to the Island, without regard to ownership or nationality, are to be seized and sold for the benefit of the Company if they remain over 24\", Those already there are not to be molested so long as they behave peaceably and enter into no conspiracies"
+  },
+  {
+   "parties": [
+    "Black Bermudians",
+    "Governor Bennett"
+   ],
+   "from": 1718,
+   "to": 1718,
+   "nature": "resistance",
+   "text": "In 1718 Bermuda's governor suspected that Black men would rise, and feared they would join the pirates rather than fight them.",
+   "source_ids": [
+    "csp1718"
+   ],
+   "verification": "read_in_source",
+   "evidence": "as for the negro men they are grown soe very impudent and insulting of late that we have reason to suspect their riseing, soe that we can have noe depen- dence on their assistance but to the contrary on occasion should fear their joyning with the pirates"
+  },
+  {
+   "parties": [
+    "enslaved Bahamians",
+    "Governor Fitzwilliam"
+   ],
+   "from": 1734,
+   "to": 1734,
+   "nature": "resistance",
+   "text": "In 1734 the governor reported that many slaves had fixed a Sunday to rise. Quamino, a runaway he called a leader, was caught in town after killing a soldier who tried to seize him.",
+   "recalled_part": "The report came from New Providence.",
+   "source_ids": [
+    "csp1734"
+   ],
+   "verification": "read_in_source",
+   "evidence": "discovered a conspiracy among a great number of our slaves, who had agreed and appointed Sunday last to rise and destroy all the white inhabitants ; the lucky discovery whereof was made by a very extraordinary accident vizt.. a negroe man called Quamino who is deem'd a very bold daring fellow, and a principal in this combination, had been run away from his master for some time past, and could not be taken untill one night last week he came to town to concert measures with his accomplices, and happen'd to be seen by a soldier of the garrison, who endeavoured to seize him in hopes to entitle himself to the usual reward for taking up run-away slaves, but he got clear of this soldier and in making his escape was met by another, who laid hold of him, but the negroe put him to death with a long knife ; however the struggle between them lasted so long, as that many people came up, who at last secured the vilain, and delivered him to the guard"
+  },
+  {
+   "parties": [
+    "Black Bahamians, free and enslaved",
+    "Bahamas Assembly"
+   ],
+   "from": 1784,
+   "to": 1788,
+   "nature": "law",
+   "text": "The Bahamas law of 1784 let any white person kill a Black person who refused to give up arms or show a ticket and then resisted.",
+   "source_ids": [
+    "laws"
+   ],
+   "verification": "read_in_source",
+   "evidence": "if any Negro (hall refufe to deliver fuch Arms, or to produce his Ticket to any White Perfon on Demand thereof, and (hall refjft fuch White Perion in difarming him or them, it (hall and may be lawful for any White Perfon to kill any fuch Offender"
+  },
+  {
+   "parties": [
+    "free Black refugees",
+    "Bahamas Assembly"
+   ],
+   "from": 1784,
+   "to": 1788,
+   "nature": "law",
+   "text": "Under the same law a captured newcomer who proved to be free still had to leave within three months or lose that freedom, unless they gave security to pay £90.",
+   "recalled_part": "Many had won freedom by joining the British in the American war, and landed in Nassau with the Loyalists.",
+   "source_ids": [
+    "laws"
+   ],
+   "verification": "read_in_source",
+   "evidence": "if any fuch Claimant of Freedom as is above defcribed (hall appear to be bona fide free, and his or her Manumiffion or Pafs (hall be judged good and valid, he or (he (hall be warned and ordered by the Magiftrates to depart this Govern¬ ment in Three Months, under the Penalty of lofing his or her Freedom, unlefs he or (he gives Security to pay Ninety Pounds into the Treafury at the End of Three Months"
+  },
+  {
+   "parties": [
+    "enslaved Bahamians",
+    "Loyalist planters"
+   ],
+   "from": 1794,
+   "to": 1795,
+   "nature": "flight",
+   "text": "Hardly an issue of the Bahama Gazette in 1794 and 1795 lacked a notice of a runaway.",
+   "source_ids": [
+    "siebert"
+   ],
+   "verification": "read_in_source",
+   "evidence": "hardhT an issue of the Bahama Gazette appeared in 1794 and 1795 that did not give notice of the escape of a fugitive"
+  }
+ ],
+ "mother_country": [
+  {
+   "from": 1615,
+   "to": 1684,
+   "text": "The Company told Whitehall in 1677 that the power to make law lay with itself; the island only carried laws out.",
+   "recalled_part": "The Somers Islands Company, chartered in 1615, owned and ruled Bermuda until 1684.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Legislative Power is inthe Company; and the Executive Power in the Island"
+  },
+  {
+   "from": 1684,
+   "to": 1684,
+   "text": "In 1684 the Court of King's Bench declared the Bermuda Company's charter forfeit to the Crown.",
+   "recalled_part": "Planters had petitioned against the Company's hold on trade. Freed of it, they built and sailed their own sloops.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Record of a Judgment in the Court of King’s Bench at Westminster in 1684 of the proceedings in the Quo Warranto under which the Charter of the Bermuda Company was declared to be forfeited to the Crown"
+  },
+  {
+   "from": 1700,
+   "to": 1775,
+   "text": "Smuggling was open policy in Bermuda. Officials winked at it because people said they could not live, and would leave, if the trade laws were enforced.",
+   "source_ids": [
+    "csp1724"
+   ],
+   "verification": "read_in_source",
+   "evidence": "it has always been the politick here, to wink at these practices, for a reason commonly and strongly urged by the inhabitants vizt : that if such things were not allow’d, they could not subsist, and that if the laws on this head were strictly put in execution, the con- sequence would be, that many of the inhabitants wou’d leave the Colony"
+  },
+  {
+   "from": 1670,
+   "to": 1787,
+   "text": "In November 1670 the Crown granted the Bahamas to six proprietors, headed by the Duke of Albemarle.",
+   "recalled_part": "All six were also proprietors of Carolina.",
+   "source_ids": [
+    "csp1669"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Grant to Christopher Duke of Albemarle, William Earl of Westminster. Craven, John Lord Berkeley, Anthony Lord Ashley, Sir George Carteret, and Sir Peter Colleton, their heirs and assigns, of \"all those islands called Bahama, Eleutheria, Ucanis (?), Providence, Inagua, and all other those islands lying in the degrees of 22 to 27 north lat., commonly known by the name of the Bahama Islands, or the Islands of the Lucayos"
+  },
+  {
+   "from": 1703,
+   "to": 1718,
+   "text": "In 1716 one of the Bahamas was described as holding only a few scattered English settlements, \"notorious for being without Government\".",
+   "recalled_part": "The proprietors had sent no working governor for years.",
+   "source_ids": [
+    "csp1716"
+   ],
+   "verification": "read_in_source",
+   "evidence": "one of the Bahama Islands (now inhabited only by a few scatter’d English settlements notorious for being without Government etc"
+  },
+  {
+   "from": 1717,
+   "to": 1729,
+   "text": "A trading partnership paid to resettle the Bahamas, and said in 1721 that it had sent out 580 people. If deserted again, it warned, the islands would become \"a sanctuary for pirates\".",
+   "recalled_part": "The partners held a lease from the proprietors.",
+   "source_ids": [
+    "csp1721"
+   ],
+   "verification": "read_in_source",
+   "evidence": "As most of the present Copartners have for many years past been considerable traders to the West Indies, Virginia etc., they willingly came in to give their labour, and advance their money without any stock-jobbing advantage, well knowing of what great importance ye Bahama Islands were to ye Brittish Nation as wellin peace as in warr, for defence and offence if well settled, and that if they were again deserted would become a sanctuary for pirates etc. The number of people they have sent out amount to 580, besides those now going in the Althea"
+  },
+  {
+   "from": 1775,
+   "to": 1783,
+   "text": "In November 1775 a committee of the rebel Congress judged Bermudians friendly to the American cause and proposed to go on feeding them.",
+   "recalled_part": "Britain kept the colony, and Bermudians also fitted out privateers against American shipping.",
+   "source_ids": [
+    "verrill"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the inhabitants of the Islands of Bermuda appear friendly to the cause of America and ought to be supplied with such and so great of the products of these colonies, as may be necessary for their subsistence and home consumption"
+  },
+  {
+   "from": 1788,
+   "to": 1793,
+   "text": "A British act of 1788 barred most United States goods from its West India islands, Bermuda and the Bahamas included.",
+   "source_ids": [
+    "edwards2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "By the 28th Geo. III. c. 6. which took effect the 4 of April 1788, it is enacted, ** That no goods or commodi- ties whatever ſhall be imported or brought from any of the pe territories belonging to the United States of America, into any of his Majeſty's Weſt India Iſlands (in which deſcription 'the Bahama Iſlands, and the Bermuda, or Somers Iſlands, are included)"
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "enslaved Lucayans",
+   "from_place": "bermuda_bahamas",
+   "to_place": "spanish_america",
+   "from": 1500,
+   "to": 1520,
+   "value": 40000,
+   "unit": "people, total claimed",
+   "text": "Slave raiders claimed to have carried off 40,000 Lucayans.",
+   "recalled_part": "They were taken chiefly to Hispaniola and Cuba. The dates are approximate.",
+   "source_ids": [
+    "martyr"
+   ],
+   "verification": "read_in_source",
+   "evidence": "explored foiu- hundred and six of these islands, and to have carried off forty thousand of their inhabitants of both sexes as slaves, to satisfy their unquenchable appetite for gold"
+  },
+  {
+   "commodity": "tobacco",
+   "from_place": "bermuda_bahamas",
+   "to_place": "england",
+   "from": 1620,
+   "to": 1620,
+   "value": 60000,
+   "unit": "pounds weight, one shipload",
+   "text": "Lading of one yearly Company ship. The year is inferred from the order of the narrative.",
+   "source_ids": [
+    "historye"
+   ],
+   "verification": "read_in_source",
+   "evidence": "brought up their to- bacco to the shyppinge, the which being done, and about some sixtie thousand waight therof laded vpon her, after seuen weekes staye, she cleared herselfe of the harbour, and made her waye for England"
+  },
+  {
+   "commodity": "provisions, hats, baskets and woodenware",
+   "from_place": "bermuda_bahamas",
+   "to_place": "british_west_indies",
+   "from": 1677,
+   "to": 1677,
+   "value": 6000,
+   "unit": "pounds sterling a year (currency not stated)",
+   "text": "Beef, pork, fish, wax, honey and palmetto goods sent to \"Neighbour-Islands\".",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Export to other Neighbour-Islands are Beef, Pork, Fish, Wax, Honey, Palmetto-hats, Baskets, and Woodden ware. All about the value of six thousand pounds p anh"
+  },
+  {
+   "commodity": "British and East India manufactures",
+   "from_place": "england",
+   "to_place": "bermuda_bahamas",
+   "from": 1729,
+   "to": 1729,
+   "value": 6000,
+   "unit": "pounds a year (currency not stated)",
+   "text": "Yearly imports from London into Bermuda.",
+   "source_ids": [
+    "csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "About £6000 of British and East India manufactures annually imported from London"
+  },
+  {
+   "commodity": "clothing, hardware and provisions",
+   "from_place": "england",
+   "to_place": "bermuda_bahamas",
+   "from": 1723,
+   "to": 1723,
+   "value": 2320,
+   "unit": "pounds a year (currency not stated)",
+   "text": "Goods taken yearly from England into the Bahamas.",
+   "source_ids": [
+    "csp1722"
+   ],
+   "verification": "read_in_source",
+   "evidence": "List of goods, chiefly wearing apparel, hardware and provision annually taken from England. Total, £2320"
+  },
+  {
+   "commodity": "settlers",
+   "from_place": "england",
+   "to_place": "bermuda_bahamas",
+   "from": 1717,
+   "to": 1721,
+   "value": 580,
+   "unit": "people, total",
+   "text": "People sent to the Bahamas by the leasing company, by its own account.",
+   "source_ids": [
+    "csp1721"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The number of people they have sent out amount to 580, besides those now going in the Althea"
+  },
+  {
+   "commodity": "Indian corn",
+   "from_place": "british_north_america",
+   "to_place": "bermuda_bahamas",
+   "from": 1775,
+   "to": 1776,
+   "value": 72000,
+   "unit": "bushels a year (proposed allowance)",
+   "text": "What a committee of Congress thought Bermuda needed, along with flour, meat, peas and rice, to be paid for in salt. An allowance, not a record of cargoes.",
+   "source_ids": [
+    "verrill"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they will annually require for the purposes aforesaid : 72000 bushels of Indian corn, 2000 barrels of bread or flour, 1000 barrels of beef or pork, 2100 bushels of peas or beans, and 300 tierces of rice"
+  },
+  {
+   "commodity": "Loyalists and the people they enslaved",
+   "from_place": "british_north_america",
+   "to_place": "bermuda_bahamas",
+   "from": 1783,
+   "to": 1785,
+   "low": 6000,
+   "high": 7000,
+   "unit": "people, total",
+   "text": "Siebert's estimate of the gain in both races, June 1783 to April 1785.",
+   "source_ids": [
+    "siebert"
+   ],
+   "verification": "read_in_source",
+   "evidence": "it seems safe to say that the Bahama Islands gained between 6,000 and 7,000 inhabitants of both races from June, 1783, to April, 1785"
+  },
+  {
+   "commodity": "cotton",
+   "from_place": "bermuda_bahamas",
+   "to_place": "england",
+   "from": 1785,
+   "to": 1789,
+   "value": 1500,
+   "unit": "bags of 2 cwt a year (medium export)",
+   "text": "Middling yearly cotton export of the Bahamas. Edwards does not name the port; another writer saw cotton ships loading for London.",
+   "note": "The figure is written in words: \"fifteen hundred bags\".",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the only article cultivated for ex- portation is cotton, of which the medium export is fifteen hundred bags of two cwt"
+  },
+  {
+   "commodity": "enslaved Africans",
+   "from_place": "african_origins",
+   "to_place": "bermuda_bahamas",
+   "from": 1788,
+   "to": 1788,
+   "value": 211,
+   "unit": "people landed, one ship",
+   "text": "One slave ship from Africa landed 211 people in the Bahamas in 1788; none is listed for 1787.",
+   "note": "In this scan each row's figures come before its name, and the column adds up to the printed 24,095.",
+   "source_ids": [
+    "laws"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Montferrat I 13c i 211 — — 21 1 Bahamas"
+  }
+ ],
+ "events": [
+  {
+   "year": 1492,
+   "title": "Columbus lands on Guanahani",
+   "text": "At his first American landfall, on the Lucayan island of Guanahani, Columbus said he would carry six people away \"that they may learn to speak\".",
+   "source_ids": [
+    "columbus"
+   ],
+   "verification": "read_in_source",
+   "evidence": "will take hence, at the time of my departure, six natives for your Highnesses, that they may learn to speak"
+  },
+  {
+   "year": 1609,
+   "title": "The English reach empty Bermuda",
+   "text": "The English came to Bermuda about 1609 and found no one living there.",
+   "recalled_part": "The Sea Venture, bound for Virginia, was wrecked on the reefs in July 1609.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The said Islands were about the year 1609 dis- covered by the English, being then vninhabited"
+  },
+  {
+   "year": 1612,
+   "title": "First settlers",
+   "text": "Richard Moore landed with fifty settlers in July 1612 and found three Englishmen already living there.",
+   "source_ids": [
+    "lefroy1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "with a company of fifty settlers. They arrived on July 11, 1612, to learn that the islands, although they had been left by Matthew Somers with a population of only three men, Carter, Chard, and Waters"
+  },
+  {
+   "year": 1616,
+   "title": "First African and first Native captive",
+   "text": "A Company ship back from the West Indies brought one Native person and one African, the first the islands ever had.",
+   "recalled_part": "They were wanted as pearl divers.",
+   "source_ids": [
+    "historye"
+   ],
+   "verification": "read_in_source",
+   "evidence": "she brought with her also one In- dian and a Negroe (the first thes Hands euer had)"
+  },
+  {
+   "year": 1620,
+   "title": "First Assembly",
+   "text": "Bermuda's first general Assembly met at St George's on 1 August 1620.",
+   "source_ids": [
+    "lefroy1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "session of the first generall Assembly held at St Georges in the Somer Islands begun vpon the first day of August"
+  },
+  {
+   "year": 1648,
+   "title": "Puritans settle Eleuthera",
+   "text": "Captain Sayle's party, many of them from a Bermuda church, was wrecked near Eleuthera. For months they lived in the open on fruit and wild creatures.",
+   "recalled_part": "They wanted freedom of worship. The company was formed about 1646-47 and the voyage is usually dated 1648.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "sailed to the Summers Islands, where they took in Mr Patrick Copeland, elder of that church, a godly man of near eighty years of age, and so many other of the church there, as they were in the ship in all seventy persons. But in the way to Eleutheria, one Captain Butler, a young man who came in the ship from England, made use of his liberty to disturb all the company He could not endure any ordinances or worship &e, and when they arrived at one of the Eleutheria Islands, and were intended there to settle, he made such a faction as enforced Captain Sayle to remove to another Island, and being near the harbour the ship struck and was cast away. The persons were all saved, save one, but all their provisions and goods were lost, so as they were forced (for divers months) to lie in the open air, and to feed upon such fruits and wild crea- tures as the Island afforded"
+  },
+  {
+   "year": 1656,
+   "title": "Free Black people banished",
+   "text": "Bermuda's governor ordered all free Black men and women out of the islands, never to return.",
+   "recalled_part": "This followed the alleged plot of that November.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "It is likewise ordered that the negroes that are free men and woemen shalbe banished from these Islands, never to returne"
+  },
+  {
+   "year": 1666,
+   "title": "Bermudians settle New Providence",
+   "text": "Bermudians settled the island they called Sayle's Island and then New Providence, three or four years before 1670.",
+   "source_ids": [
+    "csp1669"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Some went three or four years since to one of the Bahamas, which they first named Sayle's Island, but they now call New Providence"
+  },
+  {
+   "year": 1684,
+   "title": "Spain sacks New Providence",
+   "text": "Spanish ships from Havana captured and plundered the town in January 1684.",
+   "recalled_part": "The town was not called Nassau until the 1690s.",
+   "source_ids": [
+    "bahama1905"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in Janu- ary, 1684, when a number of Spanish ships from Havana under Juan de Larco captured and plundered the town of Nassau"
+  },
+  {
+   "year": 1703,
+   "title": "French and Spanish raid",
+   "text": "A French and Spanish force took New Providence and carried off its leading inhabitants. Pirates then had the place to themselves.",
+   "source_ids": [
+    "bahama1905"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1703-4, when a combined French and Spanish expedition took the settlement by surprise and carried away the principal inhabitants to Havana, the pirates reigned with a freer hand than ever before"
+  },
+  {
+   "year": 1718,
+   "title": "Woodes Rogers takes over",
+   "text": "The first royal governor found 200 poor inhabitants and 500 or 600 pirates, who surrendered to him. About 80 more fled with Charles Vane.",
+   "source_ids": [
+    "csp1719"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On the arrival of Governor Rogers there were 200 destitute inhabitants and 5 or 600 pirates who surrendered to him, and about four score who made their escape with Vane the great Pirate"
+  },
+  {
+   "year": 1764,
+   "title": "French attack on the salt rakers",
+   "text": "A French squadron from Saint-Domingue wrecked the Bermudians' houses on the Turks Islands and took the salt rakers prisoner.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1764 a French flotilla from St. Domingo attacked the Bermudian salt-rakers, destroyed their houses and effects, and carried them off prisoners (for which they ultimately paid an indemnity"
+  },
+  {
+   "year": 1775,
+   "title": "The Bermuda gunpowder",
+   "text": "In August 1775 Americans secretly carried off Bermuda's store of gunpowder for the rebel army.",
+   "source_ids": [
+    "verrill"
+   ],
+   "verification": "read_in_source",
+   "evidence": "It is well known that in August, 1775, the gunpowder stored in a public powder magazine in Bermuda was secretly seized by an American expedition and brought to the Colonies to supply the armies in the field, who were then sorely in need of it"
+  },
+  {
+   "year": 1783,
+   "title": "Loyalists sail for Abaco",
+   "text": "By the time the British left New York, 1,458 Loyalists had embarked there for Abaco.",
+   "source_ids": [
+    "siebert"
+   ],
+   "verification": "read_in_source",
+   "evidence": "All told, 1,458 loyalists embarked at New York for Abaco, according to an official return of the Com- missary-General, dated two days before the British troops evac- uated that port"
+  },
+  {
+   "year": 1785,
+   "title": "Old settlers against newcomers",
+   "text": "Loyalists asked the Bahamas Assembly to dissolve itself. The House had the petition burned by the hangman at its door.",
+   "recalled_part": "The year is approximate.",
+   "source_ids": [
+    "siebert"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The lo}'alists sent a petition to the Assembly asking for its dissolution, which, after being read, was handed over to the common hangman to be burned before the door of the House"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "They should be good servants and intelligent, for I observed that they quickly took in what was said to them, and I believe that they would easily be made Christians",
+   "author": "Christopher Columbus",
+   "work": "Journal of the first voyage, trans. Clements Markham (1893)",
+   "year": 1492,
+   "context": "Written on meeting the Lucayans of Guanahani. Quoted from Markham's English; the Spanish was not opened.",
+   "source_ids": [
+    "columbus"
+   ],
+   "verification": "read_in_source",
+   "evidence": "They should be good ser- vants and intelligent, for I observed that they quickly took in what was said to them, and I believe that they would easily be made Christians, as it appeared to me that they had no religion"
+  },
+  {
+   "text": "I am ashamed to tell this story, but I must above all things be veracious.",
+   "author": "Peter Martyr d'Anghiera",
+   "work": "De Orbe Novo, seventh Decade, trans. F. A. MacNutt (1912)",
+   "year": 1525,
+   "context": "On how disease, famine and forced labour destroyed the people of Hispaniola and Cuba, so that Lucayans were taken to replace them. The year is approximate; quoted in English translation.",
+   "source_ids": [
+    "martyr"
+   ],
+   "verification": "read_in_source",
+   "evidence": "I am ashamed to tell this story, but I must above all things be veracious"
+  },
+  {
+   "text": "alledgeing, the Gospel allowes noe bondmen, which is a gross mistake",
+   "author": "Governor John Heydon",
+   "work": "Proclamation in answer to the Negroes' petition",
+   "year": 1669,
+   "context": "His summary, and refusal, of the argument that enslaved Bermudians had made for their own freedom.",
+   "source_ids": [
+    "lefroy2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "alledgeing, the Gospel allowes noe bondmen, which is a gross mistake"
+  },
+  {
+   "text": "they were resolved to attack this Island and make a new Madagascar of it",
+   "author": "Lieutenant Governor Benjamin Bennett of Bermuda",
+   "work": "Letter to the Council of Trade and Plantations",
+   "year": 1718,
+   "context": "What the pirates of the Bahamas told him they would do to Bermuda if no pardon came.",
+   "source_ids": [
+    "csp1718"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they were resolved to attack this Island and make a new Madagascar of it"
+  },
+  {
+   "text": "there is not a man in the country but who is guilty as far as lyes in his power",
+   "author": "Lieutenant Governor John Hope of Bermuda",
+   "work": "Answers to the Board of Trade",
+   "year": 1724,
+   "context": "On smuggling, and why no one would ever inform against a neighbour.",
+   "source_ids": [
+    "csp1724"
+   ],
+   "verification": "read_in_source",
+   "evidence": "there is not a man in the country but who is guilty as far as lyes in his power"
+  },
+  {
+   "text": "Oh that Turk's Island was a horrible place! The people in England, I am sure, have never found out what is carried on there.",
+   "author": "Mary Prince",
+   "work": "The History of Mary Prince, a West Indian Slave",
+   "year": 1831,
+   "context": "Born enslaved in Bermuda, she worked about ten years in the Turks Island salt ponds, soon after 1800.",
+   "source_ids": [
+    "prince"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Oh that Turk's Island was a horrible place! The people in England, | am sure, have never found out what is carried on there"
+  }
+ ],
+ "sources": [
+  {
+   "id": "columbus",
+   "citation": "The Journal of Christopher Columbus (during his first voyage, 1492-93), trans. Clements R. Markham (London: Hakluyt Society, 1893)",
+   "type": "primary",
+   "ref": "ia:journalofchristo00colu_0",
+   "url": "https://archive.org/details/journalofchristo00colu_0"
+  },
+  {
+   "id": "martyr",
+   "citation": "De Orbe Novo: The Eight Decades of Peter Martyr d'Anghera, trans. Francis Augustus MacNutt, vol. 2 (New York, 1912)",
+   "type": "primary",
+   "ref": "ia:deorbenovoeightd02angh",
+   "url": "https://archive.org/details/deorbenovoeightd02angh"
+  },
+  {
+   "id": "historye",
+   "citation": "The Historye of the Bermudaes or Summer Islands, ed. J. H. Lefroy (London: Hakluyt Society, 1882)",
+   "type": "primary",
+   "ref": "ia:historyeofbermud00lefrrich",
+   "url": "https://archive.org/details/historyeofbermud00lefrrich"
+  },
+  {
+   "id": "lefroy1",
+   "citation": "J. H. Lefroy, Memorials of the Discovery and Early Settlement of the Bermudas or Somers Islands, vol. 1 (London, 1877): documents printed from the colony's records",
+   "type": "primary",
+   "ref": "ia:memorialsofdisco01lefr",
+   "url": "https://archive.org/details/memorialsofdisco01lefr"
+  },
+  {
+   "id": "lefroy2",
+   "citation": "J. H. Lefroy, Memorials of the Discovery and Early Settlement of the Bermudas or Somers Islands, vol. 2 (London, 1879): documents printed from the colony's records",
+   "type": "primary",
+   "ref": "ia:memorialsofdisco02lefr",
+   "url": "https://archive.org/details/memorialsofdisco02lefr"
+  },
+  {
+   "id": "csp1669",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1669-1674 (London, 1889)",
+   "type": "primary",
+   "ref": "ia:colonialrecordsc07greauoft",
+   "url": "https://archive.org/details/colonialrecordsc07greauoft"
+  },
+  {
+   "id": "csp1672",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1669-1674, another scan",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1669-1674",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1669-1674"
+  },
+  {
+   "id": "csp1699",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1699, no. 262 iv: account of the inhabitants of Bermuda, 1 January 1699 (scan scrambled)",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1699",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1699"
+  },
+  {
+   "id": "csp1716",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, January 1716-July 1717",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_january-1716-july-1717",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_january-1716-july-1717"
+  },
+  {
+   "id": "csp1718",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, August 1717-December 1718",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_august-1717-december-1718",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_august-1717-december-1718"
+  },
+  {
+   "id": "csp1719",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, January 1719-February 1720, no. 473: Samuel Buck's memorial",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_january-1719-february-1720",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_january-1719-february-1720"
+  },
+  {
+   "id": "csp1721",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, March 1720-December 1721, nos. 463 ii and 498",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_march-1720-december-1721",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_march-1720-december-1721"
+  },
+  {
+   "id": "csp1722",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1722-1723: Governor Phenney's letters and answers to queries",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1722-1723",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1722-1723"
+  },
+  {
+   "id": "csp1724",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1724-1725, no. 13: Lieutenant Governor Hope's answers to queries, January 1724",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1724-1725",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1724-1725"
+  },
+  {
+   "id": "csp1728",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1728-1729, no. 203: list of inhabitants of Bermuda, 1727",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1728-1729",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1728-1729"
+  },
+  {
+   "id": "csp1730",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1730, no. 11 i: Lieutenant Governor Pitt's replies to queries",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1730",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1730"
+  },
+  {
+   "id": "csp1731",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1731, nos. 306 i (Bermuda) and 439 i (Bahamas)",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1731",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1731"
+  },
+  {
+   "id": "csp1734",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1734-1735, nos. 301-302 and 500 iv",
+   "type": "primary",
+   "ref": "ia:1953colonialrecordsc41greauoft",
+   "url": "https://archive.org/details/1953colonialrecordsc41greauoft"
+  },
+  {
+   "id": "laws",
+   "citation": "Papers on the slave trade laid before Parliament, 1788-1790: colonial slave laws (Bahamas acts of 1784 and 1788) and Thomas Irving's account of slave imports, 1787-1788",
+   "type": "primary",
+   "ref": "ia:british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-1",
+   "url": "https://archive.org/details/british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-1"
+  },
+  {
+   "id": "edwards1",
+   "citation": "Bryan Edwards, The History, Civil and Commercial, of the British Colonies in the West Indies, vol. 1, later edition (London, 1801)",
+   "type": "primary",
+   "ref": "ia:cihm_42404",
+   "url": "https://archive.org/details/cihm_42404"
+  },
+  {
+   "id": "edwards2",
+   "citation": "Bryan Edwards, The History, Civil and Commercial, of the British Colonies in the West Indies, vol. 2 (London, 1793)",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_the-history-civil-and-c_edwards-bryan_1793_2",
+   "url": "https://archive.org/details/bim_eighteenth-century_the-history-civil-and-c_edwards-bryan_1793_2"
+  },
+  {
+   "id": "macpherson",
+   "citation": "David Macpherson, Annals of Commerce, vol. 3 (London, 1805)",
+   "type": "secondary",
+   "ref": "ia:annalsofcommerce03macp",
+   "url": "https://archive.org/details/annalsofcommerce03macp"
+  },
+  {
+   "id": "schoepf",
+   "citation": "Johann David Schoepf, Travels in the Confederation (1783-1784), trans. Alfred J. Morrison, vol. 2 (Philadelphia, 1911)",
+   "type": "primary",
+   "ref": "ia:travelsinconfede00schuoft",
+   "url": "https://archive.org/details/travelsinconfede00schuoft"
+  },
+  {
+   "id": "prince",
+   "citation": "The History of Mary Prince, a West Indian Slave. Related by Herself (London, 1831; modern reprint)",
+   "type": "primary",
+   "ref": "ia:isbn_9781517659431",
+   "url": "https://archive.org/details/isbn_9781517659431"
+  },
+  {
+   "id": "verrill",
+   "citation": "A. E. Verrill, Relations between Bermuda and the American Colonies during the Revolutionary War (Transactions of the Connecticut Academy, vol. 13, 1907)",
+   "type": "secondary",
+   "ref": "ia:relationsbetween00verr",
+   "url": "https://archive.org/details/relationsbetween00verr"
+  },
+  {
+   "id": "siebert",
+   "citation": "Wilbur H. Siebert, The Legacy of the American Revolution to the British West Indies and Bahamas (Columbus: Ohio State University, 1913)",
+   "type": "secondary",
+   "ref": "ia:legacyamrev00siebrich",
+   "url": "https://archive.org/details/legacyamrev00siebrich"
+  },
+  {
+   "id": "bahama1905",
+   "citation": "George Burbank Shattuck, ed., The Bahama Islands (New York: Geographical Society of Baltimore, 1905), history chapter",
+   "type": "secondary",
+   "ref": "ia:bahamaislands00geoguoft",
+   "url": "https://archive.org/details/bahamaislands00geoguoft"
+  },
+  {
+   "id": "wiki_bermuda",
+   "citation": "\"Demographics of Bermuda\", Wikipedia, seen as a web search result, 22 December 2026",
+   "type": "secondary",
+   "url": "https://en.wikipedia.org/wiki/Demographics_of_Bermuda"
+  },
+  {
+   "id": "cob_article",
+   "citation": "Article in a College of The Bahamas journal reproducing a population table from Michael Craton, A History of the Bahamas (1986), seen as a web search result, 22 December 2026",
+   "type": "secondary",
+   "url": "https://cob.journals.publicknowledgeproject.org/index.php/files/article/view/343/pdf_68"
+  },
+  {
+   "id": "lucayan_web",
+   "citation": "\"Lucayan people\", Wikipedia, and related pages, seen as web search results, 22 December 2026",
+   "type": "secondary",
+   "url": "https://en.wikipedia.org/wiki/Lucayan_people"
+  }
+ ],
+ "disputes": [
+  "Lucayan numbers in 1492 are guesses, usually 20,000 to 45,000. The raiders' claim to have taken 40,000 would mean almost everyone; it was their own boast, reported by Peter Martyr.",
+  "Bermuda, 1677: the Company told Whitehall there were about 8,000 people, but the count of January 1699 found 5,862. Either the Company rounded up or many left. The later figure is a count and is the safer one.",
+  "New Providence, 1671-1672: a modern table gives 1,097 people for New Providence and Eleuthera in 1671. Governor Wentworth wrote in August 1672 of \"above 500 souls\", 200 of them fighting men. He was pleading for arms and may have counted differently.",
+  "Bahamas, 1731: the printed list, as scanned, gives 80 Black adults on Eleuthera. That makes 503 Black people in all; the modern table has 453, which needs 30. We follow 453.",
+  "The Bahamas lists of 1731 (925 white, 453 Black) and 1734 (810 white, 491 enslaved, 77 free \"mulattoes\") both add up to exactly 1,378. The parts differ, so this looks like chance, but one may have been fitted to the other.",
+  "Bermuda's 5,462 whites and 4,919 Black people are dated 1783 in one modern account; Edwards prints them from the governor's answers of about 1789. The count may be older than the report.",
+  "Bahamas before the Loyalists: Edwards gives 2,052 whites and 2,241 Black people for 1773. Siebert cites a 1782 census of 4,002 with less than a quarter Black, which clashes with both 1773 and Craton's 1783 figures and is probably an error.",
+  "Loyalist arrivals: Siebert reckons 6,000 to 7,000 people of both races by April 1785. Craton's totals rise by about 4,900 from 1783 to 1786 and by about 7,200 to 1789.",
+  "Bermuda and the Bahamas both claimed the Turks Islands and their salt. Lefroy says Bermudians raked there from about 1678. The Bahamas government later taxed them (from general knowledge, not checked here).",
+  "Shattuck's volume dates the American raid on Nassau to 1775. It is normally dated March 1776 (from general knowledge, not checked here).",
+  "Bermuda, 1729: Governor Pitt says the population fell by about 2,000 in four years. The counts do not show it: 8,435 in 1723, 8,947 in 1727 and 8,774 in 1729."
+ ],
+ "gaps": [
+  "Free and enslaved are not separated in most Bermuda and Bahamas counts. The parish returns in C.O. 37 (Bermuda) and C.O. 23 (Bahamas) at the National Archives, Kew, would help.",
+  "No yearly figure for salt raked or shipped from the Turks Islands was found. Customs papers, and Michael Jarvis, In the Eye of All Trade (2010), should have one.",
+  "The share of Bermuda's sailors who were enslaved is not given here. The naval officer's shipping lists in C.O. 41 and Jarvis's book would settle it.",
+  "No Bermuda count was found between 1731 and Bruere's rough estimate of 1770. The Bermuda Archives and Virginia Bernhard, Slaves and Slaveholders in Bermuda (1999), are the places to look.",
+  "Sarah Bassett's execution for poisoning in 1730 and the slave conspiracy of 1761 in Bermuda are well known but were not confirmed in any source opened here, so they are left out.",
+  "The nations of the Native captives held in Bermuda are rarely named. Lefroy says some were sold after the Pequot war, but gives no list.",
+  "SlaveVoyages groups both colonies under \"Other British Caribbean\". Slaves reached Bermuda mainly in small lots from other colonies, which its Intra-American database might show.",
+  "Overall value of Bahamian exports after 1783 is unclear: Siebert's £5,800 for 1786-1787 looks like a misprint beside imports of £136,360."
+ ]
+}

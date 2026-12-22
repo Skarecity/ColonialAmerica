@@ -9,13 +9,16 @@ LISTS = ["observations", "economy", "life", "relations", "mother_country", "flow
 def toks(s):  # f->s absorbs the long s in early printed books
     return re.findall(r"[a-z0-9]+", s.lower().replace("ſ", "s").replace("f", "s"))
 
-def score(quote, words, index):
+def grams_of(quote):
     q = toks(quote)
     k = 3 if len(q) >= 6 else min(2, len(q))
-    grams = [tuple(q[i:i + k]) for i in range(len(q) - k + 1)]
+    return len(q), [tuple(q[i:i + k]) for i in range(len(q) - k + 1)] if q else []
+
+def score(quote, index):
+    n, grams = grams_of(quote)
     if not grams: return 0.0
-    pos = sorted((p, g) for g in set(grams) for p in index[k].get(g, []))
-    span, best, lo, seen = int(len(q) * 1.6) + 8, 0, 0, collections.Counter()
+    pos = sorted((p, g) for g in set(grams) for p in index.get(g, []))
+    span, best, lo, seen = int(n * 1.6) + 8, 0, 0, collections.Counter()
     for hi in range(len(pos)):
         seen[pos[hi][1]] += 1
         while pos[hi][0] - pos[lo][0] > span:
@@ -30,16 +33,24 @@ def main(path):
     for k in ["id", "name", "kind", "summary"] + LISTS:
         if k not in d: err.append(f"missing field: {k}")
     srcs = {s.get("id"): s for s in d.get("sources", [])}
-    cache = {}
+    cache, need = {}, collections.defaultdict(set)
+    for sec in LISTS[:8]:  # collect only the phrases we must find in each source
+        for it in d.get(sec, []):
+            ev = it.get("evidence") or (it.get("text") if sec == "primary_quotes" else None)
+            if it.get("verification") == "read_in_source" and ev:
+                for s in it.get("source_ids") or []:
+                    if s in srcs and srcs[s].get("ref"): need[srcs[s]["ref"]].update(grams_of(ev)[1])
     def index_for(ref):
         if ref not in cache:
             try:
-                w = toks(open(src.text(ref)).read()); ix = {}
-                for k in (1, 2, 3):
-                    m = collections.defaultdict(list)
-                    for i in range(len(w) - k + 1): m[tuple(w[i:i + k])].append(i)
-                    ix[k] = m
-                cache[ref] = (w, ix)
+                w = toks(open(src.text(ref)).read()); want = need[ref]
+                first, ks, ix = {g[0] for g in want}, {len(g) for g in want}, collections.defaultdict(list)
+                for i, x in enumerate(w):
+                    if x in first:
+                        for k in ks:
+                            g = tuple(w[i:i + k])
+                            if g in want: ix[g].append(i)
+                cache[ref] = ix
             except (SystemExit, Exception) as e:
                 cache[ref] = str(e)
         return cache[ref]
@@ -70,7 +81,7 @@ def main(path):
                 for r in refs:
                     ix = index_for(r)
                     if isinstance(ix, str): warn.append(f"{at}: {r}: {ix}")
-                    else: best = max(best, score(ev, *ix))
+                    else: best = max(best, score(ev, ix))
                 it["_match"] = round(best, 2); n["checked"] += 1
                 if best < 0.45: err.append(f"{at}: evidence not found in {refs} (match {best:.2f}): {ev[:90]!r}")
                 else: n["confirmed"] += 1

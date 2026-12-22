@@ -1,0 +1,1840 @@
+{
+ "id": "georgia",
+ "name": "Georgia",
+ "kind": "colony",
+ "summary": "Georgia was the last founded of the thirteen colonies and the only one that began by banning slavery. Its London Trustees wanted a border of small Protestant farms between Carolina and Spanish Florida, with silk instead of rice and no rum. The land belonged to the Creeks, whose leaders granted a strip of coast and kept the rest. The plan failed. Settlers left or petitioned for slaves, though Highlanders at Darien and Salzburgers at Ebenezer opposed them, and the ban ended at the start of 1751. Carolina planters then moved in with the people they enslaved. By 1773 the governor counted 18,000 white and 15,000 Black inhabitants, rice and lumber filled the ships at Savannah, and Augusta drew in deerskins from Creek and other hunters. Native nations gave up more than four million acres in 1763 and 1773, the second time to clear debts to traders. Georgia joined the Revolution late and divided. Britain retook Savannah in December 1778, restored royal government, and left in 1782, when many loyalists carried off the people they held in slavery.",
+ "observations": [
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1740,
+   "value": 2021,
+   "unit": "people",
+   "scope": "whole colony, non-Native",
+   "note": "Historical Statistics series Z 17: scholars' estimate for the whole colony, European plus African people. Native people are left out.",
+   "source_ids": [
+    "hs_z2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "9,578 5,200 2,021 18 45,000"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1750,
+   "value": 5200,
+   "unit": "people",
+   "scope": "whole colony, non-Native",
+   "note": "Historical Statistics series Z 17: scholars' estimate for the whole colony, European plus African people. Native people are left out.",
+   "source_ids": [
+    "hs_z2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "23,375 9,578 5,200 2,021 18"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1760,
+   "value": 9578,
+   "unit": "people",
+   "scope": "whole colony, non-Native",
+   "note": "Historical Statistics series Z 17: scholars' estimate for the whole colony, European plus African people. Native people are left out.",
+   "source_ids": [
+    "hs_z2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "56,071 23,375 9,578 5,200 2,021"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1770,
+   "value": 23375,
+   "unit": "people",
+   "scope": "whole colony, non-Native",
+   "note": "Historical Statistics series Z 17: scholars' estimate for the whole colony, European plus African people. Native people are left out.",
+   "source_ids": [
+    "hs_z2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "17 56,071 23,375 9,578 5,200"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1780,
+   "value": 56071,
+   "unit": "people",
+   "scope": "whole colony, non-Native",
+   "note": "Historical Statistics series Z 17: scholars' estimate for the whole colony, European plus African people. Native people are left out. Wartime figure: people were moving in and out, and it should be treated as weak.",
+   "source_ids": [
+    "hs_z2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "200 17 56,071 23,375 9,578"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1750,
+   "value": 1000,
+   "unit": "people",
+   "scope": "whole colony",
+   "note": "Historical Statistics series Z 17, Negro block; enslaved and free are not separated. Slavery was still illegal in 1750, and another estimate gives barely three dozen in 1751: see disputes.",
+   "source_ids": [
+    "hs_z2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "10,625 3,578 1,000 18 Kentucky"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1760,
+   "value": 3578,
+   "unit": "people",
+   "scope": "whole colony",
+   "note": "Historical Statistics series Z 17, Negro block; enslaved and free are not separated.",
+   "source_ids": [
+    "hs_z2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "20,831 10,625 3,578 1,000 18"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1770,
+   "value": 10625,
+   "unit": "people",
+   "scope": "whole colony",
+   "note": "Historical Statistics series Z 17, Negro block; enslaved and free are not separated.",
+   "source_ids": [
+    "hs_z2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "17 20,831 10,625 3,578 1,000"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1780,
+   "value": 20831,
+   "unit": "people",
+   "scope": "whole colony",
+   "note": "Historical Statistics series Z 17, Negro block; enslaved and free are not separated. Wartime figure, weak.",
+   "source_ids": [
+    "hs_z2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "30 17 20,831 10,625 3,578"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1751,
+   "value": 36,
+   "unit": "people",
+   "scope": "whole colony",
+   "note": "Quoted by Gray from an eighteenth-century account: \"scarce above three dozen\". Before legalisation people were also held covertly, so this may be low.",
+   "derived": true,
+   "formula": "three dozen = 36",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "near one thousand Negroes was brought in Georgia, where in 1751 were scarce above three dozen.’ By October, 1760, there were 3,570 in Georgia.™ Six years later they numbered about 7,800, and about 1771 the slaves were estimated at 13,000"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1766,
+   "value": 7800,
+   "unit": "people",
+   "scope": "whole colony",
+   "note": "Contemporary estimate reported by Gray. Stevens gives 8,000 Black people for the same year.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "near one thousand Negroes was brought in Georgia, where in 1751 were scarce above three dozen.’ By October, 1760, there were 3,570 in Georgia.™ Six years later they numbered about 7,800, and about 1771 the slaves were estimated at 13,000"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1771,
+   "value": 13000,
+   "unit": "people",
+   "scope": "whole colony",
+   "note": "Gray: \"about 1771 the slaves were estimated at 13,000\".",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "near one thousand Negroes was brought in Georgia, where in 1751 were scarce above three dozen.’ By October, 1760, there were 3,570 in Georgia.™ Six years later they numbered about 7,800, and about 1771 the slaves were estimated at 13,000"
+  },
+  {
+   "metric": "enslaved people listed for tax",
+   "group": "african_enslaved",
+   "year": 1763,
+   "value": 4320,
+   "unit": "people",
+   "scope": "whole colony, taxable",
+   "note": "Assembly committee's basis for a poll tax of 2s 6d a head, entered in the Commons House journal about March 1763. A tax list misses the people owners did not declare.",
+   "source_ids": [
+    "crg14"
+   ],
+   "verification": "read_in_source",
+   "evidence": "4320 Negroes 2V6 p\" head ,. 540^ -• - Lots not improved at 7\"/6 27.. -^ - Ditto Improved at 5*/. . . . , • * . • 22^ 10.. D Free Negroes say 20 at"
+  },
+  {
+   "metric": "enslaved people listed for tax",
+   "group": "african_enslaved",
+   "year": 1765,
+   "value": 5057,
+   "unit": "people",
+   "scope": "whole colony, taxable",
+   "note": "Basis of the tax for the year ending 29 September 1765, at 2s 6d a head.",
+   "source_ids": [
+    "crg14"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On 5057 Negroes 2/6 ^ head"
+  },
+  {
+   "metric": "free Black people listed for tax",
+   "group": "african_free",
+   "year": 1763,
+   "value": 20,
+   "unit": "people",
+   "scope": "whole colony, taxable",
+   "note": "The Assembly's round guess (\"say 20\"), charged 15s a head, six times the rate per enslaved person.",
+   "source_ids": [
+    "crg14"
+   ],
+   "verification": "read_in_source",
+   "evidence": "D Free Negroes say 20 at 15V p' head"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1753,
+   "value": 2381,
+   "unit": "people",
+   "scope": "whole colony, white",
+   "note": "Leaves out the king's troops, boatmen and other employees.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Three years later the whites numbered 2,381, not including His Majesty’s troops, boatmen, and other employees"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1761,
+   "value": 6100,
+   "unit": "people",
+   "scope": "whole colony, white",
+   "note": "Wright, writing in 1773, looking back to 1761.",
+   "derived": true,
+   "formula": "six thousand one hundred written in words",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "White Inhabitants amounted to no more than six thousand one hundred"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1773,
+   "value": 18000,
+   "unit": "people",
+   "scope": "whole colony, white",
+   "note": "Governor Wright's estimate, \"eighteen thousand and upwards\".",
+   "derived": true,
+   "formula": "eighteen thousand written in words",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whites, Men, Women and Chil- dren in the whole Province may be eighteen thousand and upwards, And the number of Blacks is computed at fifteen thousand"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1773,
+   "value": 15000,
+   "unit": "people",
+   "scope": "whole colony",
+   "note": "Governor Wright's computation of \"Blacks\"; nearly all enslaved.",
+   "derived": true,
+   "formula": "fifteen thousand written in words",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whites, Men, Women and Chil- dren in the whole Province may be eighteen thousand and upwards, And the number of Blacks is computed at fifteen thousand"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1775,
+   "value": 18000,
+   "unit": "people",
+   "scope": "whole colony",
+   "note": "New Georgia Encyclopedia: from fewer than 500 in 1750 to about 18,000 in 1775. Higher than Wright's 15,000 for 1773.",
+   "source_ids": [
+    "nge_slavery"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "warriors",
+   "group": "indigenous",
+   "year": 1740,
+   "value": 1700,
+   "unit": "men",
+   "scope": "Creek nation: Lower towns 1,000, Upper towns 700",
+   "note": "English estimate in A State of the Province of Georgia. Most Creek towns lay west of the colony.",
+   "derived": true,
+   "formula": "1,000 Lower + 700 Upper",
+   "source_ids": [
+    "ghs2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The lower Creeks consist of about a thou- sand, and the upper Creeks of about seven hundred war-"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1773,
+   "value": 12000,
+   "unit": "people",
+   "scope": "Creek nation, mostly beyond the boundary line",
+   "note": "Wright counted 4,000 gunmen and multiplied by three. The multiplier is his guess.",
+   "derived": true,
+   "formula": "4,000 gunmen x 3",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Creeks have four thousand Effective or Gun Men and consequently the whole may amount to twelve thousand"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1773,
+   "value": 9000,
+   "unit": "people",
+   "scope": "Cherokee nation, mostly outside Georgia",
+   "note": "Wright: 3,000 gunmen times three.",
+   "derived": true,
+   "formula": "3,000 gunmen x 3",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Cherokees have three thousand Gun men and in the whole may amount to nine thousand"
+  },
+  {
+   "metric": "settlers sent at the Trustees' charge",
+   "group": "european",
+   "year": 1740,
+   "value": 1521,
+   "unit": "people, cumulative from 1732",
+   "scope": "whole colony",
+   "note": "Sent, not surviving or still resident. 915 were British and 606 \"foreign Protestants\". People who paid their own way are left out.",
+   "source_ids": [
+    "martyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1521 whereof 915 and 606 and in 687"
+  },
+  {
+   "metric": "exports to England",
+   "group": "n/a",
+   "year": 1750,
+   "value": 1942,
+   "unit": "pounds sterling",
+   "scope": "Georgia to England only; Scotland and other markets excluded",
+   "note": "Historical Statistics Z 213-226, English customs values. The year's regional columns were added and match the printed total.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "103,477 67,647 85,391 66,083 63,810 55,532 82,270 42 ,402 35,856 53,074 34,183 31,325 14,469 6,522 5,764 12,198 6,074 7,155 4,437 3,236 3,057 1,526 555 1,942 51"
+  },
+  {
+   "metric": "exports to England",
+   "group": "n/a",
+   "year": 1755,
+   "value": 4437,
+   "unit": "pounds sterling",
+   "scope": "Georgia to England only; Scotland and other markets excluded",
+   "note": "Historical Statistics Z 213-226, English customs values. The year's regional columns were added and match the printed total.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "103,477 67,647 85,391 66,083 63,810 55,532 82,270 42 ,402 35,856 53,074 34,183 31,325 14,469 6,522 5,764 12,198 6,074 7,155 4,437 3,236 3,057 1,526 555 1,942 51"
+  },
+  {
+   "metric": "exports to England",
+   "group": "n/a",
+   "year": 1760,
+   "value": 12198,
+   "unit": "pounds sterling",
+   "scope": "Georgia to England only; Scotland and other markets excluded",
+   "note": "Historical Statistics Z 213-226, English customs values. The year's regional columns were added and match the printed total.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "103,477 67,647 85,391 66,083 63,810 55,532 82,270 42 ,402 35,856 53,074 34,183 31,325 14,469 6,522 5,764 12,198 6,074 7,155 4,437 3,236 3,057 1,526 555 1,942 51"
+  },
+  {
+   "metric": "exports to England",
+   "group": "n/a",
+   "year": 1765,
+   "value": 34183,
+   "unit": "pounds sterling",
+   "scope": "Georgia to England only; Scotland and other markets excluded",
+   "note": "Historical Statistics Z 213-226, English customs values. The year's regional columns were added and match the printed total.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "103,477 67,647 85,391 66,083 63,810 55,532 82,270 42 ,402 35,856 53,074 34,183 31,325 14,469 6,522 5,764 12,198 6,074 7,155 4,437 3,236 3,057 1,526 555 1,942 51"
+  },
+  {
+   "metric": "exports to England",
+   "group": "n/a",
+   "year": 1770,
+   "value": 55532,
+   "unit": "pounds sterling",
+   "scope": "Georgia to England only; Scotland and other markets excluded",
+   "note": "Historical Statistics Z 213-226, English customs values. The year's regional columns were added and match the printed total.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "103,477 67,647 85,391 66,083 63,810 55,532 82,270 42 ,402 35,856 53,074 34,183 31,325 14,469 6,522 5,764 12,198 6,074 7,155 4,437 3,236 3,057 1,526 555 1,942 51"
+  },
+  {
+   "metric": "exports to England",
+   "group": "n/a",
+   "year": 1775,
+   "value": 103477,
+   "unit": "pounds sterling",
+   "scope": "Georgia to England only; Scotland and other markets excluded",
+   "note": "Historical Statistics Z 213-226, English customs values. The year's regional columns were added and match the printed total.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "103,477 67,647 85,391 66,083 63,810 55,532 82,270 42 ,402 35,856 53,074 34,183 31,325 14,469 6,522 5,764 12,198 6,074 7,155 4,437 3,236 3,057 1,526 555 1,942 51"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1750,
+   "value": 861,
+   "unit": "barrels",
+   "scope": "Georgia, all destinations",
+   "note": "Historical Statistics series Z 485; barrel weight varied. Computed by the source from English receipts.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "3,283 3,603 2,371 2,998 2,997 2,299 1,344 952 511 861"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1760,
+   "value": 3283,
+   "unit": "barrels",
+   "scope": "Georgia, all destinations",
+   "note": "Historical Statistics series Z 485; barrel weight varied.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "3,283 3,603 2,371 2,998 2,997 2,299 1,344 952 511 861"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1765,
+   "value": 12224,
+   "unit": "barrels",
+   "scope": "Georgia, all destinations",
+   "note": "Historical Statistics series Z 485; barrel weight varied.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "20,192 21,572 22,948 25,364 22,072 16,716 14,625 11,281 14,257 12,224 9,690 7,702 6,509 4,666"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1770,
+   "value": 22072,
+   "unit": "barrels",
+   "scope": "Georgia, all destinations",
+   "note": "Historical Statistics series Z 485; barrel weight varied.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "20,192 21,572 22,948 25,364 22,072 16,716 14,625 11,281 14,257 12,224 9,690 7,702 6,509 4,666"
+  },
+  {
+   "metric": "rice exported",
+   "group": "n/a",
+   "year": 1774,
+   "value": 20192,
+   "unit": "barrels",
+   "scope": "Georgia, all destinations",
+   "note": "Historical Statistics series Z 485; barrel weight varied. Assumed by the source to be 13.9 per cent of the total, not counted.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "20,192 21,572 22,948 25,364 22,072 16,716 14,625 11,281 14,257 12,224 9,690 7,702 6,509 4,666"
+  },
+  {
+   "metric": "deerskins exported",
+   "group": "n/a",
+   "year": 1755,
+   "value": 49995,
+   "unit": "lb",
+   "scope": "from Savannah; Augusta skins sent through Charleston are not counted",
+   "note": "Customs table by William Brown, Savannah.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Georgia exports increased from 49,995 pounds of deerskins in 1755 to 284,840 pounds in 1770"
+  },
+  {
+   "metric": "deerskins exported",
+   "group": "n/a",
+   "year": 1765,
+   "value": 200695,
+   "unit": "lb",
+   "scope": "from Savannah",
+   "note": "Customs table by William Brown. Column identified by matching the 1755 and 1770 figures that Gray gives in words.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1765} 7,805/1,879 ,454|661 ,416/3 ,722 ,050 486/200 ,69534 57511 ,360 394} 141/2092,170| 100) 73,426"
+  },
+  {
+   "metric": "deerskins exported",
+   "group": "n/a",
+   "year": 1768,
+   "value": 306510,
+   "unit": "lb",
+   "scope": "from Savannah",
+   "note": "Highest year in the table. The scan runs two columns together.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1768)10 ,897/1 ,787 , 258/806 ,609/3 ,669 ,477| 698306 ,51039 ,234/1 ,238 512 3942703 ,137, 512) 92 ,284"
+  },
+  {
+   "metric": "deerskins exported",
+   "group": "n/a",
+   "year": 1772,
+   "value": 213475,
+   "unit": "lb",
+   "scope": "from Savannah",
+   "note": "Customs table by William Brown.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1772|11 ,444'2 163 5829887913525 ,930| 404213,47552,126 574) 628| 5552571,954 .. 121,677"
+  },
+  {
+   "metric": "raw silk exported",
+   "group": "n/a",
+   "year": 1766,
+   "value": 1084,
+   "unit": "lb",
+   "scope": "from Savannah",
+   "note": "Peak year (fiscal year 1766-67).",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1755-56 438 1761-62 332 1767-68 671 1756-57 268 1762-63 380 1768-69 541 1757-58 358 1763-64 953 1769-70 332 1758-59 358 1764-65 898 1770-71 290 1759-60 734 1765-66 711 1771-72 438 1760-61 558 1766-67 1,084 1772-73 485"
+  },
+  {
+   "metric": "raw silk exported",
+   "group": "n/a",
+   "year": 1772,
+   "value": 485,
+   "unit": "lb",
+   "scope": "from Savannah",
+   "note": "Fiscal year 1772-73, after the bounty was cut.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1755-56 438 1761-62 332 1767-68 671 1756-57 268 1762-63 380 1768-69 541 1757-58 358 1763-64 953 1769-70 332 1758-59 358 1764-65 898 1770-71 290 1759-60 734 1765-66 711 1771-72 438 1760-61 558 1766-67 1,084 1772-73 485"
+  },
+  {
+   "metric": "indigo exported",
+   "group": "n/a",
+   "year": 1755,
+   "value": 4.5,
+   "unit": "thousand lb",
+   "scope": "Georgia",
+   "note": "Series Z 434; agrees with total less South Carolina.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "* 19.7 12.9 14.4 16.0 14.2 8.7 9.1 1.6 11.7 .6 9.6 18.2 9.3 4.5"
+  },
+  {
+   "metric": "indigo exported",
+   "group": "n/a",
+   "year": 1770,
+   "value": 22.3,
+   "unit": "thousand lb",
+   "scope": "Georgia",
+   "note": "Series Z 434; agrees with total less South Carolina.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "13.1 19.9 22.3 13.9"
+  },
+  {
+   "metric": "shingles exported",
+   "group": "n/a",
+   "year": 1772,
+   "value": 3525930,
+   "unit": "shingles",
+   "scope": "from Savannah",
+   "note": "Also 988,791 staves and 2,163,582 feet of timber.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "By 1772 exports amounted to 3,525,930 shingles, 988,791 staves, and 2,163,582 feet of timber"
+  },
+  {
+   "metric": "total exports",
+   "group": "n/a",
+   "year": 1755,
+   "value": 15744,
+   "unit": "pounds sterling",
+   "scope": "all destinations, from Savannah",
+   "note": "Customs table by William Brown.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1755 600} 387 ,849)/203,225| 240,690) 45) 49,995) 3,250 76, 20) 40 48) 960) ...| 15,744"
+  },
+  {
+   "metric": "total exports",
+   "group": "n/a",
+   "year": 1772,
+   "value": 121677,
+   "unit": "pounds sterling",
+   "scope": "all destinations, from Savannah",
+   "note": "Customs table by William Brown. Wright gave a five-year average of £101,240 in 1773.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1772|11 ,444'2 163 5829887913525 ,930| 404213,47552,126 574) 628| 5552571,954 .. 121,677"
+  },
+  {
+   "metric": "vessels entered and cleared",
+   "group": "n/a",
+   "year": 1761,
+   "value": 45,
+   "unit": "vessels",
+   "scope": "whole colony",
+   "note": "1,604 tons in all.",
+   "derived": true,
+   "formula": "forty five written in words",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "we have entered and cleared at the Custom House in the Port of Savanah for the last year one hundred and sixty one sail of Vessels of differ- ent sorts and at Sunbury fifty six, in the whole two hundred and seventeen, the Tonnage of which is computed at 12,124 Tons, and in all which Vessels there may be employ'd seven- teen hundred seafaring men. In the year 1761 we only entered and cleared in the whole Province forty five vessels, the whole Tonnage of which amounted only to 1604 Tons"
+  },
+  {
+   "metric": "vessels entered and cleared",
+   "group": "n/a",
+   "year": 1772,
+   "value": 217,
+   "unit": "vessels",
+   "scope": "Savannah 161, Sunbury 56",
+   "note": "Wright's \"last year\", reported in December 1773; 12,124 tons.",
+   "derived": true,
+   "formula": "161 + 56, written in words",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "we have entered and cleared at the Custom House in the Port of Savanah for the last year one hundred and sixty one sail of Vessels of differ- ent sorts and at Sunbury fifty six, in the whole two hundred and seventeen, the Tonnage of which is computed at 12,124 Tons, and in all which Vessels there may be employ'd seven- teen hundred seafaring men. In the year 1761 we only entered and cleared in the whole Province forty five vessels, the whole Tonnage of which amounted only to 1604 Tons"
+  },
+  {
+   "metric": "land inside the Indian boundary line",
+   "group": "n/a",
+   "year": 1773,
+   "value": 6695429,
+   "unit": "acres",
+   "scope": "whole colony",
+   "note": "Everything Native nations had ceded, plus land added to the colony south of the Altamaha. The parts he lists add up to 6,695,498, so his total is 69 acres short.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In all within the Indian Boundary Line supposed to be 6,695,429 Acres"
+  },
+  {
+   "metric": "land improved for farming",
+   "group": "n/a",
+   "year": 1773,
+   "value": 120000,
+   "unit": "acres",
+   "scope": "whole colony, about 1,400 settlements",
+   "note": "Upper limit in Wright's estimate: under 2 per cent of the land within the line.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fourteen hundred settlements or Plantations containing dif- ferent Quantitys of Improved Lands in the whole not more than 120,000 acres"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "rice",
+   "from": 1752,
+   "to": 1783,
+   "rank": 1,
+   "labour": "enslaved Africans and African Americans",
+   "destination": "Great Britain and the West Indies",
+   "text": "In the twenty years before the Revolution the low country was turned rapidly into rice and indigo plantations with large slaveholdings.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "During the twenty years just preceding the Revolution the low country was rap- idly metamorphosed into a region of rice and indigo plantations with large slaveholdings",
+   "recalled_part": "Rice was grown first in inland swamps and later on tidal rivers. Labour, rank and destination fields are general knowledge where the passage does not name them."
+  },
+  {
+   "commodity": "deerskins",
+   "from": 1733,
+   "to": 1783,
+   "rank": 2,
+   "labour": "Creek, Cherokee, Chickasaw and other Native hunters and the people who dressed the skins; traders and packhorsemen",
+   "destination": "Great Britain",
+   "text": "The up-country trade, centred on Augusta. About 1740 an English account reckoned that 600 white men lived by it and that over 2,000 horses came there each spring. Five large boats took the skins down to Charleston for England. Native hunters paid in deerskins for English goods.",
+   "source_ids": [
+    "ghs2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "five large boats belonging to the different inhabitants of the town, which can carry about nine or ten thousand weight of deer- skins each, making four or five voyages at least in a year to Charleston, for exporting to England; and the value of each cargo is computed to be from twelve to fifteen hundred pounds sterling. Hither all the English traders, with their servants, resort in the spring ; and it is computed above two thousand horses come thither at that season ; and the traders, packhorsemen, servants, townsmen, and others, depending upon that business, are moderately computed to be six hun- dred white men, who live by their trade, carrying upon pack- horses all kinds of proper English goods ; for which the In- dians pay in deer-skins, beaver, and other furs",
+   "recalled_part": "Labour, rank and destination fields are general knowledge where the passage does not name them."
+  },
+  {
+   "commodity": "lumber, shingles and staves",
+   "from": 1755,
+   "to": 1783,
+   "rank": 3,
+   "labour": "largely enslaved workers",
+   "destination": "the West Indies",
+   "text": "Lumber production rose quickly once slavery was legal. By 1772 Georgia exported 3.5 million shingles, nearly a million staves and over two million feet of timber.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From the time slaves were permitted in the Province, lumber production increased rapidly. By 1772 exports amounted to 3,525,930 shingles, 988,791 staves, and 2,163,582 feet of timber",
+   "recalled_part": "Labour, rank and destination fields are general knowledge where the passage does not name them."
+  },
+  {
+   "commodity": "indigo",
+   "from": 1755,
+   "to": 1783,
+   "rank": 4,
+   "labour": "enslaved workers",
+   "destination": "Great Britain",
+   "text": "A second plantation crop, always small beside South Carolina's: 22,300 lb in 1770 against 550,800 lb.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "720.6 ' 746.7 434.2 550.8 402.7 13.1 19.9 22.3 13.9",
+   "recalled_part": "Labour, rank and destination fields are general knowledge where the passage does not name them."
+  },
+  {
+   "commodity": "raw silk",
+   "from": 1733,
+   "to": 1773,
+   "rank": 5,
+   "labour": "settler families, above all the Salzburgers at Ebenezer",
+   "destination": "Great Britain",
+   "text": "The Trustees' chosen crop. It did not pay even at the high official price, and once slavery came in most people turned to rice. The Germans at Ebenezer kept it going.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "As soon as slaves began to be admitted to Georgia the energies of the inhabitants were largely turned to rice culture, for it was recognized that silk was not profit- able even at the high official price. It continued for a time to be produced by the Germans at Ebenezer",
+   "recalled_part": "Labour, rank and destination fields are general knowledge where the passage does not name them."
+  },
+  {
+   "commodity": "cattle, corn, pork and provisions",
+   "from": 1736,
+   "to": 1783,
+   "rank": 6,
+   "labour": "small farmers and herders, enslaved workers",
+   "destination": "the garrison at Frederica, then the West Indies",
+   "text": "The Highlanders of Darien took up cattle to feed Oglethorpe's regiment and shipping. By 1773 the colony sent livestock, corn, peas and barrelled meat to the West Indies.",
+   "recalled_part": "Labour, rank and destination fields are general knowledge where the passage does not name them.",
+   "source_ids": [
+    "ghs3",
+    "ghs1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Highlanders are settled ; they at first applied themselves with success, to the raising of corn, and have since taken to feeding of cattle, as yielding a more immediate profit, on account of supplying General Oglethoi'pe's regi- ment, and the shipping with fresh beef [...] To the West Indies w^e send Rice, Corn, Pease, Lund^er, Shingles, Cattle, Horses and Live Stock also Barrelled Beef and Pork"
+  },
+  {
+   "commodity": "enslaved people",
+   "from": 1751,
+   "to": 1775,
+   "rank": 1,
+   "labour": "n/a",
+   "destination": "Georgia plantations",
+   "text": "Governor Wright put the enslaved people imported in a single year, about 1773, at £20,000. He said they now came straight from Africa.",
+   "recalled_part": "In the 1750s most had been brought overland by South Carolina planters. Labour, rank and destination fields are general knowledge where the passage does not name them.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "altho' the Negroes are brought here immediately from Aii'ica, yet the Returns in payment for them are made to Great Britain, so that that may also be deemed as a part of our Trade with Great Britain, to which place we export Deer skms, Rice Indico Naval Stores and Sundry other Articles. The annual amount of our Imports from Great Britain is computed at £76.322 on an average for three years past besides the Negi-oes im- ported which in the last year amounted to twenty thousand pounds"
+  }
+ ],
+ "life": [
+  {
+   "aspect": "housing",
+   "period": "1736, Frederica",
+   "text": "Before the settlers' houses were built they lodged in long booths, thirty to forty feet by over twenty, roofed with palmetto leaves.",
+   "source_ids": [
+    "ghs1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "laid out several booths with- out digging under ground, which were also covered with palmetto leaves, to lodge the families of the colony in when they should come up ; each of these booths were between thirty and forty foot long, and upwards of tvi'enty foot wide"
+  },
+  {
+   "aspect": "towns",
+   "period": "1736, Savannah",
+   "text": "Streets were very wide, with large squares left for markets, and houses stood well apart for fear of fire.",
+   "source_ids": [
+    "ghs1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Their houses are built at a pretty large dis- tance from one another, for fear of fire ; the streets are very wide, and there are great squares left at proper distances, for markets and other conveniences"
+  },
+  {
+   "aspect": "towns",
+   "period": "1735-1741, Augusta",
+   "text": "Augusta, 230 miles by water above Savannah, was the chief place of the Indian trade, with several warehouses of goods. Boats carrying about 9,000 lb of deerskins went down the river from it.",
+   "source_ids": [
+    "martyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "called Augusta which has proved a very thriving Town, it being now the chief Place of Trade with the Indians, and were the Traders of both Provinces of South- Carolina and Georgia resort, from the Security they find there. Augusta is about Two Hundred and- Thirty Miles by Water from the Town of Savan7iah , and large Boats which carry about Nine Thousand Pounds Weight of Deer-skins can Navigate downa the River Savannah. The Town, which stands upon a high Ground near the River, is well Inhabited, and has several Warehouses in it furnished with Goods for the Indian Trade"
+  },
+  {
+   "aspect": "food",
+   "period": "about 1740, Ebenezer",
+   "text": "The Salzburgers raised more cattle and corn than they could eat and sold provisions at Savannah.",
+   "source_ids": [
+    "ghs2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they have a great deal of cattle and corn ground, so that they sell provisions at Savannah ; for they raise much more than they can consume"
+  },
+  {
+   "aspect": "work",
+   "period": "1730s, white servants",
+   "text": "Critics of the Trustees wrote that felling timber was beyond the strength of white servants, and that hoeing in the heat brought them fevers, fluxes and colic. They claimed that heat did not harm Black workers.",
+   "source_ids": [
+    "ghs2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The falling of timber was a task very unequal to the strength and constitution of white servants ; and the hoeing the ground, they being exposed to the sultry heat of the sun, in- supportable ; and it is well known that this labor is one of the hardest upon the negroes, even though their constitu- tions are much stronger than white people, and the heat no way disagreeable nor hurtful to them ; but in us it created inflammatory fevers of various kinds, both continued and in- termittent ; wasting and tormenting fluxes, most escruciating colics, and dry belly-aches ; tremors, vertigoes, palsies, and a long train of painful and lingering nervous distempers",
+   "recalled_part": "The claim about Black workers was an argument for slavery, not a medical fact."
+  },
+  {
+   "aspect": "work",
+   "period": "from 1751, enslaved women",
+   "text": "The Trustees' slave law required planters to keep one woman for every four men and to have the women taught to reel silk.",
+   "source_ids": [
+    "crg1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "shall have and keep for every four Male Negroes or Blacks one Female Negroe or Black and so in proportion to such greater Number of Male Negroes or Blacks as every such Planter shall keep And that every such Planter shall instruct such their Female Negroes or Blacks or cause them to be well instructed in the Art of winding or reeling of Silk from the Silk Balls or Cocoons"
+  },
+  {
+   "aspect": "family",
+   "period": "1733-1739, settlers",
+   "text": "Land passed to sons only. If a settler had no male heir, his daughters and their children lost all the benefit of their parents' work.",
+   "recalled_part": "The land went back to the Trustees, who relaxed the rule from 1739.",
+   "source_ids": [
+    "ghs2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "limited to an intail male, whereby, upon any failure of male issue, all the females and their posterity are entirely cut off from all fruits and advantages of their parents' labor and industry"
+  },
+  {
+   "aspect": "health",
+   "period": "1773, whole colony",
+   "text": "Governor Wright thought the climate not bad, but reported intermittent and \"putrid\" fevers in autumn and pleurisies in winter.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Climate in point of health is by no means bad, in the fall of the year there often is intermitting Fevers with Agues and sometimes stubborn and putrid Fevers and in the Winter Season Pleurisies"
+  },
+  {
+   "aspect": "religion",
+   "period": "1734, Savannah",
+   "text": "In January 1734 the Trustees demanded that Jewish settlers sent without their knowledge be removed, holding that Jews would be \"prejudicial to the Colony\".",
+   "recalled_part": "They were not removed, and a Jewish community lasted in Savannah.",
+   "source_ids": [
+    "jones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "as they conceive the settling of Jews in Georgia will be pre- judicial to the Colony, and as some have been sent without the knowledge of the Trustees, the Trustees do likewise require that the said Mess™ Alvaro Lopez Suasso, Francis Salvador Jr. and Anthony Da Costa, or whoever else may have been concerned in sending them over, do use their endeavours that the said Jews be removed from the Colony of Georgia"
+  },
+  {
+   "aspect": "religion",
+   "period": "royal government, from the 1750s",
+   "text": "The Church of England was established by law, but Lutherans, Presbyterians and Moravians kept their own places of worship and ministers at Ebenezer, Darien, Savannah and Abercorn.",
+   "source_ids": [
+    "stevens1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The establishment of the worship of the Church of England by law, was only the nominal transference to His Majesty's province of the statutes of the Brit- ish realm [...] at Ebenezer, Darien, Savannah, and at Abercom, the Lutherans, the Presbyterians, the PETITION OF DISSENTERS. 445 Moravians, had their places of worship and their minis- tering pastors"
+  },
+  {
+   "aspect": "law",
+   "period": "from 1755, enslaved people",
+   "text": "Georgia's first slave code let owners demand up to sixteen hours' work a day and forbade teaching enslaved people to read and write.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Georgia code of 1755 required that the slave work no more than 16 hours a day [...] Teaching them to read and write was prohibited by Georgia in 1755"
+  },
+  {
+   "aspect": "law",
+   "period": "from 1751, marriage",
+   "text": "The Trustees' law legalising slavery also declared all marriages between white and Black people \"absolutely null and void\".",
+   "source_ids": [
+    "crg1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "termarriage and Intermarriages between the white People and the Ne* groes or Blacks within the said Province shall be deemed unlawful Mar- riages and the same are hereby declared to be absolutely null and void"
+  },
+  {
+   "aspect": "dress",
+   "period": "1760s, enslaved people",
+   "text": "Three leading owners, one of them the governor, planned to have clothing for their enslaved workers cut and sewn in London and shipped out.",
+   "source_ids": [
+    "ghs6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Governor, Mr Harris, and myself are desirous if it can conveniently be done, to cloth our Negroes a little better than common, and we suppose we may do that, and save the trouble of getting their cloths made here, by having them made up in London"
+  },
+  {
+   "aspect": "learning",
+   "period": "1770, enslaved people",
+   "text": "Executors of the minister Bartholomew Zouberbuhler paid Cornelius Winter to instruct the enslaved people on his plantation in Christianity. James Habersham wrote that some people objected to such teaching.",
+   "source_ids": [
+    "ghs6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "employ- ed by the Executors and Trustees of the late Reverand Bartholomew Zouberbuhler for a year past, to instruct the Negroes on the deceased's Plantation in particular, and others occasionally, as he has had opportunity, which he has not failed to improve : and wherever he has been in some rneasure contenanced, he has prudently declined obtruding himself, chusing rather to recommend his Services by his inoiTensive and pious Behavior, and by that means remove some Peoples weak Objections against having their poor ignorant Servants instructed in the Principles of the Chris- tian Religion"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Yamacraw",
+    "Lower Creeks",
+    "Georgia Trustees"
+   ],
+   "from": 1733,
+   "to": 1739,
+   "nature": "treaty",
+   "text": "The Trustees and the Lower Creek chief men agreed articles of friendship and commerce, with fixed prices: a white blanket cost five buckskins, a gun ten.",
+   "source_ids": [
+    "mccall1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "articles of friendship and commerce between the trustees for establishing the colony of Geor- gia in America, aud the chief men of the natioa of the lower Creeks [...] White blanket, .... Five ditto. Blue ditto, .... Three ditto. A gun, . . . . . Ten ditto"
+  },
+  {
+   "parties": [
+    "Lower Creeks",
+    "Georgia Trustees",
+    "enslaved runaways"
+   ],
+   "from": 1733,
+   "to": 1750,
+   "nature": "forced_labour",
+   "text": "In the same agreement the Creek chiefs promised to catch people who ran away from slavery in the English settlements, for four blankets or two guns each, and a blanket for the head of one killed resisting.",
+   "recalled_part": "Georgia itself had almost no enslaved people in 1733, so the clause mainly served South Carolina owners.",
+   "source_ids": [
+    "mccall1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "do promise to apprehend and secure any negro or other slave, which shall runaway from any of the English settlements to our nation, aixl to carry them either to this town, or Savannah or Palachuekola garrison, and there to deliver him up to the commander of such garrison, aod to be paid by him four blankets or two guns, or the value thereof in other goods ; provided such runaway negro or other slave, shall be taken by us or any of our people on the farther side of Oconee river ; and in case such negro or run- away slave, shall be taken on the hither side of the said river, and delivered to the commanders a- foresaid, then we understand the pay to be one gun or the value thereof; and in case we or our people should kill any such slave for resistance or running away from us in apprehending him, then we arc to be paid one blanket for his head, by any trader, for carrying such slaves head unto him"
+  },
+  {
+   "parties": [
+    "Creek nation",
+    "Georgia Trustees"
+   ],
+   "from": 1739,
+   "to": 1763,
+   "nature": "treaty",
+   "text": "At Coweta in August 1739 deputies of the Creek towns declared that the land from the Savannah to the St. Johns, and from Apalachee Bay to the mountains, was theirs by ancient right. They confirmed a grant of the coast as high as the tide flowed, and kept land by Savannah and three islands.",
+   "source_ids": [
+    "mccall1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "all the domi- nions, territories and lands from the river Savan- nah to the river St. John's, and all the islands between the said rivers ; and from the ri>er St. John's to the bay of Appalache, w ithin which is the Appalache Old-fields ; and from the said bay of Appalache to the mountains, doth by ancient right belong to the Creek nation [...] as high as the tide flows, and all the islands as far as the said riv- er, particularly the islands of Frederica, (meaning 3^^ A?PENDrS. St. Simon's) Cumberland and Amelia, to which they have given the names of his majesty, king George's family, out of gratitude to him. But they declare that they did and do reserve to the Creek nation, the lands from Pipe-makers Bluff to Savannah, and the islands of St. Catharine's, Osabaw and Sapelo",
+   "recalled_part": "The place and month come from the heading of the same document and from Jones."
+  },
+  {
+   "parties": [
+    "Yuchi",
+    "South Carolina planters",
+    "Georgia"
+   ],
+   "from": 1735,
+   "to": 1740,
+   "nature": "land_loss",
+   "text": "Carolinians swam a great herd of cattle across the Savannah and began a plantation with enslaved workers near the Yuchi town. Oglethorpe sent both back, and the Yuchi king came with twenty warriors to thank him and offer help against Spain.",
+   "recalled_part": "In 1740 an official account said the Yuchi would not part with their land between Ebenezer and Briar Creek, so it could not be settled (source ghs2).",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "swam a great Herd of Cattle over Savannah and sent up Negroes and began a Plantation on the Georgia side not far from the Uchees Town. The Uchees instead of taking Greens advice and beginning Hostilities with us sent up their King and 20 War- riors with a Message of thanks to me for having ordered back the Cattle ct sent away the Negroes which I did as soon as ever I arrived. They told me that my having done them justice before they asked it made them love me and not believe the stories that were told them against me & that therefore instead of beginning a War with the Enghsh they were come down to help me against the Spaniards"
+  },
+  {
+   "parties": [
+    "Cherokee",
+    "Carolina traders",
+    "Georgia"
+   ],
+   "from": 1738,
+   "to": 1740,
+   "nature": "trade",
+   "text": "Rum and smallpox carried up by Carolina traders killed over a thousand Cherokees, by Oglethorpe's account, and their corn went untended. They demanded justice, threatened revenge and sent to the French for help.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "were destroyed by Kum and the Small Pox, earned up by Traders from Carolina, some of whom had been licensed at Charles Town and some without any Licences but encoiu'aged fi-om thence. Above 1000 of the Indians died and the sickness raged so that they could not attend their Corn fields. They demanded justice from all the Eng- lish, threatened Revenge and sent to the French for assist- ance",
+   "recalled_part": "In a later letter Oglethorpe says he had 1,500 bushels of corn bought at Augusta for them (same source)."
+  },
+  {
+   "parties": [
+    "Mary Musgrove (Coosaponakeesa)",
+    "Creek nation",
+    "Georgia"
+   ],
+   "from": 1733,
+   "to": 1760,
+   "nature": "treaty",
+   "text": "Oglethorpe hired Mary Musgrove, a trader's wife with influence among the Creeks, as interpreter at £100 a year. Later, as Mary Bosomworth, she claimed the islands the Creeks had reserved. In 1759 the Crown granted her St. Catherines.",
+   "recalled_part": "She was the daughter of a Creek mother and an English trader; her Creek name was Coosaponakeesa. The substance of her claim is described elsewhere in both books.",
+   "source_ids": [
+    "jones",
+    "mccall1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "secured the services of Mary Musgrove, the wife of an Indian trader, as an interpreter. Finding that she possessed considerable influence with the Creek nation, and that her inclinations towards the English were very friendly, he retained her in that capacity, allowing her, as com- pensation for her services, one hundred pounds sterling per an- num [...] In the year 1759, a decision was made at the court of St, James' granting to Bosomworlh and his wife, the island of St. Clatliariiie's"
+  },
+  {
+   "parties": [
+    "Spanish Florida",
+    "enslaved Carolinians",
+    "Georgia and South Carolina"
+   ],
+   "from": 1738,
+   "to": 1763,
+   "nature": "flight",
+   "text": "Spain gave land near St. Augustine to people who had escaped slavery, who were armed, had their own officers and were to garrison a new stone fort the English called Moosa. When Oglethorpe first raided, the Spaniards withdrew them.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "building a new one of Stone called Moosa to protect the Plantations they had granted to run away Negroes who were armed and officered in order to garrison the same. A particular account of St. Augustine is inclosed. On my first Inroad the Spaniards quitted Moosa and drew off the Negroes",
+   "recalled_part": "Spain offered freedom to people who fled the English colonies, most of them from South Carolina. The fort is Gracia Real de Santa Teresa de Mose."
+  },
+  {
+   "parties": [
+    "Highland Scots of Darien",
+    "Salzburgers of Ebenezer",
+    "Savannah petitioners",
+    "Trustees"
+   ],
+   "from": 1738,
+   "to": 1750,
+   "nature": "resistance",
+   "text": "When Savannah freeholders asked for slaves in December 1738, the Highlanders of Darien and the Germans of Ebenezer refused to sign and sent counter-petitions. Darien argued from danger, debt and conscience.",
+   "source_ids": [
+    "mccall1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Savannah in Georgia, December 9th, 1738.'* This representation was signed by all the free- holders in the county of Savannah (now Chat» ham) except a few, who adhered to the arrange- ments of tlie trustees, and the plans of the generaL Copies of this petition were drawn up, and one sent to the Revd Mr. Boltzius, at Ebenezer, and another to John Moore M'Intosh, at Darien. The Germans and Highlanders, not only refused join- ing in the petition, but drew up and signed a counter one",
+   "recalled_part": "Darien's arguments are in the petition quoted under primary_quotes, which had eighteen signers."
+  },
+  {
+   "parties": [
+    "Creek",
+    "Georgia"
+   ],
+   "from": 1763,
+   "to": 1763,
+   "nature": "land_loss",
+   "text": "At a congress in November 1763 Governor Wright obtained a cession he measured at 2,408,800 acres, twice what the Trustees had been granted.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Amount of Lands ceded m the time of the Trustees to General Oglethorpe 1,152,000 Acres. Additional Cession to me at the Congress in November 1763, 2,408,800 Acres",
+   "recalled_part": "The congress met at Augusta. Cherokee, Choctaw, Chickasaw and Catawba leaders also attended."
+  },
+  {
+   "parties": [
+    "Creek",
+    "Cherokee",
+    "Georgia merchants",
+    "Governor Wright"
+   ],
+   "from": 1773,
+   "to": 1773,
+   "nature": "land_loss",
+   "text": "At Augusta in 1773 merchants asked for at least two million acres to clear trading debts. Young Creek warriors were ready to fight for the land. Older chiefs, helped by \"liberal presents\", brought the nation to agree.",
+   "source_ids": [
+    "bartram"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the merchants of Georgia demanding at leaft two millions of acres of land, from the Indians, as a difcharge of their debts, due, and of long Handing : the Creeks, on the other hand, being a powerful and proud Ipirited people, their young warriors were unwilling to fub- mit to fo large a demiand, and their condu6l evi- dently betrayed a difpoficion to difpute the ground by force of arms, and they could not at firil be brought to liften to reafon and amicable terms ; however, at length, the cool and deliberate coun- fels of the ancient venerable chiefs, enforced by liberal prefents of fuitable goods, were too power- ful inducements for them any longer to re- fill, and finally prevailed"
+  },
+  {
+   "parties": [
+    "Creek nation",
+    "Georgia"
+   ],
+   "from": 1773,
+   "to": 1773,
+   "nature": "trade",
+   "text": "The Creeks told Wright they could ruin Georgia but would ruin themselves too. He believed most of them were ready for war, and that the wisest held back because only the English could now supply arms and goods.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they cannot now be supplied with Arms, Ammunition and Goods from the French and Span- iards as formerl}' and have no resource but the English and they well know that a total stoppage of the Trade with them. 170 LETTERS FROM SIR JAMES WRIGHT. would reduce them to tlie greatest necessities, tliey see we are increasing dayly and that it is now too late for them to do anything effectual against the white people ; The Creeks say they might easily break up and ruin this Province and even distress the Province of South Carolina. But in the end, it would turn to their own ruin likewise. Considerations of this sort weigh with some of the most sensible and pru- dent. But I am well satisfied at the same time that there are a gi-eat many amongst them, prol)ably the greatest part of them who would, and are disposed to promote a War at all Hazards and Events"
+  },
+  {
+   "parties": [
+    "Cherokee",
+    "backcountry squatters",
+    "Georgia"
+   ],
+   "from": 1772,
+   "to": 1773,
+   "nature": "land_loss",
+   "text": "People from the north, some said to be former North Carolina Regulators, built huts on Cherokee land that had only been offered for cession. Acting governor Habersham ordered them off and called them \"Crackers\".",
+   "source_ids": [
+    "ghs6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "were among the North Carolina regulators have setled and built Huts on the Lands proposed to be ceded by the Indians [...] issued a Proclama- tion commanding those Straglers immediately to remove from those Lands [...] You will easily distinguish, that the People I refer to are really what you and I understand by Crackers, and as the Cession of these Lands from the Cherokees is well known to the Northward"
+  },
+  {
+   "parties": [
+    "enslaved Georgians",
+    "British forces"
+   ],
+   "from": 1776,
+   "to": 1776,
+   "nature": "flight",
+   "text": "In March 1776 between two and three hundred enslaved people came to the British ships at Cockspur, saying they had come for the King, and sailed away with them. Loyalist owners later asked that such people be handed back.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "because in March 1776 when Your Memoriahst Sir James Wright and some other of Your Memoriahsts, had taken refuge on board his Majesty's Ship Scarbro' at Cockspur in Georgia there came there at different times betwixt two and three hundred Negroes who sayd \"they were come for the King\" and that when the King's Ship Transports and several Merchant Ships which were then there sail'd from thence all the said Negroes dispersed themselves on board the Transports and Merchant Shij)s and were carryd away in the same and totally lost to their Owners. Wlierefore Your Memorialists (being very great Sufferers as Your Lordship well knows) Humbly pray that directions may be sent to the Officers commanding His Majesty's Troops and Navy in the Province of Georgia that all such Negroes as belong to any of them or to other known Friends to Gov- ernment, which may go over to the Army or on Board any of the Ships ; may be taken care of for the use and benefit of the several Owners, and that they may on request be delivered back to their Lawful Attorneys"
+  },
+  {
+   "parties": [
+    "enslaved Georgians",
+    "British civil government"
+   ],
+   "from": 1779,
+   "to": 1782,
+   "nature": "forced_labour",
+   "text": "In December 1780 Wright had enslaved men fortifying Savannah: a quarter of all male slaves, by his account, for nearly three months. A new law also let him arm Black men, but only once an alarm was fired.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "I think the Redoubts will be finished &, Each Parapet about half done, or say the whole 4 foot high by Christmas & I expect the works will be entirely finish'd in all January. This my Lord is a most inconvenient thing & a heavy Tax on the People, being one fourth part of all their Male Slaves for near or quite 3 Months, & when the work is complete I shall send y Lordship a Plan of the whole. The present state of our strength will appear to Y^ Lord- ship from my former Letters & fi'oni the Inclosed Address of the Members of His Majesty's Council. The late Law also enables me to call out & arm Negroes in defence of the Province & to exercise further power over the Militia, but this only in time of AJaniis arfiiaUi/ fired"
+  }
+ ],
+ "mother_country": [
+  {
+   "from": 1732,
+   "to": 1752,
+   "text": "The charter let the Trustees make laws for Georgia for twenty-one years. Each law needed the approval of the king in council.",
+   "recalled_part": "The Trustees sat in London and were unpaid. Settlers had no assembly that could make laws.",
+   "source_ids": [
+    "crg1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Trustees for Establishing the Colony of Georgia are Authorized and Empowered for and during the Term of Twenty one Years to Form and Prepare Laws Statutes and Ordinances fit and necessary for and concerning the Government of the said Colony [...] Which Laws Statutes & Ordinances being approved by His Majesty His Heirs and Successors in His or their Privy Council are to be from thenceforth in full force and Virtue within the said Colony of Georgia"
+  },
+  {
+   "from": 1732,
+   "to": 1752,
+   "text": "Parliament voted £26,000 in 1735 for settling and securing the colony.",
+   "source_ids": [
+    "martyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Parliament having in the Year 1735 Granted Twenty six Thousand Pounds for the further Settling and Securing the Col- ony of Georgia",
+   "recalled_part": "Regular public money for a mainland colony was unusual. The Trustees also raised private gifts."
+  },
+  {
+   "from": 1752,
+   "to": 1776,
+   "text": "Once the Trustees gave up their charter Georgia became a royal province. An appointed governor and council and an elected Commons House made its laws.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Since the Surrender of the Charter by the Trustees the Constitution of this Government is established by and de- pends upon his Majesty's Commission and Instructions to his Governor, by which, he with the concurrence of the Council and the House of Assend)ly (to consist of a certain number to be elected by the Freeholders"
+  },
+  {
+   "from": 1754,
+   "to": 1776,
+   "text": "The king appointed the governor at £1,000 a year and the chief justice at £500, each with fees on top.",
+   "recalled_part": "Parliament paid these salaries by an annual grant, so the assembly had less hold over officials than in most colonies.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Civil Establishments are the Governor appointed by His Majesty — Salary One thousand pounds Sterling f annum — Perquisites on an average for three Years Three hundred and nineteen pounds [...] Anthony Stokes Chief Justice, Salary Five hundred pounds Sterl\" '^ ann: — Perquisites or Fees of Office Five hundred and twenty pounds Sterling"
+  },
+  {
+   "from": 1765,
+   "to": 1766,
+   "text": "A committee of the assembly told its London agent it was \"very sensibly concerned\" that the Stamp Act had passed. It asked for repeal by humble petition and feared some colonies would go too far in denying Parliament's authority.",
+   "source_ids": [
+    "ghs6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "We are very sensibly concerned that the Bill has passed and most earnestly desire and recom- mend to you to watch every opportunity either jointly with the other Agents or seperately by yourself of Removing the grievance by petitioning for a repeal of the Act as we fear it may prove of fatal Consequence to some of the Colonys should, they go too great lengths in denying the Authority of parliament for we believe more may be gained by humbly and dutifuly remonstrating than by any other Method",
+   "recalled_part": "That the writers were an assembly committee is from the context of the letter."
+  },
+  {
+   "from": 1773,
+   "to": 1773,
+   "text": "Britain was the main trading partner. It supplied cloth, ironware, hats, shoes, tea and paper, worth about £76,322 a year, and took deerskins, rice, indigo and naval stores.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Trade of this Province is principally with Great LETTERS FROM SIR .TAMES WRIGHT. 105 Britain I'lom whence we are sn])p]ye(l with Linnens and \"Woolens of all Sorts, Ironware of all sorts Hats, Shoes, Stockings and all sorts of Ap])arel. Tea, Paper, Paints and a great variety of other articles ; and altho' the Negroes are brought here immediately from Aii'ica, yet the Returns in payment for them are made to Great Britain, so that that may also be deemed as a part of our Trade with Great Britain, to which place we export Deer skms, Rice Indico Naval Stores and Sundry other Articles. The annual amount of our Imports from Great Britain is computed at £76.322 on an average for three years past"
+  },
+  {
+   "from": 1775,
+   "to": 1776,
+   "text": "On 16 September 1775 Wright wrote that the provincial congress had taken over the militia and all executive power, and that the king's governor was hardly more than a name.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "these People having Signed the Association will now be considered by the Provincial Congress and the other Bodys as under their Authority and Direction and not the Kings or mine, in short my Lord the whole Executive Powder is Assumed by them, and the King's Governor remains Uttle Else than Nominally so"
+  },
+  {
+   "from": 1779,
+   "to": 1782,
+   "text": "In February 1782 Wright complained that the generals had always been against Georgia, perhaps because the king had restored civil government there, \"which the Military Cannot bear\".",
+   "recalled_part": "Georgia was the only rebel colony where Britain restored full civil government. Wright had returned to Savannah in July 1779.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "always Set their faces against this Province, as I have frequently Wrote you, and I Can't tell why, unless it is because the King has thought Proper to Re-establish his Civil Government here — which the Military Cannot bear"
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "rice",
+   "from_place": "georgia",
+   "to_place": "england",
+   "from": 1770,
+   "to": 1770,
+   "value": 48846,
+   "unit": "hundredweight",
+   "text": "Rice received in England, year ending 24 December (series Z 493-499). Rice sent to Scotland or the West Indies is left out.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "2,835 110,020 69,387 72,469 64,078 59,417 48,846 71,484 41,398"
+  },
+  {
+   "commodity": "rice",
+   "from_place": "georgia",
+   "to_place": "england",
+   "from": 1775,
+   "to": 1775,
+   "value": 110020,
+   "unit": "hundredweight",
+   "text": "Rice received in England, year ending 24 December: the highest year in the series.",
+   "recalled_part": "Merchants were hurrying cargoes out before the American export ban took effect.",
+   "source_ids": [
+    "hs_z"
+   ],
+   "verification": "read_in_source",
+   "evidence": "2,835 110,020 69,387 72,469 64,078 59,417 48,846 71,484 41,398"
+  },
+  {
+   "commodity": "deerskins",
+   "from_place": "georgia",
+   "to_place": "england",
+   "from": 1770,
+   "to": 1770,
+   "value": 284840,
+   "unit": "lb",
+   "text": "All exports from Savannah that year. Wright names Great Britain as the market for skins, so the whole is placed there. The skins came from Creek and other Native hunters.",
+   "source_ids": [
+    "gray1",
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Georgia exports increased from 49,995 pounds of deerskins in 1755 to 284,840 pounds in 1770 [...] to which place we export Deer skms, Rice Indico Naval Stores"
+  },
+  {
+   "commodity": "raw silk",
+   "from_place": "georgia",
+   "to_place": "england",
+   "from": 1766,
+   "to": 1766,
+   "value": 1084,
+   "unit": "lb",
+   "text": "Fiscal year 1766-67, the peak. The table is headed exports from Savannah and names no destination.",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1755-56 438 1761-62 332 1767-68 671 1756-57 268 1762-63 380 1768-69 541 1757-58 358 1763-64 953 1769-70 332 1758-59 358 1764-65 898 1770-71 290 1759-60 734 1765-66 711 1771-72 438 1760-61 558 1766-67 1,084 1772-73 485",
+   "recalled_part": "Placed in England because the bounty was paid only on silk landed in Britain."
+  },
+  {
+   "commodity": "shingles",
+   "from_place": "georgia",
+   "to_place": "british_west_indies",
+   "from": 1772,
+   "to": 1772,
+   "value": 3525930,
+   "unit": "shingles",
+   "text": "All shingles exported from Savannah. Wright lists the West Indies as the market for lumber and shingles; a few may have gone elsewhere.",
+   "source_ids": [
+    "gray1",
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "By 1772 exports amounted to 3,525,930 shingles, 988,791 staves, and 2,163,582 feet of timber [...] To the West Indies w^e send Rice, Corn, Pease, Lund^er, Shingles, Cattle, Horses and Live Stock also Barrelled Beef and Pork"
+  },
+  {
+   "commodity": "manufactured goods",
+   "from_place": "england",
+   "to_place": "georgia",
+   "from": 1770,
+   "to": 1772,
+   "value": 76322,
+   "unit": "pounds sterling per year",
+   "text": "Three-year average for imports from Great Britain, reported by Wright in 1773. Enslaved people are not included.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The annual amount of our Imports from Great Britain is computed at £76.322 on an average for three years past"
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "south_carolina",
+   "to_place": "georgia",
+   "from": 1752,
+   "to": 1753,
+   "value": 1000,
+   "unit": "people, two years together",
+   "text": "\"Near one thousand\" people brought in from South Carolina once slavery was legal.",
+   "derived": true,
+   "formula": "near one thousand, written in words",
+   "source_ids": [
+    "gray1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1752 and 1753 “the Spirit of Emigration out of South Carolina into Georgia became so universal... near one thousand Negroes was brought in Georgia, where in 1751 were scarce above three dozen"
+  },
+  {
+   "commodity": "enslaved Africans",
+   "from_place": "senegambia",
+   "to_place": "georgia",
+   "from": 1766,
+   "to": 1766,
+   "value": 120,
+   "unit": "people",
+   "text": "The Woodmansion, from the River Gambia, advertised at Savannah in October 1766 as \"about One Hundred and Twenty\". One voyage, not a yearly total.",
+   "derived": true,
+   "formula": "written in words",
+   "source_ids": [
+    "donnan4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A Cargo consisting of about One Hundred and Twenty Young and Healthy New Negroes, Just arrived, in the Ship fVoodmansion, Capt. Benjamin Mason, in a short Passage of seven Weeks, from the River Gambia"
+  },
+  {
+   "commodity": "enslaved Africans",
+   "from_place": "senegambia",
+   "to_place": "georgia",
+   "from": 1775,
+   "to": 1775,
+   "value": 204,
+   "unit": "people",
+   "text": "One ship from Senegal. In September 1775 the patriot committee refused it entry, then on the 26th let the people land. Several had died while it waited.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a Ship arrived here fi'om Senegal, with a Cargoe of 204 Slaves [...] a Permit was sent down by the General Committee, to their Officer to let the NegToes be brought up, and on the 28th they were landed. Several had Dyed in the mean time",
+   "recalled_part": "The refusal enforced the Continental Association's ban on the slave trade."
+  },
+  {
+   "commodity": "settlers sent by the Trustees",
+   "from_place": "england",
+   "to_place": "georgia",
+   "from": 1732,
+   "to": 1740,
+   "value": 915,
+   "unit": "people",
+   "text": "British settlers sent on charity to June 1740; those who paid their own way are left out.",
+   "source_ids": [
+    "martyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1521 whereof 915 and 606 and in 687"
+  },
+  {
+   "commodity": "settlers sent by the Trustees",
+   "from_place": "europe",
+   "to_place": "georgia",
+   "from": 1732,
+   "to": 1740,
+   "value": 606,
+   "unit": "people",
+   "text": "\"Foreign Protestants\" sent on charity, chiefly German-speaking, among them the Salzburgers.",
+   "recalled_part": "The description of who they were is general knowledge.",
+   "source_ids": [
+    "martyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1521 whereof 915 and 606 and in 687"
+  }
+ ],
+ "events": [
+  {
+   "year": 1732,
+   "title": "Charter for the Trustees",
+   "text": "George II granted the land between the Savannah and Altamaha to Trustees who meant to resettle poor and persecuted Protestants, shield South Carolina from Spain and produce silk and wine.",
+   "source_ids": [],
+   "verification": "recalled"
+  },
+  {
+   "year": 1733,
+   "title": "Savannah founded",
+   "text": "The first 114 settlers embarked on the Anne in November 1732. Oglethorpe set the town on high, sandy ground forty feet above the river.",
+   "recalled_part": "They reached the site in February 1733. It adjoined the Yamacraw town, whose leader Tomochichi agreed to the settlement.",
+   "source_ids": [
+    "martyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the One Hundred and Fourteen Persons, and with them the Reverend Mr. Herbert a Clergyman of the Church of England, and a Man from Fiedmont (engaged by the Trustees to instruct the People in the Art of Winding Silk) Embarkt on board the Ship Anne [...] I chose the Situation \" foi' ^he Town upon an high Ground, forty Feet per- \" pendicular above High Water Mark ; the Soil dry and sandy"
+  },
+  {
+   "year": 1735,
+   "title": "Slavery, rum and open trade banned",
+   "text": "On 3 April 1735 the king in council considered three Trustee laws: no Black slaves, no rum or brandy, and rules for keeping peace with Indians. The slave ban was titled an act to make the colony \"more Defencible\".",
+   "source_ids": [
+    "crg1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "At the Court at St. James's the 3* day of April 1735 [...] An Act for rendering the Colony of Georgia more Defencible by Prohibiting the Importation and use of Black Slaves or Negroes into the same [...] An Act to prevent the Importation and use of Rum and Brandys in the Province of Georgia [...] An Act for maintaining the Peace with the Indians in the Province of Georgia",
+   "recalled_part": "All three were approved. The Indian act required traders to hold a licence."
+  },
+  {
+   "year": 1736,
+   "title": "Darien and Frederica",
+   "text": "Highland Scots settled on the Altamaha and called their town Darien. Oglethorpe arrived in February, settled St. Simons Island and laid out Frederica.",
+   "recalled_part": "The source uses the old calendar; the year is 1736 by modern reckoning. Spain also claimed this coast.",
+   "source_ids": [
+    "ghs2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Highlanders arrived in Georgia, (and with them several of the same country as ser- vants to private grantees) they were settled on the Alatamaha river, about sixteen miles distant by water from the island of St. Simons (which is at the mouth of the river), they soon raised convenient huts till their houses could be built; and the town at their own desire was called Darien [...] On the 6th February, 1735, the embarkation under the conduct of Mr. Oglethorpe arrived in Georgia, they were settled upon St. Simon's Island, the town called Frederica was soon laid out"
+  },
+  {
+   "year": 1739,
+   "title": "Council at Coweta",
+   "text": "In full convention with Oglethorpe the Creek deputies declared \"without one negative\" that they kept their old friendship with the king of Great Britain and the agreement of 1733.",
+   "recalled_part": "Oglethorpe had travelled to Coweta, in the Lower Creek country, two months before Britain declared war on Spain.",
+   "source_ids": [
+    "mccall1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The said estates being \"solemnly held in full convention, by general James Oglethorpe, on be- half of the trustees of the one part, and the kings, chiefs and warriors aforesaid, on the other part, according to the forms, religion and customs, transmitted down by their ancestors. The whole estates declared by general consent, without one negative, that they adhered to their ancient love to the king of Great-Britain, and to their a- greement made in the year 1733"
+  },
+  {
+   "year": 1740,
+   "title": "Failed attack on St. Augustine",
+   "text": "Oglethorpe led Georgia, Carolina and Native forces against the Spanish town and gave up after a siege of some weeks. A Spanish sortie destroyed the force holding Fort Mose.",
+   "source_ids": [],
+   "verification": "recalled"
+  },
+  {
+   "year": 1742,
+   "title": "Spanish invasion of St. Simons",
+   "text": "A Spanish fleet landed troops on St. Simons in July. They withdrew after the fight later called Bloody Marsh, and Spain did not try again.",
+   "source_ids": [],
+   "verification": "recalled"
+  },
+  {
+   "year": 1750,
+   "title": "Trustees legalise slavery",
+   "text": "The Trustees repealed their ban with effect from 1 January 1750 (old calendar). Owners had to keep one white man fit to bear arms for every four enslaved men, or pay a £10 fine for each man over the limit.",
+   "recalled_part": "By the modern calendar the date is 1 January 1751. The change followed years of petitions and open evasion, and planters soon ignored the limits.",
+   "source_ids": [
+    "crg1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "after the first day of January in the Year of Our Lord One thousand seven hun- dred and fifty it shall and may be lawful to import or bring Black Slaves or Negroes into the Province of Georgia [...] have and keep more than four Male Negroes or Blacks to every such Male Servant as aforesaid contrary to the Intent and true Meaning of this Act shall forfeit the Sum of Ten pounds Sterling Money of Great Britain for every such Male Negroe or Black"
+  },
+  {
+   "year": 1752,
+   "title": "End of Trustee rule",
+   "text": "The Trustees surrendered their charter to the Crown.",
+   "recalled_part": "They did so a year before it ran out. The first royal governor, John Reynolds, arrived in 1754.",
+   "source_ids": [
+    "jones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "until the surrender of the charter of the province by the trustees in 1752"
+  },
+  {
+   "year": 1763,
+   "title": "Congress of Augusta",
+   "text": "Four southern governors and the royal Indian superintendent met Catawba, Cherokee, Choctaw, Chickasaw and Creek leaders. The treaty of 10 November moved Georgia's boundary up the Savannah and Little rivers and down the Ogeechee.",
+   "source_ids": [
+    "mccall1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "accordingly the head men of the Ca- tabaws, Cherokees, Choctaws, Chickesaws and Creeks, were invited to a general treaty, to hQ held at Augusta ; which was attended by governors James V/right of Georgia, Thomas Boone of South-Carolina, Arthur Dobbs of North-Caro- lina, lieutenant-governor Francis Fauquier of Virginia, and captain John Steuart superinten- dent of Indian affairs, in the southern department. This treaty was concluded on the 10th of No- vember 1763 ; and it Vt'as agreed that a farther acquisition of territory should be annexed to Georgia ; the boundary to be settled by a line extending up Savannah and Little rivers, to the fork of the latter ; thence to the head spring or source of the Ogechee river"
+  },
+  {
+   "year": 1773,
+   "title": "The \"New Purchase\"",
+   "text": "At Augusta on 3 June 1773 Wright gained a further 2,116,298 acres.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Additional Cession at the Congress held at Augusta the third of June 1773—2,116,298 Acres",
+   "recalled_part": "Creeks and Cherokees gave up this land north of Augusta, and its sale was meant to pay what they owed to traders."
+  },
+  {
+   "year": 1776,
+   "title": "Royal governor flees",
+   "text": "Wright and other officials took refuge on HMS Scarborough at Cockspur.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Wright and some other of Your Memoriahsts, had taken refuge on board his Majesty's Ship Scarbro' at Cockspur in Georgia",
+   "recalled_part": "Wright had been arrested in January and escaped in February."
+  },
+  {
+   "year": 1779,
+   "title": "Siege of Savannah",
+   "text": "In September 1779, with a French fleet off the coast, 400 to 500 enslaved labourers were ordered in to build Savannah's defences.",
+   "recalled_part": "British troops had taken Savannah in December 1778. The French and American assault of 9 October 1779 failed with heavy losses.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "on these Accounts of a French Fleet being on the Coast, the greatest Exertions were made by Capt. Moncrief Chief En- gineer and 400 to 500 Negroes were inmiediately ordered in by the Gov' and Council and set to work"
+  },
+  {
+   "year": 1782,
+   "title": "British leave Savannah",
+   "text": "The chief justice wrote that at the evacuation leading loyalists left and carried off the people they held as slaves, and that barely a tenth of the pre-war white population remained.",
+   "recalled_part": "The British left in July. The one-tenth figure is the guess of an angry loyalist.",
+   "source_ids": [
+    "stokes"
+   ],
+   "verification": "read_in_source",
+   "evidence": "on the evacuation they left the country, and carried od* their Negroes; and others of the Loy- alifls were cruelly murdered for their attachment to their Sovereign. I am perfuaded that not a tenth part of the white inhabitants, that were in Georgia at the breaking out of the Civil War, remain there at this time"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "It is shocking to human nature, that any race of mankind, and their posterity, should be sentenced to perpetual slavery",
+   "author": "Eighteen settlers of New Inverness (Darien)",
+   "work": "Petition to General Oglethorpe, 3 January 1739",
+   "year": 1739,
+   "context": "The settlers also gave practical reasons: Spanish offers of freedom, debt and constant guard duty. The petition had eighteen signers. Printed by McCall in 1811.",
+   "source_ids": [
+    "mccall1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "It is shocking to human nature, that any race of mankind, and their posterity, should be sentenced to perpetual slavery"
+  },
+  {
+   "text": "doth by ancient right belong to the Creek nation, who have maintained possession of the said right against all opposers, by war, and can show the heaps of bones of their enemies, slain by them in defence of the said lands",
+   "author": "Deputies of the Creek towns",
+   "work": "Agreement at Coweta with James Oglethorpe, August 1739",
+   "year": 1739,
+   "context": "Creek words as set down in English by the other side. The claim runs from the Savannah to the St. Johns and Apalachee Bay and inland to the mountains. Line-break hyphens removed.",
+   "source_ids": [
+    "mccall1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "doth by ancient right belong to the Creek nation, who have main- tained possession of the said right against all op- posers, by w^ar, and can show the heaps of bones of their enemies, slain by them in defence of the said lands"
+  },
+  {
+   "text": "That the feathers of the eagle were soft, and signified love; the buffalo's skin warm, and signified protection; therefore he hoped that we would love and protect their little families.",
+   "author": "Tomochichi of Yamacraw, as reported in an English account",
+   "work": "A Curious Account of the Indians, by an Honorable Person",
+   "year": 1733,
+   "context": "Tomochichi gave a buffalo skin painted with an eagle. Reported speech in translation, so the shape of the argument is his but the wording is not.",
+   "source_ids": [
+    "ghs2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "That the feathers of the eagle were soft, and signified love ; the buf- falo's skin warm, and signified protection ; therefore he hoped that we would love and protect their little families"
+  },
+  {
+   "text": "Whereas Experience hath Shewn that the manner of Settling Colonys and Plantations with Black Slaves or Negroes hath Obstructed the Increase of English and Christian Inhabitants therein who alone can in Case of a War be relyed on for the Defence and Security of the same",
+   "author": "The Trustees of Georgia",
+   "work": "Act for rendering the Colony of Georgia more Defencible, 1735",
+   "year": 1735,
+   "context": "The ban's stated reason was military. The scan drops the marginal word \"Preamble\" into the text; it is removed here, with the line-break hyphen.",
+   "source_ids": [
+    "crg1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whereas Experience hath Shewn that the manner of Settling Colonys and Plantations with Black Slaves or Negroes hath Ob- Preamble, structed the Increase of English and Christian Inhabitants therein who alone can in Case of a War be relyed on for the Defence and Security of the same"
+  },
+  {
+   "text": "The valuable virtue of humility is secured to us by your care to prevent our procuring, or so much as seeing, any negroes (the only human creatures proper to improve our soil), lest our simplicity might mistake the poor Africans for greater slaves than ourselves.",
+   "author": "Patrick Tailfer and others",
+   "work": "A True and Historical Narrative of the Colony of Georgia",
+   "year": 1741,
+   "context": "A sarcastic dedication to Oglethorpe by settlers who had left for Charleston. It shows how the campaign for slavery spoke the language of liberty.",
+   "source_ids": [
+    "tailfer"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The valuable virtue of humility is secured to us by your care to prevent our procuring, or so much as seeing, any negroes (the only human creatures pro- per to improve our soil), lest our simplicity might mistake the poor Africans for greater slaves than ourselves"
+  },
+  {
+   "text": "they were come for the King",
+   "author": "Enslaved people who reached the British ships, quoted by loyalist owners",
+   "work": "Memorial of Sir James Wright and others to Lord George Germain",
+   "year": 1776,
+   "context": "People who came to the ships at Cockspur in March 1776. Their owners wrote the phrase down later while asking for the return of others who might do the same.",
+   "source_ids": [
+    "ghs3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "sayd \"they were come for the King\""
+  }
+ ],
+ "sources": [
+  {
+   "id": "hs_z",
+   "citation": "U.S. Bureau of the Census, Historical Statistics of the United States, Colonial Times to 1970, chapter Z (Colonial and Pre-Federal Statistics)",
+   "type": "dataset",
+   "ref": "local:hist_stats_chapter_Z"
+  },
+  {
+   "id": "ghs1",
+   "citation": "Collections of the Georgia Historical Society, vol. 1 (Savannah, 1840); includes Francis Moore, A Voyage to Georgia, begun in the year 1735",
+   "type": "primary",
+   "ref": "ia:collectionsofgeo01geor",
+   "url": "https://archive.org/details/collectionsofgeo01geor"
+  },
+  {
+   "id": "ghs2",
+   "citation": "Collections of the Georgia Historical Society, vol. 2 (Savannah, 1842); includes A State of the Province of Georgia (1740) and A Brief Account of the Causes that have Retarded the Progress of the Colony",
+   "type": "primary",
+   "ref": "ia:collectionsofgeo02geor",
+   "url": "https://archive.org/details/collectionsofgeo02geor"
+  },
+  {
+   "id": "ghs3",
+   "citation": "Collections of the Georgia Historical Society, vol. 3 (Savannah, 1873): letters of James Oglethorpe, 1735-1744, and of Governor James Wright, 1774-1782, with his report of 20 December 1773",
+   "type": "primary",
+   "ref": "ia:collectionsofgeo00geor",
+   "url": "https://archive.org/details/collectionsofgeo00geor"
+  },
+  {
+   "id": "ghs6",
+   "citation": "Collections of the Georgia Historical Society, vol. 6 (Savannah, 1904): The Letters of Hon. James Habersham, 1756-1775",
+   "type": "primary",
+   "ref": "ia:collectionsofgeo06habe",
+   "url": "https://archive.org/details/collectionsofgeo06habe"
+  },
+  {
+   "id": "crg1",
+   "citation": "A. D. Candler, ed., The Colonial Records of the State of Georgia, vol. 1 (Atlanta, 1904): charter, by-laws, laws and journal of the Trustees",
+   "type": "primary",
+   "ref": "ia:colonialrecords09assegoog",
+   "url": "https://archive.org/details/colonialrecords09assegoog"
+  },
+  {
+   "id": "crg14",
+   "citation": "A. D. Candler, ed., The Colonial Records of the State of Georgia, vol. 14 (Atlanta, 1907): Journal of the Commons House of Assembly, 1763-1768",
+   "type": "primary",
+   "ref": "ia:colonialrecords00unkngoog",
+   "url": "https://archive.org/details/colonialrecords00unkngoog"
+  },
+  {
+   "id": "martyn",
+   "citation": "[Benjamin Martyn], An Account, Shewing the Progress of the Colony of Georgia in America, from its First Establishment (London, 1741; reprinted 1835)",
+   "type": "primary",
+   "ref": "ia:accountshewingpr00mart",
+   "url": "https://archive.org/details/accountshewingpr00mart"
+  },
+  {
+   "id": "tailfer",
+   "citation": "Patrick Tailfer, Hugh Anderson and David Douglas, A True and Historical Narrative of the Colony of Georgia in America (Charleston, 1741; reprinted 1897)",
+   "type": "primary",
+   "ref": "ia:truehistoricalna00tail",
+   "url": "https://archive.org/details/truehistoricalna00tail"
+  },
+  {
+   "id": "mccall1",
+   "citation": "Hugh McCall, The History of Georgia, vol. 1 (Savannah, 1811); prints the 1733 and 1739 Creek agreements and the 1739 Darien petition",
+   "type": "secondary",
+   "ref": "ia:historyofgeorgia01mcca",
+   "url": "https://archive.org/details/historyofgeorgia01mcca"
+  },
+  {
+   "id": "bartram",
+   "citation": "William Bartram, Travels through North and South Carolina, Georgia, East and West Florida (1794 printing)",
+   "type": "primary",
+   "ref": "ia:travelsthroughno00bart",
+   "url": "https://archive.org/details/travelsthroughno00bart"
+  },
+  {
+   "id": "stokes",
+   "citation": "Anthony Stokes, A View of the Constitution of the British Colonies, in North-America and the West Indies (London, 1783); Stokes was chief justice of Georgia",
+   "type": "primary",
+   "ref": "ia:viewofconstituti00stok",
+   "url": "https://archive.org/details/viewofconstituti00stok"
+  },
+  {
+   "id": "gray1",
+   "citation": "Lewis C. Gray, History of Agriculture in the Southern United States to 1860, vol. 1 (Washington, 1933)",
+   "type": "secondary",
+   "ref": "ia:historyagricult1gray",
+   "url": "https://archive.org/details/historyagricult1gray"
+  },
+  {
+   "id": "stevens2",
+   "citation": "William Bacon Stevens, A History of Georgia, vol. 2",
+   "type": "secondary",
+   "ref": "ia:ahistorygeorgia04stevgoog",
+   "url": "https://archive.org/details/ahistorygeorgia04stevgoog"
+  },
+  {
+   "id": "stevens1",
+   "citation": "William Bacon Stevens, A History of Georgia, vol. 1 (New York, 1847)",
+   "type": "secondary",
+   "ref": "ia:ahistorygeorgia03stevgoog",
+   "url": "https://archive.org/details/ahistorygeorgia03stevgoog"
+  },
+  {
+   "id": "jones",
+   "citation": "Charles C. Jones, Jr., The History of Georgia (Boston, 1883)",
+   "type": "secondary",
+   "ref": "ia:charlescjonesjr00georgoog",
+   "url": "https://archive.org/details/charlescjonesjr00georgoog"
+  },
+  {
+   "id": "donnan4",
+   "citation": "Elizabeth Donnan, ed., Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies",
+   "type": "primary",
+   "ref": "ia:documentsillustr00donn_2",
+   "url": "https://archive.org/details/documentsillustr00donn_2"
+  },
+  {
+   "id": "nge_slavery",
+   "citation": "New Georgia Encyclopedia, \"Slavery in Colonial Georgia\" (seen as a search result only)",
+   "type": "secondary",
+   "url": "https://www.georgiaencyclopedia.org/articles/history-archaeology/slavery-in-colonial-georgia"
+  },
+  {
+   "id": "hs_z2",
+   "citation": "U.S. Bureau of the Census, Historical Statistics of the United States, Colonial Times to 1970, series Z 1-19 (a second scan of the same volume)",
+   "type": "dataset",
+   "ref": "ia:historicalstatis00unit_0",
+   "url": "https://archive.org/details/historicalstatis00unit_0"
+  }
+ ],
+ "disputes": [
+  "When Creek land was ceded for debt. McCall (1811) joins the sale of land to pay traders to the 1763 treaty. Bartram, who was at Augusta in 1773, and Wright's list of cessions put the debt cession in 1773, which is followed here.",
+  "Black population about 1750. Historical Statistics gives 1,000 for 1750. An eighteenth-century account quoted by Gray says there were \"scarce above three dozen\" in 1751 and that nearly a thousand arrived in 1752-53. The New Georgia Encyclopedia says fewer than 500 in 1750. Slavery was still illegal, so holdings were hidden and no count is safe.",
+  "Population on the eve of the Revolution. Wright reported 18,000 whites and 15,000 Blacks in December 1773; Stevens, citing the governor's returns, prints 17,000 and 15,000 for 1774; the New Georgia Encyclopedia gives about 18,000 enslaved people in 1775. Historical Statistics has 23,375 in all for 1770 and 56,071 for 1780; the second is hard to square with wartime flight.",
+  "Why slavery was banned. The 1735 act speaks only of defence and the growth of a white population. Later writers often credited the Trustees with moral opposition. The Darien petition of 1739 does make a moral case, but historians disagree on how far Oglethorpe prompted it.",
+  "What the Creeks granted. The Trustees' account calls the 1733 agreement a voluntary cession to the king. The Creek declaration of 1739 describes a limited grant, as high as the tide flows, with lands and islands kept back. Mary Bosomworth's long claim rested on that difference.",
+  "Deerskin totals. Savannah customs figures understate the trade from Georgia, since in the early decades Augusta sent its skins by boat to Charleston."
+ ],
+ "gaps": [
+  "English exports to Georgia, year by year. The scan of Historical Statistics Z 226 lost the column. The printed table, or Customs 3 in the National Archives, would settle it.",
+  "Annual slave imports into Savannah, 1755-1775. Donnan prints them (vol. 4, items 406, 407 and 409), but the scan of those tables is unreadable. SlaveVoyages merges the Carolinas with Georgia. The printed volume or the Savannah naval office lists (C.O. 5:709 and later) would give the numbers and African origins.",
+  "The 1755, 1765 and 1770 slave codes in full, and the terms offered to free Black immigrants in the 1760s, are in Colonial Records of Georgia, vols. 18 and 19, which were not found as readable text.",
+  "How many people left at the 1782 evacuation, free and enslaved. Stokes gives only impressions. The Georgia Archives holds a memorandum of August 1782 by John Simpson on the evacuation, seen only as a catalogue entry.",
+  "Deaths among the first settlers. The Trustees counted people sent, not survivors. The Egmont list of early settlers would allow a mortality rate.",
+  "Creek and Yuchi accounts reach us only through English interpreters. No Native-language record was found. Muscogee (Creek) and Yuchi historians and oral tradition should be consulted."
+ ]
+}
