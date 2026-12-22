@@ -1,0 +1,1837 @@
+{
+ "id": "leeward_islands",
+ "name": "Leeward Islands (St Kitts, Nevis, Antigua, Montserrat)",
+ "kind": "colony",
+ "summary": "Four small islands show what sugar did to people. The English landed on St Kitts in 1624, were fed by the Kalinago, and with the French massacred them. The two nations then shared and fought over the island until 1713. In 1678 the four English colonies were still mostly white, and a third of the whites were Irish; on Montserrat seven in ten were. By 1774 about 81,000 enslaved people lived there under fewer than 7,000 whites, twelve to one. Ships had to land far more than that: about 319,000 Africans in all, because deaths outran births and some were sold on. Rich owners bought out small farmers and moved to England. Enslaved people fled to the hills, killed a harsh master and fed the towns from their gardens. On Antigua in 1736 officials said they had uncovered a plan to seize the island under a man named Court, and burned dozens alive. Olaudah Equiano bought his freedom on Montserrat. By 1798 lawmakers admitted that the population could not sustain itself.",
+ "observations": [
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1672,
+   "value": 3184,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Official count of the English islands. The scan breaks the sentence with a footnote; the word \"negros\" follows it. The 1789 Privy Council report gives the parts: St Kitts 352, Nevis 1,739, Montserrat 523, Antigua 570.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "96,988 acres, 3583 men able to bear arms, 3679 anned men, 230 horse, and 3184"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1678,
+   "value": 10408,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together (English quarters only on St Kitts)",
+   "note": "Governor Stapleton's census. Counts men, women and children. The evidence shows the Nevis line; the other three are quoted in the island rows below.",
+   "derived": true,
+   "formula": "1,897 St Kitts + 3,521 Nevis + 2,682 Montserrat + 2,308 Antigua",
+   "source_ids": [
+    "csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total number of whites, men, women, and children, 3,521, of which 800 are Irish and 51 Scotch, and 3,849 negroes"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1678,
+   "value": 8449,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together (English quarters only on St Kitts)",
+   "note": "Governor Stapleton's census. The source says \"negroes\" and does not separate any who were free.",
+   "derived": true,
+   "formula": "1,436 St Kitts + 3,849 Nevis + 992 Montserrat + 2,172 Antigua",
+   "source_ids": [
+    "csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total number of whites, men, women, and children, 3,521, of which 800 are Irish and 51 Scotch, and 3,849 negroes"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1720,
+   "value": 9483,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Governor Hamilton's return. Columns run: free white men, women, boys, girls, total; white servants by the same four; militia; slaves.",
+   "derived": true,
+   "formula": "free whites 2,954 + 2,540 + 1,275 + 1,593 = 8,362; white servants 698 + 260 + 68 + 95 = 1,121",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 739 819 744 652 2954 471 140 45 42 1109 19186 St. Christopher 645 694 626 575 2540 163 54 28 15 755 7321 Nevis 331 426 206 312 1275 33 18 13 4 378 5689 Montserrat 486 492 295 320 1593 64 10 9 12 444 3772"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1720,
+   "value": 35968,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Governor Hamilton's return, last column.",
+   "derived": true,
+   "formula": "19,186 Antigua + 7,321 St Kitts + 5,689 Nevis + 3,772 Montserrat",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 739 819 744 652 2954 471 140 45 42 1109 19186 St. Christopher 645 694 626 575 2540 163 54 28 15 755 7321 Nevis 331 426 206 312 1275 33 18 13 4 378 5689 Montserrat 486 492 295 320 1593 64 10 9 12 444 3772"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1724,
+   "value": 11300,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Governor Hart's rounded figures. Columns run: whites, enslaved, militia.",
+   "derived": true,
+   "formula": "5,200 + 4,000 + 1,100 + 1,000",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 5200 19800 1400 St. Christopher 4000 11500 1200 Nevis 1100 6000 300 Montserrat 1000 4400 350"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1724,
+   "value": 41700,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Governor Hart's rounded figures.",
+   "derived": true,
+   "formula": "19,800 + 11,500 + 6,000 + 4,400",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 5200 19800 1400 St. Christopher 4000 11500 1200 Nevis 1100 6000 300 Montserrat 1000 4400 350"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1729,
+   "value": 10626,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Columns run: white men, women, children, then enslaved. The scan garbles several figures (it reads 3,281 as \"35281\"). The columns add up to their printed totals if Nevis men are 373, not 473.",
+   "derived": true,
+   "formula": "3,281 men + 2,794 women + 4,551 children",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1,117 994 1,586 14,663 Nevis} —\" 473 390 533 53646 Antigua 15337 1,096 1,655 22,611 Montferrat 4.54 314 777 5,616 Fae Se —— -—— 35281 2,794 = 4,551 48,536"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1729,
+   "value": 48536,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Printed total of the official table.",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1,117 994 1,586 14,663 Nevis} —\" 473 390 533 53646 Antigua 15337 1,096 1,655 22,611 Montferrat 4.54 314 777 5,616 Fae Se —— -—— 35281 2,794 = 4,551 48,536"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1745,
+   "value": 7889,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Columns run: whites, enslaved, militia. The scan sets the St Kitts and Nevis lines side by side.",
+   "derived": true,
+   "formula": "3,538 Antigua + 2,377 St Kitts + 857 Nevis + 1,117 Montserrat",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 3538 27892 1417 St. Christopher Nevis 2377 857 19174 6511 845 309 Montserrat 1117 5945 411"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1745,
+   "value": 59522,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "derived": true,
+   "formula": "27,892 Antigua + 19,174 St Kitts + 6,511 Nevis + 5,945 Montserrat",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 3538 27892 1417 St. Christopher Nevis 2377 857 19174 6511 845 309 Montserrat 1117 5945 411"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1756,
+   "value": 8696,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Return of 1755-56. Columns run: white men, women, boys, girls, then enslaved. We corrected two scan digits so that the columns meet their printed totals (Montserrat men 480, Nevis girls 177). The governor blamed a fever in 1755 for the fall in whites.",
+   "derived": true,
+   "formula": "3,435 Antigua + 1,118 Nevis + 2,713 St Kitts + 1,430 Montserrat",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua = 15392 — 1,117 — 458 — 468 315428 Nevis — 394 — 369 — 178 —~ 117 8,380 S* Kita’s —- 922 — 15253 — 265 — 273 21,891 Montferrat —- 489 —~ 412 — 268 — 270 8,853 Virgin Hlands — 481 — 314 — 240— 228 6,121 - — 3669 — 35455 — 1,409 — 1416 — 76,673"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1756,
+   "value": 70552,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Return of 1755-56, leaving out the Virgin Islands (6,121).",
+   "derived": true,
+   "formula": "76,673 printed total - 6,121 Virgin Islands",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua = 15392 — 1,117 — 458 — 468 315428 Nevis — 394 — 369 — 178 —~ 117 8,380 S* Kita’s —- 922 — 15253 — 265 — 273 21,891 Montferrat —- 489 —~ 412 — 268 — 270 8,853 Virgin Hlands — 481 — 314 — 240— 228 6,121 - — 3669 — 35455 — 1,409 — 1416 — 76,673"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1774,
+   "value": 6790,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Governor Payne's return.",
+   "derived": true,
+   "formula": "2,590 Antigua + 1,300 Montserrat + 1,000 Nevis + 1,900 St Kitts",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua — 2,590 373808 Montferrat — 1,300 19,000 Nevis — 1,000 10,000 S' Chriftopher’s 1,g00 23,462"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1774,
+   "value": 81270,
+   "unit": "persons",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Governor Payne's return. The scan reads Antigua as \"373808\" and Montserrat as \"19,000\"; Bryan Edwards prints the same return as 37,808 and about ten thousand.",
+   "derived": true,
+   "formula": "37,808 Antigua + 10,000 Montserrat + 10,000 Nevis + 23,462 St Kitts",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua — 2,590 373808 Montferrat — 1,300 19,000 Nevis — 1,000 10,000 S' Chriftopher’s 1,g00 23,462"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1678,
+   "value": 1897,
+   "unit": "persons",
+   "scope": "St Kitts, English quarters",
+   "note": "Includes 187 Irish, 369 French and 11 Dutch.",
+   "derived": true,
+   "formula": "695 men + 539 women + 663 children",
+   "source_ids": [
+    "csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total number in the seven parishes or divisions—white men 695, women 539, children 663, negroes 1,436 men, women, and children, the Irish being 187, French 369, Dutch 11"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1678,
+   "value": 1436,
+   "unit": "persons",
+   "scope": "St Kitts, English quarters",
+   "source_ids": [
+    "csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total number in the seven parishes or divisions—white men 695, women 539, children 663, negroes 1,436 men, women, and children, the Irish being 187, French 369, Dutch 11"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1678,
+   "value": 3521,
+   "unit": "persons",
+   "scope": "Nevis",
+   "note": "Includes 800 Irish and 51 Scots.",
+   "source_ids": [
+    "csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total number of whites, men, women, and children, 3,521, of which 800 are Irish and 51 Scotch, and 3,849 negroes"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1678,
+   "value": 3849,
+   "unit": "persons",
+   "scope": "Nevis",
+   "source_ids": [
+    "csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total number of whites, men, women, and children, 3,521, of which 800 are Irish and 51 Scotch, and 3,849 negroes"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1678,
+   "value": 2682,
+   "unit": "persons",
+   "scope": "Montserrat",
+   "source_ids": [
+    "csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total number of whites, men, women, and children, 2,682, of which 1,869 are Irish and 52 Scotch, and 992 negroes"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1678,
+   "value": 992,
+   "unit": "persons",
+   "scope": "Montserrat",
+   "source_ids": [
+    "csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total number of whites, men, women, and children, 2,682, of which 1,869 are Irish and 52 Scotch, and 992 negroes"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1678,
+   "value": 2308,
+   "unit": "persons",
+   "scope": "Antigua",
+   "note": "Includes 610 Irish and 98 Scots.",
+   "source_ids": [
+    "csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total number of whites, men, women, and children, 2,308, including 610 Irish and 98 Scotch, and 2,172 negroes"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1678,
+   "value": 2172,
+   "unit": "persons",
+   "scope": "Antigua",
+   "source_ids": [
+    "csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total number of whites, men, women, and children, 2,308, including 610 Irish and 98 Scotch, and 2,172 negroes"
+  },
+  {
+   "metric": "irish_residents",
+   "group": "european",
+   "year": 1678,
+   "value": 1869,
+   "unit": "persons",
+   "scope": "Irish residents of Montserrat, a part of the 2,682 whites",
+   "note": "Seven whites in ten on the island.",
+   "source_ids": [
+    "csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total number of whites, men, women, and children, 2,682, of which 1,869 are Irish and 52 Scotch, and 992 negroes"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1706,
+   "value": 13000,
+   "unit": "persons",
+   "scope": "Antigua",
+   "note": "A round number used to set the yearly tax, so it leaves out anyone hidden from the assessors.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On 55,000 acres of Land att 3 13,000 negros att 12"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1724,
+   "value": 5200,
+   "unit": "persons",
+   "scope": "Antigua",
+   "note": "Rounded.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 5200 19800 1400 St. Christopher 4000 11500 1200 Nevis 1100 6000 300 Montserrat 1000 4400 350"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1724,
+   "value": 19800,
+   "unit": "persons",
+   "scope": "Antigua",
+   "note": "Rounded.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua 5200 19800 1400 St. Christopher 4000 11500 1200 Nevis 1100 6000 300 Montserrat 1000 4400 350"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1756,
+   "value": 3435,
+   "unit": "persons",
+   "scope": "Antigua",
+   "note": "Return of 1755-56.",
+   "derived": true,
+   "formula": "1,392 men + 1,117 women + 458 boys + 468 girls",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua = 15392 — 1,117 — 458 — 468 315428 Nevis — 394 — 369 — 178 —~ 117 8,380 S* Kita’s —- 922 — 15253 — 265 — 273 21,891 Montferrat —- 489 —~ 412 — 268 — 270 8,853 Virgin Hlands — 481 — 314 — 240— 228 6,121 - — 3669 — 35455 — 1,409 — 1416 — 76,673"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1756,
+   "value": 31428,
+   "unit": "persons",
+   "scope": "Antigua",
+   "note": "The scan reads \"315428\". The figure is confirmed by taking the other islands from the printed total.",
+   "derived": true,
+   "formula": "76,673 - 8,380 - 21,891 - 8,853 - 6,121",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua = 15392 — 1,117 — 458 — 468 315428 Nevis — 394 — 369 — 178 —~ 117 8,380 S* Kita’s —- 922 — 15253 — 265 — 273 21,891 Montferrat —- 489 —~ 412 — 268 — 270 8,853 Virgin Hlands — 481 — 314 — 240— 228 6,121 - — 3669 — 35455 — 1,409 — 1416 — 76,673"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1774,
+   "value": 2590,
+   "unit": "persons",
+   "scope": "Antigua",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In that year, the white inhabitants of all ages and fexes were 2,590, and the enflaved negroes 37,808"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1774,
+   "value": 37808,
+   "unit": "persons",
+   "scope": "Antigua",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In that year, the white inhabitants of all ages and fexes were 2,590, and the enflaved negroes 37,808"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1774,
+   "value": 1900,
+   "unit": "persons",
+   "scope": "St Kitts",
+   "note": "Governor Payne's return, quoted by the editors of Schaw's journal.",
+   "source_ids": [
+    "schaw"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There are at Saint Christopher 1900 white inhabitants, 417 free negroes and mulattoes, and 23462 slaves"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1774,
+   "value": 23462,
+   "unit": "persons",
+   "scope": "St Kitts",
+   "source_ids": [
+    "schaw"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There are at Saint Christopher 1900 white inhabitants, 417 free negroes and mulattoes, and 23462 slaves"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1774,
+   "value": 417,
+   "unit": "persons",
+   "scope": "St Kitts",
+   "note": "The source's words are \"free negroes and mulattoes\".",
+   "source_ids": [
+    "schaw"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There are at Saint Christopher 1900 white inhabitants, 417 free negroes and mulattoes, and 23462 slaves"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1774,
+   "value": 1000,
+   "unit": "persons",
+   "scope": "Nevis",
+   "note": "Rounded.",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua — 2,590 373808 Montferrat — 1,300 19,000 Nevis — 1,000 10,000 S' Chriftopher’s 1,g00 23,462"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1774,
+   "value": 10000,
+   "unit": "persons",
+   "scope": "Nevis",
+   "note": "Rounded.",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua — 2,590 373808 Montferrat — 1,300 19,000 Nevis — 1,000 10,000 S' Chriftopher’s 1,g00 23,462"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1774,
+   "value": 1300,
+   "unit": "persons",
+   "scope": "Montserrat",
+   "note": "Rounded.",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua — 2,590 373808 Montferrat — 1,300 19,000 Nevis — 1,000 10,000 S' Chriftopher’s 1,g00 23,462"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1774,
+   "value": 10000,
+   "unit": "persons",
+   "scope": "Montserrat",
+   "note": "Rounded. The scan of the 1789 report reads \"19,000\"; its other returns for the island (8,853 in 1756, 8,310 in 1788) fit 10,000.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "about ten thoufand ne- groes"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1788,
+   "value": 1912,
+   "unit": "persons",
+   "scope": "St Kitts",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "there were in 1788 23,255 In- habitants, of which 1,912 Whites, go8 Free coloured, 20,435 Negroes"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1788,
+   "value": 20435,
+   "unit": "persons",
+   "scope": "St Kitts",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "there were in 1788 23,255 In- habitants, of which 1,912 Whites, go8 Free coloured, 20,435 Negroes"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1788,
+   "value": 908,
+   "unit": "persons",
+   "scope": "St Kitts",
+   "note": "The source says \"Free coloured\". The scan reads \"go8\".",
+   "derived": true,
+   "formula": "23,255 - 1,912 - 20,435",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "there were in 1788 23,255 In- habitants, of which 1,912 Whites, go8 Free coloured, 20,435 Negroes"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1788,
+   "value": 1514,
+   "unit": "persons",
+   "scope": "Nevis",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In Nevis there were in 1778 2,050 — 9,100 in 1788 1,514. — 8,420"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1788,
+   "value": 8420,
+   "unit": "persons",
+   "scope": "Nevis",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In Nevis there were in 1778 2,050 — 9,100 in 1788 1,514. — 8,420"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1788,
+   "value": 8310,
+   "unit": "persons",
+   "scope": "Montserrat",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The whole Number of Slaves in this Ifland, by the Returns made this prefent Year 1788, is 8310"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1671,
+   "value": 3652,
+   "unit": "persons",
+   "scope": "French quarters of St Kitts",
+   "note": "By 1682 it was 2,977. The French held both ends of the island.",
+   "source_ids": [
+    "higham"
+   ],
+   "verification": "read_in_source",
+   "evidence": "their total popula- tion in 1 67 1 was 3652 whites and 4468 negroes; eleven years later it had fallen slightly, standing at 2977 whites and 4301 slaves"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1671,
+   "value": 4468,
+   "unit": "persons",
+   "scope": "French quarters of St Kitts",
+   "note": "By 1682 it was 4,301. More people were enslaved here than in all four English colonies together in 1672.",
+   "source_ids": [
+    "higham"
+   ],
+   "verification": "read_in_source",
+   "evidence": "their total popula- tion in 1 67 1 was 3652 whites and 4468 negroes; eleven years later it had fallen slightly, standing at 2977 whites and 4301 slaves"
+  },
+  {
+   "metric": "enslaved_in_one_household",
+   "group": "indigenous",
+   "year": 1629,
+   "value": 24,
+   "unit": "persons",
+   "scope": "Enslaved Kalinago on Sir Thomas Warner's own plantation, St Kitts",
+   "note": "Sworn memory of an old servant in December 1675, looking back \"about 46 years\". The source says \"Indians\"; Kalinago is our reading. This is one household, not a population.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Remembers that Sir Thomas called all his slaves before him on his plantation ; they were 24 and all Indians, & the said child called Warner (who was not baptised and not his son) was among them"
+  },
+  {
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1678,
+   "value": 1736,
+   "unit": "tons",
+   "scope": "Nevis, exports to England and the colonies, 29 September 1677 to 16 May 1678",
+   "source_ids": [
+    "higham"
+   ],
+   "verification": "read_in_source",
+   "evidence": "No. of ships ... 37 8 45 Sugar, tons 1505! 23oi 1736"
+  },
+  {
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1724,
+   "value": 12000,
+   "unit": "hogsheads",
+   "scope": "Antigua, yearly average over seven years",
+   "note": "Hogsheads were not a fixed weight.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The annual produce for export calculated on the mean for 7 years is 12,000 hhds. sugar, 4000 of rum, 850 hhds. molasses, 200,000 lbs. cotton, 200,000 lbs. ginger, no indigo"
+  },
+  {
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1787,
+   "value": 630338,
+   "unit": "hundredweight",
+   "scope": "St Kitts, Nevis, Antigua and Montserrat together",
+   "note": "Customs account, 5 January 1787 to 5 January 1788, all destinations. Not comparable with tons or hogsheads without conversion.",
+   "derived": true,
+   "formula": "235,528 St Kitts + 284,526 Antigua + 110,284 Montserrat and Nevis",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whither bound. SHIPPING. Sugar. Rum. To Great Britain — — Ireland — — — American States — — Britifh Colonies in America — Foreign Weft Indies — — Total from St, Chriftopher’s — No. 5? 3 21 19 104 Tonnage 11,992 35° 2-457 1,201 7,155 Men. 764 30 140 I IO 546 Cwt . qrs . lbs. 231,397 2 12 3,099 386 646 Gallons . 78,299 8,500 1 67,740 65,000 15,070 200 23>I55 1,590 235,528 2 12 334,609 1 A N- To Great Britain — — Ireland — — — American States — — Britilh Colonies in America — Foreign Welt Indies — — Total from Antigua — — 65 13,806 901 254,575 1 18 128,936 16 i>9°9 159 22,295 97,400 71 S,2«I 552 6,779 375, '5° 34 2,127 177 844 109,320 47 2,540 259 33 5> 74° -33 28,663 2,048 284,526 1 18 716,546 MONTSERRAT '0 Great Britain — — 23 5-371 341 108,325 — 21 4,4°6 American States — — 20 i>85° 138 1,895 322,710 Britilh Colonies in America — 7 379 40 64 21,300 Foreign Weft Indies — — 71 3,085 377 — 140,660 Africa — — — I 102 8 Total from Montferrat and Nevis 122 10,787 9°4 1 10,284 — 21 289,076"
+  },
+  {
+   "metric": "enslaved_people_landed_per_year",
+   "group": "african_enslaved",
+   "year": 1729,
+   "value": 1362,
+   "unit": "persons per year",
+   "scope": "Antigua, yearly average, 25 December 1720 to 25 December 1729",
+   "note": "12,278 people in nine years.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The number of slaves delivered into Antigua, from December 25, 1720, to December 25, 1729, was 12,278 or 1362 per annum"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "tobacco",
+   "from": 1624,
+   "to": 1680,
+   "rank": 2,
+   "labour": "Small planters, white indentured servants, and some enslaved Kalinago and Africans",
+   "destination": "London",
+   "text": "Tobacco came first. In 1637-1640 St Kitts sent London more than twice as much as Barbados did. Sugar pushed it out, more slowly on Antigua and Montserrat.",
+   "recalled_part": "The start date and the mix of workers are general knowledge.",
+   "source_ids": [
+    "higham"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The first staple crop of the Leeward Islands was tobacco, and in Antigua and Montserrat tobacco growing continued during the Restoration period, though it was being steadily ousted by sugar. The importance of the tobacco crop in the early days can be estimated by comparing the amount shipped to London from St Christopher and from Barbados. During the years 1 637-1 640 the former island sent over twice as much tobacco as did Barbados"
+  },
+  {
+   "commodity": "sugar",
+   "from": 1640,
+   "to": 1807,
+   "rank": 1,
+   "labour": "Enslaved Africans and their descendants, in gangs under drivers",
+   "destination": "Great Britain",
+   "text": "By 1786 Antigua made about 14,000 hogsheads of sugar a year and 7,000 to 8,000 puncheons of rum. A visitor called everything else the island grew trifling.",
+   "recalled_part": "The start date is general knowledge: a 1639 pact to limit tobacco pushed planters towards sugar.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The produce, from the best information, averages fourteen thousand hogsheads of sugar, and from seven to eight thousand puncheons of rum annually ; any other articles, the growth of this country, if spoken of in a commercial light, are very trifling"
+  },
+  {
+   "commodity": "rum",
+   "from": 1680,
+   "to": 1807,
+   "rank": 2,
+   "labour": "Enslaved distillers and boilers",
+   "destination": "The United States, Great Britain and Ireland",
+   "text": "Rum, made from the waste of sugar, tied the islands to North America. In 1787 the United States took about 665,600 gallons from the four islands, half of all they shipped.",
+   "recalled_part": "The dates are general knowledge. Half: 665,600 of 1,340,231 gallons, our sum of the table.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whither bound. SHIPPING. Sugar. Rum. To Great Britain — — Ireland — — — American States — — Britifh Colonies in America — Foreign Weft Indies — — Total from St, Chriftopher’s — No. 5? 3 21 19 104 Tonnage 11,992 35° 2-457 1,201 7,155 Men. 764 30 140 I IO 546 Cwt . qrs . lbs. 231,397 2 12 3,099 386 646 Gallons . 78,299 8,500 1 67,740 65,000 15,070 200 23>I55 1,590 235,528 2 12 334,609 1 A N- To Great Britain — — Ireland — — — American States — — Britilh Colonies in America — Foreign Welt Indies — — Total from Antigua — — 65 13,806 901 254,575 1 18 128,936 16 i>9°9 159 22,295 97,400 71 S,2«I 552 6,779 375, '5° 34 2,127 177 844 109,320 47 2,540 259 33 5> 74° -33 28,663 2,048 284,526 1 18 716,546 MONTSERRAT '0 Great Britain — — 23 5-371 341 108,325 — 21 4,4°6 American States — — 20 i>85° 138 1,895 322,710 Britilh Colonies in America — 7 379 40 64 21,300 Foreign Weft Indies — — 71 3,085 377 — 140,660 Africa — — — I 102 8 Total from Montferrat and Nevis 122 10,787 9°4 1 10,284 — 21 289,076"
+  },
+  {
+   "commodity": "indigo, cotton and tobacco",
+   "from": 1650,
+   "to": 1700,
+   "rank": 3,
+   "labour": "Small planters, servants and enslaved people",
+   "destination": "England",
+   "text": "Montserrat stayed mixed for longer. In 1683-84 it sent England 200,170 pounds of sugar, 41,875 of indigo, 47,500 of tobacco and 1,800 of cotton.",
+   "recalled_part": "The wider dates and the labour are general knowledge.",
+   "source_ids": [
+    "higham"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Sugar, lbs. 200,170 Cotton „ 1,800 Indigo „ .. 41,875 Tobacco „ 47,500"
+  },
+  {
+   "commodity": "sugar, cotton and provisions",
+   "from": 1784,
+   "to": 1788,
+   "rank": 1,
+   "labour": "Enslaved people, 8,310 by the 1788 return",
+   "destination": "Great Britain and the West Indies",
+   "text": "On Montserrat in 1788 about 6,000 acres grew sugar, 2,000 cotton and 2,000 food; another 2,000 were pasture. Half the used land was in one crop.",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There are about 6000 Acres appropriated to the Culture of Sugar, 2000 to Cotton, 2000 to Ground Provifions, and 2000 to Pafturage"
+  },
+  {
+   "commodity": "smuggled sugar and captives",
+   "from": 1675,
+   "to": 1740,
+   "rank": 4,
+   "labour": "Merchants, captains and customs men who looked away",
+   "destination": "St Eustatius, a Dutch free port in sight of St Kitts",
+   "text": "Planters bought captives secretly from the Dutch at St Eustatius and often paid in sugar. That dodged the king's duties twice, in the islands and in England.",
+   "recalled_part": "The date range is approximate.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "all these islands clandestinely im- ported slaves from the Dutch at St. Eustatius, paying for them sometimes in specie but more often in sugar — thus evading the king's customs (of four and one-half per cent ad valorem) in the West Indies and in England"
+  },
+  {
+   "commodity": "garden food, poultry and small stock",
+   "from": 1700,
+   "to": 1807,
+   "rank": 5,
+   "labour": "Enslaved people, on Sundays and in their own time",
+   "destination": "Sunday market at St John's, Antigua",
+   "text": "Enslaved gardeners fed the towns. A visitor in 1787 wrote that their Sunday market kept the whites from starving.",
+   "recalled_part": "The date range is approximate; the passage describes 1787.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "their produce principally supplying the Sunday market (which is the greatest throughout the week, from being the negroes holiday) with vegetables. They are also allowed to raise pigs, goats, and fo'ivls, and it is by their attention to these articles, that the whites are prevented from starving"
+  },
+  {
+   "commodity": "land",
+   "from": 1680,
+   "to": 1807,
+   "rank": 1,
+   "labour": "Not applicable",
+   "destination": "A few dozen large owners, more and more of them absent",
+   "text": "Sugar swallowed the small farms. Governor Hart said in 1724 that rich men had \"Ingross'd such vast Tracts of Land\" that poor settlers had no room.",
+   "recalled_part": "The dates and the destination line are general knowledge.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The real cause why there are so few White People is, that the wealthy Inhabitants of this Island have Ingross'd such vast Tracts of Land, that there is not Room for a Number of poorer Inhabi- tants"
+  }
+ ],
+ "life": [
+  {
+   "aspect": "work",
+   "period": "St Kitts, 1760s-1780s",
+   "text": "The plantation bell rang at four in the morning to call people to the field. James Ramsay, a clergyman on the island, compared the discipline to a regiment's.",
+   "source_ids": [
+    "ramsay"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The difcipline of a fugar plantation is as exacl: as that of a regiment : at four o'clock in the morning the plantation bell rings to call the (laves into the field"
+  },
+  {
+   "aspect": "work",
+   "period": "St Kitts, 1774-75",
+   "text": "Janet Schaw, a guest of the planters, saw a driver with two whips behind every ten people. All were bare to the waist, women too, and the scars showed.",
+   "source_ids": [
+    "schaw"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Every ten Negroes have a driver, who walks behind them, holding in his hand a short whip and a long one. You will too easily guess the use of these weapons; a circumstance of all others the most horrid. They are naked, male and female, down to the girdle, and you constantly observe where the application has been made"
+  },
+  {
+   "aspect": "food",
+   "period": "Antigua, 1787",
+   "text": "A field worker's ration for a week was three to five quarts of beans, rice or corn, with three or four salt herrings or about two pounds of salt meat.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "weekly allowance of a field negro, is from three to five quarts of horse beans, rice, or Indian corn, with three or four salt herrings, or apiece of salted beef or pork, of about two pounds weight"
+  },
+  {
+   "aspect": "housing",
+   "period": "St Kitts, 1760s-1780s",
+   "text": "People built their own houses. Each man cut timber in the mountains, and he and his wife carried it down on Sundays, their one free day.",
+   "source_ids": [
+    "ramsay"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Their huts are framed of Ifland timber, cut by each man for himfelf in the mountains, and carried down by him and his wife on Sundays"
+  },
+  {
+   "aspect": "dress",
+   "period": "Antigua, 1787",
+   "text": "Owners issued a blanket, a piece of woollen cloth called a babbaw to wrap the waist, a blue woollen jacket and a cap of several colours.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The clothing of a field slave consists of a blanket, which serves them not only to sleep upon (tho' some have beds of dried plantain leaves), but to fasten about their bodies in damp weather, also a piece of woolen cloth, called a babbaw, which goes round the waist, a blue woollen jacket, and a party colored cap of the same material"
+  },
+  {
+   "aspect": "learning",
+   "period": "Antigua, 1788",
+   "text": "Musicians played African tunes on the banjar, an ancestor of the banjo made from half a calabash, and on the toombah, a drum with jingles. A white visitor credited the invention to Africans.",
+   "recalled_part": "The link to the modern banjo is general knowledge.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Negroes are very fond of the discordant notes of the banjar, and the hoTlow sound of the toombah. The Banjar is somewhat similar to the guitlar, the bottom, or under part, is formed of one half of a large calaba,sh, to which is prefixed a wooden neck, and it is strung with cat-gut and wire. This instrument is the invention of, ami was brought here bv the African negroes, who are most expert in the ]ier- formances thereon, which are principally their own country tunes"
+  },
+  {
+   "aspect": "religion",
+   "period": "Antigua, about 1760",
+   "text": "Nathaniel Gilbert, a slaveholder and Speaker of the assembly, became a Methodist and preached to the people he held. The society numbered about 200.",
+   "recalled_part": "It is usually called the first Methodist society in the Americas.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Mr. Nathaniel Gilbert, Speaker of Antigua, having joined the Methodists, preached to his slaves and formed a society of about 200"
+  },
+  {
+   "aspect": "religion",
+   "period": "Antigua, 1756-1798",
+   "text": "Moravian missionaries baptised 11,787 Black Antiguans between 1756 and August 1798: 3,933 men, 5,676 women and 2,178 children. Far more women than men chose to join.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Upon the whole have been baptized since the beginning of the Mission in 1756 up to this Date according to our Church Books : — 3,933 Men. 5,676 Women. 2,'l78 Children, viz. -[ J'^^j ^P^^\" ' ' I 1,124 Gms. 11,787"
+  },
+  {
+   "aspect": "health",
+   "period": "Antigua, 1778-1780",
+   "text": "A doctor testified that nearly a fifth of the island's enslaved people died of dysentery in three years.",
+   "recalled_part": "These were years of drought and of war with America, which cut off food imports.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "nearly one-fifth of the negros had died of dysentery in 1778, 1779, and 1780"
+  },
+  {
+   "aspect": "health",
+   "period": "Antigua, 1788",
+   "text": "Lockjaw struck babies within eight or nine days of birth and nearly always killed. Dr. Adair, a witness from Antigua, had seen it only in Black infants, enslaved and free. It is one reason births never made good the deaths.",
+   "recalled_part": "The last sentence is our reading.",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "is a Difeafe to which the Infants of Free Negroes and Slaves are equally fubje&, but from which, fo far as Dr. Adair recolleéts, White Infants are totally exempted. This Difeafe, technically termed Tetanus or Trifmus, and vulgarly the locked Jaw, or Tay. fall, ieizes the Infant within the Period of 8 or 9 Days after Birth, and is almoft always fatal"
+  },
+  {
+   "aspect": "family",
+   "period": "St Kitts, 1760s",
+   "text": "A white man and a free Black woman, who owned land and enslaved people on Montserrat, were refused a church wedding. They were married in a boat on the water instead.",
+   "source_ids": [
+    "equiano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A white man wanted to marry in the church a free black woman that had land and slaves in Montserrat: but the clergyman told him it was against the law of the place to marry a white and a black in the church. The man then asked to be married on the water, to which the parson consented, and the two lovers went in one boat, and the parson and clerk in another, and thus the ceremony was performed"
+  },
+  {
+   "aspect": "family",
+   "period": "All the Leeward Islands, 1798",
+   "text": "Even the reform act of 1798 held that marriage gave enslaved couples no legal right, to each other or to their children, and that a religious wedding was unnecessary.",
+   "source_ids": [
+    "laws1805"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Marriage of Slaves caniot give any par- ticular Right either to the contracting Parties or to their Children, and it being unnecessary ‘and even improper to enforce the Celebra- tion of any religious Rites among the Slaves"
+  },
+  {
+   "aspect": "law",
+   "period": "Montserrat, 1693",
+   "text": "Stealing goods worth twelve pence could bring death. For less, the penalty was a severe whipping and the loss of both ears.",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "where any Negro fhall be taken ftealing or carrying away Stock, Cattle, or Provifion, amounting to the Value of Twelve Pence, fuch Negro or Negroes taken therein tall, upon due Proof thereof, before the Governor and Council, fuffer fuch Death as they fhall think fit to award ; and when any Negro fhall have any Theft proved againft him, and the Value not amounting to Twelve Pence, Current Money of this Ifland, that then, and in fuch Cafes, fuch Negro fhall only fuffer a fevere Whipping, and have both his Ears cut off, for the Firft Time"
+  },
+  {
+   "aspect": "law",
+   "period": "Antigua, 1787",
+   "text": "A Black stranger found without work could be jailed and advertised as a runaway. If nobody claimed the prisoner, two magistrates could order a sale at auction, free or not.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "is found idling (that is out of employ, and it must be with much dithculty, and strong recommendation, that a free person can get employment), he or she is to be taken up and jnit into the common jail, and advertised by the Marshal, by name, for an owner, as a su|iposed runaway, which advertisement is repeated two or three times, and if the party, so made public, is not owned in a time limited therein, he or .she is sold by public auction (here called vendue) to the best bidder, under an order signed by two magislrates"
+  },
+  {
+   "aspect": "towns",
+   "period": "St John's, Antigua, 1769",
+   "text": "Fire nearly destroyed St John's on 17 August 1769. More than 260 houses burned, with wharves and cranes.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The town of Saint John was nearly deftroyed by fire on the i 7th of Auguft 1 769 ; upwards of 260 houfes being confumed"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Kalinago of Liamuiga (St Kitts)",
+    "English settlers"
+   ],
+   "from": 1624,
+   "to": 1626,
+   "nature": "trade",
+   "text": "The Kalinago fed Thomas Warner's first colony. Bryan Edwards, himself a planter, wrote that settlers who had seized their land then feared an attack \"when probably none was intended\".",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hi- therto Warner’s firffc colony had lived on friendly terms with thefe poor favages, by whom they were liberally fupplied with provifions ; but hav- ing Ceized on their lands, the confcioufnefs of deferving retaliation made the planters appre- henfive of an attack, when probably none was intended"
+  },
+  {
+   "parties": [
+    "Kalinago of Liamuiga (St Kitts)",
+    "English settlers",
+    "French settlers"
+   ],
+   "from": 1626,
+   "to": 1626,
+   "nature": "war",
+   "text": "English and French settlers killed 100 to 120 Kalinago in their beds in one night. They kept some of the women to abuse and enslave. The French priest Du Tertre recorded it.",
+   "recalled_part": "1626 is the usual modern date; the passage gives none.",
+   "source_ids": [
+    "dutertre1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "les previnrent chacun dans fon quartier auparavant qu'ils fuflent fecourus ils les poignarde- rent prefque tous dans leurs liéts en une mefme nuict, nere- fervañt que quelques-unes de leur plus belles femmes, pour en abufer & pour en faire leurs efclaves; il y en eut 100. ou 120. de tuez"
+  },
+  {
+   "parties": [
+    "Kalinago",
+    "Sir Thomas Warner"
+   ],
+   "from": 1629,
+   "to": 1640,
+   "nature": "enslavement",
+   "text": "The founder of the English colony held 24 enslaved Native people on his plantation. One woman and 24 others ran away and were brought back from Antigua.",
+   "recalled_part": "The end date is approximate. The source says \"Indians\"; Kalinago is our reading.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Remembers that Sir Thomas called all his slaves before him on his plantation ; they were 24 and all Indians, & the said child called Warner (who was not baptised and not his son) was among them. His Mother & 24 other slaves run off, but were brought back from Antegoa by a Capt. Fletcher, Commander o"
+  },
+  {
+   "parties": [
+    "Kalinago of Dominica and St Vincent",
+    "English on Antigua"
+   ],
+   "from": 1640,
+   "to": 1685,
+   "nature": "resistance",
+   "text": "The Kalinago raided for decades from islands they still held. In 1676 Antigua posted 14 files of men every night against them, and doubled the guard around the full moon.",
+   "recalled_part": "The home islands and the wider dates are general knowledge.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In Antigoa are kept every night 14 files of men on Guard against the Indians, and three nights before, and so many after the full moon, they are doubled"
+  },
+  {
+   "parties": [
+    "Kalinago of Dominica",
+    "English of Antigua"
+   ],
+   "from": 1674,
+   "to": 1675,
+   "nature": "war",
+   "text": "Philip Warner led 300 men to Dominica. A ship's commander swore that he made his Kalinago allies drunk and had them killed, among them \"Indian\" Warner, said to be his half-brother. Warner's friends swore it was a fair fight.",
+   "recalled_part": "The half-brother claim was itself disputed in 1675.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Colonel Warner afterwards invited the said Indian Warner and 60 or 70 Indians, men, women, and children, to a treat, and having made them all drunk, killed them nearly all"
+  },
+  {
+   "parties": [
+    "Kalinago of Dominica",
+    "Governor William Stapleton"
+   ],
+   "from": 1683,
+   "to": 1683,
+   "nature": "war",
+   "text": "Governor Stapleton came back from what the record calls \"Indian-hunting\" on Dominica. He reported 46 large canoes taken and 300 houses burned.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "We took 46 large Ixvi THE HISTORY OP ANTIGUA. periagoes & quenous & burned 300 houses"
+  },
+  {
+   "parties": [
+    "France",
+    "Kalinago",
+    "English on Antigua"
+   ],
+   "from": 1666,
+   "to": 1667,
+   "nature": "alliance",
+   "text": "Kalinago fighters joined the French to invade Antigua in 1666. They burned the island, and the French carried off every enslaved person they could find.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1666, a French armament from Martinico, co-operating with a body of Charaibes, invaded the ifland, and ravaged the country with fire and fword. All the negroes that could be found, were taken away"
+  },
+  {
+   "parties": [
+    "England",
+    "France"
+   ],
+   "from": 1627,
+   "to": 1713,
+   "nature": "treaty",
+   "text": "English and French commanders split St Kitts by treaty on 3 May 1627. The two nations shared and fought over one small island for 86 years.",
+   "recalled_part": "The end date is the peace of Utrecht, 1713.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the com- manders of each nation agreed to divide the whole ifland pretty equally between their followers. A treaty of partition for this purpofe was reduced to writing, and figned, with many formalities, on the third of May 1627"
+  },
+  {
+   "parties": [
+    "Irish Catholics of Montserrat",
+    "English crown"
+   ],
+   "from": 1632,
+   "to": 1690,
+   "nature": "law",
+   "text": "Montserrat was seven tenths Irish in 1678. William Stapleton, an Irishman who governed all the Leewards, put only Irishmen in charge there.",
+   "recalled_part": "That Stapleton was Irish is general knowledge. Irish Catholics there were both suspect subjects of the crown and slaveholders. The dates are approximate.",
+   "source_ids": [
+    "higham"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Montserrat had only Irishmen as its governors : first Edmund Stapleton, Sir William's brother, then his comrade in arms, James Cottar, and on the latter 's return to England, Stapleton's younger brother Redmond"
+  },
+  {
+   "parties": [
+    "Akan, Fante and Gbe-speaking captives",
+    "Leeward planters"
+   ],
+   "from": 1650,
+   "to": 1807,
+   "nature": "enslavement",
+   "text": "Planters knew captives by the coasts they came from. A 1750 memorial said the islands faced ruin without \"Caramantee, Fantee and Poppa\" people.",
+   "recalled_part": "Coromantee meant mostly Akan people of the Gold Coast; Popo was a port on the Slave Coast.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "must be inevitably ruined for want of Caramantee, Fantee and Poppa Negroes"
+  },
+  {
+   "parties": [
+    "Coromantee people on Martin's plantation",
+    "Antigua planters"
+   ],
+   "from": 1701,
+   "to": 1701,
+   "nature": "resistance",
+   "text": "People enslaved by Samuel Martin killed him on Christmas Day 1701. The council handed out 1,000 cartridges to each militia captain, fearing it would spread.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On Christmas Day Major Samuel Martin vras xaurdered by his slaves, vrliich created such a panic that on 30 December 1000 cartridges were ordered to be served out to each Captain of a Company, and 10,000 vrere to be lodged in the Magazine, as a pre- caution against any spreading of the insubordination among the blacks"
+  },
+  {
+   "parties": [
+    "Runaways in the Antigua mountains",
+    "Antigua assembly"
+   ],
+   "from": 1685,
+   "to": 1723,
+   "nature": "flight",
+   "text": "Armed bands of runaways lived in Antigua's hills. In 1723 the assembly offered £3 for each one killed and £6 for each taken alive.",
+   "recalled_part": "The start date rests on a separate order of 1685-86 against 40 or 50 runaways, also in Oliver.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Great numbers of slaves having taken advantage of the lenity of the laws & fled to the mountains, whence they issued in armed bands to damage the plantations, an Act was passed on 9 Dec. 1723 for their better government. Their ring-leaders were attainted of felony & a reward of £3 ■was payable for each runaway killed & £6 if captured alive"
+  },
+  {
+   "parties": [
+    "Court, Tomboy, Hercules and their followers",
+    "Antigua planters"
+   ],
+   "from": 1736,
+   "to": 1737,
+   "nature": "resistance",
+   "text": "Officials believed that Court, a Coromantee man, had been crowned king before more than 2,000 people as part of an island-wide rising. The record comes from the judges who had the accused killed.",
+   "recalled_part": "Court's origin and the creole leadership of Tomboy are from David Barry Gaspar's study, Bondmen and Rebels, not opened here.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The slaves used to meet at night in the woods, and over 2000 of them were present when one of their number was crowned king"
+  },
+  {
+   "parties": [
+    "Leeward planters",
+    "Dutch of St Eustatius"
+   ],
+   "from": 1721,
+   "to": 1723,
+   "nature": "trade",
+   "text": "The Dutch free port next door supplied what the law forbade. At least 1,000 captives were smuggled from St Eustatius into St Kitts in about two years.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Between 1721 and 1723, Governor Hart stated that at least one thousand slaves were thus imported into St. Chris- topher"
+  }
+ ],
+ "mother_country": [
+  {
+   "from": 1672,
+   "to": 1807,
+   "text": "From 1672 the crown ruled the Leewards apart from Barbados, under one governor. Each island still kept its own council and assembly, and guarded them.",
+   "recalled_part": "The second sentence draws on another passage in Edwards.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Britifh Leeward IHands, fince the year chap. 1672, have conflituted one diftindt government"
+  },
+  {
+   "from": 1663,
+   "to": 1807,
+   "text": "The assemblies granted the crown a duty of four and a half per cent on exports. From 1713 to 1734 it raised £326,529 in Barbados and the Leewards, but only £140,032 reached the Exchequer.",
+   "recalled_part": "Antigua's act is dated 1668 in its printed laws; the start date for the other islands is general knowledge.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in twenty-one years, (from Chrift- mas 1713 to Chriftmas 1734) amounted to .£.326,529. is. ,$d\\. fterling, of which it is. fhameful to relate that no more than £.140,032. 13X. $d\\. was paid into the Britilh Exchequer"
+  },
+  {
+   "from": 1668,
+   "to": 1690,
+   "text": "Charles II took the duty and let soldiers and officials in the islands go unpaid. That is the judgement of the Victorian historian Vere Oliver.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The king pocketed the proceeds of the 4 J per cent, duty, and allowed the troops and various Government officials to starve, though this revenue was ample for the purpose"
+  },
+  {
+   "from": 1706,
+   "to": 1713,
+   "text": "Settlers killed Governor Daniel Parke in 1710. London investigated, pardoned everyone, and later gave two of the leaders council seats. The enslaved rebels of 1736 were burned alive.",
+   "recalled_part": "The dates and the comparison are ours.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a general pardon of ail perfons concerned in his death, and two of the principal adors therein were even promoted fome time afterwards to feats in the council"
+  },
+  {
+   "from": 1713,
+   "to": 1807,
+   "text": "St Kitts was so profitable that most of its owners lived in England. Ramsay said they thought and dreamed \"of nothing but sugar\".",
+   "recalled_part": "The date range is approximate; Ramsay wrote in 1784.",
+   "source_ids": [
+    "ramsay"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The peculiar fertility of St. Chriftopher's has the mod baneful effects It enables the greateft part of its proprietors to live in England ; where, infenfible of the fufferings of their flaves, they think and dream of nothing but fugar"
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "leeward_islands",
+   "from": 1651,
+   "to": 1675,
+   "value": 3283,
+   "unit": "people landed alive in the period",
+   "text": "People landed alive. It leaves out those who died at sea and most of those brought from other colonies. Some were soon sold on elsewhere. A further 762 were landed on St Kitts in 1626-1650.",
+   "derived": true,
+   "formula": "0 Antigua + 2,299 Montserrat and Nevis + 984 St Kitts",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1651-1675: 0 people landed in Antigua (region group: British Caribbean). 1651-1675: 2,299 people landed in Montserrat / Nevis (region group: British Caribbean). 1651-1675: 984 people landed in St. Kitts (region group: British Caribbean)."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "leeward_islands",
+   "from": 1676,
+   "to": 1700,
+   "value": 27397,
+   "unit": "people landed alive in the period",
+   "text": "People landed alive. It leaves out those who died at sea and most of those brought from other colonies. Some were soon sold on elsewhere.",
+   "derived": true,
+   "formula": "5,984 Antigua + 19,680 Montserrat and Nevis + 1,733 St Kitts",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1676-1700: 5,984 people landed in Antigua (region group: British Caribbean). 1676-1700: 19,680 people landed in Montserrat / Nevis (region group: British Caribbean). 1676-1700: 1,733 people landed in St. Kitts (region group: British Caribbean)."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "leeward_islands",
+   "from": 1701,
+   "to": 1725,
+   "value": 44525,
+   "unit": "people landed alive in the period",
+   "text": "People landed alive. It leaves out those who died at sea and most of those brought from other colonies. Some were soon sold on elsewhere.",
+   "derived": true,
+   "formula": "24,604 Antigua + 12,803 Montserrat and Nevis + 7,118 St Kitts",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1701-1725: 24,604 people landed in Antigua (region group: British Caribbean). 1701-1725: 12,803 people landed in Montserrat / Nevis (region group: British Caribbean). 1701-1725: 7,118 people landed in St. Kitts (region group: British Caribbean)."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "leeward_islands",
+   "from": 1726,
+   "to": 1750,
+   "value": 93605,
+   "unit": "people landed alive in the period",
+   "text": "People landed alive. It leaves out those who died at sea and most of those brought from other colonies. Some were soon sold on elsewhere.",
+   "derived": true,
+   "formula": "38,159 Antigua + 7,044 Montserrat and Nevis + 48,402 St Kitts",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1726-1750: 38,159 people landed in Antigua (region group: British Caribbean). 1726-1750: 7,044 people landed in Montserrat / Nevis (region group: British Caribbean). 1726-1750: 48,402 people landed in St. Kitts (region group: British Caribbean)."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "leeward_islands",
+   "from": 1751,
+   "to": 1775,
+   "value": 117110,
+   "unit": "people landed alive in the period",
+   "text": "People landed alive. It leaves out those who died at sea and most of those brought from other colonies. Some were soon sold on elsewhere.",
+   "derived": true,
+   "formula": "52,909 Antigua + 4,409 Montserrat and Nevis + 59,792 St Kitts",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1751-1775: 52,909 people landed in Antigua (region group: British Caribbean). 1751-1775: 4,409 people landed in Montserrat / Nevis (region group: British Caribbean). 1751-1775: 59,792 people landed in St. Kitts (region group: British Caribbean)."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "leeward_islands",
+   "from": 1776,
+   "to": 1800,
+   "value": 24397,
+   "unit": "people landed alive in the period",
+   "text": "People landed alive. It leaves out those who died at sea and most of those brought from other colonies. Some were soon sold on elsewhere.",
+   "derived": true,
+   "formula": "11,563 Antigua + 157 Montserrat and Nevis + 12,677 St Kitts",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1776-1800: 11,563 people landed in Antigua (region group: British Caribbean). 1776-1800: 157 people landed in Montserrat / Nevis (region group: British Caribbean). 1776-1800: 12,677 people landed in St. Kitts (region group: British Caribbean)."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "leeward_islands",
+   "from": 1801,
+   "to": 1825,
+   "value": 7948,
+   "unit": "people landed alive in the period",
+   "text": "People landed alive. It leaves out those who died at sea and most of those brought from other colonies. Some were soon sold on elsewhere. British ships could not lawfully do this after 1807.",
+   "derived": true,
+   "formula": "4,819 Antigua + 450 Montserrat and Nevis + 2,679 St Kitts",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1801-1825: 4,819 people landed in Antigua (region group: British Caribbean). 1801-1825: 450 people landed in Montserrat / Nevis (region group: British Caribbean). 1801-1825: 2,679 people landed in St. Kitts (region group: British Caribbean)."
+  },
+  {
+   "commodity": "sugar",
+   "from_place": "leeward_islands",
+   "to_place": "england",
+   "from": 1787,
+   "to": 1787,
+   "value": 594297,
+   "unit": "hundredweight",
+   "text": "Sugar shipped to Great Britain in one year, 94 per cent of all the sugar the four islands sent out.",
+   "derived": true,
+   "formula": "231,397 St Kitts + 254,575 Antigua + 108,325 Montserrat and Nevis",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whither bound. SHIPPING. Sugar. Rum. To Great Britain — — Ireland — — — American States — — Britifh Colonies in America — Foreign Weft Indies — — Total from St, Chriftopher’s — No. 5? 3 21 19 104 Tonnage 11,992 35° 2-457 1,201 7,155 Men. 764 30 140 I IO 546 Cwt . qrs . lbs. 231,397 2 12 3,099 386 646 Gallons . 78,299 8,500 1 67,740 65,000 15,070 200 23>I55 1,590 235,528 2 12 334,609 1 A N- To Great Britain — — Ireland — — — American States — — Britilh Colonies in America — Foreign Welt Indies — — Total from Antigua — — 65 13,806 901 254,575 1 18 128,936 16 i>9°9 159 22,295 97,400 71 S,2«I 552 6,779 375, '5° 34 2,127 177 844 109,320 47 2,540 259 33 5> 74° -33 28,663 2,048 284,526 1 18 716,546 MONTSERRAT '0 Great Britain — — 23 5-371 341 108,325 — 21 4,4°6 American States — — 20 i>85° 138 1,895 322,710 Britilh Colonies in America — 7 379 40 64 21,300 Foreign Weft Indies — — 71 3,085 377 — 140,660 Africa — — — I 102 8 Total from Montferrat and Nevis 122 10,787 9°4 1 10,284 — 21 289,076"
+  },
+  {
+   "commodity": "rum",
+   "from_place": "leeward_islands",
+   "to_place": "united_states",
+   "from": 1787,
+   "to": 1787,
+   "value": 665600,
+   "unit": "gallons",
+   "text": "Rum shipped to the United States in one year, more than went to Britain. The scan reads \"322,710\" for Montserrat and Nevis; the island total of 289,076 requires 122,710.",
+   "derived": true,
+   "formula": "167,740 St Kitts + 375,150 Antigua + 122,710 Montserrat and Nevis",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whither bound. SHIPPING. Sugar. Rum. To Great Britain — — Ireland — — — American States — — Britifh Colonies in America — Foreign Weft Indies — — Total from St, Chriftopher’s — No. 5? 3 21 19 104 Tonnage 11,992 35° 2-457 1,201 7,155 Men. 764 30 140 I IO 546 Cwt . qrs . lbs. 231,397 2 12 3,099 386 646 Gallons . 78,299 8,500 1 67,740 65,000 15,070 200 23>I55 1,590 235,528 2 12 334,609 1 A N- To Great Britain — — Ireland — — — American States — — Britilh Colonies in America — Foreign Welt Indies — — Total from Antigua — — 65 13,806 901 254,575 1 18 128,936 16 i>9°9 159 22,295 97,400 71 S,2«I 552 6,779 375, '5° 34 2,127 177 844 109,320 47 2,540 259 33 5> 74° -33 28,663 2,048 284,526 1 18 716,546 MONTSERRAT '0 Great Britain — — 23 5-371 341 108,325 — 21 4,4°6 American States — — 20 i>85° 138 1,895 322,710 Britilh Colonies in America — 7 379 40 64 21,300 Foreign Weft Indies — — 71 3,085 377 — 140,660 Africa — — — I 102 8 Total from Montferrat and Nevis 122 10,787 9°4 1 10,284 — 21 289,076"
+  },
+  {
+   "commodity": "manufactures and provisions",
+   "from_place": "england",
+   "to_place": "leeward_islands",
+   "from": 1676,
+   "to": 1676,
+   "value": 50000,
+   "unit": "pounds sterling a year",
+   "text": "An official estimate. Another £20,000 a year went on food from Scotland, Ireland, England and New England, and £20,000 on about 1,000 enslaved people.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Imports from England to the Leeward Islands amount to £50,000 st. ; £20,000 is spent for provisions from Scotland, Ireland, England & New England. 1000 blacks are yearly imported worth £20,000"
+  },
+  {
+   "commodity": "enslaved people, smuggled",
+   "from_place": "dutch_antilles",
+   "to_place": "leeward_islands",
+   "from": 1721,
+   "to": 1723,
+   "value": 1000,
+   "unit": "people in the period, at least",
+   "text": "Governor Hart's estimate of captives brought secretly from St Eustatius to St Kitts. They may be missing from counts of direct landings from Africa.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Between 1721 and 1723, Governor Hart stated that at least one thousand slaves were thus imported into St. Chris- topher"
+  },
+  {
+   "commodity": "French settlers, expelled",
+   "from_place": "leeward_islands",
+   "to_place": "martinique_guadeloupe",
+   "from": 1690,
+   "to": 1690,
+   "value": 1800,
+   "unit": "people",
+   "text": "Codrington's force shipped 1,800 French inhabitants of St Kitts to Martinique and Hispaniola. The source writes the number in words, \"eighteen hundred\", and does not say how many went to each.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "not only compelled the French inhabitants to fur- render, but actually tranfported eighteen hundred of them to Martinico and Hifpaniola"
+  }
+ ],
+ "events": [
+  {
+   "year": 1624,
+   "title": "Warner lands on St Kitts",
+   "text": "Thomas Warner arrived on 28 January 1624 with fifteen men. The Kalinago, who called the island Liamuiga, already lived there.",
+   "recalled_part": "The Kalinago name is given by Bryan Edwards.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "arrived eventually at St. Christopher's on the 28th of January 1623-4, with fifteen men"
+  },
+  {
+   "year": 1626,
+   "title": "The killing of the Kalinago",
+   "text": "Settlers murdered 100 to 120 Kalinago by night, enslaved young women and drove the rest off St Kitts.",
+   "recalled_part": "1626 is the usual modern date.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Accordingly they fell on the Charaibes by night, and, having murdered in cold blood from one hundred to one hundred and twenty of the ftouteft, drove all the reft from the illand, except fucli of the women as were young and handfome, of whom, fays the reverend hiftorian, they made concubines and flaves"
+  },
+  {
+   "year": 1632,
+   "title": "Irish Catholics settle Montserrat",
+   "text": "A group left Warner's colony for Montserrat, partly over religion. Most were Irish Catholics.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "de- tached in 1632 from the adventurers under Warner. Their feparation appears indeed to have been partly occalioned by local attach- ments and religious dilfenfions ; which rendered their fituation in St. Chriftopher’s uneafy, being chiefly natives of Ireland, of the Romifh per- fuafion"
+  },
+  {
+   "year": 1666,
+   "title": "The French sack Antigua and Montserrat",
+   "text": "The French overran both islands and took away all the enslaved people, an estimated 1,200. Two governors then divided and held them, and few were ever returned to the planters who claimed them.",
+   "recalled_part": "Montserrat fell early in 1667. The second passage is a footnote on the next lines of the same page.",
+   "source_ids": [
+    "higham"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Captured by de la Barre, they had been systematically ravaged and all their negroes removed, but the English had never been actually expelled, though many had gone off to Nevis to join in the fighting. After the peace the negroes were claimed by the French as spoils of war, on the ground that these islands had never been held by the French King, and pending the settle- ment of this technical point, the negroes in dispute were divided and held by Wheler and de Baas. This proceeding was regarded by the claimants as sheer robbery, and it would seem that but ^ few of the negroes ever found their way back to their original masters [...] The negroes lost were estimated at 1200"
+  },
+  {
+   "year": 1678,
+   "title": "Stapleton counts the islands",
+   "text": "Governor Stapleton sent London a count of men, women and children. Whites still outnumbered enslaved Africans on the four main islands, 10,408 to 8,449.",
+   "recalled_part": "The printed total also takes in Statia, Saba, Tortola and Anguilla.",
+   "source_ids": [
+    "csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total number of persons, 19,692"
+  },
+  {
+   "year": 1706,
+   "title": "Nevis falls",
+   "text": "A French force took Nevis, until then the centre of Leeward trade.",
+   "recalled_part": "The French carried off over 3,000 enslaved people, by most accounts, and Nevis never regained its lead. We did not find the number in an opened source.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Nevis has capitulated to the French"
+  },
+  {
+   "year": 1710,
+   "title": "Governor Parke is killed",
+   "text": "Armed settlers stormed the government house on Antigua and tore Governor Daniel Parke to pieces.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the enraged populace, feizing the perfon of the wretched governor, who was {till alive, tore him into a thouland pieces, and fcattered his reeking limbs in the flreet"
+  },
+  {
+   "year": 1713,
+   "title": "St Kitts becomes wholly British",
+   "text": "The peace of Utrecht gave Britain the French half of St Kitts. The government sold the French estates, and sugar spread across them.",
+   "recalled_part": "The last clause is shown by the population figures: 7,321 enslaved in 1720, 19,174 in 1745.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "at the peace of Utrecht, the illand was ceded wholly to the Englilh, and the French polfeffions publickly fold HISTORY OF THE 462 book fold for the benefit of the Englifh government"
+  },
+  {
+   "year": 1736,
+   "title": "The Antigua conspiracy",
+   "text": "Court, Tomboy and Hercules were broken on the wheel for planning to seize the island. Four more people were burned the same day, and the killing went on into 1737.",
+   "recalled_part": "That it went on into 1737 comes from later passages in the same book. Counts of the dead differ; see disputes.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "At last, about Noon, King Court was broke on the Wheel, as were Tomboy and Hercules ; Four more were burnt the same Day"
+  },
+  {
+   "year": 1763,
+   "title": "Equiano is carried to Montserrat",
+   "text": "Olaudah Equiano, sold away from London, reached Montserrat. He traded in glasses, fruit and gin between islands and bought his freedom there for £40 sterling in 1766.",
+   "recalled_part": "The year of his freedom and the trading are from other pages of the same book.",
+   "source_ids": [
+    "equiano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On the 13th of February 1763, from the mast-head, we descried our destined island Montserrat"
+  },
+  {
+   "year": 1768,
+   "title": "The St Patrick's Day plan on Montserrat",
+   "text": "Enslaved people on Montserrat planned a rising for 17 March, when the Irish planters would be celebrating. They were betrayed and nine were executed. Montserrat now marks the day.",
+   "source_ids": [],
+   "verification": "recalled"
+  },
+  {
+   "year": 1782,
+   "title": "France takes St Kitts",
+   "text": "Eight thousand French troops and 32 warships took St Kitts from a garrison of under a thousand. The peace of 1783 gave it back.",
+   "source_ids": [
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "French invafion in the beginning of 1782, when a garrifon of lefs than one thoufand effedtive men (including the militia) was attacked by eight thoufand of the bed difciplined troops of France, fupported by a fleet of thirty- two fhips of war ; the confequent furrender of the ifland, after a mod vigorous and noble defence ; and its redo- ration to Great Britain by the general peace of 1783"
+  },
+  {
+   "year": 1798,
+   "title": "A law to slow the dying",
+   "text": "A joint assembly of the islands set minimum rations and other rules for owners. It admitted that something had \"impeded the natural Increase\" of enslaved people, and hoped that births would replace the slave trade.",
+   "source_ids": [
+    "laws1805"
+   ],
+   "verification": "read_in_source",
+   "evidence": "to obviate the Causes which hitherto may have impeded the natural Increase of Negroes already in these Islands gradually; as they hope to diminish the Necessity of the Slave Trade"
+  },
+  {
+   "year": 1807,
+   "title": "Britain abolishes its slave trade",
+   "text": "Parliament banned the trade by British ships from 1807-08. Slavery itself went on in the Leewards until 1834.",
+   "source_ids": [],
+   "verification": "recalled"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "They are not only the best and most faithful of our slaves, but are really all born heroes. … There never was a rascal or coward of that nation. … Not a man of them but will stand to be cut in pieces without a sigh or groan, grateful and obedient to a kind master, but implacably revengeful when ill treated.",
+   "author": "Governor Christopher Codrington",
+   "work": "Letter to the Council of Trade, 30 December 1701, printed in Oliver, History of the Island of Antigua",
+   "year": 1701,
+   "context": "He is explaining why Coromantee people killed the planter Samuel Martin. A slaveholder's praise, and a stereotype, but also an admission that cruelty had caused it. Spelling modernised.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "for they are not only the best and most faithfull of our Slaves, but are really all born Heroes, there is a differance between them and all other Negroes beyond what 'tis possible for your lordships to conceive. There never was a Rascall or Coward of that Nation. Intrepid to the last degree. Not a man of them but will stand to be cut in pieces without a Sigh or Groan gratefull and obedient to a Kind Master, but implacably revengefull when ill treated"
+  },
+  {
+   "text": "At the sight of this land of bondage, a fresh horror ran through all my frame, and chilled me to the heart. My former slavery now rose in dreadful review to my mind, and displayed nothing but misery, stripes, and chains.",
+   "author": "Olaudah Equiano",
+   "work": "The Interesting Narrative of the Life of Olaudah Equiano",
+   "year": 1789,
+   "context": "He sees Montserrat from the ship on 13 February 1763, after years in the navy and London had made him hope he was free.",
+   "source_ids": [
+    "equiano"
+   ],
+   "verification": "read_in_source",
+   "evidence": "At the sight of this land of bondage, a fresh horror ran through all my frame, and chilled me to the heart. My former slavery now rose in dreadful review to my mind, and displayed nothing but misery, stripes, and chains"
+  },
+  {
+   "text": "Six were hung in chains upon gibbets, and starved to death (of whom one lived nine nights and eight days without any sustenance), their heads then cut off and fixed on poles, and their bodies burnt; and 58 were at several times chained to stakes and burnt; and above 130 remain in prison.",
+   "author": "Unnamed correspondent",
+   "work": "Letter from Antigua, 15 January 1736-7, Gentleman's Magazine, reprinted in Oliver, History of the Island of Antigua",
+   "year": 1737,
+   "context": "News for London readers about the punishment of the 1736 conspiracy. Five others had been broken on the wheel. Spelling modernised.",
+   "source_ids": [
+    "oliver1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "were broke on the Wheel. Six were hung in Chains upon Gibbets, and starved to Death (of whom one lived nine Nights and eight Days without any sustenance), their Heads then cut off and fixed on Poles, and their Bodies burnt ; and 58 were at several Times chained to Stakes and burnt; and above 130 remain in Prison"
+  },
+  {
+   "text": "Sugar, sugar, is the incessant cry of luxury, and of debt. To increase the quantity of this commodity, gardens of half an acre have been grubbed up; and that little patch, which he had used to till for his own pease, or cassava, has the slave been made to dig for the reception of his master's sugar cane.",
+   "author": "James Ramsay",
+   "work": "An Essay on the Treatment and Conversion of African Slaves in the British Sugar Colonies",
+   "year": 1784,
+   "context": "Ramsay was a surgeon and clergyman on St Kitts for most of two decades. Planters attacked him fiercely for this book. Long s and scanning errors modernised.",
+   "source_ids": [
+    "ramsay"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Sugar, fugar, is the inceflant cry of luxury, and of debt. To increafe the quantity of this commodity, gardens of half an acre have been grubbed up ; and that little patch, which he had ufed to till for his own peafe, or caflava, has the flave been made to dig for the reception of his matter's fugar cane"
+  },
+  {
+   "text": "What right had we to dispossess the honest Charibees of it, who are now almost extinct in race, and confined to the sorry island of Dominico?",
+   "author": "Rev. William Smith",
+   "work": "A Natural History of Nevis, and the Rest of the English Leeward Charibee Islands",
+   "year": 1745,
+   "context": "A former rector on Nevis doubts the English claim. The Kalinago were not extinct: their descendants live on Dominica today. Long s and scanning errors modernised.",
+   "source_ids": [
+    "smithnevis"
+   ],
+   "verification": "read_in_source",
+   "evidence": "What Right had we to difpoifefs the honeil: Charibees of it, who are now almoft extindl in race, and con- fined to the forry Ifland of Domirtico"
+  },
+  {
+   "text": "… les prévinrent chacun dans son quartier ; auparavant qu'ils fussent secourus ils les poignardèrent presque tous dans leurs lits en une même nuit, ne réservant que quelques-unes de leurs plus belles femmes, pour en abuser et pour en faire leurs esclaves ; il y en eut 100 ou 120 de tués.",
+   "translation": "[The French and English] forestalled them, each in their own quarter. Before help could reach them, they stabbed nearly all of them in their beds in a single night, keeping only some of their most beautiful women, to abuse them and make them their slaves. 100 or 120 were killed.",
+   "author": "Jean-Baptiste Du Tertre",
+   "work": "Histoire générale des Antilles habitées par les François, vol. 1",
+   "year": 1667,
+   "context": "The Dominican historian of the French Antilles on the massacre at St Kitts, which he justifies as a defence against a plot. French spelling modernised; translation ours.",
+   "source_ids": [
+    "dutertre1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "les previnrent chacun dans fon quartier auparavant qu'ils fuflent fecourus ils les poignarde- rent prefque tous dans leurs liéts en une mefme nuict, nere- fervañt que quelques-unes de leur plus belles femmes, pour en abufer & pour en faire leurs efclaves; il y en eut 100. ou 120. de tuez"
+  }
+ ],
+ "sources": [
+  {
+   "id": "report1789",
+   "citation": "Report of the Lords of the Committee of Council … concerning the Present State of the Trade to Africa (London, 1789), Leeward Islands evidence, population tables and slave laws, in the scanned series British Documents on Slave Holding and the Slave Trade, 1788-1793, vol. 2",
+   "type": "primary",
+   "ref": "ia:british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-2_202507",
+   "url": "https://archive.org/details/british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-2_202507"
+  },
+  {
+   "id": "csp1677",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1677-1680, no. 741 (Stapleton's census of 1678)",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1677-1680",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1677-1680"
+  },
+  {
+   "id": "oliver1",
+   "citation": "Vere Langford Oliver, The History of the Island of Antigua, vol. 1 (London, 1894); prints extracts from council minutes, governors' letters, depositions and John Luffman's letters of 1786-88",
+   "type": "primary",
+   "ref": "ia:historyofislando01oliv",
+   "url": "https://archive.org/details/historyofislando01oliv"
+  },
+  {
+   "id": "edwards1",
+   "citation": "Bryan Edwards, The History, Civil and Commercial, of the British Colonies in the West Indies, vol. 1 (London, 1801 edition)",
+   "type": "primary",
+   "ref": "ia:historycivilcomm01edwa_0",
+   "url": "https://archive.org/details/historycivilcomm01edwa_0"
+  },
+  {
+   "id": "ramsay",
+   "citation": "James Ramsay, An Essay on the Treatment and Conversion of African Slaves in the British Sugar Colonies (London, 1784)",
+   "type": "primary",
+   "ref": "ia:essayontreatment00rams",
+   "url": "https://archive.org/details/essayontreatment00rams"
+  },
+  {
+   "id": "equiano",
+   "citation": "Olaudah Equiano, The Interesting Narrative of the Life of Olaudah Equiano, or Gustavus Vassa, the African (London, 1789)",
+   "type": "primary",
+   "ref": "gut:15399",
+   "url": "https://www.gutenberg.org/ebooks/15399"
+  },
+  {
+   "id": "harlow",
+   "citation": "Vincent T. Harlow, ed., Colonising Expeditions to the West Indies and Guiana, 1623-1667 (London, Hakluyt Society, 1925); includes John Hilton's Relation of the first settlement of St Christopher and Nevis, 1675",
+   "type": "primary",
+   "ref": "ia:dli.ministry.01385",
+   "url": "https://archive.org/details/dli.ministry.01385"
+  },
+  {
+   "id": "schaw",
+   "citation": "Janet Schaw, Journal of a Lady of Quality … 1774 to 1776, ed. Evangeline W. Andrews and Charles M. Andrews (New Haven, 1921)",
+   "type": "primary",
+   "ref": "ia:journalofladyofq00schauoft",
+   "url": "https://archive.org/details/journalofladyofq00schauoft"
+  },
+  {
+   "id": "smithnevis",
+   "citation": "William Smith, A Natural History of Nevis, and the Rest of the English Leeward Charibee Islands in America (Cambridge, 1745)",
+   "type": "primary",
+   "ref": "ia:naturalhistoryof00smit",
+   "url": "https://archive.org/details/naturalhistoryof00smit"
+  },
+  {
+   "id": "dutertre1",
+   "citation": "Jean-Baptiste Du Tertre, Histoire générale des Antilles habitées par les François, vol. 1 (Paris, 1667)",
+   "type": "primary",
+   "ref": "ia:b33275944_0001",
+   "url": "https://archive.org/details/b33275944_0001"
+  },
+  {
+   "id": "laws1805",
+   "citation": "The Laws of the Island of Antigua, consisting of the Acts of the Leeward Islands … and the Acts of Antigua (London, 1805); includes the Leeward Islands act of 1798",
+   "type": "primary",
+   "ref": "ia:10519396bsb",
+   "url": "https://archive.org/details/10519396bsb"
+  },
+  {
+   "id": "pitman",
+   "citation": "Frank Wesley Pitman, The Development of the British West Indies, 1700-1763 (New Haven, 1917)",
+   "type": "secondary",
+   "ref": "ia:developmentofbri00pitmuoft",
+   "url": "https://archive.org/details/developmentofbri00pitmuoft"
+  },
+  {
+   "id": "higham",
+   "citation": "C. S. S. Higham, The Development of the Leeward Islands under the Restoration, 1660-1688 (Cambridge, 1921)",
+   "type": "secondary",
+   "ref": "ia:developmentoflee00highuoft",
+   "url": "https://archive.org/details/developmentoflee00highuoft"
+  },
+  {
+   "id": "slavevoyages",
+   "citation": "SlaveVoyages, Trans-Atlantic Slave Trade Estimates, people landed by region and 25-year period",
+   "type": "dataset",
+   "ref": "local:slavevoyages_estimates",
+   "url": "https://www.slavevoyages.org/assessment/estimates"
+  }
+ ],
+ "disputes": [
+  "Who struck first on St Kitts in 1626? Du Tertre and the settler John Hilton say the Kalinago planned to kill the colonists and that a Native woman gave warning. Bryan Edwards, writing from the same sources, thought the settlers had seized land and imagined the plot. No Kalinago account survives. All agree that the settlers killed them by night.",
+  "Executions after the 1736 Antigua conspiracy: a letter of 15 January 1737 in the Gentleman's Magazine says 69; Oliver, from the council minutes, says 47 executed and 37 banished by 24 January. David Barry Gaspar's modern count, recalled and not opened here, is 88 executed. Historians also differ on how far the plot was real, since the evidence came from terrified prisoners.",
+  "Philip Warner on Dominica, 1674-75: one deposition says he murdered his Kalinago allies at a feast; others, gathered by his friends, say \"Indian\" Warner died in open fight. They also disagree on whether the two men were half-brothers.",
+  "St Kitts about 1790: the 1788 official return gives 1,912 whites and 20,435 enslaved. Edwards says about 4,000 whites and taxes on 26,000 enslaved. We chart the return.",
+  "Nevis about 1790: the 1788 return gives 1,514 whites and 8,420 enslaved; Edwards says no more than 600 whites and about 10,000 enslaved. His 600 may count only men, but he does not say so.",
+  "The 1707-08 lists: the 1789 report gives St Kitts 1,416 whites and 2,861 enslaved; Higham, from the manuscripts, gives 1,670 and 3,258. The scan of the report is unreadable for Antigua, so we use the 1706 tax list instead.",
+  "Montserrat in 1729: 5,616 enslaved in the 1789 report, 5,855 in Pitman and Higham. The report's total of 48,536 needs the lower figure.",
+  "Antigua in 1734: the 1789 report gives 24,408 enslaved people. Pitman quotes Governor Mathew giving 24,408 as acres under cane. One of the two is a copying mistake, so we do not chart 1734."
+ ],
+ "gaps": [
+  "No Antigua census for 1788 and no full set of returns for 1800-1807 was found. The slave registers that start in 1817 (National Archives, Kew, T 71) would show how the period ended.",
+  "There is no yearly run of sugar exports by island. We have single years in tons, hogsheads and hundredweight, which cannot be joined safely. The Naval Officer returns (CO 157) and Customs 3 at Kew would settle it.",
+  "How many Kalinago lived on these islands in 1624 is unknown. The sources give only a count of the dead at St Kitts.",
+  "Almost everything about enslaved people was written by owners, officials or visitors. Equiano is the one exception opened here. The 1736 trial record (CO 9/10-11) holds testimony, but given under threat of death.",
+  "The people carried off from Nevis in 1706 and the Montserrat plan of 1768 were not found in an opened source. Both are marked as recalled. CO 152 and CO 243 at Kew should hold the papers.",
+  "Births and deaths among the enslaved were not registered, so the gap between arrivals and survivors cannot be split into deaths and resale to other colonies.",
+  "David Barry Gaspar, Bondmen and Rebels; Richard Sheridan, Sugar and Slavery; and Natalie Zacek, Settler Society in the English Leeward Islands, are the main modern studies. None could be opened."
+ ]
+}

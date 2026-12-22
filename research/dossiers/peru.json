@@ -1,0 +1,1833 @@
+{
+ "id": "peru",
+ "name": "Peru",
+ "kind": "colony",
+ "summary": "Spain seized the Inca heartland in 1532 and ruled it from Lima, a port capital built on Native farmland in 1535. Two labour systems held the colony up. In the highlands, villages had to send men by turns to mines and farms. The mercury mine at Huancavelica supplied the refiners of Potosí, and it poisoned its workers. On the coast, where the Native population fell fastest, enslaved Africans and their descendants grew sugar, wine and food. Around 1629 one observer thought half of the 60,000 people in Lima and its valley were enslaved Black people. Silver and gold were nearly nine-tenths of what Peru shipped to Spain even in the 1780s. Native people ran markets and trades, went to court, plotted in Lima in 1750 and rose across the southern highlands in 1780. The crown killed the leaders with great cruelty. By then Peru had lost Quito and Potosí to new viceroyalties. A census in the 1790s counted 1.08 million people, 57% of them Native. Just over half of its people of African descent were free.",
+ "observations": [
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1520,
+   "unit": "people",
+   "scope": "area of modern Peru only",
+   "note": "N. D. Cook's projections (1981): a low series and his preferred estimate of about 9 million. Modelled backwards from later counts, not counted. Same figures are carried in the andean_peoples dossier.",
+   "low": 3300000,
+   "high": 9000000,
+   "source_ids": [
+    "cook"
+   ],
+   "verification": "recalled"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1570,
+   "unit": "people",
+   "scope": "area of modern Peru only",
+   "note": "Cook's projection from Toledo-era tribute counts, read in a search extract of a central-bank reprint. Also in the andean_peoples dossier; count it once.",
+   "value": 1290680,
+   "source_ids": [
+    "cook"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1620,
+   "unit": "people",
+   "scope": "area of modern Peru only",
+   "note": "Same table as 1570. Down 48% in fifty years. Also in the andean_peoples dossier; count it once.",
+   "value": 671505,
+   "source_ids": [
+    "cook"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1570,
+   "unit": "people",
+   "scope": "coast of modern Peru",
+   "note": "North, central and south coast added together.",
+   "value": 245530,
+   "derived": true,
+   "formula": "80,123 + 128,820 + 36,587",
+   "source_ids": [
+    "cook"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1620,
+   "unit": "people",
+   "scope": "coast of modern Peru",
+   "note": "Down 65% from 1570, against 44% in the highlands.",
+   "value": 86346,
+   "derived": true,
+   "formula": "27,787 + 48,715 + 9,844",
+   "source_ids": [
+    "cook"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1570,
+   "unit": "people",
+   "scope": "highlands of modern Peru",
+   "note": "Regional rows add to 39 more than the printed national total.",
+   "value": 1045189,
+   "derived": true,
+   "formula": "209,057 + 240,604 + 595,528",
+   "source_ids": [
+    "cook"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1620,
+   "unit": "people",
+   "scope": "highlands of modern Peru",
+   "note": "North, central and south highlands added together.",
+   "value": 585168,
+   "derived": true,
+   "formula": "117,737 + 123,776 + 343,655",
+   "source_ids": [
+    "cook"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1754,
+   "unit": "people",
+   "scope": "dioceses of Lima, Cuzco, Arequipa, Guamanga and Trujillo",
+   "note": "Tribute-office table of men, women and children. Our sum of the five dioceses that later stayed in Peru; the full table, with Charcas, gives 612,780. Diocese borders do not match the 1790s intendancies. Also in the andean_peoples dossier; count it once. The Cuzco diocese took in Puno, which the 1790s census leaves out, so growth between the two is only rough.",
+   "value": 370216,
+   "derived": true,
+   "formula": "102,153 + 127,569 + 14,483 + 46,897 + 79,114",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "143,363 34,389 143,179 289,771 102,153 116,391 17,836 127,569 108,337 14,483 46,897 79,114 612,780"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1795,
+   "unit": "people",
+   "scope": "viceroyalty of Peru without Charcas and Puno",
+   "note": "Census ordered by Viceroy Gil de Taboada, table signed January 1796. This scan reads 1 as 4 (total \"4,076,422\"). The seven intendancy rows add to 1,076,122, so we print that. The viceroy himself thought the true figure was above 1,500,000 because people hid from the count.",
+   "value": 1076122,
+   "derived": true,
+   "formula": "149,112 + 230,967 + 136,175 + 201,259 + 30,917 + 111,410 + 216,282 (1/4 misreadings corrected and checked against the columns)",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "41 ,256 40,336 449,442 230,967 436,475 204,259 30,947 414,440 216.282 4,076,422"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1795,
+   "unit": "people",
+   "scope": "viceroyalty of Peru without Charcas and Puno",
+   "note": "57% of the total. Also in the andean_peoples dossier; count it once.",
+   "value": 608894,
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "75,284 459,405 608,894 43,747"
+  },
+  {
+   "metric": "population",
+   "group": "mixed",
+   "year": 1795,
+   "unit": "people",
+   "scope": "viceroyalty of Peru without Charcas and Puno",
+   "note": "Counted as \"mestizos\", a census category.",
+   "value": 244436,
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "78,684 4,537 29,624 23,404 244,436"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1795,
+   "unit": "people",
+   "scope": "viceroyalty of Peru without Charcas and Puno",
+   "note": "Counted as \"españoles\", which covers Peru-born whites and people accepted as white.",
+   "value": 135755,
+   "derived": true,
+   "formula": "scan reads 435,755; the seven rows 22,380 + 19,098 + 38,731 + 15,999 + 2,341 + 5,378 + 31,828 = 135,755, and the text gives 380,000 for Spaniards and mestizos together",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "31 ,828 435,755"
+  },
+  {
+   "metric": "population",
+   "group": "african_free",
+   "year": 1795,
+   "unit": "people",
+   "scope": "viceroyalty of Peru without Charcas and Puno",
+   "note": "Counted as free \"pardos\", a census category for free people of African descent. Free people outnumbered enslaved people.",
+   "value": 41256,
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "41 ,256 40,336"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1795,
+   "unit": "people",
+   "scope": "viceroyalty of Peru without Charcas and Puno",
+   "note": "Column checked by adding the intendancies.",
+   "value": 40336,
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "41 ,256 40,336"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1793,
+   "unit": "people",
+   "scope": "intendancy of Lima (coast and nearby highlands)",
+   "note": "74% of all the enslaved people in the viceroyalty.",
+   "value": 29763,
+   "source_ids": [
+    "unanue"
+   ],
+   "verification": "read_in_source",
+   "evidence": "22.370 Españoles , 63.181 Indios, 33 747 Mestizos , 17.864 Pardos libres, y 29.763 esclavos"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1573,
+   "unit": "people, or more",
+   "scope": "city of Lima and its district",
+   "note": "López de Velasco, royal cosmographer, compiled in Spain from reports. He also gives about 2,000 Spanish householders. A round figure, probably covering the farms round the city.",
+   "value": 12000,
+   "derived": true,
+   "formula": "number written in words: doce mil",
+   "source_ids": [
+    "velasco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tendrá como dos mil vecinos españoles, los treinta euco- ménderos, y los demás pobladores, tratantes y oficiales, y en su comarca veinte y cinco ó veinte y seis mil indios tributarios, repartidos en ciento treinta y seis repartimientos, los seis pues- tos en la Corona Real, los demás de particulares; están tasados 464 en cincuenta y cinco ó cincuenta y seis mil pesos; y asimismo de doce mil negros arriba"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1614,
+   "unit": "people",
+   "scope": "city of Lima",
+   "note": "Census of Viceroy Montesclaros; 744 people were listed separately as \"mulattoes\".",
+   "value": 10386,
+   "source_ids": [
+    "lima1614"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1614,
+   "unit": "people",
+   "scope": "city of Lima",
+   "note": "The usual total for the Montesclaros census. The French version of the Mercurio Peruano article that prints it is illegible at this figure in our scan (\"35,4^4\").",
+   "value": 25454,
+   "source_ids": [],
+   "verification": "recalled"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1629,
+   "unit": "people",
+   "scope": "city of Lima and its valley",
+   "note": "Cobo's estimate, not a count; about half the enslaved people lived mostly on farms in the valley. Year is the usual dating of his description, not printed beside the figure.",
+   "value": 60000,
+   "source_ids": [
+    "cobo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en todas ellas se cuentan de cinco á seis mil vecinos españoles, que con los entrantes y salientes serán hasta veinticinco mil almas; treinta mil negros esclavos de todo sexo y edades, de los cuales la mitad, poco mas Ó ménos, residen lo mas del tiempo en las chacras y heredades de este valle, y hasta cinco mil indios, asi mismo de todas edades, con que vienen á ser sesenta mil per- sonas, de toda suerte de gente, las que habitan esta ciudad"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1629,
+   "unit": "people",
+   "scope": "city of Lima and its valley",
+   "note": "Half of everyone Cobo counted. In words in the source: \"treinta mil negros esclavos\".",
+   "value": 30000,
+   "derived": true,
+   "formula": "number written in words: treinta mil",
+   "source_ids": [
+    "cobo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "treinta mil negros esclavos de todo sexo y edades, de los cuales la mitad, poco mas Ó ménos, residen lo mas del tiempo en las chacras y heredades de este valle"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1636,
+   "unit": "people",
+   "scope": "city of Lima",
+   "note": "49.7% of the city, against 11,088 whites. The extract gives no year; the page of Bowser it cites is said to hold the 1636 table, so we place it there.",
+   "value": 13620,
+   "source_ids": [
+    "bowser"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1700,
+   "unit": "people",
+   "scope": "city of Lima",
+   "note": "Count ordered by Viceroy Monclova to learn how many men could bear arms. It includes clergy, Native residents and enslaved people. The article that prints it says contemporaries doubted its accuracy.",
+   "value": 37259,
+   "source_ids": [
+    "mercurio"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Le comte Monclova , désirant de conhatlre quel était à Lima le nombre des konunes en état de porter les armes, fit, en 1700^ dresser un nouvel état, qui fut de 37,259 babitans^ y compris les religieux des deux sexes , les Indiens , les esclaves , etc."
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1746,
+   "unit": "people",
+   "scope": "city of Lima and adjoining land",
+   "note": "Drawn from confession lists just before the earthquake. The article thinks it exaggerated, perhaps to impress foreign powers.",
+   "value": 60000,
+   "source_ids": [
+    "mercurio"
+   ],
+   "verification": "read_in_source",
+   "evidence": "époque oii le comte Superunda était vice «roi, la popnjatioa de Lima et du territœre adjacent , était de 60,000 âmes S selon les registres des confesseurs"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1791,
+   "unit": "people",
+   "scope": "city of Lima, inside the walls",
+   "note": "Includes 17,215 Spaniards and 8,960 \"negros\"; the rest are mostly counted as mixed.",
+   "value": 52627,
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "según el censo celebrado últimamente por virtud de mis providencias , llegan á 52,627 personas las que ha- vitan esta dentro de sus muros; y siendo las Í7,2i5 Españoles, 3,219 Indios y 8,960 Negros , los restantes á aquel primer dato se componen de las castas mixtas , conocidas con el nombre de mulatos , mestizos"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1570,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1570-1576",
+   "note": "Series copied by Humboldt from a manuscript by the mining engineer Mothes. The crown began working the mine in September 1570. 9,137 quintals in the period. Registered output only.",
+   "value": 1305,
+   "derived": true,
+   "formula": "9,137 / 7 years, 1570-1576",
+   "period_end": 1576,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From 1570 to 1576 9,137 bape 1576 1586 60,000"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1577,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1577-1586",
+   "note": "60,000 quintals in the period. Registered output only.",
+   "value": 6000,
+   "derived": true,
+   "formula": "60,000 / 10 years",
+   "period_end": 1586,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1576 1586 60,000"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1587,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1587-1589",
+   "note": "Peak. Humboldt gives the same average, 10,500. 31,500 quintals in the period. Registered output only.",
+   "value": 10500,
+   "derived": true,
+   "formula": "31,500 / 3 years",
+   "period_end": 1589,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1586 1589 31,500"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1590,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1590-1598",
+   "note": "59,850 quintals in the period. Registered output only.",
+   "value": 6650,
+   "derived": true,
+   "formula": "59,850 / 9 years",
+   "period_end": 1598,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1590 1598 59,850"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1599,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1599-1610",
+   "note": "39,000 quintals in the period. Registered output only.",
+   "value": 3250,
+   "derived": true,
+   "formula": "(20,000 + 19,000) / 12 years",
+   "period_end": 1610,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1599 1603 20,000 1604 . 1610 19,000"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1611,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1611-1622",
+   "note": "89,463 quintals in the period. Registered output only.",
+   "value": 7455,
+   "derived": true,
+   "formula": "(30,000 + 59,463) / 12 years",
+   "period_end": 1622,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1611: 1615. 30,000 1616 1622 59,463"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1623,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1623-1645",
+   "note": "Comes to exactly 4,200 a year, so it may be a contract figure, not weighed output. 96,600 quintals in the period. Registered output only.",
+   "value": 4200,
+   "derived": true,
+   "formula": "96,600 / 23 years",
+   "period_end": 1645,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1623 1645 96,600"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1646,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1646-1666",
+   "note": "Treat with care: 1646-48 and 1651-66 come to exactly 6,820 a year, which is 620 drafted men times the contract quota of 11 quintals each. This looks like the quota, not the weighed output. 137,922 quintals in the period. Registered output only.",
+   "value": 6568,
+   "derived": true,
+   "formula": "(20,460 + 8,342 + 109,120) / 21 years",
+   "period_end": 1666,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "_ From 1646 to 1648 © 20,460 quintals. 16481650... 8,342 Hi ) 1651 1666 109,120"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1667,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1667-1672",
+   "note": "49,026 quintals in the period. Registered output only.",
+   "value": 8171,
+   "derived": true,
+   "formula": "49,026 / 6 years",
+   "period_end": 1672,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From 1667 to 1672 49,026 quintals"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1673,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1673-1683",
+   "note": "No figures survive in this series for 1684-1712. 60,000 quintals in the period. Registered output only.",
+   "value": 5455,
+   "derived": true,
+   "formula": "60,000 / 11 years",
+   "period_end": 1683,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1673 to 1683 60,000"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1713,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1713-1724",
+   "note": "41,283 quintals in the period. Registered output only.",
+   "value": 3440,
+   "derived": true,
+   "formula": "41,283 / 12 years",
+   "period_end": 1724,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From 1713.to 1724 41,283 quintals"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1725,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1725-1736",
+   "note": "38,882 quintals in the period. Registered output only.",
+   "value": 3240,
+   "derived": true,
+   "formula": "38,882 / 12 years",
+   "period_end": 1736,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1725 1736 38,882"
+  },
+  {
+   "metric": "mercury output, average per year",
+   "group": "n/a",
+   "year": 1737,
+   "unit": "quintals per year",
+   "scope": "Huancavelica, 1737-1748",
+   "note": "65,426 quintals in the period. Registered output only.",
+   "value": 5452,
+   "derived": true,
+   "formula": "65,426 / 12 years",
+   "period_end": 1748,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1737. 1748 65,426"
+  },
+  {
+   "metric": "mercury output",
+   "group": "n/a",
+   "year": 1790,
+   "unit": "quintals",
+   "scope": "Huancavelica",
+   "note": "After the roof of the great mine fell in. Account-book figure.",
+   "value": 2021,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1790 - + 2021 quintals"
+  },
+  {
+   "metric": "mercury output",
+   "group": "n/a",
+   "year": 1794,
+   "unit": "quintals",
+   "scope": "Huancavelica and nearby small workings",
+   "note": "Recovery came from small veins, not the old mine.",
+   "value": 4152,
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1794 - = 4152 95"
+  },
+  {
+   "metric": "Huancavelica mita: men assigned",
+   "group": "indigenous",
+   "year": 1586,
+   "unit": "men",
+   "scope": "provinces subject to the Huancavelica draft",
+   "note": "Kendall Brown's list of official drafts, from an extract of his 2001 article.",
+   "value": 3000,
+   "source_ids": [
+    "brown"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "Huancavelica mita: men assigned",
+   "group": "indigenous",
+   "year": 1645,
+   "unit": "men",
+   "scope": "provinces subject to the Huancavelica draft",
+   "note": "The figure then stayed on the books for the rest of the colonial period.",
+   "value": 620,
+   "source_ids": [
+    "brown"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "Huancavelica mita: men assigned",
+   "group": "indigenous",
+   "year": 1618,
+   "unit": "men",
+   "scope": "provinces subject to the Huancavelica draft",
+   "note": "2,000 in the general draft plus 200 more, after the viceroy struck off 800 whom the provinces could no longer supply.",
+   "value": 2200,
+   "derived": true,
+   "formula": "2,000 + 200",
+   "source_ids": [
+    "mem1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en todos los arrendamientos pasados se sacaban 200 Indios de las gruesas para obras y desmontes, y otros se pagaban de la Real Hacienda, y considerando que estos mismos podian servir en la labor y beneficio, capitulé con los mineros que repartiéndose estos 200 Indios mas, se obligasen á meter en los almace- nes 600 quintales demás de los 6,000 que están obligados por los 2,000 Indios del repartimiento general"
+  },
+  {
+   "metric": "Huancavelica mita: men actually obtained",
+   "group": "indigenous",
+   "year": 1724,
+   "unit": "men",
+   "scope": "provinces subject to the Huancavelica draft",
+   "note": "Under the governor Casaconcha, against 620 on paper. The viceroy says the 620 had never been filled. Year approximate.",
+   "value": 447,
+   "source_ids": [
+    "mem3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fue el de 620 Indios , pero este muchos años há que ha sido deseado y nunca cumplido : y el que en el goviemo que se ha referido tubo el Marqués de Casaconcha se pudo conseguir , fue solamente de 447"
+  },
+  {
+   "metric": "price of an enslaved man aged 16-25, sold with guarantee",
+   "group": "african_enslaved",
+   "year": 1561,
+   "unit": "pesos of 8 reales",
+   "scope": "Lima market",
+   "note": "1560-62. From Frederick Bowser's sample of 5,753 sales in Lima notary records, 1560-1650, as reprinted by the central bank.",
+   "value": 397,
+   "source_ids": [
+    "prices"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "price of an enslaved man aged 16-25, sold with guarantee",
+   "group": "african_enslaved",
+   "year": 1585,
+   "unit": "pesos of 8 reales",
+   "scope": "Lima market",
+   "note": "Highest figure in the extract. From Frederick Bowser's sample of 5,753 sales in Lima notary records, 1560-1650, as reprinted by the central bank.",
+   "value": 618,
+   "source_ids": [
+    "prices"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "price of an enslaved man aged 16-25, sold with guarantee",
+   "group": "african_enslaved",
+   "year": 1645,
+   "unit": "pesos of 8 reales",
+   "scope": "Lima market",
+   "note": "From Frederick Bowser's sample of 5,753 sales in Lima notary records, 1560-1650, as reprinted by the central bank.",
+   "value": 496,
+   "source_ids": [
+    "prices"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "price of an enslaved man aged 16-25, sold with guarantee",
+   "group": "african_enslaved",
+   "year": 1650,
+   "unit": "pesos of 8 reales",
+   "scope": "Lima market",
+   "note": "After Portugal broke from Spain in 1640 the legal supply through Portuguese contractors stopped. From Frederick Bowser's sample of 5,753 sales in Lima notary records, 1560-1650, as reprinted by the central bank.",
+   "value": 589,
+   "source_ids": [
+    "prices"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "daily wage",
+   "group": "indigenous",
+   "year": 1629,
+   "unit": "reales, plus food",
+   "scope": "drafted (mita) farm labourers, Lima valley",
+   "note": "Volunteers earned one or two reales more.",
+   "value": 2,
+   "derived": true,
+   "formula": "number written in words: dos reales",
+   "source_ids": [
+    "cobo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el jornal de cada indio son dos reales y de comer. Demás de estos indios de mita Ó reparticion, son muchos los que voluntariamente se vienen á alquilar de sus tierras, los cuales suelen ganar uno y dos reales mas cada dia que los primeros"
+  },
+  {
+   "metric": "daily hire of an enslaved worker",
+   "group": "african_enslaved",
+   "year": 1629,
+   "unit": "reales, paid to the owner",
+   "scope": "Lima",
+   "note": "Many householders lived by hiring people out in the squares.",
+   "low": 3,
+   "high": 4,
+   "derived": true,
+   "formula": "numbers written in words: tres y cuatro",
+   "source_ids": [
+    "cobo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "hay muchos vecinos que tienen por trato y granjería traer sus esclavos á ganar jornal, y estos se alquilan en las plazas á tres y cuatro reales cada dia para cualesquiera trabajo y ministerios"
+  },
+  {
+   "metric": "coin struck",
+   "group": "n/a",
+   "year": 1792,
+   "unit": "pesos per year",
+   "scope": "Lima mint, average of 1790-94",
+   "note": "27,967,566 pesos in five years. Smuggled metal and silver plate are not included.",
+   "value": 5593513,
+   "derived": true,
+   "formula": "27,967,566 / 5",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se han sellado 27,967,566 pesos 6 reales , que corres- ponden por año común"
+  },
+  {
+   "metric": "coin struck",
+   "group": "n/a",
+   "year": 1780,
+   "unit": "pesos per year",
+   "scope": "Lima mint, average of 1772-89",
+   "note": "The viceroy gives the five-year equivalent, 22,199,368 pesos.",
+   "value": 4439874,
+   "derived": true,
+   "formula": "22,199,368 / 5",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "los i 8 contados desde 1772 á 1789 , se manifiesta haverse acuñado 22,199,368"
+  },
+  {
+   "metric": "tribute assessed",
+   "group": "indigenous",
+   "year": 1793,
+   "unit": "pesos per year",
+   "scope": "viceroyalty of Peru without Charcas",
+   "note": "Paid by 141,248 Native men. Pensions and charges took 374,052 pesos of the total receipts.",
+   "value": 885586,
+   "source_ids": [
+    "unanue"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Exentos por edad, sexo y dest. 173.6 1 5. Quedan útiles contribuyentes. 141.248. ) . . Contribución . . y • « Pensiones T ribntos . . 885.586"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "silver and gold",
+   "from": 1532,
+   "to": 1810,
+   "rank": 1,
+   "labour": "drafted and hired Andean workers",
+   "destination": "Lima, then Spain",
+   "text": "Treasure was most of what Peru sent to Spain. In 1785-89 silver and gold made up 88% of registered exports to Spain; farm goods and other produce made up the rest.",
+   "derived": true,
+   "formula": "27,861,700 / 31,486,357 = 88%",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "27,861,700 4 Vs 3,624,656 7 31,486,357 3 Vs"
+  },
+  {
+   "commodity": "mercury (quicksilver)",
+   "from": 1570,
+   "to": 1810,
+   "rank": 2,
+   "labour": "drafted Andean villagers, later hired and free gatherers",
+   "destination": "Potosí, Oruro and the mines of Peru; New Spain in bad years",
+   "text": "A viceroy wrote in 1621 that the refining of all Peru's silver depended on the mercury of Huancavelica.",
+   "recalled_part": "It was the only large mercury mine in the Americas. Destinations are from other passages.",
+   "source_ids": [
+    "mem1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Guancavelica, pues del azogue que procede de ella, pende el beneficio de toda la j)lata con que este Reino enriquece no solo la Monarquía de España, pero lo restante del mundo"
+  },
+  {
+   "commodity": "sugar, wine, brandy, olives, wheat",
+   "from": 1550,
+   "to": 1810,
+   "rank": 3,
+   "labour": "enslaved Africans and their descendants; Andean draft labour in the early period",
+   "destination": "Lima, Panama, Chile, Potosí",
+   "text": "In the 1740s two Spanish officers reported that all the fields and plantations round Lima, sugar among them, and in the other coast valleys were worked by enslaved Black people.",
+   "recalled_part": "The wider list of crops and the destinations.",
+   "source_ids": [
+    "ulloa"
+   ],
+   "verification": "read_in_source",
+   "evidence": "All these fields and plantations are cultivated by negro slaves, purchased for this service ; and the same is seen in the other improved parts of Valles."
+  },
+  {
+   "commodity": "wine and olive oil",
+   "from": 1600,
+   "to": 1650,
+   "rank": 4,
+   "labour": "enslaved Africans and Andean labourers",
+   "destination": "Lima and the Pacific coast",
+   "text": "By about 1629 the coast grew its own wine and oil, and the price had fallen. Cobo thought Lima used 400,000 to 500,000 arrobas of wine a year. That is his guess, and it looks high for the population.",
+   "recalled_part": "Who did the vineyard work.",
+   "source_ids": [
+    "cobo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "vino y aceite, porque es cosecha propia de su comar- POR EL P. BERNABÉ COBO. 71 ca; y con la abundancia han bajado mucho los precios de estos fru- tos, de poco tiempo á esta parte, de manera que una arroba de vino añejo vale tres Ó cuatro pesos, y se gastan cada año en esta ciudad de cuatrocientas á quinientas mil arrobas de vino, y el ar— roba de aceite vale de seis 4 ocho pesos"
+  },
+  {
+   "commodity": "liquor and coarse cloth",
+   "from": 1776,
+   "to": 1796,
+   "rank": 5,
+   "labour": "Andean textile workers, enslaved coast workers",
+   "destination": "Río de la Plata viceroyalty (including Potosí)",
+   "text": "In the 1790s Peru sold liquor, coarse cloth and other goods to the viceroyalty of the Río de la Plata, with a balance in its favour of more than a million pesos a year.",
+   "recalled_part": "That viceroyalty included Potosí, split from Peru in the 1770s. Who made the goods.",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "con las provincias del nuevo Virrey nato del Rio de la Plata. Este consiste en la exportación de licores, ropas ordinarias y otros artí- culos de su natural producción, que le reporta la ventaja de mas de un millón de pesos anualmente"
+  }
+ ],
+ "life": [
+  {
+   "aspect": "work",
+   "period": "about 1629",
+   "text": "Native and enslaved workers did the city's labour. Cobo wrote that the whole weight of the republic lay on their shoulders, and that householders bought Black workers to replace Native ones as Native numbers fell.",
+   "source_ids": [
+    "cobo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A esta clase pertenecen los indios y ne- gros esclavos, sobre cuyos hombros carga todo este peso. Al princi- pio de la ciudad era mucho mayor el número de indios que servia en estos oficios, los cuales repartia el gobierno 4 los vecinos por cédula y padron, conforme á la necesidad de cada uno, asi por ha- ber en aquellos tiempos poco número de negros, como por ser mu- cho mayor que ahora el que habia de indios; los cuales al paso que se van disminuyendo, va el gobierno acrecentando los repartimien- tos y mitas, que asi llaman á estas distribuciones, y los vecinos comprando negros que sostituyan por los indios"
+  },
+  {
+   "aspect": "dress",
+   "period": "1740s",
+   "text": "Cloth did not mark rank in Lima. Anyone could wear what they could buy, and a craftsman of part-African descent might dress as finely as someone much richer.",
+   "source_ids": [
+    "ulloa"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the use of ail sorts of cloth being allowed, every one wears what he can purchase. 55 A VOYAGE TO Boox VII. purchase. So that it is not uncommon to see a mu- latto, or any other mechanic, dressed in a tissue equal to any thing that can be worn by a more opulent person"
+  },
+  {
+   "aspect": "work",
+   "period": "1740s",
+   "text": "Black people and people of mixed descent were the majority of Lima and most of its craftsmen. Native people farmed, made pottery and brought food to market.",
+   "source_ids": [
+    "ulloa"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tue Negroes, Mulattoes, and their descendants, form the greater number of the inhabitants ; and of these areihe greatest part ofthe mechanics; though here the Europeans also follow thesame cecupations, which are not at Lima reckoned disgraceful to them, as they are at Quito; for gain being herethe universal passion, | the inhabitants pursue it bymeans of any trade, without regard to its being followed by Mulattoes, interest here preponderating against any other consideration. Tue third, and last class of inhabitants, are the Indians and Mestizos, but these are very smallin pro- portion to the largeness of the city, and the multitudes of the second class. 7 ‘hey are employ ed in agricul- ture, in making earthenware, and bringing all kinds of provisions to market"
+  },
+  {
+   "aspect": "law",
+   "period": "1740s",
+   "text": "Owners sent enslaved people to the bakeries as a punishment. They were made to work all day and part of the night with little food and sleep, for wages paid to the owner.",
+   "source_ids": [
+    "ulloa"
+   ],
+   "verification": "read_in_source",
+   "evidence": "their own slaves, the bakers are also obliged to receive any delivered up to them by their masters to work as a punishment ; and for these, besides finding the slaves in provisions, they pay the master the usual Wages in money or In bread. This punishment is the severest that can be inflicted on them, and, indeed, all the hardships and cruelties sf the galleys are less than what these wretches are obliged to undergo. They are forced to work the whole day and part of the night, with little food and less sleep; so that in a few days the most vigor- ous and stubborn slave becomes weak and submis- sive"
+  },
+  {
+   "aspect": "health",
+   "period": "1790s",
+   "text": "Enslaved farm workers near Lima were badly fed and sent out at four or five in the morning to cut fodder. The viceroy listed this work among the reasons so many died.",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "otros atribuyen la falta de la parte ínfima de Negros esclavos al duro y penoso trabajo que se exercita en las fincas rústicas de los contornos de esta capital : digo así á V. E., porque esta nación de temperamento frígido, después de mal alimentada , la obligan en este pai& sus amos á cortar la yerba, que es de abundante consumo para el abasto de la caballería , desde las quatro á cinco de la mañana en el ibierno"
+  },
+  {
+   "aspect": "health",
+   "period": "1790s",
+   "text": "The hospital of San Bartolomé, for free and enslaved Black people and people of part-African descent, was the most run down in Lima.",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Pero sobre todos el de San Bartolomé , destinado para los Ne- gros así libres como esclabos, y demás jcastas que se derivan de la mixtión de estos con los Españoles, era el que tocaba en la última línea dé su abatimiento"
+  },
+  {
+   "aspect": "religion",
+   "period": "1790s",
+   "text": "Black people in the Lima district belonged to \"nations\", among them Mandinga, Carabalí and Congo. Each had two chiefs, elected for life in a chapel of the Rosary.",
+   "source_ids": [
+    "mercurio"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Les castes principales des nègres occupés mixtrayanx domestiques ti ruraux dans le district de Lima , sont celles des Terrano* vans, des Lucomes, des Mandingues , des Gambnndians , des Carabalies , des Cangaes , desCfaalas, des Huarochiries, des Congos et des Misanguans. Plusieurs de ces dénomina- tions, telles que celle d'Huarocbiries, ont été données arbitrairement; et d'autres, comme eeHe de Terranoyans, dérivent du nom du pays où ceux auxquels on l'applique ont été débarques. Chaque caste est soumise à deux cliefe, qW sont éli» par la confrairie , et demeurent en exercice jusqu'à la mort. L'élection se fait dans ia chapelle de Notre-Dame du Rosaire"
+  },
+  {
+   "aspect": "towns",
+   "period": "about 1629",
+   "text": "El Cercado was a Native parish beside Lima with about 200 houses and 800 people of age for confession. Its people spoke Spanish, sold food in the city, and were known as musicians. Between them they also owned more than 80 enslaved Black people.",
+   "source_ids": [
+    "cobo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tiene al presen- te como doscientas casas y ochocientas almas de confesion, y es- tán tan bien instruidos en policía y cristiandad estos indios, que se señalan entre los demas de este Reino con conocida ventaja; están tan españolados que todos generalmente, hombres, y mugeres, en tienden y hablan nuestra lengua; en el tratamiento de sus personas y aderezo de sus casas parecen españoles, y basta decir, para prue- ba de esto, que entre todos ellos tienen mas de ochenta negros esclavos de que se sirven, que todos los demas indios del Reino juntos no deben tener otros tantos. Es este pueblo y barrio de muy grande socorro y regalo para esta ciudad, porque allende los de él traen á vender á las plazas de ella muchas cosas de legumbres, fru- tas, aves, huevos y otras de este género; muchos de estos indios son estremados músicos de voces"
+  },
+  {
+   "aspect": "family",
+   "period": "1750s",
+   "text": "Native children were taken from highland villages to Lima as servants, or placed with tailors, shoemakers and barbers. The viceroy wanted officials and priests to prevent it.",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Corregidores y curas zelen que no se estraigan de sus pueblos en tierna edad los Indios , que con el pretesto de que quedan sin padres 7 TOMO IV. 25 98 MEMORIAS DE LOS VIREYES. que los cuiden , ó porque estos se allanan creyendo que mejoran de fortuna , se hace obsequio de enviarlos para que sirvan á la mano , y de ellos se llenan las tiendas de sastres , zapateros y barberos , á que mas comunmente los aplican"
+  },
+  {
+   "aspect": "health",
+   "period": "1712-14",
+   "text": "A French engineer wrote that mercury entered the bodies of the Huancavelica miners, so that most of them trembled and \"die stupid\", their minds dulled.",
+   "source_ids": [
+    "frezier"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Work at the Mines has contributed much towards it, efpe- cially thofe of Guancavelica, becaufe, when they have been there a while, the Quickfilver does fo penetrate into them, that moft of them have a Quaking, and die ftupid"
+  },
+  {
+   "aspect": "food",
+   "period": "1690s-1740s",
+   "text": "Wheat failed near Lima after the earthquake of 1687. Farmers turned to clover and sugar cane, and later wheat came from Chile. Ulloa blamed vapours from the quake.",
+   "recalled_part": "Plant disease is a modern suggestion.",
+   "source_ids": [
+    "ulloa"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Berore the earthquake in 1687, when this city suffered in so deplorable a manner,: the harvests of wheat and barley were sufficient to supply the wants’ of the country without any importation, especially of wheat; but by this convulsion of nature, the soil was so vitiated, that the wheat rotted soon after ié was sown, occasioned, probably, by the vast clouds of sulphureous particles then exhaled, and the prodi- gious quantities of nitrous effluvia diffused through it. This obliged the owners of the lands to apply them to other uses, and accordingly many of them were turned into meadows of clover, plantations of sugar-canes, and other vegetables, which they found not subject to the same misfortune. After the land had conti- nued forty years inthis state of sterility, the husband- men began to perceive such alteration in the soil, as promised a speedy return to its former goodness. Accordingly some trials were successfully made with wheat, and by degrees that grain was fouad to _ thrive as before that dreadful event. But whether it be from the other plants, which have been culti- vated in those parts, or from any mistrust of the husbandmen, the same quantity has not been sown as before. Itis natural to think that the late dread- ful earthquake must have had the same pernicious effects on the soil ; though by means of the establish- ment of the corn trade. with Chili"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Inca state",
+    "Spain"
+   ],
+   "from": 1532,
+   "to": 1533,
+   "nature": "war",
+   "text": "Held prisoner by Pizarro, the Inca ruler Atahualpa offered to fill a room with gold and to fill it twice over with silver.",
+   "recalled_part": "He was seized at Cajamarca in November 1532 in a massacre of his followers. The Spaniards took the ransom and killed him in July 1533.",
+   "source_ids": [
+    "xeres"
+   ],
+   "verification": "read_in_source",
+   "evidence": "he would give his captors a great quantity of gold and silver. The Governor asked him : \" How much can you give, and in what time V Atabaliba said : \" I will give gold enough to fill a room twenty-two feet long and seventeen wide, up to a white line which is half way up the wall.\" The height would be that of a man^s stature and a half. He said that, up to that mark, he would fill the room with different kinds of golden vessels, such as jars, pots, vases, besides lumps and other pieces. As for silver, he said he would fill the whole cham- ber with it twice over"
+  },
+  {
+   "parties": [
+    "Native people of the Lima valley",
+    "Spanish settlers"
+   ],
+   "from": 1535,
+   "to": 1550,
+   "nature": "land_loss",
+   "text": "Lima was built on Native farmland. Its people lost their fields and water channels and were scattered to other valleys.",
+   "source_ids": [
+    "cieza"
+   ],
+   "verification": "read_in_source",
+   "evidence": "But now there are few native Indians, for, as the city was built on their land, and as their fields and water-courses were taken from them, some have now gone to one valley and some to another"
+  },
+  {
+   "parties": [
+    "Chincha",
+    "Spain"
+   ],
+   "from": 1532,
+   "to": 1550,
+   "nature": "war",
+   "text": "Chincha, a rich coast lordship, was said to have had more than 25,000 men at the conquest. About 1550 Cieza thought barely 5,000 were left. He blames \"strifes and misfortunes\"; disease is not named here.",
+   "source_ids": [
+    "cieza"
+   ],
+   "verification": "read_in_source",
+   "evidence": "when the Marquis conquered it, it contained more than 25,000 men. At pre- sent, I believe, that there are barely 5000, such have been the strifes and misfortunes they have gone through"
+  },
+  {
+   "parties": [
+    "Andean communities",
+    "Spanish encomenderos"
+   ],
+   "from": 1534,
+   "to": 1720,
+   "nature": "tribute",
+   "text": "Around 1571 some 300 encomenderos in the Lima district held 200 grants of Native people, taxed at 750,000 pesos a year. ",
+   "recalled_part": "A grant gave the right to tribute, not title to land.",
+   "derived": true,
+   "formula": "numbers written in words",
+   "source_ids": [
+    "velasco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "los Lres- cientos encomenderos, y los demás pobladores, oficialos y tra- tantes, y doscientos repartimientos de indios tasados eu sete- cientos cincuenta mil pesos, en trescientos ó cuatrocientos pueblos y naciones, porque uo están reducidos á puchlos, de manera que se puede hacer suma dellos, y en ellos trescien- tos mil indios tributarios"
+  },
+  {
+   "parties": [
+    "Coast and highland communities",
+    "Spanish landowners of Lima"
+   ],
+   "from": 1570,
+   "to": 1650,
+   "nature": "forced_labour",
+   "text": "Viceroy Toledo set a labour draft for Lima's farms. Coast villages sent 356 men each summer and highland villages came in winter.",
+   "derived": true,
+   "formula": "trescientos cincuenta y seis = 356",
+   "source_ids": [
+    "cobo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El Virey Don Francisco de Toledo puso en estos repartimientos de indios el órden y forma que hasta ahora se guarda, si bien con menor número de indios que el que señaló para el servicio de es- ta ciudad, para lo cual mandó que de invierno acudiesen á servir los de la Sierra, que estan encomendados en vecinos de esta ciu- dad, y de verano los naturales de los llanos, y señaló el número que de cada repartimiento y encomienda habia de venir. La reparticion que hizo de los pueblos de los llanos pondré aqui, con los que al presente acuden de la Sierra y sunraje (?) de camino, los que eran en aquella sazon encomenderos y costa de la mar. Asignó pues, en tiempo de verano trescientos cincuenta y seis in- dios"
+  },
+  {
+   "parties": [
+    "Highland provinces",
+    "Spanish crown and the miners' guild"
+   ],
+   "from": 1571,
+   "to": 1812,
+   "nature": "forced_labour",
+   "text": "Villages were ordered to send men to the Huancavelica mercury mine. In 1621 the viceroy reported that the villages supplying it were fast dying out.",
+   "source_ids": [
+    "mem1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "digo que es inmenso el trabajo que los Indios padecen; y así ha mostrado la expe- riencia, que se van acabando muy á priesa los repartimientos que enteran esta mina"
+  },
+  {
+   "parties": [
+    "Free Black people and people of part-African descent",
+    "Spanish city governments"
+   ],
+   "from": 1572,
+   "to": 1600,
+   "nature": "law",
+   "text": "Toledo's town ordinances barred free Black people from keeping their own house unless they were craftsmen with a public shop. Those who sheltered others after dark faced fines and 100 lashes.",
+   "source_ids": [
+    "toledo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Ordeno y mando, que ningún negro ni mulato horro pueda tener pasa por sí, si no fuere oficial y tuviere tienda públi- ca del dicho oficio, y en tal ca^so que no pueda acoger en su casa ningún negro horro ni cautivo, so pena, que si después de anochecido se hallaren, incurra por la primera vez en pena de veinte pesos, y por la segunda en otros tantos, y que le sean dados cien azotes públicamente"
+  },
+  {
+   "parties": [
+    "Enslaved Africans",
+    "Native Andeans",
+    "Spanish crown"
+   ],
+   "from": 1600,
+   "to": 1713,
+   "nature": "law",
+   "text": "Spanish law banned sex between Black and Native people. Black men were to be castrated for it and Black women beaten. Frezier thought such laws kept enslaved people on their masters' side.",
+   "source_ids": [
+    "frezier"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Laws of the Kingdom have alfo provided, that there fhould be no Al- liances between them, for the Black Men and Women are exprefly forbid having any Carnal Communication wit'a M m 2 the 2,68 M Voyage to the Indidn Men and Women, upon Penalty to the Black Males to have their Genitals cut off, and the Females to be Severely baftinado'd ; thus the Black Slaves, who in other Coiantes arc Enemies to the Whites, here take Part with"
+  },
+  {
+   "parties": [
+    "Huarochirí villages",
+    "Spain"
+   ],
+   "from": 1750,
+   "to": 1750,
+   "nature": "resistance",
+   "text": "After a plot in Lima was broken up, villages in Huarochirí rose. They killed the deputy governor and his party, wrote to other provinces for support, chose captains and broke the bridges.",
+   "recalled_part": "From the next page of the same report: seven were executed on the spot and two in Lima.",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "mas inmediatamente tube aviso de haberse levantado algunos pueblos en la de Huarochiri , y que uno de los cabezas de la conspiración de esta ciudad, convocados sus parientes y parciales , habia á la media noche puesto fuego á la casa del teniente general de aquel distrito, que le soUcitaba para aprehenderle, á quien, y atraerse (1) personas y criados que le acompaaaban, dieron muerte con crueles y bárbaras demostraciones de encono , ejecutadas en sus cadá- veres , y pagaron todos con la vida el imprudente desprecio que les ocasionó la falsa seguridad con que se entregaron á un descuidado sueíio; y con esta novedad suspendí la publicación del indulto por con- siderarle en tales circunstancias de una benignidad intempestiva que aumentaria la insolencia. • La de estos indios llegó al estremo de perseguir y despeñar de una eminencia al Corregidor del quinquenio antecedente y un criado cjue le acompaiíaba en la fuga , de escribir cartas conmoviendo el resto de la provincia y pueblos de las inmediatas , formar cuerpos de guardias , elegir cabos, quebrar puentes"
+  },
+  {
+   "parties": [
+    "Native conspirators in Lima",
+    "Black residents of Lima"
+   ],
+   "from": 1750,
+   "to": 1750,
+   "nature": "alliance",
+   "text": "The Lima plotters sounded out some Black residents, offering freedom and a share in power. The viceroy counted on hostility between the castes to stop such alliances.",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "también tentaron algunos Negros ofreciéndoles libertad , sugiriendo el varilar de dominación\" por interés común de otras castas, cuya diversidad de genios las hace difí- cilmente unibles , y son humores cuya oposición conduce á mantener sano y sin alteración nociva este cuerpo"
+  },
+  {
+   "parties": [
+    "Andean communities",
+    "Spanish corregidores"
+   ],
+   "from": 1700,
+   "to": 1780,
+   "nature": "trade",
+   "text": "District governors sold goods to the people they ruled. The trade was illicit but winked at. In 1751 the king ordered boards in Lima, Mexico and Bogotá to set the goods and prices.",
+   "recalled_part": "Native households were forced to buy. The sales were abolished after the rising of 1780.",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "porque teniéndose por clandestino su comercio , el ernpeao de no ha- cer constar judicialnaente la negociación habia hecho disimular su co- branza. El Rey en 15 de Junio de 17S1 se sirvió espedir Real cédula, en que haciéndose cargo de lo que sobre el asunto le habian informado los Virreyes del Perú y Nueva Espaíia , manda que en las capitales de Lima , Méjico y Santa Fée se forme una junta de cuatro ministros , presidida de su respectivo Virrey, y que sean de los mas prácticos de las provincias , con el fiscal de la Audiencia , y. que estos enterados de los géneros que se necesitan en los corregimientos , sus precios y con- sumos , dispongan el correspondiente arancel , y que se entregue al Corregidor para su puntual observancia , fijándose en las puertas ó ca- sas donde asista durante el tiempo de su empleo , con la pena al que excediese de privación de oficio y del cuatro tanto"
+  },
+  {
+   "parties": [
+    "Túpac Amaru and Micaela Bastidas' movement",
+    "Spanish officials",
+    "loyal Andean lords"
+   ],
+   "from": 1780,
+   "to": 1783,
+   "nature": "resistance",
+   "text": "Prisoners taken with Túpac Amaru included his half-sister Cecilia, Tomasa Tito, the hereditary lady of Acos, and Black runaways. One, Antonio Oblitas, had been the executioner of his own master, the governor Arriaga.",
+   "recalled_part": "José Gabriel Condorcanqui took the name Túpac Amaru; his was the largest rising in colonial Peru. His wife Micaela Bastidas ran supply and strategy. Other Andean lords, Pumacahua among them, fought for the crown.",
+   "source_ids": [
+    "angelis"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Cecilia Tupac-Amaru, su media hermana; su primo, Patricio Noguera; el Coronel José Mamani; los Comandantes, el de artilleria, Ramon Ronce; Diego Ponce; Diego Verdejo, pariente del tirano; Andres Castelo, Felipe Mendizabal, Isidro Puma, Mariano Castaño, Sargento Mayor; Diego Ortigosa, Asesor; Manuel Gallegos, plumario; Melchor Arteaga mayordomo de ganados; Blas Quiñones, mayordomo mayor; Tomasa Tito, cacica de Acós; José Venela, confidente; Estevan Vaca, fundidor de artilleria; Francisco Torres comisionado principal; Lucas Colque, Comisario y alcalde; cuatro capitanes, dos tenientes, algunos soldados y negros huidos de particulares, entre ellos Antonio Oblitas, esclavo de D. Antonio Arriaga, y el mismo que fué su verdugo en Tinta"
+  }
+ ],
+ "mother_country": [
+  {
+   "from": 1571,
+   "to": 1572,
+   "text": "Viceroy Toledo toured Peru in person and wrote town laws as he went, because he found places without ordinances or with ordinances that served the rich.",
+   "source_ids": [
+    "toledo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en esta visita general que por mandado de S.M., por mí persona voy haciendo en estos Reinos, he ha- llado en estos la mas falta que en algunas cosas sustanciales las repúblicas no tienen estatutos y ordenanzas municipales en que esté proveído lo que se debe hacer en ellas y en otras laa ordenaaiEas estáti agraviadas y tienen mas final inierés y particular de los ricos que no al común"
+  },
+  {
+   "from": 1625,
+   "to": 1640,
+   "text": "Lima's treasury paid for the war in Chile, the Pacific fleet, the Callao garrison and the mercury mine, about a million ducats a year.",
+   "derived": true,
+   "formula": "un millon de ducados = 1,000,000",
+   "source_ids": [
+    "cobo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "todo el gasto que se hace en sustentar la guerra de Chile y la armada Real de este Mar del Sur, con el Presidio del Callao. Tten el gasto que ticne el beneficio de los Azogues de Guancavelica y censos que hay impuestos en esta Caja, parte del salario de las cátedras de la Universidad de esta ciudad, y del Patriarca de las Indias, situaciones que tienen en esta Real Caja los hospitales «le San Andres y Santa Ana de esta ciudad y la fábrica de la iglesia Catedral, con otros gastos extraordinarios, cuya suma llega 4 un millon de ducados en cada año"
+  },
+  {
+   "from": 1681,
+   "to": 1690,
+   "text": "By the 1680s only 5% of royal income in Peru went to Castile. The rest stayed to pay for defence and officials.",
+   "source_ids": [
+    "andrien"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "from": 1743,
+   "to": 1756,
+   "text": "Eighteen licensed ships reached Callao between 1743 and about 1756, and none had been wrecked.",
+   "recalled_part": "They came round Cape Horn, singly, in place of the old fleets to Panama.",
+   "derived": true,
+   "formula": "diez y ocho = 18",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "diez y ocho registros que han llegado al Callao en distintos tiempos y estaciones , desde el año de 1743 ninguno ha naufragado , y han hecho felizmente sus viajes de ida y vuelta"
+  },
+  {
+   "from": 1718,
+   "to": 1778,
+   "text": "The crown cut Peru down. Quito went to New Granada in 1718, and the rich southern provinces went to the new viceroyalty of the Río de la Plata in 1778.",
+   "recalled_part": "The new viceroyalty was created in 1776; Quito was returned to Peru for a time and separated again in 1739.",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El del Perú ha perdido mucho de aquella grandeza local que tubo, tanto en tiempo de sus antiguos Emperadores Incas, quanto en aquel en que lo fixaron sus primeros conquistadores; pues si en el año de 1718 se le segregaron las provincias de Quito por el N,, se le desmembraron en el de 1778 por el S. las mas ricas y dilatadas que forman el respeto del nuevo Yirreynato del Rio de la Plata"
+  },
+  {
+   "from": 1778,
+   "to": 1796,
+   "text": "In the first ten years of \"free trade\", 1785-94, the viceroy put recorded shipments to Spain at 62.9 million pesos. By his reckoning that was about three times the rate of the galleon years 1714-39.",
+   "recalled_part": "Free trade meant trade among Spanish ports, not with foreigners.",
+   "derived": true,
+   "formula": "31,445,785 / (31,445,785 - 20,818,783) = 2.96",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en diez años de libre comercio , contados de 85 , á 94 se hayan dirigido á la metrópoli 62,887,566 pesos 5 reales , que corres- pondiendo á un quinquenio á 31,445,785 pesos 2 4/2 reales, ar- roja el cotejo de esta suma con la primera del comercio de ga- leones un exceso favorable de exportación de 20,818,783 pesos",
+   "note": "His own yearly customs table adds up to 59.4 million pesos: 31,486,357 for 1785-89 and 27,908,226 for 1790-94. Chart the table, not this total."
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "silver and gold",
+   "from_place": "peru",
+   "to_place": "spain",
+   "from": 1785,
+   "to": 1789,
+   "value": 27861700,
+   "unit": "pesos in five years",
+   "text": "Counted by the Lima customs office from ship registers; contraband is left out. ",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "27,861,700 4 Vs 3,624,656 7 31,486,357 3 Vs"
+  },
+  {
+   "commodity": "silver and gold",
+   "from_place": "peru",
+   "to_place": "spain",
+   "from": 1790,
+   "to": 1794,
+   "value": 23780977,
+   "unit": "pesos in five years",
+   "text": "Counted by the Lima customs office from ship registers; contraband is left out. The viceroy's text prints 25,780,977 in this scan, but the table and the total show 23,780,977.",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "23,780,977 O Vs 448,095 1 736,891 7 V. 955,111 2 Vs 344,020 5 V. 1,643,130 6 4,127,249 6 » » 5,668,482 3 Vs 5,699,590 5 Vi 9,240,951 6 Vs 1,752,727 3 Vs I 5,546,474 3 V. Vs 27,908,226"
+  },
+  {
+   "commodity": "farm goods and other produce",
+   "from_place": "peru",
+   "to_place": "spain",
+   "from": 1785,
+   "to": 1789,
+   "value": 3624656,
+   "unit": "pesos in five years",
+   "text": "Counted by the Lima customs office from ship registers; contraband is left out. ",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "27,861,700 4 Vs 3,624,656 7 31,486,357 3 Vs"
+  },
+  {
+   "commodity": "farm goods and other produce",
+   "from_place": "peru",
+   "to_place": "spain",
+   "from": 1790,
+   "to": 1794,
+   "value": 4127249,
+   "unit": "pesos in five years",
+   "text": "Counted by the Lima customs office from ship registers; contraband is left out. Up 14% while treasure fell.",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "23,780,977 O Vs 448,095 1 736,891 7 V. 955,111 2 Vs 344,020 5 V. 1,643,130 6 4,127,249 6 » » 5,668,482 3 Vs 5,699,590 5 Vi 9,240,951 6 Vs 1,752,727 3 Vs I 5,546,474 3 V. Vs 27,908,226"
+  },
+  {
+   "commodity": "European goods",
+   "from_place": "spain",
+   "to_place": "peru",
+   "from": 1785,
+   "to": 1789,
+   "value": 42099313,
+   "unit": "pesos in five years, landed cost",
+   "text": "Value once in Lima warehouses, freight and charges included, so not comparable with registered exports.",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en Lima entraron de la Península 42,099,313 pesos 6 5/8 reales , incluso el principal y costos de los efectos basta estar puestos en sus almacenes"
+  },
+  {
+   "commodity": "European goods",
+   "from_place": "spain",
+   "to_place": "peru",
+   "from": 1790,
+   "to": 1794,
+   "value": 29091220,
+   "unit": "pesos in five years, landed cost",
+   "text": "Same basis as 1785-89.",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "haver ascendido la importación á 29,091,220 pesos 5 1/2 reales, y á 31,889,500"
+  },
+  {
+   "commodity": "mercury",
+   "from_place": "peru",
+   "to_place": "new_spain",
+   "from": 1674,
+   "to": 1678,
+   "value": 3500,
+   "unit": "quintals",
+   "text": "Sent to Mexico's silver mines under Viceroy Castellar.",
+   "source_ids": [
+    "mem1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "los 3,500 quintales remitidos á la Nueva España"
+  },
+  {
+   "commodity": "mercury",
+   "from_place": "peru",
+   "to_place": "new_spain",
+   "from": 1681,
+   "to": 1689,
+   "value": 6000,
+   "unit": "quintals",
+   "text": "Sent under Viceroy La Palata.",
+   "derived": true,
+   "formula": "seis mili = 6,000",
+   "source_ids": [
+    "mem2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "seis mili quintales de azo- gue que he remitido á la Nueba España"
+  },
+  {
+   "commodity": "mercury",
+   "from_place": "peru",
+   "to_place": "new_spain",
+   "from": 1753,
+   "to": 1755,
+   "value": 10000,
+   "unit": "quintals",
+   "text": "Two shipments of 5,000. The second left Callao on 1 October 1755.",
+   "recalled_part": "From nearby passages of the same report: the first left on 1 October, probably 1753, for Acapulco, after a collapse at the Almadén mine in Spain.",
+   "derived": true,
+   "formula": "2 x 5,000 (first shipment printed \"5,000\", second in words)",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se\" dispuso segunda remi- sión de otros cinco mil quintales , que se hizo en el año de 755 , y salieron del Callao el dia I de Octubre"
+  },
+  {
+   "commodity": "mercury",
+   "from_place": "peru",
+   "to_place": "new_spain",
+   "from": 1758,
+   "to": 1759,
+   "value": 4000,
+   "unit": "quintals",
+   "text": "Two ships in successive years carried 2,000 each.",
+   "recalled_part": "From the same page: Almadén had collapsed again, and the king had asked for 3,000 to 6,000.",
+   "derived": true,
+   "formula": "2,000 + 2,000",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se pudieron aprontar 2,000 qqs. que navegaron por Noviembre del mismo año de 7S8 en la fra- gata nombrada San José con las capitulaciones que constarán de la contrata hecha por D. Pedro de Sotomayor, su dueño, con los oficiales Reales. Y en el año siguiente remití otros 2,000 qqs. en la ñagata nombrada Santa Bárbara"
+  },
+  {
+   "commodity": "mercury",
+   "from_place": "peru",
+   "to_place": "central_america",
+   "from": 1753,
+   "to": 1756,
+   "value": 1000,
+   "unit": "quintals",
+   "text": "Two lots of 500 to Guatemala in successive years. The years are not printed beside the figures.",
+   "derived": true,
+   "formula": "500 + 500",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A Guatemala se remitieron prontamente 500 quintales en dicho año , y en el siguiente otros 500"
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "panama_cartagena",
+   "to_place": "peru",
+   "from": 1629,
+   "to": 1629,
+   "value": 1300,
+   "unit": "people landed at Callao per year",
+   "text": "Cobo's estimate of enslaved people entering through Callao; the crown took 25 reales on each person.",
+   "derived": true,
+   "formula": "mil y trescientos = 1,300",
+   "recalled_part": "They had crossed the Atlantic to Cartagena, then Panama, then the Pacific. Deaths on the way are not counted.",
+   "source_ids": [
+    "cobo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "de los derechos que le vienen de la entrada de los negros en este reino, á razon de veinte y cinco reales cada uno; y los negros que entrarán al año por el puerto de esta ciudad, se- rán como mil y trescientos",
+   "note": "A second leg of the journey. These people are already inside the SlaveVoyages landings for the Spanish Circum-Caribbean (52,804 in 1626-50), so do not add them to Atlantic totals. The panama_cartagena dossier carries the same trade as 1,000 to 1,500 a year for 1600-50; use one of the two."
+  }
+ ],
+ "events": [
+  {
+   "year": 1533,
+   "title": "Ransom melted and shared out",
+   "text": "Atahualpa's ransom was melted down: 51,610 marks of silver and a mass of gold. After the king took a fifth, it was divided among Pizarro's men.",
+   "source_ids": [
+    "xeres"
+   ],
+   "verification": "read_in_source",
+   "evidence": "it was found to make a total of 326,539 pesos of good gold.^ After deducting the fees of the founder, the Royal fifth amounted to 262,259 pesos of pure gold. Of the silver there were 51,610 marcs, of which 10,121 marcs of silver formed the Royal fifth.^ All the rest, after the Royal fifths and the fees of the founder had been deducted, was divided amongst all the conquerors who accompanied the Governor"
+  },
+  {
+   "year": 1535,
+   "title": "Lima founded",
+   "text": "Pizarro founded the city on 18 January 1535.",
+   "source_ids": [
+    "xeres"
+   ],
+   "verification": "read_in_source",
+   "evidence": "twelve citizens of Lima, when Pizarro founded that city on January 18th, 1535"
+  },
+  {
+   "year": 1570,
+   "title": "Crown begins work at Huancavelica",
+   "text": "The great mercury mine was worked for the king from September 1570. The find is credited to an Andean man, Gonzalo Navincopa, but the Incas already used its red cinnabar as body paint.",
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The discovery of the great quicksilver-mine, is generally attributed to the Indian Gonzalo Abincopa or Navimcopa ; but it is certain that it goes back to a period long before 1567, since the Incas made use of cinnabar (limbi) in painting themselves, and procured it from the mountains of Palcas. The working of the mine of the Cerro de Santa Barbara on account of the Crown, began how- ever only in the month of September 1570"
+  },
+  {
+   "year": 1572,
+   "title": "Last Inca ruler executed",
+   "text": "Viceroy Toledo's troops took Vilcabamba, and Túpac Amaru I was beheaded in Cuzco.",
+   "source_ids": [],
+   "verification": "recalled"
+  },
+  {
+   "year": 1687,
+   "title": "Earthquake of 1687",
+   "text": "The quake of 20 October ruined churches in many provinces.",
+   "source_ids": [
+    "mem2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en este año en que estamos reparando las ruinas que causaron los terremotos de el dia 20 de Octubre de 1687, llegan á 200,000 pessos los gastos, que por la Real hacienda se están haciendo en lebantar iglesias del todo arruinadas en las provincias , y reparar otras que amenazan ruina"
+  },
+  {
+   "year": 1746,
+   "title": "Earthquake ruins Lima",
+   "text": "At half past ten at night on 28 October an earthquake left the capital in ruins.",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el terremoto acae- cido el dia 28 de Octubre del año de 474.6, á las diez y media de la noche , porque sus consecuencias agitaron mi espíritu á vista de las innumerables necesidades á que no era posible ocurrir , y de la confu- sión en que se puso todo el orden y gobierno de esta capital , que quedó material y formalmente arruinada"
+  },
+  {
+   "year": 1746,
+   "title": "The sea destroys Callao",
+   "text": "Soon after the shaking, the sea drowned the port of Callao. Little was left of the town but pieces of wall, and every ship at anchor was lost.",
+   "recalled_part": "Only a couple of hundred of its several thousand people lived.",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La sumersión que padeció el puerto del Callao poco tiempo después del movimiento de tierra , no habiendo dejado la fuerza de sus aguas mas memoria de su población que algunos retazos de muralla , y la pér- dida de todos los vasos que se hallaban anclados ya por sumergidos , ya por varados"
+  },
+  {
+   "year": 1750,
+   "title": "Lima plot and Huarochirí rising",
+   "text": "Six plotters were condemned to death and executed in Lima's main square on 22 July.",
+   "recalled_part": "Villages in Huarochirí then rose and were put down within weeks.",
+   "derived": true,
+   "formula": "seis = 6",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se pro- nunció contra seis sentencia capital , que se ejecutó en la plaza mayor con las correspondientes precauciones el día 22 de Julio"
+  },
+  {
+   "year": 1767,
+   "title": "Jesuits expelled",
+   "text": "The order was carried out in Peru in September. The crown took their coast estates and the enslaved people on them.",
+   "source_ids": [],
+   "verification": "recalled"
+  },
+  {
+   "year": 1780,
+   "title": "Great rising begins",
+   "text": "Túpac Amaru seized Antonio de Arriaga, the governor of Tinta, on 4 November and hanged him in the public square on the 10th.",
+   "source_ids": [
+    "angelis"
+   ],
+   "verification": "read_in_source",
+   "evidence": "dió principio á sus bárbaras egecuciones el 4 de Noviembre de 1780, prendiendo á su corregidor, D. Antonio de Arriaga, en un convite que le dió, con el pretexto de que queria celebrar el dia de nuestro Augusto Soberano. Asegurado el tirano de su propio juez, que sorprendió inopinadamente cuando estaba comiendo, publicó se hallaba autorizado con una real Cédula para proceder de aquel modo, y substanciándole la causa en pocos dias, el 10 del propio mes le quitó la vida en una horca, en la plaza pública de su pueblo"
+  },
+  {
+   "year": 1781,
+   "title": "Túpac Amaru and his family executed",
+   "text": "In Cuzco horses failed to pull him apart, and he was beheaded. His wife was kicked to death. A son, brothers and other kin were killed too.",
+   "recalled_part": "18 May 1781. She was Micaela Bastidas, a leader of the rising.",
+   "source_ids": [
+    "angelis"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Areche, que miraba la egecucion de Tupac-Amaru desde una ventana del Colegio de los ex-Jesuitas del Cuzco, cuando vió que los caballos no podian despedazar el cuerpo de este desgraciado, mandó que le cortasen la cabeza: y á la muger de Tupac-Amaru la acabaron de matar \"dándole patadas en el estómago.\" _¡Horrcaco referens!_] Pocos ejemplos ofrecen los anales de las naciones de una carniceria tan espantosa. No solo se atormentó, y sacrificó á Tupac-Amaru, su muger, su hijo, sus hermanos, tios, cuñados, y confidentes"
+  },
+  {
+   "year": 1786,
+   "title": "Roof of the mercury mine falls in",
+   "text": "Pillars had been cut away to raise output quickly, and the upper works collapsed. The miners blamed the intendant; he said they had agreed.",
+   "recalled_part": "The year 1786 is not in the passage.",
+   "source_ids": [
+    "humboldt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "yielded to the pressure; the roof tumbled in, and as this falling in took place in the greater part of the upper pertinencia, that of the Brocal, Comedio, and Cochapata, were also obliged tobe given up. The master miners accused the intendant, of having removed the pillars to ingratiate himself with the Court of Madrid, _ by procuring in a very few years a great quantity of mercury. The intendant on his part affirmed that he had acted altogether with the consent ofthe master miners"
+  },
+  {
+   "year": 1795,
+   "title": "Census of the shrunken viceroyalty",
+   "text": "The census counted just over a million people in 1,460 settlements.",
+   "source_ids": [
+    "mem6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "plicada geografía 1,076,422 personas de todos sexos, edades y condiciones, que ocupan 1,460 poblaciones"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "digo que es inmenso el trabajo que los Indios padecen; y así ha mostrado la experiencia, que se van acabando muy á priesa los repartimientos que enteran esta mina",
+   "translation": "I say that the labour the Indians suffer is immense; and so experience has shown that the villages that supply this mine are very quickly coming to an end.",
+   "author": "Francisco de Borja, prince of Esquilache, viceroy of Peru",
+   "work": "Report to his successor",
+   "year": 1621,
+   "context": "The man who ran the Huancavelica draft admits what it did. He cut the number of men and kept the draft.",
+   "source_ids": [
+    "mem1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "digo que es inmenso el trabajo que los Indios padecen; y así ha mostrado la expe- riencia, que se van acabando muy á priesa los repartimientos que enteran esta mina"
+  },
+  {
+   "text": "memoria que en medio del regocijo los entristece, y pompa que les excita el deseo de dominar y el dolor de ver el cetro en otras manos que las de su nación",
+   "translation": "a memory that saddens them in the midst of the festivity, and a display that stirs in them the wish to rule and the pain of seeing the sceptre in hands other than those of their nation",
+   "author": "José Manso de Velasco, count of Superunda, viceroy of Peru",
+   "work": "Report to his successor",
+   "year": 1756,
+   "context": "On why Native people in Lima should no longer walk as the Inca kings in public festivals, after the plot of 1750. Year is that of the report's main part.",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "memoria que en medio del regocijo los entristece , y pompa que les excita el deseo de dominar y el dolor de ver el cetro en otras manos que las de su nación"
+  },
+  {
+   "text": "mira compañero Fracico mío toma vos una separa yo otra y picamos monte, allí llevamos negrita",
+   "translation": "look, my friend Francisco, you take one [woman] and I another and we make for the hills; we take the girls there",
+   "author": "Felipe Guaman Poma de Ayala",
+   "work": "Nueva corónica y buen gobierno",
+   "year": 1615,
+   "context": "An Andean writer imagines two enslaved men planning to run away. It is his mimicry of their Spanish, and he was hostile to many Black people, so it is not their own testimony. \"Separa\" is probably a misprint; the sense is ours.",
+   "source_ids": [
+    "guaman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "mira compañero Fracico mío toma vos una separa yo otra y picamos monte, allí llevamos negrita"
+  },
+  {
+   "text": "Ordeno y mando, que ningún negro ni mulato horro pueda tener casa por sí, si no fuere oficial y tuviere tienda pública",
+   "translation": "I order and command that no free Black man or mulatto may keep a house of his own unless he is a craftsman and has a public shop",
+   "author": "Francisco de Toledo, viceroy of Peru",
+   "work": "Ordinances for the good government of Peru, title 22",
+   "year": 1572,
+   "context": "Freedom from slavery did not bring equal rights. The scan prints \"pasa\" for \"casa\". Year is that of his stay in Cuzco.",
+   "source_ids": [
+    "toledo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Ordeno y mando, que ningún negro ni mulato horro pueda tener pasa por sí, si no fuere oficial y tuviere tienda públi- ca del dicho oficio"
+  },
+  {
+   "text": "we have destroyed this people by our bad examples",
+   "translation": "",
+   "author": "Mancio Sierra de Leguízamo, one of the conquerors",
+   "work": "Will, 1589, translated by Clements Markham in his edition of Cieza de León",
+   "year": 1589,
+   "context": "A last survivor of Pizarro's men clears his conscience. He paints Inca rule as perfect, which it was not. The Spanish original was not seen.",
+   "source_ids": [
+    "cieza"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Your Majesty must understand that my reason for making this statement is to relieve my conscience, for we have destroyed this people by our bad examples"
+  },
+  {
+   "text": "most of them have a Quaking, and die stupid",
+   "translation": "",
+   "author": "Amédée Frezier, French military engineer",
+   "work": "A Voyage to the South-Sea, English edition",
+   "year": 1713,
+   "context": "On the mercury miners of Huancavelica. The old long s has been modernised. \"Stupid\" here means dulled in mind.",
+   "source_ids": [
+    "frezier"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Quickfilver does fo penetrate into them, that moft of them have a Quaking, and die ftupid"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mem1",
+   "citation": "Memorias de los vireyes que han gobernado el Perú, vol. 1 (Lima, 1859): reports of Montesclaros, Esquilache (1621) and Castellar (1678).",
+   "type": "primary",
+   "ref": "ia:memoriasdelosvir001peru",
+   "url": "https://archive.org/details/memoriasdelosvir001peru"
+  },
+  {
+   "id": "mem2",
+   "citation": "Memorias de los vireyes, vol. 2 (Lima, 1859): report of the duke of La Palata (1689).",
+   "type": "primary",
+   "ref": "ia:memoriasdelosvi00mendgoog",
+   "url": "https://archive.org/details/memoriasdelosvi00mendgoog"
+  },
+  {
+   "id": "mem3",
+   "citation": "Memorias de los vireyes, vol. 3 (Lima, 1859): report of the marquis of Castelfuerte (1736).",
+   "type": "primary",
+   "ref": "ia:memoriasdelosvi00lemogoog",
+   "url": "https://archive.org/details/memoriasdelosvi00lemogoog"
+  },
+  {
+   "id": "mem4",
+   "citation": "Memorias de los vireyes, vol. 4 (Lima, 1859): report of the count of Superunda (1750s).",
+   "type": "primary",
+   "ref": "ia:memoriasdelosvir004peru",
+   "url": "https://archive.org/details/memoriasdelosvir004peru"
+  },
+  {
+   "id": "mem6",
+   "citation": "Memorias de los vireyes, vol. 6 (Lima, 1859): report of Francisco Gil de Taboada y Lemos (1796), with census and trade tables.",
+   "type": "primary",
+   "ref": "ia:memoriasdelosvi03perugoog",
+   "url": "https://archive.org/details/memoriasdelosvi03perugoog"
+  },
+  {
+   "id": "cobo",
+   "citation": "Bernabé Cobo, Historia de la fundación de Lima (1639), printed Lima, 1882.",
+   "type": "primary",
+   "ref": "ia:historiadelafun00cobogoog",
+   "url": "https://archive.org/details/historiadelafun00cobogoog"
+  },
+  {
+   "id": "humboldt",
+   "citation": "Alexander von Humboldt, Political Essay on the Kingdom of New Spain, vol. 3 (London, 1811). Mercury series from a manuscript by Mothes.",
+   "type": "primary",
+   "ref": "ia:10912704bsb",
+   "url": "https://archive.org/details/10912704bsb"
+  },
+  {
+   "id": "unanue",
+   "citation": "Hipólito Unanue, Guía política, eclesiástica y militar del Virreynato del Perú (Lima, 1794 edition).",
+   "type": "primary",
+   "ref": "ia:b29313910",
+   "url": "https://archive.org/details/b29313910"
+  },
+  {
+   "id": "mercurio",
+   "citation": "Voyages au Pérou (Paris, 1809), French version of articles from the Mercurio Peruano (1791-94).",
+   "type": "primary",
+   "ref": "ia:voyagesauproufa00bromgoog",
+   "url": "https://archive.org/details/voyagesauproufa00bromgoog"
+  },
+  {
+   "id": "ulloa",
+   "citation": "Jorge Juan and Antonio de Ulloa, A Voyage to South America, vol. 2 (London, 1806 edition; travels of 1735-44).",
+   "type": "primary",
+   "ref": "ia:voyagetosouthame02ullo",
+   "url": "https://archive.org/details/voyagetosouthame02ullo"
+  },
+  {
+   "id": "frezier",
+   "citation": "Amédée Frezier, A Voyage to the South-Sea (London; travels of 1712-14).",
+   "type": "primary",
+   "ref": "ia:voyagetosouthsea00frzi",
+   "url": "https://archive.org/details/voyagetosouthsea00frzi"
+  },
+  {
+   "id": "cieza",
+   "citation": "Pedro de Cieza de León, Travels (Chronicle of Peru, part 1, 1553), trans. Clements Markham.",
+   "type": "primary",
+   "ref": "ia:travelsofpedrode33ciez",
+   "url": "https://archive.org/details/travelsofpedrode33ciez"
+  },
+  {
+   "id": "xeres",
+   "citation": "Reports on the Discovery of Peru, trans. Clements Markham: Francisco de Xerez, 1534.",
+   "type": "primary",
+   "ref": "ia:reportsondiscove04mark",
+   "url": "https://archive.org/details/reportsondiscove04mark"
+  },
+  {
+   "id": "velasco",
+   "citation": "Juan López de Velasco, Geografía y descripción universal de las Indias (1571-74).",
+   "type": "primary",
+   "ref": "ia:geografia-y-descripcion-universal-de-las-indias-publicada-por-primera-vez-en-el-",
+   "url": "https://archive.org/details/geografia-y-descripcion-universal-de-las-indias-publicada-por-primera-vez-en-el-"
+  },
+  {
+   "id": "guaman",
+   "citation": "Felipe Guaman Poma de Ayala, Nueva corónica y buen gobierno (c.1615), vol. 2, modernised spelling.",
+   "type": "primary",
+   "ref": "ia:primer-nueva-coronica-y-buen-gobierno-vol-2-1615",
+   "url": "https://archive.org/details/primer-nueva-coronica-y-buen-gobierno-vol-2-1615"
+  },
+  {
+   "id": "toledo",
+   "citation": "Relaciones de los vireyes y audiencias que han gobernado el Perú, vol. 1 (Lima, 1867): ordinances of Francisco de Toledo.",
+   "type": "primary",
+   "ref": "ia:relacionesdelos00unkngoog",
+   "url": "https://archive.org/details/relacionesdelos00unkngoog"
+  },
+  {
+   "id": "angelis",
+   "citation": "Pedro de Angelis (ed.), documents on the rising of José Gabriel Túpac Amaru, 1780 (Buenos Aires, 1836).",
+   "type": "primary",
+   "ref": "gut:10293",
+   "url": "https://www.gutenberg.org/ebooks/10293"
+  },
+  {
+   "id": "cook",
+   "citation": "Noble David Cook, Demographic Collapse: Indian Peru, 1520-1620 (Cambridge, 1981), regional table as reprinted by the Banco Central de Reserva del Perú.",
+   "type": "secondary",
+   "ref": "search",
+   "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/documentos/Anexo-CHE-Tomo-II-597.pdf"
+  },
+  {
+   "id": "prices",
+   "citation": "Frederick Bowser, El esclavo africano en el Perú colonial (Mexico, 1977), price table as reprinted by the Banco Central de Reserva del Perú.",
+   "type": "secondary",
+   "ref": "search",
+   "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/documentos/Anexo-CHE-Tomo-II-629.pdf"
+  },
+  {
+   "id": "bowser",
+   "citation": "Frederick Bowser, The African Slave in Colonial Peru, 1524-1650 (Stanford, 1974), as cited in a search extract; the citing page was not identified.",
+   "type": "secondary",
+   "ref": "search",
+   "url": ""
+  },
+  {
+   "id": "brown",
+   "citation": "Kendall Brown, Workers' Health and Colonial Mercury Mining at Huancavelica, Peru, The Americas 57:4 (2001), search extract.",
+   "type": "secondary",
+   "ref": "search",
+   "url": "https://resolve.cambridge.org/core/journals/americas/article/abs/workers-health-and-colonial-mercury-mining-at-huancavelica-peru/86B15D8D87DD7A8F866305E22C4039A2"
+  },
+  {
+   "id": "andrien",
+   "citation": "Kenneth Andrien's figures on Lima treasury income, as reprinted by the Banco Central de Reserva del Perú; read in a search extract that did not say which of two table files held them.",
+   "type": "secondary",
+   "ref": "search",
+   "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/documentos/Anexo-CHE-Tomo-II-636.pdf"
+  },
+  {
+   "id": "lima1614",
+   "citation": "1614 census of Lima, search extract; most likely this article, though the search tool did not tie the figure to one page.",
+   "type": "secondary",
+   "ref": "search",
+   "url": "https://hal.univ-reunion.fr/hal-04065684/document"
+  }
+ ],
+ "disputes": [
+  "Atahualpa's ransom: Markham's text of Xerez prints 326,539 pesos of gold, but also a royal fifth of 262,259. A fifth that size fits a total of about 1.3 million, so a leading 1 has dropped out (1,326,539). We give only the silver.",
+  "Lima's size: Cobo's 60,000 for about 1629 is a guess covering the whole valley. The count of 1700 found 37,259, and Frezier in 1713 thought 25,000 to 30,000. They measure different areas, so a straight line through them would mislead.",
+  "Lima in 1746: confession lists give 60,000. The Mercurio Peruano article thought this inflated.",
+  "Huancavelica output for 1646-66 equals the contract quota (620 men at 11 quintals each) in Humboldt's series. The viceroy Castelfuerte says the 620 men were never all supplied, so true output was probably lower, or partly smuggled.",
+  "Census of the 1790s: the viceroy's report prints 1,076,422 and Unanue 1,076,997. The seven regional rows add to 1,076,122, which we use. The viceroy thought over 1.5 million was nearer the truth.",
+  "Native people in Lima city in the 1790s: 3,219 in the viceroy's report, 3,912 in Unanue's guide.",
+  "Black population of Lima in 1614: 10,386 or 11,130. The larger figure adds 744 people listed as mulatto.",
+  "Túpac Amaru's edict of 16 November 1780 on freeing enslaved people: historians disagree on where it was issued and whether it was a general emancipation or a call to desert Spanish masters. We read only a search extract.",
+  "Exports to Spain, 1785-94. The viceroy's comparison with the galleons uses 62,887,566 pesos. The yearly table in the same report adds to 59,394,583. The report does not explain the gap. Our flows use the table."
+ ],
+ "gaps": [
+  "How many Africans were brought to Peru in all. They came through Cartagena, Panama and Buenos Aires, so the SlaveVoyages estimates have no Peru line. Bowser's book (1974) and the Lima customs accounts would help.",
+  "Deaths among Huancavelica workers. No source we read counts them. Brown's article and the mine's hospital and parish records would be the place to look.",
+  "Huancavelica output for 1684-1712 is missing from Humboldt's series. Guillermo Lohmann Villena's and Arthur Whitaker's books on the mine have fuller accounts.",
+  "Sugar, wine and brandy output. We found prices and descriptions but no yearly series.",
+  "Royal income by decade. Only 1681-90 was visible; Andrien's Crisis and Decline (1985) and the published treasury accounts have the full run.",
+  "Women's work, Native and African. The reports read here mention nuns, servants and market sellers only in passing. Lima's notary records would show more.",
+  "First-hand testimony by enslaved people in Peru. We found only words put in their mouths by others. Lima's church court files hold petitions and complaints in their own cause."
+ ]
+}

@@ -1,0 +1,1867 @@
+{
+ "id": "rio_de_la_plata",
+ "name": "Rio de la Plata",
+ "kind": "colony",
+ "summary": "Buenos Aires was founded twice. Native people drove out the first town, begun in 1536, and the second, of 1580, was a poor town at the back door of Peru. Spain closed the port by law to protect the Panama route. It lived by smuggling: Portuguese, Dutch and English ships brought cloth and enslaved Africans and took away silver from Potosi and hides from wild cattle. The royal books show no exports at all in most years around 1650, yet a visitor in 1658 found 22 foreign ships loading. To the south, and across the river, lay country that Spain claimed but Pampas, Tehuelche and Charrua people held. They traded with the town and fought it. In 1776 Spain made it the capital of a viceroyalty that held the mines of Upper Peru, and in 1778 opened its trade. The city grew from about 10,000 people in 1744 to 42,000 in 1810. In 1778 nearly a third were Black or of part African descent. Even in the 1790s silver and gold, not hides, made up most of the value exported.",
+ "observations": [
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1536,
+   "value": 3000,
+   "unit": "persons",
+   "scope": "one Querandi settlement near the first Buenos Aires",
+   "note": "A soldier's estimate of one group of Querandi, including women and children. Not a regional total. The number is in words in the source.",
+   "derived": true,
+   "formula": "'about three thousand people' written as 3000",
+   "source_ids": [
+    "schmidt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a place inhabited by Indian folk, named Carendies,[41] numbering about three thousand people, including wives and children"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1602,
+   "value": 500,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "Estimate made in 1887 from 84 named householders at five persons each, plus others. It probably leaves out most slaves and Native servants.",
+   "source_ids": [
+    "censo1887"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la totalidad de los vecinos nombrados asciende á 84, á los que hay que agregar cinco per- sonas por familia ó sean 420, más otras personas que no fueron objeto de la gracia real, 500 habitantes más ó menos"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1608,
+   "value": 2000,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "Moses (1919) names no source for it here. It fits badly with the 500 estimated for 1602. Treat as doubtful.",
+   "source_ids": [
+    "moses"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1608 the town con- tained 2000 inhabitants"
+  },
+  {
+   "metric": "enslaved population",
+   "group": "other",
+   "year": 1658,
+   "value": 1500,
+   "unit": "persons, African, Native and mixed",
+   "scope": "city of Buenos Aires",
+   "note": "Acarete says the slaves were three times as many as the 500 men who bore arms. He also says some of the enslaved were Native or mixed, so this is not a count of Africans only.",
+   "derived": true,
+   "formula": "500 armed men x 3",
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "make soo Men bearing: Arms, befides their Slaves who are ‘three times’ that Number"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1664,
+   "value": 4000,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "Estimate from burials and a list of 267 householders. V. F. Lopez had claimed 8,000.",
+   "source_ids": [
+    "censo1887"
+   ],
+   "verification": "read_in_source",
+   "evidence": "puede aceptarse como cifra prudente la de 4000 habitantes para 1664"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1726,
+   "low": 2538,
+   "high": 2588,
+   "unit": "persons",
+   "scope": "countryside of Buenos Aires (campana)",
+   "note": "The table prints 2,588 and the text below it 2,538. The editor warns that scattered households were missed.",
+   "source_ids": [
+    "padrones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "CAMPAÑA DE BUENOS AIRES - 1726 POBLACIÓN POR SEXOS CasTas Hombres; Mujeres eE Totel. Indios Mulatos | Negros | Mestizos | Pardos 1.004 | 802 | 132 | 2.588 | 75 | 29 | 94 | 78 | 54 … En cuanto al cómputo total de 2.538 personas, es posible que no sea exacto, aunque estimamos que la mayor fuente de error reside en las grandes distancias en que se hallaba diseminada la población"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1744,
+   "value": 10056,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "Modern addition of the surviving lists. For two sections of the city only a total survives. Other totals from the same count are 10,223 and 11,118.",
+   "source_ids": [
+    "padrones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "CIUDAD DE BUENOS AIRES - 1744 PoBLacIióN POR SEXOS Castas Hombres| Mujeres AS Total Indios Mulatos Negros | Mestizos | Pardos 4.003 3.577 2.476 | 10.056 | 188 | 330 | 1.150 | 99 221"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1744,
+   "value": 1701,
+   "unit": "persons listed as negros, mulatos or pardos",
+   "scope": "city of Buenos Aires",
+   "note": "A floor, not a total: two city sections were counted without any description of the people. Period categories.",
+   "derived": true,
+   "formula": "1,150 negros + 330 mulatos + 221 pardos",
+   "source_ids": [
+    "padrones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "CIUDAD DE BUENOS AIRES - 1744 PoBLacIióN POR SEXOS Castas Hombres| Mujeres AS Total Indios Mulatos Negros | Mestizos | Pardos 4.003 3.577 2.476 | 10.056 | 188 | 330 | 1.150 | 99 221"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1744,
+   "value": 6055,
+   "unit": "persons",
+   "scope": "countryside of Buenos Aires (campana)",
+   "note": "Men plus women. A few people listed without sex are left out because the scan is damaged there.",
+   "derived": true,
+   "formula": "3,367 + 2,688",
+   "source_ids": [
+    "padrones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "CAMPAÑA DE BUENOS AIRES - 1744 Ó ZASTAS PoBLación POR B5EXOS Cc Hombres | Total Indios | sustos Negros Mestizos | Pardos ] 3.367 | 2.688 | ua 431 | 150 | 327 | 40 | 123"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1770,
+   "value": 22007,
+   "unit": "persons",
+   "scope": "city of Buenos Aires and its commons",
+   "note": "From the parish and convent books. Includes troops, clergy, prisoners.",
+   "source_ids": [
+    "concolor1775"
+   ],
+   "verification": "read_in_source",
+   "evidence": "DIVISIÓN DEL NUMERO DE ALMAS, QL'E CONSTA ARRIVA. 03639 Hom'jres Efpañoles en que fe incluyen 1854. Europeoj, loj 13 9S de la Peninfula 455» Eftrangcro;, y 1785 Criollos o 4'; 08 Mug-'res Elpañolas o'!985 Niños de anilios lexos 05712 Oficiales, y Soldados de Tropa Regladaj Clérigos, Frayles , Monjas, y Dependientes de unos, y de otros ;Prefos, Preüdarios, Indios, Negros, y Mulatos, libres de ambos fexos , y de todas edades. 04163 lifclavos Negros, y Mulatos, de ambos fexos, y de todas edades. ta 22007"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1770,
+   "value": 4163,
+   "unit": "persons",
+   "scope": "city of Buenos Aires and its commons",
+   "note": "Black and mulatto slaves of both sexes and all ages, about 19 percent of the total. Free Black people are hidden inside another line of the table.",
+   "source_ids": [
+    "concolor1775"
+   ],
+   "verification": "read_in_source",
+   "evidence": "DIVISIÓN DEL NUMERO DE ALMAS, QL'E CONSTA ARRIVA. 03639 Hom'jres Efpañoles en que fe incluyen 1854. Europeoj, loj 13 9S de la Peninfula 455» Eftrangcro;, y 1785 Criollos o 4'; 08 Mug-'res Elpañolas o'!985 Niños de anilios lexos 05712 Oficiales, y Soldados de Tropa Regladaj Clérigos, Frayles , Monjas, y Dependientes de unos, y de otros ;Prefos, Preüdarios, Indios, Negros, y Mulatos, libres de ambos fexos , y de todas edades. 04163 lifclavos Negros, y Mulatos, de ambos fexos, y de todas edades. ta 22007"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1778,
+   "value": 37679,
+   "unit": "persons",
+   "scope": "city and countryside of Buenos Aires",
+   "note": "24,205 city, 12,925 country, 549 in religious communities. Parish thought it too low, because people expected a census to bring a new tax, and because soldiers seem to be left out.",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "amounted to 37,679 souls, of which 24,205 belonged to the city, 12,925 to the country, and 549 were members of religious communities; divided as follows"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1778,
+   "value": 24205,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "Ravignani's own addition of the lists gives 24,083 (his table prints 24,088 in this scan).",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "|1, Spaniards and }| | | | | | | | Creoles }| 7,821 | 7,898 |15,719 | 5,008 | 4,724 | 9,732 | |2, Indians | 276 | 268 | 544 | 841 | 702 | 1,543 | |3, Mestizoes | 289 | 385 | 674 | .. | .. | .. | |4, Mulattoes | 1,366 | 1,787 | 3,153 | 571 | 449 | 1,020 | |5, Negroes | 1,933 | 2,182 | 4,115 | 351 | 279 | 630 | | +-------+---------+-------+-------+---------+--------+ | Total |11,685 | 12,520 |24,205 | 6,771 | 6,154 | 12,925 |"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1778,
+   "value": 12925,
+   "unit": "persons",
+   "scope": "countryside of Buenos Aires (campana)",
+   "note": "Ravignani gives 12,926.",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "|1, Spaniards and }| | | | | | | | Creoles }| 7,821 | 7,898 |15,719 | 5,008 | 4,724 | 9,732 | |2, Indians | 276 | 268 | 544 | 841 | 702 | 1,543 | |3, Mestizoes | 289 | 385 | 674 | .. | .. | .. | |4, Mulattoes | 1,366 | 1,787 | 3,153 | 571 | 449 | 1,020 | |5, Negroes | 1,933 | 2,182 | 4,115 | 351 | 279 | 630 | | +-------+---------+-------+-------+---------+--------+ | Total |11,685 | 12,520 |24,205 | 6,771 | 6,154 | 12,925 |"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1778,
+   "value": 15719,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "Listed as Spaniards and Creoles.",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "|1, Spaniards and }| | | | | | | | Creoles }| 7,821 | 7,898 |15,719 | 5,008 | 4,724 | 9,732 | |2, Indians | 276 | 268 | 544 | 841 | 702 | 1,543 | |3, Mestizoes | 289 | 385 | 674 | .. | .. | .. | |4, Mulattoes | 1,366 | 1,787 | 3,153 | 571 | 449 | 1,020 | |5, Negroes | 1,933 | 2,182 | 4,115 | 351 | 279 | 630 | | +-------+---------+-------+-------+---------+--------+ | Total |11,685 | 12,520 |24,205 | 6,771 | 6,154 | 12,925 |"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1778,
+   "value": 7268,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "30 percent of the city. The census does not say here who was free. Mulattoes and Negroes are the census's own categories.",
+   "derived": true,
+   "formula": "3,153 mulattoes + 4,115 negroes",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "|1, Spaniards and }| | | | | | | | Creoles }| 7,821 | 7,898 |15,719 | 5,008 | 4,724 | 9,732 | |2, Indians | 276 | 268 | 544 | 841 | 702 | 1,543 | |3, Mestizoes | 289 | 385 | 674 | .. | .. | .. | |4, Mulattoes | 1,366 | 1,787 | 3,153 | 571 | 449 | 1,020 | |5, Negroes | 1,933 | 2,182 | 4,115 | 351 | 279 | 630 | | +-------+---------+-------+-------+---------+--------+ | Total |11,685 | 12,520 |24,205 | 6,771 | 6,154 | 12,925 |"
+  },
+  {
+   "metric": "population",
+   "group": "african_all",
+   "year": 1778,
+   "value": 1650,
+   "unit": "persons",
+   "scope": "countryside of Buenos Aires (campana)",
+   "note": "About 13 percent of the country people. Period categories.",
+   "derived": true,
+   "formula": "1,020 mulattoes + 630 negroes",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "|1, Spaniards and }| | | | | | | | Creoles }| 7,821 | 7,898 |15,719 | 5,008 | 4,724 | 9,732 | |2, Indians | 276 | 268 | 544 | 841 | 702 | 1,543 | |3, Mestizoes | 289 | 385 | 674 | .. | .. | .. | |4, Mulattoes | 1,366 | 1,787 | 3,153 | 571 | 449 | 1,020 | |5, Negroes | 1,933 | 2,182 | 4,115 | 351 | 279 | 630 | | +-------+---------+-------+-------+---------+--------+ | Total |11,685 | 12,520 |24,205 | 6,771 | 6,154 | 12,925 |"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1778,
+   "value": 544,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "Only Native people living inside the Spanish city. The independent nations of the plains were not counted.",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "|1, Spaniards and }| | | | | | | | Creoles }| 7,821 | 7,898 |15,719 | 5,008 | 4,724 | 9,732 | |2, Indians | 276 | 268 | 544 | 841 | 702 | 1,543 | |3, Mestizoes | 289 | 385 | 674 | .. | .. | .. | |4, Mulattoes | 1,366 | 1,787 | 3,153 | 571 | 449 | 1,020 | |5, Negroes | 1,933 | 2,182 | 4,115 | 351 | 279 | 630 | | +-------+---------+-------+-------+---------+--------+ | Total |11,685 | 12,520 |24,205 | 6,771 | 6,154 | 12,925 |"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1778,
+   "value": 1543,
+   "unit": "persons",
+   "scope": "countryside of Buenos Aires (campana)",
+   "note": "Native people within the Spanish district only.",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "|1, Spaniards and }| | | | | | | | Creoles }| 7,821 | 7,898 |15,719 | 5,008 | 4,724 | 9,732 | |2, Indians | 276 | 268 | 544 | 841 | 702 | 1,543 | |3, Mestizoes | 289 | 385 | 674 | .. | .. | .. | |4, Mulattoes | 1,366 | 1,787 | 3,153 | 571 | 449 | 1,020 | |5, Negroes | 1,933 | 2,182 | 4,115 | 351 | 279 | 630 | | +-------+---------+-------+-------+---------+--------+ | Total |11,685 | 12,520 |24,205 | 6,771 | 6,154 | 12,925 |"
+  },
+  {
+   "metric": "population",
+   "group": "mixed",
+   "year": 1778,
+   "value": 674,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "Mestizos in the census's sense, of Spanish and Native descent.",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "|1, Spaniards and }| | | | | | | | Creoles }| 7,821 | 7,898 |15,719 | 5,008 | 4,724 | 9,732 | |2, Indians | 276 | 268 | 544 | 841 | 702 | 1,543 | |3, Mestizoes | 289 | 385 | 674 | .. | .. | .. | |4, Mulattoes | 1,366 | 1,787 | 3,153 | 571 | 449 | 1,020 | |5, Negroes | 1,933 | 2,182 | 4,115 | 351 | 279 | 630 | | +-------+---------+-------+-------+---------+--------+ | Total |11,685 | 12,520 |24,205 | 6,771 | 6,154 | 12,925 |"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1800,
+   "value": 40000,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "Azara's round figure from his own table.",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Buenos! Altres Ciara es O 1535 3411003011029 60 40 30 | 40.000"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1800,
+   "value": 15245,
+   "unit": "persons",
+   "scope": "Montevideo (parish)",
+   "note": "Azara's table, about 1800.",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Montevideo. Cid a 1704 00 341\". 5436 5307 42 15.245"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1800,
+   "value": 170832,
+   "unit": "persons",
+   "scope": "whole government of Buenos Aires: both banks, Santa Fe, Corrientes and its Guarani mission towns",
+   "note": "Excludes Paraguay, Tucuman, Cuyo, Upper Peru and all independent Native nations. Includes 17 of the 30 Jesuit-founded Guarani towns; the other 13 are in the Paraguay total. Do not add the 30-town series in the Paraguay dossier to either.",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "NI A ANO NS A A a O 170.832 … Cuadro de la 'pobláglón del gobierno de Buenos Aires."
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1810,
+   "value": 41642,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "Partly estimated: three wards are filled in from the lists of 1806-07 and one is a guess.",
+   "source_ids": [
+    "padrones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "CIUDAD DE BUENOS AIRES - 1810 PobLacióN POR SEXOS Hombres | Mujeres nO Sarria | Total 1) e 13.684 | 10.612 | 14,846 | 2.500 ! 41.642 Castas (3) Esclavos Libres 6.372 | 503"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1810,
+   "value": 6372,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "The editor calls the caste data for this year insufficient, so treat it as a minimum.",
+   "source_ids": [
+    "padrones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "CIUDAD DE BUENOS AIRES - 1810 PobLacióN POR SEXOS Hombres | Mujeres nO Sarria | Total 1) e 13.684 | 10.612 | 14,846 | 2.500 ! 41.642 Castas (3) Esclavos Libres 6.372 | 503"
+  },
+  {
+   "metric": "fighting_men",
+   "group": "indigenous",
+   "year": 1800,
+   "value": 400,
+   "unit": "men, at most",
+   "scope": "Charrua still independent",
+   "note": "Azara says they were fewer than four hundred men of arms, yet still at war with Spain. The number is in words in the source.",
+   "derived": true,
+   "formula": "'cuatrocientos varones de armas' written as 400",
+   "source_ids": [
+    "azara_d"
+   ],
+   "verification": "read_in_source",
+   "evidence": "embargo no Uegan en el dia á caatrocíentos varones de armas"
+  },
+  {
+   "metric": "fighting_men",
+   "group": "indigenous",
+   "year": 1800,
+   "value": 400,
+   "unit": "men, at most",
+   "scope": "Pampas (Puelche) near Buenos Aires",
+   "note": "Azara's guess, not a count. The number is in words in the source.",
+   "derived": true,
+   "formula": "'cuatrocientos guerreros' written as 400",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Yo creo que esta nación puede tener a lo sumo cuatrocientos guerreros"
+  },
+  {
+   "metric": "tribute",
+   "group": "indigenous",
+   "year": 1637,
+   "value": 100,
+   "unit": "tributary men aged 18 to 50",
+   "scope": "Mataras and Mogosnas people held in encomienda in the district of Santa Fe",
+   "note": "Trelles estimates 500 to 600 people in all. The number is in words in the source.",
+   "derived": true,
+   "formula": "'cien individuos de tasa' written as 100",
+   "source_ids": [
+    "archivo2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "una encomienda con cien individuos de tasa, es decir, cien varones de diez y ocho á cincuenta años, que eranlos que la ley designaba como aptos para pagar tributo. Tomando por base el número de esos cien tributa- rios, puede próximamente computarse, de quinientas-^ seiscientas almas, el total de la encomienda de Matarás y Mogosnas, en 1637"
+  },
+  {
+   "metric": "mortality",
+   "group": "total",
+   "year": 1655,
+   "value": 1692,
+   "unit": "burials recorded in ten years (1650-59)",
+   "scope": "city of Buenos Aires, church burial books",
+   "note": "The next decade has 1,539. In a town of about 4,000 this is a very high death rate.",
+   "source_ids": [
+    "censo1887"
+   ],
+   "verification": "read_in_source",
+   "evidence": "de 1650/9, aquellas llegan á 1692; en la siguiente, 1660/9, descienden á 1539"
+  },
+  {
+   "metric": "legal_exports",
+   "group": "n/a",
+   "year": 1646,
+   "value": 0,
+   "unit": "reales of silver",
+   "scope": "port of Buenos Aires, royal treasury books",
+   "note": "The legal record only.",
+   "derived": true,
+   "formula": "'no hubo exportacion' written as 0",
+   "source_ids": [
+    "registro"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El año de 1646 no hubo exportacion."
+  },
+  {
+   "metric": "legal_exports",
+   "group": "n/a",
+   "year": 1650,
+   "value": 0,
+   "unit": "reales of silver",
+   "scope": "port of Buenos Aires, royal treasury books",
+   "note": "Same books: also no exports in 1647, 1649, 1651, 1652 and 1654.",
+   "derived": true,
+   "formula": "'no hubo exportacion' written as 0",
+   "source_ids": [
+    "registro"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El año de 1650 no hubo exportacion."
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1658,
+   "low": 286000,
+   "high": 308000,
+   "unit": "hides",
+   "scope": "22 foreign ships at Buenos Aires in one season",
+   "note": "Compare the empty legal books of the years just before. Acarete's own cargo estimates. Do not chart as firm. Acarete adds that the hides cost the Dutch 7 or 8 reales each and came to \"above 300000 Livers\", or £33,500. By our arithmetic that sum buys well under 200,000 hides, so his own numbers do not agree.",
+   "derived": true,
+   "formula": "22 ships x 13,000 to 14,000 hides",
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The 22 Dutch Ships that we found at Buenos Ayres were each of them laden with 13 or 14000 Bull-hides 7 at upthe R.delaPlata. 21 at leaft"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1750,
+   "value": 150000,
+   "unit": "hides a year",
+   "scope": "cargoes sent from the Plata to Spain, yearly average",
+   "note": "Yearly average for 1748-53; the scan garbles the dates and prints \"] 50,000\". The parts of the table add up to its total, and the hides are valued at 600,000 piastres. Haring uses the same 150,000 as the level before free trade opened in 1778.",
+   "source_ids": [
+    "wilcocke",
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "annual average of 1,620,7«52 piastres : of w^hich Gold in ingots to the amount of piastres 282, 3j2 Silver, coined and uncoined - - - 700,000 300 quintals of vicunna-wool - - - 38,400 ] 50,000 hides ----- 600,000"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1783,
+   "value": 1400000,
+   "unit": "hides",
+   "scope": "Rio de la Plata, registered for export",
+   "note": "A peak at the end of a war, when stocks had piled up. Azara denied that exports ever passed 800,000 a year.",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1783 no less than 1,400,000 hides were officially registered for exportation, besides a vast number clandestinely shipped"
+  },
+  {
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1794,
+   "value": 758117,
+   "unit": "ox hides a year",
+   "scope": "all ports of the Rio de la Plata to Spain, average of five peace years",
+   "note": "Azara gives the average of the last five years of peace, here taken as 1792-96. Legal trade only. Wilcocke's single years, 825,609 hides in 1792 and 874,593 in 1796, are of the same size, so this is a yearly figure.",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El cuadro adjunto presenta un estado del comercio marítimo de todos los puertos del río de la Plata, to- mando el término medio de los cinco últimos años de paz que han transcurrido durante mi estancia en el país … Detalle de las mercancías exportadas en los 47 buques. Cueros de, toro en pelolais OS o eN IRAN 758.117"
+  },
+  {
+   "metric": "hides_exported_maximum",
+   "group": "n/a",
+   "year": 1801,
+   "value": 800000,
+   "unit": "hides a year, never exceeded",
+   "scope": "Rio de la Plata",
+   "note": "Azara's ceiling, writing in 1801. It contradicts the 1,400,000 that Parish gives for 1783. The number is in words in the source. Wilcocke also breaks it: 825,609 hides to Spain in 1792 and 874,593 ox hides in 1796.",
+   "derived": true,
+   "formula": "'ochocientos mil cueros al ano' written as 800000",
+   "source_ids": [
+    "azara_m"
+   ],
+   "verification": "read_in_source",
+   "evidence": "mas se han estraido, aun con el comercio Ubre, arriba (le ochocientos mil cueros al año"
+  },
+  {
+   "metric": "hides_produced",
+   "group": "n/a",
+   "year": 1809,
+   "value": 1000000,
+   "unit": "hides a year",
+   "scope": "lands of the Rio de la Plata",
+   "note": "A lawyer pleading for the ranchers, so probably generous. Produced, not exported. The number is in words in the source.",
+   "derived": true,
+   "formula": "'un millon de cueros' written as 1000000",
+   "source_ids": [
+    "moreno"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estas campañas producen anualmente un millón de cueros"
+  },
+  {
+   "metric": "export_value",
+   "group": "n/a",
+   "year": 1794,
+   "value": 4667165,
+   "unit": "pesos fuertes a year",
+   "scope": "all ports of the Rio de la Plata to Spain, average of five peace years",
+   "note": "Sum of the four Spanish destinations in Azara's table. Customs valuations.",
+   "derived": true,
+   "formula": "Cadiz 2,391,845 + Barcelona and Malaga 561,568 + Coruna 1,656,729 + San Andres (Santander) 57,023",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El cuadro adjunto presenta un estado del comercio marítimo de todos los puertos del río de la Plata, to- mando el término medio de los cinco últimos años de paz que han transcurrido durante mi estancia en el país … Cadiz o 1,002,557 2 [941,798 6| 447,483 5 [2,391,845 5 21 |Barcelona y Málaga| 595,229 5 21,845 21/, | 617,074 71/15 1/5 Barcelona y Málagal 200,385 6 |83,281 6| 277,301 561,568 4 6 */5| Coruña .......... 223,484 1, | 75,584 71/, | 233,069 211 Coruna oo ooo 938,348 -1/21625,696 3| 32,685 1,656,729 31/2 3 2/5 San Andrés. ...... 3250024 1874 56,688 5*/a| 31/;| San Andrés....... 5,202 014 1,632 50,189 57,023 3"
+  },
+  {
+   "metric": "export_share_silver_gold",
+   "group": "n/a",
+   "year": 1794,
+   "value": 83,
+   "unit": "percent of export value",
+   "scope": "all ports of the Rio de la Plata to Spain, average of five peace years",
+   "note": "Silver and gold, mostly from Upper Peru, still outweighed hides about five to one.",
+   "derived": true,
+   "formula": "1 - (447,483 + 277,301 + 32,685 + 50,189) / 4,667,165 = 0.827, the bracket being the products of the land",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El cuadro adjunto presenta un estado del comercio marítimo de todos los puertos del río de la Plata, to- mando el término medio de los cinco últimos años de paz que han transcurrido durante mi estancia en el país … Cadiz o 1,002,557 2 [941,798 6| 447,483 5 [2,391,845 5 21 |Barcelona y Málaga| 595,229 5 21,845 21/, | 617,074 71/15 1/5 Barcelona y Málagal 200,385 6 |83,281 6| 277,301 561,568 4 6 */5| Coruña .......... 223,484 1, | 75,584 71/, | 233,069 211 Coruna oo ooo 938,348 -1/21625,696 3| 32,685 1,656,729 31/2 3 2/5 San Andrés. ...... 3250024 1874 56,688 5*/a| 31/;| San Andrés....... 5,202 014 1,632 50,189 57,023 3"
+  },
+  {
+   "metric": "price",
+   "group": "n/a",
+   "year": 1658,
+   "low": 7,
+   "high": 8,
+   "unit": "reales per ox hide",
+   "scope": "Buenos Aires, sold to Dutch ships",
+   "note": "He says they were sold again in Europe for at least 25 English shillings. The numbers are in words in the source.",
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "bought by the Dutch at Seven or Eight Reals a » piece,that is under an Exglifh Crownjand"
+  },
+  {
+   "metric": "price",
+   "group": "n/a",
+   "year": 1772,
+   "low": 6,
+   "high": 9,
+   "unit": "reales per hide",
+   "scope": "Montevideo",
+   "note": "Price varied with size. About the same as in 1658. The numbers are in words in the source.",
+   "source_ids": [
+    "concolor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El principal renglón de que sacan dinero los hacendados es el de los cueros de toros, novillos y vacas, que regular¬ mente venden allí de seis á nueve reales"
+  },
+  {
+   "metric": "price",
+   "group": "african_enslaved",
+   "year": 1651,
+   "value": 800,
+   "unit": "reales per person sold",
+   "scope": "Buenos Aires",
+   "note": "Ten Africans from a Dutch ship. The governor refused the ship leave to trade but let these people be sold to pay its costs. The 303 people seized in 1649 were appraised at 669,720 reales, about 2,210 each. This was a forced sale of a few people and not a normal price.",
+   "derived": true,
+   "formula": "8,000 reales / 10 people",
+   "source_ids": [
+    "registro"
+   ],
+   "verification": "read_in_source",
+   "evidence": "(1) Negros, num | 10 8000; 4620 Jerardo Jacome Boce."
+  },
+  {
+   "metric": "price",
+   "group": "n/a",
+   "year": 1770,
+   "value": 2,
+   "unit": "dollars per bullock",
+   "scope": "Cordoba",
+   "note": "Falkner says it had been less than half as much in earlier years. Date approximate. The number is in words in the source.",
+   "source_ids": [
+    "falkner"
+   ],
+   "verification": "read_in_source",
+   "evidence": "bullocks are fold for two dollars a head ; but formerly they would not have been eftimated at more than half the pre- fent price"
+  },
+  {
+   "metric": "price",
+   "group": "n/a",
+   "year": 1772,
+   "low": 8,
+   "high": 9,
+   "unit": "pesos per mule",
+   "scope": "Salta fair",
+   "note": "Usual price 8 to 8.5 pesos, top price 9. The numbers are in words in the source.",
+   "source_ids": [
+    "concolor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "muías en Salta, de estos últimos años, fué de ocho pesos á ocho y medio, y el supremo nueve"
+  },
+  {
+   "metric": "slaves_landed",
+   "group": "african_enslaved",
+   "year": 1625,
+   "value": 25000,
+   "unit": "people, first half of the 17th century",
+   "scope": "Buenos Aires",
+   "note": "The article is said to leave out outright smuggling for want of data. The figure is many times the 699 direct landings in SlaveVoyages for 1626-50. A total for about fifty years, pinned to one year. Do not chart as a point.",
+   "source_ids": [
+    "anuario_unr"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "slaves_landed",
+   "group": "african_enslaved",
+   "year": 1795,
+   "low": 70000,
+   "high": 72082,
+   "unit": "people, 1777-1812",
+   "scope": "Rio de la Plata (Buenos Aires and Montevideo)",
+   "note": "One review in the search results gives 70,000, about 40 percent straight from Africa and the rest by way of Brazil. A Spanish article by Borucki gives 72,082. The summary did not tie either figure to one link. A total for 36 years, pinned to one year. It overlaps both the 200,000 total and the SlaveVoyages rows, so do not add.",
+   "source_ids": [
+    "borucki2011"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "slaves_landed",
+   "group": "african_enslaved",
+   "year": 1710,
+   "value": 200000,
+   "unit": "people, 1585-1835, at least",
+   "scope": "Rio de la Plata",
+   "note": "Borucki's minimum for the whole trade, from Africa and Brazil together. The year is only the middle of the period. It contains the 25,000, the 70,000 to 72,082 and the SlaveVoyages landings. Do not add them.",
+   "source_ids": [
+    "borucki2015"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "import_share_slaves",
+   "group": "african_enslaved",
+   "year": 1610,
+   "low": 60,
+   "high": 70,
+   "unit": "percent of the value of imports, 1580-1640",
+   "scope": "Buenos Aires",
+   "note": "Enslaved people were the main thing the port bought in its first sixty years.",
+   "source_ids": [
+    "dialnet929"
+   ],
+   "verification": "search_snippet"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "silver and gold in transit",
+   "rank": 1,
+   "labour": "Native Andean miners, many under forced draft, and muleteers and carters",
+   "destination": "Spain; before that also Brazil, the Netherlands and England by contraband",
+   "text": "The town lived by a metal it did not mine. In the 1790s silver and gold made up about five-sixths of the value sent to Spain.",
+   "recalled_part": "Labour and the earlier destinations are from general knowledge. Most of the metal came from Potosi and other mines of Upper Peru, attached to the viceroyalty in 1776.",
+   "from": 1580,
+   "to": 1810,
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El cuadro adjunto presenta un estado del comercio marítimo de todos los puertos del río de la Plata, to- mando el término medio de los cinco últimos años de paz que han transcurrido durante mi estancia en el país … Cadiz o 1,002,557 2 [941,798 6| 447,483 5 [2,391,845 5 21 |Barcelona y Málaga| 595,229 5 21,845 21/, | 617,074 71/15 1/5 Barcelona y Málagal 200,385 6 |83,281 6| 277,301 561,568 4 6 */5| Coruña .......... 223,484 1, | 75,584 71/, | 233,069 211 Coruna oo ooo 938,348 -1/21625,696 3| 32,685 1,656,729 31/2 3 2/5 San Andrés. ...... 3250024 1874 56,688 5*/a| 31/;| San Andrés....... 5,202 014 1,632 50,189 57,023 3"
+  },
+  {
+   "commodity": "ox hides",
+   "rank": 2,
+   "labour": "herdsmen working beside enslaved Africans, free people of colour and Native men",
+   "destination": "Spain, and by contraband Brazil, the Netherlands and England",
+   "text": "Legal shipments to Spain averaged 758,117 ox hides a year in the last peace years before 1797.",
+   "from": 1600,
+   "to": 1810,
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El cuadro adjunto presenta un estado del comercio marítimo de todos los puertos del río de la Plata, to- mando el término medio de los cinco últimos años de paz que han transcurrido durante mi estancia en el país … Detalle de las mercancías exportadas en los 47 buques. Cueros de, toro en pelolais OS o eN IRAN 758.117 … servir de criados para la guarda de ganados, juntamente con negros, gentes de color e indios",
+   "recalled_part": "The contraband destinations are from general knowledge."
+  },
+  {
+   "commodity": "mules",
+   "rank": 3,
+   "labour": "herders and drovers of Cordoba, Santa Fe and Salta",
+   "destination": "Peru and Upper Peru",
+   "text": "Fifty thousand mules a year entered Peru from the pastures of Salta and Tucuman, for use from Chichas to Huarochiri.",
+   "from": 1650,
+   "to": 1800,
+   "source_ids": [
+    "concolor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Há más de quince años (pero supongamos que no sean más que diez, para que ninguno lo dude), que están en¬ trando cincuenta mil muías de los potreros de Salta y resto del Tucumán, anualmente, y que éstas se reparten y venden desde los Chichas hasta los Guarochiríes"
+  },
+  {
+   "commodity": "contraband and licensed trade with Brazil",
+   "rank": 4,
+   "labour": "Portuguese traders; the cargo included enslaved Africans",
+   "destination": "Brazil, then Portugal",
+   "text": "From its first years Buenos Aires sent out wheat, hides, tallow and cloth and took in sugar, slaves and mixed goods from Brazil.",
+   "from": 1585,
+   "to": 1640,
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "An active local commerce with the coast of Brazil sprang up soon after the foundation of Buenos Aires.82 And within twenty years the settle- ment was reported to the Council of the Indies to be the common resort of Portuguese, Flemings, Frenchmen, and Italians. Soon the Portu- guese, including many Jewish conversos, were finding their way over- land into Peru itself, to constitute a problem for the Inquisition there. From Buenos Aires wheat, hides, tallow, wine of Mendoza, and woolens -of Tucuman were shipped out in return for sugar, conserves, Negro slaves, and miscellaneous merchandise obtained from or by way of Brazil."
+  },
+  {
+   "commodity": "salted and dried beef",
+   "rank": 5,
+   "labour": "herdsmen and salting-yard workers, some of them enslaved",
+   "destination": "Havana",
+   "text": "Late in the century ships took 39,281 quintals of salted meat a year to Havana.",
+   "recalled_part": "The labour is from general knowledge. The meat was cheap food for the enslaved workers of Cuban sugar mills.",
+   "from": 1785,
+   "to": 1810,
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Carne salada, quintales. o 39.281"
+  },
+  {
+   "commodity": "wild-cattle hunts (vaquerias)",
+   "rank": 6,
+   "labour": "mounted hunters",
+   "destination": "hides to Spain",
+   "text": "Before enclosed ranching, hunters killed wild cattle for hide and fat and left the flesh to rot. Five to eight ships a year sailed with hides when Falkner first came.",
+   "recalled_part": "Hunters worked under licence from the town council. Falkner arrived about 1730.",
+   "from": 1600,
+   "to": 1750,
+   "source_ids": [
+    "falkner"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On my firft ar- rival in this country, not a year paffed, but from five to eight {hips fet fail from Buenos-Ayres, laden chiefly with hides. Immenfe flaughters were made, without more gain than the fat, fuet, and hides ; the flefh being left to rot"
+  }
+ ],
+ "life": [
+  {
+   "aspect": "housing",
+   "period": "1658",
+   "text": "Houses were of earth, because stone was scarce, and thatched with cane and straw. They had one floor, wide rooms, great courtyards, and gardens of orange, lemon and fig trees.",
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Houtes of the Town are built of Earth, becaufe there'is but little Stone in all thofe Parts up: as far as Perws they are thatch’d with Canes and Straw, have no Stories, all the Rooms are of a Floor, and are very Spacious; they have great Court-yards, and behind their Houfes large Gardens full of Orange-trees, Lemon-trees, Fig-trees , Apple-trees, Pear-trees, and other Fruit- trees"
+  },
+  {
+   "aspect": "housing",
+   "period": "1658",
+   "text": "Better houses had hangings and pictures, and all who were tolerably well off were served on silver plate by many Black, mixed and Native servants, whom Acarete calls slaves.",
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Houfes of the’better fort of Inhabitants . vare adoro'd-with Hangings, Pictures, -and other Ornaments and decent Movea- bles, and ‘all that are tollerably well to © pafsare fervd in Plate, and have a “great many Servants, Blacks, Moulatos, “Meftices, Indians , Cabres, or Sambos , -»who are all Slaves"
+  },
+  {
+   "aspect": "food",
+   "period": "1772",
+   "text": "Beef came to the square by the cartload. If a whole quarter fell off, the carter did not stop to pick it up, and not even a beggar would take it.",
+   "source_ids": [
+    "concolor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La carne está en tanta abundancia que se lleva en cuartos á carretadas á la plaza, y si por accidente se res¬ bala, como he visto yo, un cuarto entero, no se baja el carretero á recogerle, aunque se le advierta, y aunque por casualidad pase un mendigo, no le lleva á su casa porque no le cueste el trabajo de cargarlo"
+  },
+  {
+   "aspect": "health",
+   "period": "1772",
+   "text": "Common people drank dirty river water, taken from pools where the town's washing was done. Black workers drew it there. Concolorcorvo knew of only two houses with a clean cistern.",
+   "source_ids": [
+    "concolor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "bebe agua impura y de aquella que á la bajada del río se queda entre las peñas, en donde se lava toda la ropa de la ciudad, y allí la cojen los negros, por evi¬ tar la molestia de internar á la corriente del río. Desde que vi repetidas veces una maniobra tan crasa, por la desidia de casi todos los aguadores, me causó tal fastidio que sólo bebí desde entonces de la del algibe que tiene en su casa don Domingo de Basavilbaso, con tales precauciones y aseo que puede competir con los mejores de Europa. Dicen que tie¬ ne otro igual la casa que fabricó para su vivienda el difunto don Manuel del Arco"
+  },
+  {
+   "aspect": "health",
+   "period": "1741-43",
+   "text": "In January 1743 the town had already suffered an epidemic for over a year and a half when a slave ship with sick Africans reached Montevideo.",
+   "source_ids": [
+    "censo1887"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En el del 8 de enero de 1743, acordóse que «por cuanto el navio de negros de Guinea que ha llegado en San Felipe de Montevideo, se tiene entendido que dichos negros vienen enfermos de epidemia ; y hallándose esta ciudad bien aflijida de la que ha padecido mas há de año y medio"
+  },
+  {
+   "aspect": "religion",
+   "period": "1604",
+   "text": "Fifty-eight enslaved Black women, landed from one ship, were baptised in one batch. A later priest wrote in the margin that they had been wetted without knowing or wanting what they received.",
+   "recalled_part": "The note is by Juan Cayetano Fernandez de Aguero. Its date is not given.",
+   "source_ids": [
+    "censo1887"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El 12 de enero de 1604 se bautizaron en un solo lote, en la iglesia de San Fran- cisco, que servia de parroquia, 58 negras esclavas, cuyos nombres se consignan en la partida, introducidas por la nave «Nuestra Señora del Rosario,» y de propiedad de don Marcial Rivero ; y al pié de dicha partida escribió, más tarde, el doctor Juan Cayetano — 463 — CENSO DE LA CAPITAL FEDERAL DEL 1 5 DE SETIEMBRE DE 1 887. Fernandez de Agüero, de su puño y letra, la siguiente nota, que dá una prueba de su sinceridad religiosa y de la elevación con que ejercía su ministerio : «Pobres catálogos ó listas de tantos negros, si no se les enseñaban primero los misterios necesarios para la sal- vación ; y peor sin saber lo qué es el bautismo y para qué es, y les echaban el agua sin que ellos tuviesen voluntad ó intención de recibir lo que no sabian, siendo adultos"
+  },
+  {
+   "aspect": "religion",
+   "period": "1611",
+   "text": "The royal inspector Alfaro ordered households with unbaptised Native workers to send them to the Jesuits for an hour of teaching every morning.",
+   "source_ids": [
+    "registro"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ciudad que tuvieren en su casa indios infieles por............ 6 por mitas 6 sin limitacion a 6 por concierto 6 sin él tengan obligacion á traellos 6 inviallos todos los dias una hora por la mañana en tocando la campana para la doctrina en el Culegio de la Compañia de Jesus"
+  },
+  {
+   "aspect": "family",
+   "period": "1806",
+   "text": "A British officer saw enslaved women of all ages set to needlework and knitting in a ring each morning before their mistress went to mass. New arrivals were taught Spanish and the catechism.",
+   "source_ids": [
+    "gillespie"
+   ],
+   "verification": "read_in_source",
+   "evidence": "These unhappy exiles from their own country, are no sooner purchased at Buenos Ayres, than the master's first care is to instruct his bond-servant in the native language of the place, and in the general principles as well as the creed of his own faith … she assembled the females in a ring upon the floor, both young and old, to whom needle- work or knitting was assigned, according to their capacities"
+  },
+  {
+   "aspect": "work",
+   "period": "about 1800",
+   "text": "Azara says many slaves were foremen on cattle ranches, with Spanish day labourers under them, and that most died without a whipping. He held slaves himself, and he was writing mainly of Paraguay.",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Muchos son jefes de parques o de pastos de ganados y tienen a sus órdenes jornaleros españoles. La mayo- ría mueren sin haber recibido un solo latigazo … Yo he visto a varios esclavos rehusar la libertad que se les ofre- cía y no querer aceptarla mas que a la muerte de sus dueños; y entre otros, alguno de los míos sólo la quiso aceptar por fuerza"
+  },
+  {
+   "aspect": "dress",
+   "period": "about 1800",
+   "text": "Ranch hands wore no jacket or breeches. They tied a rough wool cloth, the chiripa, round the waist, and had a hat, white drawers, a poncho, and boots made from the leg skin of a mare or calf.",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Pero los jornaleros no tienen ni ju- bón, ni calzones, ni chaleco, y se limitan a amarrarse a los riñones con una cuerda la chiripa, que es un pedazo de tela basta de lana. Hay muchos que no tienen camisa, pero poseen todos sombrero, calzo- nes blancos y poncho y botas de un medio pie de altas, hechas con la piel de la pierna de una ye- gua o ternera, cuya curva forma el talón de la bota"
+  },
+  {
+   "aspect": "food",
+   "period": "about 1800",
+   "text": "Herdsmen would not eat vegetables or salad, which they called pasture. They laughed at Europeans, who ate like horses.",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "No comen legumbres ni ensaladas, diciendo que son pasto, y se mofan de los europeos, que comen como los caballos y usan el aceite, otra cosa que les repugna mucho"
+  },
+  {
+   "aspect": "learning",
+   "period": "1772",
+   "text": "The city had no public place of higher study, so some families sent their sons to Cordoba and others to Santiago de Chile.",
+   "source_ids": [
+    "concolor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "No hay estudios públicos, por lo que algunos envían sus hijos á Córdoba y otros á Santiago de Chile"
+  },
+  {
+   "aspect": "towns",
+   "period": "1772",
+   "text": "The streets were straight and even, but in wet weather heavy carts cut them so deep that even horses stuck.",
+   "source_ids": [
+    "concolor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Esta ciudad está bien situada y delineada á la moderna, dividida en cuadras iguales y sus calles de igual y regular ancho, pero se hace intransitable á pie en tiempo de aguas, porque las grandes carretas que conducen los bastimentos y otros materiales, hacen unas excavaciones en medio de ellas en que se atascan hasta los caballos"
+  },
+  {
+   "aspect": "work",
+   "period": "1772",
+   "text": "Around Montevideo lived the gauderios: young men with a bad shirt, worse clothes and one or two ponchos, who slept on their saddle gear and sang to a small guitar.",
+   "recalled_part": "They are usually seen as forerunners of the gaucho.",
+   "source_ids": [
+    "concolor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estos son unos mozos nacidos en Montevideo y en los vecinos pagos. Moda camisa y peor vestido, procuran encu¬ brir con uno ó dos ponchos, de que hacen cama con los sudaderos del caballo, sirviéndoles de almohada la silla. Se hacen de una guitarrita, que aprenden á tocar muy mal y á cantar desentonadamente"
+  },
+  {
+   "aspect": "law",
+   "period": "about 1800",
+   "text": "Free people of colour in the government of Buenos Aires paid no tribute and kept what they earned, but could hold no public office because their class was held to be lower.",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En el gobierno de Buenos Aires las gentes de color no pagan ningún tributo y gozan en plena libertad del fruto de su trabajo. La sola diferencia entre ellos y los españoles es que no pueden ocupar empleos públicos por ser de una clase considerada inferior"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Querandi",
+    "Spain"
+   ],
+   "nature": "war",
+   "text": "The Querandi fed Mendoza's camp with fish and meat for two weeks. When they stayed away one day and beat his envoys, he sent 330 men to kill or seize them all and take their settlement.",
+   "from": 1536,
+   "to": 1536,
+   "source_ids": [
+    "schmidt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "These Carendies brought us daily their provision of fish and meat to our camp, and did so for a fortnight, and they did only fail once to come to us. So our captain, Peter Manchossa,[43] sent to them, the Carendies, a judge, named Johan Pabon, with two foot-soldiers, for they were at a distance of four miles from our camp. When they came near to them, they were all three beaten black and blue, and were then sent back again to our camp. Petrus Manchossa, our captain, hearing of this from the judge's report (who for this cause raised a tumult about it in our camp), sent Diego Manchossa, his own brother, against them with three hundred foot-soldiers and thirty well-armed mounted men, of whom I also was one, straightway charging us to kill or take prisoners all these Indian Carendies and to take possession of their settlement"
+  },
+  {
+   "parties": [
+    "Querandi",
+    "Spain"
+   ],
+   "nature": "resistance",
+   "text": "Native people drove the first garrison out and held the country for nearly another half-century.",
+   "from": 1536,
+   "to": 1580,
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the warlike natives as soon as he was gone drove out the Spanish soldiers, and remained for nearly another half-century in undisturbed possession"
+  },
+  {
+   "parties": [
+    "Guarani of the Parana islands",
+    "Spanish settlers of Buenos Aires"
+   ],
+   "nature": "forced_labour",
+   "text": "When Garay founded the city again he shared out the Guarani of the Parana islands among his settlers.",
+   "from": 1580,
+   "to": 1610,
+   "source_ids": [
+    "archivo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "habitaban las islas del Paraná, fueron repartidos por el fundador á los vecinos de Buenos Aires"
+  },
+  {
+   "parties": [
+    "Quilmes and other removed peoples",
+    "Spain"
+   ],
+   "nature": "mission",
+   "text": "Native people brought from the northwest were settled at Baradero and Quilmes. They gave the settlers little labour, and their numbers shrank until the towns were only a memory.",
+   "recalled_part": "The Quilmes were deported from the Calchaqui valleys after their defeat in the 1660s.",
+   "from": 1610,
+   "to": 1750,
+   "source_ids": [
+    "padrones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Cuando se trajeron al litoral algunos indígenas del nor- oeste, se formaron dos reducciones, como es sabido: una en. el Baradero y la -otra en Quilmes. Esta última tomó este nombre de la: denominación de las tribus. Sin em- bargo, estas reducciones no aportaron brazos para las necesidades de los pobladores *. Además, según las esta- dísticas de la época, el número de reducidos fué dismi- nuyendo paulatinamente, de manera que no pasaron mu= chos. años, sin que su existencia quedara relegada ala memoria"
+  },
+  {
+   "parties": [
+    "Native people of the Rio Negro (east bank)",
+    "Buenos Aires"
+   ],
+   "nature": "alliance",
+   "text": "Acarete says the people near the Rio Negro were the only ones on that shore in touch with Buenos Aires, and that their leaders paid homage to its governor.",
+   "from": 1650,
+   "to": 1660,
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the only Peo- - ple from the Sea thither, that keep Cor- refpondence with thofe of Buenos Ayres, and the Cafques, and Couracas their Lea- | ' ders do Hommage to the Governor of that Place, from whence they are but . about 20 Leagues diftant"
+  },
+  {
+   "parties": [
+    "Charrua",
+    "Minuan"
+   ],
+   "nature": "alliance",
+   "text": "The Charrua and Minuan became close allies and together attacked the Spaniards who were building Montevideo.",
+   "from": 1726,
+   "to": 1750,
+   "source_ids": [
+    "azara_d"
+   ],
+   "verification": "read_in_source",
+   "evidence": "aKanza y estrecha amistad con ellos para soste- nerse y atacar a los españoles que acababan de principiar las obras de Montevideo"
+  },
+  {
+   "parties": [
+    "Charrua",
+    "Spain"
+   ],
+   "nature": "land_loss",
+   "text": "Spanish forces pushed the Charrua north, and settlers of Montevideo turned the land into cattle ranches, taken and held with much bloodshed.",
+   "from": 1730,
+   "to": 1800,
+   "source_ids": [
+    "azara_d"
+   ],
+   "verification": "read_in_source",
+   "evidence": "zaron á los Charrúas á alejarse hacia el Nortea dejando machos campos libres que poUaroa los de Montevideo con dehesas ó estancias de ganados, ganándolas y sosteniéndolas á costa de mucha sangre"
+  },
+  {
+   "parties": [
+    "Tehuelche (Leuvuche) under Cacapol",
+    "Buenos Aires"
+   ],
+   "nature": "treaty",
+   "text": "Cacapol, chief of the people on the Rio Negro of the south, kept peace with the Spaniards on purpose, so that his people could hunt safely on the plains near the city.",
+   "from": 1700,
+   "to": 1738,
+   "source_ids": [
+    "falkner"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The pohcy of this Cacique is to maintain peace with the Spaniards, that his people may hunt with fecurity in the vail plains of Buenos-Ayres, between the frontiers of the Matanza, Conchas, and Mag- dalena, and the mountains",
+   "recalled_part": "Falkner writes of the years before the war of 1740. The starting date is approximate."
+  },
+  {
+   "parties": [
+    "Tehuelche under Tolmichi-ya",
+    "Buenos Aires militia"
+   ],
+   "nature": "war",
+   "text": "The field commander of Buenos Aires shot Tolmichi-ya, an ally, through the head while he held up the governor's letter. All the men were killed, and the women and children were taken captive.",
+   "from": 1738,
+   "to": 1740,
+   "source_ids": [
+    "falkner"
+   ],
+   "verification": "read_in_source",
+   "evidence": "This Cacique, with the Governor's letter in his hand, and fhewing his licenfe, was fhot through the head by the Maeftre del Campo ; all the Indian men were killed, and the women and^ children made captives"
+  },
+  {
+   "parties": [
+    "Tehuelche, Huilliche and Pehuenche",
+    "Buenos Aires"
+   ],
+   "nature": "war",
+   "text": "Cacapol, nearly seventy, answered with at least a thousand men. In a day and a night they emptied twelve leagues of farms at Magdalena, killed many, and took captives and over 20,000 cattle.",
+   "from": 1740,
+   "to": 1741,
+   "source_ids": [
+    "falkner"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Cacapol, who, with his Tehuelhets, as yet had lived in friendfhip with the Spaniards, was highly irritated at the at- tempt made on his fon, the flaughter of his friends the Huilliches, the murder of his befl-beloved kinfman and other relations, and the unworthy manner in which their dead bodies had been treated ; and though he was at that time near feventy years of age, he took the field at the head of athoufand men (fome fay fgur thou&nd) confifting of Tehuelhets ( i07 ) Tehuelhets, Huilliches, and Pehuenches, and fell upon the Diftria of the Magdalen, about four leagues diftant from Buenos-Ayres, and divided his troops with fo much judg- ment, that he fcoured and difpeopled, in one day and a night, above twelve leagues of the moft populous and plen- tiful country in thefe parts. They killed many Spaniards, ^nd took a great number of women and children captives,, with above twenty thoufand head of catde, befides horfes"
+  },
+  {
+   "parties": [
+    "Pampas",
+    "Buenos Aires"
+   ],
+   "nature": "trade",
+   "text": "After peace was made again the Pampas sold skins, feathers, ponchos, reins and salt in Buenos Aires. They took home spirits, yerba, sugar, spurs, bits and knives.",
+   "from": 1785,
+   "to": 1801,
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hace unos trece años que los pampas concertaron la paz con los españoles … Compran sus trajes de pieles y las plumas de avestruz a otros indios que viven al sur del país, por el lado de los patago- nes; y en cuanto a sug mantas y sus ponchos, los ad- quieren de los indios de la Cordillera y de Chile. Agregan a todas estas mercancías otros pequeños ob- jetos que son de su uso, como hebillas, lazos, riendas de caballo, sal, etc., y vienen a venderlos a Buenos Aires, de donde llevan en cambio aguardiente, hierba del Paraguay, azúcar, dulces, higos y uvas pasas, es- puelas, bocados, cuchillos"
+  },
+  {
+   "parties": [
+    "Moluche (Picunche and Pehuenche of the southern Andes)",
+    "Spanish traders"
+   ],
+   "nature": "enslavement",
+   "text": "Falkner says brandy bought from Spaniards did these nations the greatest harm. They often pawned or sold their wives and children for it.",
+   "from": 1730,
+   "to": 1770,
+   "source_ids": [
+    "falkner"
+   ],
+   "verification": "read_in_source",
+   "evidence": "made the greateft havock amongft them, is the brandy which they buy of the Spaniards, and their pulcu, or chicha, which they make themfelves. They often pawn and fell C c their mmm ( ,9« J their wives and children to the Spaniards for brandy, with which they get drunk"
+  },
+  {
+   "parties": [
+    "enslaved Africans",
+    "Native peoples of the Pampas",
+    "Buenos Aires"
+   ],
+   "nature": "flight",
+   "text": "Enslaved Black people fled to lands the Spaniards could not enter, among the Native people of the plains.",
+   "from": 1600,
+   "to": 1700,
+   "source_ids": [
+    "padrones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "huída a las regiones donde el blanco no podía ir, entre los: indios delas pampas"
+  },
+  {
+   "parties": [
+    "mission Guarani",
+    "Spain",
+    "Portugal"
+   ],
+   "nature": "alliance",
+   "text": "At the storming of the Portuguese fort at Colonia, 3,000 men from the Guarani mission towns stood beside 300 Spaniards and 4,000 Black, mulatto and encomienda Native men. About 200 Portuguese were killed.",
+   "from": 1680,
+   "to": 1680,
+   "source_ids": [
+    "wilcocke"
+   ],
+   "verification": "read_in_source",
+   "evidence": "three hundred Spaniards, four thousand negroes, mulattoes, and encomiendas Indians, and a body of three thousand neophytes from the Parana and Uraguay reductions; and Don Antonio de Vera Mu:?ica, who had tli^ command of the siege, did not find much difficulty in surprising and storm- ing the fort, with the loss of about thirty-six men. The Portuguese had about two hundred killed"
+  }
+ ],
+ "mother_country": [
+  {
+   "text": "Merchants of the Panama route got the river closed to all trade. In 1602 the Crown let the settlers export for six years 2,000 fanegas of flour and 500 quintals each of dried beef and tallow, to Brazil and Guinea only.",
+   "from": 1602,
+   "to": 1608,
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Pero como temían que se intro- dujeran mercancías en el Perú por Buenos Aires y que esto perjudicara a los cargamentos de las flotas y ga- leones que se enviaban por Panamá, etc., pidieron al Gobierno, y la obtuvieron, la prohibición de todo co- mercio por el río de la Plata. Los que resultaban perju- dicados por esta medida hicieron grandes reclamacio- nes, y en 1602 se les permitió exportar durante seis años, en buques de su propiedad y a sus expensas, dos mil fanegas de harina, quinientos quintales de tasajo y qui- nientos quintales de sebo. Pero no podían exportar es- tas mercarcias mas que al Brasil portugués y a la costa de Guinea"
+  },
+  {
+   "text": "From 1618 two ships a year of at most a hundred tons could sail. Goods going inland to Peru paid 50 percent at a customs house set up at Cordoba in 1623.",
+   "from": 1618,
+   "to": 1695,
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1618 it was somewhat altered, but still confined to an allowance of two vessels a year or not over one hundred tons each, sailing from Buenos Aires to Brazil, thence to Seville, and from Spain directly back to … but only on payment of an additional duty of 50 per cent at an interior custom house set up in 1623 at Cérdoba"
+  },
+  {
+   "text": "In 1661 the Crown put a high court in Buenos Aires, expecting it to dry up smuggling. It failed and was abolished about ten years later.",
+   "recalled_part": "Azara dates it 1665 to 1672.",
+   "from": 1661,
+   "to": 1672,
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Yet it was this relatively small stream of trade that the projected audiencia was expected to dry up. After debates in the Council of the Indies extending over many years, -Buenos Aires in 1661 became a presidency, like Chile or Panama, with jurisdiction as well over Paraguay and Tucuman, these provinces being detached from the Audiencia of Charcas … In 1671, therefore, the presidency and were abolished, and the provinces of the Rio de la Plata"
+  },
+  {
+   "text": "A governor who had taken a large sum from the Dutch for leave to trade was arrested by the king's order and his gold was seized.",
+   "from": 1658,
+   "to": 1660,
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "having got a confiderable Sum from the Hollanders for leave to Trade at Buenos Ayres, he engag'd the Fefnits to furnifh him 100000 Crowns in Gold for the value in Silver, for lightnefs of Car- riage. But this fame Governor being arrefted by the King of Spaiz’s Order, for permitting the Dutch to Trade at Buenos Ayres, his Gold. was feiz’d and confifcated"
+  },
+  {
+   "text": "The city had to find its own money for war on the Native nations. In 1741 the cabildo asked the viceroy for a tax of one real on each of about 8,000 cattle eaten in the town each year.",
+   "from": 1741,
+   "to": 1743,
+   "source_ids": [
+    "archivo"
+   ],
+   "verification": "read_in_source",
+   "evidence": "súplica de que para poder reportar la pensión de la guer- ra, se sirviese conceder por arbitrios un real en cada cabe- za de ganado vacuno de el que se consume para el abasto anual que regularmente serán ocho mil cabezas"
+  },
+  {
+   "text": "The new viceroyalty took in Buenos Aires, Paraguay and Tucuman, the highland court district taken from Lima, and Cuyo, which had been part of Chile.",
+   "from": 1776,
+   "to": 1810,
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The territory of the new jurisdiction included the go of Buenos Aires, Paraguay, and Tucuman, the presidency o which was detached from Lima, and the province of Cuyo then had belonged to Chile",
+   "recalled_part": "The highland district was Charcas (Upper Peru), with the silver mines of Potosi."
+  },
+  {
+   "text": "On 12 October 1778 all kinds of trade were allowed on the river and with inland Peru.",
+   "recalled_part": "This was trade within the Spanish empire. Foreign trade stayed illegal, apart from wartime exceptions, until 1809.",
+   "from": 1778,
+   "to": 1809,
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "hasta el 12 de octubre de 1778, fecha en la cual quedó autorizada toda clase de comercio en las orillas del río de la Plata y con el interior del Perú"
+  },
+  {
+   "text": "In November 1776 the king ordered a census every year. Buenos Aires took two years to obey, and did it only in 1778 and 1779.",
+   "from": 1776,
+   "to": 1779,
+   "source_ids": [
+    "padrones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "por real orden de 10 de noviembre de 1776, se dispuso la formación de censos anuales *, porque el Rey quería saber “con puntualidad y certeza el nú- mero de vasallos, y abitantes que tiene en todos sus vastos dominios...” ?. A pesar de los propósitos que el Rey se había impuesto con este censo general, en Buenos Aires se tardó alrededor de dos años antes de dar cumplimiento a la real orden antes citada. Pero justo es considerar que el censo de 1778, fué el más completo y se llevó a cabo en una gran parte del virreinato. La obligación de practicar anualmente un padrón, fué respetada por el Cabildo de Buenos Aires una sola vez, o sea en 1779"
+  },
+  {
+   "text": "On the eve of revolution the ranchers' lawyer told the viceroy that smuggling had already taken the place of the old trade. Those who opposed legal foreign trade, he said, wanted smuggling to go on and the treasury to stay empty.",
+   "from": 1809,
+   "to": 1809,
+   "source_ids": [
+    "moreno"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el contrabando subrogó el lugar del an- tiguo comercio, y la circulación del país ha roda- do sobre las especulaciones de un giro clandesti- … sus verdaderas ideas son gue siga el contrabando^ que el Erario continúe aniquilado"
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_de_la_plata",
+   "value": 699,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of direct landings from Africa.",
+   "from": 1626,
+   "to": 1650,
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1626-1650: 699 people landed in Rio de la Plata",
+   "recalled_part": "People brought by way of Brazil, probably the greater number, are not in it."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_de_la_plata",
+   "value": 5536,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of direct landings from Africa.",
+   "from": 1651,
+   "to": 1675,
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1651-1675: 5,536 people landed in Rio de la Plata",
+   "recalled_part": "People brought by way of Brazil, probably the greater number, are not in it."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_de_la_plata",
+   "value": 145,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of direct landings from Africa.",
+   "from": 1676,
+   "to": 1700,
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1676-1700: 145 people landed in Rio de la Plata",
+   "recalled_part": "People brought by way of Brazil, probably the greater number, are not in it."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_de_la_plata",
+   "value": 16682,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of direct landings from Africa.",
+   "from": 1701,
+   "to": 1725,
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1701-1725: 16,682 people landed in Rio de la Plata",
+   "recalled_part": "People brought by way of Brazil, probably the greater number, are not in it."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_de_la_plata",
+   "value": 11216,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of direct landings from Africa.",
+   "from": 1726,
+   "to": 1750,
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1726-1750: 11,216 people landed in Rio de la Plata",
+   "recalled_part": "People brought by way of Brazil, probably the greater number, are not in it."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_de_la_plata",
+   "value": 940,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of direct landings from Africa.",
+   "from": 1751,
+   "to": 1775,
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1751-1775: 940 people landed in Rio de la Plata",
+   "recalled_part": "People brought by way of Brazil, probably the greater number, are not in it."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_de_la_plata",
+   "value": 6701,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of direct landings from Africa.",
+   "from": 1776,
+   "to": 1800,
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1776-1800: 6,701 people landed in Rio de la Plata",
+   "recalled_part": "People brought by way of Brazil, probably the greater number, are not in it."
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "rio_de_la_plata",
+   "value": 21521,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of direct landings from Africa.",
+   "from": 1801,
+   "to": 1825,
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1801-1825: 21,521 people landed in Rio de la Plata",
+   "recalled_part": "People brought by way of Brazil, probably the greater number, are not in it."
+  },
+  {
+   "commodity": "hides",
+   "from_place": "rio_de_la_plata",
+   "to_place": "netherlands",
+   "low": 286000,
+   "high": 308000,
+   "unit": "hides in one season, contraband",
+   "text": "Cargo of the 22 ships, two of them English, that Acarete found at Buenos Aires.",
+   "derived": true,
+   "formula": "22 ships x 13,000 to 14,000 hides",
+   "from": 1658,
+   "to": 1658,
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The 22 Dutch Ships that we found at Buenos Ayres were each of them laden with 13 or 14000 Bull-hides 7 at upthe R.delaPlata. 21 at leaft",
+   "note": "Weak figure: the money value Acarete gives fits well under 200,000 hides. Two of the 22 ships were English, so not all of this went to the Netherlands."
+  },
+  {
+   "commodity": "hides",
+   "from_place": "rio_de_la_plata",
+   "to_place": "spain",
+   "value": 758117,
+   "unit": "ox hides a year (average)",
+   "text": "Legal exports from all the river ports in the last five years of peace that Azara saw.",
+   "recalled_part": "Those years are taken to be 1792-96.",
+   "from": 1792,
+   "to": 1796,
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El cuadro adjunto presenta un estado del comercio marítimo de todos los puertos del río de la Plata, to- mando el término medio de los cinco últimos años de paz que han transcurrido durante mi estancia en el país … Detalle de las mercancías exportadas en los 47 buques. Cueros de, toro en pelolais OS o eN IRAN 758.117"
+  },
+  {
+   "commodity": "silver and gold",
+   "from_place": "rio_de_la_plata",
+   "to_place": "spain",
+   "value": 3859507,
+   "unit": "pesos fuertes a year (average)",
+   "text": "All legal exports to Spain less the products of the land. The metal came mostly from Upper Peru, so do not add it to a Charcas figure.",
+   "derived": true,
+   "formula": "4,667,165 - (447,483 + 277,301 + 32,685 + 50,189)",
+   "from": 1792,
+   "to": 1796,
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El cuadro adjunto presenta un estado del comercio marítimo de todos los puertos del río de la Plata, to- mando el término medio de los cinco últimos años de paz que han transcurrido durante mi estancia en el país … Cadiz o 1,002,557 2 [941,798 6| 447,483 5 [2,391,845 5 21 |Barcelona y Málaga| 595,229 5 21,845 21/, | 617,074 71/15 1/5 Barcelona y Málagal 200,385 6 |83,281 6| 277,301 561,568 4 6 */5| Coruña .......... 223,484 1, | 75,584 71/, | 233,069 211 Coruna oo ooo 938,348 -1/21625,696 3| 32,685 1,656,729 31/2 3 2/5 San Andrés. ...... 3250024 1874 56,688 5*/a| 31/;| San Andrés....... 5,202 014 1,632 50,189 57,023 3"
+  },
+  {
+   "commodity": "mules",
+   "from_place": "rio_de_la_plata",
+   "to_place": "peru",
+   "value": 60000,
+   "unit": "mules a year",
+   "text": "Sent by the governments of Buenos Aires and Paraguay to Chile, Lima, Potosi and the inland provinces together, not to Peru alone.",
+   "from": 1790,
+   "to": 1800,
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estos mismos gobiernos en- vían anualmente a Chile y a los otros parajes de que he hablado 150.000 arrobas de hierba del Paraguay y 60.000 mulas"
+  }
+ ],
+ "events": [
+  {
+   "year": 1536,
+   "title": "First Buenos Aires",
+   "text": "Pedro de Mendoza's expedition built a town and landed 72 horses and mares. Food soon ran out, and men ate shoes and leather.",
+   "recalled_part": "Parish and others say Native attacks ended the town; the site was given up in 1541.",
+   "source_ids": [
+    "schmidt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There we built a new town and called it _Bonas Aeieres_, that is, in German, _Guter Wind_. We also brought from Hispania on board the fourteen ships seventy-two horses and mares … shoes and leather were resorted to for eating and everything else"
+  },
+  {
+   "year": 1580,
+   "title": "Garay founds the city again",
+   "text": "Juan de Garay came down from Paraguay with sixty men-at-arms, beat the Native defenders in a battle still remembered as La Matanza, and founded the present city.",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De Garay's little band, which only consisted of sixty men-at-arms, was at first well nigh overwhelmed by the number of the savages who poured down upon them bravely fighting for their lands. On both sides prodigies of individual valour are related. The death, however, of the Cacique, who commanded in chief, seems to have decided the battle; the Indians, seeing him fall, fled, followed by the victors till they were weary of killing them: and such was the slaughter that to this day the scene of the engagement is called _La Matanza_, or \"the Killing Ground.\" After this victory De Garay took formal possession of the country in the King of Spain's name, and founded the present city of Buenos Ayres--A.D. 1580"
+  },
+  {
+   "year": 1604,
+   "title": "487 enslaved Africans baptised",
+   "text": "One church baptised 487 enslaved Black people in a single year. The whole town had perhaps 500 to 2,000 people.",
+   "recalled_part": "Most of them were on their way inland, above all to Potosi.",
+   "source_ids": [
+    "censo1887"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En el solo año de 1604 se bautizaron 487 negros esclavos"
+  },
+  {
+   "year": 1649,
+   "title": "303 Africans seized as contraband",
+   "text": "The governor seized 303 enslaved people brought from Rio de Janeiro by a Spanish privateer. They were not freed. Their price was shared by the king, the judge and the informer.",
+   "source_ids": [
+    "registro"
+   ],
+   "verification": "read_in_source",
+   "evidence": "(1) Negros, de comiso ...... 303 669720 233240 Fran? Fernandez Barroca … El gobernador Lariz las declaró de comiso y aplicó su importe por tercias partes, al rey, juez y denunciador, por haber ido con ella al rio Genero, tierra del Brasil, de enemigos rebeldes con- tra la magestad del Rey nuestro Señor; tratado y contratado con ellos, y y hecho las compras de dichos esclavos"
+  },
+  {
+   "year": 1653,
+   "title": "A former governor is caught smuggling",
+   "text": "Goods hidden in a captain's house were taken as contraband from Jacinto de Lariz, who had just been governor. Two years earlier he had refused a Dutch ship leave to trade.",
+   "source_ids": [
+    "registro"
+   ],
+   "verification": "read_in_source",
+   "evidence": "(1) Tomadas por pérdidas por de contrabando al maestre de campo don Jacinto de Lari. gobernador que fué desta provincia de el Rio de la Plata, por denunciacion que dellas hizo A- lonso Ruano, soldado del presidio, por las haber hallado ocultas en casa del capitan Pedro Ca- nete, que se condenaron por perdidas por el gobernador don Pedro de Baygorri Ruiz, caballero zi. A del arden de Santiago. gobernador y capitan general de esta dicha provincia, y jueces oficiales reales … por no habersele permitido licencia, que pidió, para comerciar en este puerto en conformidad con la cédula de S. M. que le prohibe; aunque dijo llegaba d este puerto de arribada con malos temporales, se le denegó por el maestro de campo don Jacinto de Lariz"
+  },
+  {
+   "year": 1658,
+   "title": "Foreign ships fill a closed port",
+   "text": "Acarete found 22 Dutch ships, two of them English, loading hides, silver plate and wool for home. Spaniards were forbidden to trade with foreign ships.",
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "where we found 22 Dutch Ships, and among them 2 Exglif, Laden homewards with Bulls-hides , Plate, and Spanifh-wool, which they, > had receiv'd in exchange for their Com= -modities … caufe all Spaniards are Prohibited from Trading upon Forreign Veffels, and‘ from Tranfporting Silverto any other place be- fides Spain"
+  },
+  {
+   "year": 1680,
+   "title": "Portugal settles Colonia",
+   "text": "Portuguese from Rio de Janeiro built a fort at Colonia, straight across the river. Buenos Aires took it the same year, but Spain gave it back.",
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Not till 1680 was a settlement made on the eastern banks of the estu- ary, by Portuguese from Rio de Janeiro, who built a fort called Colonia del Sacramento directly opposite Buenos Aires. Although the governer of Buenos Aires promptly crossed the river with a force of Creoles and Indians and captured the place, it was soon restored by the Spanish"
+  },
+  {
+   "year": 1715,
+   "title": "English slave market at the Retiro",
+   "text": "Under the treaty of Utrecht the English set up a slave market at the Retiro in Buenos Aires. Four ships a year brought up to 1,200 Africans, and by 1728 open smuggling by English ships had led to a break with Spain.",
+   "source_ids": [
+    "censo1887"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Algunos años después, en 17 15, los ingleses obtuvieron de la España, como conse- cuencia del tratado de Utrecht, el derecho de ser los únicos introductores de negros á las colonias. En virtud de esta concesión, establecieron un asiento ó mercado de negros, si- tuándolo en el Retiro, en tierras pertenecientes á don Miguel de Riblos y don Pedro Saavedra, y compuesta de 12 12 varas de frentre por una legua de fondo. (**) Los ingleses mandaban cuatro navios por año, los cuales traian hasta 1200 negros. Pero en 1728 tuvo lugar un rompimiento entre la España y la Inglaterra, con mo- tivo, dice un reputado escritor, del contrabando desvergonzado que hacían los buques ingleses en el Plata"
+  },
+  {
+   "year": 1740,
+   "title": "Raid on Magdalena",
+   "text": "The cabildo told the king that the Serranos had killed more than a hundred people at Magdalena and carried off as many. Falkner reports what came before: Spanish militia had killed Native allies who were at peace.",
+   "source_ids": [
+    "archivo",
+    "falkner"
+   ],
+   "verification": "read_in_source",
+   "evidence": "horroroso estrago que ejecutaron los indios infieles Serranos, en el pago mas pingüe que tenia, que es el de la Magdalena, matando mas de cien personas y llevando cautivas otras tantas … This Cacique, with the Governor's letter in his hand, and fhewing his licenfe, was fhot through the head by the Maeftre del Campo ; all the Indian men were killed, and the women and^ children made captives"
+  },
+  {
+   "year": 1776,
+   "title": "A viceroyalty for the river",
+   "text": "Spain sent Pedro de Cevallos with a fleet of over 100 vessels to fight the Portuguese, and made him the first viceroy.",
+   "recalled_part": "He took Colonia for good in 1777.",
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "on a fleet of over 100 vessels, under command of Pedro de Ce came out with the title of viceroy of Buenos Aires … The dispatch of Pedro de Cevallos as viceroy in 1776 was a p step, inspired by the military needs of the moment"
+  },
+  {
+   "year": 1778,
+   "title": "Free trade within the empire, and a census",
+   "text": "The port was partly opened under Spain's new trade rules, and in the same year a census was taken.",
+   "source_ids": [
+    "parish"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1778, the year in which the port was partially thrown open under the free-trade regulations of Spain, as they were called, a census was taken"
+  },
+  {
+   "year": 1806,
+   "title": "Townspeople retake Buenos Aires from the British",
+   "text": "The British under Beresford held the city. In August the inhabitants took up arms, held the rooftops and churches, and helped the force under Liniers win it back.",
+   "recalled_part": "Beresford had taken the city in June 1806. A second, larger British attack failed in July 1807.",
+   "source_ids": [
+    "moses"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On the 10th of August the Spaniards had closed in upon the town, and occupied the principal avenues, while the inhabitants had i« This proclamation was dated August 1, and the forces left Colonia on the 3d (Liniers to the Prince of Peace, August 16, 1806) ; for this and other documents relating to the English invasion, see Cairo, Tratados de la AmMoa Latina, V, 1-118. THE BRITISH IN BUENOS AIRES 355 armed themselves and taken possession of the housetops and the churches, prepared to carry on guerilla warfare"
+  },
+  {
+   "year": 1810,
+   "title": "May Revolution",
+   "text": "On 25 May 1810 a local junta replaced the viceroy. Montevideo, Paraguay and Upper Peru did not simply follow Buenos Aires.",
+   "source_ids": [],
+   "verification": "recalled"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "These Carendies brought us daily their provision of fish and meat to our camp, and did so for a fortnight, and they did only fail once to come to us.",
+   "author": "Ulrich Schmidt",
+   "work": "Voyage to the Rivers La Plata and Paraguai (Hakluyt Society translation, 1891)",
+   "year": 1536,
+   "context": "A German soldier on the Querandi, days before his captain attacked them. First printed in 1567; the event is of 1536.",
+   "source_ids": [
+    "schmidt"
+   ],
+   "verification": "read_in_source",
+   "evidence": "These Carendies brought us daily their provision of fish and meat to our camp, and did so for a fortnight, and they did only fail once to come to us"
+  },
+  {
+   "text": "The 22 Dutch Ships that we found at Buenos Ayres were each of them laden with 13 or 14000 Bull-hides at least",
+   "author": "Acarete du Biscay",
+   "work": "An Account of a Voyage up the River de la Plata (London, 1698)",
+   "year": 1658,
+   "context": "The scale of smuggling in a port closed by law. The long s of the old print is written here as s.",
+   "source_ids": [
+    "acarete"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The 22 Dutch Ships that we found at Buenos Ayres were each of them laden with 13 or 14000 Bull-hides 7 at upthe R.delaPlata. 21 at leaft"
+  },
+  {
+   "text": "La carne está en tanta abundancia que se lleva en cuartos á carretadas á la plaza, y si por accidente se resbala, como he visto yo, un cuarto entero, no se baja el carretero á recogerle",
+   "translation": "Meat is so plentiful that it is taken to the square in quarters by the cartload, and if by accident a whole quarter slips off, as I have seen, the carter does not get down to pick it up.",
+   "author": "Concolorcorvo (Alonso Carrio de la Vandera)",
+   "work": "El lazarillo de ciegos caminantes",
+   "year": 1773,
+   "context": "Buenos Aires seen by a royal post inspector.",
+   "source_ids": [
+    "concolor"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La carne está en tanta abundancia que se lleva en cuartos á carretadas á la plaza, y si por accidente se res¬ bala, como he visto yo, un cuarto entero, no se baja el carretero á recogerle"
+  },
+  {
+   "text": "This Cacique, with the Governor's letter in his hand, and shewing his license, was shot through the head by the Maestre del Campo",
+   "author": "Thomas Falkner",
+   "work": "A Description of Patagonia (1774)",
+   "year": 1774,
+   "context": "The killing of Tolmichi-ya, a Tehuelche ally of Buenos Aires, about 1738-40. Falkner tells it as the cause of the war that followed.",
+   "source_ids": [
+    "falkner"
+   ],
+   "verification": "read_in_source",
+   "evidence": "This Cacique, with the Governor's letter in his hand, and fhewing his licenfe, was fhot through the head by the Maeftre del Campo"
+  },
+  {
+   "text": "Yo busco también alguno que quiera servirme; ¿quiere usted hacerlo?",
+   "translation": "I too am looking for someone who will serve me; would you like to do it?",
+   "author": "A herdsman, reported by Felix de Azara",
+   "work": "Viajes por la America meridional (French edition 1809; Spanish of 1923)",
+   "year": 1801,
+   "context": "The reply when Azara offered him wages to look after horses.",
+   "source_ids": [
+    "azara_v"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Yo busco también alguno que quiera servirme; ¿quiere usted hacerlo?"
+  },
+  {
+   "text": "el contrabando subrogó el lugar del antiguo comercio, y la circulación del país ha rodado sobre las especulaciones de un giro clandestino",
+   "translation": "smuggling took the place of the old commerce, and the business of the country has turned on the ventures of a secret trade",
+   "author": "Mariano Moreno",
+   "work": "Representacion de los hacendados",
+   "year": 1809,
+   "context": "The ranchers' lawyer asks the viceroy to let in British goods.",
+   "source_ids": [
+    "moreno"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el contrabando subrogó el lugar del an- tiguo comercio, y la circulación del país ha roda- do sobre las especulaciones de un giro clandesti- no"
+  }
+ ],
+ "sources": [
+  {
+   "id": "acarete",
+   "citation": "Acarete du Biscay, 'An Account of a Voyage up the River de la Plata, and thence over Land to Peru', in Voyages and Discoveries in South-America (London, 1698). Voyage of 1657-59.",
+   "type": "primary",
+   "ref": "ia:voyagesdiscoveri00acun",
+   "url": "https://archive.org/details/voyagesdiscoveri00acun"
+  },
+  {
+   "id": "schmidt",
+   "citation": "Ulrich Schmidt (Schmidel), voyage to the Rivers La Plata and Paraguai, in The Conquest of the River Plate (1535-1555), ed. L. L. Dominguez (Hakluyt Society, 1891)",
+   "type": "primary",
+   "ref": "gut:48058",
+   "url": "https://www.gutenberg.org/ebooks/48058"
+  },
+  {
+   "id": "padrones",
+   "citation": "Documentos para la Historia Argentina, vol. X, Padrones de la ciudad y campana de Buenos Aires (1726-1810), with introduction by Emilio Ravignani (Facultad de Filosofia y Letras, Buenos Aires)",
+   "type": "primary",
+   "ref": "ia:documentos-para-la-historia-argentina-tomo-x-padrones-de-la-ciudad-y-campana-de-",
+   "url": "https://archive.org/details/documentos-para-la-historia-argentina-tomo-x-padrones-de-la-ciudad-y-campana-de-"
+  },
+  {
+   "id": "registro",
+   "citation": "Manuel Ricardo Trelles, 'Investigaciones sobre el comercio maritimo de Buenos Aires', in Registro Estadistico de Buenos Aires, 1867 (treasury books of 1646-55 tabulated); also cabildo papers of 1611-12",
+   "type": "primary",
+   "ref": "ia:registro-estadistico-de-buenos-aires-tomo-primero-1867",
+   "url": "https://archive.org/details/registro-estadistico-de-buenos-aires-tomo-primero-1867"
+  },
+  {
+   "id": "censo1887",
+   "citation": "Censo general de la poblacion, edificacion, comercio e industrias de la ciudad de Buenos Aires, 1887, vol. I (Buenos Aires, 1889), historical-demographic study",
+   "type": "secondary",
+   "ref": "ia:censogeneraldela01buen",
+   "url": "https://archive.org/details/censogeneraldela01buen"
+  },
+  {
+   "id": "parish",
+   "citation": "Woodbine Parish, Buenos Ayres and the Provinces of the Rio de la Plata (London, 1839)",
+   "type": "secondary",
+   "ref": "gut:47169",
+   "url": "https://www.gutenberg.org/ebooks/47169"
+  },
+  {
+   "id": "concolor",
+   "citation": "Concolorcorvo (Alonso Carrio de la Vandera), El lazarillo de ciegos caminantes (written about 1771-73), edition of Buenos Aires, 1908",
+   "type": "primary",
+   "ref": "ia:ellazarillodecie00conc_0",
+   "url": "https://archive.org/details/ellazarillodecie00conc_0"
+  },
+  {
+   "id": "concolor1775",
+   "citation": "Concolorcorvo, El lazarillo de ciegos caminantes, early printed edition (imprint 1773, issued about 1775), used for its table of 1770",
+   "type": "primary",
+   "ref": "ia:lazarillodeciego00conc",
+   "url": "https://archive.org/details/lazarillodeciego00conc"
+  },
+  {
+   "id": "azara_v",
+   "citation": "Felix de Azara, Viajes por la America meridional, vol. II (Madrid, Calpe, 1923; Spanish translation of the French edition of 1809). Azara was in the region 1781-1801.",
+   "type": "primary",
+   "ref": "ia:viajesporlaameri02azar",
+   "url": "https://archive.org/details/viajesporlaameri02azar"
+  },
+  {
+   "id": "azara_d",
+   "citation": "Felix de Azara, Descripcion e historia del Paraguay y del Rio de la Plata, vol. I (Madrid, 1847)",
+   "type": "primary",
+   "ref": "ia:descripcionhist01azargoog",
+   "url": "https://archive.org/details/descripcionhist01azargoog"
+  },
+  {
+   "id": "falkner",
+   "citation": "Thomas Falkner, A Description of Patagonia, and the Adjoining Parts of South America (Hereford, 1774). Falkner was a Jesuit in the region for almost forty years.",
+   "type": "primary",
+   "ref": "ia:descriptionofpat01falk",
+   "url": "https://archive.org/details/descriptionofpat01falk"
+  },
+  {
+   "id": "archivo",
+   "citation": "Revista del Archivo General de Buenos Aires, ed. M. R. Trelles (Buenos Aires, 1869), letters of the cabildo to the king, 1740s",
+   "type": "primary",
+   "ref": "ia:revistadelarchi01genegoog",
+   "url": "https://archive.org/details/revistadelarchi01genegoog"
+  },
+  {
+   "id": "archivo2",
+   "citation": "Revista del Archivo General de Buenos Aires, ed. M. R. Trelles (Buenos Aires, 1869), encomienda papers, 1609-37",
+   "type": "primary",
+   "ref": "ia:revistadelarchi00genegoog",
+   "url": "https://archive.org/details/revistadelarchi00genegoog"
+  },
+  {
+   "id": "gillespie",
+   "citation": "Alexander Gillespie, Gleanings and Remarks: collected during many months of residence at Buenos Ayres (Leeds, 1818). A British officer held there in 1806-07.",
+   "type": "primary",
+   "ref": "ia:gleaningsremarks00gillrich",
+   "url": "https://archive.org/details/gleaningsremarks00gillrich"
+  },
+  {
+   "id": "moreno",
+   "citation": "Mariano Moreno, Representacion of the landowners of the Rio de la Plata to Viceroy Cisneros, 1809 (Buenos Aires, 1874 edition)",
+   "type": "primary",
+   "ref": "ia:representacinqu00moregoog",
+   "url": "https://archive.org/details/representacinqu00moregoog"
+  },
+  {
+   "id": "wilcocke",
+   "citation": "Samuel Hull Wilcocke, History of the Viceroyalty of Buenos Ayres (London, 1807)",
+   "type": "secondary",
+   "ref": "ia:historyofviceroy00wilcuoft",
+   "url": "https://archive.org/details/historyofviceroy00wilcuoft"
+  },
+  {
+   "id": "haring",
+   "citation": "C. H. Haring, The Spanish Empire in America (New York, 1947; 1963 printing)",
+   "type": "secondary",
+   "ref": "ia:haring-c.-h.-the-spanish-empire-in-america-ocr-1947-1963",
+   "url": "https://archive.org/details/haring-c.-h.-the-spanish-empire-in-america-ocr-1947-1963"
+  },
+  {
+   "id": "moses",
+   "citation": "Bernard Moses, Spain's Declining Power in South America, 1730-1806 (Berkeley, 1919)",
+   "type": "secondary",
+   "ref": "ia:spainsdeclining02mosegoog",
+   "url": "https://archive.org/details/spainsdeclining02mosegoog"
+  },
+  {
+   "id": "slavevoyages",
+   "citation": "SlaveVoyages, Trans-Atlantic Slave Trade estimates, landings by region and 25-year period",
+   "type": "dataset",
+   "ref": "local:slavevoyages_estimates",
+   "url": "https://www.slavevoyages.org/"
+  },
+  {
+   "id": "borucki2015",
+   "citation": "Alex Borucki, article on the slave trade to the Rio de la Plata, Claves. Revista de Historia (Montevideo, 2015). Seen only as a search result.",
+   "type": "secondary",
+   "url": "https://ojs.fhce.edu.uy/index.php/claves/article/download/834/1438/4322"
+  },
+  {
+   "id": "borucki2011",
+   "citation": "Alex Borucki, 'The Slave Trade to the Rio de la Plata, 1777-1812: Trans-Imperial Networks and Atlantic Warfare', Colonial Latin American Review 20:1 (2011). Not opened; the link is one of the results of the search for its title.",
+   "type": "secondary",
+   "url": "https://core.ac.uk/download/480688554.pdf"
+  },
+  {
+   "id": "anuario_unr",
+   "citation": "Article in the Anuario de la Escuela de Historia (Universidad Nacional de Rosario) on slaves entering Buenos Aires in the seventeenth century. Seen only as a search result.",
+   "type": "secondary",
+   "url": "https://dialnet.unirioja.es/descarga/articulo/5179699.pdf"
+  },
+  {
+   "id": "azara_m",
+   "citation": "Felix de Azara, Memorias sobre el estado rural del Rio de la Plata en 1801 (Madrid, 1847)",
+   "type": "primary",
+   "ref": "ia:memoriassobreel00azargoog",
+   "url": "https://archive.org/details/memoriassobreel00azargoog"
+  },
+  {
+   "id": "dialnet929",
+   "citation": "Article on the slave trade of Buenos Aires, 1580-1640. Seen only as a search result.",
+   "type": "secondary",
+   "url": "https://dialnet.unirioja.es/descarga/articulo/9295370.pdf"
+  }
+ ],
+ "disputes": [
+  "How much of the trade was hides? Travellers saw hides. Azara's customs averages for the 1790s put silver and gold at about 83 percent of the value sent to Spain. The common picture of a hide colony fits the land, not the ledger.",
+  "Hide exports. Parish reports 1,400,000 registered in 1783. Azara, who was there, says no year of free trade passed 800,000. One possible reason, not tested here, is that hides held back by the war were all registered at once in 1783. Wilcocke gives 825,609 to Spain in 1792 and 874,593 ox hides in 1796, so Azara's ceiling is slightly too low even for ordinary years.",
+  "The 1744 census of the city gives 10,056 (Ravignani), 10,223 (the older printed total) or 11,118 (Trelles, with additions). Jesuit visitors about 1730 guessed 16,000 and 24,000, which the 1887 study rejects.",
+  "Population in 1664: V. F. Lopez said 8,000. The 1887 study, from burials, says 4,000.",
+  "Is Azara's trade table yearly? He says it is an average of five peace years. Moses (1919), using the same 47 ships and similar totals, read it as covering three years, 1792-95. Moses looks wrong. Parish prints an official average of 2,606,754 dollars of imports for 1792-96. Wilcocke lists 63 ships from Spain, with 2,853,944 piastres of goods, and 874,593 ox hides sent out, in the single year 1796.",
+  "The slave trade. SlaveVoyages counts 67,241 direct landings from Africa in all periods. Borucki puts all arrivals from 1585 to 1835 at 200,000 or more, because most came through Brazil.",
+  "How slaves were treated. Azara and Gillespie call it mild. Azara compares it with other nations' colonies and Gillespie with the West Indies, and Azara held slaves. Mass baptism without teaching, deaths in epidemics and flight to the Pampas are the other side.",
+  "Who began the war of 1740? The cabildo blamed the Serranos. Falkner, a Jesuit who knew their chiefs, says Spanish militia first murdered peaceful and allied groups.",
+  "The first founding is remembered through its enemies. Parish ties the place name La Matanza to Garay's battle of 1580. The editor of Schmidt ties it to the fight with the Querandi in 1536.",
+  "How many hides did the foreign ships of 1658 load? Acarete says 22 ships took 13,000 or 14,000 each, about 300,000 in all. He then values them at a little over 300,000 livres, or £33,500, at 7 or 8 reales a hide, which by our arithmetic fits well under 200,000."
+ ],
+ "gaps": [
+  "No reliable count exists of the independent nations of the Pampas and the east bank at any date. Azara's 400 fighting men each for the Pampas and Charrua are guesses made after smallpox and war.",
+  "A yearly series of hides from 1700 to 1778 was not found. Register-ship cargoes in the Archivo de Indias, and the tables in Moutoukias and in recent Argentine studies, would supply it.",
+  "The amount of silver smuggled out before 1776 is unknown here. Zacarias Moutoukias, Contrabando y control colonial en el siglo XVII, is the study to open.",
+  "Elena de Studer, La trata de negros en el Rio de la Plata (1958), and Borucki's 2011 article could not be opened. They would replace the search-result figures for slave arrivals through Brazil.",
+  "Free Black people are not separated from the enslaved in the city census of 1778 as printed by Parish. The manuscript lists in Buenos Aires show status.",
+  "Taxes collected at Buenos Aires and the yearly silver sent down from Potosi to pay the government were not found in a source we could open. The treasury accounts published by TePaske and Klein would settle it."
+ ]
+}

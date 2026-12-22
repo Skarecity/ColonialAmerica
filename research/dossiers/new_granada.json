@@ -1,0 +1,1876 @@
+{
+ "id": "new_granada",
+ "name": "New Granada",
+ "kind": "colony",
+ "summary": "New Granada lived on gold washed from river gravel. In 1537 Spaniards came up the Magdalena and plundered the Muisca, farmers, weavers and salt-makers of the cold highlands around Tunja and Bogotá. Those highlands had people but no gold mines, so Spaniards lived there on tribute and forced service. In Tunja province the count of tributary men fell from 61,500 in 1551 to 8,610 in 1635. The gold lay in the hot lowlands. There owners worked enslaved Africans in gangs, first at Zaragoza and Remedios and later in the Chocó, where Native people were made to grow the miners' maize. The Wayuu of the Guajira were still unconquered in 1789. By 1778 free people of mixed ancestry were the largest group counted, far ahead of Native people. New taxes set off the Comunero rising of 1781, when thousands marched to Zipaquirá. The authorities swore to their terms and then broke them. The mints struck about twice as much gold in 1806 as in the 1760s.",
+ "observations": [
+  {
+   "metric": "tributaries",
+   "group": "indigenous",
+   "year": 1551,
+   "value": 61500,
+   "unit": "tributary men",
+   "scope": "province of Tunja (mostly Muisca)",
+   "note": "Counted tributaries (men liable to tribute, roughly 17 to 54). Colmenares's table, seen only through a search result whose scanned layout was garbled; check the page before publishing.",
+   "source_ids": [
+    "colmenares_tunja"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "tributaries",
+   "group": "indigenous",
+   "year": 1562,
+   "value": 59111,
+   "unit": "tributary men",
+   "scope": "province of Tunja (mostly Muisca)",
+   "note": "Counted tributaries (men liable to tribute, roughly 17 to 54). Colmenares's table, seen only through a search result whose scanned layout was garbled; check the page before publishing.",
+   "source_ids": [
+    "colmenares_tunja"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "tributaries",
+   "group": "indigenous",
+   "year": 1635,
+   "value": 8610,
+   "unit": "tributary men",
+   "scope": "province of Tunja (mostly Muisca)",
+   "note": "Counted tributaries (men liable to tribute, roughly 17 to 54). Colmenares's table, seen only through a search result whose scanned layout was garbled; check the page before publishing.",
+   "source_ids": [
+    "colmenares_tunja"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1551,
+   "value": 196800,
+   "unit": "persons (estimate)",
+   "scope": "province of Tunja (mostly Muisca)",
+   "note": "Colmenares's estimate: tributaries multiplied by 3.2. Already after the first epidemics and the conquest, so not a pre-conquest number. Seen only through a search result.",
+   "source_ids": [
+    "colmenares_tunja"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1635,
+   "value": 39605,
+   "unit": "persons (estimate)",
+   "scope": "province of Tunja (mostly Muisca)",
+   "note": "Colmenares's estimate: tributaries multiplied by 4.6. Already after the first epidemics and the conquest, so not a pre-conquest number. Seen only through a search result.",
+   "source_ids": [
+    "colmenares_tunja"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "metric": "tributaries",
+   "group": "indigenous",
+   "year": 1570,
+   "low": 52000,
+   "high": 53000,
+   "unit": "tributary men",
+   "scope": "province of Tunja",
+   "note": "Written in words in the source ('cincuenta y dos ó cincuenta y tres mil'). Fits between Colmenares's figures for 1562 and 1635.",
+   "source_ids": [
+    "velasco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Habría el año de 70 en esta provincia, como ciento catorce pueblos, ó caciques de indios, y en ellos cincuenta y dos ó cin- cuenta y tres mil indios tributarios, dicen que son más de se- tenta mil indios los que se esconden, repartidos en sesenta re- partimientos"
+  },
+  {
+   "metric": "tributaries",
+   "group": "indigenous",
+   "year": 1570,
+   "low": 40000,
+   "high": 50000,
+   "unit": "tributary men",
+   "scope": "jurisdiction of Santa Fe de Bogotá (mostly Muisca)",
+   "note": "Written in words. 40,000 were on the tribute rolls; the author thought the true number passed 50,000 because people hid from the count.",
+   "source_ids": [
+    "velasco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "es pueblo de seiscientos vecinos españoles, los sesenta y cinco encomen- deros, los demás pobladores y tratantes y oficiales : hay en la jurisdicción de esta ciudad como cuarenta mil indios tributa- rios de tasa, aunque de verdad pasarán de cincuenta mil in- dios por los que se esconden en las tasas"
+  },
+  {
+   "metric": "tributaries",
+   "group": "indigenous",
+   "year": 1570,
+   "value": 170000,
+   "unit": "tributary men",
+   "scope": "whole district of the Audiencia of Santa Fe, assessed towns only",
+   "note": "Written in words. Only about half the towns were assessed; peoples 'in rebellion' are left out. The district included Cartagena, Santa Marta and part of Popayán.",
+   "source_ids": [
+    "velasco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en ellas veinte y nueve ó treinta pueblos de españoles, los veinte ciudades y los demás villas, y en todos ellos como mil ochocientos ó dos mil vecinos españoles , los quinientos doce encomenderos, y en la mitad de los pueblos, que serán sete- cientos setenta, porque los otros no están tasados , ciento se- tenta mil indios tributarios, sin otro mucho número que están rebelados"
+  },
+  {
+   "metric": "encomenderos",
+   "group": "european",
+   "year": 1570,
+   "value": 512,
+   "unit": "holders of Native tribute grants",
+   "scope": "whole district of the Audiencia of Santa Fe",
+   "note": "Written in words ('quinientos doce'). They were part of 1,800 to 2,000 Spanish householders (vecinos).",
+   "source_ids": [
+    "velasco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en ellas veinte y nueve ó treinta pueblos de españoles, los veinte ciudades y los demás villas, y en todos ellos como mil ochocientos ó dos mil vecinos españoles , los quinientos doce encomenderos, y en la mitad de los pueblos, que serán sete- cientos setenta, porque los otros no están tasados , ciento se- tenta mil indios tributarios, sin otro mucho número que están rebelados"
+  },
+  {
+   "metric": "epidemic deaths",
+   "group": "indigenous",
+   "year": 1558,
+   "value": 15000,
+   "unit": "deaths (at least)",
+   "scope": "the New Kingdom highlands",
+   "note": "'More than fifteen thousand' in words. Smallpox. A chronicler's round figure, not a register.",
+   "source_ids": [
+    "aguado"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el año de cincuenta y ocho, por fin de él, comenzó á dar entre los naturales una grave enfermedad de viruelas, pero muy contagiosa y pegajosa, de que murieron generalmente en el Nuevo Reino más de quince mil personas de los naturales, sin españoles, que eu ellos no hacía la enfermedad tanto daño"
+  },
+  {
+   "metric": "conquest plunder",
+   "group": "n/a",
+   "year": 1538,
+   "value": 191294,
+   "unit": "pesos of fine gold",
+   "scope": "taken by Quesada's expedition from the Muisca and their neighbours",
+   "note": "Besides 56,682 pesos of base gold and the emeralds. The king took a fifth and the soldiers shared the rest.",
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "he tells us that the booty amounted to 191,294 pesos de oro fino and 56,682 pesos de oro bajo; 2 and these figures are corro- borated by the ledgers of the first royal treasurer of the new colony"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1770,
+   "value": 506209,
+   "unit": "persons",
+   "scope": "district of the Audiencia of Santa Fe",
+   "note": "The printed text elsewhere gives 97,209 for 1770, which cannot fit its own stated increase. This figure is worked back from the increase. See disputes.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De él resulta que en aquel año habia en todo el reino 1.279,440 habitantes, de los cuales 746,641 per- tenecian al distrito de la real Audiencia de Santa Fé, cuyo núme- ro, comparado con el del año de 70, se reconoce el aumento 240,432 habitantes",
+   "derived": true,
+   "formula": "746,641 (1778) - 240,432 (stated increase since 1770) = 506,209"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1778,
+   "value": 746641,
+   "unit": "persons",
+   "scope": "district of the Audiencia of Santa Fe (Viceroy Caballero y Góngora)",
+   "note": "The jump from 1770 shows a better count as much as real growth. Families hid members from the census.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De él resulta que en aquel año habia en todo el reino 1.279,440 habitantes, de los cuales 746,641 per- tenecian al distrito de la real Audiencia de Santa Fé, cuyo núme- ro, comparado con el del año de 70, se reconoce el aumento 240,432 habitantes"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1778,
+   "value": 136753,
+   "unit": "persons",
+   "scope": "district of the Audiencia of Santa Fe, including Panama and Cartagena, without Popayán",
+   "note": "Silvestre's own table for the Santa Fe district, from parish lists of about 1778-79, some missing. It takes in Panama, Cartagena, Santa Marta, Antioquia and Chocó, but not the province of Popayán. Native people counted in parishes and missions; independent nations are left out.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hay Almas 825,550 antes mas, que menos. Las 456,247 Hombres. Y las 370,203 Mugeres. Hay Blancos 277,068. Los 184,689 Varones: y las 92,379 Mu- geres. Yndios hay 136,753. Los 67,584 Varones: y las 69,205 Mugeres. Libres Hav 368,093. Los 181,869 Hom- bres: y las 186,724 Mugeres. Esclavos hay 44,636. Los 22,741 Hombres: y las 21,895"
+  },
+  {
+   "metric": "population",
+   "group": "mixed",
+   "year": 1778,
+   "value": 368093,
+   "unit": "persons",
+   "scope": "district of the Audiencia of Santa Fe, including Panama and Cartagena, without Popayán",
+   "note": "Silvestre's own table for the Santa Fe district, from parish lists of about 1778-79, some missing. It takes in Panama, Cartagena, Santa Marta, Antioquia and Chocó, but not the province of Popayán. His word is 'libres': free mestizos, pardos, mulattos, zambos and free Black people.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hay Almas 825,550 antes mas, que menos. Las 456,247 Hombres. Y las 370,203 Mugeres. Hay Blancos 277,068. Los 184,689 Varones: y las 92,379 Mu- geres. Yndios hay 136,753. Los 67,584 Varones: y las 69,205 Mugeres. Libres Hav 368,093. Los 181,869 Hom- bres: y las 186,724 Mugeres. Esclavos hay 44,636. Los 22,741 Hombres: y las 21,895"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1778,
+   "value": 44636,
+   "unit": "persons",
+   "scope": "district of the Audiencia of Santa Fe, including Panama and Cartagena, without Popayán",
+   "note": "Silvestre's own table for the Santa Fe district, from parish lists of about 1778-79, some missing. It takes in Panama, Cartagena, Santa Marta, Antioquia and Chocó, but not the province of Popayán.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hay Almas 825,550 antes mas, que menos. Las 456,247 Hombres. Y las 370,203 Mugeres. Hay Blancos 277,068. Los 184,689 Varones: y las 92,379 Mu- geres. Yndios hay 136,753. Los 67,584 Varones: y las 69,205 Mugeres. Libres Hav 368,093. Los 181,869 Hom- bres: y las 186,724 Mugeres. Esclavos hay 44,636. Los 22,741 Hombres: y las 21,895"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1778,
+   "low": 177068,
+   "high": 277068,
+   "unit": "persons",
+   "scope": "district of the Audiencia of Santa Fe, including Panama and Cartagena, without Popayán",
+   "note": "Silvestre's own table for the Santa Fe district, from parish lists of about 1778-79, some missing. It takes in Panama, Cartagena, Santa Marta, Antioquia and Chocó, but not the province of Popayán. He prints 277,068 whites, with twice as many men as women. His own province lists add up to some 90,000 fewer, so we think a digit slipped and prefer the low figure. See disputes. 'Whites' took in many people of mixed ancestry.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hay Almas 825,550 antes mas, que menos. Las 456,247 Hombres. Y las 370,203 Mugeres. Hay Blancos 277,068. Los 184,689 Varones: y las 92,379 Mu- geres. Yndios hay 136,753. Los 67,584 Varones: y las 69,205 Mugeres. Libres Hav 368,093. Los 181,869 Hom- bres: y las 186,724 Mugeres. Esclavos hay 44,636. Los 22,741 Hombres: y las 21,895",
+   "derived": true,
+   "formula": "High: as printed. Low: 277,068 - 100,000 (84,689 men instead of 184,689, plus 92,379 women) = 177,068"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1808,
+   "value": 1400000,
+   "unit": "persons (estimate)",
+   "scope": "New Kingdom of Granada, with Panama, Cartagena and Popayán",
+   "note": "J. M. Restrepo's approximate table by province. A wider area than the 1778 district, so the growth is partly a change of borders.",
+   "source_ids": [
+    "restrepo_historia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Cuadro aproximado de la población del Nuevo Reino de Granada distribuido por provincias en 1808. Provincias. Habitantes. Santafé. 189,000 \\ Cartagena 170,000 Santamaría 62,000 Riohacha 9,000 Panamá 57,000 I ■ Veráguas 34,000 jf Chocó 25,000 f Antióquia 111,000 V Popayan. ..... 175,000 [ Néiva 50,000 k Mariquita 50,000 I Tunja 209,000 1 . Socorro 162,000 Pamplona 75,000 / Casanare 22,000 / Presidencia de Quito. Quito 358,000 \\ Cuenca 94,000 i Loja. . ...... 38,000 > Jaén y Maynas. . . . 16,000 1 Guayaquil 94,000 / Totales. 1,400,000 600,000 2,000,000"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1810,
+   "value": 877000,
+   "unit": "persons (estimate)",
+   "scope": "New Granada, with Panama, Cartagena and Popayán",
+   "note": "Rough estimate for about 1810, printed by J. M. Restrepo. The heading is 'Blancos', but it must take in most mestizos.",
+   "source_ids": [
+    "restrepo_historia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estado de la población aproximada de Colombia, dividida en castas : Yeneinela. Nueva Granada. Preiidencia de Quito. Totalei. Blancos, 200,000 877,000 157,000 1,234,000 Indígenas, 207,000 813,000 393,000 913,000 Pardos libres, 433,000 140,000 42,000 615,000 Esclavos, 60,000 70,000 8,000 138,000 900,000 1,400,000 600,000 3,900,000"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1810,
+   "value": 313000,
+   "unit": "persons (estimate)",
+   "scope": "New Granada, with Panama, Cartagena and Popayán",
+   "note": "Rough estimate for about 1810, printed by J. M. Restrepo. The scan reads 813,000; 313,000 is the only figure that makes the column add up to 1,400,000.",
+   "source_ids": [
+    "restrepo_historia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estado de la población aproximada de Colombia, dividida en castas : Yeneinela. Nueva Granada. Preiidencia de Quito. Totalei. Blancos, 200,000 877,000 157,000 1,234,000 Indígenas, 207,000 813,000 393,000 913,000 Pardos libres, 433,000 140,000 42,000 615,000 Esclavos, 60,000 70,000 8,000 138,000 900,000 1,400,000 600,000 3,900,000",
+   "derived": true,
+   "formula": "1,400,000 - 877,000 - 140,000 - 70,000 = 313,000"
+  },
+  {
+   "metric": "population",
+   "group": "mixed",
+   "year": 1810,
+   "value": 140000,
+   "unit": "persons (estimate)",
+   "scope": "New Granada, with Panama, Cartagena and Popayán",
+   "note": "Rough estimate for about 1810, printed by J. M. Restrepo. The heading is 'Pardos libres'. Much narrower than 'libres' in 1778; the two must not be joined in one line.",
+   "source_ids": [
+    "restrepo_historia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estado de la población aproximada de Colombia, dividida en castas : Yeneinela. Nueva Granada. Preiidencia de Quito. Totalei. Blancos, 200,000 877,000 157,000 1,234,000 Indígenas, 207,000 813,000 393,000 913,000 Pardos libres, 433,000 140,000 42,000 615,000 Esclavos, 60,000 70,000 8,000 138,000 900,000 1,400,000 600,000 3,900,000"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1810,
+   "value": 70000,
+   "unit": "persons (estimate)",
+   "scope": "New Granada, with Panama, Cartagena and Popayán",
+   "note": "Rough estimate for about 1810, printed by J. M. Restrepo. ",
+   "source_ids": [
+    "restrepo_historia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estado de la población aproximada de Colombia, dividida en castas : Yeneinela. Nueva Granada. Preiidencia de Quito. Totalei. Blancos, 200,000 877,000 157,000 1,234,000 Indígenas, 207,000 813,000 393,000 913,000 Pardos libres, 433,000 140,000 42,000 615,000 Esclavos, 60,000 70,000 8,000 138,000 900,000 1,400,000 600,000 3,900,000"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1778,
+   "value": 258617,
+   "unit": "persons",
+   "scope": "province of Tunja, which then took in Vélez and Socorro",
+   "note": "Parish lists of about 1778-79. The four classes add up exactly.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hay Almas 258,617. Las 126,305 de Hombres: y las 132,312 de Mugeres. Blancos de ambos Sexos hay 103,915. Los 51,392 Hombres, inclusos 197 Clerigos, y 179 Fray- les. Yndios hay 36,186. Los 16,799 Hombres: y las 19,392 Mugeres. Libres hay 112,469 . Los 55,218 Hom- bres: y las 57,256 Mugeres. Esclavos hay 6,047"
+  },
+  {
+   "metric": "population",
+   "group": "european",
+   "year": 1778,
+   "value": 103915,
+   "unit": "persons",
+   "scope": "province of Tunja, which then took in Vélez and Socorro",
+   "note": "Parish lists of about 1778-79. 'Blancos'.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hay Almas 258,617. Las 126,305 de Hombres: y las 132,312 de Mugeres. Blancos de ambos Sexos hay 103,915. Los 51,392 Hombres, inclusos 197 Clerigos, y 179 Fray- les. Yndios hay 36,186. Los 16,799 Hombres: y las 19,392 Mugeres. Libres hay 112,469 . Los 55,218 Hom- bres: y las 57,256 Mugeres. Esclavos hay 6,047"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1778,
+   "value": 36186,
+   "unit": "persons",
+   "scope": "province of Tunja, which then took in Vélez and Socorro",
+   "note": "Parish lists of about 1778-79. Persons, not tributaries. Many had left their towns to escape the rolls.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hay Almas 258,617. Las 126,305 de Hombres: y las 132,312 de Mugeres. Blancos de ambos Sexos hay 103,915. Los 51,392 Hombres, inclusos 197 Clerigos, y 179 Fray- les. Yndios hay 36,186. Los 16,799 Hombres: y las 19,392 Mugeres. Libres hay 112,469 . Los 55,218 Hom- bres: y las 57,256 Mugeres. Esclavos hay 6,047"
+  },
+  {
+   "metric": "population",
+   "group": "mixed",
+   "year": 1778,
+   "value": 112469,
+   "unit": "persons",
+   "scope": "province of Tunja, which then took in Vélez and Socorro",
+   "note": "Parish lists of about 1778-79. 'Libres'.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hay Almas 258,617. Las 126,305 de Hombres: y las 132,312 de Mugeres. Blancos de ambos Sexos hay 103,915. Los 51,392 Hombres, inclusos 197 Clerigos, y 179 Fray- les. Yndios hay 36,186. Los 16,799 Hombres: y las 19,392 Mugeres. Libres hay 112,469 . Los 55,218 Hom- bres: y las 57,256 Mugeres. Esclavos hay 6,047"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1778,
+   "value": 6047,
+   "unit": "persons",
+   "scope": "province of Tunja, which then took in Vélez and Socorro",
+   "note": "Parish lists of about 1778-79. ",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hay Almas 258,617. Las 126,305 de Hombres: y las 132,312 de Mugeres. Blancos de ambos Sexos hay 103,915. Los 51,392 Hombres, inclusos 197 Clerigos, y 179 Fray- les. Yndios hay 36,186. Los 16,799 Hombres: y las 19,392 Mugeres. Libres hay 112,469 . Los 55,218 Hom- bres: y las 57,256 Mugeres. Esclavos hay 6,047"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1778,
+   "value": 32676,
+   "unit": "persons",
+   "scope": "province of Santa Fe",
+   "note": "Parish lists of about 1778-79, out of 101,618 people. The men and women listed (15,858 and 17,318) do not add up to it, so one figure is misprinted.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Hay Almas 101,618, antes mas, que menos por la falta que se observa de algunos Padrones: Los 48,705 Varones: y las 52,816 Mugeres. En ellas hay Blancos 25,970, (Foja 12) Los 13,660 hombres, incluso 215 Eclesiasticos Seculares: y 334 Regulares: y las 12,810 Mugeres, inclusas 234 Mon- jas. Hay Yndios 32,676"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1778,
+   "value": 18161,
+   "unit": "persons",
+   "scope": "city of Santa Fe de Bogotá",
+   "note": "The scan prints 13,161 but its own men and women add to 18,161. The viceroy's office guessed 25,000 a few years earlier.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los 7,415 Hombres: y 10,746",
+   "derived": true,
+   "formula": "7,415 men + 10,746 women = 18,161"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1778,
+   "value": 46466,
+   "unit": "persons",
+   "scope": "province of Antioquia",
+   "note": "Silvestre, who had governed there, gives 48,604.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "existir en dicha provincia 56,052 habitantes, en lugar de 46,466, que habia en el año de 78"
+  },
+  {
+   "metric": "population",
+   "group": "total",
+   "year": 1788,
+   "value": 56052,
+   "unit": "persons",
+   "scope": "province of Antioquia",
+   "note": "Count by the visitor Juan Antonio Mon, made 'con toda exactitud'.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "existir en dicha provincia 56,052 habitantes, en lugar de 46,466, que habia en el año de 78"
+  },
+  {
+   "metric": "enslaved people counted for the gold mines",
+   "group": "african_enslaved",
+   "year": 1770,
+   "value": 1462,
+   "unit": "persons",
+   "scope": "province of Antioquia",
+   "note": "'Negros' counted in the viceroy's passage on the gold mines, not the whole enslaved population. The report adds that a third should be taken off for small children and house servants. Not comparable with Silvestre's 8,931 for the whole province. See disputes.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El año pasado de 70 se computaban en esta provincia 1,462 negros; en el 78, según el padrón jeneral, 4,896, y en el de 88 bajaron á 4,296"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1778,
+   "value": 8931,
+   "unit": "persons",
+   "scope": "province of Antioquia",
+   "note": "Silvestre, from parish lists of about 1778-79: 4,896 men and 4,035 women. The viceroy's report gives 4,896 for 1778, which is the men alone. See disputes.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Esclavos hay 8,931. Los 4,896 hombres y las 4,035 Mugeres"
+  },
+  {
+   "metric": "enslaved people counted for the gold mines",
+   "group": "african_enslaved",
+   "year": 1788,
+   "value": 4296,
+   "unit": "persons",
+   "scope": "province of Antioquia",
+   "note": "'Negros' counted in the viceroy's passage on the gold mines, not the whole enslaved population. The report adds that a third should be taken off for small children and house servants. Not comparable with Silvestre's 8,931 for the whole province. See disputes.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El año pasado de 70 se computaban en esta provincia 1,462 negros; en el 78, según el padrón jeneral, 4,896, y en el de 88 bajaron á 4,296"
+  },
+  {
+   "metric": "enslaved people counted for the gold mines",
+   "group": "african_enslaved",
+   "year": 1770,
+   "value": 4297,
+   "unit": "persons working in mines",
+   "scope": "Chocó",
+   "note": "Includes some from Barbacoas. Not the whole enslaved population. The report adds that a third should be taken off for small children and house servants.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En estas minas trabajaban el año de 70 4,297 negros, por el padrón de 78 se encontraron 3,054, siendo la causa de esta diferencia estar incluidos en la primera numera- ción algunos de la provincia de Barbacoas"
+  },
+  {
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1778,
+   "value": 5916,
+   "unit": "persons",
+   "scope": "Chocó, whole province",
+   "note": "3,145 men and 2,771 women. The viceroy's report gives 3,054 people in the mines for the same year. Do not draw a line from the 4,297 of 1770 to this figure.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los Yndios son 5,837. Los 2,905 Varones: y las 2,781 Mugercs. Los Libres son 3,342, Los 1,781 Varones: y las 1,531 Mugercs. Los Esclavos son 5,916, Los 3,145 Varcnos: y las 2,771"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1778,
+   "value": 5837,
+   "unit": "persons",
+   "scope": "Chocó, reduced towns",
+   "note": "Mainly Citará and Noanamá (Emberá and Wounaan) people. Those living in the forest are left out.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los Yndios son 5,837. Los 2,905 Varones: y las 2,781 Mugercs. Los Libres son 3,342, Los 1,781 Varones: y las 1,531 Mugercs. Los Esclavos son 5,916, Los 3,145 Varcnos: y las 2,771"
+  },
+  {
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1789,
+   "value": 40000,
+   "unit": "persons (estimate)",
+   "scope": "Guajira peninsula: the independent Wayuu (Guajiro) nation",
+   "note": "Silvestre's calculation, with 10,000 to 12,000 armed men in more than 17 groups; others said as few as 6,000 armed men.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la ce- lebre Nacion Goagira, que se mantienen sin conquistar, y que Se calcula compondrá en mas de 17 Capitanias, o parcialidades distintas, como 40 mil Almas de todos Sexos; y (Foja 23 vuelta) de 10 á 12 mil Yndios de Ar- mas, que han havido quien crea alcanzar á 14 mil; aunque tampoco faltan practicos, que los reduzcan á 6 mil"
+  },
+  {
+   "metric": "workforce",
+   "group": "african_enslaved",
+   "year": 1625,
+   "low": 3000,
+   "high": 4000,
+   "unit": "enslaved people in the gold gangs",
+   "scope": "Zaragoza mining district",
+   "note": "Vázquez de Espinosa, describing the 1610s-1620s, exact year not given.",
+   "source_ids": [
+    "vazquez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tiene muchas minas de oro corrido, son las mas ricas, y mejores que se han hallado de oro en las Indias: trabajan en ellas de 3,000 a 4,000 Negros esclauos, repartidos por quadrillas, que son de 300. mineros"
+  },
+  {
+   "metric": "gold output",
+   "group": "n/a",
+   "year": 1569,
+   "value": 828125,
+   "unit": "pesos per year (average)",
+   "scope": "New Granada, all mining provinces",
+   "note": "An estimate of true output, contraband included, for all of modern Colombia and Panama. Pesos as V. Restrepo used them in 1888. Year is the middle of the period. The scan garbles the 53,000,000; Haring quotes the same total.",
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "noción do oro se distribuye así : Siglo XVI ' $ r>3.0()0,00í) Siglo XVII 173.ü()(>,000 Siglo X VIH 205.000,000",
+   "derived": true,
+   "formula": "53,000,000 / 64 years (1537-1600) = 828,125"
+  },
+  {
+   "metric": "gold output",
+   "group": "n/a",
+   "year": 1650,
+   "value": 1730000,
+   "unit": "pesos per year (average)",
+   "scope": "New Granada, all mining provinces",
+   "note": "An estimate of true output, contraband included, for all of modern Colombia and Panama. Pesos as V. Restrepo used them in 1888. Year is the middle of the period.",
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "noción do oro se distribuye así : Siglo XVI ' $ r>3.0()0,00í) Siglo XVII 173.ü()(>,000 Siglo X VIH 205.000,000",
+   "derived": true,
+   "formula": "173,000,000 / 100 years = 1,730,000"
+  },
+  {
+   "metric": "gold output",
+   "group": "n/a",
+   "year": 1750,
+   "value": 2050000,
+   "unit": "pesos per year (average)",
+   "scope": "New Granada, all mining provinces",
+   "note": "An estimate of true output, contraband included, for all of modern Colombia and Panama. Pesos as V. Restrepo used them in 1888. Year is the middle of the period.",
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "noción do oro se distribuye así : Siglo XVI ' $ r>3.0()0,00í) Siglo XVII 173.ü()(>,000 Siglo X VIH 205.000,000",
+   "derived": true,
+   "formula": "205,000,000 / 100 years = 2,050,000"
+  },
+  {
+   "metric": "gold output",
+   "group": "n/a",
+   "year": 1805,
+   "value": 3060000,
+   "unit": "pesos per year (average)",
+   "scope": "New Granada, all mining provinces",
+   "note": "An estimate of true output, contraband included, for all of modern Colombia and Panama. Pesos as V. Restrepo used them in 1888. Year is the middle of the period. Period 1801-1810.",
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1801a 1810 10 $ 30.600,000 $ 3.060,000 : 1811 á 1820.... 10 18.350,000 1.835,000"
+  },
+  {
+   "metric": "gold output, whole period",
+   "group": "n/a",
+   "year": 1549,
+   "low": 4054000,
+   "high": 6081000,
+   "unit": "pesos of 8 reals, total for 1538-1560",
+   "scope": "New Granada",
+   "note": "Low figure: output registered for tax in the treasury accounts. High figure: Haring's allowance for gold that was never taxed. V. Restrepo's method gives 12,600,000 for the same years, Soetbeer's 18,990,000.",
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The figure, 4,054,000, would then represent about two-thirds of the gold-pro- duction of the country, registered and unregistered. The entire output would amount to 6,081,000 pesos"
+  },
+  {
+   "metric": "gold output",
+   "group": "n/a",
+   "year": 1625,
+   "value": 500000,
+   "unit": "pesos of good gold per year (more than)",
+   "scope": "Zaragoza mining district",
+   "note": "Contemporary report, not an account book.",
+   "source_ids": [
+    "vazquez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Sacanse cada afío mas de 500,000 pesos de buen oro"
+  },
+  {
+   "metric": "gold coined",
+   "group": "n/a",
+   "year": 1761,
+   "value": 1207000,
+   "unit": "pesos per year (average)",
+   "scope": "Mints of Santa Fe and Popayán together",
+   "note": "V. Restrepo's average for 1753-1770. Gold smuggled out as dust or bars is not in it.",
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el valor del oro que se acuñaba entonces en las dos Casas de Moneda de Bogotá y Popayán llegaba á 8 1.207,000, y la cantidad de oro (jue se sacaba de contrabando y del que se exportaba en barras juzgamos (|ue no pasaría de 8 250,000 anuales"
+  },
+  {
+   "metric": "gold coined",
+   "group": "n/a",
+   "year": 1778,
+   "value": 1486276,
+   "unit": "pesos",
+   "scope": "Mints of Santa Fe and Popayán together",
+   "note": "",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se amoneda- ron el año de 78, 5,829 marcos 3 onzas, que produjeron de mo- neda córlente 792,838 pesos, y casi sin interrupción se han ido aumentando las entradas hasta haber llegado el año pasado de 87 á 7,301 marcos, 5 onzas, 4 ochavos^ el oro introducido, que produ* jo en moneda corriente 992,613 pesos",
+   "derived": true,
+   "formula": "Popayán 792,838 + Santa Fe 693,438 = 1,486,276",
+   "evidence_2": "El año de 78 entraron en cuño 5,078 marcos, 6 onzas y 4 ochavos, y produjeron 693,438 pesos 4 reales, y, del mismo modo que en Popayan, se han ido au- mentando progresivamente las entradas, habiendo sido la del año de 87 á 7,218 marcos, 3 onzas, 2 tomines, que dieron 981,655 pe- sos"
+  },
+  {
+   "metric": "gold coined",
+   "group": "n/a",
+   "year": 1787,
+   "value": 1974268,
+   "unit": "pesos",
+   "scope": "Mints of Santa Fe and Popayán together",
+   "note": "",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se amoneda- ron el año de 78, 5,829 marcos 3 onzas, que produjeron de mo- neda córlente 792,838 pesos, y casi sin interrupción se han ido aumentando las entradas hasta haber llegado el año pasado de 87 á 7,301 marcos, 5 onzas, 4 ochavos^ el oro introducido, que produ* jo en moneda corriente 992,613 pesos",
+   "derived": true,
+   "formula": "Popayán 992,613 + Santa Fe 981,655 = 1,974,268",
+   "evidence_2": "El año de 78 entraron en cuño 5,078 marcos, 6 onzas y 4 ochavos, y produjeron 693,438 pesos 4 reales, y, del mismo modo que en Popayan, se han ido au- mentando progresivamente las entradas, habiendo sido la del año de 87 á 7,218 marcos, 3 onzas, 2 tomines, que dieron 981,655 pe- sos"
+  },
+  {
+   "metric": "gold coined",
+   "group": "n/a",
+   "year": 1798,
+   "value": 2302506,
+   "unit": "pesos per year (average)",
+   "scope": "Mints of Santa Fe and Popayán together",
+   "note": "Five years counted from 1796. The printed yearly average for Santa Fe (1,138,426) does not match its own total, so the average is worked out again here.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "formados por un quinquenio contado desde 1796 á 1801, hacen ver que en la primera han entrado á amonedarse 50,861 marcos de oro, que Talen 6,917,133 pesos, y en la segunda 36,306 marcos con 4.595,398 pesos",
+   "derived": true,
+   "formula": "(6,917,133 + 4,595,398) / 5 = 2,302,506"
+  },
+  {
+   "metric": "gold coined",
+   "group": "n/a",
+   "year": 1806,
+   "value": 2566508,
+   "unit": "pesos",
+   "scope": "Mints of Santa Fe and Popayán together",
+   "note": "",
+   "source_ids": [
+    "restrepo_historia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De Santafé, 1806 10,613 1,443,378 * » 1807 10,964 1,491,112 De Popayan, 1806 8,2o8 1,123,130",
+   "derived": true,
+   "formula": "Santa Fe 1,443,378 + Popayán 1,123,130 = 2,566,508"
+  },
+  {
+   "metric": "price of an enslaved adult",
+   "group": "n/a",
+   "year": 1772,
+   "low": 400,
+   "high": 500,
+   "unit": "patacones (silver pesos)",
+   "scope": "Chocó mines",
+   "note": "For a 'pieza', a person of prime working age, man or woman.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "existen en las dos provincias de Citará y Norita 4742 indios y 4231 negros esclavos destinados altrabajo de minas, su valor en ellas de 400 á 500 pa- tacones, siendo de barra, sea varón ó hembra. El fierro y el acero, como indispensables para las herramientas, suele costar á 50 y 60 pesos quintal del primero y 120 hasta 150 del segundo"
+  },
+  {
+   "metric": "exports of farm and forest produce",
+   "group": "n/a",
+   "year": 1784,
+   "value": 30791,
+   "unit": "pesos",
+   "scope": "through the customs house at Cartagena",
+   "note": "Everything except gold and silver. Compare more than 2 million pesos a year in total exports in 1784-88.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "consta que de 30,791 pesos, que salieron el año de 84, ca- si gradualmente ha ido subiendo hasta 247,039 pesos"
+  },
+  {
+   "metric": "exports of farm and forest produce",
+   "group": "n/a",
+   "year": 1788,
+   "value": 247039,
+   "unit": "pesos",
+   "scope": "through the customs house at Cartagena",
+   "note": "Everything except gold and silver. Compare more than 2 million pesos a year in total exports in 1784-88.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "consta que de 30,791 pesos, que salieron el año de 84, ca- si gradualmente ha ido subiendo hasta 247,039 pesos"
+  }
+ ],
+ "economy": [
+  {
+   "commodity": "gold of the lower Cauca and Nechí (Zaragoza, Remedios)",
+   "rank": 1,
+   "labour": "enslaved Africans in gangs; Native people grew the maize",
+   "destination": "Cartagena and Spain",
+   "text": "At Remedios merchants of Cartagena sent gangs of enslaved Africans, and Native people were put to growing maize. Within two years twenty Spaniards held more than 2,000 enslaved people. Each had to hand over at least ten pesos of gold a week.",
+   "recalled_part": "The boom ran from the 1580s to the early 1600s and faded as the rich gravels ran out.",
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Fueron luego comprando negros esclavos, que enviaban en cuadrillas los mercaderes de Cartagena, y ocupando los indios sólo en labranzas y cosechas de nuiíz. Llegó esto á tanto, que en dos años vino á ser el pueblo más rico de su tamaño que había en estas Indias, pues en veinte españoles (jue constituían la nata del pueblo, tenían ya más de 2,000 negros esclavos : lo menos que cada uno daba de jornal cada semana eran diez pesos de oro",
+   "from": 1580,
+   "to": 1630
+  },
+  {
+   "commodity": "gold of the Chocó",
+   "rank": 2,
+   "labour": "enslaved Africans in gangs, bought by owners living in Popayán",
+   "destination": "mints at Santa Fe and Popayán, and contraband",
+   "text": "The Chocó's main wealth was placer gold, worked with gangs of enslaved people. Owners living in Popayán ran many of the gangs.",
+   "evidence_2": "Su principal fondo consiste en las Minas de oro corrido, que se labran por Vecinos de Popayan en las referidas sus Provincias, y las del Chocó con crecidas quadrillas de esclavos",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el principal fuerte és el de las Minas de oro corrido, que se trabaxan con Qua- drillas de Esclayos",
+   "from": 1690,
+   "to": 1810
+  },
+  {
+   "commodity": "gold panned by free people (mazamorreros)",
+   "rank": 3,
+   "labour": "free poor people, many of African or mixed ancestry",
+   "destination": "local traders",
+   "text": "Panning on one's own account was what poor people fell back on. Officials called them idle as well as poor.",
+   "recalled_part": "By the late 18th century free panners, not slave gangs, produced much of Antioquia's gold.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Este es el recurso de los que por su po- breza ú ociosidad se llaman masamorreros",
+   "from": 1770,
+   "to": 1800
+  },
+  {
+   "commodity": "silver of Mariquita",
+   "rank": 6,
+   "labour": "Native draft workers (mita) until 1729, later free wage workers",
+   "destination": "mint at Santa Fe",
+   "text": "Mariquita and Pamplona depended on drafts of Native workers. When the king banned forced mine labour in 1729, the mines were abandoned.",
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El Key previno á la Audiencia de Santafé de Jiogotá, por cédula de 7 de Junio de 172Í), que no permitiera que á ningún indio se le obligase á labor de minas. Esta providencia dio por resultado funesto el aban- dono inmediato, y j)or consiguiente la total ruina de las minas de Mariquita y Pamplona, que se explotaban por medio de las mitas ó conducciones de indios",
+   "from": 1585,
+   "to": 1729
+  },
+  {
+   "commodity": "cotton cloth",
+   "rank": 4,
+   "labour": "Muisca weavers; later mixed households around Socorro and Tunja",
+   "destination": "the whole kingdom, above all the mining districts",
+   "text": "Around Socorro people made coarse cloth and cotton linens that sold all over the kingdom and beyond it.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se fa- brican muchos texidos bastos, y Lienzos de algodon, que tienen expendio en todo el Reyno, y fuera de él",
+   "from": 1700,
+   "to": 1810
+  },
+  {
+   "commodity": "salt and cotton mantles",
+   "rank": 5,
+   "labour": "Muisca salt-boilers and weavers",
+   "destination": "neighbouring peoples and later the Spanish towns",
+   "text": "The Muisca were skilled traders. Their chief goods were salt and the cotton mantles they wore. The highlands had no known gold mines, but much gold came in through trade.",
+   "evidence_2": "Hácese mucha sal en esta provincia ; no se hallan minas de oro en ella hasta ahora, aunque por la contratación acude mu- cho á ella",
+   "source_ids": [
+    "velasco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Son los indios de esta provincia muy hábiles, é inclinados al trato y mercadería, que la mayor es de sal, y mantas de algodón de que andan vesti- dos",
+   "from": 1500,
+   "to": 1600
+  },
+  {
+   "commodity": "wheat, maize, potatoes and garden crops",
+   "rank": 7,
+   "labour": "Muisca tribute and hired labour",
+   "destination": "highland towns and river ports",
+   "text": "The plain around Santa Fe grew wheat, maize, chickpeas, beans and potatoes, and food there was plentiful and cheap.",
+   "source_ids": [
+    "vazquez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la ciudad es muy abundante, barata, y regalada; cogese en el distrito cantidad de trigo, maiz, garuangos, habas, y otras semillas de Espaíia: y de la tierra muy buenas legumbres, y ortalizas. Ay papas que son mejores que criadillas de tierra",
+   "from": 1550,
+   "to": 1810
+  },
+  {
+   "commodity": "emeralds of Muzo",
+   "rank": 8,
+   "labour": "Native draft workers",
+   "destination": "Spain and beyond",
+   "text": "So many emeralds came out of the ground by the 1570s that the stones lost much of their price.",
+   "source_ids": [
+    "velasco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "minas de esmeral- das muy ricas y señaladas, de que se han sacado muchas pie- dras, y entre ellas muchas de grandeza extraordinaria; tanto que han perdido las esmeraldas gran parte del valor",
+   "from": 1560,
+   "to": 1650
+  },
+  {
+   "commodity": "supplies for the mines (iron, steel, meat)",
+   "rank": 9,
+   "labour": "human carriers and canoe crews",
+   "destination": "Chocó",
+   "text": "Almost everything the Chocó mines used came from outside, on the backs of carriers over rough tracks. Iron cost 50 to 60 pesos a quintal and steel 120 to 150. A mine owner's profit went on supplies.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El fierro y el acero, como indispensables para las herramientas, suele costar á 50 y 60 pesos quintal del primero y 120 hasta 150 del segundo, las carnes, aves, menestras y comestibles, como que no se crian y cul- tivan en el Chocó, para su abasto entran de fuera á excesivos precios, pues la conducción á hombros de cargueros es muy cos- tosa, y los caminos que se transitan de los mas ásperos y frago- sos de todo el reino. Por esta regla lo que habia de ganar el minero, lo convierte en gastos y nunca le queda caudal para ade- lantar la l",
+   "from": 1700,
+   "to": 1790
+  },
+  {
+   "commodity": "hides, mules, horses and dyewood of the Guajira",
+   "rank": 10,
+   "labour": "Wayuu herders and cutters",
+   "destination": "Dutch traders from Curaçao",
+   "text": "The independent Wayuu sold hides, mules, horses and brazilwood to foreigners, above all the Dutch of Curaçao, and took guns and powder in return.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "comercian con los Estrangeros, especialmente con log Holandeses de Curazao en aquella dilatada Costa, ademas de los Cueros, Mulas, y Caballos, el palo de Brasil, en cu- yo cambio los proveen de Armas de luego, polvora",
+   "from": 1700,
+   "to": 1800
+  }
+ ],
+ "life": [
+  {
+   "aspect": "dress",
+   "period": "1538",
+   "text": "The conquerors ran out of Spanish clothes and wore tunics and cloaks of Muisca cotton, white, red and painted with a brush. A horseshoe cost thirty pesos.",
+   "source_ids": [
+    "aguado"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Todos ó los más andaban vestidos de sayos y capas de mantas de la tierra, hechas de algodón, blancas y coloradas y pinta- das de pincel, que las hacía esta gente mosca muy curiosa- mente. Valía una herradura para herrar los caballos treinta pesos, y un ciento de clavos de herrar ochenta pesos"
+  },
+  {
+   "aspect": "dress",
+   "period": "c. 1620",
+   "text": "Highland Native people wore striped cotton clothes in many colours and large mantles, with wreaths of cotton flowers on their heads.",
+   "source_ids": [
+    "vazquez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los naturales deste Reyno son de buena estatura y proporcion, vestian ropas de algodon listadas, y de muchos colores, vnas mantas grandes, que llaman en el Piràü, Anacos, que traen las mugeres, que les cubre todo el cuerpo, muy fajadas, y sobre el ombro traen otra pequeiia, que sirue como de mantellina, aunque no se cubren con ella la cabegca, sino sobre los ombros. En la cabega traen guirnaldas de rosas de dife- rentes colores, hechas de algodon"
+  },
+  {
+   "aspect": "food",
+   "period": "1537",
+   "text": "At the edge of Muisca country the Spaniards found maize, potatoes (turmas), beans and other roots and vegetables in plenty.",
+   "source_ids": [
+    "aguado"
+   ],
+   "verification": "read_in_source",
+   "evidence": "grande abundancia de comidas de las que los indios en aquella tierra usan para su sustento, que es maíz, turmas, frisóles y otras raíces y legumbres"
+  },
+  {
+   "aspect": "religion",
+   "period": "c. 1570",
+   "text": "Muisca people kept their shrines well hidden and gave what they earned to them. A Spanish geographer complained that they took Christian teaching badly.",
+   "source_ids": [
+    "velasco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "son grandes idólatras, y todo cuanto procuran adquirir es para ofrecer á sus santuarios, que tienen muy escondidos y en- cubiertos, y así reciben mal la doctrina cristiana"
+  },
+  {
+   "aspect": "housing",
+   "period": "c. 1570",
+   "text": "Santa Fe already had many well-built houses of stone and brick.",
+   "source_ids": [
+    "velasco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "las casas son muchas de piedra y de ladrillo, y de buen edificio"
+  },
+  {
+   "aspect": "law",
+   "period": "c. 1620",
+   "text": "A Muisca cacique at Turmequé sentenced a mestizo thief to 200 lashes. When the man said that he was a Spaniard's son and outside Native justice, the cacique answered that he would whip the part that came from his Native mother and send the rest to the Spanish court.",
+   "recalled_part": "The story may be a well-told anecdote. It still shows Native magistrates holding court and people of mixed birth standing between two laws.",
+   "source_ids": [
+    "vazquez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "prendieron los Indios Alcaldes, por orden del Cacique vn mestizo, que le auian cogido en ciertos hurtos, auiendole dado antes algunos consejos, y reprehensiones, y como no se auia enmendado, vistas sus culpas le sentenció el Cacique por aquella vez a 200. acotes, y auiendosele notificado, y oydo la sentencia, dixo, que queria ver al Cacique, para lo qual hizo grandes diligencias: al fin vino el Cacique por los ruegos, y importunaciones del mestizo, a verle, y estando pre- sente el Cacique, le dixo el mestizo: Que como le sentenciaua, siendo hijo de Espafiol, subordinado a la justicia Espafiola, no pudiendolo hazer. El Cacique, que era prudente, y discreto, le respondio al mestizo: Tu donde naciste? aqui, ó en Espaíia? tu madre es India? o Espafiola? y que le respondiesse cn forma. El mestizo respondio, que era nacido allà, y hijo de India; entonces dixo el Cacique: Pues por lo WHOLE VOL. VÁZQUEZ DE ESPINOSA 303 que tienes de Indio, por parte de tu madre, y a mi me toca, te dará 200. agotes, como està sentenciado, y por lo demas, de parte de tu padre por lo Espaiol, te remitiré a la justicia Espatiola, para que allà te castiguen por essa parte, por lo que les toca, y assi lo remitio con la causa: sentencia aguda, y prudente de vn Indio"
+  },
+  {
+   "aspect": "work",
+   "period": "1613",
+   "text": "In the mining camp of Remedios enslaved women scraped the earth in a house doorway with two fingers, washed it and got two or three reales of gold.",
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "vi que con solos dos dedos que escarbasen las negras en el portal de la casa, lavaban aquella tierra y sacaban dos y tres reales de oro"
+  },
+  {
+   "aspect": "health",
+   "period": "c. 1600",
+   "text": "Sickness spread as the gravels were dug over at Remedios. The enslaved population, once more than 2,000, fell below 500 in a few years.",
+   "evidence_2": "en veinte españoles (jue constituían la nata del pueblo, tenían ya más de 2,000 negros esclavos",
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "á pocos años, que agotándose ésta con la prisa que le dieron, y saliendo de ella misma algunas enferme- dades, con que vino aciuel gran número de esclavos á quedar en menos de 500"
+  },
+  {
+   "aspect": "health",
+   "period": "1782-83",
+   "text": "Smallpox came ashore in 1782 and swept the whole kingdom the next year. The viceroy sent out a written treatment and a guide to inoculation, which some people chose. Very few of the inoculated died.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El año pasado de 82 se declararon en las provincias de las costas, y en el siguiente acabó de cundir por todo el reino, haciendo en los pueblos los mas horrorosos estragos; y observándose que estos eran agravados por ignorancia de los curanderos (á falta de médicos) hice que D. José Matiz formase un método curativo adaptado á los varios temperamentos del reino, y se circularon para el uso de los pueblos. Pero conceptuando que aun esto no bastaba, el mis- mo Matiz formó una instrucción jeneral, para que por ella se go- bernasen los que voluntariamente iban abrazando la ventajosa práctica de la inoculación, de que resultaron los mejores efectos; pues, según las observaciones que se hicieron, muy raros murieron de los inoculados"
+  },
+  {
+   "aspect": "health",
+   "period": "1808",
+   "text": "Goitre was common all along the upper and middle Magdalena, and with it many people born deaf or mentally disabled.",
+   "recalled_part": "The cause, lack of iodine, was not yet known.",
+   "source_ids": [
+    "semanario"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Magdalena desde su origen hasta Tacaloa, el Ti'maná, Ncyva, Honda, Mariquita y Mompox están infestados de cotos y abundan los mudos y los insensatos"
+  },
+  {
+   "aspect": "family",
+   "period": "1778",
+   "text": "Parents hid half their family from the census takers when they could not flee to the woods while the count was made.",
+   "recalled_part": "A count usually meant new taxes.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "los padres ocultaban la mitad de su familia, si no podian esconderse en los montes mientras el empadronamiento"
+  },
+  {
+   "aspect": "towns",
+   "period": "1789",
+   "text": "Santa Fe's streets ran straight below two steep hills, with three or four bridges over its two small rivers. The former secretary of the viceroyalty complained that nobody saw to its good order.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en la pendiente de la Cordillera grande de los Andes, junto a dos empinados Cerros, nom- brados Guadalupe, y Monserrate: y sus Calles son tiradas á cordel, y con dos pequeños Rios, que la atraviesan, sobre que tienen Puentes, en tres ó quatro partes, aunque pudie- ra, y debiera en muchas. Pero, no hay policia, ni quien vele sobre ella"
+  },
+  {
+   "aspect": "learning",
+   "period": "1789",
+   "text": "Santa Fe had a Dominican university and a public library. A second university had closed when the Jesuits were expelled.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Vna Vniversidad, ó Academia con facultad de dar grados, mientras se establece publica á cargo de los Religiosos de Santo Domingo. Otra igual havia con el nombre de San Xavier, quando havia Jesuitas, que quedó extinguida con éllos; y Vna Biblioteca publica"
+  },
+  {
+   "aspect": "learning",
+   "period": "1791",
+   "text": "The viceroy brought Manuel del Socorro Rodríguez from Havana to run the library and edit a weekly paper, the first regular one in New Granada.",
+   "source_ids": [
+    "restrepo_historia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "hizo venir de la Habana á don Manuel del Socorro y Rodríguez , hombre de buena literatura y de excelentes cos- tumbres , á quien puso de bibliotecario , y le encargó la redac- ción de un papel semanal titulado : Periódico de Santafé de Bogotá {ano de 1791 , enero 1 ). Este fué el primer papel perió- dico que desde la conquista se publicára en la Nueva Granada"
+  },
+  {
+   "aspect": "towns",
+   "period": "c. 1772",
+   "text": "Poor non-Native families lived on and around Native community lands, farming small plots, although the law forbade it. When they outnumbered the Native townspeople, they tried to push them out and set up a Spanish parish.",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "AI abrigo de los Indios, y dentro de sus mismos resguardos y sus inmediaciones, habitan varios vecinos reducidos á igual pobreza, que se mantienen á expensas del cultivo de algún cor- to pedazo de tierra, no siendo posible observar á la letra la disposición de la ley de Indias que prohibe su comunidad, y solo se verifica en aquellos vecinos en quienes se acredita que les son perjudiciales sin inmolar con los demás; no obstante de que & veces sucede aumentarse tanto el número de estos vecinos, ó jen tes de color, que excediendo al de los 'Indios, intentan es- clnirlos del pueblo, y fundarse en parroquia, á causa de que la misma mezcla de unos y otros ocasiona insensiblemente el acabamiento de Indios puros, convirtiéndose en meztizos, zambos y otras diferentes especies"
+  }
+ ],
+ "relations": [
+  {
+   "parties": [
+    "Muisca",
+    "Spain"
+   ],
+   "nature": "war",
+   "text": "Quesada's men robbed the Muisca towns and temples, piled up everything and shared it out: 520 pesos to each foot soldier, double to a horseman and double again to a captain, after the king's fifth.",
+   "evidence_2": "todo el oro que el General y españoles habían habido en este Nuevo Reino, desde que entraron en el valle de La Grita hasta esta sazón y punto, todo se había juntado y traído á montón",
+   "from": 1537,
+   "to": 1538,
+   "source_ids": [
+    "aguado"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Y así hechas las partes, cupo á cada peón á quinientos y veinte pesos, y el jinete ú hombre de á caballo doblado, que llamaron dos partes; y á los Capi- tanes doblado que á los jinetes, y el General, después de ha- ber sacado el quinto de todo ello para el Rey, lo repartió todo"
+  },
+  {
+   "parties": [
+    "Muisca",
+    "Spain"
+   ],
+   "nature": "war",
+   "text": "Sagipa, who had followed the ruler of Bogotá, was held for a gold hoard that he could not or would not produce. The Spaniards tortured him until he died in prison.",
+   "recalled_part": "Later Spanish judges charged Quesada with this death.",
+   "evidence_2": "si quería conservarla le entregase todo el oro y esmeral- das que de Bogotá el muerto tenía en su poder",
+   "from": 1538,
+   "to": 1538,
+   "source_ids": [
+    "aguado"
+   ],
+   "verification": "read_in_source",
+   "evidence": "lo volvieron á la prisión donde le fueron renovados los tormen- tos para que declarase dónde tenía el oro; pero como perti- nazmente lo negase todo, y por ello se le fuesen agravando las penas, dentro de pocos días murió en la prisión y tormen- to sin dar más que la esperanza que al principio había dado"
+  },
+  {
+   "parties": [
+    "Muisca of Sogamoso",
+    "Spain"
+   ],
+   "nature": "war",
+   "text": "Soldiers hunting for gold with torches set fire to the great temple at Sogamoso. Witnesses said that its timbers smouldered for more than a year.",
+   "evidence_2": "tuvo el fuego en él sin acabarse de consumir más tiempo de un año, y la causa de durar tanto el fuego dicen haber sido la mucha paja que sobre sí tenía, que conservaba después de quemada el fuego en los maderos gruesos que debajo de esta ceniza estaban. Aunque la gente del pueblo se había alzado y llevado consigo sus riquezas, todavía los soldados hallaron algún oro sobre algunas sepulturas de muertos y en el suelo de algunos templos, de lo que por no mirar en ello habían de- jado; y de estos rezagados mendrugos se juntaron en este pueblo cuasi seiscientas libras de oro; y después de haber es- tado en este pueblo de Sogamoso",
+   "from": 1537,
+   "to": 1537,
+   "source_ids": [
+    "aguado"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Entre los otros templos había uno de extraña grandeza y ornato que decían los indios ser dedicado al dios Remichinchagagua, á quien veneraban mucho con sus ciegas supersticiones é ido-^ latrías. Este santuario andando dentro ciertos soldados con lumbre encendida á buscar oro, porque era muy lóbrego y obscuro por defecto de no tener lumbreras por donde la clari- dad pudiese entrar y dar luz y ser la puerta tan pequeña y baja que entraban abajados ó como suelen decir á gatas, por descuido de los que con la lumbre andaban dentro, vino á encenderse el fuego de suerte que no se pudo atajar ni reme- diar"
+  },
+  {
+   "parties": [
+    "Muisca",
+    "encomenderos"
+   ],
+   "nature": "tribute",
+   "text": "Each cacique kept a lead or stone weight that showed how much gold he owed his encomendero every year. Mantles and personal service were owed on top.",
+   "evidence_2": "los encomenderos se concertaban con los Caciques de la cantidad de oro y mantas y otros tributos per- sonales y serviles que les habían de dar y daban en cada un año",
+   "from": 1540,
+   "to": 1560,
+   "source_ids": [
+    "aguado"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Luego se les interrogaba la demora y tributo de oro y mantas que daban en cada un año á su encomendero; el Cacique hacía demostración de cierta pesa de plomo ó de piedra que tenía, que pesaba una libra y media y dos libras ó más, y decía que daba á su encomendero cada año tantas pe- sas de oro de aquella suerte, y también hacía demostración de la suerte de oro que pagaba y daba de tributo"
+  },
+  {
+   "parties": [
+    "Muisca",
+    "encomenderos",
+    "Spain"
+   ],
+   "nature": "forced_labour",
+   "text": "Native people had to carry tribute goods on their backs to the encomenderos' houses, 'like mules and beasts'. President Venero de Leiva was sent to end this service and turn it into payments. The settlers fought him.",
+   "evidence_2": "Los vecinos y procuradores de las ciudades del Reino que á esta causa se habían juntado en Santafé, rehusaban que quitación y supresión de servicio personaljaubiese efecto, estorbando y rehusando el efectuase con causas y razones que para ello daban, aunque no muy congruas",
+   "from": 1540,
+   "to": 1564,
+   "source_ids": [
+    "aguado"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se conmutado en tributos reales, cesando dende en adelante la obligación que en los indio=i se imponía de cargar y traer á cuestas, á imitación de acémilas y bestias, á casas de sus encomenderos las cosas dichas"
+  },
+  {
+   "parties": [
+    "Yamesí (Yamicíes)",
+    "Spain"
+   ],
+   "nature": "war",
+   "text": "The Yamesí had peopled the Zaragoza gold country. A friar wrote about 1620 that after the conquest they had been 'consumed and totally finished', and that some had wished for death rather than serve Spaniards.",
+   "recalled_part": "Enslaved Africans were brought in to replace them.",
+   "from": 1576,
+   "to": 1620,
+   "source_ids": [
+    "vazquez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "antigua- mente estaua esta tierra poblada de la nacion de los Indios Yamicies, que despues que los conquistaron los Espatioles, se han consumido, y acabado totalmente, assi porque ellos voluntariamente, por no estar sugetos a los Espatioles, se deseauan la muerte"
+  },
+  {
+   "parties": [
+    "enslaved Africans",
+    "Spain"
+   ],
+   "nature": "resistance",
+   "text": "In 1598 many enslaved miners at Zaragoza rose, killed overseers and some owners, and fortified themselves in palenques. A Spanish force broke them the next year, killed many and executed captives.",
+   "from": 1598,
+   "to": 1599,
+   "source_ids": [
+    "vazquez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El afio de 1598, se alcaron muchos esclauos, y desampararon las minas, y mataron a los mineros, y algunos a sus amos, y se fortificaron en palenques, y tomaron las armas con semblante de destruir, y acabar los Espafioles de aquella Prouincia. Y estando todo muy alterado, y los Negros alcados, se le cometio el castigo, y reduccion dellos a [uan Melendez de Valdés, con titulo de Capitan general, el qual con su valor, y buena industria, de que dio grandes muestras en las conquistas, y poblaciones de aquella Gouernacion, y de otras muchas en que se hallo los desbarato, y mató a muchos el afio siguiente de 599. y los que cogio viuos hizo justicia dellos, y deshizo el palenque"
+  },
+  {
+   "parties": [
+    "Chocó peoples (Citará, Noanamá and others)",
+    "Spain"
+   ],
+   "nature": "resistance",
+   "text": "When Spaniards marched in, the first village to notice them burned its houses as a signal and the rest did the same. People took to canoes and lived on fish until the Spaniards left that wet and barren country.",
+   "recalled_part": "Lasting Spanish control came only in the late 17th century, after missions and a revolt in the 1680s.",
+   "from": 1570,
+   "to": 1680,
+   "source_ids": [
+    "vazquez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Ovando los Espaíioles entran a conquistarlos, la primera poblacion, o barbacoa que los siente, la queman los barbaros, que 314 SMITHSONIAN MISCELLANEOUS COLLECTIONS Vor.108 como es cubierta de hojas de palma, o palmicha, se quema luego, y la desamparan, con lo qual auisan a los vezinos, que con el exemplo a su imitacion hazen lo mismo, y desamparadolo todo, sin que los Espaiioles puedan sacar dello algun fruto, se embarcan en el rio Choco en Canoas, o Balsas, y nauegan rio abaxo a vnas cienegas, que haze el mismo rio donde pescan, y se mantienen del pescado dellas, hasta que los Es- pafioles se bueluen por ser la tierra lluuiosa, y esteril"
+  },
+  {
+   "parties": [
+    "Chocó peoples (Citará, Noanamá)",
+    "Spain"
+   ],
+   "nature": "forced_labour",
+   "text": "Spanish district officers made Native people grow maize, took the tribute out of the crop and sold it to the mines. Many fled to the forest, and officers had them hunted out to work.",
+   "evidence_2": "El maiz lo cosechan los Yndios havilitados del Corre- gidor, en cuyo trabaxo les cobra los tributos, vendiendo aquel a los mineros",
+   "from": 1690,
+   "to": 1790,
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los Corregidores solo cuidan de emplear a los Yndies, para cobrarles el tributo, (Foja 19 vuelta) y hacer su negocio: y los Curas de hacer su negocio tambien cobran- doles su estipendio. Son pocos los Yndios que hablan el castellano, y muchos los que se huyen a los Montes, que hacen sacar los Corregidores para que les trabaxen"
+  },
+  {
+   "parties": [
+    "enslaved Africans",
+    "Chocó peoples",
+    "Spain"
+   ],
+   "nature": "resistance",
+   "text": "In 1772 the viceroy's office feared that enslaved miners would rise out of 'the natural desire for liberty' and that Native people, wretchedly treated, would join them.",
+   "from": 1772,
+   "to": 1772,
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el natural deseo de la libertad, de sacudir el yugo de la esclavitud, es presumible les obligue á formar la sedición, que yerosimilmente auxiliarán los Indios re- ducidos, por lo miserable de su condición"
+  },
+  {
+   "parties": [
+    "Wayuu (Guajiro)",
+    "Spain",
+    "Dutch traders of Curaçao"
+   ],
+   "nature": "resistance",
+   "text": "The Wayuu remained unconquered in 1789, with 10,000 or more armed men in separate groups. They destroyed Spanish garrison towns built to cut their foreign trade.",
+   "evidence_2": "Mas vna de estas, y dos de aque- llas, que eran fundaciones nuevas para cbntener a los Yndios de la parte del Mar, y quitarles el trato con los estrangeros, y en que se mantenian Destacamentos de tropa, como eran Bahiahonda, Sinamayca y Sabana del Valle, parece haberse aniquilado, y extinguido por los insultos de los Yndios",
+   "from": 1700,
+   "to": 1810,
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la ce- lebre Nacion Goagira, que se mantienen sin conquistar, y que Se calcula compondrá en mas de 17 Capitanias, o parcialidades distintas, como 40 mil Almas de todos Sexos; y (Foja 23 vuelta) de 10 á 12 mil Yndios de Ar- mas, que han havido quien crea alcanzar á 14 mil; aunque tampoco faltan practicos, que los reduzcan á 6 mil; pero que nunca se juntan por estar divididos entre si"
+  },
+  {
+   "parties": [
+    "Kuna (Cunacuna)",
+    "Spain",
+    "foreign traders"
+   ],
+   "nature": "war",
+   "text": "Kuna raiders burned the Spanish lookout post on the Atrato again and again, and Spaniards believed that foreigners supplied them.",
+   "from": 1750,
+   "to": 1787,
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En el Chocó los Cunacunas frecuente y repetidamente acome ten, incendian la vijia de Atrato, cometen muertes, roban lo que encuentran y ponen en consternación las provincias, que se au- menta por el conocimiento de que tienen trato con los estranje- ros"
+  },
+  {
+   "parties": [
+    "Chimila",
+    "Spain"
+   ],
+   "nature": "war",
+   "text": "The Chimila blocked traffic on the lower Magdalena from the Santa Marta side until Agustín de la Sierra subdued them over ten or twelve years. Spaniards called this 'pacification'.",
+   "from": 1700,
+   "to": 1788,
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En Santa Marta habitaban los Chimilas, que salían del rio de la Magdalena, y embarazaban su navegación; pero de diez á doce años acá se han ido pacificando, por el celo y cuidado de D. Agustín do la Sierra"
+  },
+  {
+   "parties": [
+    "Muisca of Nemocón",
+    "Spain"
+   ],
+   "nature": "land_loss",
+   "text": "The Comuneros had given the Nemocón salt springs back to the Native town. On 1 September 1781 troops from Cartagena killed five townspeople there. Their heads were cut off and put on pikes at the entrances to the capital.",
+   "from": 1781,
+   "to": 1781,
+   "source_ids": [
+    "comuneros"
+   ],
+   "verification": "read_in_source",
+   "evidence": "hubo un encuentro entre los indígenas de Nemocón ^que desde la venida de los Comune- ros habían sido restituidos á la posesión de las salinas, de que habían disfrutado en tiempos anteriores — y una Compa- ñía del Batallón FijOy que trajo Bernet de Cartagena. En este encuentro quedaron muertos cinco indígenas; y avisado Bernet — que estaba en Zipaquirá — de este acontecimiento, marchó á Nemocón^ ocupó el pueblo; hizo cortar las cabezas OllS A. M. Galán •de lo6 cinco indígenas 7 las remitió á la capital, en donde el i de dicho mes aparecieron colocadas en picas en todas las •entradas de la ciudad"
+  },
+  {
+   "parties": [
+    "Muisca",
+    "free people of mixed ancestry"
+   ],
+   "nature": "intermarriage",
+   "text": "Silvestre argued that Native people had not died out but 'whitened': they mixed with settlers and left their towns to escape the rolls, the mission school and tribute.",
+   "recalled_part": "He used this to deny that forced labour had killed anyone. The tribute counts for Tunja show a collapse long before.",
+   "from": 1550,
+   "to": 1789,
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "mezclandose con los Yndios, ayudados del te- rreno, se han estos ido blanqueando, y minorandose aque- los, y sus Pueblos, que han abandonado, pasandose á otras partes para ahorrarse de la Matricula, Doctrina, y tributo"
+  }
+ ],
+ "mother_country": [
+  {
+   "text": "A royal high court (Audiencia) sat at Santa Fe from 1549, with a president, three judges and a prosecutor.",
+   "recalled_part": "Most modern histories date its opening to April 1550.",
+   "from": 1549,
+   "to": 1717,
+   "source_ids": [
+    "velasco"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Reside en esta ciudad la Audiencia, desde el año de 49, en que hay un presidente, tres oidores y un fiscal"
+  },
+  {
+   "text": "In 1718 the Crown made New Granada a viceroyalty.",
+   "recalled_part": "It was abolished in 1723 and restored in 1739, with Quito, Panama and, for a time, Venezuela under it.",
+   "from": 1718,
+   "to": 1810,
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Creose en fin, en cl año de 1718 este Virreynato"
+  },
+  {
+   "text": "In June 1729 the king forbade forcing any Native person to work in mines. Mine owners at Mariquita and Pamplona lost their labour drafts.",
+   "from": 1729,
+   "to": 1729,
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El Key previno á la Audiencia de Santafé de Jiogotá, por cédula de 7 de Junio de 172Í), que no permitiera que á ningún indio se le obligase á labor de minas. Esta providencia dio por resultado funesto el aban- dono inmediato, y j)or consiguiente la total ruina de las minas de Mariquita y Pamplona, que se explotaban por medio de las mitas ó conducciones de indios"
+  },
+  {
+   "text": "In 1718 the Crown licensed José Prieto Salazar to set up a mint in Santa Fe. Popayán got its own in 1749.",
+   "recalled_part": "The aim was to turn gold dust, which was easily smuggled, into taxed coin.",
+   "from": 1718,
+   "to": 1810,
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En 1718 concedió el Eey privilegio á D. José Prieto Salazar para establecer la Casa de Moneda de Bogotá. La de Popayán se fundó en 1749"
+  },
+  {
+   "text": "Smuggling beat the trade laws. British and Dutch traders were thought to have made four to six million pesos a year from it at its height.",
+   "from": 1713,
+   "to": 1789,
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Este Comercio, que se introduxo en o:ro tiempo con el asiento de Negros, y vn Navia de permiso concedido á Ynglaterra, y logró casi extinguirse en el tiempo del Señor Zerda, valia 4 los Yngleses, y ólandeses, quando estaba en su fuerza, ó estimado valerles, de qua- tro a Seis millones de pesos en cada año"
+  },
+  {
+   "text": "The visitor-general Gutiérrez de Piñeres came to raise more money. He doubled the price of tobacco and cane spirit and brought back an old sales tax, the Armada de Barlovento.",
+   "from": 1778,
+   "to": 1781,
+   "source_ids": [
+    "comuneros"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la de duplicar el precio del tabaco y del aguardiente, ^^^ruinuyeado á la mitad el tango (1) del primero y la me- ^^O.a del segundo para venderlos al mismo precio anterior, ^ ^si de restablecer los derechos de armada de barlovento^ que ^^ recaudaban reunidos con los de alcabala"
+  },
+  {
+   "text": "The junta in Santa Fe approved the rebels' terms on 7 June 1781 and swore to keep them. At the same sitting its members signed a secret protest that the terms were void because they had been forced.",
+   "from": 1781,
+   "to": 1782,
+   "source_ids": [
+    "restrepo_historia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "las aprobó en todas sus partes, y las mandó cumplir y ejecutar , jurando sus miembros sobre los santos Evangelios que así lo harian inviolablemente. Sin embargo, en la misma sesión todos los vocales de la junta extendieron y firmaron una protesta secreta , de que habían aprobado y confirmado tan monstruosas capitulaciones, á fin de evitar mayores males , pues no tenian medios para defender la real autoridad que estaba á su cargo ; pero que dichas capi- tulaciones eran nulas como arrancadas por la fuerza"
+  },
+  {
+   "text": "Freer trade let farm exports grow from 1784, but they were still 'in the cradle' in 1788. The viceroy wanted merchants to buy produce and stop relying on gold coin.",
+   "from": 1778,
+   "to": 1796,
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Pero lo que mas sensiblemente prueba los efectos del comercio libre, es la extracción de frutos; pues de la relación de la misma aduana consta que de 30,791 pesos, que salieron el año de 84, ca- si gradualmente ha ido subiendo hasta 247,039 pesos, á que alcan- zaron en el año pasado de 88. Sin embargo, este renglón debe suponerse aun en la cuna, en vista de la maravillosa fecundidad del reino en todo jénero de producciones, el añil, la cochinilla, la ipecacuana, la zarzaparri- lla, el excelente cacao del Magdalena, á que solo hace preferencia el Soconusco, é infinitos otros frutos que no se cuentan entre los es- traidos, 6 han sido en muy cortas porciones, por lo cual debería el comercio, por su propia utilidad, solicitar estos objetos de las provincias donde se producen con mas abundancia, y no estar atenido á los oros que se acuñan en las Casas de moneda"
+  },
+  {
+   "text": "The Darién campaign cost the kingdom five or six million pesos and left more than six thousand soldiers and settlers dead or disabled, for nothing.",
+   "recalled_part": "The aim was to hold the coast against the Kuna and the British. Silvestre was a critic of the campaign, so the figures may be high.",
+   "from": 1784,
+   "to": 1789,
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la proyectada expedicion, y pacificacion del Darien, sin haverse logrado los efectos, ha costado mas de cinco, ó seis millones de pesos, y ha privado al Reyno con la muerte, ó quedando inhaviles, y estropeados, que es peor, demas de seis mil Vasallos en tropa Veterana, Milicias, y Pobladores"
+  },
+  {
+   "text": "The government jailed students, lawyers and the merchant Antonio Nariño, who had printed the Rights of Man in Santa Fe.",
+   "recalled_part": "The arrests were made in 1794.",
+   "evidence_2": "fueron presos como conspiradores el Francés don Luis de Rieux y el Portu- gués don Manuel Froes, juntamente con los abogados doctor don Ignacio Sandino y don Pedro Pradilla, don José Ayala, don Francisco Antonio Zea , de la expedición botánica , y los ♦ estudiantes don Sinforoso Mútiz, don José María Cabal, don Enrique Umaña , y otros como don Pablo Uribe y don José María Duran , complicados en la causa de los pasquines",
+   "from": 1794,
+   "to": 1795,
+   "source_ids": [
+    "restrepo_historia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La edición de los Derechos del hombre resultó que habia sido hecha por don Antonio Nariño por medio de don Diego Espi- nosa, impresor que manejaba una imprenta del primero. Uno y otro fueron reducidos á prisión , y Nariño confesó « que habia hecho imprimir los Derechos del hombre que tradujo de un tomo de la Historia de la Asamblea constituyente de Francia, que le habia franqueado el capitán Ramírez , de la guardia del NUEVA GUANADA. — CAP. I. 3'.) virey ; que su intención no era conmover el reino , sino vender aquel impreso del que mandó tirar ochenta ó cien ejemplares"
+  }
+ ],
+ "flows": [
+  {
+   "commodity": "gold, silver and produce",
+   "from_place": "new_granada",
+   "to_place": "spain",
+   "value": 10817110,
+   "unit": "pesos, five-year total",
+   "text": "Money and produce shipped from the kingdom through Cartagena. Farm produce came to only 247,039 pesos in 1788, its best year, so most of this was coin and bullion. Do not add it to Cartagena's own figures.",
+   "from": 1784,
+   "to": 1788,
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La extracción de caudales y frutos del reino por el mismo puer- to, tomados iguales tiempos, han sido en el primer quinquenio de 10,817,110 pesos, y en el segundo de 10,235,482 pesos",
+   "evidence_2": "consta que de 30,791 pesos, que salieron el año de 84, ca- si gradualmente ha ido subiendo hasta 247,039 pesos"
+  },
+  {
+   "commodity": "gold, silver and produce",
+   "from_place": "new_granada",
+   "to_place": "spain",
+   "value": 10235482,
+   "unit": "pesos, five-year total",
+   "text": "The fall was all in coin and bullion; produce rose. The viceroy took this as a sign of smuggling.",
+   "from": 1789,
+   "to": 1793,
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La extracción de caudales y frutos del reino por el mismo puer- to, tomados iguales tiempos, han sido en el primer quinquenio de 10,817,110 pesos, y en el segundo de 10,235,482 pesos. La di- ferencia ha sido de solo 581,628 pesos, que se exportaron de me- nos en caudales, pues en frutos consta haberse extraido por el va- lor de 455,368 pesos mas en el segundo quinquenio que en el pri- mero, y esto, al paso que acredita haberse aumentado el comercio activo é interior del reino, es otra señal del contrabando"
+  },
+  {
+   "commodity": "European goods",
+   "from_place": "spain",
+   "to_place": "new_granada",
+   "value": 11292779,
+   "unit": "pesos, five-year total",
+   "text": "Legal imports through Cartagena for the whole kingdom.",
+   "from": 1784,
+   "to": 1788,
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En un quinquenio, contado des- de 1784 á 88, se introdujeron en Cartajena jéneros, frutos y efec- tos de Europa, por el valor de 11,292,779 pesos; y en otro desde 1789 á 1793, por el de 8,263,747 pesos"
+  },
+  {
+   "commodity": "European goods",
+   "from_place": "spain",
+   "to_place": "new_granada",
+   "value": 8263747,
+   "unit": "pesos, five-year total",
+   "text": "Legal imports fell by three million pesos while people bought more than before. Smugglers filled the gap, wrote the viceroy.",
+   "from": 1789,
+   "to": 1793,
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En un quinquenio, contado des- de 1784 á 88, se introdujeron en Cartajena jéneros, frutos y efec- tos de Europa, por el valor de 11,292,779 pesos; y en otro desde 1789 á 1793, por el de 8,263,747 pesos, de que resulta la dife- S60 RELACIÓN rencía de 3,029,032 pesos^ que ha introducido de menos el comer- cio nacional, y ha suplido el contrabando; pues los consumos, lejos de disminuirse, han ido en aumento con la población y el lujo"
+  },
+  {
+   "commodity": "gold",
+   "from_place": "new_granada",
+   "to_place": "quito",
+   "value": 300000,
+   "unit": "pesos per year (supposed)",
+   "text": "Gold that Quito was thought to draw each year from Popayán, Chocó and Antioquia, in payment for its woollen cloth.",
+   "from": 1788,
+   "to": 1788,
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "deben rebajarse 300,000, que se supone estraer la provincia de Quito, de las de^opayan, Chocó y Antioquia",
+   "recalled_part": "The payment for cloth is general knowledge, not in this passage."
+  },
+  {
+   "commodity": "contraband gold",
+   "from_place": "new_granada",
+   "to_place": "british_west_indies",
+   "value": 2500,
+   "unit": "marks of gold per year (estimate)",
+   "text": "Humboldt's estimate, as V. Restrepo quotes it, of gold smuggled out of Chocó, Barbacoas, Antioquia and Popayán.",
+   "from": 1800,
+   "to": 1800,
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "parece que puede valuarse en 2,500 marcos \" (8 363,000) \" la cantidad de oro que sale de contra- bando del Chocó, Barbacoas, Antioquia y Popay"
+  },
+  {
+   "commodity": "enslaved people",
+   "from_place": "jamaica",
+   "to_place": "new_granada",
+   "value": 400,
+   "unit": "people (about)",
+   "text": "A contract to bring enslaved people from Jamaica straight to the Chocó, to work platinum and be sold more cheaply to mine owners. Written in words in the source.",
+   "from": 1788,
+   "to": 1788,
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Visitas de las Provincias del Chocó, y verificar la in- troducion á ellas de vna porcion de Negros contratados en Jamayca (en que han ido embueltas otras negociacio- nes, y por ellas havran baxado mo pocos oros en polvo, ó íundidos, sin amonedarse, ni pagar los Derechos de quin- tos) con el objeto de labrar las Minas de Platina, y ven- der los Negros mas baratos á los Mineros, introduciendo desde luego cerca de quatrocientas Cabezas"
+  }
+ ],
+ "events": [
+  {
+   "year": 1525,
+   "title": "Santa Marta founded",
+   "text": "Rodrigo de Bastidas founded Santa Marta, the first lasting Spanish town in what is now Colombia.",
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Santa Marta, the first permanent settlement within the limits of the present republic, was founded in 1525 by Rodrigo de Bastides"
+  },
+  {
+   "year": 1538,
+   "title": "Santa Fe founded in Muisca country",
+   "text": "Quesada's men laid the foundations of Santa Fe de Bogotá in August 1538.",
+   "recalled_part": "The site lay in Muisca country, near the seat of the ruler the Spaniards called Bogotá.",
+   "source_ids": [
+    "haring"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in August of 1538 they laid the foundations of their new city, Santa Fe de Bogota"
+  },
+  {
+   "year": 1558,
+   "title": "Smallpox in the highlands",
+   "text": "Smallpox killed more than fifteen thousand Native people. The Audiencia ordered survivors to serve for some years the Spaniards who had nursed them.",
+   "evidence_2": "mandó la Audiencia por edicto público que fuesen obligados á servir los indios que escapasen vivos ciertos años á los españoles que los hubiesen curado y curasen",
+   "source_ids": [
+    "aguado"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el año de cincuenta y ocho, por fin de él, comenzó á dar entre los naturales una grave enfermedad de viruelas, pero muy contagiosa y pegajosa, de que murieron generalmente en el Nuevo Reino más de quince mil personas de los naturales, sin españoles, que eu ellos no hacía la enfermedad tanto daño"
+  },
+  {
+   "year": 1580,
+   "title": "Zaragoza founded",
+   "text": "Governor Gaspar de Rodas founded Zaragoza on the Nechí, soon known for the richest placer mines in the Indies.",
+   "evidence_2": "Tiene muchas minas de oro corrido, son las mas ricas, y mejores que se han hallado de oro en las Indias",
+   "source_ids": [
+    "vazquez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la qual fundó el Gouernador Gaspar de Rodas el aíio de 1580"
+  },
+  {
+   "year": 1598,
+   "title": "Enslaved miners rise at Zaragoza",
+   "text": "Enslaved miners left the workings, killed overseers and owners and built forts. They were crushed in 1599.",
+   "source_ids": [
+    "vazquez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El afio de 1598, se alcaron muchos esclauos, y desampararon las minas, y mataron a los mineros, y algunos a sus amos, y se fortificaron en palenques, y tomaron las armas con semblante de destruir, y acabar los Espafioles de aquella Prouincia. Y estando todo muy alterado, y los Negros alcados, se le cometio el castigo, y reduccion dellos a [uan Melendez de Valdés, con titulo de Capitan general, el qual con su valor, y buena industria, de que dio grandes muestras en las conquistas, y poblaciones de aquella Gouernacion, y de otras muchas en que se hallo los desbarato, y mató a muchos el afio siguiente de 599. y los que cogio viuos hizo justicia dellos, y deshizo el palenque"
+  },
+  {
+   "year": 1633,
+   "title": "The great plague of 1633",
+   "text": "Smallpox and typhus struck together. The dead were mostly Native adults of the highlands.",
+   "source_ids": [
+    "suelo_virgen"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "year": 1718,
+   "title": "Viceroyalty created",
+   "text": "The Crown raised New Granada to a viceroyalty.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Creose en fin, en cl año de 1718 este Virreynato"
+  },
+  {
+   "year": 1729,
+   "title": "Forced mine labour banned",
+   "text": "A royal order of 7 June 1729 freed Native people from forced mine work, and the silver mines of Mariquita closed.",
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El Key previno á la Audiencia de Santafé de Jiogotá, por cédula de 7 de Junio de 172Í), que no permitiera que á ningún indio se le obligase á labor de minas. Esta providencia dio por resultado funesto el aban- dono inmediato, y j)or consiguiente la total ruina de las minas de Mariquita y Pamplona, que se explotaban por medio de las mitas ó conducciones de indios"
+  },
+  {
+   "year": 1781,
+   "title": "Revolt begins at Socorro",
+   "text": "On 16 March a small crowd behind a drum tore down the tax notice at Socorro. A woman broke it to pieces.",
+   "recalled_part": "Tradition names the woman as Manuela Beltrán.",
+   "source_ids": [
+    "comuneros"
+   ],
+   "verification": "read_in_source",
+   "evidence": "salieron de la Plazuela á la Plaza, el día 16 de Marzo del año de 81, Ignacio Ardila, alias el Zarco, y Pablo Ardila, alias el Cojo, con un tambor, acompañados de otros diez ó doce hombres y algunas muje- res de baja extracción, y llegando derechos al paraje donde estaba colocada la tabla y tarifa para el cobro de dicho de- recho de Armada de Barlovento, gritaron descompuestamen- te: * Viva el Rey; pero no queremos pagar la Armada de BarloventOy^ y seguidamente arrancaron la citada tabla y una de las mujeres la hizo pedazos"
+  },
+  {
+   "year": 1781,
+   "title": "The Comuneros at Zipaquirá",
+   "text": "Eighteen to twenty thousand people camped near Zipaquirá. The terms they won included lower taxes, an end to the tobacco monopoly, full ownership of community lands for Native towns and offices for American-born men.",
+   "source_ids": [
+    "restrepo_historia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los puntos principales que en ellas se estipulaban eran : la expulsión del regente Piñérez y la abolición de sus empleos ; la supresión perpétua del derecho de armada de barlovento ; la de los estancos de naipes y de tabacos ; la del papel sellado de mas de dos reales el pliego, y de la alcabala en los comestibles : que se quitáran las formalidades de guias y tornaguías , y en lo demas quedára reducida la alcabala al dos por ciento ; que se rebajáran las médias anatas, los derechos de escribanos, tributos de Indios , limosnas de bulas de Cruzada y el precio de la sal ; que los curas no obligasen á los indígenas á hacer fiestas de iglesia contra su voluntad ; que las tierras ó resguar- dos se dieran á los Indios en toda propiedad ; que se aholiesen los derechos de peaje denominados de camellón y otras pen- siones de algunos puentes ; que no se cobrara la capitación , que con el título de donativo habla pedido el rey ; que se dero- gase la Obligación de imponer y redimir los censos en las cajas reales ; que no hubiera jueces de residencia ; que los empleos se dieran á los Americanos, y solo por su falta á los Españoles europeos",
+   "evidence_2": "cerca de Zipaquirá , donde reunió de diez y ocho á veinte mil hombres"
+  },
+  {
+   "year": 1781,
+   "title": "Galán frees the miners of Malpaso",
+   "text": "From Mariquita José Antonio Galán went on to the Malpaso mine, raised the enslaved workers and gave them their freedom. His judges counted it among his crimes.",
+   "source_ids": [
+    "comuneros"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Seguir á Mariquita, *' donde insultó al Gobernador cié aquella Provincia^ ejerciendo actos de jurisdicción, en desprecio de los que la tenían legítima y verdadera; \" 9.<> Pasar de allí & la mina de Malpaso, '^alzando á los ^solavos de ella, prometiéndoles y dándoles libertad, como si ^*í«ra su legítimo duefio"
+  },
+  {
+   "year": 1782,
+   "title": "Galán executed",
+   "text": "Galán was sentenced on 30 January 1782 to be hanged and cut in four. The judges ordered his head and limbs shown in the rebel towns, his house razed and the ground sown with salt.",
+   "source_ids": [
+    "comuneros"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El 30 de Enero de 1782, como ya hemos dicho, se pro- aunció la sentencia, que decía, previos los respectivos consi- derandos: \"condenamos á Jo3É Antonio Galáx. á que sea sacado de la cárcel, arrastrado y llevado al lugar del supli- cio, doode sea puesto en la horca hasta que uaturalmente muera; que bajado, ae le corte la cabeza, se divida su cuerpo en cuatro partes, y pasado et resto por las llamas (para lo que se encenderá una hoguera delante del patÜHilo), su ca- beza será conducida á las Guaduas, teatro de sus escADda- loaaa insaltos: la mano derecha puesta en la plaza del Soco- rro; la izquierda, en la Villa de San Gil.; el pie derecho en Charalá, lugar de su nacimiento; y el pie izquierdo en el lu- gar de Mogotes: declarada por infame su descendencia; ocu- pados todos sus bienes y aplicados al Real Fisco: asoladm bu caaa, y sembrada de sal, para que de esta manera se dé al olvido au infame nombre"
+  },
+  {
+   "year": 1791,
+   "title": "First newspaper",
+   "text": "The Periódico de Santafé de Bogotá began to appear in 1791.",
+   "source_ids": [
+    "restrepo_historia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "un papel semanal titulado : Periódico de Santafé de Bogotá {ano de 1791 , enero 1 ). Este fué el primer papel perió- dico que desde la conquista se publicára en la Nueva Granada"
+  },
+  {
+   "year": 1794,
+   "title": "Nariño prints the Rights of Man",
+   "text": "Antonio Nariño's press printed eighty or a hundred copies of the French declaration. He and his printer were jailed.",
+   "recalled_part": "The arrests were made in 1794.",
+   "source_ids": [
+    "restrepo_historia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La edición de los Derechos del hombre resultó que habia sido hecha por don Antonio Nariño por medio de don Diego Espi- nosa, impresor que manejaba una imprenta del primero. Uno y otro fueron reducidos á prisión , y Nariño confesó « que habia hecho imprimir los Derechos del hombre que tradujo de un tomo de la Historia de la Asamblea constituyente de Francia, que le habia franqueado el capitán Ramírez , de la guardia del NUEVA GUANADA. — CAP. I. 3'.) virey ; que su intención no era conmover el reino , sino vender aquel impreso del que mandó tirar ochenta ó cien ejemplares"
+  },
+  {
+   "year": 1810,
+   "title": "Santa Fe deposes the viceroy",
+   "text": "On 20 July 1810 a junta took power in Santa Fe. Independence was fought over until 1819.",
+   "source_ids": [],
+   "verification": "recalled"
+  }
+ ],
+ "primary_quotes": [
+  {
+   "text": "la subsistencia del Virreinato depende de las minas de oro y su fomento, porque no se comercian frutos algunos",
+   "author": "Anonymous official in the viceroy's service",
+   "work": "Memoria on the state of the New Kingdom, 1772, quoted in V. Restrepo, Estudio sobre las minas (1888)",
+   "year": 1772,
+   "context": "A government report explains why so much hung on a few thousand miners, most of them enslaved. Printed as anonymous. The outgoing viceroy's own report of September 1772, in the 1869 volume, says he had ordered such a report from the fiscal Francisco Antonio Moreno y Escandón.",
+   "translation": "The survival of the viceroyalty depends on the gold mines and their growth, because no produce is traded.",
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la subsistencia del Virreinato depende de las minas de oro y su fomento, porque no se comercian frutos algunos, ni tiene por dónde adquirir por trato y compensación los géneros que de fuera necesita, y así el oro que producen sus minas es el único que sostiene las rentas reales, el comercio y los ministros. De un corto número de hombres, dedicados por particular providencia á este labo- rioso é importante ejercicio, está pendiente todo el Reino : si éstos cesasen y abandonasen su ocupación, vendría á tierra la máquina del Virreinato",
+   "recalled_part": "Historians usually credit this text to Moreno y Escandón."
+  },
+  {
+   "text": "Viva el Rey; pero no queremos pagar la Armada de Barlovento",
+   "author": "Crowd led by Ignacio and Pablo Ardila, as a witness reported it",
+   "work": "Testimony printed in Los Comuneros (Bogotá, 1905)",
+   "year": 1781,
+   "context": "The cry in the square at Socorro on 16 March 1781, before the crowd tore down the tax notice. The scan garbles the last word.",
+   "translation": "Long live the King, but we will not pay the Armada de Barlovento tax.",
+   "source_ids": [
+    "comuneros"
+   ],
+   "verification": "read_in_source",
+   "evidence": "salieron de la Plazuela á la Plaza, el día 16 de Marzo del año de 81, Ignacio Ardila, alias el Zarco, y Pablo Ardila, alias el Cojo, con un tambor, acompañados de otros diez ó doce hombres y algunas muje- res de baja extracción, y llegando derechos al paraje donde estaba colocada la tabla y tarifa para el cobro de dicho de- recho de Armada de Barlovento, gritaron descompuestamen- te: * Viva el Rey; pero no queremos pagar la Armada de BarloventOy^ y seguidamente arrancaron la citada tabla y una de las mujeres la hizo pedazos"
+  },
+  {
+   "text": "Pues por lo que tienes de Indio, por parte de tu madre, y a mi me toca, te dará 200. açotes, como està sentenciado, y por lo demas, de parte de tu padre por lo Español, te remitiré a la justicia Española",
+   "author": "The Muisca cacique of Turmequé, as told by Antonio Vázquez de Espinosa",
+   "work": "Compendio y descripción de las Indias",
+   "year": 1628,
+   "context": "To a mestizo thief who claimed that a Native lord could not judge a Spaniard's son. Scanning errors in the evidence are corrected in the text.",
+   "translation": "For the part of you that is Indian, through your mother, and which belongs to me, I will have you given 200 lashes, as sentenced; and for the rest, the Spanish part from your father, I will send you to Spanish justice.",
+   "source_ids": [
+    "vazquez"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Pues por lo WHOLE VOL. VÁZQUEZ DE ESPINOSA 303 que tienes de Indio, por parte de tu madre, y a mi me toca, te dará 200. agotes, como està sentenciado, y por lo demas, de parte de tu padre por lo Espaiol, te remitiré a la justicia Espatiola"
+  },
+  {
+   "text": "el oro es piedra imán de gente de toda broza, y más de la de este pelaje, polilla de ajenas bolsas",
+   "author": "Fray Pedro Simón",
+   "work": "Noticias historiales, quoted in V. Restrepo, Estudio sobre las minas (1888)",
+   "year": 1625,
+   "context": "On the hangers-on of Pedro Martín Dávila, a mestizo who grew rich and open-handed in the Zaragoza diggings. Year approximate.",
+   "translation": "Gold is a lodestone for riff-raff of every kind, and most of all for people of this sort, moths in other men's purses.",
+   "source_ids": [
+    "restrepo_minas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el oro es piedra imán de gente de toda broza, y más de la de este pelaje, polilla de ajenas bolsas"
+  },
+  {
+   "text": "asolada su casa, y sembrada de sal, para que de esta manera se dé al olvido su infame nombre",
+   "author": "The Audiencia of Santa Fe",
+   "work": "Sentence on José Antonio Galán, printed in Los Comuneros (Bogotá, 1905)",
+   "year": 1782,
+   "context": "From the sentence of 30 January 1782. Scanning errors in the evidence are corrected in the text.",
+   "translation": "his house razed and sown with salt, so that in this way his infamous name may be given over to oblivion",
+   "source_ids": [
+    "comuneros"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ocu- pados todos sus bienes y aplicados al Real Fisco: asoladm bu caaa, y sembrada de sal, para que de esta manera se dé al olvido au infame nombre"
+  },
+  {
+   "text": "el natural deseo de la libertad, de sacudir el yugo de la esclavitud, es presumible les obligue á formar la sedición",
+   "author": "Anonymous official in the viceroy's service",
+   "work": "Memoria on the state of the New Kingdom, in Relaciones de los vireyes (New York, 1869)",
+   "year": 1772,
+   "context": "On the enslaved miners of the Chocó. The writer expected Native people to join them. Printed as anonymous. The outgoing viceroy's own report of September 1772, in the 1869 volume, says he had ordered such a report from the fiscal Francisco Antonio Moreno y Escandón.",
+   "translation": "the natural desire for liberty, to shake off the yoke of slavery, may be presumed to drive them to rebellion",
+   "source_ids": [
+    "relaciones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "el natural deseo de la libertad, de sacudir el yugo de la esclavitud, es presumible les obligue á formar la sedición, que yerosimilmente auxiliarán los Indios re- ducidos, por lo miserable de su condición",
+   "recalled_part": "Historians usually credit this text to Moreno y Escandón."
+  }
+ ],
+ "sources": [
+  {
+   "id": "silvestre",
+   "citation": "Francisco Silvestre, Descripción del Reyno de Santa Fé de Bogotá (written 1789; parish lists mostly of 1778-79). Silvestre was secretary of the viceroyalty and governor of Antioquia.",
+   "type": "primary",
+   "ref": "ia:descripcion-del-reyno-de-santa-fe-de-bogota",
+   "url": "https://archive.org/details/descripcion-del-reyno-de-santa-fe-de-bogota"
+  },
+  {
+   "id": "relaciones",
+   "citation": "José Antonio García y García, ed., Relaciones de los vireyes del Nuevo Reino de Granada (New York, 1869): reports of 1772, 1776, 1789, 1796 and 1803",
+   "type": "primary",
+   "ref": "ia:relacionesdelos00grangoog",
+   "url": "https://archive.org/details/relacionesdelos00grangoog"
+  },
+  {
+   "id": "velasco",
+   "citation": "Juan López de Velasco, Geografía y descripción universal de las Indias (compiled c. 1571-74; Madrid, 1894)",
+   "type": "primary",
+   "ref": "ia:sixteenthcent00lboprich",
+   "url": "https://archive.org/details/sixteenthcent00lboprich"
+  },
+  {
+   "id": "aguado",
+   "citation": "Fray Pedro de Aguado, Recopilación historial (written in the 1570s; Bogotá, 1906)",
+   "type": "primary",
+   "ref": "ia:recopilacinhisto00agua",
+   "url": "https://archive.org/details/recopilacinhisto00agua"
+  },
+  {
+   "id": "vazquez",
+   "citation": "Antonio Vázquez de Espinosa, Compendio y descripción de las Indias Occidentales (c. 1628; Smithsonian Miscellaneous Collections 108, Washington, 1948)",
+   "type": "primary",
+   "ref": "ia:smithsonianmisce1081948smit_202607",
+   "url": "https://archive.org/details/smithsonianmisce1081948smit_202607"
+  },
+  {
+   "id": "comuneros",
+   "citation": "Los Comuneros, Biblioteca de Historia Nacional IV (Bogotá, 1905): documents and narratives of the 1781 rising",
+   "type": "primary",
+   "ref": "ia:loscomuneros01orjugoog",
+   "url": "https://archive.org/details/loscomuneros01orjugoog"
+  },
+  {
+   "id": "semanario",
+   "citation": "Francisco José de Caldas, ed., Semanario del Nuevo Reyno de Granada (Santa Fe, 1808)",
+   "type": "primary",
+   "ref": "ia:semanariodelnuev01unse",
+   "url": "https://archive.org/details/semanariodelnuev01unse"
+  },
+  {
+   "id": "restrepo_minas",
+   "citation": "Vicente Restrepo, Estudio sobre las minas de oro y plata de Colombia, 2nd ed. (Bogotá, 1888), with long extracts from Fray Pedro Simón and official papers",
+   "type": "secondary",
+   "ref": "ia:estudiosobrelasm00restuoft",
+   "url": "https://archive.org/details/estudiosobrelasm00restuoft"
+  },
+  {
+   "id": "restrepo_historia",
+   "citation": "José Manuel Restrepo, Historia de la revolución de la República de Colombia, vol. 1 (Besançon, 1858). The author was a minister in the first republican governments.",
+   "type": "secondary",
+   "ref": "ia:historiadelarevo01rest",
+   "url": "https://archive.org/details/historiadelarevo01rest"
+  },
+  {
+   "id": "haring",
+   "citation": "C. H. Haring, American Gold and Silver Production in the First Half of the Sixteenth Century, Quarterly Journal of Economics (1915), from the treasury accounts in Seville",
+   "type": "secondary",
+   "ref": "ia:jstor-1885462",
+   "url": "https://archive.org/details/jstor-1885462"
+  },
+  {
+   "id": "colmenares_tunja",
+   "citation": "Germán Colmenares, article on the Native population of the province of Tunja, Revista de la Universidad Nacional (table seen only through a search result; confirm title, page and link before citing)",
+   "type": "secondary",
+   "url": "https://revistas.unal.edu.co/index.php/revistaun/article/download/11753/12443/29629"
+  },
+  {
+   "id": "suelo_virgen",
+   "citation": "La peste que dejó despobladas las casas y yermas las ciudades en el Nuevo Reino de Granada, 1633, HiSTOReLo (2023) (abstract seen through a search result)",
+   "type": "secondary",
+   "url": "https://revistas.unal.edu.co/index.php/historelo/article/view/102425"
+  }
+ ],
+ "disputes": [
+  "The 1770 count. Both scans of the 1789 viceroy's report print 97,209 people for the Santa Fe district. The same page says that the 1778 count of 746,641 was 240,432 higher, which means 506,209. We use the second figure.",
+  "The 1778 total. Viceroy Caballero y Góngora gives 746,641 for the Santa Fe district and 1,279,440 for the viceroyalty. J. M. Restrepo gives 747,440 and 1,249,081. Silvestre gives 825,550 (or 826,550, which is what his classes add up to) and 1,412,010. They used different lists and drew the Popayán border in different places.",
+  "A likely slip of 100,000 in Silvestre. He counts 184,689 white men but only 92,379 white women. His separate province lists add up to roughly 740,000 people in all and about 185,000 whites. Reading 84,689 white men gives 726,550 people, close to the viceroy's 746,641. This is our own check, not a published correction.",
+  "Enslaved people in the gold provinces about 1778. The viceroy's report gives 4,896 for Antioquia and 3,054 for the Chocó. Silvestre gives 8,931 and 5,916 for the whole provinces. For Antioquia the viceroy's number is exactly Silvestre's count of enslaved men (4,896 men, 4,035 women), and for the Chocó it is close to his 3,145 men. The viceroy's series for 1770, 1778 and 1788 therefore should not be read as total population. The report itself also says that a third should be taken off for children and house servants, which does not fit a count of men only.",
+  "How much gold there was. For 1538-1560 Haring, working from treasury accounts, allows 6 million pesos. Vicente Restrepo's figures give 12.6 million and Soetbeer's 19 million. Restrepo's century totals (53, 173 and 205 million pesos) are reasoned guesses. Modern work by Colmenares, West and Melo was not reached.",
+  "The 17th century. Restrepo's total implies that output doubled. The usual modern view, from Colmenares, is of two gold cycles with a slump between them. A search result shows that this view is itself now challenged for Antioquia.",
+  "What happened to Native people. Silvestre said in 1789 that forced labour had killed nobody and that Native people had simply become mestizos. The tribute counts for Tunja fall by 86 per cent between 1551 and 1635, long before he wrote. Both death and leaving the rolls played a part; the shares are not settled.",
+  "Exports in 1784-88. Vicente Restrepo says that cinchona bark exports rose from about 30,700 to 247,000 pesos. The viceroy's own report gives those figures for all produce except gold and silver. We follow the report.",
+  "The Comunero army. Later histories say 18,000 to 20,000 people at Zipaquirá; the Audiencia said 15,000. The name of Manuela Beltrán for the woman who tore up the notice is not in the testimony we read."
+ ],
+ "gaps": [
+  "No sound number for the Muisca before 1537. Published guesses run from a few hundred thousand to three million. J. Michael Francis, 'Población, enfermedad y cambio demográfico, 1537-1636' (Fronteras de la Historia, 2002), is the study to read.",
+  "The Tunja tribute series was seen only in a search result, and nothing was found between 1635 and 1778. Colmenares, La provincia de Tunja, and the inspection records in the Archivo General de la Nación in Bogotá would fill it.",
+  "No yearly series of taxed gold for the 17th and early 18th centuries. Colmenares, Historia económica y social de Colombia, and the treasury accounts published by TePaske would supply it.",
+  "How many enslaved Africans reached the interior. SlaveVoyages has one region, 'Spanish Circum-Caribbean', and no line for New Granada, so those landings belong with Panama and Cartagena. Sales records in Popayán, Antioquia and Cartagena are the way in. Sharp's Slavery on the Spanish Frontier has Chocó counts that we could not open.",
+  "The exact wording of the 1781 Zipaquirá terms on Native land, salt and free Black people. We read only J. M. Restrepo's summary. Cárdenas Acosta's edition or Phelan's The People and the King would settle it.",
+  "Voices of enslaved and Native people in their own words. Nearly everything here is Spanish officials and friars. Lawsuits and freedom petitions in the Bogotá and Popayán archives would change the picture.",
+  "Popayán, which had the largest gangs of enslaved miners, was under the Audiencia of Quito. It is outside most of the 1778 figures here but inside the coinage and the 1810 estimate."
+ ]
+}

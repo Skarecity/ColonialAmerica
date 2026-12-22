@@ -1,0 +1,266 @@
+[
+ {
+  "dossier": "all",
+  "item": "(numbering)",
+  "problem": "Item numbers count from 0 and follow the dossiers as received. Only andean_peoples lost items (flows[2] and flows[5]), so its later flows move down.",
+  "action": "None."
+ },
+ {
+  "dossier": "new_granada",
+  "item": "observations[32]",
+  "problem": "Population of enslaved people in Antioquia, 1778, was charted as 4,896. Silvestre gives 8,931 (4,896 men and 4,035 women), so the viceroy's figure equals the men alone.",
+  "action": "Replaced with 8,931 from Silvestre, with new evidence copied from the scan. The 4,896 is kept in the note."
+ },
+ {
+  "dossier": "new_granada",
+  "item": "observations[31], [33], [34]",
+  "problem": "Counts of \"negros\" from a passage on gold mines (Antioquia 1,462 in 1770 and 4,296 in 1788; Chocó 4,297 in 1770) were labelled as total enslaved population. The same page says a third should be taken off for children and house servants.",
+  "action": "Metric relabelled as people counted for the gold mines; notes rewritten. They must not be joined to the 8,931 or 5,916."
+ },
+ {
+  "dossier": "new_granada",
+  "item": "disputes[3], observations[35]",
+  "problem": "The explanation \"mine workers versus everyone\" was a guess. The match with Silvestre's count of men was missed.",
+  "action": "Dispute rewritten with both readings and the conflict between them. Men and women split added to the Chocó note."
+ },
+ {
+  "dossier": "new_granada",
+  "item": "events[0]",
+  "problem": "Santa Marta was called the first lasting Spanish town in the later New Granada. The viceroyalty took in Panama, which is older. Haring limits the claim to the present republic.",
+  "action": "Changed to \"in what is now Colombia\"."
+ },
+ {
+  "dossier": "new_granada",
+  "item": "primary_quotes[0], [5]",
+  "problem": "Author given only as anonymous. The outgoing viceroy's report of 14 September 1772, in the same 1869 volume, says he had ordered such a report from the fiscal Francisco Antonio Moreno y Escandón.",
+  "action": "Added to the context; the attribution itself is in recalled_part. The author field still says anonymous, as printed."
+ },
+ {
+  "dossier": "new_granada",
+  "item": "gaps[3]",
+  "problem": "Wrong name for the SlaveVoyages region.",
+  "action": "Corrected to \"Spanish Circum-Caribbean\"."
+ },
+ {
+  "dossier": "new_granada",
+  "item": "observations[0]-[4]",
+  "problem": "Tunja tributaries. A second search returned the same figures (61,500; 59,111; 8,610) but again from a damaged scan of a table. The search also shows 42,679 for 1572, which does not fit López de Velasco's 52,000-53,000 for about 1570. From memory, the 1562 inspection itself counted about 52,500, which could be Velasco's source.",
+  "action": "Left as search_snippet. Needs a look at Colmenares before charting as a precise line. The overall fall is not in doubt."
+ },
+ {
+  "dossier": "new_granada",
+  "item": "observations[45]",
+  "problem": "Checked whether 1,207,000 pesos is really the 1753-1770 average, since the quoted sentence says 1750-1760.",
+  "action": "No change. Restrepo's table on a later page gives 1,207,080 a year for 1753-1770."
+ },
+ {
+  "dossier": "new_granada",
+  "item": "observations on 1770/1778 totals, Silvestre district tables, gold totals, Cartagena trade, Velasco, Simón and 1772 quotations",
+  "problem": "Re-read in source.",
+  "action": "No change. The printed 97,209 and Silvestre's likely slip of 100,000 white men are fairly explained in disputes."
+ },
+ {
+  "dossier": "quito",
+  "item": "observations[13]",
+  "problem": "10,500 draft workers for firewood and fodder about 1583 is about ten times the figure for the same service about 1592. It may be a misprint for 1,500.",
+  "action": "Value kept as printed, marked do not chart, new dispute added."
+ },
+ {
+  "dossier": "quito",
+  "item": "observations[40]",
+  "problem": "44,448 \"vecinos\" in Latacunga beside 26,442 Native people. Both printed copies agree, but it is too large for one district.",
+  "action": "Marked do not chart; added to the new dispute."
+ },
+ {
+  "dossier": "quito",
+  "item": "flows[2], [3]",
+  "problem": "Guayaquil cacao appears twice, once in fanegas (1799-1803) and once inside a peso total (1791-1800).",
+  "action": "Notes added: do not add the two."
+ },
+ {
+  "dossier": "quito",
+  "item": "relations[3]",
+  "problem": "\"Cotton blanket\", but the source says only \"una manta\".",
+  "action": "\"Cotton\" moved to recalled_part."
+ },
+ {
+  "dossier": "quito",
+  "item": "summary",
+  "problem": "\"Only a few decades\" of Inka rule is too short for the Cañari and Puruhá.",
+  "action": "Changed to \"two or three generations at most\"."
+ },
+ {
+  "dossier": "quito",
+  "item": "observations and quotations on the Cañari, Loja, Puná, Baba, Guayaquil trade, city classes of 1784, 2 August 1810",
+  "problem": "Re-read in source or re-added.",
+  "action": "No change."
+ },
+ {
+  "dossier": "peru",
+  "item": "flows[11]",
+  "problem": "1,300 enslaved people a year were shown as coming straight from Africa. They came by Cartagena and Panama, so they are already in the SlaveVoyages landings for the Spanish Circum-Caribbean. The panama_cartagena dossier also carries this trade.",
+  "action": "from_place changed to panama_cartagena; do-not-add notes placed."
+ },
+ {
+  "dossier": "peru",
+  "item": "mother_country[5]",
+  "problem": "The viceroy's 62.9 million pesos of exports in 1785-94 does not match his own table, which adds to 59,394,583.",
+  "action": "Text now credits the total to the viceroy; note and dispute added. The flows already use the table."
+ },
+ {
+  "dossier": "peru",
+  "item": "primary_quotes[5]",
+  "problem": "The quotation printed the old long s as f (\"moft\", \"ftupid\").",
+  "action": "Text modernised to \"most of them have a Quaking, and die stupid\"; evidence left as scanned."
+ },
+ {
+  "dossier": "peru",
+  "item": "observations[1], [2], [7], [9]",
+  "problem": "The same figures stand in the andean_peoples dossier. The Cuzco diocese included Puno, which the 1790s census leaves out.",
+  "action": "Count-once notes added; warning that growth from 370,216 to 608,894 is rough."
+ },
+ {
+  "dossier": "peru",
+  "item": "census of the 1790s, 1754 table, Huancavelica series, mint, exports, Lima figures, Toledo ordinance, Esquilache and Mancio Sierra quotations",
+  "problem": "Re-read in source; sums recomputed.",
+  "action": "No change. The 1646-66 mercury run equals the contract quota, as the dossier says."
+ },
+ {
+  "dossier": "charcas",
+  "item": "disputes[7]",
+  "problem": "The 109 days of siege was said to fit the first siege only \"probably\".",
+  "action": "Del Valle de Siles says so outright (14 March to 30 June 1781). Rewritten. Events[12] gives 21 March for the closing of the ring; both dates come from her book and neither was changed."
+ },
+ {
+  "dossier": "charcas",
+  "item": "flows[5], economy[7]",
+  "problem": "About 450 Africans a year from Brazil, while SlaveVoyages has no landings in the Rio de la Plata for 1601-25. The 450 rests on a garbled number, confirmed by the editor's corrected total of 112,500 pesos at 250 each.",
+  "action": "No change to the figure. Note added that the routes differ and the two do not conflict."
+ },
+ {
+  "dossier": "charcas",
+  "item": "observations[32], [33]",
+  "problem": "4,115 and 1,633 are read as men at work at one time. The 1736 memoir calls the second \"la mita total\".",
+  "action": "Note added to [33] saying the reading is ours. The reading is sound beside 4,453 and 4,433."
+ },
+ {
+  "dossier": "charcas",
+  "item": "flows[0]",
+  "problem": "Same mita series as flows in andean_peoples.",
+  "action": "Do-not-add note."
+ },
+ {
+  "dossier": "charcas",
+  "item": "observations[0]-[23]",
+  "problem": "All 24 decade means of silver recomputed by hand from Humboldt's yearly duties and the legal rates.",
+  "action": "No change; every value matches. They are taxed silver only."
+ },
+ {
+  "dossier": "charcas",
+  "item": "flows[1]",
+  "problem": "900,000 pesos of royal duty in 1603 against Humboldt's 1,478,697 for the same year.",
+  "action": "No change. The gap disappears if the first is in pesos ensayados (about 1.65 pesos of 8 reales each), which supports the dossier's unit."
+ },
+ {
+  "dossier": "charcas",
+  "item": "Arzans figures, mita quotas, Toledo count, Capoche, Pacajes and Tupac Catari quotations, La Paz deaths",
+  "problem": "Re-read in source.",
+  "action": "No change. The dossier already files the 160,000 of 1611 as doubtful."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "events[14]",
+  "problem": "Said the two sieges of La Paz lasted 109 days in all. That is the first siege alone.",
+  "action": "Text corrected, new evidence from Del Valle de Siles, second siege and total length in recalled_part."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "flows[2] and flows[5]",
+  "problem": "Coca (90,000-100,000 baskets) and mercury (5,750 quintals) to Potosi are the same facts as charcas flows[3] and [2].",
+  "action": "Deleted here, kept in charcas."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "flows[0], [1], [4]",
+  "problem": "Mita flows repeat the charcas series; 143,003 pesos of tribute is part of the 1,384,228 total.",
+  "action": "Do-not-add notes."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "relations[3]",
+  "problem": "The Potosi mita was classed as tribute.",
+  "action": "Nature changed to forced_labour, as in charcas."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "observations[45], [44]",
+  "problem": "Census total 1,076,422 conflicted with Peru's 1,076,122.",
+  "action": "Set to 1,076,122, the sum of the rows, with formula and the printed figure in the note."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "observations[54]",
+  "problem": "Deaths at La Paz were our multiplication of an encyclopedia extract.",
+  "action": "Same range now rests on two contemporaries quoted by Del Valle de Siles. The label is read_in_source because the source is new and was read; the old snippet source was removed."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "observations[28], [29]",
+  "problem": "4,115 was dated 1633 here and 1635 in charcas; the basis of 1,633 was not explained.",
+  "action": "Dated 1635 as in the source; both notes say they compare with 4,453, not 13,340. Modern work, from memory, dates the allotment 1633."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "relations[12]",
+  "problem": "Claims that Aymara lords ranked the Uru lower were not in the evidence.",
+  "action": "Text cut to what the rolls show (13,949 Uru, 37,782 Aymara); the rest is in recalled_part."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "relations[13]",
+  "problem": "Pumacahua is not in the article cited, and \"much of the native nobility\" went beyond it.",
+  "action": "Text narrowed to the Chuquiguanca family; Pumacahua moved to recalled_part."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "economy[3], [6]; life[8], [12], [13]; relations[2], [5]; mother_country[0], [1], [4], [5]",
+  "problem": "Sentences went beyond the quoted passage (Inca control of coca, layout of the new towns, jailed lords, marriage into a new ayllu, tariffs and taxes on forced sales, intendants).",
+  "action": "Moved to recalled_part."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "economy[1]",
+  "problem": "Left out that Charcas sent 17 per cent.",
+  "action": "Added."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "life[3]",
+  "problem": "Ore was carried \"on their backs\"; Acosta says shoulders.",
+  "action": "Corrected."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "relations[8], mother_country[2]",
+  "problem": "Claims rested on other memoirs than the one cited.",
+  "action": "Source ids added."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "observations[14], [15], [37]-[43], [47]",
+  "problem": "Sums and percentages had no formula.",
+  "action": "derived and formula added; all recomputed and correct."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "observations shared with peru and charcas",
+  "problem": "Cook series, 1754 table, 1790s census, Toledo count and mita series appear in two dossiers.",
+  "action": "Count-once notes added."
+ },
+ {
+  "dossier": "andean_peoples",
+  "item": "life[4], [11], [14]; economy[7], [8]; relations[0], [4], [14]; all six quotations",
+  "problem": "Suspected of going beyond the evidence, or important.",
+  "action": "No change; wider passages support them."
+ }
+]
