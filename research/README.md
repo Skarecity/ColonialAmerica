@@ -16,3 +16,6 @@ result or abstract) or `recalled` (general knowledge, unchecked). `evidence` is 
 non-commercial Creative Commons terms (CC BY-NC 3.0 as reported on its site). Colonial statistics: U.S. Census Bureau,
 *Historical Statistics of the United States, Colonial Times to 1970*, chapter Z. Each dossier lists its own sources. Some
 short evidence passages come from modern editions; confirm terms before republishing them.
+
+**Known correction.** The voices review says no field worker in the sugar colonies speaks in their own words. One document
+does: the terms set in 1789 by the enslaved people of Engenho Santana, Bahia (`voices_black_french_iberian`).
