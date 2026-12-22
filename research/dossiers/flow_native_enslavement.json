@@ -317,7 +317,7 @@
    "value": 9.9,
    "unit": "people per owner",
    "scope": "São Paulo and Parnaíba, probate inventories, 1720-1729",
-   "note": "435 Native people listed by 40 owners. Surviving inventories only.",
+   "note": "435 Native people listed by 44 owners. The scan prints 40, but 435 / 9.9 and the table's own total both need 44. Surviving inventories only.",
    "series": "sao_paulo_mean_holding",
    "source_ids": [
     "monteiro"
@@ -432,7 +432,7 @@
    "value": 400,
    "unit": "people per year",
    "scope": "Belém and São Luís, yearly, 1662-67",
-   "note": "'Not more than 400 a year'. Often only half of those captured reached Pará alive.",
+   "note": "'Not more than 400 a year'. Even when an expedition went well, only half reached Pará.",
    "series": "amazon_official_captives",
    "normalized": {
     "value": 400,
@@ -678,19 +678,18 @@
    "verification": "search_snippet"
   },
   {
-   "metric": "price of an enslaved man",
+   "metric": "value put on an enslaved, unskilled man in an owner's will",
    "group": "indigenous",
    "year": 1569,
    "value": 1,
    "unit": "escudo",
-   "scope": "Bahia, estate of Governor Mem de Sá",
-   "note": "Enslaved African people on the same list were valued at 13 to 40 escudos.",
-   "series": "price_of_a_native_captive",
+   "scope": "Bahia, will of Governor Mem de Sá",
+   "note": "A valuation, not a sale. About 1 escudo for a man without a trade; 10 for a fisherman, 20 for a caulker, 30 for a box-maker. Enslaved African people on the same list were valued at 13 to 40 escudos.",
    "source_ids": [
     "hemming"
    ],
    "verification": "read_in_source",
-   "evidence": "African slaves were valued at from 13 to 40 escudos each, whereas Indian men fetched only about 1 escudo"
+   "evidence": "The African slaves were valued at from 13 to 40 escudos each, whereas Indian men fetched only about 1 escudo, unless they were skilled — 10 escudos for a fisherman, 20 for a caulker, 30 for a box-maker"
   },
   {
    "metric": "resale price of a Native captive",
@@ -781,13 +780,32 @@
    "value": 733,
    "unit": "livres",
    "scope": "Illinois country",
-   "note": "One sale.",
+   "note": "One sale. Surrey thinks it was perhaps the highest price paid for a Native person in the French period, so it is not typical.",
    "series": "price_of_a_native_captive",
    "source_ids": [
     "surrey"
    ],
    "verification": "read_in_source",
    "evidence": "In 1755 an Indian slave in the Illinois country sold for 733 livres"
+  },
+  {
+   "metric": "people taken by the Miskito, Spanish claim",
+   "group": "indigenous",
+   "year": 1720,
+   "value": 2000,
+   "unit": "people, 1700-1720",
+   "scope": "Costa Rica",
+   "note": "A government claim, written in words. It counts people taken, not people landed. Many were sold in Jamaica; some stayed on the Mosquito Coast.",
+   "normalized": {
+    "value": 100,
+    "unit": "people per year",
+    "formula": "2,000 / 20"
+   },
+   "source_ids": [
+    "floyd"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Spanish Crown claimed that two thousand were taken from Costa Rica alone during the first twenty years of the eighteenth century."
   }
  ],
  "economy": [
@@ -1017,12 +1035,13 @@
   {
    "aspect": "law",
    "period": "1675-1683",
-   "text": "Some New England captives who found no buyer were left in the slave market of Algiers. Eliot helped them get home in 1683.",
+   "text": "Some New England captives found no buyer abroad and were left at Tangier in North Africa. In 1683 they and children born there asked John Eliot for help to get home. He wrote to Robert Boyle for it.",
    "source_ids": [
-    "lauber"
+    "moore"
    ],
    "verification": "read_in_source",
-   "evidence": "a number of them were left in the slave market of Algiers from which, by the efforts of John Eliot, they were enabled to return to America in 1683."
+   "evidence": "Finally, fhe left them at Tangier ; there they be, fo many as live, or are born there. An Englifhman, a mafon, came thence to Bofton, he told me they defired I would ufe fome means for their return home. I know not what to do in it",
+   "recalled_part": "Lauber's book says Algiers, and that they got home. The letter says neither, and no return is recorded in it."
   },
   {
    "aspect": "towns",
@@ -1061,13 +1080,13 @@
    "from": 1692,
    "to": 1702,
    "nature": "enslavement",
-   "text": "The French said both nations lost hundreds of people to English slave buyers in eight or ten years: 500 Chickasaw and 800 Choctaw.",
-   "recalled_part": "Dates approximate. Another version of the same speech gives different numbers; see disputes.",
+   "text": "The French leader Iberville told both nations in 1702 what eight or ten years of war for English traders had cost. The Chickasaw had taken over 500 Choctaw prisoners and killed more than 1,800, and had lost some 800 dead themselves.",
+   "recalled_part": "Dates approximate. His aim was to turn both nations against the English.",
    "source_ids": [
-    "lauber"
+    "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "the Chickasaw dur- ing their eight or ten years intercourse with the English lost five hundred prisoners, and the Choctaw, eight hundred, sold as slaves by the English."
+   "evidence": "the Chickasaw, he declared, had made over five hundred prisoners and killed more than eighteen hundred Choctaw; and the Chickasaw themselves had lost some eight hundred dead in their raids"
   },
   {
    "parties": [
@@ -1095,12 +1114,12 @@
    "from": 1637,
    "to": 1637,
    "nature": "enslavement",
-   "text": "After the Swamp Fight the victors shared out the Pequot captives: 30 to the Narragansett, 48 to Massachusetts, the rest to Connecticut.",
+   "text": "After the Swamp Fight the English put some 20 or 30 captured men to death. They divided about 80 women and children: some to soldiers, 30 to the Narragansett, 48 to Massachusetts, the rest to Connecticut.",
    "source_ids": [
     "lauber"
    ],
    "verification": "read_in_source",
-   "evidence": "Thirty were given to the Narraganset who were allies of the English, forty-eight were sent to Massachusetts and the remainder were assigned to Connecticut."
+   "evidence": "The other men captives, some twenty or thirty in number, were put to death.3 The remaining captives, consisting of about eighty women and children, were divided. Some were given to the soldiers, whether gratis or for pay does not appear. Thirty were given to the Narraganset who were allies of the English, forty-eight were sent to Massachusetts and the remainder were assigned to Connecticut."
   },
   {
    "parties": [
@@ -1273,7 +1292,7 @@
    ],
    "from": 1770,
    "to": 1810,
-   "nature": "flight",
+   "nature": "forced_labour",
    "text": "By 1789 shipping Apache prisoners to Havana was accepted Spanish policy.",
    "recalled_part": "The purpose was to stop them escaping home. Some escaped anyway. Dates approximate.",
    "source_ids": [
@@ -1390,22 +1409,6 @@
    "evidence": "Nine or ten thousand slaves had been taken in this manner, had been branded and shipped to the islands, and the whole province had become a desert"
   },
   {
-   "commodity": "enslaved Native people of Nicaragua",
-   "from_place": "central_america",
-   "to_place": "peru",
-   "from": 1523,
-   "to": 1542,
-   "value": 500000,
-   "unit": "people, claimed",
-   "text": "Las Casas claimed more than 500,000 people. He also said only five or six ships worked the trade for six or seven years, which could not carry so many.",
-   "note": "A claim, not a count. Same trade as in the Central America dossier, where estimates start at 50,000. Do not add. Written in words.",
-   "source_ids": [
-    "brevisima"
-   ],
-   "verification": "read_in_source",
-   "evidence": "anduvieron seys, o siete años cinco, o seys navíos del tracto, llevando todas aquellas muchedumbres de yndios a vender por esclavos a Panamá, e al Perú, donde todos son muertos. [...] más de quinientas mil ánimas."
-  },
-  {
    "commodity": "enslaved Guaraní",
    "from_place": "paraguay",
    "to_place": "rio_sao_paulo_south",
@@ -1492,7 +1495,7 @@
    "value": 308,
    "unit": "people",
    "text": "Captives taxed on export in 1716. The main markets were the islands and New England.",
-   "note": "The split between the two markets is unknown; the whole figure is drawn to the islands. The South Carolina dossier has the wider trade, 24,000 to 51,000 people over 1670-1715.",
+   "note": "The duty record gives no destination. Drawing all 308 to the islands is our simplification. The South Carolina dossier has the wider trade, 24,000 to 51,000 people over 1670-1715.",
    "normalized": {
     "value": 308,
     "unit": "people",
@@ -1506,7 +1509,7 @@
   },
   {
    "commodity": "Pequot captives",
-   "from_place": "connecticut",
+   "from_place": "massachusetts",
    "to_place": "british_west_indies",
    "from": 1637,
    "to": 1637,
@@ -1538,27 +1541,6 @@
    ],
    "verification": "read_in_source",
    "evidence": "O'Callaghan, History of New Netherland, etc., ii, p. 420, gives the number transported as eleven. Schoonmaker, The History of Kings- ton, p. 16, states it as twenty."
-  },
-  {
-   "commodity": "captives taken by the Miskito",
-   "from_place": "central_america",
-   "to_place": "jamaica",
-   "from": 1700,
-   "to": 1720,
-   "value": 2000,
-   "unit": "people, twenty years",
-   "text": "Spain claimed 2,000 people were taken from Costa Rica alone.",
-   "note": "A government claim, written in words. It counts people taken, not people landed. Many were sold in Jamaica; some stayed on the Mosquito Coast.",
-   "normalized": {
-    "value": 100,
-    "unit": "people per year",
-    "formula": "2,000 / 20"
-   },
-   "source_ids": [
-    "floyd"
-   ],
-   "verification": "read_in_source",
-   "evidence": "the Spanish Crown claimed that two thousand were taken from Costa Rica alone during the first twenty years of the eighteenth century."
   },
   {
    "commodity": "Orinoco captives, one Carib fleet",
@@ -1990,7 +1972,7 @@
   "Venezuela. Las Casas said more than a million people were sold in 16 years. Reséndez gives 130,000 to 200,000 for the whole Caribbean rim up to 1550, so the claim cannot stand.",
   "The Guaraní. Many books say 300,000 were taken to São Paulo. Monteiro thinks a clerk at court miscopied a number and accepts 30,000 to 60,000. The Paraguay dossier shows 15,000 for the 1629 raids and also records claims of 300,000 and 600,000.",
   "The Amazon. Vieira wrote of two million people killed or destroyed in 40 years. Official parties brought in a few hundred captives a year. The modern estimate of about 200,000 for 1680 to 1750 includes illegal slaving. The Maranhão dossier's 10,000 is the number held at one time, about 1700.",
-  "Choctaw and Chickasaw losses. Lauber gives 500 Chickasaw and 800 Choctaw prisoners sold to the English. Crane's version of Iberville's 1702 speech, in the Southeast dossier, gives 500 Choctaw captured, 1,800 Choctaw killed and 800 Chickasaw killed. The numbers 500 and 800 appear in both, so Lauber or his source probably misread the speech. Prefer Crane.",
+  "Choctaw and Chickasaw losses. Lauber gives 500 Chickasaw and 800 Choctaw prisoners sold to the English. Crane's version of Iberville's 1702 speech gives 500 Choctaw captured, 1,800 Choctaw killed and 800 Chickasaw killed. The numbers 500 and 800 appear in both, so Lauber or his source probably misread the speech. This file uses Crane.",
   "Florida. Lauber counts about 1,400 people carried to Charles Town between 1702 and 1708. Florida's governor said 10,000 to 12,000 people had gone. Lauber's number matches the 100 slaves and 1,300 'free' captives James Moore reported in 1704 alone, so it is probably too low for all three raids. The governor's number may include people who fled or died.",
   "South Carolina in 1708. Lauber and Crane both give 1,400 enslaved Native people. Lauber counts 4,100 enslaved Africans and Crane 2,900. The lower figure leaves out 1,200 children, as the South Carolina dossier shows. With them included, about a quarter of all enslaved people were Native.",
   "Pequot captives in 1637. Lauber gives about 180 for the Swamp Fight. Fickes, in the Connecticut dossier, gives about 300 for the war. Lauber counts one battle only.",

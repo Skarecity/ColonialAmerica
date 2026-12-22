@@ -11,12 +11,22 @@
    "value": 11210,
    "unit": "persons",
    "scope": "Cherokee nation",
-   "note": "English trade census.",
+   "note": "English trade census. Mooney says thirty towns, but that is only the Middle group. The census as Crane prints it has 19 Upper, 30 Middle and 11 Lower towns, 60 in all. Its own total is wrongly given as 11,530; the parts add to 11,210.",
    "source_ids": [
     "mooney"
    ],
    "verification": "read_in_source",
-   "evidence": "In 1715, according to a trade census compiled by Governor Johnson of South Carolina, the tribe had thirty towns, with 4,000 warriors and a total population of 11,210."
+   "evidence": "In 1715, according to a trade census compiled by Governor Johnson of South Carolina, the tribe had thirty towns, with 4,000 warriors and a total population of 11,210.",
+   "more_evidence": [
+    {
+     "source_id": "crane",
+     "evidence": "a total for the Cherokees of 11,530 (it should be 11,210), as follows: Upper Settlement, 19 towns, 900 men, 980 women, 400 boys, 480 girls j Middle Settlement, 30 towns, 2500 men, 2000 women, 950 boys, 900 girls"
+    },
+    {
+     "source_id": "crane",
+     "evidence": "Settlement, 11 towns, 600 men, 620 women, 400 boys, 480 girls."
+    }
+   ]
   },
   {
    "metric": "fighting men",
@@ -25,7 +35,7 @@
    "value": 4000,
    "unit": "warriors",
    "scope": "Cherokee nation",
-   "note": "Same census; thirty towns.",
+   "note": "Same census: 900 + 2,500 + 600 men in 60 towns, not the thirty Mooney gives.",
    "source_ids": [
     "mooney"
    ],
@@ -750,7 +760,7 @@
    "rank": "support for the skin trade",
    "labour": "Native men hired as burdeners",
    "destination": "south_carolina",
-   "text": "Before packhorses took over, goods went up to 700 miles inland on the backs of Native carriers.",
+   "text": "Before packhorses took over, goods went more than 700 miles inland on the backs of Native carriers.",
    "recalled_part": "The dates and the change to packhorses are general knowledge.",
    "source_ids": [
     "rivers1856"
@@ -1114,14 +1124,20 @@
     "Britain"
    ],
    "from": 1765,
-   "to": 1772,
+   "to": 1765,
    "nature": "resistance",
-   "text": "The Mortar, a Creek leader, put off a British official in his towns until he had spoken with the young men.",
+   "text": "The Mortar, a Creek leader, put off a British commissary and armourer until he had spoken with the young men. In the same speech he promised never to leave the British interest.",
    "source_ids": [
     "mpa"
    ],
    "verification": "read_in_source",
-   "evidence": "It will not be prudent to send a Commissary or Armourer it (to) my Nation before I have spoke properly to the Young People"
+   "evidence": "It will not be prudent to send a Commissary or Armourer it (to) my Nation before I have spoke properly to the Young People",
+   "more_evidence": [
+    {
+     "source_id": "mpa",
+     "evidence": "I will never from this day, quit the White People or their Interest"
+    }
+   ]
   },
   {
    "parties": [
@@ -1243,7 +1259,8 @@
     "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "1715, to Christmas, 1716, . 4702 “ ” 1716 ” ” 1717 . 21713 ” ” 1717 ” ” 1718 . 17073 ” ” 1718 ” ” 1719 . 24355 ” ” 1719 ” ” 1720 . 35171 ” ” 1720 ” ” 1721 . 33939 ” ” 1721 ” ” 1722 . 59827 2 ” ” 1722 ” ” 1723 . 64315 ” ” 1723 ” ” 1724 . 61124"
+   "evidence": "1715, to Christmas, 1716, . 4702 “ ” 1716 ” ” 1717 . 21713 ” ” 1717 ” ” 1718 . 17073 ” ” 1718 ” ” 1719 . 24355 ” ” 1719 ” ” 1720 . 35171 ” ” 1720 ” ” 1721 . 33939 ” ” 1721 ” ” 1722 . 59827 2 ” ” 1722 ” ” 1723 . 64315 ” ” 1723 ” ” 1724 . 61124",
+   "note": "The same skins as observations[42] to [44]; use one or the other."
   },
   {
    "commodity": "deerskins",
@@ -1259,7 +1276,8 @@
     "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "In 1748 the province shipped off over seven hundred hogsheads, con¬ taining approximately 160,000 deerskins."
+   "evidence": "In 1748 the province shipped off over seven hundred hogsheads, con¬ taining approximately 160,000 deerskins.",
+   "note": "The same skins as observations[42] to [44]; use one or the other."
   },
   {
    "commodity": "cloth, guns and metal goods",
@@ -1643,7 +1661,7 @@
   "Creek numbers in the 1770s. The Georgia dossier has 4,000 gunmen and 12,000 people in 1773 (Governor Wright, three people to each gunman). Romans and Adair both say 3,500 men. Swanton multiplies by 3.5, which would give about 12,250. Alexander McGillivray claimed 5,000 to 6,000 gunmen about 1790; the 1792 town list has 3,605.",
   "Did the Creeks double? Adair was told they had doubled in thirty years. The town lists rise from 2,063 men (1738) to 3,605 (1760), but the 1750 list has 1,263 and is clearly incomplete, so part of the rise may be better counting.",
   "Cherokee smallpox of 1738-39. Adair says it killed almost half the nation. The Georgia dossier has Oglethorpe's 'over a thousand' dead of smallpox and rum. The town and warrior lists cannot settle it.",
-  "Cherokee men in 1708. The report printed by Rivers says 'at least 500 men' in 60 towns. The 1715 census has 4,000 warriors in 30 towns. 500 is probably a slip for 5,000, so it is not entered as an observation.",
+  "Cherokee men in 1708. The report printed by Rivers says 'at least 500 men' in 60 towns. The 1715 census has 4,000 men in 60 towns (Mooney and Royce say 30, which is only the Middle group). 500 is probably a slip for 5,000, so it is not entered as an observation.",
   "Cherokee numbers after 1761. Traders told Adair 2,300 warriors. Governor Wright of Georgia said 3,000 gunmen and 9,000 people in 1773 (Georgia dossier).",
   "Catawba decline. 240 men in 1755 (Mooney), about 300 a few years before the smallpox and 60 in 1761 (Governor Dobbs, North Carolina dossier), then little over 100 in Adair's book of 1775. The dip to 60 was right after the epidemic and probably missed people who had left the towns.",
   "Chickasaw about 1770. Romans says 250 gunmen, Adair 450, John Stuart 500 (1764) and Purcell 575 (1780). Romans looks too low.",

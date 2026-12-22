@@ -1,0 +1,200 @@
+[
+ {
+  "dossier": "all",
+  "item": "(numbering)",
+  "problem": "Item numbers count from 0 and follow the dossiers as received. Removed: flow_slave_trade flows[11]; flow_native_enslavement flows[1] and flows[9]. Later flows in the native dossier move down by one or two.",
+  "action": "None."
+ },
+ {
+  "dossier": "flow_slave_trade",
+  "item": "observations[45]-[53], tables.jamaica_customs, disputes[0], disputes[1], gaps[6]",
+  "problem": "Gave 137,114 as the printed total of people sent out of Jamaica in 1702-75, and implied our own list was 100 short. The 1789 Report itself prints 137,014, which is exactly what our list adds up to; 137,114 is a slip in later copies such as Pitman's.",
+  "action": "Corrected everywhere in this file to 137,014, with the slip explained. No yearly value changed."
+ },
+ {
+  "dossier": "flow_slave_trade",
+  "item": "flows[3]",
+  "problem": "Said Spanish records name only 7,000 people, into Cuba. The authors' notes also give nearly 5,000 into Venezuela. They reach 19,000 by doubling the 7,000 and adding the 5,000.",
+  "action": "Text corrected. Value unchanged."
+ },
+ {
+  "dossier": "flow_slave_trade",
+  "item": "relations[0], summary",
+  "problem": "\"Few Spanish ships traded in Africa before 1789\" is out of date. SlaveVoyages puts about 247,800 people on ships under the Spanish flag in 1501-1650.",
+  "action": "Limited to about 1650-1789 in both places."
+ },
+ {
+  "dossier": "flow_slave_trade",
+  "item": "economy[5]",
+  "problem": "The text names cowries, but the quoted evidence stopped before them (\"bugles\" are glass beads).",
+  "action": "Evidence extended by one line of the same passage (\"cawris\")."
+ },
+ {
+  "dossier": "flow_slave_trade",
+  "item": "flows[11]",
+  "problem": "10,700 people sold in Havana in 1762-63 was drawn as a flow from the British islands. The source says only \"fresh from Africa\", so the starting port was a guess. It also repeats the Cuba dossier and may overlap the 178,900.",
+  "action": "Deleted as a flow. The figure stays in events[7] and disputes[7]."
+ },
+ {
+  "dossier": "flow_slave_trade",
+  "item": "observations[31]-[44], tables.onward_by_port, tables.onward_routes",
+  "problem": "Called the documented-voyage figures \"a floor, not an estimate\". The columns are marked IMP (imputed): the database fills in an average where a record has no head count.",
+  "action": "Notes changed to say so. Values unchanged."
+ },
+ {
+  "dossier": "flow_slave_trade",
+  "item": "observations[56]-[61]",
+  "problem": "Labelled as the average price of a landed captive. The SlaveVoyages codebook defines the series as prices standardised on \"prime slaves sold in Jamaica\". It runs above what ordinary buyers paid: £20 for 1676-1700, against the Royal African Company's own average of £13 in the 1680s.",
+  "action": "Metric and note rewritten, codebook added as a source. Values unchanged. Do not join to observations[62]."
+ },
+ {
+  "dossier": "flow_slave_trade",
+  "item": "observations[65]",
+  "problem": "Edwards's 746 deaths leave out 54 people lost in a \"mutiny on the coast\", which the note did not say.",
+  "action": "Added to the note."
+ },
+ {
+  "dossier": "flow_slave_trade",
+  "item": "observations[30]",
+  "problem": "\"U.S.A.\" was used for ships from 1626 on without explanation.",
+  "action": "Explained in the note."
+ },
+ {
+  "dossier": "flow_slave_trade",
+  "item": "observations[75]",
+  "problem": "64,000 people for the South Sea Company was charted as one value from a search result. Another search result gives \"over 34,000\".",
+  "action": "Now a range, 34,000-64,000, still labelled search_snippet."
+ },
+ {
+  "dossier": "flow_slave_trade",
+  "item": "mother_country[1]",
+  "problem": "Did not say that the Royal African Company's nine years were 1680-88, so the two figures looked like the same years.",
+  "action": "Dates added."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "observations[18]",
+  "problem": "Note said 40 owners. 435 people at 9.9 each, and the table's printed total of 1,174 owners, both require 44; the scan misreads the digit.",
+  "action": "Note corrected. The value 9.9 was right."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "life[10]",
+  "problem": "Said captives left in Algiers were helped home by Eliot in 1683. That is Lauber's error. Eliot's own letter of 27 November 1683 says Tangier and only asks for help; it records no return.",
+  "action": "Rewritten from the letter, as printed in Moore."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "relations[1], disputes[6]",
+  "problem": "Said 500 Chickasaw and 800 Choctaw were sold to the English. Lauber misread the speech: Crane has over 500 Choctaw captured, more than 1,800 Choctaw killed and some 800 Chickasaw killed.",
+  "action": "Rewritten from Crane, with new evidence. disputes[6] aligned."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "relations[3]",
+  "problem": "Described the sharing out of Pequot captives but left out that the captured men were killed, stated on the same page.",
+  "action": "Killing stated plainly; evidence extended."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "relations[14]",
+  "problem": "Shipping Apache prisoners to Havana was tagged \"flight\".",
+  "action": "Changed to forced_labour."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "observations[39]",
+  "problem": "A valuation in Mem de Sá's 1569 will was labelled as a price, and the note left out that skilled Native men were valued at 10 to 30 escudos, close to the Africans on the list.",
+  "action": "Metric, scope, note and evidence corrected; taken out of the price series."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "observations[24]",
+  "problem": "Note said \"often only half\" of captives arrived. The source says half arrived when expeditions went well, so losses were usually worse.",
+  "action": "Note corrected."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "observations[45]",
+  "problem": "One sale at 733 livres shown without the source's warning that it was perhaps the highest of the French period.",
+  "action": "Warning added to the note."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "flows[7]",
+  "problem": "The 17 Pequot captives were drawn from Connecticut. Winthrop's Massachusetts government shipped them.",
+  "action": "from_place changed to massachusetts."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "flows[6]",
+  "problem": "All 308 taxed captives are drawn to the British islands, but Crane names the islands and New England as markets and gives no split.",
+  "action": "Note made plainer. Destination kept as the first market named."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "flows[9]",
+  "problem": "2,000 people taken from Costa Rica by the Miskito were drawn as a flow landing in Jamaica. The source counts people taken, says it was a Spanish claim, and gives no number for Jamaica.",
+  "action": "Moved to observations (last item)."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "flows[1]",
+  "problem": "Las Casas's claim of 500,000 people shipped from Nicaragua was charted as one value. The dossier itself says the ships could not carry them, and the Central America dossier already charts the trade as 50,000-500,000.",
+  "action": "Deleted as a flow. The claim stays in primary_quotes[0] and disputes[2]."
+ },
+ {
+  "dossier": "flow_free_migration",
+  "item": "observations[34]",
+  "problem": "4,000-5,000 was labelled as new colonists. Salone counts new heads of family.",
+  "action": "Metric, unit and note corrected. Do not join to the counts of people."
+ },
+ {
+  "dossier": "flow_free_migration",
+  "item": "observations[42]",
+  "problem": "The nations listed add up to 866,000, not the 871,000 charted.",
+  "action": "A second search result shows a row \"Others 5,000\"; added to the note. Value unchanged."
+ },
+ {
+  "dossier": "flow_free_migration",
+  "item": "events[7]",
+  "problem": "Title \"Hunger empties Ulster\" claims far more than 3,100 emigrants in a summer.",
+  "action": "Retitled."
+ },
+ {
+  "dossier": "flow_free_migration",
+  "item": "flows[7]",
+  "problem": "Said 446 Palatines were dead \"by October 1710\". October is the date of Hunter's letter; it says they died before the end of July. The flow also ends in London, not America.",
+  "action": "Date corrected; warning not to add it to Atlantic totals."
+ },
+ {
+  "dossier": "flow_free_migration",
+  "item": "mother_country[3]",
+  "problem": "The boys of ten to twelve and the age limit of eighteen were in the text but not in the quoted evidence.",
+  "action": "Evidence extended with the next lines of the same page."
+ },
+ {
+  "dossier": "jamaica",
+  "item": "flows[7], disputes[4], disputes[8]",
+  "problem": "Uses 137,114 people sent out of Jamaica in 1702-75. The 1789 Report prints 137,014, and the corrected yearly list adds up to it. The 488,697 import sum there comes from Pitman's misread years (1717 and 1722).",
+  "action": "Outside this batch: reported, not edited."
+ },
+ {
+  "dossier": "pennsylvania",
+  "item": "German arrivals, 1749",
+  "problem": "Gives 7,049 and 12,000. The ship lists give 6,787 on 22 ships.",
+  "action": "Outside this batch: reported, not edited."
+ },
+ {
+  "dossier": "paraguay, central_america, cuba",
+  "item": "Guaraní flow (15,000, 1629); flows[0] (Nicaragua); Havana (10,700)",
+  "problem": "These are the same people as in this batch: the 15,000 lie inside our 30,000-60,000 Guaraní; the Nicaragua trade is charted there only; the 10,700 are charted in Cuba only. Never add them to the totals here.",
+  "action": "Outside this batch: reported, not edited."
+ },
+ {
+  "dossier": "flow_native_enslavement",
+  "item": "flows[5] (now flows[4])",
+  "problem": "The 200,000 captives for Amazonia in 1680-1750 (Dias, Bombardi and Costa) could not be confirmed. Two searches found the article but not the number.",
+  "action": "Left as search_snippet. Open the article before charting it as a firm value."
+ }
+]

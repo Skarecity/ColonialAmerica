@@ -1,0 +1,176 @@
+[
+ {
+  "dossier": "flow_manufactures_balance",
+  "item": "events[2], Saint-Malo silver 1709",
+  "problem": "Said Saint-Malo merchants took 30 million pesos to the mints, from Arnould (1791). Dahlgren, already a source here, found 3,396,174 pesos declared and traces the 30 million to a rumour in livres. About nine times too high.",
+  "action": "Fixed. Event rewritten from Dahlgren, with a new dispute. Dahlgren suspects much was hidden, so the true sum is unknown."
+ },
+ {
+  "dossier": "flow_manufactures_balance",
+  "item": "observations[36], New York sales to England 1761-70",
+  "problem": "Charted as 72,908. The scan prints 1763 as 153,989, but that year's total fits only 53,989. With 62,908 the six regions add exactly to the all-colony average of 1,042,619.",
+  "action": "Fixed to 62,908, with a note. england_trade_by_colony.csv already had the right figure."
+ },
+ {
+  "dossier": "flow_manufactures_balance",
+  "item": "observations[22] and disputes[3], Jamaica 1698",
+  "problem": "Jamaica's purchases read as 120,774. Whitworth's printed surplus (189,567 less 68,789) gives 120,778.",
+  "action": "Fixed. The sum is now 306,309."
+ },
+ {
+  "dossier": "flow_manufactures_balance",
+  "item": "observations[20], colonies' share of England's exports 1773",
+  "problem": "The numerator had Historical Statistics' extra 100,000 for Virginia and Maryland; the denominator did not. 14.1 mixed the two.",
+  "action": "Fixed to 14.0, with 100,000 added to both. The note gives 13.4 if neither is corrected."
+ },
+ {
+  "dossier": "flow_manufactures_balance",
+  "item": "disputes[2] and observations[13], Virginia and Maryland 1773",
+  "problem": "Did not say that England's own total for the year supports the lower figure, 328,904, or that Whitworth prints it too.",
+  "action": "Fixed. Both sides stated, with the effect on the colony total and the 1771-74 average."
+ },
+ {
+  "dossier": "flow_manufactures_balance",
+  "item": "observations[23] and [24], sugar islands 1773",
+  "problem": "Jamaica was marked uncertain by about 20,000, and three digits were repaired by guess.",
+  "action": "Fixed. Whitworth's table for the same year prints 1,286,888 and 683,451, and confirms Montserrat and Nevis. Doubt removed and source added."
+ },
+ {
+  "dossier": "flow_manufactures_balance",
+  "item": "life[4], South Carolina cloth law 1735",
+  "problem": "The list was cut short. The act also allowed checked linen, coarse calico and more, and exempted livery servants.",
+  "action": "Fixed. Text and evidence extended from the act."
+ },
+ {
+  "dossier": "flow_manufactures_balance",
+  "item": "flows[0], [1], [8], [13]",
+  "problem": "Overlaps not flagged: the two mainland flows repeat the six regional flows in table_us_trade, foreign goods into Cadiz repeat the flow out of Spain, and Humboldt's total includes goods sent through Spain.",
+  "action": "Fixed. Do-not-add notes on all four."
+ },
+ {
+  "dossier": "flow_manufactures_balance",
+  "item": "observations[0]-[13], ten-year averages",
+  "problem": "No point for 1711-20, so a line would jump from 1705 to 1725. The yearly figures exist. From the CSV the averages are 392,610 sold and 365,643 bought.",
+  "action": "Noted in observations[2] and [3]. Not added, because it is new data."
+ },
+ {
+  "dossier": "flow_manufactures_balance",
+  "item": "observations[43] and [44], Scotland 1771",
+  "problem": "Checked the swapped columns against Macpherson's Scottish columns for 1773 (525,028 in, 240,591 out) and table_us_trade.",
+  "action": "No change. The swap is right."
+ },
+ {
+  "dossier": "flow_manufactures_balance",
+  "item": "observations[74] and relations[2]-[3], forced sales 1743",
+  "problem": "Checked 60,000 and 300,000 pesos, the date and the translation in Noticias secretas. The next lines say the court had the people who complained jailed and punished as rebels.",
+  "action": "No change to the text. The outcome is worth adding."
+ },
+ {
+  "dossier": "flow_furs_skins",
+  "item": "flows[14], 50,000 beaver to Russia 1694-96",
+  "problem": "Drawn from Hudson Bay to Russia. The skins were re-exported from London, so they were counted twice.",
+  "action": "Fixed. Now starts in England, marked as a re-export, with a do-not-add note."
+ },
+ {
+  "dossier": "flow_furs_skins",
+  "item": "observations[38]-[44] and summary, furs sent to England",
+  "problem": "The rise after 1760 comes from one new entry (24,512 in 1765, 34,486 in 1775), almost certainly conquered Canada. The summary called the whole 53,709 the mainland colonies'.",
+  "action": "Fixed. Scope and notes on 1765 and 1775, and the summary. That the entry is Canada is inferred: the scan lost the column heads."
+ },
+ {
+  "dossier": "flow_furs_skins",
+  "item": "life[3], hunters who rarely came home",
+  "problem": "The evidence was the wrong passage, about fossils on St Paul. check.py passed it because the passage exists.",
+  "action": "Fixed. Replaced with Langsdorff's passage on Unalaska, dated about 1805."
+ },
+ {
+  "dossier": "flow_furs_skins",
+  "item": "observations[34], Charles Town deerskins 1759",
+  "problem": "355,207 lb was read from an upside-down page and implies 583 lb a hogshead, against about 510 in other years.",
+  "action": "Taken out of the series and marked do not chart. The page image could not be opened."
+ },
+ {
+  "dossier": "flow_furs_skins",
+  "item": "economy[5], Hudson's Bay Company margins",
+  "problem": "Gave about 79,000 pounds left over as our own sum. Umfreville, the item's source, prints costs of 209,896 and a profit of 63,646.",
+  "action": "Fixed. Umfreville's figures are now the text; ours stay in recalled_part as a differing account."
+ },
+ {
+  "dossier": "flow_furs_skins",
+  "item": "series hudson_river_beaver_skins",
+  "problem": "Mixed all New Netherland, Fort Orange alone, New York, and a 1632 count that was only mostly beaver.",
+  "action": "1632 taken out. 1656 marked as one place only. Best shown as separate points."
+ },
+ {
+  "dossier": "flow_furs_skins",
+  "item": "disputes[8], Dixon on the Russian catch",
+  "problem": "Set Dixon's 'fewer than 500 a year' against totals for all Russian America. Dixon meant the American coast only.",
+  "action": "Fixed. The passage was found and the comparison withdrawn."
+ },
+ {
+  "dossier": "flow_furs_skins",
+  "item": "flows[0], [10], [17]",
+  "problem": "[0]: the printed average, 89,588, does not match its rows (89,558). [10]: the source says skins, not deerskins. [17]: 'both Californias' includes Baja California.",
+  "action": "Fixed with notes. Deerskins in [10] moved to recalled_part."
+ },
+ {
+  "dossier": "flow_fish_timber_provisions",
+  "item": "series cod_new_england",
+  "problem": "Joined a count of single fish, sales to Europe only, New England output and Massachusetts exports in one line.",
+  "action": "Fixed. Only Massachusetts exports remain (1716, 1748, 1770, 1788), renamed cod_massachusetts_exports."
+ },
+ {
+  "dossier": "flow_fish_timber_provisions",
+  "item": "observations[5] and [9], series cod_all_british_america",
+  "problem": "Merchantable cod made (1747) was joined to all dried fish exported (1770). The rise is not real.",
+  "action": "Fixed. Series removed from both, with notes."
+ },
+ {
+  "dossier": "flow_fish_timber_provisions",
+  "item": "observations[28] and [29], North Carolina naval stores",
+  "problem": "A rising line of 84,012 then 127,780 barrels left out the 36,647 reported for 1764. The last figure is more than all the colonies exported in 1770.",
+  "action": "Series removed and marked do not chart as a trend."
+ },
+ {
+  "dossier": "flow_fish_timber_provisions",
+  "item": "life[4], Nantucket whalemen",
+  "problem": "Said Black mariners came to Nantucket. Macy says they, and some Native people, were brought.",
+  "action": "Fixed."
+ },
+ {
+  "dossier": "hudsons_bay",
+  "item": "observations[37]-[41], outside this batch",
+  "problem": "London beaver sales are labelled skins. The 1749 report prices the same numbers by the pound.",
+  "action": "Not edited. Unit should be pounds weight."
+ },
+ {
+  "dossier": "massachusetts",
+  "item": "flows[1], outside this batch",
+  "problem": "Sends 172,500 quintals of cod to the British West Indies. Its source says only West Indies, and much went to foreign islands.",
+  "action": "Not edited. Destination should be the whole West Indies."
+ },
+ {
+  "dossier": "north_carolina",
+  "item": "flows[4], outside this batch",
+  "problem": "30,000,000 feet of lumber in 1764 would be 70 per cent of what all the colonies exported in 1770.",
+  "action": "Not edited. Do not chart without a second source."
+ },
+ {
+  "dossier": "virginia",
+  "item": "wheat, 800,000 bushels a year, outside this batch",
+  "problem": "More than the 751,240 bushels all the colonies exported in 1770.",
+  "action": "Not edited. Show as Jefferson's estimate."
+ },
+ {
+  "dossier": "louisiana_illinois",
+  "item": "flows[6], outside this batch",
+  "problem": "Gives only 55,000 lb of peltry for 1743-46. The same source reports two other writers at about 200,000.",
+  "action": "Not edited. Should be a range."
+ },
+ {
+  "dossier": "new_york",
+  "item": "1626 beavers, outside this batch",
+  "problem": "7,246 is one ship's cargo; De Laet's 7,258 is the year. They may not count the same thing.",
+  "action": "Not edited. Use one, not both."
+ }
+]

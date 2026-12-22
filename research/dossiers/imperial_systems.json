@@ -2,7 +2,7 @@
  "id": "imperial_systems",
  "name": "How each empire governed and taxed trade",
  "kind": "theme",
- "summary": "Every empire claimed a closed trade: its colonies should sell to it, buy from it and use its ships. The rules looked alike, but the taxes did not. Spain built a full tax state. New Spain's yearly royal revenue rose from about half a million pesos around 1550 to twenty million around 1803, and Native men paid a special head tax. Mexican silver also paid for Cuba, Florida and Manila. Portugal lived on gold, sugar and a rich tobacco contract. Britain mainly steered trade. Its customs officers in America cost about four times what they collected, until Parliament tried to raise real money in 1764. France taxed people and exports but spent most of it in the islands. The Dutch and Danes began with company monopolies and ended with free ports. Smuggling was the other half of every system, and officials often took a share. Captive Africans were licensed, taxed and smuggled like cargo. Native nations such as the Wayuu and Miskito traded with whom they chose.",
+ "summary": "Every empire claimed a closed trade: its colonies should sell to it, buy from it and use its ships. The rules looked alike, but the taxes did not. Spain built a full tax state. New Spain's yearly royal revenue rose from about half a million pesos around 1550 to twenty million around 1803, and Native men, with many free people of African descent, paid a special head tax. Mexican silver also paid for Cuba, Florida and Manila. Portugal lived on gold, sugar and a rich tobacco contract. Britain mainly steered trade. Its customs officers in America cost about four times what they collected, until Parliament tried to raise real money in 1764. France taxed people and exports but spent most of it in the islands. The Dutch and Danes began with company monopolies and ended with free ports. Smuggling was the other half of every system, and officials often took a share. Captive Africans were licensed, taxed and smuggled like cargo. Native nations such as the Wayuu and Miskito traded with whom they chose.",
  "observations": [
   {
    "metric": "gross royal revenue, all taxes and monopolies",
@@ -275,7 +275,7 @@
    "value": 1057715,
    "unit": "pesos a year",
    "scope": "New Spain",
-   "note": "Average of 1788-92.",
+   "note": "Average of 1788-92, from Humboldt. The central_mexico dossier has 815,437 for a common year in the late 1780s, from Fonseca, for a smaller area. Do not join the two.",
    "series": "native_tribute_new_spain",
    "source_ids": [
     "humboldt5"
@@ -613,7 +613,7 @@
    "value": 1900,
    "unit": "pounds sterling a year, at most",
    "scope": "British America and the West Indies",
-   "note": "Thirty-year average before 1765, written \"has not amounted to\". The scan reads icjoo and igoo.",
+   "note": "Thirty-year average before 1765, written \"has not amounted to\". The scan reads icjoo and igoo, for 1900.",
    "series": "british_customs_cost_yield",
    "derived": true,
    "formula": "750 + 1,150, the middle of his two ranges",
@@ -705,7 +705,7 @@
    "value": 43,
    "unit": "percent of the sum raised",
    "scope": "Barbados and the Leeward Islands",
-   "note": "£140,032 of £326,529, over the 21 years 1713-34. The rest went on collection and salaries along the way.",
+   "note": "£140,032 of £326,529, over the 21 years 1713-34. The rest went on collection in the islands, and on freight, duties, commissions and fees in Britain.",
    "derived": true,
    "formula": "140,032 / 326,529 = 42.9",
    "source_ids": [
@@ -721,7 +721,7 @@
    "value": 700000,
    "unit": "pounds sterling a year",
    "scope": "British America",
-   "note": "\"Common calculation\" quoted by the ministry's defender. Beer calls it largely guesswork. Half as much as all legal British goods.",
+   "note": "\"Common calculation\" quoted by the ministry's defender. Beer calls it largely guesswork.",
    "series": "contraband",
    "source_ids": [
     "whately"
@@ -935,7 +935,7 @@
   {
    "aspect": "law",
    "period": "1550-1810, Spanish America",
-   "text": "Every grown Native man owed a yearly head tax, the same sum whether he was rich or poor. Settlers did not pay it.",
+   "text": "Every grown Native man owed a yearly head tax, the same sum whether he was rich or poor.",
    "recalled_part": "Settlers were free of it. Free people of African descent were also charged tribute, though often unevenly.",
    "source_ids": [
     "haring1947"
@@ -1028,8 +1028,8 @@
   {
    "aspect": "food",
    "period": "1803, New Spain",
-   "text": "Native people who paid the head tax were free of the sales tax. Humboldt says they used no tobacco, so they paid nothing to the state's richest monopoly.",
-   "recalled_part": "That tobacco was the richest monopoly.",
+   "text": "Native people who paid the head tax were free of the sales tax. Humboldt says they used no tobacco.",
+   "recalled_part": "So they paid nothing to the tobacco monopoly, the richest the state had.",
    "source_ids": [
     "humboldt5"
    ],
@@ -1132,8 +1132,8 @@
    "from": 1700,
    "to": 1780,
    "nature": "forced_labour",
-   "text": "Governors bought goods in Lima on credit and forced them on villagers, who then had to work off the price.",
-   "recalled_part": "That villagers worked off the debt, and the dates.",
+   "text": "Governors bought goods in Lima on credit, to force them on villagers.",
+   "recalled_part": "Villagers then had to work off the price. The dates are from memory.",
    "source_ids": [
     "juan_ulloa"
    ],
@@ -1515,7 +1515,7 @@
    "to": 1792,
    "value": 1826000,
    "unit": "pesos a year",
-   "text": "Average of 1788-92. About 500,000 of it bought Cuban tobacco for Spain.",
+   "text": "Average of 1788-92. About 500,000 of it bought Cuban tobacco for Spain. The same payment is in flow_silver_gold, from central_mexico: draw it once.",
    "source_ids": [
     "humboldt5"
    ],
@@ -1530,7 +1530,7 @@
    "to": 1792,
    "value": 151000,
    "unit": "pesos a year",
-   "text": "Average of 1788-92. The scan reads \"i5 1,000\".",
+   "text": "Average of 1788-92. The scan reads \"i5 1,000\". The same payment is in flow_silver_gold, from central_mexico: draw it once.",
    "source_ids": [
     "humboldt5"
    ],
@@ -1545,7 +1545,7 @@
    "to": 1792,
    "value": 577000,
    "unit": "pesos a year",
-   "text": "Puerto Rico 377,000 and Trinidad 200,000. Average of 1788-92.",
+   "text": "Puerto Rico 377,000 and Trinidad 200,000. Average of 1788-92. The same payment is in flow_silver_gold, from central_mexico: draw it once.",
    "derived": true,
    "formula": "377,000 + 200,000",
    "source_ids": [
@@ -1562,7 +1562,7 @@
    "to": 1792,
    "value": 274000,
    "unit": "pesos a year",
-   "text": "The Spanish part of the island. Average of 1788-92.",
+   "text": "The Spanish part of the island. Average of 1788-92. The same payment is in flow_silver_gold, from central_mexico: draw it once.",
    "source_ids": [
     "humboldt5"
    ],
@@ -1577,7 +1577,7 @@
    "to": 1792,
    "value": 557000,
    "unit": "pesos a year",
-   "text": "Average of 1788-92, when Spain held Louisiana.",
+   "text": "Average of 1788-92, when Spain held Louisiana. The same payment is in flow_silver_gold, from central_mexico: draw it once.",
    "source_ids": [
     "humboldt5"
    ],
@@ -1592,7 +1592,7 @@
    "to": 1792,
    "value": 250000,
    "unit": "pesos a year",
-   "text": "Average of 1788-92.",
+   "text": "Average of 1788-92. The same payment is in flow_silver_gold, from central_mexico: draw it once.",
    "source_ids": [
     "humboldt5"
    ],
@@ -1615,21 +1615,6 @@
    ],
    "verification": "read_in_source",
    "evidence": "in twenty-one years, (from Chrift- mas 1713 to Chriftmas 1734) amounted to .£.326,529. is. ,$d\\. fterling, of which it is. fhameful to relate that no more than £.140,032. 13X. $d\\. was paid into the Britilh Exchequer"
-  },
-  {
-   "commodity": "foreign goods smuggled in",
-   "from_place": "europe",
-   "to_place": "british_north_america",
-   "from": 1765,
-   "to": 1765,
-   "value": 700000,
-   "unit": "pounds sterling a year",
-   "text": "A political estimate that covers all the British colonies, West Indies included. Treat as a guess.",
-   "source_ids": [
-    "whately"
-   ],
-   "verification": "read_in_source",
-   "evidence": "juftify the common Calculation that the foreign Goods illegally run into the Colonies amount in value to no lefs than 700000 l. per Annum"
   }
  ],
  "events": [
@@ -1680,8 +1665,8 @@
   {
    "year": 1675,
    "title": "Curaçao becomes a free port",
-   "text": "The Dutch opened the island to merchant ships of all nations. It became a base for trade with Spanish America.",
-   "recalled_part": "The second sentence.",
+   "text": "The Dutch opened the island to merchant ships of all nations.",
+   "recalled_part": "It became a base for trade with Spanish America.",
    "source_ids": [
     "jordaan"
    ],
@@ -1785,8 +1770,8 @@
   {
    "year": 1790,
    "title": "The Casa closes",
-   "text": "Trade with Spanish America was said to have grown sevenfold or more in the ten years after 1778.",
-   "recalled_part": "The closing date is on the page before. Later historians think the growth was smaller.",
+   "text": "By then Spain's trade with its colonies was said to have grown by about 700 percent in ten years.",
+   "recalled_part": "The closing date is on the page before. The ten years are 1778 to 1788. Later historians think the growth was much smaller.",
    "source_ids": [
     "haring1947"
    ],

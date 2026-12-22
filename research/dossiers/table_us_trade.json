@@ -2,7 +2,7 @@
  "id": "table_us_trade",
  "name": "Reconstruct English trade by colony",
  "kind": "theme",
- "summary": "Every year from 1697 England's customs office added up what each colony sent it and what it sent back. This dossier rebuilds the table to 1776: 874 colony figures and 160 totals. In 78 of 80 years both sets of columns add up exactly; the other two are £1 and £2 out, from dropped shillings. Two patterns stand out. Tobacco, rice and indigo colonies, worked largely by enslaved people, supplied 84 per cent of all exports to England. The Chesapeake and the Carolinas usually sold more than they bought. New England, New York and Pennsylvania almost always bought far more than they sold, and paid by trading elsewhere. After 1745 imports raced ahead, boycotts cut them, and a rush in 1771 took them to £4.2 million. The table has limits. Prices were frozen early, so it tracks quantity. It covers England alone, and by 1771 Scotland took nearly half of the Chesapeake's exports to Britain. One figure, for 1773, is disputed by £100,000.",
+ "summary": "Every year from 1697 England's customs office added up what each colony sent it and what it sent back. This dossier rebuilds the table to 1776: 874 colony figures and 160 totals. In 78 of 80 years both sets of columns add up exactly; the other two are £1 and £2 out, from dropped shillings. Two patterns stand out. Tobacco, rice and indigo colonies, worked largely by enslaved people, supplied about 83 per cent of all exports to England. The Chesapeake and the Carolinas usually sold more than they bought. New England, New York and Pennsylvania almost always bought far more than they sold, and paid by trading elsewhere. After 1745 imports raced ahead, boycotts cut them, and a rush in 1771 took them to £4.2 million. The table has limits. Prices were frozen early, so it tracks quantity. It covers England alone, and by 1771 Scotland took nearly half of the Chesapeake's exports to Britain. One figure, for 1773, is disputed by £100,000.",
  "observations": [
   {
    "metric": "value of exports to England",
@@ -2940,19 +2940,20 @@
    "year": 1735,
    "from": 1731,
    "to": 1740,
-   "value": 440,
    "unit": "pounds sterling, official customs values, a year",
    "scope": "georgia",
    "place": "Georgia",
    "series": "Z 225",
    "derived": true,
-   "formula": "sum of the 10 yearly figures 1731-1740, divided by 10",
-   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. Years left blank in the table are counted as nothing.",
+   "formula": "sum of the 10 yearly figures 1731-1740, divided by 10 (low) or by the 6 years that have a figure (high)",
+   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. Only 6 of the 10 years have a figure. The low value counts blank years as no trade; the high value leaves them out. The source does not say which is right.",
    "source_ids": [
     "hs1975b"
    ],
    "verification": "read_in_source",
-   "evidence": "1731 650,863 536,266 49,048 183,467 20,756 66,116 12,786 44,260 408,502 171,278 159 ’ 771 71,145"
+   "evidence": "1731 650,863 536,266 49,048 183,467 20,756 66,116 12,786 44,260 408,502 171,278 159 ’ 771 71,145",
+   "low": 440,
+   "high": 734
   },
   {
    "metric": "value of imports from England, yearly average 1731-40",
@@ -2960,19 +2961,20 @@
    "year": 1735,
    "from": 1731,
    "to": 1740,
-   "value": 3761,
    "unit": "pounds sterling, official customs values, a year",
    "scope": "georgia",
    "place": "Georgia",
    "series": "Z 226",
    "derived": true,
-   "formula": "sum of the 10 yearly figures 1731-1740, divided by 10",
-   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. Years left blank in the table are counted as nothing.",
+   "formula": "sum of the 10 yearly figures 1731-1740, divided by 10 (low) or by the 9 years that have a figure (high)",
+   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. Only 9 of the 10 years have a figure. The low value counts blank years as no trade; the high value leaves them out. The source does not say which is right.",
    "source_ids": [
     "hs1975b"
    ],
    "verification": "read_in_source",
-   "evidence": "1731 650,863 536,266 49,048 183,467 20,756 66,116 12,786 44,260 408,502 171,278 159 ’ 771 71,145"
+   "evidence": "1731 650,863 536,266 49,048 183,467 20,756 66,116 12,786 44,260 408,502 171,278 159 ’ 771 71,145",
+   "low": 3761,
+   "high": 4179
   },
   {
    "metric": "value of exports to England, yearly average 1741-50",
@@ -3220,19 +3222,20 @@
    "year": 1745,
    "from": 1741,
    "to": 1750,
-   "value": 362,
    "unit": "pounds sterling, official customs values, a year",
    "scope": "georgia",
    "place": "Georgia",
    "series": "Z 225",
    "derived": true,
-   "formula": "sum of the 10 yearly figures 1741-1750, divided by 10",
-   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. Years left blank in the table are counted as nothing.",
+   "formula": "sum of the 10 yearly figures 1741-1750, divided by 10 (low) or by the 4 years that have a figure (high)",
+   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. Only 4 of the 10 years have a figure. The low value counts blank years as no trade; the high value leaves them out. The source does not say which is right.",
    "source_ids": [
     "hs1975b"
    ],
    "verification": "read_in_source",
-   "evidence": "1741 912,291 885,492 60,052 198,147 21,142 140,430 17,158 91,010 577,109 248,582 236,830 204,770 2,553"
+   "evidence": "1741 912,291 885,492 60,052 198,147 21,142 140,430 17,158 91,010 577,109 248,582 236,830 204,770 2,553",
+   "low": 362,
+   "high": 904
   },
   {
    "metric": "value of imports from England, yearly average 1741-50",
@@ -3500,19 +3503,20 @@
    "year": 1755,
    "from": 1751,
    "to": 1760,
-   "value": 3824,
    "unit": "pounds sterling, official customs values, a year",
    "scope": "georgia",
    "place": "Georgia",
    "series": "Z 225",
    "derived": true,
-   "formula": "sum of the 10 yearly figures 1751-1760, divided by 10",
-   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. Years left blank in the table are counted as nothing.",
+   "formula": "sum of the 10 yearly figures 1751-1760, divided by 10 (low) or by the 8 years that have a figure (high)",
+   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. Only 8 of the 10 years have a figure. The low value counts blank years as no trade; the high value leaves them out. The source does not say which is right.",
    "source_ids": [
     "hs1975b"
    ],
    "verification": "read_in_source",
-   "evidence": "1751 835,651 1,233,168 63,287 305,974 42,363 248,941 23,870 190,917 460,085 347,027 245,491 138,244 555 2,065"
+   "evidence": "1751 835,651 1,233,168 63,287 305,974 42,363 248,941 23,870 190,917 460,085 347,027 245,491 138,244 555 2,065",
+   "low": 3824,
+   "high": 4780
   },
   {
    "metric": "value of imports from England, yearly average 1751-60",
@@ -3520,19 +3524,20 @@
    "year": 1755,
    "from": 1751,
    "to": 1760,
-   "value": 5246,
    "unit": "pounds sterling, official customs values, a year",
    "scope": "georgia",
    "place": "Georgia",
    "series": "Z 226",
    "derived": true,
-   "formula": "sum of the 10 yearly figures 1751-1760, divided by 10",
-   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. Years left blank in the table are counted as nothing.",
+   "formula": "sum of the 10 yearly figures 1751-1760, divided by 10 (low) or by the 9 years that have a figure (high)",
+   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. Only 9 of the 10 years have a figure. The low value counts blank years as no trade; the high value leaves them out. The source does not say which is right.",
    "source_ids": [
     "hs1975b"
    ],
    "verification": "read_in_source",
-   "evidence": "1751 835,651 1,233,168 63,287 305,974 42,363 248,941 23,870 190,917 460,085 347,027 245,491 138,244 555 2,065"
+   "evidence": "1751 835,651 1,233,168 63,287 305,974 42,363 248,941 23,870 190,917 460,085 347,027 245,491 138,244 555 2,065",
+   "low": 5246,
+   "high": 5829
   },
   {
    "metric": "value of exports to England, yearly average 1761-70",
@@ -5101,7 +5106,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "leeward_islands",
    "place": "Antigua",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5117,7 +5122,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "leeward_islands",
    "place": "Antigua",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5133,7 +5138,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "leeward_islands",
    "place": "St Christopher (St Kitts)",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5149,7 +5154,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "leeward_islands",
    "place": "St Christopher (St Kitts)",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5165,7 +5170,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "leeward_islands",
    "place": "Montserrat",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3b",
     "whitworth"
@@ -5181,7 +5186,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "leeward_islands",
    "place": "Montserrat",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3b",
     "whitworth"
@@ -5197,7 +5202,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "leeward_islands",
    "place": "Nevis",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3b",
     "whitworth"
@@ -5213,7 +5218,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "leeward_islands",
    "place": "Nevis",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3b",
     "whitworth"
@@ -5261,7 +5266,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "bermuda_bahamas",
    "place": "Bermuda",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5277,7 +5282,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "bermuda_bahamas",
    "place": "Bermuda",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5293,7 +5298,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "bermuda_bahamas",
    "place": "New Providence (Bahamas)",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5309,7 +5314,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "bermuda_bahamas",
    "place": "New Providence (Bahamas)",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5325,7 +5330,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "ceded_islands",
    "place": "Dominica",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5341,7 +5346,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "ceded_islands",
    "place": "Dominica",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5357,7 +5362,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "ceded_islands",
    "place": "Grenada",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5373,7 +5378,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "ceded_islands",
    "place": "Grenada",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5389,7 +5394,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "ceded_islands",
    "place": "St Vincent",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5405,7 +5410,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "ceded_islands",
    "place": "St Vincent",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5421,7 +5426,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "ceded_islands",
    "place": "Tobago",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5437,7 +5442,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "ceded_islands",
    "place": "Tobago",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. Several islands share this unit id: add them up by place before drawing.",
    "source_ids": [
     "macp3",
     "whitworth"
@@ -5485,12 +5490,14 @@
    "unit": "pounds sterling, official customs values",
    "scope": "british_west_indies",
    "place": "Tortola (Virgin Islands)",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. units.json has no id for the Virgin Islands. This is Tortola alone, not the total for the British West Indies.",
    "source_ids": [
     "whitworth"
    ],
    "verification": "read_in_source",
-   "evidence": "Tortola, — 48, 00 5| 2] 26,927 3 30 21,073"
+   "evidence": "Tortola, — 48, 00 5| 2] 26,927 3 30 21,073",
+   "derived": true,
+   "formula": "26,927 + 21,073 (the printed imports and balance); the scan garbles 48,000"
   },
   {
    "metric": "value of imports from England",
@@ -5500,7 +5507,7 @@
    "unit": "pounds sterling, official customs values",
    "scope": "british_west_indies",
    "place": "Tortola (Virgin Islands)",
-   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth.",
+   "note": "Not in series Z 213-226 or the CSV. Checked against the balance printed by Whitworth. units.json has no id for the Virgin Islands. This is Tortola alone, not the total for the British West Indies.",
    "source_ids": [
     "whitworth"
    ],

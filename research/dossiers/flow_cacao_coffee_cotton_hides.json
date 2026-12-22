@@ -2,7 +2,7 @@
  "id": "flow_cacao_coffee_cotton_hides",
  "name": "Cacao, coffee, cotton, hides, yerba and mercury",
  "kind": "flow",
- "summary": "These six goods earned less than sugar or silver, but they tied far regions together and reached daily life. Cacao from Caracas went to Mexico before it went to Spain, and much left by smuggling through Dutch Curaçao. Guayaquil cacao was banned in Mexico and Guatemala and went anyway. Saint-Domingue's enslaved workers grew over 30,000 tonnes of coffee a year by 1788, and France sold four fifths of its island coffee abroad. Maranhão's cotton rose from 10 tonnes in 1760 to over 3,000 by 1810, as enslaved Africans were landed there and British mills grew. The Río de la Plata shipped some 750,000 hides a year in the 1790s. Paraguay's yerba stayed inside South America and killed many Guaraní who carried it. Mercury from Huancavelica and Almadén made silver refining possible, at the cost of drafted Andean men, convicts and enslaved people. Merchants, chartered companies and Crowns took most of the gain. The registered figures leave out contraband.",
+ "summary": "None of these six goods matched sugar or silver across the Atlantic as a whole, but they tied far regions together and reached daily life. Cacao from Caracas went to Mexico before it went to Spain, and much left by smuggling through Dutch Curaçao. Guayaquil cacao was banned in Mexico and Guatemala and went anyway. Saint-Domingue's enslaved workers grew over 30,000 tonnes of coffee a year by 1788, and France sold four fifths of its island coffee abroad. Maranhão's cotton rose from 10 tonnes in 1760 to over 3,000 by 1810, as enslaved Africans were landed there and British mills grew. The Río de la Plata shipped some 750,000 hides a year in the 1790s. Paraguay's yerba stayed inside South America and killed many Guaraní who carried it. Mercury from Huancavelica and Almadén made silver refining possible, at the cost of drafted Andean men, convicts and enslaved people. Merchants, chartered companies and Crowns took most of the gain. The registered figures leave out contraband.",
  "observations": [
   {
    "metric": "cacao_exports",
@@ -190,7 +190,7 @@
    "value": 135000,
    "unit": "fanegas a year",
    "scope": "province of Caracas, official estimate of the crop",
-   "note": "The paper is undated; the 1790s is a guess from its place in the text. 33,000 fanegas were drunk at home.",
+   "note": "The paper is undated in Humboldt. D'Ascoli lists the same 135,000 under 1797. 33,000 fanegas were drunk at home.",
    "normalized": {
     "value": 6750,
     "unit": "tonnes per year",
@@ -253,7 +253,7 @@
    "value": 60000,
    "unit": "fanegas a year",
    "scope": "port of Guayaquil, average 1799-1803",
-   "note": "",
+   "note": "The quito dossier has 60,000 to 70,000 from another printing of Humboldt.",
    "normalized": {
     "value": 3000,
     "unit": "tonnes per year",
@@ -1222,7 +1222,7 @@
    "value": 195102,
    "unit": "arrobas a year",
    "scope": "Paraguay, average 1788-1792",
-   "note": "181,955 to Buenos Aires, 9,759 to Santa Fe, 3,388 to Corrientes.",
+   "note": "181,955 to Buenos Aires, 9,759 to Santa Fe, 3,388 to Corrientes. Azara calls it a table of the five years. It is read here as a yearly average, which fits his figure for 1798.",
    "normalized": {
     "value": 2244,
     "unit": "tonnes per year",
@@ -1346,7 +1346,7 @@
    "value": 4200,
    "unit": "quintals a year",
    "scope": "Huancavelica, Peru, average 1623-1645",
-   "note": "",
+   "note": "It comes to exactly 4,200 a year, so it may be a contract quota and not weighed output.",
    "normalized": {
     "value": 193,
     "unit": "tonnes per year",
@@ -2002,7 +2002,7 @@
    "to": 1752,
    "nature": "resistance",
    "text": "Juan Francisco de León marched into Caracas with six thousand men and called for the Company to be thrown out.",
-   "recalled_part": "Canary Island growers, Native people and people of African descent marched with him.",
+   "recalled_part": "Canary Island growers, Native people and people of African descent marched with him. The six thousand is from Rojas, writing in 1891.",
    "source_ids": [
     "rojas"
    ],
@@ -2791,7 +2791,8 @@
     "macpherson4"
    ],
    "verification": "read_in_source",
-   "evidence": "British West-Indies* 6,600,000 French and Spanish colonies 6,000,000 Dutch ditto - - 1,700,000 Portuguese ditto - 2,500,000 East-India, procured from Ostend - - 100,000 Worked up in pounds. Ca"
+   "evidence": "British West-Indies* 6,600,000 French and Spanish colonies 6,000,000 Dutch ditto - - 1,700,000 Portuguese ditto - 2,500,000 East-India, procured from Ostend - - 100,000 Worked up in pounds. Ca",
+   "note": "Much the same cotton as the flow from Brazil to Portugal. Do not add the two."
   },
   {
    "commodity": "hides",
@@ -2832,14 +2833,15 @@
    "low": 286000,
    "high": 308000,
    "unit": "hides in one season",
-   "text": "22 Dutch ships at Buenos Aires, against Spanish law.",
+   "text": "22 ships at Buenos Aires, trading against Spanish law. Acarete calls them Dutch but says two were English.",
    "derived": true,
    "formula": "22 ships x 13,000 or 14,000",
    "source_ids": [
     "acarete"
    ],
    "verification": "read_in_source",
-   "evidence": "The 22 Dutch Ships that we found at Buenos Ayres were each of them laden with 13 or 14000 Bull-hides 7 at upthe R.delaPlata. 21 at leaft"
+   "evidence": "The 22 Dutch Ships that we found at Buenos Ayres were each of them laden with 13 or 14000 Bull-hides 7 at upthe R.delaPlata. 21 at leaft",
+   "note": "His own estimate of the cargoes, not a count."
   },
   {
    "commodity": "hides",
@@ -2970,7 +2972,7 @@
    "to": 1792,
    "value": 195102,
    "unit": "arrobas a year",
-   "text": "93 percent went to Buenos Aires.",
+   "text": "93 percent went to Buenos Aires. A five-year table, read here as a yearly average.",
    "normalized": {
     "value": 2244,
     "unit": "tonnes per year",
@@ -3010,7 +3012,7 @@
    "to": 1678,
    "value": 3500,
    "unit": "quintals in the period",
-   "text": "Sent to Mexico's mines when Spain's mercury fell short.",
+   "text": "Mercury sent from Peru to New Spain by the viceroy, the count of Castellar.",
    "normalized": {
     "value": 32.2,
     "unit": "tonnes per year",
@@ -3020,7 +3022,8 @@
     "mem1"
    ],
    "verification": "read_in_source",
-   "evidence": "los 3,500 quintales remitidos á la Nueva España"
+   "evidence": "los 3,500 quintales remitidos á la Nueva España",
+   "recalled_part": "It was for the silver mines, at a time when Spain's own mercury fell short."
   },
   {
    "commodity": "mercury",
@@ -3129,12 +3132,13 @@
   {
    "year": 1570,
    "title": "Huancavelica worked for the Crown",
-   "text": "The Crown began to work Peru's mercury mine in September 1570. The Incas had already dug its red cinnabar for body paint.",
+   "text": "The Crown began to work Peru's great mercury mine in September 1570. Its discovery was credited to an Andean man, Gonzalo Navincopa. The Incas had long used red cinnabar from the mountains of Palcas for body paint.",
    "source_ids": [
     "humboldt_ns3"
    ],
    "verification": "read_in_source",
-   "evidence": "The discovery of the great quicksilver-mine, is generally attributed to the Indian Gonzalo Abincopa or Navimcopa ; but it is certain that it goes back to a period long before 1567, since the Incas made use of cinnabar (limbi) in painting themselves, and procured it from the mountains of Palcas. The working of the mine of the Cerro de Santa Barbara on account of the Crown, began how- ever only in the month of September 1570"
+   "evidence": "The discovery of the great quicksilver-mine, is generally attributed to the Indian Gonzalo Abincopa or Navimcopa ; but it is certain that it goes back to a period long before 1567, since the Incas made use of cinnabar (limbi) in painting themselves, and procured it from the mountains of Palcas. The working of the mine of the Cerro de Santa Barbara on account of the Crown, began how- ever only in the month of September 1570",
+   "recalled_part": "Humboldt spells the name Abincopa or Navimcopa."
   },
   {
    "year": 1587,
@@ -3149,7 +3153,7 @@
   {
    "year": 1658,
    "title": "Twenty-two foreign ships at Buenos Aires",
-   "text": "Acarete found 22 Dutch ships loading hides, silver and wool at Buenos Aires, though Spaniards were forbidden to trade with them.",
+   "text": "Acarete found 22 Dutch ships, two of them in fact English, laden with hides, silver and wool at Buenos Aires, though Spaniards were forbidden to trade with them.",
    "source_ids": [
     "acarete"
    ],
@@ -3169,7 +3173,7 @@
   {
    "year": 1749,
    "title": "León marches on Caracas",
-   "text": "Six thousand men entered Caracas and demanded an end to the Company.",
+   "text": "Six thousand men, by a later historian's figure, entered Caracas and demanded an end to the Company.",
    "source_ids": [
     "rojas"
    ],
@@ -3745,7 +3749,7 @@
   }
  ],
  "disputes": [
-  "Saint-Domingue coffee and cotton, 1788 or 1791. Edwards (1801) prints 68,151,180 lb of coffee and 6,286,126 lb of cotton as the exports of 1791, and the saint_domingue dossier follows him. The colony's own accounts, printed in Paris in 1790, give the same figures (68,151,181 and 6,286,126) for 1788. A book printed in 1790 cannot report 1791, so the 1791 label is wrong. The same table gives sugar and indigo, so those 1791 figures are suspect too.",
+  "Saint-Domingue coffee and cotton, 1788 or 1791. Edwards (1801) prints 68,151,180 lb of coffee and 6,286,126 lb of cotton as the exports of 1791, and the saint_domingue dossier follows him. The colony's own accounts, printed in Paris in 1790, give the same figures (68,151,181 and 6,286,126) for 1 January to 31 December 1788, with the same district rows. A book printed in 1790 cannot report 1791, so the 1791 label is wrong. It is wrong for the sugar and indigo in that table too. The flow_sugar dossier now uses 1788.",
   "Saint-Domingue coffee in the 1770s. Hilliard put the 1774 crop at 29.7 million livres and called 48 million for 1775 far too high. Raynal lists 45.9 million landed in France in 1775, down to the pound. His figure reads like a customs count and is used here.",
   "Saint-Domingue coffee in 1788. Humboldt says 76.3 million livres were produced; the colony's accounts tax 68.2 million; the intendant's average for 1787-1789 is 71.7 million. Coffee was smuggled past the tax, so the lowest figure is a floor.",
   "Hides in the fleet of 1587. Acosta's English text gives 35,444 from Santo Domingo and 64,350 from New Spain. The central_mexico dossier has 64,340 (Humboldt quoting Acosta) and santo_domingo has 'more than 35,000' (Moreau). They are one source copied three ways.",
@@ -3754,7 +3758,8 @@
   "Whether smuggling built the cacao trade. Humboldt says Dutch smugglers from Curaçao woke up cacao growing after 1650. Arcila Farías thought this wrong, because the treasury books show exports as early as 1607. D'Ascoli answers that those early exports were tiny.",
   "Caracas cacao in the 1600s. García Peláez says 15,000 to 25,000 fanegas a year. The treasury books in D'Ascoli show 1,224 in 1664, 792 in 1687 and 23,470 in the best year, 1683. The low years are either real or heavily smuggled.",
   "Maranhão cotton about 1770. Gaioso says exports had grown to only 4,055 arrobas by 1771 (poor scan). The Company's records in Dias show 25,470 in 1769 and 15,542 in 1770. The Company figures are used here.",
-  "Health at Almadén. Bowles (1775), writing for the Spanish government, said the convicts did light work and enjoyed 'robust health'. A search result gives 24 percent dead before release in 1566-1593. Bowles wrote about a later time, but his is an official defence."
+  "Health at Almadén. Bowles (1775), writing for the Spanish government, said the convicts did light work and enjoyed 'robust health'. A search result gives 24 percent dead before release in 1566-1593. Bowles wrote about a later time, but his is an official defence.",
+  "Caracas cacao about 1789-1793. Humboldt's average landed in Spain is 77,719 fanegas a year. The La Guaira customs books, also printed by Humboldt and used in the venezuela dossier, show 103,855 fanegas leaving that one port in 1789 and 100,592 leaving for Spain in 1792. The gap is unexplained. Do not put the two on one line."
  ],
  "gaps": [
   "No poundage for cacao shipped from Curaçao to Amsterdam. Wim Klooster's dataset of cacao ships, 1701-1755, was found but could not be opened. It would measure the largest smuggled flow here.",
@@ -3766,6 +3771,7 @@
   "Seville hide imports after 1587 (Chaunu) were not reached.",
   "Few records name the people who grew Guayaquil cacao or Pernambuco cotton, or say what share were enslaved, free or Native.",
   "Hides are left as counts. They ranged from 20 to 50 French pounds each, so any figure in tonnes would be a guess.",
-  "Some spellings and digits come from poor scans. Where a digit was unclear, the item is marked as derived and says how it was read."
+  "Some spellings and digits come from poor scans. Where a digit was unclear, the item is marked as derived and says how it was read.",
+  "The Huancavelica series here leaves out five periods, among them the peak of 1587-1589, 10,500 quintals a year. The peru dossier has them all. Chart that one."
  ]
 }

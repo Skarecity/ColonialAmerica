@@ -2,7 +2,7 @@
  "id": "flow_furs_skins",
  "name": "Furs and deerskins",
  "kind": "flow",
- "summary": "Furs and deerskins were the main goods that the Native peoples of eastern and northern North America sold to Europeans. They hunted, dressed and often carried them. Beaver went to hatters. New France sent about 45 tonnes in 1677 and 108 tonnes in 1733. The London sales of the Hudson's Bay Company ran at about 26 tonnes a year around 1740. Deerskins went to leather workers and weighed far more: about 360 tonnes left the British mainland colonies in 1770. By customs value furs were small. The mainland colonies together sent England 53,709 pounds' worth in 1775. The trade still shaped wars and alliances, because it brought guns, cloth and debt. In the South it was tied to the sale of captives. In Alaska, Russian companies forced Unangax and Alutiiq hunters to take sea otter for China. Weights here are our conversions. Smuggled furs are missing from every series.",
+ "summary": "Furs and deerskins were the main goods that the Native peoples of eastern and northern North America sold to Europeans. They hunted, dressed and often carried them. Beaver went to hatters. New France sent about 45 tonnes in 1677 and 108 tonnes in 1733. The London sales of the Hudson's Bay Company ran at about 26 tonnes a year around 1740. Deerskins went to leather workers and weighed far more: about 360 tonnes left the British mainland colonies in 1770. By customs value furs were small. British North America sent England 53,709 pounds' worth in 1775, probably two thirds of it from conquered Canada. The trade still shaped wars and alliances, because it brought guns, cloth and debt. In the South it was tied to the sale of captives. In Alaska, Russian companies forced Unangax and Alutiiq hunters to take sea otter for China. Weights here are our conversions. Smuggled furs are missing from every series.",
  "observations": [
   {
    "metric": "beaver shipped from Canada",
@@ -368,7 +368,7 @@
    "unit": "skins",
    "value": 15174,
    "scope": "West India Company",
-   "note": "Written in words. Most, not all, were beaver, so the weight is approximate. The year is the one before January 1633.",
+   "note": "Written in words. Most, not all, were beaver, so the weight is approximate. The year is the one before January 1633. Kept out of the beaver series.",
    "normalized": {
     "value": 10.1,
     "unit": "tonnes per year",
@@ -378,8 +378,7 @@
     "ocal1"
    ],
    "verification": "read_in_source",
-   "evidence": "The exports consisted of fifteen thousand, one hundred and seventy-four skins, the greater portion of which * De Vries. 140 HISTORY OF BOOK was beaver. These were valued at one hundred and forty- ^'v^ three thousand, one hundred and twenty",
-   "series": "hudson_river_beaver_skins"
+   "evidence": "The exports consisted of fifteen thousand, one hundred and seventy-four skins, the greater portion of which * De Vries. 140 HISTORY OF BOOK was beaver. These were valued at one hundred and forty- ^'v^ three thousand, one hundred and twenty"
   },
   {
    "metric": "beaver shipped from Fort Orange (Albany)",
@@ -398,7 +397,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "The number of furs exported this year from Fort Orange and vicinity, amounted to 34,840 beaver, and 300 otter skins. NEW NETHERLA",
-   "series": "hudson_river_beaver_skins"
+   "series": "hudson_river_beaver_skins",
+   "note": "One place only, so the whole colony shipped at least this much."
   },
   {
    "metric": "beaver shipped from New York",
@@ -688,7 +688,7 @@
    "unit": "pounds weight",
    "value": 355207,
    "scope": "year from Christmas to Christmas",
-   "note": "Read from an upside-down page, so treat the last digits with care.",
+   "note": "Do not chart. Read from an upside-down page. It implies 583 pounds to a hogshead, when the other years give about 510. Kept out of the series.",
    "normalized": {
     "value": 161.1,
     "unit": "tonnes per year",
@@ -700,8 +700,7 @@
     "crane2"
    ],
    "verification": "read_in_source",
-   "evidence": "T LCS 6SLT = 8SLT 609 LOCSSE 6SLT = 8SLI z [",
-   "series": "charles_town_deerskins_lb"
+   "evidence": "T LCS 6SLT = 8SLT 609 LOCSSE 6SLT = 8SLI z ["
   },
   {
    "metric": "deerskins exported from Georgia",
@@ -842,8 +841,8 @@
    "year": 1765,
    "unit": "pounds sterling (official values)",
    "value": 49293,
-   "scope": "British mainland colonies",
-   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices.",
+   "scope": "British mainland colonies, Canada probably included",
+   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices. 24,512 of this is one entry that first appears in 1765. It is almost certainly Canada, taken in 1760. The older colonies did not grow.",
    "source_ids": [
     "hsus"
    ],
@@ -857,8 +856,8 @@
    "year": 1775,
    "unit": "pounds sterling (official values)",
    "value": 53709,
-   "scope": "British mainland colonies",
-   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices.",
+   "scope": "British mainland colonies, Canada probably included",
+   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices. 34,486 of this is one entry that first appears in 1765. It is almost certainly Canada, taken in 1760. The older colonies did not grow.",
    "source_ids": [
     "hsus"
    ],
@@ -1124,13 +1123,13 @@
    "rank": 1,
    "labour": "Native traders brought the furs to the forts",
    "destination": "London",
-   "text": "The furs the Company sold in these ten years brought in 273,542 pounds.",
+   "text": "The furs the Company sold in these ten years brought in 273,542 pounds. Umfreville set costs of 209,896 pounds against that, which left a clear profit of 63,646.",
    "source_ids": [
     "umfr"
    ],
    "verification": "read_in_source",
-   "evidence": "Amount of the feveral Sales . 273,542 18 8 C",
-   "recalled_part": "Our sum from the 1749 report (see flows): trade goods cost 36,741 pounds and all costs together 194,174. That leaves about 79,000 pounds over ten years. So goods for Native traders came to about 13 per cent of sales."
+   "evidence": "Total Expences + 209,896. 3. 4 ~ Amount of the feveral Sales . 273,542 18 8 Clear Profits from the Trade i in Ten Years 63,646 15 4",
+   "recalled_part": "Our own sum from the 1749 report (see flows) finds lower costs, 194,174 pounds, and so about 79,000 left over. It counts trade goods at 36,741 pounds, about 13 per cent of sales. The two accounts do not agree on costs."
   },
   {
    "commodity": "early dividends from Hudson Bay",
@@ -1239,13 +1238,13 @@
   },
   {
    "aspect": "family",
-   "period": "about 1800",
-   "text": "The Russian company sent its best Native hunters to far islands and coasts. Langsdorff says they very rarely came home to their families.",
+   "period": "about 1805",
+   "text": "The Russian company sent the best hunters of Unalaska to far islands and coasts to take sea otter. Langsdorff says they very rarely came home to their families.",
    "source_ids": [
     "langs"
    ],
    "verification": "read_in_source",
-   "evidence": "ived from one of the Russian hunters established here some petrifactions, which he said came from the highest hill nearly in the centre of the island,, ‘This phenomenon appears so much the more striking, inasmuch as all the mountains from, Kaimschatka over the A!eu- tian islands"
+   "evidence": "being in the habit of; sending the .bést, hunters | from. hence. to. the Islands of St. George and, St. Paul, to Kodiak, and evento the north-east Coast of America, to chase the large sea-atters ; and it is very rarely that any of these people ever return to the bosoms of their families."
   },
   {
    "aspect": "work",
@@ -1489,7 +1488,8 @@
     "nycd9"
    ],
    "verification": "read_in_source",
-   "evidence": "This is about all the Beaver received for the whole period of Oudiette's lease (fcrme.) 895,581 lbs. Average 89,588 lbs. It is to be observed that the consumption of Beaver in France has ordinarily been about 40 to 45 thousand pounds a year, assorted, f fat and J dry. The surplus of said Beaver which consisted of dry, and of skins suitable for Russia, was sent to Holland, except some trifling portion occasionally sold in France ; this however was small. M. d"
+   "evidence": "This is about all the Beaver received for the whole period of Oudiette's lease (fcrme.) 895,581 lbs. Average 89,588 lbs. It is to be observed that the consumption of Beaver in France has ordinarily been about 40 to 45 thousand pounds a year, assorted, f fat and J dry. The surplus of said Beaver which consisted of dry, and of skins suitable for Russia, was sent to Holland, except some trifling portion occasionally sold in France ; this however was small. M. d",
+   "note": "The yearly rows add up to 895,581, which makes the average 89,558. The printed 89,588 looks like a slip."
   },
   {
    "commodity": "beaver",
@@ -1674,7 +1674,7 @@
    "evidence": "8,265 78,115 15,125 4,921,020 18,912 91,486 799,622"
   },
   {
-   "commodity": "deerskins",
+   "commodity": "skins, mostly deer",
    "from_place": "florida",
    "to_place": "england",
    "from": 1771,
@@ -1692,7 +1692,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "om her neighbors were in five or six figures : Pensacola and Mowat: East Florida as a British Province, 1763-1784 79 Mobile exported nearly two hundred and fifty thousand pounds of skins in 1771",
-   "note": "Written in words in the source: nearly two hundred and fifty thousand."
+   "note": "Written in words in the source: nearly two hundred and fifty thousand.",
+   "recalled_part": "The source says only \"skins\". That most were deerskins is general knowledge."
   },
   {
    "commodity": "deerskins",
@@ -1756,7 +1757,7 @@
   },
   {
    "commodity": "beaver",
-   "from_place": "hudsons_bay",
+   "from_place": "england",
    "to_place": "russia",
    "from": 1694,
    "to": 1696,
@@ -1772,7 +1773,9 @@
     "copybook"
    ],
    "verification": "read_in_source",
-   "evidence": "1694 more effective measures were called for. In that year, 10,300 skins were sold to Henry Summers on the guarantee that they would be re-exported to Archangel,! and at the same time the Company began to export on its own account. By March 1696, about 50,000 skins had been shipped abroad.2, Some went to Hamburg and Amsterdam, but the greater part was sent either directly or indirectly to Russia. In 1695 Charles Goodfellow was appointed the Company’s agent in Ru"
+   "evidence": "1694 more effective measures were called for. In that year, 10,300 skins were sold to Henry Summers on the guarantee that they would be re-exported to Archangel,! and at the same time the Company began to export on its own account. By March 1696, about 50,000 skins had been shipped abroad.2, Some went to Hamburg and Amsterdam, but the greater part was sent either directly or indirectly to Russia. In 1695 Charles Goodfellow was appointed the Company’s agent in Ru",
+   "reexport": true,
+   "note": "Sent on from London. These skins had already come from Hudson Bay, so do not add them to the Bay shipments."
   },
   {
    "commodity": "fine beaver",
@@ -1824,7 +1827,8 @@
     "bancal"
    ],
    "verification": "read_in_source",
-   "evidence": "Before 1790 the whole number of otter-skins from both Californias sent to Manila on account of the royal treasury under Basadre's system was 9,729, the total cost at Manil"
+   "evidence": "Before 1790 the whole number of otter-skins from both Californias sent to Manila on account of the royal treasury under Basadre's system was 9,729, the total cost at Manil",
+   "note": "Counts \"both Californias\", so it includes Baja California."
   }
  ],
  "events": [
@@ -2279,7 +2283,7 @@
   "Furs in 1770. Historical Statistics has 91,486 pounds sterling for furs. Timothy Pitkin has 119,224 for furs and peltry with Canada included. Pitkin probably counts deerskins, but does not say so.",
   "Louisiana, 1743 to 1746. One estimate has 55,000 pounds of peltry sent to France in four years. Two other writers of the time say about 200,000.",
   "Overhunting. Bartram blamed Native hunters dazzled by foreign goods. Carlos and Lewis find overhunting of beaver only where French and English buyers bid against each other. Their study covers Hudson Bay, not the southern deer country.",
-  "Russian catch. Petroff has 111,694 sea otter for 1745 to 1797 and Dall has 114,195. Dixon guessed in 1789 that the Russians took fewer than 500 a year, which neither total supports."
+  "Russian catch. Petroff has 111,694 sea otter for 1745 to 1797 and Dall has 114,195. Dixon guessed in 1789 that the Russians took fewer than 500 a year on the American coast. He was not counting the Aleutian Islands, so his guess does not test either total."
  ],
  "gaps": [
   "How much beaver was smuggled between Montreal and Albany. Contemporaries call it large and give no total. Jean Lunn's article of 1939 and Thomas Norton, The Fur Trade in Colonial New York (1974), would help. We could not open either.",

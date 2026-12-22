@@ -45,7 +45,7 @@
    "value": 518829,
    "unit": "pounds sterling a year, official values",
    "scope": "the 13 mainland colonies, England only (not Scotland)",
-   "note": "Average of 1721-1730.",
+   "note": "Average of 1721-1730. The series has no point for 1711-20.",
    "series": "mainland_sells_to_england",
    "derived": true,
    "formula": "mean of the ten yearly totals 1721-1730",
@@ -62,7 +62,7 @@
    "value": 471340,
    "unit": "pounds sterling a year, official values",
    "scope": "the 13 mainland colonies, England only (not Scotland)",
-   "note": "Average of 1721-1730.",
+   "note": "Average of 1721-1730. The series has no point for 1711-20.",
    "series": "mainland_buys_from_england",
    "derived": true,
    "formula": "mean of the ten yearly totals 1721-1730",
@@ -232,7 +232,7 @@
    "value": 2971239,
    "unit": "pounds sterling a year, official values",
    "scope": "the 13 mainland colonies, England only (not Scotland)",
-   "note": "Average of 1771-74.",
+   "note": "Average of 1771-74. 1773 is disputed by 100,000. With the lower figure the average is 2,946,239.",
    "series": "mainland_buys_from_england",
    "derived": true,
    "formula": "(4,202,472 + 3,012,635 + 2,079,412 + 2,590,437) / 4",
@@ -340,13 +340,13 @@
    "metric": "share of England's exports going to the mainland colonies",
    "group": "n/a",
    "year": 1773,
-   "value": 14.1,
+   "value": 14.0,
    "unit": "percent of value",
    "scope": "the 13 mainland colonies",
-   "note": "2,079,412 is the corrected colony total in Historical Statistics. In 1774 it was 16.3.",
+   "note": "Historical Statistics adds 100,000 to Virginia and Maryland for 1773, so we add it to England's total too. With both printed figures left alone the share is 13.4. In 1774 it was 16.3.",
    "series": "share_of_english_exports",
    "derived": true,
-   "formula": "2,079,412 / 14,763,253 x 100",
+   "formula": "2,079,412 / (14,763,253 + 100,000) x 100",
    "source_ids": [
     "macp3",
     "hs_z"
@@ -375,13 +375,13 @@
    "metric": "goods bought by the sugar islands from England",
    "group": "n/a",
    "year": 1698,
-   "value": 306305,
+   "value": 306309,
    "unit": "pounds sterling, official values",
    "scope": "the British sugar islands named in the note, England only",
-   "note": "Same five islands.",
+   "note": "Same five islands. The scan garbles Jamaica's last digit. The printed surplus of 68,789 shows it is 120,778.",
    "series": "islands_buy_from_england",
    "derived": true,
-   "formula": "Antigua 20,758 + Barbados 146,851 + Jamaica 120,774 + Montserrat 3,372 + Nevis 14,550",
+   "formula": "Antigua 20,758 + Barbados 146,851 + Jamaica 120,778 + Montserrat 3,372 + Nevis 14,550",
    "source_ids": [
     "whitworth"
    ],
@@ -395,15 +395,16 @@
    "value": 2715052,
    "unit": "pounds sterling, official values",
    "scope": "Antigua, Barbados, Dominica, Grenada, Jamaica, Montserrat, Nevis, St Kitts, St Vincent, Tobago, Tortola, England only",
-   "note": "Eleven islands. The scan prints Jamaica as 1,266,888; the column total fits 1,286,888. Uncertain by about 20,000.",
+   "note": "Eleven islands. This scan prints Jamaica as 1,266,888. Whitworth's table for the same year prints 1,286,888.",
    "series": "islands_sell_to_england",
    "derived": true,
    "formula": "112,779 + 168,682 + 248,868 + 445,041 + 1,286,888 + 47,911 + 39,299 + 150,512 + 145,619 + 20,453 + 49,000",
    "source_ids": [
-    "macp3"
+    "macp3",
+    "whitworth"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4"
+   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4 [...] Jamaica, | -11-1,286,888\\16| 6 683,451 810 603, 437 71 8 — | -'= | Montſerrat, 7 i 47,911112| 81] 14,974 6| 10 32,937 6] 7 —— | 8 f Nevis, oy 39,299} 7| 6 95181714 8"
   },
   {
    "metric": "goods bought by the sugar islands from England",
@@ -412,15 +413,16 @@
    "value": 1254213,
    "unit": "pounds sterling, official values",
    "scope": "Antigua, Barbados, Dominica, Grenada, Jamaica, Montserrat, Nevis, St Kitts, St Vincent, Tobago, Tortola, England only",
-   "note": "Same eleven islands. Three badly printed digits (Jamaica, Montserrat, Nevis) were repaired.",
+   "note": "Same eleven islands. Badly printed digits for Jamaica, Montserrat and Nevis were repaired. Whitworth's table for the same year agrees.",
    "series": "islands_buy_from_england",
    "derived": true,
    "formula": "93,323 + 148,817 + 43,679 + 102,761 + 683,451 + 14,974 + 9,181 + 62,607 + 38,444 + 30,049 + 26,927",
    "source_ids": [
-    "macp3"
+    "macp3",
+    "whitworth"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4"
+   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4 [...] Jamaica, | -11-1,286,888\\16| 6 683,451 810 603, 437 71 8 — | -'= | Montſerrat, 7 i 47,911112| 81] 14,974 6| 10 32,937 6] 7 —— | 8 f Nevis, oy 39,299} 7| 6 95181714 8"
   },
   {
    "metric": "goods sent from England to Jamaica",
@@ -600,10 +602,10 @@
    "metric": "goods sold to England, yearly average by region",
    "group": "n/a",
    "year": 1765,
-   "value": 72908,
+   "value": 62908,
    "unit": "pounds sterling a year, official values",
    "scope": "New York, England only",
-   "note": "Average of 1761-70.",
+   "note": "Average of 1761-70. The scan prints 1763 as 153,989. The total for the year fits only 53,989.",
    "series": "sells_by_region",
    "derived": true,
    "formula": "mean of the ten yearly totals 1761-70",
@@ -1457,13 +1459,13 @@
   {
    "aspect": "law",
    "period": "1735",
-   "text": "South Carolina law set the cloth enslaved people might wear: nothing better than \"negro cloth\", duffels, coarse kersey and osnaburg.",
+   "text": "South Carolina law set the cloth enslaved people might wear: nothing finer than \"negro cloth\", duffels, coarse kersey, osnaburg, checked linen or coarse calico. Liveried servants were exempt.",
    "recalled_part": "Much of it was woven in Britain and Germany for this market.",
    "source_ids": [
     "statutes7"
    ],
    "verification": "read_in_source",
-   "evidence": "finer, other, or of greater value, than negro cloth, duffelds, coarse kearsies, osnabrigs"
+   "evidence": "(except livery men or boys,) shall permit or suffer such negro or other slave to have or wear any sort of apparel whatsoever, finer, other, or of greater value, than negro cloth, duffelds, coarse kearsies, osnabrigs, blue linnen, checked linen or coarse garlix or calicoes, checked cottons or scotch plaids"
   },
   {
    "aspect": "dress",
@@ -1783,7 +1785,8 @@
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "1,925,571 1,336,122 2,157,218 1,900,923 1,804,333 1,944,114 2,249,710 1,631,997 1,377,160 1,652,078"
+   "evidence": "1,925,571 1,336,122 2,157,218 1,900,923 1,804,333 1,944,114 2,249,710 1,631,997 1,377,160 1,652,078",
+   "note": "The same goods as the six regional flows in the English customs table dossier. Show one set, not both."
   },
   {
    "commodity": "tobacco, rice, indigo, timber and other colonial goods",
@@ -1800,7 +1803,8 @@
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "1,015,535 1,060,206 1,251,454 1,096,079 1,043,958 1,151,698 I, 110,572 II, 106,161 742,632 847,892"
+   "evidence": "1,015,535 1,060,206 1,251,454 1,096,079 1,043,958 1,151,698 I, 110,572 II, 106,161 742,632 847,892",
+   "note": "The same goods as the six regional flows in the English customs table dossier. Show one set, not both."
   },
   {
    "commodity": "manufactures",
@@ -1913,7 +1917,8 @@
     "dahlgren"
    ],
    "verification": "read_in_source",
-   "evidence": "marchandises pour une valeur de 5o millions de livres ; environ un tiers de ces produits restait en Espagne, les deux autres tiers passaient aux Indes (2). La part de l'Espagne dans les chargements des (lottes et des galions se bor- nait à environ 2.5oo.ooo livres. L'auteur que nous citons évalue la part des différentes nations aux « retours des Indes » de la façon"
+   "evidence": "marchandises pour une valeur de 5o millions de livres ; environ un tiers de ces produits restait en Espagne, les deux autres tiers passaient aux Indes (2). La part de l'Espagne dans les chargements des (lottes et des galions se bor- nait à environ 2.5oo.ooo livres. L'auteur que nous citons évalue la part des différentes nations aux « retours des Indes » de la façon",
+   "note": "Two thirds of this appears again in the flow from Spain to Spanish America. Do not add the two."
   },
   {
    "commodity": "foreign cloth and manufactures",
@@ -1993,7 +1998,7 @@
     "formula": "pesos x 27.045 g x 0.903 fine / 1000"
    },
    "text": "Humboldt's estimate. It includes some Asian goods. Smuggling made up a quarter at most.",
-   "note": "The scan prints 59 as 5g.",
+   "note": "The scan prints 59 as 5g. Includes goods that went through Cadiz, so it overlaps the flows out of Spain. Do not add.",
    "source_ids": [
     "humboldt4"
    ],
@@ -2057,13 +2062,13 @@
   },
   {
    "year": 1709,
-   "title": "Saint-Malo brings home the silver",
-   "text": "In a year of disaster for France, Saint-Malo merchants took 30 million pesos in coin, earned on the Pacific coast of South America, to the French mints.",
+   "title": "The South Sea silver comes home",
+   "text": "In a year of disaster for France, ships back from Peru and Chile declared about 3.4 million pesos in silver and gold. Rumour had made it 30 million livres.",
    "source_ids": [
-    "arnould"
+    "dahlgren"
    ],
    "verification": "read_in_source",
-   "evidence": "avoit ouvert aux bâtimens françois f à l'exclusion des autres nations, les côtes du Chili et du Pérou, et tous les ports de la mer du Sud ; notre commerce profita <îe cette facilité pour approvisionner les riches colonies espagnoles de toute sorte / de marchandises de France et d'Europe. 11 en rapporta des sommes si considéra- bles en piastres , qu'en 1709, époque si fameuse des calamités de la France , les négocians deSt*-Malo portèrent aux hôtels des monnoies , afin d'augmenter le numéraire , pour 3o millions de pias- tres. La paix d'Utrecht en 1713, ayant fermé aux François , comme aux autres nations , la mer du Su"
+   "evidence": "Les déclara- tions que Pontchartrain lui-même avait jugées dignes de foi ne signalèrent qu'une somme totale de 3.396.174 piastres (3). [...] Le bruit qui s'était d'abord répandu au moment du retour de Chabert, avait mentionné une somme de trente millions (1)"
   },
   {
    "year": 1713,
@@ -2384,14 +2389,15 @@
  "disputes": [
   "Scotland's table has its headings the wrong way round. Historical Statistics calls £374,472 (1771) the colonies' exports to Scotland and £606,464 their imports. Macpherson's table for 1773 has Scotland importing £525,000 from America and exporting £241,000, which matches the table only if the columns are swapped. The figures for New York under British occupation point the same way. This dossier swaps them.",
   "Customs values are not market values. The books give England's sales to the mainland colonies in 1772 as £3.01 million. Shepherd and Walton put imports from all of Great Britain and Ireland, over a wider area, at £4.08 million at market prices, freight included. The two series should never share one axis.",
-  "Virginia and Maryland in 1773. Macpherson prints imports from England of £328,904. Historical Statistics corrects this to £428,904, and the total then adds up. The corrected figure is used here.",
-  "Spanish goods sold through smuggling. Bourgoing says the English made 20 million pesos a year from it after 1763. Humboldt says that sum, added to the silver registered at Cadiz, is more than the mines produced, and he puts smuggling at no more than a quarter of imports in peacetime. Edwards' figure of £1.5 million a year about 1700 is also hard to square with the £120,774 of goods England shipped to Jamaica in 1698.",
+  "Virginia and Maryland in 1773. Macpherson and Whitworth print imports from England of £328,904, and England's printed total for the year adds up only with that. Historical Statistics corrects it to £428,904, and its own colony total adds up with that. The corrected figure is used here. If it is wrong, the colonies bought £1.98 million that year, not £2.08 million.",
+  "Spanish goods sold through smuggling. Bourgoing says the English made 20 million pesos a year from it after 1763. Humboldt says that sum, added to the silver registered at Cadiz, is more than the mines produced, and he puts smuggling at no more than a quarter of imports in peacetime. Edwards' figure of £1.5 million a year about 1700 is also hard to square with the £120,778 of goods England shipped to Jamaica in 1698.",
   "Smuggling into the mainland colonies. Historical Statistics says it was not a material factor in the English series. For tea it was: Schlesinger reckons over nine tenths was smuggled in 1771. Both can be true, since the tea came from the Dutch and others and never touched English books.",
   "New Granada and Peru. The colony dossiers give legal imports of about 2.3 million pesos a year for New Granada (1784-88) and 8.4 million, then 5.8 million, for Peru (1785-94). Humboldt's 5.7 million for New Granada with Quito and 11.5 million for Peru with Chile cover wider areas, later years and smuggled goods.",
   "French goods for the islands. Arnould gives 77.9 million livres for all the French islands about 1787. The Saint-Domingue dossier gives 86.4 million for that colony alone in 1788. The larger figure is probably in colonial livres, worth two thirds of the French livre. That would make it about 58 million.",
   "Pennsylvania in 1766. Franklin said the colony bought more than £500,000 a year from Britain and sold it no more than £40,000. The customs books show £363,368 and £25,148 for 1765. His figure came from merchants and may include Scotland, Ireland and market prices.",
   "New Jersey. Its governor put British goods used there at £20,000 a year in 1749. Direct imports in 1769 were only £1,991, because the goods came through New York and Philadelphia. The customs series counts goods where they landed, not where they were used.",
-  "Spain in 1778. Bourgoing's printed total for foreign goods, 40.3 million reales, is smaller than the sum of his own rows, about 45.7 million. His printed total for all exports in 1788, about 360.7 million, should be 300.7 million."
+  "Spain in 1778. Bourgoing's printed total for foreign goods, 40.3 million reales, is smaller than the sum of his own rows, about 45.7 million. His printed total for all exports in 1788, about 360.7 million, should be 300.7 million.",
+  "The South Sea silver of 1709. Arnould (1791) says Saint-Malo merchants took 30 million pesos to the mints. Dahlgren went through the archives and found 3,396,174 pesos declared. He traces the 30 million to a rumour, in livres and not pesos. He also thinks the owners hid a great deal, so the true sum is unknown."
  ],
  "gaps": [
   "Who gained from the sugar islands' surplus. The books show goods, not rent, interest, commissions or slave purchases. R. B. Sheridan, Sugar and Slavery (1974), and the Slavery Compensation records would help; neither could be opened.",

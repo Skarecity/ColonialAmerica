@@ -24,8 +24,7 @@
    "value": 300000,
    "unit": "dry fish (a count of fish, not a weight)",
    "scope": "Massachusetts Bay",
-   "note": "A count of single fish. It must not be plotted as quintals.",
-   "series": "cod_new_england",
+   "note": "A count of single fish. It must not be plotted as quintals. Kept out of the cod series.",
    "source_ids": [
     "winthrop"
    ],
@@ -39,8 +38,7 @@
    "value": 100000,
    "unit": "quintals of dried fish",
    "scope": "Massachusetts merchants, to Portugal, Spain and Italy",
-   "note": "\"About\", per year, at the close of the 1600s. Written in words in the source. Sabine cites Daniel Neal. Leaves out fish sent to the West Indies.",
-   "series": "cod_new_england",
+   "note": "\"About\", per year, at the close of the 1600s. Written in words in the source. Sabine cites Daniel Neal. Leaves out fish sent to the West Indies. Kept out of the cod series, which counts exports to all places.",
    "normalized": {
     "value": 5080,
     "unit": "tonnes per year",
@@ -60,7 +58,7 @@
    "unit": "quintals of dried fish",
    "scope": "Massachusetts Bay, both customs districts",
    "note": "From the customs-house books, seen by Douglass on his arrival.",
-   "series": "cod_new_england",
+   "series": "cod_massachusetts_exports",
    "normalized": {
     "value": 6116,
     "unit": "tonnes per year",
@@ -79,8 +77,7 @@
    "value": 230000,
    "unit": "quintals of dried fish",
    "scope": "New England",
-   "note": "A contemporary reckoning of a year's output, with 5,000 to 6,000 men employed. Sabine gives the same round number for 1741.",
-   "series": "cod_new_england",
+   "note": "A contemporary reckoning of a year's output, with 5,000 to 6,000 men employed. Sabine gives the same round number for 1741. This is fish made in all New England, not fish exported from Massachusetts, so it is kept out of the series.",
    "normalized": {
     "value": 11685,
     "unit": "tonnes per year",
@@ -100,7 +97,7 @@
    "unit": "quintals of dried fish",
    "scope": "Massachusetts Bay",
    "note": "\"About\". The last year of a war with France. Douglass sets it beside 1716 to show decline.",
-   "series": "cod_new_england",
+   "series": "cod_massachusetts_exports",
    "normalized": {
     "value": 2693,
     "unit": "tonnes per year",
@@ -119,8 +116,7 @@
    "value": 300000,
    "unit": "quintals of dried fish",
    "scope": "All British North America, Newfoundland included",
-   "note": "Merchantable cod only, \"about\". Refuse fish is not counted. Newfoundland alone made more in most years nearby: see disputes.",
-   "series": "cod_all_british_america",
+   "note": "Merchantable cod only, \"about\". Refuse fish is not counted. Newfoundland alone made more in most years nearby: see disputes. Not comparable with the 1770 figure, which counts all grades exported. Do not join the two.",
    "normalized": {
     "value": 15241,
     "unit": "tonnes per year",
@@ -180,7 +176,7 @@
    "unit": "quintals of dried fish",
    "scope": "Massachusetts, Maine included",
    "note": "Yearly average for 1765-1775, placed at the middle year. Written in words in the source. 665 vessels and 4,405 seamen.",
-   "series": "cod_new_england",
+   "series": "cod_massachusetts_exports",
    "normalized": {
     "value": 17847,
     "unit": "tonnes per year",
@@ -199,8 +195,7 @@
    "value": 660003,
    "unit": "quintals of dried fish",
    "scope": "All British continental colonies, with Newfoundland, the Bahamas and Bermuda",
-   "note": "Meant to include Newfoundland, but too low to hold all of its catch: see disputes. Not comparable with the New England series. Checked: 22,086 to Great Britain, 450 to Ireland, 431,386 to southern Europe and 206,081 to the West Indies add up exactly.",
-   "series": "cod_all_british_america",
+   "note": "Meant to include Newfoundland, but too low to hold all of its catch: see disputes. Not comparable with the New England series. Checked: 22,086 to Great Britain, 450 to Ireland, 431,386 to southern Europe and 206,081 to the West Indies add up exactly. Do not join it to the 1747 figure.",
    "normalized": {
     "value": 33530,
     "unit": "tonnes per year",
@@ -221,7 +216,7 @@
    "unit": "quintals of dried fish",
    "scope": "Massachusetts, Maine included",
    "note": "Yearly average for 1786-1790. Written in words in the source. 539 vessels and 3,287 seamen.",
-   "series": "cod_new_england",
+   "series": "cod_massachusetts_exports",
    "normalized": {
     "value": 12734,
     "unit": "tonnes per year",
@@ -587,8 +582,7 @@
    "value": 84012,
    "unit": "barrels",
    "scope": "North Carolina, pitch, tar and turpentine",
-   "note": "\"It was later stated\". Doubtful: see disputes.",
-   "series": "naval_stores_north_carolina",
+   "note": "\"It was later stated\". Doubtful: see disputes. Do not chart as a trend: the 36,647 barrels reported for 1764 contradict it.",
    "normalized": {
     "value": 10670,
     "unit": "tonnes per year",
@@ -607,8 +601,7 @@
    "value": 127780,
    "unit": "barrels",
    "scope": "North Carolina, pitch, tar and turpentine",
-   "note": "Official reports for 1768-69. A higher total than all the colonies together in the 1770 account: see disputes.",
-   "series": "naval_stores_north_carolina",
+   "note": "Official reports for 1768-69. A higher total than all the colonies together in the 1770 account: see disputes. Do not chart as a trend.",
    "normalized": {
     "value": 16229,
     "unit": "tonnes per year",
@@ -1322,7 +1315,7 @@
   {
    "aspect": "towns",
    "period": "after 1764",
-   "text": "Black mariners came to Nantucket to man the whalers. Many stayed, headed families, and built a quarter called New Guinea.",
+   "text": "Black men, and some Native men, were brought to Nantucket to man the whalers. Many of the Black sailors stayed, headed families, and built a quarter called New Guinea.",
    "source_ids": [
     "macy"
    ],

@@ -2,7 +2,7 @@
  "id": "flow_silver_gold",
  "name": "Silver and gold",
  "kind": "flow",
- "summary": "Silver was the main thing Spain took from America, and gold the main thing Portugal took from Brazil. In 1601-1620 about half of the silver came from Potosí in Upper Peru, much of it dug by Andean men drafted by force. By 1781-1800 New Spain made about seven tenths of a total twice as large, mostly with paid workers. Gold came from river gravels in New Granada and Brazil, where most of the diggers were enslaved Africans.\nRegistered treasure at Seville peaked in the 1590s at nearly seven million pesos a year. About a quarter belonged to the king. Much of the rest passed on to France, England, Holland and Genoa. A second stream crossed the Pacific to Manila and China, often far above the legal limit. A third never left the empire: from 1766 to 1791 the Crown sent far more Mexican silver to Havana and other garrisons than to Spain. All output totals are estimates, because no one could count what was smuggled.",
+ "summary": "Silver was the main thing Spain took from America. Gold was the main thing Portugal took from Brazil for part of the 18th century; before that it was sugar. In 1601-1620 about half of the silver came from Potosí in Upper Peru, much of it dug by Andean men drafted by force. By 1781-1800 New Spain made about seven tenths of a total twice as large, mostly with paid workers. Gold came from river gravels in New Granada and Brazil, where most of the diggers were enslaved Africans.\nRegistered treasure at Seville peaked in the 1590s at nearly seven million pesos a year. About a quarter belonged to the king. Much of the rest passed on to France, England, Holland and Genoa. A second stream crossed the Pacific to Manila and China, often far above the legal limit. A third never left the empire: from 1766 to 1791 the Crown sent far more Mexican silver to Havana and other garrisons than to Spain. All output totals are estimates, because no one could count what was smuggled.",
  "observations": [
   {
    "metric": "silver output, yearly average",
@@ -1822,7 +1822,7 @@
    "value": 15000,
    "unit": "people",
    "scope": "Potosí, end of the 16th century",
-   "note": "Indigenous workers under the mita draft. The charcas dossier has the official quota lists.",
+   "note": "Humboldt's round number for Indigenous workers under the mita draft. It is close to the yearly quota on paper (13,340 men in 1578, 13,300 in 1628, in the charcas dossier). Only about a third of a quota, 4,453 men in 1578, worked at one time. Do not chart 15,000 as attendance.",
    "source_ids": [
     "humboldt3"
    ],
@@ -1831,12 +1831,12 @@
   },
   {
    "metric": "paid mine workers",
-   "group": "mixed",
+   "group": "n/a",
    "year": 1803,
    "value": 2000,
    "unit": "people",
    "scope": "Potosí",
-   "note": "Humboldt says \"not more than\" this. It seems to leave out people still drafted under the mita.",
+   "note": "Humboldt says \"not more than\" this. It seems to leave out people still drafted under the mita. He does not say who the miners were.",
    "source_ids": [
     "humboldt3"
    ],
@@ -1909,7 +1909,7 @@
    "rank": 1,
    "labour": "Andean men drafted by the mita, beside hired workers",
    "destination": "Lima or Buenos Aires, then Spain",
-   "text": "Late in the 16th century 15,000 Indigenous people were forced to work in the mines and mills of Potosí. By about 1803 Humboldt was told of no more than 2,000 miners, paid by the day.",
+   "text": "Humboldt says 15,000 Indigenous people were forced to work in the mines and mills of Potosí late in the 16th century. That is close to the yearly draft quota, not a count of people at work on one day. By about 1803 Humboldt was told of no more than 2,000 miners, paid by the day.",
    "recalled_part": "The mita still existed in 1803; it was abolished in 1812.",
    "source_ids": [
     "humboldt3"
@@ -1925,7 +1925,7 @@
    "labour": "mostly free wage workers by 1800",
    "destination": "Veracruz and Spain; Acapulco and Manila",
    "text": "Humboldt found no one forced into the mines of New Spain, \"Indian or Mestizoe\".",
-   "recalled_part": "In the 16th century these mines used enslaved Native people, enslaved Africans and village drafts.",
+   "recalled_part": "In the 16th century these mines used enslaved Native people, enslaved Africans and village drafts. Drafts of village men to some mines, Real del Monte among them, went on into the 18th century, so his claim is too strong.",
    "source_ids": [
     "humboldt3"
    ],
@@ -1944,7 +1944,8 @@
     "humboldt3"
    ],
    "verification": "read_in_source",
-   "evidence": "The number of negro slaves who collect the gold (negros mazomoreros) amounted in 1770 to 1462 ; and in I778 to 4896 individuals. The gold of Antioquia of which the town of Mom- pox may"
+   "evidence": "The number of negro slaves who collect the gold (negros mazomoreros) amounted in 1770 to 1462 ; and in I778 to 4896 individuals. The gold of Antioquia of which the town of Mom- pox may",
+   "note": "The two years may not be a rise. The new_granada dossier shows that 4,896 is the number of enslaved men in the whole province, while the figures for 1770 and 1788 (4,296) were counted for the mines. Do not chart them as one line."
   },
   {
    "commodity": "gold (Brazil)",
@@ -2088,7 +2089,7 @@
    "from": 1573,
    "to": 1812,
    "nature": "forced_labour",
-   "text": "Potosí was worked by draft. Humboldt puts it at 15,000 people late in the 16th century.",
+   "text": "Potosí was worked by draft. Humboldt puts it at 15,000 people late in the 16th century, a round figure close to the yearly quota.",
    "recalled_part": "Viceroy Toledo set up the mita in 1573 and it lasted until 1812. Families often travelled with the drafted men, and whole villages emptied to escape it.",
    "source_ids": [
     "humboldt3"
@@ -2167,8 +2168,8 @@
    "from": 1628,
    "to": 1628,
    "nature": "war",
-   "text": "Piet Heyn's Dutch fleet captured all but three ships of a Spanish treasure fleet. The only other fleets lost to enemies were those Blake destroyed for England in 1656 and 1657.",
-   "recalled_part": "It was the fleet from Mexico, caught at Matanzas in Cuba. The silver helped pay for the Dutch attack on Pernambuco in 1630.",
+   "text": "Piet Heyn's Dutch fleet captured all but three ships of a Spanish treasure fleet. Elliott counts only two other times when enemies got the better of the treasure fleets: 1656 and 1657, by Blake for England.",
+   "recalled_part": "It was the fleet from Mexico, caught at Matanzas in Cuba. The silver helped pay for the Dutch attack on Pernambuco in 1630. Elliott is writing of the Habsburg period. Another fleet was lost at Vigo in 1702.",
    "source_ids": [
     "elliott"
    ],
@@ -2260,7 +2261,7 @@
   {
    "from": 1766,
    "to": 1791,
-   "text": "Mexico's mines paid for Spain's empire more than for Spain. In 26 years the Crown shipped 115 million pesos from Veracruz to its Caribbean colonies and 45 million to Spain.",
+   "text": "Mexico's royal treasury paid for other colonies more than for Spain. In 26 years the Crown shipped 115 million pesos from Veracruz to Havana, Puerto Rico and Louisiana and 45 million to Spain.",
    "recalled_part": "The totals add the two periods in Humboldt's table.",
    "source_ids": [
     "humboldt_fr4"
@@ -2470,7 +2471,8 @@
     "humboldt_fr4"
    ],
    "verification": "read_in_source",
-   "evidence": "1 15,027,072 29,581,982 Havane, Portorico et Loui- j siane , pour le compte 1 du roi , d’après le Ta-* bleau JI ( C ) J 1 36,259,508 78,846,695 Espagne et îles Antilles , j po"
+   "evidence": "1 15,027,072 29,581,982 Havane, Portorico et Loui- j siane , pour le compte 1 du roi , d’après le Ta-* bleau JI ( C ) J 1 36,259,508 78,846,695 Espagne et îles Antilles , j po",
+   "note": "This covers Puerto Rico and Louisiana as well as Cuba. It overlaps the yearly subsidies of 1788-1792 below. Do not add the two."
   },
   {
    "commodity": "Crown silver",
@@ -2491,7 +2493,8 @@
     "humboldt_fr4"
    ],
    "verification": "read_in_source",
-   "evidence": "1 15,027,072 29,581,982 Havane, Portorico et Loui- j siane , pour le compte 1 du roi , d’après le Ta-* bleau JI ( C ) J 1 36,259,508 78,846,695 Espagne et îles Antilles , j po"
+   "evidence": "1 15,027,072 29,581,982 Havane, Portorico et Loui- j siane , pour le compte 1 du roi , d’après le Ta-* bleau JI ( C ) J 1 36,259,508 78,846,695 Espagne et îles Antilles , j po",
+   "note": "This covers Puerto Rico and Louisiana as well as Cuba. It overlaps the yearly subsidies of 1788-1792 below. Do not add the two."
   },
   {
    "commodity": "silver (situado, a yearly subsidy)",
@@ -2511,7 +2514,8 @@
     "humboldt_fr5"
    ],
    "verification": "read_in_source",
-   "evidence": "5oo,ooo 1,826,000 2. La Floride. > . . i5 1,000 3. Portorico. * 377,000 4. Les îles Philippines 25 0,000 5. La Louisiane. 557,000 6. L’île de la Trinité 200,000 7. Partie espagnole de S.-Domingue. 274,000 3,6 35,000 CHAPITRE XIV."
+   "evidence": "5oo,ooo 1,826,000 2. La Floride. > . . i5 1,000 3. Portorico. * 377,000 4. Les îles Philippines 25 0,000 5. La Louisiane. 557,000 6. L’île de la Trinité 200,000 7. Partie espagnole de S.-Domingue. 274,000 3,6 35,000 CHAPITRE XIV.",
+   "note": "Overlaps the Crown silver counted in the flow for 1779-1791. Do not add the two."
   },
   {
    "commodity": "silver (situado, a yearly subsidy)",
@@ -2531,7 +2535,8 @@
     "humboldt_fr5"
    ],
    "verification": "read_in_source",
-   "evidence": "5oo,ooo 1,826,000 2. La Floride. > . . i5 1,000 3. Portorico. * 377,000 4. Les îles Philippines 25 0,000 5. La Louisiane. 557,000 6. L’île de la Trinité 200,000 7. Partie espagnole de S.-Domingue. 274,000 3,6 35,000 CHAPITRE XIV."
+   "evidence": "5oo,ooo 1,826,000 2. La Floride. > . . i5 1,000 3. Portorico. * 377,000 4. Les îles Philippines 25 0,000 5. La Louisiane. 557,000 6. L’île de la Trinité 200,000 7. Partie espagnole de S.-Domingue. 274,000 3,6 35,000 CHAPITRE XIV.",
+   "note": "Overlaps the Crown silver counted in the flow for 1779-1791. Do not add the two."
   },
   {
    "commodity": "silver (situado, a yearly subsidy)",
@@ -2553,7 +2558,8 @@
     "humboldt_fr5"
    ],
    "verification": "read_in_source",
-   "evidence": "5oo,ooo 1,826,000 2. La Floride. > . . i5 1,000 3. Portorico. * 377,000 4. Les îles Philippines 25 0,000 5. La Louisiane. 557,000 6. L’île de la Trinité 200,000 7. Partie espagnole de S.-Domingue. 274,000 3,6 35,000 CHAPITRE XIV."
+   "evidence": "5oo,ooo 1,826,000 2. La Floride. > . . i5 1,000 3. Portorico. * 377,000 4. Les îles Philippines 25 0,000 5. La Louisiane. 557,000 6. L’île de la Trinité 200,000 7. Partie espagnole de S.-Domingue. 274,000 3,6 35,000 CHAPITRE XIV.",
+   "note": "Overlaps the Crown silver counted in the flow for 1779-1791. Do not add the two."
   },
   {
    "commodity": "silver (situado, a yearly subsidy)",
@@ -2573,7 +2579,8 @@
     "humboldt_fr5"
    ],
    "verification": "read_in_source",
-   "evidence": "5oo,ooo 1,826,000 2. La Floride. > . . i5 1,000 3. Portorico. * 377,000 4. Les îles Philippines 25 0,000 5. La Louisiane. 557,000 6. L’île de la Trinité 200,000 7. Partie espagnole de S.-Domingue. 274,000 3,6 35,000 CHAPITRE XIV."
+   "evidence": "5oo,ooo 1,826,000 2. La Floride. > . . i5 1,000 3. Portorico. * 377,000 4. Les îles Philippines 25 0,000 5. La Louisiane. 557,000 6. L’île de la Trinité 200,000 7. Partie espagnole de S.-Domingue. 274,000 3,6 35,000 CHAPITRE XIV.",
+   "note": "Overlaps the Crown silver counted in the flow for 1779-1791. Do not add the two."
   },
   {
    "commodity": "silver (situado, a yearly subsidy)",
@@ -2595,7 +2602,8 @@
     "humboldt_fr5"
    ],
    "verification": "read_in_source",
-   "evidence": "5oo,ooo 1,826,000 2. La Floride. > . . i5 1,000 3. Portorico. * 377,000 4. Les îles Philippines 25 0,000 5. La Louisiane. 557,000 6. L’île de la Trinité 200,000 7. Partie espagnole de S.-Domingue. 274,000 3,6 35,000 CHAPITRE XIV."
+   "evidence": "5oo,ooo 1,826,000 2. La Floride. > . . i5 1,000 3. Portorico. * 377,000 4. Les îles Philippines 25 0,000 5. La Louisiane. 557,000 6. L’île de la Trinité 200,000 7. Partie espagnole de S.-Domingue. 274,000 3,6 35,000 CHAPITRE XIV.",
+   "note": "Overlaps the Crown silver counted in the flow for 1779-1791. Do not add the two."
   },
   {
    "commodity": "silver (situado, a yearly subsidy)",
@@ -2636,7 +2644,8 @@
     "br30"
    ],
    "verification": "read_in_source",
-   "evidence": "reducing it to a fixed amount of 250,000 pesos' worth of merchandise and 500,000 pesos in returns. Although th"
+   "evidence": "reducing it to a fixed amount of 250,000 pesos' worth of merchandise and 500,000 pesos in returns. Although th",
+   "note": "Legal limits, one counted ship and two long-run guesses are listed for this route. They overlap. Do not add them."
   },
   {
    "commodity": "silver",
@@ -2656,7 +2665,8 @@
     "br45"
    ],
    "verification": "read_in_source",
-   "evidence": "That in the year 1702 their permission had been increased to 300,000 pesos of capital [invested], and 600,000"
+   "evidence": "That in the year 1702 their permission had been increased to 300,000 pesos of capital [invested], and 600,000",
+   "note": "Legal limits, one counted ship and two long-run guesses are listed for this route. They overlap. Do not add them."
   },
   {
    "commodity": "silver",
@@ -2699,7 +2709,8 @@
     "humboldt3"
    ],
    "verification": "read_in_source",
-   "evidence": "shall estimate the quantity of precious metals which has passed from Acapulco into the Philippine Islands, since the conclusion of the l6th century, at 600,000 piastres J"
+   "evidence": "shall estimate the quantity of precious metals which has passed from Acapulco into the Philippine Islands, since the conclusion of the l6th century, at 600,000 piastres J",
+   "note": "Legal limits, one counted ship and two long-run guesses are listed for this route. They overlap. Do not add them."
   },
   {
    "commodity": "silver",
@@ -2721,7 +2732,8 @@
     "dahlgren"
    ],
    "verification": "read_in_source",
-   "evidence": "de nos jours on a évalué l'exportation totale d'argent par Acapulco durant les 260 ans de 1671 à 1821 à 4oo millions de piastres (2). Cet état de"
+   "evidence": "de nos jours on a évalué l'exportation totale d'argent par Acapulco durant les 260 ans de 1671 à 1821 à 4oo millions de piastres (2). Cet état de",
+   "note": "Legal limits, one counted ship and two long-run guesses are listed for this route. They overlap. Do not add them."
   },
   {
    "commodity": "silver",
@@ -2750,7 +2762,7 @@
    "to": 1682,
    "value": 2500000,
    "unit": "pesos from one fleet",
-   "text": "The galleons that reached Cádiz in 1682 brought 22.8 million pesos. 2½ million went straight on to France.",
+   "text": "The galleons that reached Cádiz in 1682 brought about 22.6 million pesos. 2½ million went straight on to France.",
    "normalized": {
     "value": 63900,
     "unit": "kg fine silver, one fleet",
@@ -2762,7 +2774,8 @@
     "haring1918"
    ],
    "verification": "read_in_source",
-   "evidence": "the galleons arriving at Cadiz in 1682 brought from America 22,809,000 pesos. Of this sum, 2^ millions went to France, 2§ to England, 3§ to Holland, and 42 to Genoa, altogether 13 millions. Dahlgren, Les relati"
+   "evidence": "the galleons arriving at Cadiz in 1682 brought from America 22,809,000 pesos. Of this sum, 2^ millions went to France, 2§ to England, 3§ to Holland, and 42 to Genoa, altogether 13 millions. Dahlgren, Les relati",
+   "note": "Haring prints the fleet's total as 22,809,000. Dahlgren, whom he cites, has 22,608,977. The four shares were checked in Dahlgren's note."
   },
   {
    "commodity": "silver",
@@ -2772,7 +2785,7 @@
    "to": 1682,
    "value": 2500000,
    "unit": "pesos from one fleet",
-   "text": "The galleons that reached Cádiz in 1682 brought 22.8 million pesos. 2½ million went straight on to England.",
+   "text": "The galleons that reached Cádiz in 1682 brought about 22.6 million pesos. 2½ million went straight on to England.",
    "normalized": {
     "value": 63900,
     "unit": "kg fine silver, one fleet",
@@ -2784,7 +2797,8 @@
     "haring1918"
    ],
    "verification": "read_in_source",
-   "evidence": "the galleons arriving at Cadiz in 1682 brought from America 22,809,000 pesos. Of this sum, 2^ millions went to France, 2§ to England, 3§ to Holland, and 42 to Genoa, altogether 13 millions. Dahlgren, Les relati"
+   "evidence": "the galleons arriving at Cadiz in 1682 brought from America 22,809,000 pesos. Of this sum, 2^ millions went to France, 2§ to England, 3§ to Holland, and 42 to Genoa, altogether 13 millions. Dahlgren, Les relati",
+   "note": "Haring prints the fleet's total as 22,809,000. Dahlgren, whom he cites, has 22,608,977. The four shares were checked in Dahlgren's note."
   },
   {
    "commodity": "silver",
@@ -2794,7 +2808,7 @@
    "to": 1682,
    "value": 3500000,
    "unit": "pesos from one fleet",
-   "text": "The galleons that reached Cádiz in 1682 brought 22.8 million pesos. 3½ million went straight on to Holland.",
+   "text": "The galleons that reached Cádiz in 1682 brought about 22.6 million pesos. 3½ million went straight on to Holland.",
    "normalized": {
     "value": 89500,
     "unit": "kg fine silver, one fleet",
@@ -2806,7 +2820,8 @@
     "haring1918"
    ],
    "verification": "read_in_source",
-   "evidence": "the galleons arriving at Cadiz in 1682 brought from America 22,809,000 pesos. Of this sum, 2^ millions went to France, 2§ to England, 3§ to Holland, and 42 to Genoa, altogether 13 millions. Dahlgren, Les relati"
+   "evidence": "the galleons arriving at Cadiz in 1682 brought from America 22,809,000 pesos. Of this sum, 2^ millions went to France, 2§ to England, 3§ to Holland, and 42 to Genoa, altogether 13 millions. Dahlgren, Les relati",
+   "note": "Haring prints the fleet's total as 22,809,000. Dahlgren, whom he cites, has 22,608,977. The four shares were checked in Dahlgren's note."
   },
   {
    "commodity": "silver",
@@ -2816,7 +2831,7 @@
    "to": 1682,
    "value": 4500000,
    "unit": "pesos from one fleet",
-   "text": "The galleons that reached Cádiz in 1682 brought 22.8 million pesos. 4½ million went straight on to Genoa.",
+   "text": "The galleons that reached Cádiz in 1682 brought about 22.6 million pesos. 4½ million went straight on to Genoa.",
    "normalized": {
     "value": 115000,
     "unit": "kg fine silver, one fleet",
@@ -2828,7 +2843,8 @@
     "haring1918"
    ],
    "verification": "read_in_source",
-   "evidence": "the galleons arriving at Cadiz in 1682 brought from America 22,809,000 pesos. Of this sum, 2^ millions went to France, 2§ to England, 3§ to Holland, and 42 to Genoa, altogether 13 millions. Dahlgren, Les relati"
+   "evidence": "the galleons arriving at Cadiz in 1682 brought from America 22,809,000 pesos. Of this sum, 2^ millions went to France, 2§ to England, 3§ to Holland, and 42 to Genoa, altogether 13 millions. Dahlgren, Les relati",
+   "note": "Haring prints the fleet's total as 22,809,000. Dahlgren, whom he cites, has 22,608,977. The four shares were checked in Dahlgren's note."
   },
   {
    "commodity": "gold",
@@ -2964,7 +2980,7 @@
   },
   {
    "year": 1796,
-   "title": "Mexico's mint reaches its peak",
+   "title": "A record year at Mexico's mint",
    "text": "The mint of Mexico City struck 25,644,000 pesos in one year, the most Humboldt found.",
    "recalled_part": "The mint set a new record in 1804-05.",
    "source_ids": [
@@ -3168,7 +3184,7 @@
   "Brazil's gold to 1803: Humboldt, following Raynal, had 855.5 million pesos, or 1,350,000 kg. Soetbeer called that far too high and reached about 855,000 kg to 1800. A modern study used in the minas_gerais dossier has 557,000 kg reaching Lisbon in 1720-1807.",
   "The Crown's share at Seville: Elliott writes that it averaged about 40 percent. The table he prints on the next pages, from Hamilton, gives 26 percent for 1503-1660. We use the table.",
   "Silver to Manila: Humboldt guessed 600,000 pesos a year over two centuries. Laufer (1907) guessed 400 million pesos in 250 years, or 1.6 million a year. The one voyage counted by officials, in 1731, carried 2.4 million. The merchants of Cádiz claimed three to four million a year.",
-  "The Cuban subsidy: Humboldt gives 1,826,000 pesos a year for 1788-1792. The cuba dossier, from Sagra, has 49.8 million pesos for 1788-1799, about 4.6 million a year. Sagra probably counts war money and silver only passing through Havana.",
+  "The Cuban subsidy: Humboldt gives 1,826,000 pesos a year for 1788-1792. The cuba dossier, from Sagra, has 49.8 million pesos for 1788-1799, about 4.6 million a year. The two also differ for earlier years. Sagra has 21.6 million entering Havana in 1766-1774 and 36.1 million in 1775-1788. Humboldt has 115.1 million leaving Veracruz for Havana, Puerto Rico and Louisiana in 1766-1791. Most of the gap falls after 1779, when Spain was at war with Britain. War money and silver only passing through Havana may explain it. Use one source or the other, never both on one line.",
   "Mercury at Potosí: Humboldt says 16,000-17,000 quintals were used \"annually\" in 1759-1763. That is three times what the Huancavelica mine produced (peru dossier). It may be the total for five years. We leave it out of the series.",
   "Enslaved mine workers in the Chocó in 1778: Humboldt prints 8,054. The viceroy's own count, in the new_granada dossier, gives 3,054. One digit has probably slipped."
  ],

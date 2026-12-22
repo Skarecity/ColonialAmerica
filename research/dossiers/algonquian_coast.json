@@ -2,7 +2,7 @@
  "id": "algonquian_coast",
  "name": "Coastal Algonquians: Powhatan, Lenape, Wampanoag, Narragansett, Pequot, Abenaki",
  "kind": "nation",
- "summary": "From Chesapeake Bay to the Penobscot River lived dozens of Algonquian-speaking nations: farmers, fishers, hunters and traders, led by sachems and weroances who had to persuade as well as command. Epidemics in 1616-1619 and 1633-1634 killed most people in many New England towns, some before any settler came. Shore nations made wampum, a sacred and diplomatic shell bead that Europeans turned into money, and it drew the beaver trade. War followed in Virginia, Connecticut, New Netherland, New England and Maine. Captives were shipped as far as Spain, Curacao and Tangier. Yet no nation here simply vanished. Lenape people moved west and rebuilt. Abenaki leaders told governors in 1727 and 1752 that they had sold nothing and served no king. Mohegan, Pequot, Wampanoag, Narragansett and Powhatan communities held on to small lands, went to sea, wrote petitions and kept their names. Most figures below were written by outsiders, often enemies, and usually count fighting men rather than people.",
+ "summary": "From Chesapeake Bay to the Penobscot River lived dozens of Algonquian-speaking nations: farmers, fishers, hunters and traders, led by sachems and weroances who had to persuade as well as command. Epidemics in 1616-1619 and 1633-1634 killed most people in many New England towns, some before any settler came. Shore nations made wampum, a sacred and diplomatic shell bead that Europeans turned into money, and it drew the beaver trade. War followed in Virginia, Connecticut, New Netherland, New England and Maine. Captives were shipped as far as Spain, Curacao and Tangier. Yet no nation here simply vanished. Lenape people moved west and rebuilt. In 1727 the Penobscot speaker Loron denied that he had given up land or taken King George as his king. In 1752 the Abenaki of St Francis called themselves entirely free and refused to cede one more inch. Mohegan, Pequot, Wampanoag, Narragansett and Powhatan communities held on to small lands, went to sea, wrote petitions and kept their names. Most figures below were written by outsiders, often enemies, and usually count fighting men rather than people.",
  "observations": [
   {
    "metric": "population",
@@ -240,7 +240,8 @@
     "bradford"
    ],
    "verification": "read_in_source",
-   "evidence": "such a mortalitie that of a 1000. above 900. and a halfe of them dyed, and many of them did rott above ground for want of buriall"
+   "evidence": "such a mortalitie that of a 1000. above 900. and a halfe of them dyed, and many of them did rott above ground for want of buriall",
+   "note": "'Above' 950 in the source, so a floor."
   },
   {
    "metric": "share of people lost",
@@ -1153,7 +1154,13 @@
     "young"
    ],
    "verification": "read_in_source",
-   "evidence": "twenty out of this very place where we inhabit, and seven men from the Nausites, and carried them away, and sold them for slaves"
+   "evidence": "twenty out of this very place where we inhabit, and seven men from the Nausites, and carried them away, and sold them for slaves",
+   "more_evidence": [
+    {
+     "source_id": "young",
+     "evidence": "she had three sons, who, when Master Hunt^ was in these parts, went aboard his ship to trade with him, and he carried them captives into Spain"
+    }
+   ]
   },
   {
    "commodity": "wampum",
@@ -1209,14 +1216,20 @@
    "from": 1660,
    "to": 1660,
    "unit": "people",
-   "text": "Esopus Munsee prisoners sent by Stuyvesant to Curacao to work beside enslaved Africans. In 1661 their people were still asking for them back.",
+   "text": "Esopus Munsee prisoners sent by Stuyvesant to Curacao to work beside enslaved Africans. In 1661 their people were still asking for them back, and some had by then been recalled from Curacao.",
    "low": 10,
    "high": 11,
    "source_ids": [
     "nycd13"
    ],
    "verification": "read_in_source",
-   "evidence": "who are sent to the number of 10 or 11 by this vessel to your Honor, to be in safer keeping there on the Island and to be employed with the negroes in the Company's service"
+   "evidence": "who are sent to the number of 10 or 11 by this vessel to your Honor, to be in safer keeping there on the Island and to be employed with the negroes in the Company's service",
+   "more_evidence": [
+    {
+     "source_id": "nycd13",
+     "evidence": "they requested, that the savages, who had been recalled from Curacao, might be delivered at their arrival to Oratatn"
+    }
+   ]
   },
   {
    "commodity": "war captives",
@@ -1250,8 +1263,8 @@
   {
    "year": 1616,
    "title": "The great dying on the Massachusetts coast",
-   "text": "An epidemic between 1616 and 1619 emptied many coastal towns from southern Maine to Cape Cod. Thomas Morton wrote that where many had lived, one might be left alive to tell what became of the rest.",
-   "recalled_part": "Plymouth was founded in 1620 on cleared fields at Patuxet, whose people had died. The Narragansett were largely spared, which changed the balance of power.",
+   "text": "Thomas Morton wrote that where many had lived, one might be left alive to tell what became of the rest.",
+   "recalled_part": "An epidemic between 1616 and 1619 emptied many coastal towns from southern Maine to Cape Cod (dates and reach from a search result, Marr and Cathey 2010). Plymouth was founded in 1620 on cleared fields at Patuxet, whose people had died. The Narragansett were largely spared, which changed the balance of power.",
    "source_ids": [
     "morton",
     "marr"
@@ -1307,12 +1320,18 @@
   {
    "year": 1661,
    "title": "The Esopus ask for their people",
-   "text": "A year after captives were shipped to Curacao, the Esopus said they had forgotten the war but wanted their friends returned as proof of good faith.",
+   "text": "A year after captives were shipped to Curacao, the Esopus said they had forgotten the war but wanted their friends returned as proof of good faith. Some had by then been recalled from the island.",
    "source_ids": [
     "nycd13"
    ],
    "verification": "read_in_source",
-   "evidence": "they wanted their captured friends back, to see whether the heart of the Dutch was good"
+   "evidence": "they wanted their captured friends back, to see whether the heart of the Dutch was good",
+   "more_evidence": [
+    {
+     "source_id": "nycd13",
+     "evidence": "they requested, that the savages, who had been recalled from Curacao, might be delivered at their arrival to Oratatn"
+    }
+   ]
   },
   {
    "year": 1675,

@@ -710,8 +710,8 @@
    "group": "indigenous",
    "year": 1752,
    "unit": "persons",
-   "scope": "Smallpox at the Odawa village, Detroit",
-   "note": "'Almost as many' died among the Potawatomi there. The French governor hoped the disease would spread among nations he called rebels.",
+   "scope": "Odawa village at Detroit, before smallpox broke out there",
+   "note": "The cause is not given, so do not chart these as smallpox deaths. 'Almost as many' died among the Potawatomi there. The same letter reports famine, and one smallpox death at the Huron village. The French governor hoped the disease would spread among nations he called rebels.",
    "source_ids": [
     "nycd10"
    ],
@@ -738,10 +738,10 @@
   {
    "metric": "fighting men",
    "group": "indigenous",
-   "year": 1763,
+   "year": 1761,
    "unit": "men",
    "scope": "Odawa of L'Arbre Croche, near Michilimackinac",
-   "note": "A trader's report of the Odawa's own claim.",
+   "note": "A trader's report of the Odawa's own claim, from his first visit in 1761.",
    "source_ids": [
     "henry"
    ],
@@ -855,7 +855,7 @@
    "rank": 2,
    "labour": "Hunted by northern nations; bought and carried by Wendat men",
    "destination": "Trois-Rivieres and Quebec, then France",
-   "text": "The Wendat grew rich in beaver without having any. They bought every skin elsewhere and carried it to the French.",
+   "text": "The Wendat had no beaver of their own. They bought every skin elsewhere and carried it to the French.",
    "source_ids": [
     "innis"
    ],
@@ -1151,7 +1151,7 @@
    "from": 1609,
    "to": 1650,
    "nature": "war",
-   "text": "The Haudenosaunee had guns bought from the Dutch and the Wendat had far fewer. ",
+   "text": "The Haudenosaunee had guns bought from the Dutch and the Wendat had far fewer.",
    "source_ids": [
     "tooker"
    ],
@@ -1344,13 +1344,19 @@
    "from": 1764,
    "to": 1764,
    "nature": "treaty",
-   "text": "Peace came through councils. At Niagara in July 1764 the Wyandot of Detroit agreed to give up prisoners, deserters, Black people and enslaved Native people. Britain confirmed their original rights and open trade.",
+   "text": "Peace came through councils. In a draft treaty made at Niagara in July 1764 the Wyandot of Detroit agreed to give up prisoners, deserters, Black people and enslaved Native people. They also accepted the king's right to the land above their village as the French had held it. Britain promised them their original rights and open trade.",
    "source_ids": [
     "swj4"
    ],
    "verification": "read_in_source",
    "evidence": "That any English who are prisoners, or Desert- ers, Negro's, Panis, &c who may be amongst the Hurons shall be delivered up imediately to the Commands officer of the Detroit",
-   "recalled_part": "'Panis' was the French-Canadian word for enslaved Native people. The rights and trade clause comes at the end of the same treaty. The manuscript is damaged and the editors filled in missing words."
+   "recalled_part": "'Panis' was the French-Canadian word for enslaved Native people. The rights and trade clause comes at the end of the same treaty. The manuscript is damaged and the editors filled in missing words.",
+   "more_evidence": [
+    {
+     "source_id": "swj4",
+     "evidence": "the Hurons do acknowledge [the] right of Agreed his Brittanic Majesty to all the Lands above their Village on both sides of the Strait to Lake S^ Clair in as full and ample manner as the same was [ever] Claimed"
+    }
+   ]
   },
   {
    "parties": [
@@ -1410,7 +1416,7 @@
   {
    "from": 1765,
    "to": 1765,
-   "text": "The Wyandot of Detroit told Britain that the French king could not hand over their land, because they had never sold it to him.",
+   "text": "The Wyandot of Detroit told Britain that they had never sold their land to the French, and expected justice from the new power.",
    "source_ids": [
     "nycd7"
    ],
@@ -1477,7 +1483,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "Le Detroit the Illinois Conunerce Exclusive . . . 350000 Livres Les Miamis. 80000 Les Wutanous. 60000 Michilimackinac the Illinois exclusive .... 250000",
-   "value": 350000
+   "value": 350000,
+   "note": "Part of the 1,500,000 in flows[4]; do not add."
   },
   {
    "commodity": "European goods",
@@ -1492,7 +1499,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "Le Detroit the Illinois Conunerce Exclusive . . . 350000 Livres Les Miamis. 80000 Les Wutanous. 60000 Michilimackinac the Illinois exclusive .... 250000",
-   "value": 250000
+   "value": 250000,
+   "note": "Part of the 1,500,000 in flows[4]; do not add."
   },
   {
    "commodity": "European goods",
@@ -1507,7 +1515,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "The Trade at Niagara was in the King’s Hands and not so well known but Supposed 440000 Livres 1500000",
-   "value": 1500000
+   "value": 1500000,
+   "note": "Includes flows[2] and flows[3]."
   },
   {
    "commodity": "beaver",
@@ -1522,7 +1531,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "150 packs of beaver or 15,000 pounds of beaver",
-   "value": 15000
+   "value": 15000,
+   "note": "These packs weigh 100 pounds each. The packs of 1685 in flows[0] weigh 50, so packs cannot be compared across years without converting."
   },
   {
    "commodity": "furs",
@@ -1766,7 +1776,7 @@
   {
    "year": 1795,
    "title": "Treaty of Greenville",
-   "text": "At the council the Miami leader Little Turtle said that earlier sales of this land had been made without his people's knowledge or consent. ",
+   "text": "At the council the Miami leader Little Turtle said that these lands had been given up without his people's knowledge or consent.",
    "source_ids": [
     "burnet"
    ],
@@ -1790,15 +1800,21 @@
   },
   {
    "text": "My father, I am dead; I see very well that the heaven is clear and beautiful for you only, and that for me, it is altogether dark.",
-   "author": "Meskwaki envoy, reported by the French commander Dubuisson",
+   "author": "Pemoussa, Meskwaki leader, reported by the French commander Dubuisson",
    "work": "Report on the siege of Detroit, in Wisconsin Historical Collections, vol. XVI",
    "year": 1712,
-   "context": "The envoy came out under truce during the siege to ask for terms. They were refused. The words come through the commander who was attacking his people.",
+   "context": "Pemoussa came out under a white flag during the siege to ask for a two-day truce, so that the old men could hold a council. The commander answered that three captive women must be handed over first. The words come through the man who was attacking his people.",
    "source_ids": [
     "whc16"
    ],
    "verification": "read_in_source",
-   "evidence": "^^My father, I am dead; I see very well that the heaven is clear and beautiful for you only, and that for me, it is altogether dark."
+   "evidence": "^^My father, I am dead; I see very well that the heaven is clear and beautiful for you only, and that for me, it is altogether dark.",
+   "more_evidence": [
+    {
+     "source_id": "whc16",
+     "evidence": "It was the great chief Pemoussa, who was at the head of this first embassy."
+    }
+   ]
   },
   {
    "text": "Englishman, although you have conquered the French, you have not yet conquered us! We are not your slaves. These lakes, these woods and mountains, were left to us by our ancestors. They are our inheritance; and we will part with them to none.",

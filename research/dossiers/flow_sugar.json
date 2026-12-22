@@ -2,7 +2,7 @@
  "id": "flow_sugar",
  "name": "Sugar, molasses and rum",
  "kind": "flow",
- "summary": "Sugar was the richest crop of the colonial Atlantic, and enslaved Africans made nearly all of it. The centre moved. Santo Domingo came first, with a few thousand arrobas in a fleet of the 1580s. Brazil led from the 1580s, with about a million arrobas a year by the 1620s. Barbados and the Leeward Islands followed, then Jamaica. By 1791 French Saint-Domingue alone shipped about 80,000 tonnes, three quarters as much as all the British islands together. That year the people enslaved there rose and broke the industry; Cuba and Jamaica took up its markets. England kept most of its sugar for its own tables. France resold seven tenths of its sugar to other Europeans. Molasses, the syrup left over, went north. New Englanders turned it into rum to drink, to trade with Native nations and to buy captives in Africa. Most of that molasses was foreign, chiefly French, and for thirty years very little tax was paid on it. Every figure here is a legal or recorded one, so smuggling makes the real trade larger.",
+ "summary": "Sugar was the richest crop of the colonial Atlantic, and enslaved Africans made nearly all of it. The centre moved. Santo Domingo came first, with a few thousand arrobas in a fleet of the 1580s. Brazil led from the 1580s, with about a million arrobas a year by the 1620s. Barbados and the Leeward Islands followed, then Jamaica. In 1788 French Saint-Domingue alone shipped about 80,000 tonnes, three quarters as much as all the British islands together. In 1791 the people enslaved there rose and broke the industry; Cuba and Jamaica took up its markets. England kept most of its sugar for its own tables. France resold seven tenths of its sugar to other Europeans. Molasses, the syrup left over, went north. New Englanders turned it into rum to drink, to trade with Native nations and to buy captives in Africa. Most of that molasses was foreign, chiefly French, and for thirty years very little tax was paid on it. Every figure here is a legal or recorded one, so smuggling makes the real trade larger.",
  "observations": [
   {
    "metric": "sugar imported",
@@ -707,7 +707,7 @@
    "unit": "French pounds a year",
    "scope": "Saint-Domingue, white and raw together",
    "place": "saint_domingue",
-   "note": "Average of 1787-89, legal exports only.",
+   "note": "Average of 1787-89, legal exports only. The single year 1788 was higher, at 163.4 million.",
    "verification": "read_in_source",
    "from_dossier": "saint_domingue",
    "source_ids": [
@@ -725,17 +725,18 @@
   {
    "metric": "sugar exported",
    "group": "n/a",
-   "year": 1791,
+   "year": 1788,
    "value": 163405220,
    "unit": "French pounds a year",
    "scope": "Saint-Domingue, white and raw together",
    "place": "saint_domingue",
-   "note": "The last crop before the enslaved rose and burned the plain. One colony, about 80,000 tonnes.",
+   "note": "Exports of the single year 1788, about 80,000 tonnes from one colony. Edwards prints this table under 1791. The colony's own accounts, printed in 1790, give the same totals and the same district rows for 1788. Do not chart beside the three-year average for 1787-89.",
    "verification": "read_in_source",
    "source_ids": [
+    "marbois",
     "edwards1797"
    ],
-   "evidence": "Total - - -{ 70,227,708) 93,177,512 Café.",
+   "evidence": "fur les denrées exportées de la Colonie pendant l'année 178B (b) . S A V O I R : Ihr 70,227,709 Sucre blanc, à 36 93''77'S''^ Sucre brut , à 18 68,151,181 Café à 18 … Total - - -{ 70,227,708) 93,177,512 Café.",
    "from_dossier": "saint_domingue",
    "derived": true,
    "formula": "70,227,708 white + 93,177,512 raw",
@@ -828,7 +829,7 @@
    "recalled_part": "The fleet of 1587.",
    "normalized": {
     "value": 82.6,
-    "unit": "tonnes a year",
+    "unit": "tonnes in one fleet",
     "formula": "898 chests x 8 arrobas x 11.5 kg"
    }
   },
@@ -966,7 +967,7 @@
    "value": 8419859,
    "unit": "pounds",
    "scope": "Trinidad",
-   "note": "From a pamphlet hostile to Governor Picton. McCallum gives far lower amounts. See disputes.",
+   "note": "From a pamphlet hostile to Governor Picton. McCallum gives far lower amounts. The puerto_rico_trinidad dossier sets out the dispute.",
    "source_ids": [
     "fraser1"
    ],
@@ -1274,9 +1275,9 @@
    "from_dossier": "barbados",
    "place": "barbados",
    "normalized": {
-    "value": 18289,
+    "value": 16329,
     "unit": "tonnes a year",
-    "formula": "30,000 hogsheads x 12 cwt x 0.0508023 t"
+    "formula": "36,000,000 lb, the source's own reckoning at 100 lb to the hundredweight, x 0.4536 kg"
    }
   },
   {
@@ -1893,14 +1894,15 @@
    "evidence": "according to the act of 1733, was sixpence a gallon. This duty was virtually prohibitory, and as foreign molasses was absolutely essential to the Northern colonies, the law could not be enforced"
   },
   {
-   "from": 1766,
+   "from": 1764,
    "to": 1775,
-   "text": "Parliament tried a duty low enough to be paid. In 1766 it set one penny a gallon on all molasses, British or foreign.",
+   "text": "Parliament tried a duty low enough to be paid. The Sugar Act of 1764 taxed foreign molasses, and the colonies protested. In 1766 the tax was replaced by one penny a gallon on all molasses, British or foreign.",
    "source_ids": [
     "beer"
    ],
    "verification": "read_in_source",
-   "evidence": "This was repealed in 1766, and in its place a very low duty of one penny a gallon was imposed on all molasses, whether British or foreign, imported into the colonies"
+   "evidence": "complaints against the \"Sugar Act\" of 1764,^ and modified it to meet the wishes of the colonies. The opposition had been aroused mainly by the duty on foreign molasses. This was repealed in 1766, and in its place a very low duty of one penny a gallon was imposed on all molasses, whether British or foreign, imported into the colonies",
+   "recalled_part": "The 1764 rate was threepence a gallon; Beer gives it on another page."
   },
   {
    "from": 1787,
@@ -2001,16 +2003,17 @@
    "commodity": "sugar",
    "from_place": "saint_domingue",
    "to_place": "france",
-   "from": 1791,
-   "to": 1791,
+   "from": 1788,
+   "to": 1788,
    "value": 163405220,
    "unit": "French pounds a year",
-   "text": "White and raw sugar together. The largest single sugar flow in the Atlantic, on the eve of the rising.",
+   "text": "White and raw sugar together. No other single colony in this dossier shipped as much. The rising came three years later.",
    "source_ids": [
+    "marbois",
     "edwards1797"
    ],
    "verification": "read_in_source",
-   "evidence": "Total - - -{ 70,227,708) 93,177,512 Café.",
+   "evidence": "fur les denrées exportées de la Colonie pendant l'année 178B (b) . S A V O I R : Ihr 70,227,709 Sucre blanc, à 36 93''77'S''^ Sucre brut , à 18 68,151,181 Café à 18 … Total - - -{ 70,227,708) 93,177,512 Café.",
    "derived": true,
    "formula": "70,227,708 white + 93,177,512 raw",
    "from_dossier": "saint_domingue",
@@ -2018,7 +2021,8 @@
     "value": 79987,
     "unit": "tonnes a year",
     "formula": "163,405,220 French pounds x 0.4895 kg"
-   }
+   },
+   "note": "Edwards prints this table under 1791; the colony's own accounts give it for 1788. See disputes."
   },
   {
    "commodity": "sugar",
@@ -2103,7 +2107,7 @@
    "recalled_part": "The fleet of 1587.",
    "normalized": {
     "value": 82.6,
-    "unit": "tonnes a year",
+    "unit": "tonnes in one fleet",
     "formula": "898 chests x 8 arrobas x 11.5 kg"
    }
   },
@@ -2361,7 +2365,8 @@
     "beer"
    ],
    "verification": "read_in_source",
-   "evidence": "in its place a very low duty of one penny a gallon was imposed on all molasses, whether British or foreign"
+   "evidence": "in its place a very low duty of one penny a gallon was imposed on all molasses, whether British or foreign",
+   "recalled_part": "It had been threepence on foreign molasses since 1764."
   },
   {
    "year": 1781,
@@ -2932,10 +2937,17 @@
    "type": "primary",
    "ref": "ia:essayontreatment00rams",
    "url": "https://archive.org/details/essayontreatment00rams"
+  },
+  {
+   "id": "marbois",
+   "citation": "François Barbé-Marbois, État des finances de Saint-Domingue (Paris, Imprimerie royale, 1790), accounts for 1788",
+   "type": "primary",
+   "ref": "ia:tatdesfinances01barb",
+   "url": "https://archive.org/details/tatdesfinances01barb"
   }
  ],
  "disputes": [
-  "Humboldt's table gives Saint-Domingue 82,000,000 kg for 1788. That is close to the 1791 total (163.4 million French pounds, about 80,000 tonnes). Edwards's average for 1787-89 is 145.2 million, about 71,000 tonnes. We use Edwards for 1788.",
+  "Saint-Domingue's best year, 1788 or 1791. Edwards prints 163.4 million French pounds of sugar, about 80,000 tonnes, as the exports of 1791, and the saint_domingue dossier follows him. The colony's own accounts, printed in Paris in 1790, give the same totals, district by district, for 1 January to 31 December 1788. A book of 1790 cannot report 1791, so we date the table to 1788. Humboldt agrees: he has 82,000,000 kg for 1788. Edwards's 145.2 million, about 71,000 tonnes, is the average of 1787-89. No figure for 1791 itself was found.",
   "Brazil in the 1780s. British informants guessed 30,000 chests a year, with 5,000 from Rio. Antonil had already counted 37,020 chests in 1711, with 10,220 from Rio. Local tables for 1798 give 1.46 million arrobas for Bahia and Rio alone. The British guess looks too low.",
   "How much molasses was smuggled. Customs show about 3.9 million gallons in 1769. McCusker puts the 1770 total at 6.6 million. Rhode Island's petition said that 11,500 of its 14,000 hogsheads a year were foreign, while almost no duty was paid.",
   "Rum from the British islands to North America before the war: Edwards gives an average of 2,800,000 gallons, Sheffield 3,888,370 for 1770. The customs table covers Newfoundland, the Bahamas and Bermuda too.",
@@ -3654,7 +3666,7 @@
    ]
   },
   "snapshot_about_1790_tonnes": {
-   "about": "Best single figures near 1790, converted by us. Legal or recorded trade; years differ.",
+   "about": "Best single figures near 1790, converted by us. Legal or recorded trade; years differ. Not a ranking: Brazil is a low guess, and two rows cover one island of a group.",
    "rows": [
     {
      "place": "british_west_indies",
@@ -3663,7 +3675,7 @@
     },
     {
      "place": "saint_domingue",
-     "year": 1791,
+     "year": 1788,
      "tonnes": 79987
     },
     {

@@ -1,0 +1,248 @@
+[
+ {
+  "dossier": "all",
+  "item": "(numbering)",
+  "problem": "Item numbers count from 0. Nothing was removed or moved, so the index lists in daily_life_compared.comparison still work.",
+  "action": "None."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "tables.changed_hands, tables.transfers_by_kind, summary",
+  "problem": "162 rows were called \"times that land changed hands\", 127 of them between colonial powers. A conquest and the treaty that confirmed it are two rows (Canada 1760 and 1763, Louisbourg 1758 and 1763, Trinidad 1797 and 1802), and four rows are claims on paper that moved no land.",
+  "action": "Marked 14 rows \"confirms_earlier\" and 4 rows \"paper_only\", added a \"distinct\" count, and reworded the summary: 127 rows, 110 real changes between colonial powers. No row removed."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "events[257], events[283]",
+  "problem": "The Royal Proclamation of 1763 was filed as a treaty with Native nations and the Quebec Act as a treaty between empires. Both were one-sided acts of the British crown or parliament.",
+  "action": "New category \"imperial_law\" with a label; the category table was counted again."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "events[251]",
+  "problem": "The Kalinago being left out of the peace of 1763 was filed as a Native war. It is the same treaty as events[250], seen from the islands.",
+  "action": "Category changed to imperial_treaty. Do not count 250 and 251 as two treaties."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "events[381], events[382], category_labels",
+  "problem": "Delgrès’s armed resistance in Guadeloupe was filed under \"Freedom or slavery changed by decree\". Freed fighters in St Lucia (366) were under \"Rising of enslaved people\".",
+  "action": "381 and 382 moved to slave_revolt; its label now covers freed people fighting re-enslavement."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "category_labels.colonial_revolt",
+  "problem": "The label said \"revolt\", but the Minas, Gual and España, and Tailors’ conspiracies never broke out.",
+  "action": "Label now reads \"Revolt or conspiracy of settlers or townspeople\"."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "events[255]",
+  "problem": "Seventy of ninety soldiers killed at Michilimackinac was stated as fact. It is Alexander Henry’s figure; the commander’s report gives a far smaller garrison.",
+  "action": "Attributed to Henry; the smaller figure is in recalled_part, as great_lakes already has it."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "observations[40]",
+  "problem": "10,000 rebels \"killed\" at Saint-Domingue. Edwards says they perished \"by the sword or by famine\".",
+  "action": "Metric renamed \"dead in the fighting or from famine\", with a warning not to add it to rows of killed."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "observations[25], observations[35]",
+  "problem": "León’s marchers and the royalist dead at Sangarará were in the group \"european\", though the notes say both were mixed.",
+  "action": "Group changed to \"other\"."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "observations[8]",
+  "problem": "1,600 dead in Kieft’s War read as one year.",
+  "action": "Note says that it covers 1643 and 1644 and includes women and children."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "events[390]",
+  "problem": "The words quoted for 1 January 1804 come from the proclamation of November 1803.",
+  "action": "Source note added."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "events[104]",
+  "problem": "The date was marked as not in the passage, but Baena gives 3 May 1662.",
+  "action": "Exact date and passage added; the 1661 rising is in recalled_part."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "events[14], events[22], events[286], events[340]",
+  "problem": "Dates or counts from an old source differ from the usual ones: Buenos Aires 1535 (1536, given up 1541), San Felipe 1550 (about 1562), San Diego 3-4 November 1775 (4-5 November), Trois-Rivières 19 dead (about 22).",
+  "action": "Source value kept; the usual one added as a recalled note."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "relations[9]",
+  "problem": "One official’s guess of ten to twelve thousand armed Wayuu was stated as fact; the same passage says others put it at six thousand.",
+  "action": "Attributed, with the lower figure."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "mother_country[0]",
+  "problem": "\"Sold\" its claims in the Moluccas. The source says \"pledged\".",
+  "action": "Corrected."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "flows[0], flows[3]",
+  "problem": "The Acadian and Garifuna deportations are in both observations and flows.",
+  "action": "Notes added: count once."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "flows[4]",
+  "problem": "The line from the Mosquito Shore to Yucatán and Belize is not in the passage.",
+  "action": "Note says that the destination is general knowledge."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "primary_quotes[2], primary_quotes[4]",
+  "problem": "Edwards’s words were shown with long s and a broken word. The 1803 proclamation was credited to \"generals\"; Rainsford prints Dessalines, Christophe and Clervaux.",
+  "action": "Clean text with the raw passage in evidence; names and title added."
+ },
+ {
+  "dossier": "rebellions_wars",
+  "item": "tables.changed_hands.rows[52]",
+  "problem": "York Fort goes from England to France twice in a row (1694, 1697).",
+  "action": "Note added: England retook it in 1696 (recalled)."
+ },
+ {
+  "dossier": "epidemics_demography",
+  "item": "summary",
+  "problem": "\"The Taíno of Hispaniola were nearly gone by 1518\" goes beyond the sources and repeats the extinction story.",
+  "action": "Now \"had lost most of their people before smallpox arrived in 1518\"."
+ },
+ {
+  "dossier": "epidemics_demography",
+  "item": "observations[40]",
+  "problem": "Massachusett loss of 86 per cent was put down to the 1633-34 epidemic. The starting figure of 44,000 is from before the epidemic of 1616-19.",
+  "action": "Metric renamed \"population lost, before 1616 to 1634\", with a warning not to chart it beside single epidemics."
+ },
+ {
+  "dossier": "epidemics_demography",
+  "item": "mother_country[1]",
+  "problem": "Said that the choice of multiplier moves a total by \"a fifth or more\". 3.3 against 2.8 is 18 per cent.",
+  "action": "Now \"nearly a fifth\"."
+ },
+ {
+  "dossier": "epidemics_demography",
+  "item": "summary, observations[35], observations[36]",
+  "problem": "\"Hot coast\" and \"cold highlands\" are not in the source, which says only coast and mountains.",
+  "action": "Adjectives removed."
+ },
+ {
+  "dossier": "epidemics_demography",
+  "item": "observations[34]",
+  "problem": "The source prints two totals for Peru in 1620: 598,026 in the text and 589,033 in the table.",
+  "action": "Noted."
+ },
+ {
+  "dossier": "epidemics_demography",
+  "item": "events[12]",
+  "problem": "The comparison with Continental Army deaths had no evidence.",
+  "action": "Fenn’s own sentence (just over 25,000 soldiers) added; the route is in recalled_part."
+ },
+ {
+  "dossier": "epidemics_demography",
+  "item": "events[14]",
+  "problem": "Bones on the shores were not in the quoted passage.",
+  "action": "Vancouver’s passage added, with a note that he did not blame smallpox for them."
+ },
+ {
+  "dossier": "epidemics_demography",
+  "item": "life[3]",
+  "problem": "Epidemics \"every ten years\" and the loss of the young were not in the quoted passage.",
+  "action": "Wording and evidence taken from the source: \"almost ten-year intervals\", with its list of dates."
+ },
+ {
+  "dossier": "epidemics_demography",
+  "item": "relations[9]",
+  "problem": "The sentence on crowded slave ships was interpretation shown as sourced.",
+  "action": "Moved to recalled_part."
+ },
+ {
+  "dossier": "epidemics_demography",
+  "item": "relations[3]",
+  "problem": "No date for the viceroy’s statement.",
+  "action": "1683 added from the source."
+ },
+ {
+  "dossier": "daily_life_compared",
+  "item": "life[12]",
+  "problem": "Martha Ballard’s entry was dated 12 November 1786. In the printed diary it stands under December.",
+  "action": "Corrected to 12 December 1786."
+ },
+ {
+  "dossier": "daily_life_compared",
+  "item": "observations[25]-[28]",
+  "problem": "Coaches (4-5, then 200) and light mule calashes (4,000, then 5,000-6,000) shared the metric \"carriages\". A chart would have shown a false jump.",
+  "action": "Split into two metrics. A note says that Cobo’s 200 may belong nearer 1629 than 1639."
+ },
+ {
+  "dossier": "daily_life_compared",
+  "item": "observations[11]",
+  "problem": "Said that the passage names no island. It opens with \"the best allowance is evidently at Barbadoes, and the following is the account of it\".",
+  "action": "Scope is now Barbados."
+ },
+ {
+  "dossier": "daily_life_compared",
+  "item": "summary",
+  "problem": "A pint of grain a day was given as the food of all enslaved workers.",
+  "action": "Limited to places where owners issued food."
+ },
+ {
+  "dossier": "daily_life_compared",
+  "item": "primary_quotes[0], [2], [3], [7], [8]",
+  "problem": "The text field held our English translation, not the words of the source.",
+  "action": "Text now holds the original; the English stays in translation."
+ },
+ {
+  "dossier": "daily_life_compared",
+  "item": "events[1]",
+  "problem": "The £5 to £20 fine had no currency. The act says \"current money\".",
+  "action": "Now the colony’s own money; its rough sterling value is in recalled_part."
+ },
+ {
+  "dossier": "daily_life_compared",
+  "item": "observations[23]",
+  "problem": "Badge shillings could be read as sterling.",
+  "action": "Note added: the source does not say which."
+ },
+ {
+  "dossier": "daily_life_compared",
+  "item": "observations[5]",
+  "problem": "Group \"mixed\" for hours on the march looked like an ancestry group.",
+  "action": "Changed to n/a."
+ },
+ {
+  "dossier": "daily_life_compared",
+  "item": "life[3]",
+  "problem": "Three rooms to a cabin was not in the quoted passage.",
+  "action": "The sentence from Girod-Chantrans added."
+ },
+ {
+  "dossier": "saint_domingue (outside this batch)",
+  "item": "events[16]",
+  "problem": "Same problem as events[390]: the act of 1 January 1804 is supported by a quotation from the November 1803 proclamation.",
+  "action": "Not edited; reported."
+ },
+ {
+  "dossier": "maranhao_para (outside this batch)",
+  "item": "events[6]",
+  "problem": "Dates the death of Ajuricaba 1727; rebellions_wars and the review of tupi_guarani_amazon use 1728.",
+  "action": "Not edited; reported."
+ },
+ {
+  "dossier": "central_america (outside this batch)",
+  "item": "events[13]",
+  "problem": "The text states that most of the people were enslaved and went to Belize, which its passage does not show; only recalled_part says so.",
+  "action": "Not edited; reported."
+ }
+]

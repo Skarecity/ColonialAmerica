@@ -92,11 +92,11 @@
   {
    "metric": "men",
    "group": "indigenous",
-   "year": 1771,
+   "year": 1772,
    "value": 1000,
    "unit": "men",
-   "scope": "Osage, two villages on the Osage River",
-   "note": "Spanish official's estimate, about 1771-72. Written in words in the source.",
+   "scope": "Osage, two villages; the source puts them on 'the Missuris River'",
+   "note": "Spanish official's estimate in a report signed at Bexar on 4 July 1772. Written in words in the source.",
    "source_ids": [
     "demez1"
    ],
@@ -408,7 +408,7 @@
    "value": 69,
    "unit": "men",
    "scope": "Jicarilla Apache town attacked by Comanches",
-   "note": "The men left alive. Bancroft, reading the Santa Fe papers, says two women and three boys were left too, and that all were mortally wounded.",
+   "note": "The men left alive. Bancroft, reading the Santa Fe papers, says two women and three boys were left too, and that all were mortally wounded. The wording is confused, so do not chart it.",
    "source_ids": [
     "banc_nm"
    ],
@@ -838,8 +838,8 @@
   {
    "aspect": "health",
    "period": "1777-1779",
-   "text": "An epidemic left 150 Tonkawa, by a report of 1779, and was 'very fatal' to the Tawakoni. The same report says the Comanche lost no one.",
-   "recalled_part": "Their luck ended with the smallpox of 1780-81.",
+   "text": "A report of 1779 put the Tonkawa at 150 after an epidemic, which was 'very fatal' to the Tawakoni. The same report says the Comanche lost no one.",
+   "recalled_part": "The 150 are probably men only, since the same sentence counts men. The Comanche's luck ended with the smallpox of 1780-81.",
    "source_ids": [
     "demez2"
    ],
@@ -1115,11 +1115,23 @@
    "from": 1808,
    "to": 1808,
    "nature": "land_loss",
-   "text": "In the Treaty of Fort Clark of November 1808 the Osage gave up 52.5 million acres for 1,200 dollars in cash and 1,500 in goods. Some Osage said the right leaders had not signed.",
+   "text": "In the Treaty of Fort Clark of November 1808 the Osage gave up 52.5 million acres for 1,200 dollars in cash and 1,500 dollars of goods a year. Some Osage said the right leaders had not signed.",
    "source_ids": [
-    "wiki_fortclark"
+    "wiki_fortclark",
+    "treaties"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "note": "The payments are from the treaty text. The acres and the protest are from a search result.",
+   "more_evidence": [
+    {
+     "source_id": "treaties",
+     "evidence": "yearly, to the Great Osage nation, mer- chandise to the amount or value of one thousand dollars, and to the Little Osage nation, merchandise to the amount or value of five hundred dollars"
+    },
+    {
+     "source_id": "treaties",
+     "evidence": "paid to the Great Osage nation the sum of eight hundred dollars, and to the Little Osage nation the sum of four hundred dollars"
+    }
+   ]
   }
  ],
  "mother_country": [
@@ -1245,7 +1257,8 @@
     "banc_nm"
    ],
    "verification": "read_in_source",
-   "evidence": "Gen. Ugarte to Anza, will devote $6,000 a year to the task of defeating the Gilenos and keeping peace with the Comanches, Yutas, and Navajos. Four hundred horses and a large amount of stores were sent at the beginning of the year. A salary to be paid the Com. chiefs for their services."
+   "evidence": "Gen. Ugarte to Anza, will devote $6,000 a year to the task of defeating the Gilenos and keeping peace with the Comanches, Yutas, and Navajos. Four hundred horses and a large amount of stores were sent at the beginning of the year. A salary to be paid the Com. chiefs for their services.",
+   "recalled_part": "Bancroft prints a dollar sign; the sum was almost certainly in pesos."
   },
   {
    "commodity": "hides",
@@ -1409,11 +1422,23 @@
   {
    "year": 1808,
    "title": "The Osage lose most of Missouri",
-   "text": "The Treaty of Fort Clark took 52.5 million acres from the Osage for a few thousand dollars in cash and goods.",
+   "text": "The Treaty of Fort Clark took 52.5 million acres from the Osage for 1,200 dollars in cash and 1,500 dollars of goods a year.",
    "source_ids": [
-    "wiki_fortclark"
+    "wiki_fortclark",
+    "treaties"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "note": "The payments are from the treaty text. The acres are from a search result.",
+   "more_evidence": [
+    {
+     "source_id": "treaties",
+     "evidence": "yearly, to the Great Osage nation, mer- chandise to the amount or value of one thousand dollars, and to the Little Osage nation, merchandise to the amount or value of five hundred dollars"
+    },
+    {
+     "source_id": "treaties",
+     "evidence": "paid to the Great Osage nation the sum of eight hundred dollars, and to the Little Osage nation the sum of four hundred dollars"
+    }
+   ]
   }
  ],
  "primary_quotes": [
@@ -1657,6 +1682,13 @@
    "citation": "Wikipedia, Treaty of Fort Clark. Seen as a search result.",
    "type": "secondary",
    "url": "https://en.wikipedia.org/wiki/Treaty_of_Fort_Clark"
+  },
+  {
+   "id": "treaties",
+   "citation": "Treaties between the United States of America and the Several Indian Tribes, from 1778 to 1837. Washington, 1837. (Treaty with the Great and Little Osage, Fort Clark, 10 November 1808.)",
+   "type": "primary",
+   "ref": "ia:treatiesbetweenu00unit_0",
+   "url": "https://archive.org/details/treatiesbetweenu00unit_0"
   }
  ],
  "disputes": [

@@ -631,14 +631,14 @@
    "evidence": "pour les années 1665, 1667, 1668, le roi a payé à la compagnie le passage de onze cents immigrants (quatre cents, cinq cents, deux cents). Talon n'en trouve, au débarque- ment, que neuf cent soixante-dix-huit"
   },
   {
-   "metric": "new colonists for Canada, years of peace",
+   "metric": "new heads of family in Canada, years of peace",
    "group": "european",
    "year": 1744,
    "low": 4000,
    "high": 5000,
-   "unit": "people, 1713-1744, at most",
+   "unit": "new heads of family, 1713-1744, at most",
    "scope": "canada_new_france",
-   "note": "Includes about a thousand prisoners and rather more soldiers. The source writes the numbers in words and calls the result \"miserable\".",
+   "note": "Heads of family, not all the people who came. Includes about a thousand prisoners and rather more soldiers. The source writes the numbers in words and calls the result \"miserable\".",
    "source_ids": [
     "salone"
    ],
@@ -646,7 +646,7 @@
    "evidence": "cela fait peut-être, cela fait au maximum de quatre à cinq mille nouveaux chefs de famille. En trente années, trente années de paix profonde, le résultat est misérable.",
    "normalized": {
     "value": 145,
-    "unit": "people per year",
+    "unit": "heads of family per year",
     "formula": "4,500 / 31 years"
    }
   },
@@ -780,7 +780,7 @@
    "value": 871000,
    "unit": "people, 1760-1820",
    "scope": "n/a",
-   "note": "Great Britain 615,000, Portugal 105,000, Spain 70,000, Germany 51,000, France 20,000, Netherlands 5,000. Runs past 1800.",
+   "note": "Great Britain 615,000, Portugal 105,000, Spain 70,000, Germany 51,000, France 20,000, Netherlands 5,000, others 5,000. Runs past 1800.",
    "source_ids": [
     "wiki"
    ],
@@ -1332,7 +1332,7 @@
     "peytraud"
    ],
    "verification": "read_in_source",
-   "evidence": "décide que le nombre des engagés devra êlre de 3 pour un bâtiment de 60 tonneaux, de 4 pour un de 60 à 100 tonneaux, de 6 pour ceux d’un tonnage supé- rieur."
+   "evidence": "décide que le nombre des engagés devra êlre de 3 pour un bâtiment de 60 tonneaux, de 4 pour un de 60 à 100 tonneaux, de 6 pour ceux d’un tonnage supé- rieur. Un engagé connaissant un métier utile était compté pour deux. L’intendant Robert ayant fait connaître que les capitaines amenaient des enfants de dix à douze ans, inutiles où à Charge aux colonies *, le minimum d'âge fut fixé à dix-huit ans"
   },
   {
    "from": 1717,
@@ -1515,7 +1515,7 @@
    "to": 1709,
    "value": 13500,
    "unit": "people, probable",
-   "text": "Refugees who reached London hoping for free land in America. The government sent some to Ireland and 2,814 toward New York; 446 of those were dead by October 1710 (same book, from a letter by Governor Hunter).",
+   "text": "Refugees who reached London hoping for free land in America. The government sent some to Ireland and 2,814 toward New York; 446 of those died before the end of July 1710 (same book, from a letter by Governor Hunter). London was not America: do not add to the Atlantic totals.",
    "normalized": {
     "value": 13500,
     "unit": "people per year",
@@ -1659,7 +1659,7 @@
   },
   {
    "year": 1728,
-   "title": "Hunger empties Ulster",
+   "title": "Bad harvests drive people from Ulster",
    "text": "After three bad harvests more than 3,100 people sail in a single summer.",
    "source_ids": [
     "boulter"

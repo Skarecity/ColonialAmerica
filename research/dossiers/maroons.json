@@ -25,7 +25,7 @@
    "value": 180,
    "unit": "persons",
    "scope": "Venezuela: King Miguel’s followers at the Buría mines",
-   "note": "Up to 180, written in words. The company included Native mine workers, whom Aguado says were forced to join. Year approximate.",
+   "note": "Up to 180, written in words. The company included Black and Native mine workers, some of whom Aguado says were forced to join. Year approximate.",
    "source_ids": [
     "aguado1"
    ],
@@ -120,11 +120,11 @@
   {
    "metric": "population",
    "group": "african_free",
-   "year": 1579,
+   "year": 1597,
    "value": 200,
    "unit": "persons",
-   "scope": "Panama: people resettled under the peace",
-   "note": "Later moved again to Santiago del Príncipe. The source gives no exact year for the number.",
+   "scope": "Panama: treaty Maroons moved to Santiago del Príncipe",
+   "note": "The number belongs to the move made when Nombre de Dios was given up for Portobelo. The source gives no year; 1597 is general knowledge.",
    "source_ids": [
     "pan200"
    ],
@@ -166,7 +166,7 @@
    "value": 36612,
    "unit": "pesos of eight reales",
    "scope": "Cartagena: war on Bioho’s people",
-   "note": "In words: 36,612 pesos and 3 reales, up to 1606. Includes stolen goods and people as well as army costs.",
+   "note": "In words: 36,612 pesos and 3 reales, most of it spent by 1606. The parts, as the scan prints them, add to about 32,612, so one figure may be misprinted. It counts army costs, goods taken and the price put on people the Maroons led away, but not the price of the Maroons themselves.",
    "source_ids": [
     "simon"
    ],
@@ -179,8 +179,8 @@
    "year": 1772,
    "value": 178,
    "unit": "families",
-   "scope": "San Basilio, near Cartagena",
-   "note": "Bishop’s visit.",
+   "scope": "San Basilio parish, near Cartagena",
+   "note": "Bishop’s visit. The parish took in some farms near the town.",
    "source_ids": [
     "peredo"
    ],
@@ -193,7 +193,7 @@
    "year": 1772,
    "value": 396,
    "unit": "communicants",
-   "scope": "San Basilio, near Cartagena",
+   "scope": "San Basilio parish, near Cartagena",
    "note": "People old enough to confess, so small children are left out. The same line lists 90 enslaved people in the parish.",
    "source_ids": [
     "peredo"
@@ -237,8 +237,8 @@
    "year": 1645,
    "value": 220,
    "unit": "houses",
-   "scope": "Palmares: the town reached by Blaer",
-   "note": "Seen by Dutch soldiers before they burned it.",
+   "scope": "Palmares: the town reached by a Dutch column",
+   "note": "Seen by Dutch soldiers, who burned it on 23 March 1645. Blaer had fallen ill and turned back; Lieutenant Jürgens Reijmbach led the column.",
    "source_ids": [
     "carneiro"
    ],
@@ -251,7 +251,7 @@
    "year": 1645,
    "value": 1500,
    "unit": "persons",
-   "scope": "Palmares: the town reached by Blaer",
+   "scope": "Palmares: the town reached by a Dutch column",
    "note": "Dutch guess from captives, who said 500 men besides women and children.",
    "source_ids": [
     "carneiro"
@@ -302,18 +302,18 @@
    "evidence": "mais de vinte mil almas de ambos os sexos, as dez mil de ho- 240 AMERICA PORTUGUEZA raens capazes de tomar armas"
   },
   {
-   "metric": "population",
+   "metric": "population claimed in a promoter’s scheme",
    "group": "african_free",
    "year": 1731,
    "value": 10000,
    "unit": "persons",
    "scope": "Jamaica: all Maroons",
-   "note": "A promoter’s claim in a plan sent to London. Not believable; shown because it was used in policy.",
+   "note": "Not a count, and not believable. A private projector wanted to sell the Maroons to pay for his roads and forts. Do not chart with the counts.",
    "source_ids": [
     "csp1731"
    ],
    "verification": "read_in_source",
-   "evidence": "The rebel negroes would then have to surrender, and, amounting to 10,000"
+   "evidence": "The rebel negroes would then have to surrender, and, amounting to 10,000 could be sold at 201. a head to pay expences"
   },
   {
    "metric": "fighting men",
@@ -322,7 +322,7 @@
    "value": 300,
    "unit": "men",
    "scope": "Jamaica: Nanny Town",
-   "note": "Said by a prisoner, Sarra alias Ned, under questioning. The prisoner says women and children far outnumbered men.",
+   "note": "Said by a prisoner, Sarra alias Ned, under questioning. The prisoner says women and children together outnumbered men.",
    "source_ids": [
     "csp1733"
    ],
@@ -347,15 +347,17 @@
    "metric": "population",
    "group": "african_free",
    "year": 1739,
-   "value": 600,
-   "unit": "persons, at most",
+   "value": 940,
+   "unit": "persons, about",
    "scope": "Jamaica: all Maroons who made peace",
-   "note": "Dallas says the number \"did not amount to 600\".",
+   "note": "The governor’s letter of 30 June 1739: the Windward captain counted 470 with notches on a stick, and a register showed \"about the same number\" of Leeward people. Dallas, writing in 1803, says fewer than 600.",
+   "derived": true,
+   "formula": "470 + about 470 = about 940",
    "source_ids": [
-    "dallas1"
+    "csp1739"
    ],
    "verification": "read_in_source",
-   "evidence": "did not amount to 600; in 1770 they confifted of 885, men, women and children; in the year 1773 they were 1028; and in the year 1788 had increafed to about 1400"
+   "evidence": "by the account their captain gave me by notches on a stick, amount to 470 persons, men, women and children. Those to the leeward by a register taken of them are about the same number"
   },
   {
    "metric": "population",
@@ -364,7 +366,7 @@
    "value": 664,
    "unit": "persons",
    "scope": "Jamaica: four treaty towns",
-   "note": "Long’s table, adding men, women, boys and girls.",
+   "note": "Long’s table, adding men, women, boys and girls. Lower than the governor’s count of 1739; we do not know why.",
    "source_ids": [
     "long2"
    ],
@@ -479,7 +481,7 @@
    "high": 1600,
    "unit": "persons",
    "scope": "Suriname: Ndyuka, eight villages",
-   "note": "In words. Hartsinck adds that they were shrinking for want of women. He gives no year; it is placed near the 1757 rising he describes next.",
+   "note": "In words. Hartsinck adds that they were shrinking for want of women. He gives no year. Wolbers takes the figure as earlier than the runaways of 1749 and 1757, so it may be several years too late here.",
    "source_ids": [
     "hart"
    ],
@@ -490,11 +492,11 @@
    "metric": "population",
    "group": "african_free",
    "year": 1760,
-   "low": 8000,
+   "low": 6000,
    "high": 9000,
    "unit": "persons",
    "scope": "Suriname: Ndyuka and Saramaka together",
-   "note": "An upper guess, built from about 1,000 armed men times family size.",
+   "note": "The authors reckon about 1,000 armed men at most, times five or six, or nearly 6,000 people (the scan garbles this number). They then add a third \"if one likes\" to reach 8,000 or 9,000, so the top figure is deliberate padding.",
    "source_ids": [
     "essai"
    ],
@@ -744,8 +746,8 @@
   {
    "aspect": "law",
    "period": "1733",
-   "text": "In Nanny Town one head man gave the orders. If he committed a great crime, his own soldiers shot him and chose another. People worked one day and rested the next.",
-   "recalled_part": "Told by a prisoner to enemies who wrote it down. The same passage says women were whipped for most offences and did much of the farm work.",
+   "text": "In Nanny Town one head man gave the orders. If he committed a great crime, his own soldiers shot him and chose another. The women, and men least known for courage, grew the food, working one day and resting the next.",
+   "recalled_part": "Told by a prisoner to enemies who wrote it down. The same passage says women were whipped for most offences.",
    "source_ids": [
     "csp1733"
    ],
@@ -799,8 +801,8 @@
   {
    "aspect": "family",
    "period": "1733",
-   "text": "Women in the eastern Jamaican towns outnumbered the men. Each carried two or three knives to defend herself.",
-   "recalled_part": "The first sentence comes from the same prisoner’s account.",
+   "text": "Women in the eastern Jamaican towns each carried two or three knives to defend themselves.",
+   "recalled_part": "From a prisoner’s account. He says women outnumbered men at Guy’s Town, and that women and children together did so at Nanny Town.",
    "source_ids": [
     "csp1733"
    ],
@@ -820,9 +822,9 @@
   },
   {
    "aspect": "housing",
-   "period": "1761",
+   "period": "1760",
    "text": "Ndyuka houses were built of fine squared posts and beams, walled with palings and roofed with leaves. Each room had a front and a back door. The earth floor was beaten so hard that water stood on it. Guests drank a cane drink like cider.",
-   "recalled_part": "Seen by Dutch envoys who came to make peace.",
+   "recalled_part": "Seen by Dutch envoys who came to make peace. Hartsinck prints 1761; the visit was in spring 1760.",
    "source_ids": [
     "hart"
    ],
@@ -880,7 +882,7 @@
    ],
    "from": 1553,
    "to": 1556,
-   "nature": "treaty",
+   "nature": "war",
    "text": "Pedro de Ursúa invited King Bayano’s men to a feast under truce. One by one they were called to a back room and given a shirt, a machete and a cup of poisoned wine, \"as a sign of greater friendship\".",
    "recalled_part": "Ursúa had failed to take the hill fort by force. Bayano was then seized at the table, on the next page of the same source. The dates are approximate.",
    "source_ids": [
@@ -929,8 +931,8 @@
    "from": 1577,
    "to": 1582,
    "nature": "treaty",
-   "text": "Vallano Maroons asked for peace on 15 January 1579. A Spaniard who had opposed any peace wrote in June 1580 that they had broken their word, preferring their liberty and waiting for the English.",
-   "recalled_part": "The letter says \"January 15 of last year\". Spain had spent 1577-78 burning their villages and fields. A final peace followed about 1582 (general knowledge).",
+   "text": "Vallano Maroons asked for peace on 15 January 1579. A Spaniard who had argued against peace without hostages wrote in June 1580 that they had broken their word, preferring their liberty and waiting for the English.",
+   "recalled_part": "The letter says \"January 15 of last year\". The Maroons told it differently: a letter of May 1580 in the same volume reports their charge that an earlier peace had not been kept with them. Spain had spent 1577-78 burning their villages and fields. A final peace followed about 1582 (general knowledge).",
    "source_ids": [
     "wright"
    ],
@@ -1070,11 +1072,11 @@
     "Ndyuka",
     "Dutch Republic (Suriname)"
    ],
-   "from": 1760,
-   "to": 1761,
+   "from": 1759,
+   "to": 1760,
    "nature": "treaty",
-   "text": "In October 1760 the Ndyuka gave the Dutch one year to bring the promised goods. In May 1761 the peace was sworn. The leader Boston vowed it would bind both those born in the colony and those brought from Africa.",
-   "recalled_part": "Boston came from Jamaica and could write English. The Dutch had the Jamaica treaty in view.",
+   "text": "Boston, a Ndyuka leader, vowed that the peace would bind both those born in the colony and those brought from Africa.",
+   "recalled_part": "A one-year truce began in October 1759, and the full treaty was signed in October 1760. Boston spoke at the talks between, in spring 1760. He came from Jamaica and could write English. The Dutch had the Jamaica treaty in view.",
    "source_ids": [
     "hart"
    ],
@@ -1102,16 +1104,16 @@
     "Ndyuka",
     "Boni’s people (Aluku)"
    ],
-   "from": 1791,
+   "from": 1792,
    "to": 1793,
    "nature": "war",
-   "text": "The Dutch pressed treaty Maroons to fight newer ones. The Ndyuka chief Bambi surprised the village of Boni and killed him; thirty-six women and children were taken.",
-   "recalled_part": "The pressure is described on nearby pages. The scan’s dates run from 1791 to 1793.",
+   "text": "In August 1792 Boni’s son Agouroe attacked a Ndyuka village and carried off two white soldiers posted there. The Ndyuka became his enemies, and 72 of them offered to go against Boni. Under Bambi they surprised and killed him, and took thirty-six women and children alive.",
+   "recalled_part": "The Dutch had long pressed treaty Maroons to fight newer ones, and rewarded them for it. Wolbers prints February 1792 for the attack, which cannot follow August 1792; it is usually dated February 1793.",
    "source_ids": [
     "wolbers"
    ],
    "verification": "read_in_source",
-   "evidence": "Bonni werd overrompeld en daar hij zich moedig verdedigde, door Bambi gedood. Het zelfde lot onderging zijne onderbevelhebbers Cormantijn Cojo, Paedje en nog tien andere negers; zes en dertig zoo vrouwen als kinderen werden levend gevangen"
+   "evidence": "In Augustus 1792 tastte zijn zoon Agouroe het dorp der Aucaners, Anderblaauw, aan en nam o. a. de beide blanke soldaten, die aldaar de post van bijleggers vervulden, als gevangenen mede [827]. Nu echter had hij zich de Aucaners tot geslagen vijanden gemaakt en weldra boden 72 strijdbare mannen onder hen aan, om eene expeditie naar het dorp van Bonni te ondernemen. Gaarne nam het Gouvernement die krachtige hulp aan en in Februarij 1792 trokken zij onder aanvoering van hun opperhoofd Bambi op weg, om Bonni te overvallen [828]. Die expeditie bereikte volkomen het voorgestelde doel. Bonni werd overrompeld en daar hij zich moedig verdedigde, door Bambi gedood. Het zelfde lot onderging zijne onderbevelhebbers Cormantijn Cojo, Paedje en nog tien andere negers; zes en dertig zoo vrouwen als kinderen werden levend gevangen"
   }
  ],
  "mother_country": [
@@ -1129,13 +1131,13 @@
   {
    "from": 1731,
    "to": 1731,
-   "text": "London had little real knowledge of the Maroons. One plan sent there in 1731 put the Jamaican Maroons at 10,000.",
-   "recalled_part": "Eight years later fewer than 600 made peace, by Dallas’s account.",
+   "text": "A scheme sent to London in 1731 proposed to drive roads into the Maroons’ country, force them to surrender, and sell them all to pay the costs. It put them at 10,000.",
+   "recalled_part": "The writer was John Southall, a private projector in Southwark. The price printed as \"201.\" is £20 a head. Nothing here shows that ministers acted on it. In 1739 the governor counted about 940.",
    "source_ids": [
     "csp1731"
    ],
    "verification": "read_in_source",
-   "evidence": "The rebel negroes would then have to surrender, and, amounting to 10,000"
+   "evidence": "Proposes the construction of roads, every inhabitant supplying his every sixth negro for that purpose etc. The rebel negroes would then have to surrender, and, amounting to 10,000 could be sold at 201. a head to pay expences and for maintaining forts"
   },
   {
    "from": 1739,
@@ -1230,10 +1232,10 @@
    "verification": "search_snippet"
   },
   {
-   "year": 1609,
-   "title": "Yanga wins a town",
-   "text": "The viceroy of Mexico agreed to give Yanga’s people a place of their own, the later town of San Lorenzo.",
-   "recalled_part": "Historians date the legal founding between about 1618 and 1630. The town is now called Yanga.",
+   "year": 1618,
+   "title": "Yanga’s people get a town",
+   "text": "The viceroy of Mexico granted Yanga’s people the site of San Lorenzo, near Córdoba. Alegre says the town was founded about 1618.",
+   "recalled_part": "The war and the talks were in 1609. Historians date the legal founding between about 1618 and 1630. The town is now called Yanga.",
    "source_ids": [
     "alegre"
    ],
@@ -1305,10 +1307,10 @@
    "evidence": "2nd. That the said Capt Cudjoe, the rest of his captains, adherents and men shall be for ever hereafter in a perfect state of freedom and liberty, excepting those who hav"
   },
   {
-   "year": 1760,
+   "year": 1759,
    "title": "Ndyuka truce",
    "text": "The Ndyuka gave the Dutch one full year to deliver the goods they had promised.",
-   "recalled_part": "It ran from 14 October 1760. Each side kept a knotted cord to count the time.",
+   "recalled_part": "It ran from 14 October 1759: Hartsinck says \"that same year\", and his envoys arrived in September 1759. Each side kept a knotted cord to count the time.",
    "source_ids": [
     "hart"
    ],
@@ -1316,15 +1318,15 @@
    "evidence": "ftonden zy den onzen een rond Jaar"
   },
   {
-   "year": 1761,
-   "title": "Ndyuka peace sworn",
-   "text": "The final peace with the Ndyuka followed on 20 May.",
-   "recalled_part": "The scan reads \"goften\"; we read \"20sten\". Ndyuka people today count the treaty from 10 October 1760.",
+   "year": 1760,
+   "title": "Ndyuka peace signed",
+   "text": "Major Meyer signed the full treaty in October 1760 with Pamo, Araby and fourteen other captains.",
+   "recalled_part": "Both sides then drank water mixed with earth and drops of their blood, because the Ndyuka did not trust a Christian oath. The day kept today is 10 October. Hartsinck puts these events in 1761, a year too late; see disputes.",
    "source_ids": [
-    "hart"
+    "wolbers"
    ],
    "verification": "read_in_source",
-   "evidence": "waarop de Vrede den goften May is. gevolgd"
+   "evidence": "Het definitief vredes-traktaat werd in October 1760 door den majoor Meyer, van de zijde der koloniale regering, en door Pamo, Araby en 14 andere neger-kapiteins onderteekend"
   },
   {
    "year": 1762,
@@ -1366,7 +1368,7 @@
    "author": "The bishop of King Bayano’s people, name not recorded",
    "work": "Reported in Fray Pedro de Aguado, Historia de Venezuela",
    "year": 1555,
-   "context": "What the maroon bishop preached in his sermons, told by a hostile friar. He was later hanged at Nombre de Dios. Line-break hyphens of the scan removed. Year approximate.",
+   "context": "What the maroon bishop preached in his sermons, told by a hostile friar. At Nombre de Dios the Spanish set mastiffs on him and his companions, then hanged them. Line-break hyphens of the scan removed. Year approximate.",
    "translation": "that they should stubbornly keep their liberty, defending with weapons in their hands the town and land they held and possessed, and that they should uphold their king, who was called Bayano",
    "source_ids": [
     "aguado2"
@@ -1412,12 +1414,12 @@
    "evidence": "Master uses us goodee yet, but when he uses us ugly we'll come"
   },
   {
-   "text": "Gy Blanken slooft gy U niet wakker uit, Om zo een groot Capitaal [...] zo moedwillig van U te stooten en in ’t Bosch te jaagen",
+   "text": "Gy Blanken slooft gy U niet wakker uit, om zo een groot Capitaal als gy daar ziet [...] en nog tienmaal zo veel, thans buiten U gezicht [...] zo moedwillig van U te stooten en in ’t Bosch te jaagen",
    "author": "An officer of the Ndyuka, name not recorded",
    "work": "Report of the Dutch envoys, in Hartsinck, Beschryving van Guiana, vol. 2",
-   "year": 1760,
-   "context": "Said to the envoy James Abercrombie at the peace talks. He pointed to the crowd as he spoke: the \"capital\" was the people themselves, whom owners counted as property. The scan breaks at a page turn, marked [...]. Long s modernised.",
-   "translation": "You whites, do you not work hard to push so great a capital wilfully away from you and chase it into the forest?",
+   "year": 1759,
+   "context": "Said to the envoy James Abercrombie at the peace talks of autumn 1759. The first [...] is Hartsinck’s aside that he pointed to the crowd: the \"capital\" was the people themselves, whom owners counted as property. The second is a page turn that the scan garbles. Long s modernised.",
+   "translation": "You whites, do you not work hard to push so great a capital as you see there, and ten times as much again, now out of your sight, so wilfully away from you and chase it into the forest?",
    "source_ids": [
     "hart"
    ],
@@ -1428,8 +1430,8 @@
    "text": "het hun zwaar zou vallen, om, indien de een of andere slaaf tot hen vlugten mogt, die daartoe door mishandeling van zijnen meester genoodzaakt was, dien uit te leveren",
    "author": "Boston, a leader of the Ndyuka",
    "work": "Reported in Julien Wolbers, Geschiedenis van Suriname (1861)",
-   "year": 1761,
-   "context": "On the treaty clause that made his people return runaways. He added that thieves and murderers would be handed over at once. Reported speech, written up a century later from Dutch records.",
+   "year": 1760,
+   "context": "On the treaty clause that made his people return runaways. He added that thieves and murderers would be handed over at once. Reported speech, rewritten a century later from Dutch records; Hartsinck printed the same speech in 1770.",
    "translation": "it would weigh heavily on them, if some slave fled to them who had been driven to it by his master’s ill treatment, to hand him over",
    "source_ids": [
     "wolbers"
@@ -1490,7 +1492,7 @@
   },
   {
    "id": "carneiro",
-   "citation": "Edison Carneiro, O Quilombo dos Palmares (2nd ed., São Paulo, 1958). Prints the anonymous Portuguese \"Relação das guerras feitas aos Palmares\" (1670s) and Blaer’s Dutch diary (1645)",
+   "citation": "Edison Carneiro, O Quilombo dos Palmares (2nd ed., São Paulo, 1958). Prints the anonymous Portuguese \"Relação das guerras feitas aos Palmares\" (1670s) and the Dutch diary of the Blaer-Reijmbach expedition (1645)",
    "type": "primary",
    "ref": "ia:oquilombodospalmares",
    "url": "https://archive.org/details/oquilombodospalmares"
@@ -1642,9 +1644,9 @@
  ],
  "disputes": [
   "Size of Palmares. A Dutch column in 1645 guessed 1,500 people in one town of 220 houses. Barlaeus and Nieuhof wrote of 5,000 and 8,000 in the 1640s. A Portuguese report of the 1670s gives 1,500 houses in Macaco alone. Rocha Pita claimed more than 20,000 in 1694. The historian Stuart Schwartz is said to prefer about 11,000 (search summary only). Palmares was many towns, so the figures do not all count the same thing.",
-  "How many Maroons there were in Jamaica. A plan of 1731 said 10,000. A prisoner in 1733 gave 500 fighting men in two eastern towns, with even more women. Dallas says fewer than 600 people made peace in 1738-39. Long counts 664 in 1749. Hunger and war cut numbers in the 1730s, but the prisoner’s figures may also be too high.",
+  "How many Maroons there were in Jamaica. A promoter’s scheme of 1731 said 10,000. A prisoner in 1733 gave 500 fighting men in two eastern towns. The governor wrote in June 1739 that 470 Windward people had made peace, by their captain’s own count, and about as many Leeward people. Dallas, sixty years later, says fewer than 600 in all, and Long’s table has 664 in 1749. The governor’s letter is the closest to the event. Dallas’s picture of steady growth from 600 is not safe.",
   "The date of the 1,400 figure for Jamaica. Dallas gives it for 1788. The Jamaica dossier has 1,400 for 1791, from Edwards.",
-  "When the Ndyuka made peace. The usual date is 10 October 1760. Hartsinck’s text shows that this was a truce of one year, and that the full treaty was sworn in May 1761. Both are right in their own sense.",
+  "When the Ndyuka made peace. A one-year truce began on 14 October 1759, and the full treaty was signed in October 1760. Hartsinck (1770) dates the second embassy and the signing to 1761. The Essai historique of 1788 corrects him by name, and Wolbers, using the council’s papers, also gives October 1760. We follow them.",
   "When Panama’s Maroons made peace. One group settled in 1579. A Spanish letter of June 1580 shows that the Vallano group had asked for peace in January 1579, then broken off, and that the war went on.",
   "How King Bayano was taken. Short accounts say he was captured and sent to Spain. Aguado, no friend of his, says he was seized at a feast held under truce, where his men were given poisoned wine. His dates, about 1553 to 1556, are uncertain.",
   "When Domingo Bioho was hanged. Simón, writing within a few years, says 1619. Modern works say 16 March 1621.",
@@ -1659,7 +1661,7 @@
   "Only the men’s towns that fought or signed treaties left numbers. Small camps, and people who stayed away for weeks or months, are almost uncounted.",
   "Esmeraldas has no population figure here. The late 1500s agreements with Quito were seen only in search summaries.",
   "Left out for space: the Great Dismal Swamp, Louisiana, Cuba, Dominica, French Guiana, Minas Gerais and the Seminole towns. Some are in the colony dossiers.",
-  "The scans are rough. Several numbers (the bishop’s \"300\" in 1571, the 233 of Charles Town, the 20 May 1761 date) are our reading of damaged print and should be checked against the page.",
+  "The scans are rough. Several numbers (the bishop’s \"300\" in 1571, the 233 of Charles Town, the \"6,000\" in the Essai) are our reading of damaged print and should be checked against the page.",
   "The two portraits most useful for an atlas were not checked for rights: Don Francisco de Arobe and his sons (Andrés Sánchez Gallque, 1599) and the engraving of Leonard Parkinson, a Maroon captain (1796)."
  ]
 }

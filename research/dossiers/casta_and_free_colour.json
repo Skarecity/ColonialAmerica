@@ -2,7 +2,7 @@
  "id": "casta_and_free_colour",
  "name": "Casta, pardo, gens de couleur: mixed and free communities",
  "kind": "theme",
- "summary": "Between slavery and full freedom stood more than a million people about 1800: free Black men and women, and people of mixed descent. Colonies named them in many ways: casta, pardo, moreno, mulato, gens de couleur. These are the words of tax lists, courts and churches, not of the people themselves. Around 1770-1808 their share differed greatly. In Minas Gerais, Puerto Rico and Venezuela free people of colour were 40 to 45 percent of everyone. In Cuba and Curaçao they were near a fifth. In Saint-Domingue, Jamaica, Virginia and Barbados they were 1 to 5 percent. Where people could buy their own freedom, the group tended to grow. Where law blocked this, as in Virginia before 1782, it stayed small. Free did not mean equal. They paid special taxes, were kept out of offices and some guilds, and met rules on names, dress and marriage. They answered with militia service, skilled trades, lawsuits, petitions and, in Saint-Domingue, arms. Spain even sold release from pardo status by price list in 1795.",
+ "summary": "Between slavery and full freedom stood more than a million people about 1800: free Black men and women, and people of mixed descent. Colonies named them in many ways: casta, pardo, moreno, mulato, gens de couleur. These are the words of tax lists, courts and churches, not of the people themselves. Around 1770-1808 their share differed greatly. In Puerto Rico, in Venezuela and, by 1808, in Minas Gerais, free people of colour were 40 to 46 percent of everyone. In Cuba and Curaçao they were near a fifth. In Saint-Domingue, Jamaica, Virginia and Barbados they were 1 to 5 percent. Where people could buy their own freedom, the group tended to grow. Where law blocked this, as in Virginia before 1782, it stayed small. Free did not mean equal. They paid special taxes, were kept out of offices and some guilds, and met rules on names, dress and marriage. They answered with militia service, skilled trades, lawsuits, petitions and, in Saint-Domingue, arms. Spain even sold release from pardo status by price list in 1795.",
  "comparability_key": {
   "A": "free people of African descent only",
   "B": "mostly free people of African descent, or a modern estimate",
@@ -187,7 +187,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "Hay Blancos 277,068. Los 184,689 Varones: y las 92,379 Mu- geres. Yndios hay 136,753. Los 67,584 Varones: y las 69,205 Mugeres. Libres Hav 368,093",
-   "note": "\"Libres\" here means every free person who was not counted as white or Indian: mestizos as well as people of African descent. It must not be mapped as a count of free Black people.",
+   "note": "\"Libres\" here means every free person who was not counted as white or Indian: mestizos as well as people of African descent. It must not be mapped as a count of free Black people. It already contains the Chocó figure in the next row.",
    "comparability": "C",
    "category_in_source": "libres",
    "total_population": 825550,
@@ -198,7 +198,7 @@
   },
   {
    "metric": "free_people_of_colour",
-   "group": "african_free",
+   "group": "mixed",
    "year": 1778,
    "value": 3342,
    "unit": "persons",
@@ -209,7 +209,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "Los Libres son 3,342",
-   "note": "In a gold province worked by enslaved miners, over a third of the people outside the white and Indian counts were free. The text does not say how they became free.",
+   "note": "\"Libres\" means every free person not counted as white or Indian, so some mestizos may be in it. In this gold province worked by enslaved miners, they were over a third of the people outside the white and Indian counts. The text does not say how they became free. This province is part of the 368,093 for the whole district: do not add the two.",
    "comparability": "B",
    "category_in_source": "libres",
    "enslaved_population": 5916,
@@ -706,7 +706,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "All other free persons. 255 630 538 5,463 3,407 2,808 4,654 2,762 6,537 3,899 8,043 12,866 114 4,975 1,801 398 791,850",
-   "note": "\"All other free persons\" in the first federal census: free people not counted as white. Mostly of African descent, but some Native people are in it. The scan misprints the total.",
+   "note": "\"All other free persons\" in the first federal census: free people not counted as white. Mostly of African descent, but some Native people are in it. The scan misprints the total. It already contains the five state rows that follow: do not add them to it.",
    "comparability": "B",
    "category_in_source": "all other free persons",
    "total_population": 3893635,
@@ -1218,12 +1218,12 @@
   {
    "aspect": "law",
    "period": "Saint-Domingue, 1773",
-   "text": "From 1773 free people of colour had to give children a surname from an African language, or from their trade or colour, and never the name of a white family.",
+   "text": "From 1773 unmarried free women of colour had to give their children a surname from an African language, or from the mother's trade or colour, and never the name of a white family.",
    "source_ids": [
     "loix5"
    ],
    "verification": "read_in_source",
-   "evidence": "de leur, donner un surnom tiré de l'Idiome Africain , ou de leur méder et couleur , mais qui ne pourra jamais être celui d'aucune famille blanche de la Colonie"
+   "evidence": "Toutes Négresses ^ Mulâtresses, Quarteronnes ei Métive* libres et non mariées , qui feront baptiser leurs enfans , seront tenues , outre le nom de baptême , de leur, donner un surnom tiré de l'Idiome Africain , ou de leur méder et couleur , mais qui ne pourra jamais être celui d'aucune famille blanche de la Colonie"
   }
  ],
  "relations": [
@@ -1446,79 +1446,101 @@
  ],
  "mother_country": [
   {
-   "from": "Spain",
-   "to": "Spanish America",
+   "from": 1795,
+   "to": 1801,
    "text": "Madrid sold rank to people of colour by a printed price list, first in 1795 and again on 3 August 1801.",
    "recalled_part": "A common reading is that the money mattered less than the message: the king, not the local elite, decided who counted as white.",
    "source_ids": [
     "gilfortoul1907"
    ],
    "verification": "read_in_source",
-   "evidence": "expidió otra real cédula de gracias al sacar, con fecha del 3 de agosto de 1801"
+   "evidence": "expidió otra real cédula de gracias al sacar, con fecha del 3 de agosto de 1801",
+   "parties": [
+    "Spain",
+    "Spanish America"
+   ]
   },
   {
-   "from": "Spain",
-   "to": "Spanish America",
-   "text": "The marriage law of 1776 was sent to the colonies in 1778 with a change: it would not apply to Black people, mulattoes, coyotes and similar castas, except men serving as militia officers.",
+   "from": 1778,
+   "to": 1778,
+   "text": "The marriage law of 1776 was sent to the colonies in 1778 with a change: it would not apply to Black people, mulattoes, coyotes and similar castas, except militia officers and men who stood out for their good name and service.",
    "source_ids": [
     "zamora4"
    ],
    "verification": "read_in_source",
-   "evidence": "Por la real cédula de 7 de abril de 78, en que se mandó publicar y observar la pragmática sanción de 23 de marzo de 1776"
+   "evidence": "la primera que no se entendiese dicha pragmática con los negros , mulatos , coyotes, é individuos de razas y castas semejantes , tenidos y reputados por tales , csceptuando ios que sirvieren de oficiales en las milicias , ó se distinguieren de los demas por su reputación , buenas operaciones y servi- cios",
+   "parties": [
+    "Spain",
+    "Spanish America"
+   ]
   },
   {
-   "from": "France",
-   "to": "Saint-Domingue",
+   "from": 1768,
+   "to": 1768,
    "text": "In 1768 France made all free men of colour in Saint-Domingue serve in segregated companies.",
    "source_ids": [
     "loix5"
    ],
    "verification": "read_in_source",
-   "evidence": "Les Gens de couleur , libres ou affranchis , depuis l'âge de 15\" ans jusqu'à 60"
+   "evidence": "Les Gens de couleur , libres ou affranchis , depuis l'âge de 15\" ans jusqu'à 60",
+   "parties": [
+    "France",
+    "Saint-Domingue"
+   ]
   },
   {
-   "from": "France",
-   "to": "French colonies",
+   "from": 1792,
+   "to": 1792,
    "text": "France passed a law in favour of free people of colour on 4 April 1792.",
    "recalled_part": "It gave them the same political rights as whites. It came after months of war and was meant to win their help against the rising of the enslaved.",
    "source_ids": [
     "edwards3"
    ],
    "verification": "read_in_source",
-   "evidence": "the decree of the 4th of April, in favour of the free people of colour"
+   "evidence": "the decree of the 4th of April, in favour of the free people of colour",
+   "parties": [
+    "France",
+    "French colonies"
+   ]
   },
   {
-   "from": "Portugal",
-   "to": "Brazil",
+   "from": 1769,
+   "to": 1774,
    "text": "The governor for Portugal raised a separate artillery regiment of free pardo men in Bahia, next to the older Henrique Dias corps of free Black men.",
    "source_ids": [
     "vilhena"
    ],
    "verification": "read_in_source",
-   "evidence": "o chamado Quarto Regimento Au- xiliar de Artilharia, composto dos homens pardos, ou mulatos livres e levantado no tempo em que governou esta Capitania o Exmo. Conde de Povolide."
+   "evidence": "o chamado Quarto Regimento Au- xiliar de Artilharia, composto dos homens pardos, ou mulatos livres e levantado no tempo em que governou esta Capitania o Exmo. Conde de Povolide.",
+   "parties": [
+    "Portugal",
+    "Brazil"
+   ],
+   "recalled_part": "The years are those of the governor, the Count of Povolide, and are from memory."
   }
  ],
  "flows": [],
  "events": [
   {
    "year": 1623,
-   "title": "Mulattoes barred from the notary’s office",
-   "text": "The Crown repeated to the court of Panama its ban of 1621 on mulattoes serving as notaries. The repeat suggests that some were doing so.",
+   "title": "Mulatto notaries keep their posts",
+   "text": "In 1621 the Crown told the court of Lima that mulattoes and mestizos had won posts as notaries without saying who they were, and banned it. In 1623 it told the court of Panama that mulattoes who already held such posts could keep them.",
    "source_ids": [
     "konetzke_doc"
    ],
    "verification": "read_in_source",
-   "evidence": "R.C. QUE LOS MULATOS NO PUEDAN SER ESCRIBANOS San Lorenzo, 15 de octubre de 1623"
+   "evidence": "no se entienda la dicha cédula con los que antes de la fecha della tenían los dichos títulos despachados por el dicho mi Consejo y usaban y ejercían en virtud dellos los dichos oficios"
   },
   {
    "year": 1631,
    "title": "Free Black militia of Lima freed from tribute",
-   "text": "A royal order of 16 December 1631 reported that Lima’s free Black men had served well when the Dutch attacked Callao, and that they should be spared the tribute of 400 pesos a year.",
+   "text": "A royal order of 16 December 1631 reported that Lima’s free Black men had served well when the Dutch attacked Callao, and that the men and women who had served and enrolled should be spared the tribute, put at 400 pesos a year. The viceroy was to decide for how long.",
    "source_ids": [
     "konetzke_doc"
    ],
    "verification": "read_in_source",
-   "evidence": "sirvieron en la ocasión que el holandés acudió a tomar el puerto del Callao tan bien y puntualmente … sería justo relevarlos del tributo que pagan que es de cuatrocien- tos pesos cada año"
+   "evidence": "sirvieron en la ocasión que el holandés acudió a tomar el puerto del Callao tan bien y puntualmente … sería justo relevarlos del tributo que pagan que es de cuatrocien- tos pesos cada año",
+   "note": "The order does not say so, but 400 pesos looks like the total for the group, not a charge on each person."
   },
   {
    "year": 1685,
@@ -1553,7 +1575,7 @@
   {
    "year": 1773,
    "title": "The names rule in Saint-Domingue",
-   "text": "Officials forbade free people of colour to use the names of white families.",
+   "text": "Officials forbade unmarried free women of colour to give their children the surname of a white family. The stated reason was that such names blurred the line between white and coloured families.",
    "source_ids": [
     "loix5"
    ],
@@ -1563,7 +1585,7 @@
   {
    "year": 1778,
    "title": "Spanish marriage law reaches America",
-   "text": "Parents could now go to court to stop unequal marriages. Castas were left outside it.",
+   "text": "Parents could now go to court to stop unequal marriages. Most marriages among castas were left outside it.",
    "source_ids": [
     "zamora4"
    ],
@@ -1687,9 +1709,9 @@
    "text": "gentes bajas que componen la mayor parte de las poblaciones, y son por su natural, soberbias, ambiciosas de los honores y de igualarse con los blancos",
    "evidence": "gentes bujus que componen la mayor parte de las poblaciones, y son por su na- tural, soberbias, ambiciosas de los honores y deigualarse con los blancos",
    "author": "City council of Caracas",
-   "work": "Report to the king against the royal order on gracias al sacar, 28 November 1796",
+   "work": "Minutes of the council meeting of 14 April 1796, on the royal price list for gracias al sacar",
    "year": 1796,
-   "context": "The white elite attacks the pardos. The insult is theirs. The passage also admits that pardos were most of the people.",
+   "context": "The white elite attacks the pardos and asks the king to grant them no exemptions. A longer report to the king followed on 28 November. The insult is theirs. The passage also admits that pardos were most of the people.",
    "translation": "low people who make up the greater part of the towns, and who are by nature proud, eager for honours and to be made equal with the whites",
    "source_ids": [
     "blanco1875"
@@ -1714,7 +1736,7 @@
    "author": "Governor and intendant of Saint-Domingue",
    "work": "Rule on the names of free people of colour, 1773",
    "year": 1773,
-   "context": "The reason given for making free people of colour drop the names of white families.",
+   "context": "The reason given for keeping the names of white families from the children of free women of colour, and from people being freed.",
    "translation": "this barrier that cannot be crossed, which public opinion has set up and which the wisdom of the Government maintains",
    "source_ids": [
     "loix5"
