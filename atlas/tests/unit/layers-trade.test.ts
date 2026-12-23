@@ -5,7 +5,7 @@ import { loadAtlas } from '../../src/data/load.ts';
 import type { AtlasData } from '../../src/data/load.ts';
 import { GOODS, menu, titleOf, view } from '../../src/map/layers/trade.ts';
 import type { RouteMark } from '../../src/map/marks.ts';
-import type { MapFlow } from '../../src/model/data.ts';
+import type { MapFlow, PlaceFile } from '../../src/model/data.ts';
 
 const folder = join(import.meta.dirname, '../../public/data');
 const data = await loadAtlas((address) => Promise.resolve(new Response(readFileSync(join(folder, address.replace('./data/', '')), 'utf8'))));
@@ -17,19 +17,28 @@ function mark(year: number, item: string): RouteMark {
   return found;
 }
 
+/** Barbados sugar of 1730 as its own page has it. The map draws one line for all the British islands in those years, so the record is written out here. */
+const BARBADOS_1730: MapFlow = {
+  id: 'barbados/flw/009', good: 'sugar', from: 'barbados', to: 'england', yearFrom: 1730, yearTo: 1730, per: 'year', value: 22769, unit: 'hogsheads of 13 cwt', tonnes: [15037, 15037],
+  leg: 'first', legal: 'recorded', kind: 'estimated', overlap: 'sugar-barbados-england', drawn: [[1718, 1742]],
+  warn: 'Not a count: 17,077 hogsheads landed in London, with a guessed third added for the other ports; the customs weighed about 15 per cent less.',
+  cite: { item: 'barbados/flw/009', dossier: 'barbados', text: '', sourceIds: [], verification: 'read_in_source' },
+};
+/** The mark of one flow as if the map had no other. */
+function only(flow: MapFlow, year: number): RouteMark {
+  const [found] = view({ ...data, flows: { ...data.flows, flows: [flow] } } as AtlasData, year, null);
+  if (!found) throw new Error('nothing drawn');
+  return found;
+}
 /** The mark of a made-up flow: Barbados sugar of 1730 with some fields changed. */
 function made(over: Partial<MapFlow>, year = 1730): RouteMark {
-  const base = data.flows.flows.find((f) => f.id === 'barbados/flw/009')!;
-  const { tonnes: _weight, warn: _warn, ...plain } = base;
-  const flows = [{ ...plain, unit: 'hogsheads', drawn: [[1700, 1760]], ...over } as MapFlow];
-  const [only] = view({ ...data, flows: { ...data.flows, flows } } as AtlasData, year, null);
-  if (!only) throw new Error('nothing drawn');
-  return only;
+  const { tonnes: _weight, warn: _warn, ...plain } = BARBADOS_1730;
+  return only({ ...plain, unit: 'hogsheads', drawn: [[1700, 1760]], ...over }, year);
 }
 
 describe('one line, as the map gets it', () => {
   it('Barbados sugar of 1730, in its own year', () => {
-    expect(mark(1730, 'barbados/flw/009')).toMatchObject({
+    expect(only(BARBADOS_1730, 1730)).toMatchObject({
       good: 'sugar', from: 'barbados', to: 'england', years: [1730, 1730], when: 'exact', width: [15037, 15037],
       amount: '22,769 hogsheads of 13 cwt a year', kind: 'estimated', leg: 'first', legal: 'recorded',
       label: 'Sugar from Barbados to England, 1730: 22,769 hogsheads of 13 cwt a year (an estimate), about 15,000 tonnes a year. '
@@ -38,13 +47,24 @@ describe('one line, as the map gets it', () => {
   });
 
   it('ten years later it is the nearest record, under its own year', () => {
-    const near = mark(1740, 'barbados/flw/009');
+    const near = only(BARBADOS_1730, 1740);
     expect(near).toMatchObject({ when: 'near', years: [1730, 1730] });
     expect(near.label).toContain('This figure is from 1730, not 1740.');
   });
 
+  it('Barbados sugar stands on the page of Barbados, and off the map in the years that the yearly line holds it', () => {
+    const page = JSON.parse(readFileSync(join(folder, 'place/barbados.json'), 'utf8')) as PlaceFile;
+    const { cite: _cite, drawn: _drawn, ...record } = BARBADOS_1730;
+    expect(page.flows.find(({ id }) => id === 'barbados/flw/009')).toMatchObject(record);
+    expect(page.flows.map(({ id }) => id)).toContain('barbados/flw/012');
+    for (const year of [1730, 1740, 1770]) {
+      const sugar = view(data, year, 'sugar').filter(({ to, leg }) => to === 'england' && leg === 'first');
+      expect(sugar.map(({ item }) => item)).toEqual([`flow_sugar/ser/british_sugar_customs_1699_1775/${year}`]);
+    }
+  });
+
   it('carries the caution of the record', () => {
-    expect(mark(1730, 'barbados/flw/009').warn).toMatch(/^Not a count/);
+    expect(only(BARBADOS_1730, 1730).warn).toMatch(/^Not a count/);
     expect(mark(1801, 'guianas/flw/008')).not.toHaveProperty('warn');
   });
 
@@ -74,7 +94,7 @@ describe('width: tonnes a year, or unknown', () => {
   });
 
   test.each([
-    ['casks without a stated weight', 1770, 'barbados/flw/012', '10,498 hogsheads a year'],
+    ['casks without a stated weight', 1776, 'barbados/flw/012', '10,498 hogsheads a year'],
     ['money', 1787, 'jamaica/flw/012', '758,932 pounds sterling a year'],
     ['ships', 1789, 'danish_west_indies/flw/009', '82 vessels a year'],
     ['gallons', 1770, 'flow_sugar/flw/016', '3,888,370 gallons a year'],
@@ -143,7 +163,7 @@ describe('label: what kind of trade it was', () => {
   test('a group of islands is called a group, and a single island is not', () => {
     const group = 'This line stands for the British West Indies as a group, not for any one place in it.';
     expect(mark(1769, 'flow_sugar/flw/015').label).toContain(group);
-    expect(mark(1730, 'barbados/flw/009').label).not.toContain('group');
+    expect(only(BARBADOS_1730, 1730).label).not.toContain('group');
     expect(mark(1768, 'martinique_guadeloupe/flw/020').label).not.toContain('group');
   });
 
@@ -170,7 +190,7 @@ describe('label: what kind of trade it was', () => {
   });
 
   test('the heading of a line is the start of its label, without the year', () => {
-    expect(titleOf(mark(1730, 'barbados/flw/009'))).toBe('Sugar from Barbados to England');
+    expect(titleOf(only(BARBADOS_1730, 1730))).toBe('Sugar from Barbados to England');
     expect(titleOf(mark(1760, 'suriname/flw/008'))).toBe('Coffee from Suriname to the Netherlands (Amsterdam alone)');
     expect(titleOf(mark(1737, 'dutch_antilles/flw/015'))).toBe('Smuggled foreign sugar from St Eustatius to the Leeward Islands');
     expect(titleOf(made({ value: null, per: 'period', yearFrom: 1726, yearTo: 1730 }))).toBe('Sugar from Barbados to England');

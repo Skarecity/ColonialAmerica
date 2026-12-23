@@ -1,9 +1,9 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { AtlasData } from '../../src/data/load.ts';
 import { isActive, placesOn, spotOf } from '../../src/map/places.ts';
-import type { Coverage, MapFact, PlaceRow } from '../../src/model/data.ts';
+import type { Coverage, MapFact, PlaceFile, PlaceRow } from '../../src/model/data.ts';
 import { atlas } from '../../src/ui/state.ts';
 import { type Counts, TimeSlider, barHeight, nextRecord, placeCounts, recordsOf, sentence, spoken, tally, yearAfter } from '../../src/ui/TimeSlider.tsx';
 
@@ -65,9 +65,22 @@ describe('how many places have a record', () => {
   });
   it('agrees with a separate count of 1788', () => {
     const kind = new Map(real.places.map((row) => [row.id, row]));
-    const homes = real.facts.filter((fact) => fact.metric === 'population' && fact.year === 1788)
-      .map((fact) => (kind.get(fact.place)?.kind === 'town' ? kind.get(fact.place)?.partOf : fact.place));
-    expect(placeCounts(real, 1788, 1788)[0]?.counted).toBe(new Set(homes).size);
+    // Every page with a population figure of 1788, whether or not the map shows that figure.
+    const pages = readdirSync(new URL('../../public/data/place', import.meta.url)).map((file) => read<PlaceFile>(`place/${file}`));
+    const homes = pages.filter(({ facts }) => facts.flatMap((fact) => [fact, ...(fact.also ?? [])]).some((fact) => fact.metric === 'population' && fact.year === 1788 && !fact.years))
+      .map(({ place: { id } }) => (kind.get(id)?.kind === 'town' ? kind.get(id)!.partOf! : id));
+    const drawn = new Set(placesOn(real).filter((row) => row.built && isActive(row, 1788) && spotOf(row, 1788)).map(({ id }) => id));
+    const own = [...new Set(homes)].filter((id) => drawn.has(id));
+    expect(own).toContain('jamaica');
+    expect(placeCounts(real, 1788, 1788)[0]?.counted).toBe(own.length);
+  });
+  it('knows a place by the page that has its figure, though the map shows another year’s', () => {
+    const counted = [[], [], ['one'], []];
+    const shown = (year: number) => placeCounts({ places, facts: [people('one', 1601)], coverage: { first: 1600, counted } }, 1600, 1603)[year - 1600];
+    expect(shown(1602)).toEqual({ counted: 1, together: 0, outOf: 3 });
+    // A place that the map does not draw that year is still not one of them.
+    const early = placeCounts({ places, facts: [], coverage: { first: 1600, counted: [[], ['late'], [], []] } }, 1600, 1603)[1];
+    expect(early).toEqual({ counted: 0, together: 0, outOf: 2 });
   });
 });
 
@@ -140,12 +153,13 @@ describe('the markup', () => {
   });
   it('says in the panel why the movements have no number, and only until they are counted apart', () => {
     const why = 'not yet counted apart';
-    const told = { ...coverage, people: coverage.facts, goods: coverage.events };
+    const { first, last, facts, events, counted = [] } = coverage;
+    const told: Coverage = { first, last, facts, events, counted, people: facts, goods: events };
     atlas.setYear(1788);
     const html = renderToStaticMarkup(<TimeSlider coverage={told} data={real} />);
     expect(html).toContain('records of people carried or moved');
     expect(html).not.toContain(why);
-    const { people: _people, goods: _goods, ...joined } = { ...told, flows: coverage.facts };
+    const joined: Coverage = { first, last, facts, events, flows: facts };
     expect(renderToStaticMarkup(<TimeSlider coverage={joined} data={real} />)).toContain(why);
   });
   it('draws one bar for each year with a record and none for the others', () => {

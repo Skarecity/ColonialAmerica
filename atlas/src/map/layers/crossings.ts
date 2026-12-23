@@ -55,15 +55,8 @@ const ALSO_IN: Record<string, string[]> = {
   northern_u_s: ['british_north_america'], u_s_a_unspecified: ['british_north_america'],
   chesapeake: ['united_states'], carolinas_georgia: ['united_states'],
 };
-/** What four records should say and curation/facts does not say yet. Take a line out once it does. */
-const MENDED: Record<string, { from?: string; to?: string; text?: string }> = {
-  // The raids were on the Lucayan people of the Bahamas. Nobody lived on Bermuda.
-  'taino_kalinago/flw/001': { from: 'bahamas' },
-  // The governor wrote of people brought from St Eustatius to St Kitts, not of all the islands around them.
-  'leeward_islands/flw/011': { from: 'st_eustatius', to: 'st_kitts' },
-  'ceded_islands/flw/005': { text: 'Of 6,203 people landed at Dominica each year, four in five were sold on. Edwards names French and Spanish colonists as the buyers.' },
-  'dutch_antilles/flw/007': { text: 'About 3,600 people were taken to Spain’s mainland colonies under the first subcontract of the asiento, Spain’s contract for captives.' },
-};
+/** What a record should say where curation/facts does not say it yet. Nothing at present: take a line out once it does. */
+const MENDED: Record<string, { from?: string; to?: string; text?: string }> = {};
 /** Places that the table counts in a wider line, by curation/rules.json, in the periods when it has no line nearer to them. */
 const COUNTED_UNDER: Record<string, string> = { berbice: 'dutch_guianas', demerara: 'dutch_guianas', essequibo: 'dutch_guianas', suriname: 'dutch_guianas' };
 /** One cell of the table has more people landed than put aboard, or none landed at all: see tests/data/slavevoyages.test.ts. */

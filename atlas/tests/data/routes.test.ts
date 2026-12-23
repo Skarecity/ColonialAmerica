@@ -75,7 +75,8 @@ describe('goods', () => {
     const said = { 'Puerto Rico alone': /Puerto Rico|San Juan|O.Reilly/, 'Bermuda alone': /Bermuda/, Rum: /\brum\b/i, Molasses: /molasses/i, Syrup: /syrup/i };
     let checked = 0;
     const sorted = /-(puerto_rico|bermuda|rum|molasses)$/;
-    for (const flow of rows.filter(({ overlap }) => !sorted.test(overlap))) {
+    // The rum of the Leeward Islands has its kind in its name, and is held against its passage all the same.
+    for (const flow of rows.filter(({ id, overlap }) => !sorted.test(overlap) || id === 'leeward_islands/flw/009')) {
       const label = trade.view(data, flow.drawn[0]![0], flow.good).find((mark) => mark.item === flow.id)!.label.split(':')[0]!;
       for (const [words, passage] of Object.entries(said)) {
         if (!label.replace('Smuggled ', '').toLowerCase().startsWith(`${words} from`.toLowerCase()) && !label.includes(`(${words})`)) continue;
@@ -130,9 +131,23 @@ describe('goods', () => {
       expect(seen.size).toBeGreaterThan(8);
     });
 
-    // The file has customs figures for nine of these years, as sugar brought into England, and no yearly flow. The table of all 77 years
-    // is in the dossier under `series`, which `npm run data` does not write out. Until it does, there is nothing yearly to hold a line against.
-    it.todo('all the British islands to Britain, year by year from 1699 to 1775');
+    it('all the British islands to Britain, year by year from 1699 to 1775', () => {
+      const { rows: table } = (JSON.parse(readFileSync(join(folder, '../../../research/dossiers/flow_sugar.json'), 'utf8')) as { series: { british_sugar_customs_1699_1775: { rows: { year: number; imported_cwt: number }[] } } }).series.british_sugar_customs_1699_1775;
+      expect(table.map(({ year }) => year)).toEqual(Array.from({ length: 77 }, (_, i) => 1699 + i));
+      const british = (place: string): boolean => place === 'british_west_indies' || isIn(place, 'british_west_indies');
+      for (const { year, imported_cwt: cwt } of table) {
+        const lines = trade.view(data, year, 'sugar').filter((mark) => mark.leg === 'first' && mark.to === 'england' && british(mark.from));
+        expect(lines.map((mark) => mark.item)).toEqual([`flow_sugar/ser/british_sugar_customs_1699_1775/${year}`]);
+        const [line] = lines;
+        expect(line).toMatchObject({ from: 'british_west_indies', years: [year, year], when: 'exact', kind: 'counted' });
+        expect(line!.amount).toContain(cwt.toLocaleString('en-GB'));
+        expect(line!.label).toMatch(/all the British islands together\. Legal trade only\./);
+        // A hundredweight of 112 lb is 50.80 kg.
+        for (const width of line!.width as [number, number]) expect(Math.abs(width / (cwt * 0.05080235) - 1)).toBeLessThan(0.0001);
+      }
+      // The run never lends its figure to a year it does not have.
+      for (const year of [1698, 1776]) expect(trade.view(data, year, 'sugar').filter(({ item }) => item.includes('/ser/british_sugar'))).toEqual([]);
+    });
   });
 
   it('takes under 3 ms for any year', () => {

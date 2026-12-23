@@ -146,14 +146,27 @@ export interface HoldingsFile {
   pages: Record<string, string>;
 }
 
-/** coverage.json: how many records there are for each year from `first` to `last`, in order. A count that two dossiers hold is one record. */
-export interface Coverage {
+/** How many records there are for each year from `first` to `last`, in order. A count that two dossiers hold is one record. */
+interface CoverageYears {
   first: number;
   last: number;
   facts: number[];
-  flows: number[];
   events: number[];
 }
+
+/** coverage.json */
+export interface CoverageFile extends CoverageYears {
+  /** Movements of people: captives, native captives, migrants and people deported. */
+  people: number[];
+  /** Movements of goods. Never added to those of people. */
+  goods: number[];
+  /** The ids of the places on whose own page a figure of the population in that very year stands. */
+  counted: string[][];
+  flows?: undefined;
+}
+
+/** The file, or an older one with a single number for everything moved, which still loads. */
+export type Coverage = CoverageFile | (CoverageYears & { flows: number[]; people?: undefined; goods?: undefined; counted?: string[][] });
 
 /** An area to colour, as written in areas/caribbean.geojson. */
 export interface AreaProperties {

@@ -98,7 +98,14 @@ describe('what is drawn', () => {
       const { lines } = peopleOf(file);
       expect(lines.every(({ from, to }) => pairs.has(`${from.id} ${to.id}`))).toBe(true);
     }
-    expect(peopleOf(load('barbados')).lines.length).toBe(load('barbados').lines.length);
+    // Counted from the file's own facts: a line joins two counts of people, or two figures of goods.
+    const { facts, lines: joined } = load('barbados');
+    const byId = new Map(facts.map((fact) => [fact.id, fact]));
+    const ends = joined.map(({ from, to }) => [byId.get(from)!, byId.get(to)!]);
+    const ofPeople = ends.filter((pair) => pair.every(({ basis }) => basis === 'people'));
+    expect(ofPeople.length).toBeGreaterThan(0);
+    expect(peopleOf(load('barbados')).lines.length).toBe(ofPeople.length);
+    expect(ends.filter((pair) => !ofPeople.includes(pair)).every((pair) => pair.every(({ basis, metric }) => basis === 'not_people' && metric.startsWith('sugar_')))).toBe(true);
   });
 
   test('people landed stand on the scale of the people counted', () => {

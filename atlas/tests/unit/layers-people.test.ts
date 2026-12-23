@@ -186,7 +186,7 @@ describe('people: nobody stands twice', () => {
 
   test('a few people never push out the record that they are part of, though theirs is nearer', () => {
     expect(groupsOf(mark('barbados', 1681))).toEqual(['african_enslaved 1680', 'european 1684']);
-    expect(groupsOf(mark('berbice', 1762))).toEqual(['african_enslaved 1764', 'european 1762']);
+    expect(groupsOf(mark('berbice', 1762))).toEqual(['african_enslaved 1762', 'european 1762', 'indigenous 1762']);
     expect(groupsOf(mark('st_thomas', 1688))).toEqual(['african_enslaved 1688', 'european 1688']);
     // The 134 enslaved Native people of Suriname have their own line on the list, beside the Africans.
     expect(groupsOf(mark('suriname', 1684))).toContain('indigenous 1684');

@@ -1,18 +1,18 @@
 // `npm run data`: turns the dossiers and the curated tables into the files the atlas loads (src/model/data.ts describes them).
 // It works out no history of its own. It leaves out what the rulebook leaves out, says where each thing came from, and decides once,
 // here, what the map may show in which year, so that nothing is counted twice.
-import { mkdirSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import type {
-  AtlasEvent, CountedWith, Coverage, CrossingPeriod, Crossings, FlowsFile, FullCite, Holding, HoldingsFile, Line, MapFact, MapFlow,
+  AtlasEvent, CountedWith, CoverageFile, CrossingPeriod, Crossings, FlowsFile, FullCite, Holding, HoldingsFile, Line, MapFact, MapFlow,
   PageData, PageFact, PageFlow, PageTie, PlaceFile, PlaceRow, Source, Span, TradeFile,
 } from '../src/model/data.ts';
 import { segments } from '../src/model/rules.ts';
 import type { Cite, Fact } from '../src/model/types.ts';
 import { load } from './load.ts';
 import type { CuratedPlace, Entry, FullDossier, Happening, Inputs, Movement, Observation, PrintedTable, Relation, Transfer, VoyagePeriod } from './load.ts';
-import { unitOf } from './validate.ts';
+import { unitOf, weightOf } from './validate.ts';
 import type { JudgedFact, JudgedFlow, Rules } from './validate.ts';
 
 /** The years of the slider. */
@@ -114,6 +114,20 @@ const RETOLD: Record<string, string> = {
 const EVENT_WORDS: Record<string, { title?: string; warn?: string }> = {
   'maroons/evt/010': { title: 'Peace with Cudjoe' },
   'taino_kalinago/evt/014': { warn: 'How many people were shipped is not settled: one account has 2,248 put aboard, another 2,026 landed, and we have seen both only in search results.' },
+};
+
+/** One end of a movement of people that its name gives too broadly. The raids of 1509 to 1514 were on the Lucayan people of the Bahamas, not on Bermuda. */
+const FLOW_ENDS: Record<string, { from?: string; to?: string }> = {
+  'taino_kalinago/flw/001': { from: 'bahamas' },
+};
+
+/** Texts that claim more than their sources do: a caution to add, or words closer to the passage that was read. */
+const TOLD_WORDS: Record<string, { text?: string; labour?: string; warn?: string }> = {
+  'barbados/rel/004': { warn: 'This is one book’s view. Later historians dispute that Dutch ships brought most of them.' },
+  'barbados/eco/007': {
+    labour: 'Enslaved and free Black hucksters',
+    text: 'The enslaved took an active part in the island\'s food market. They sold vegetables they had grown or saved from rations, small livestock, poultry, fodder and firewood, in spite of laws meant to stop them. Many townspeople, white people among them, depended on it.',
+  },
 };
 
 /** Areas of areas/caribbean.geojson that are no place of their own, and the place whose page tells who held them. */
@@ -358,6 +372,12 @@ const REWORDED: [from: string, to: string][] = [
   ['(recalled; none was opened)', '(from general knowledge; none was opened)'],
 ];
 
+/** People are not imports or exports, in a sum no more than in a sentence. Only Jamaica's lists of captives have such workings. */
+const REWORDED_SUMS: [from: string, to: string][] = [
+  ['sum of yearly imports', 'sum of the people brought in each year,'],
+  ['sum of yearly exports', 'sum of the people sent out each year,'],
+];
+
 const reworded = (words: string): string => REWORDED.reduce((text, [from, to]) => text.replaceAll(from, to), words);
 
 /** Notes were written for the people who built the atlas. This takes out what points at our own item numbers, and names our files in words. */
@@ -374,6 +394,9 @@ const LEFT_OUT = /\b(without|except|excluding|leaves? out|left out|missing|not (
 
 /** Words in a scope that take in the small islands under a larger one, without naming them. */
 const WITH_ALL = /\b(whole colony|dependent islands|Grenadines)\b/;
+
+/** The scope of a count of the whole place but for a small part that its source left out. Leaving out the Maroons, a people of thousands, is no small part. */
+const NEARLY_WHOLE = /^only (the colony, without its new tax-free plantations|the main island, without Marie-Galante|civilians, without the garrison)$/;
 
 /** One coast under two names, before and after 1776. */
 const ONE_COAST = ['british_north_america', 'united_states'];
@@ -440,6 +463,46 @@ class Atlas {
 /** One spelling of apostrophes and of `St`, so that names in the texts match those in places.json. */
 const plainWords = (text: string): string => text.replace(/[’ʼ]/g, "'").replace(/\bSt\. /g, 'St ').replace(/\s+/g, ' ');
 
+// ---- Yearly runs -------------------------------------------------------------------------------------------------------------------------
+
+/** One column of a table that a dossier holds for many years, and how it may be shown. curation/series.json says what each field means. */
+export interface Run {
+  table: string;
+  columns: string[];
+  suffix?: string;
+  unit: string;
+  group?: string;
+  verification?: Cite['verification'];
+  why_read?: string;
+  flow?: JudgedFlow;
+  fact?: JudgedFact;
+  /** Words for the rows from each year on. */
+  text: Record<string, string>;
+  note?: string;
+  sources_from?: Record<string, number>;
+  years?: Span;
+  skip?: Record<string, string>;
+  doubt_years?: number[];
+  cautions?: Record<string, string>;
+  within?: Record<string, Span>;
+  map?: 'whole' | 'year';
+  blank_years?: number[];
+}
+
+/** A table as the dossiers write it: rows by year, rows by colony with a column for each year, or bare lists under a row of headings. */
+interface RunTable { source_ids: string[]; verification?: Cite['verification']; columns?: string[]; rows: (Record<string, unknown> | unknown[])[] }
+type YearRow = Record<string, unknown> & { year: number };
+
+const readRuns = (): Run[] => (JSON.parse(readFileSync(join(import.meta.dirname, '../../curation/series.json'), 'utf8')) as { runs: Run[] }).runs;
+
+/** Every kind of table as one row for each year, with a value under the name of each column. */
+function yearRows({ columns = [], rows }: RunTable): YearRow[] {
+  const named = rows.map((row) => (Array.isArray(row) ? Object.fromEntries(row.map((cell, i) => [columns[i] ?? '', cell])) : row));
+  if (named.every((row) => typeof row.year === 'number')) return named as YearRow[];
+  const years = unique(named.flatMap((row) => Object.keys(row).filter((key) => /^\d{4}$/.test(key))));
+  return years.map((year) => ({ year: Number(year), ...Object.fromEntries(named.map((row) => [String(row.colony), row[year]])) }));
+}
+
 // ---- Sorted figures ------------------------------------------------------------------------------------------------------------------------
 
 /** A figure or flow the atlas may show, with what the rulebook says about it. */
@@ -450,6 +513,8 @@ interface Kept<T> {
   within: string[];
   overlap?: string;
   years: Span;
+  /** Given for one year of a run in curation/series.json. */
+  run?: Run;
 }
 type KeptFact = Kept<Observation> & { judged: JudgedFact };
 type KeptFlow = Kept<Movement> & { judged: JudgedFlow };
@@ -459,6 +524,10 @@ const means = (name: string, overlap: string | undefined): boolean =>
   overlap !== undefined && (name === overlap || (name.split('-').length === 2 && overlap.startsWith(`${name}-`) && overlap.split('-').length === 3));
 const holds = (whole: { overlap?: string }, part: { within: string[] }): boolean => part.within.some((name) => means(name, whole.overlap));
 
+/** The years of a run share one name, and a total holds only those years that lie in its own. */
+const holdsInTime = (whole: KeptFact | KeptFlow, part: KeptFact | KeptFlow): boolean =>
+  holds(whole, part) && ((!whole.run && !part.run) || (whole.years[0] <= part.years[1] && part.years[0] <= whole.years[1]));
+
 function seriesOf(name: string, rules: Rules): { show: PageFact['show']; join_years?: number; product?: string; act?: string } {
   const listed = rules.series[name];
   if (listed) return listed;
@@ -466,6 +535,9 @@ function seriesOf(name: string, rules: Rules): { show: PageFact['show']; join_ye
   const act = must(rules.acts[name.slice(cut + 1)], `"${name}" is no series in curation/rules.json.`);
   return { ...act, product: name.slice(0, cut), act: name.slice(cut + 1) };
 }
+
+/** What the flows call people who were moved, by force or not. They are never counted with goods. */
+const MOVED_PEOPLE = ['captives', 'native_captives', 'migrants', 'deported'];
 
 /** The series of people that the map shows. Each is a different way of counting, so no two are ever one number. */
 const PEOPLE_ON_MAP = ['population', 'fighting_men', 'tributaries', 'households'];
@@ -479,7 +551,9 @@ interface Mark {
   id: string;
   kept: { fact?: PageFact; flow?: PageFlow };
   years: Span;
-  /** One voyage or raid is not the state of a trade, so it never stands in for another year. */
+  /** The one line of its trade in its own years: a yearly run that already counts every single island. */
+  whole: boolean;
+  /** One voyage or raid is not the state of a trade, and a yearly run has its own figure for each year it covers: neither stands in for another year. */
   once: boolean;
   /** Marks with one slot answer the same question, so only one of them is shown. */
   slot: string;
@@ -541,6 +615,12 @@ function crossingsIn({ years, embarked, disembarked }: VoyagePeriod, nameOf: (pl
   };
 }
 
+/** Every cite in a page, wherever it stands. */
+function citesIn(value: unknown): FullCite[] {
+  if (typeof value !== 'object' || value === null) return [];
+  return 'item' in value && 'verification' in value ? [value as FullCite] : Object.values(value).flatMap(citesIn);
+}
+
 /** A range stays a range, and a missing number stays missing. */
 const amount = ({ value, low, high }: { value?: number | null; low?: number | null; high?: number | null }): Pick<Fact, 'value' | 'low' | 'high'> =>
   tidy({ value: value ?? null, low: low ?? undefined, high: high ?? undefined });
@@ -554,8 +634,10 @@ class Compiler {
   readonly sources = new Map<string, Source>();
   readonly facts: KeptFact[] = [];
   readonly flows: KeptFlow[] = [];
+  /** Years for which a run says that nothing was entered, by the name of the trade: no average of other years may stand there. */
+  readonly blank = new Map<string, number[]>();
 
-  constructor(inputs: Inputs) {
+  constructor(inputs: Inputs, runs: Run[]) {
     this.inputs = inputs;
     this.rules = inputs.rules;
     this.atlas = new Atlas(inputs.places, inputs.rules);
@@ -573,8 +655,63 @@ class Compiler {
         if (judged.rule !== 'never') this.flows.push(this.flow(dossier, item, judged));
       }
     }
+    for (const run of runs) this.addRun(run);
     this.facts.sort((a, b) => byId(a.item, b.item));
     this.flows.sort((a, b) => byId(a.item, b.item));
+  }
+
+  // ---- Yearly runs
+
+  /** One figure or flow for each year of a run, made in the same way as those of single items. */
+  private addRun(run: Run): void {
+    const [id = '', name = ''] = run.table.split('/');
+    const dossier = this.built.find((one) => one.id === id);
+    if (!dossier) return;
+    const { series = {}, tables = {} } = dossier as FullDossier & Partial<Record<'series' | 'tables', Record<string, RunTable>>>;
+    const table = must(series[name] ?? tables[name], `${id} has no table ${name}, which curation/series.json names.`);
+    const rows = yearRows(table).filter(({ year }) => !run.skip?.[year] && gapTo(run.years ?? [year, year], year) === 0);
+    const within = Object.entries(run.within ?? {}).map(([whole, years]) => ({ whole: this.nameOf(whole), years }));
+    if (run.flow && run.blank_years) this.blank.set(run.flow.overlap, run.blank_years);
+    for (const row of rows) {
+      const { year } = row;
+      const parts = run.columns.map((column) => [column, row[column]] as const);
+      const known = parts.filter((part): part is [string, number] => typeof part[1] === 'number');
+      if (known.length < parts.length) {
+        if (parts.every(([, value]) => value === null) && run.blank_years?.includes(year)) continue;
+        throw new Error(`${run.table} has no number for ${run.columns.join(' and ')} in ${year}.`);
+      }
+      const words = (text: string): string => text.replace(/\{(\w+)\}/g, (_, key: string) => (key === 'year' ? String(year) : Number(row[key]).toLocaleString('en-US')));
+      const [, text = ''] = must(Object.entries(run.text).filter(([from]) => Number(from) <= year).at(-1), `${run.table} has no text for ${year}.`);
+      const doubt = run.doubt_years?.includes(year) ? `The old print is hard to read for this year: ${String(row.reading_doubt)}.` : '';
+      const judged = must(run.flow ?? run.fact, `${run.table} is neither a flow nor a figure.`);
+      const why = [words(judged.why), run.cautions?.[year], doubt].filter(Boolean).join(' ');
+      const value = sum(known.map(([, part]) => part));
+      const kg = weightOf(run.unit, this.rules);
+      const tonnes = kg?.map((weight) => Number(((value * weight) / 1000).toPrecision(5))) as Span | undefined;
+      const sorted = { unit: run.unit, why, rule: why ? 'warn' as const : 'ok' as const, text: words(text), within: within.filter(({ years }) => gapTo(years, year) === 0).map(({ whole }) => whole) };
+      const entry = {
+        id: `${id}/ser/${name}/${year}${run.suffix ? `/${run.suffix}` : ''}`, value, unit: run.unit,
+        source_ids: table.source_ids.filter((source) => year >= (run.sources_from?.[source] ?? 0)),
+        verification: must(table.verification ?? run.verification, `${run.table} does not say whether it was read in the source.`),
+        // A sum of two columns says so.
+        formula: known.filter(([, part]) => part > 0).length > 1 ? known.map(([column, part]) => `${part.toLocaleString('en-US')} ${column}`).join(' + ') : undefined,
+      };
+      if (run.flow) {
+        const item: Movement = { ...entry, commodity: run.flow.good, from_place: '', to_place: '', from: year, to: year, text: words(text), note: run.note };
+        this.flows.push({ ...this.flow(dossier, item, { ...run.flow, ...sorted, text: undefined, tonnes }), run });
+      } else if (run.fact) {
+        const item: Observation = { ...entry, metric: run.fact.series, group: run.group ?? 'n/a', year, scope: run.fact.scope };
+        this.facts.push({ ...this.fact(dossier, item, { ...run.fact, ...sorted }), run });
+      }
+    }
+  }
+
+  /** The name under which a larger count holds the rows of a run. A single item without a name of its own is called by its id. */
+  private nameOf(whole: string): string {
+    const kept = this.facts.find(({ item }) => item.id === whole);
+    if (!kept) return whole;
+    kept.overlap ??= whole;
+    return kept.overlap;
   }
 
   // ---- What stands behind an item
@@ -583,8 +720,8 @@ class Compiler {
   private know(dossier: FullDossier, id: string, item: Entry): string {
     const key = `${dossier.id}/${id}`;
     const { citation, type, ref, url } = must(dossier.sources.find((source) => source.id === id), `${item.id} rests on a source that ${dossier.id} does not list: ${id}.`);
-    // Some citations also say where our own copy of a table lies, which is no help to a reader.
-    this.sources.set(key, tidy({ id: key, citation: reworded(citation.replace(/;[^;()]*research\/data\/[^;()]*/g, '')), type, ref: ref?.startsWith('local:') ? undefined : ref, url }));
+    // Some citations also say where our own copy of a table lies, which is no help to a reader. Nor is a number that the address repeats.
+    this.sources.set(key, tidy({ id: key, citation: reworded(citation.replace(/;[^;()]*research\/data\/[^;()]*/g, '')), type, ref: ref?.startsWith('local:') || url === `https://archive.org/details/${ref?.replace('ia:', '')}` ? undefined : ref, url }));
     return key;
   }
 
@@ -608,7 +745,7 @@ class Compiler {
       sourceIds: item.source_ids.map((id) => `${dossier.id}/${id}`),
       verification: item.verification,
       // Some workings name the table in the dossier they were added up from. The sum itself stays.
-      formula: item.formula?.replace(/,? (?:(?:sums )?(?:of|from|in) )?tables\.\w+/g, '') || undefined,
+      formula: REWORDED_SUMS.reduce((sums, [from, to]) => sums.replaceAll(from, to), item.formula?.replace(/,? (?:(?:sums )?(?:of|from|in) )?tables\.\w+/g, '') ?? '') || undefined,
       more: more.length > 0 ? more : undefined,
     });
   }
@@ -631,7 +768,8 @@ class Compiler {
 
   private flow(dossier: FullDossier, item: Movement, judged: JudgedFlow): KeptFlow {
     // The name says the route in our place ids, and is finer than the dossier's own where that names a whole region.
-    const [, from = '', to = ''] = judged.overlap.split('-');
+    const [, first = '', last = ''] = judged.overlap.split('-');
+    const { from = first, to = last } = FLOW_ENDS[item.id] ?? {};
     const shown: PageFlow = tidy({
       id: item.id, good: judged.good, from: this.atlas.get(from).id, to: this.atlas.get(to).id, yearFrom: item.from, yearTo: item.to,
       per: judged.per, ...amount(item), unit: unitOf(item, judged, this.rules), tonnes: judged.tonnes, leg: judged.leg, legal: judged.legal,
@@ -655,24 +793,26 @@ class Compiler {
   private marks(): Mark[] {
     const facts = this.merged(this.facts).map(({ main }) => main);
     const figures = facts.flatMap((kept): Mark[] => {
-      const { shown, judged, item, overlap, within, years } = kept;
+      const { shown, judged, item, overlap, within, years, run } = kept;
+      if (run && !run.map) return [];
       const { act, product } = seriesOf(judged.series, this.rules);
       const step = act === undefined ? undefined : STEPS[act];
       if (!PEOPLE_ON_MAP.includes(judged.series) && step === undefined) return [];
       if (this.isSumOfParts(kept, facts)) return [];
       return [{
-        id: item.id, years, once: false, overlap, within, kept: { fact: shown },
+        id: item.id, years, whole: false, once: false, overlap, within, kept: { fact: shown },
         slot: JSON.stringify([shown.place, shown.metric, shown.group, shown.basis]),
         at: [shown.place], goods: product === undefined ? [] : GOODS_OF[product] ?? [product], step,
         wide: this.isWide(shown.place), order: [Number(shown.scope !== 'whole'), Number(shown.kind !== 'counted'), years[1] - years[0], shown.year],
       }];
     });
-    const routes = this.flows.flatMap(({ shown, item, overlap, within, years }): Mark[] => {
+    const routes = this.flows.flatMap(({ shown, item, overlap, within, years, run }): Mark[] => {
+      if (run && !run.map) return [];
       if (this.rules.binding[item.id]?.rule === 'own_page') return [];
       // People taken from Africa are drawn from the SlaveVoyages table alone, which gives the part of Africa too.
       if (shown.good === 'captives' && shown.leg === 'first' && this.fromAfrica(shown.from)) return [];
       return [{
-        id: item.id, years, once: shown.per === 'once', overlap, within, kept: { flow: shown },
+        id: item.id, years, whole: run?.map === 'whole', once: shown.per === 'once' || run !== undefined, overlap, within, kept: { flow: shown },
         slot: shown.overlap, at: [shown.from, shown.to], goods: [shown.good], step: shown.leg, wide: this.isWide(shown.from),
         // The same choice as `drawable` in src/model/flows.ts.
         order: [Number(shown.kind !== 'counted'), years[1] - years[0]],
@@ -715,12 +855,19 @@ class Compiler {
     if (flow && second) {
       // Two named parts of one trade, such as raw and white sugar, may stand side by side.
       const parts = flow.from === second.from && flow.to === second.to && [flow, second].every(({ overlap }) => overlap.split('-').length > 3);
-      return flow.leg === second.leg && !parts && this.meetsAtSea(flow.from, second.from) && this.meetsAtSea(flow.to, second.to);
+      return flow.leg === second.leg && !parts && !this.unlike(flow, second) && this.meetsAtSea(flow.from, second.from) && this.meetsAtSea(flow.to, second.to);
     }
     const fact = one ?? other;
     const step = one ? a.step : b.step;
     if (!flow || !fact) return false;
     return step === 'in' ? this.atlas.meets(flow.to, fact.place) : step === flow.leg && this.atlas.meets(flow.from, fact.place);
+  }
+
+  /** True when the last words of two names say that they are different goods, as with rum and molasses, which share a name in our list. */
+  private unlike(a: PageFlow, b: PageFlow): boolean {
+    const [one = '', other = ''] = [a, b].map(({ overlap }) => overlap.split('-')[3]);
+    const is = (word: string, kind: string): boolean => kind.split('|').includes(word);
+    return this.rules.double_counts.unlike.some(([x, y]) => (is(one, x) && is(other, y)) || (is(one, y) && is(other, x)));
   }
 
   /** True when two ends of a trade may be one coast, which the thirteen colonies and the United States were. */
@@ -762,15 +909,23 @@ class Compiler {
       const { kind, part_of } = this.atlas.get(fact.place);
       return kind === 'town' || MAIN_ISLANDS.has(part_of ?? '');
     };
+    // A line does not run to a place that is not there yet, or no longer, except in the very years of its own figure.
+    const isThere = ({ kept: { flow }, at }: Mark, year: number): boolean => flow === undefined || at.every((place) => gapTo(this.atlas.get(place).active, year) === 0);
+    // One district must not pass for the whole colony because its record is a few years nearer. A count of the colony without one part of it may.
+    const isPart = ({ kept: { fact } }: Mark): boolean => fact !== undefined && fact.scope.startsWith('only ') && !NEARLY_WHOLE.test(fact.scope);
     const years = new Map(marks.map((mark) => [mark, [] as number[]]));
     for (let year = FIRST; year <= LAST; year += 1) {
       const nearest = slots.flatMap((slot) => {
-        const near = slot.filter((mark) => gapTo(mark.years, year) <= (mark.once ? 0 : REACH));
-        // One district must not pass for the whole colony because its record is a few years nearer.
-        const rank = (mark: Mark): number[] => [Number(mark.kept.fact?.scope.startsWith('only ') ?? false), gapTo(mark.years, year), ...mark.order];
+        if (this.blank.get(slot[0]?.kept.flow?.overlap ?? '')?.includes(year)) return [];
+        const near = slot.filter((mark) => gapTo(mark.years, year) === 0 || (!mark.once && gapTo(mark.years, year) <= REACH && isThere(mark, year)));
+        const rank = (mark: Mark): number[] => [Number(isPart(mark)), gapTo(mark.years, year), ...mark.order];
         return near.sort((a, b) => compare(rank(a), rank(b)) || byId(a, b)).slice(0, 1);
       });
-      const rank = (mark: Mark): number[] => [Number(!mark.kept.flow), Number(mark.wide), Number(isLesser(mark)), gapTo(mark.years, year), depth(mark)];
+      // A region gives way to a record of one place in it, unless only the region's own was counted in this very year.
+      const isOfYear = (mark: Mark): boolean => gapTo(mark.years, year) === 0;
+      const givesWay = (mark: Mark): boolean => mark.wide
+        && !(mark.kept.flow?.kind === 'counted' && isOfYear(mark) && !nearest.some((other) => !other.wide && isOfYear(other) && clashes.get(mark)?.has(other)));
+      const rank = (mark: Mark): number[] => [Number(!mark.whole), Number(!mark.kept.flow), Number(givesWay(mark)), Number(isLesser(mark)), gapTo(mark.years, year), depth(mark)];
       nearest.sort((a, b) => compare(rank(a), rank(b)) || byId(a, b));
       const chosen: Mark[] = [];
       for (const mark of nearest) {
@@ -786,7 +941,7 @@ class Compiler {
     const { voyages } = this.inputs;
     return {
       model: 'SlaveVoyages',
-      warn: 'Worked out by the SlaveVoyages project from the records of voyages, with an allowance for those that are lost. Nobody counted these people one by one. The dead are those put aboard and not landed.',
+      warn: 'Worked out by the SlaveVoyages project from the records of voyages, with an allowance for voyages whose records are lost. Nobody counted these people one by one. The dead are those put aboard and not landed.',
       source: {
         id: 'slavevoyages/estimates',
         citation: `SlaveVoyages, Trans-Atlantic Slave Trade Estimates: people put aboard and people landed, by part of Africa, place of landing and period (read on ${voyages.retrieved}).`,
@@ -826,7 +981,7 @@ class Compiler {
   cautions(dossier: FullDossier, text: string, [from, to]: Span): string | undefined {
     const repeated = [...this.facts, ...this.flows].filter((kept) => {
       const { value, warn } = kept.shown;
-      return kept.dossier === dossier && warn !== undefined && value !== null && value > 999 && value % 100 !== 0
+      return kept.dossier === dossier && !kept.run && warn !== undefined && value !== null && value > 999 && value % 100 !== 0
         && kept.years[0] - 3 <= to && from <= kept.years[1] + 3 && new RegExp(`(?<![\\d,])${value.toLocaleString('en-US')}(?![\\d,]*\\d)`).test(text);
     });
     return unique([...groupBy(repeated, ({ shown }) => String(shown.value)).values()].map(([first]) => first?.shown.warn)).join(' ') || undefined;
@@ -914,7 +1069,7 @@ class Compiler {
     });
     const all = [...counts, ...trades].map(({ main }) => main);
     const heldBy = (whole: KeptFact | KeptFlow): string[] | undefined => {
-      const ids = all.filter((part) => part !== whole && holds(whole, part)).map(({ item }) => item.id).sort();
+      const ids = all.filter((part) => part !== whole && holdsInTime(whole, part)).map(({ item }) => item.id).sort();
       return ids.length > 0 ? ids : undefined;
     };
     return {
@@ -928,7 +1083,9 @@ class Compiler {
 
   private lines(facts: KeptFact[]): Line[] {
     const byItem = new Map(facts.map((kept) => [kept.item.id, kept]));
-    const joinable = facts.filter(({ shown, judged }) => shown.show === 'line' && judged.alone !== true).map(({ shown }) => shown);
+    // An average gives way to the yearly figures it was worked out from.
+    const isAverageOfRun = (kept: KeptFact): boolean => kept.shown.years !== undefined && facts.some((year) => year.run && year.shown.metric === kept.shown.metric && holdsInTime(kept, year));
+    const joinable = facts.filter((kept) => kept.shown.show === 'line' && kept.judged.alone !== true && !isAverageOfRun(kept)).map(({ shown }) => shown);
     return segments(joinable).filter(({ from, to }) => {
       const [a, b] = [must(byItem.get(from.id), from.id), must(byItem.get(to.id), to.id)];
       const reach = seriesOf(from.metric, this.rules).join_years ?? 0;
@@ -948,8 +1105,8 @@ class Compiler {
         id: item.id, aspect: item.aspect.replaceAll('_', ' '), period: item.period, warn: warn(item.text, always), cite: this.cite(dossier, item, item.text, item.note),
       })),
       economy: own(dossier.economy, ({ text, destination }) => `${text} ${destination}`).map((item) => tidy({
-        id: item.id, commodity: item.commodity, yearFrom: item.from, yearTo: item.to, rank: item.rank ?? undefined, labour: item.labour, destination: item.destination,
-        warn: warn(item.text, [item.from, item.to]), cite: this.cite(dossier, item, item.text, item.note),
+        id: item.id, commodity: item.commodity, yearFrom: item.from, yearTo: item.to, rank: item.rank ?? undefined, labour: TOLD_WORDS[item.id]?.labour ?? item.labour, destination: item.destination,
+        warn: warn(item.text, [item.from, item.to]), cite: this.cite(dossier, item, TOLD_WORDS[item.id]?.text ?? item.text, item.note),
       })).sort((a, b) => a.yearFrom - b.yearFrom || byId(a, b)),
       motherCountry: own(dossier.mother_country, ({ text }) => text).map((item) => tidy({
         id: item.id, yearFrom: item.from, yearTo: item.to, warn: warn(item.text, [item.from, item.to]), cite: this.cite(dossier, item, item.text, item.note),
@@ -968,7 +1125,7 @@ class Compiler {
       const [a, b, ...others] = tie.parties;
       return tidy({
         id: tie.id, parties: tie.parties, ...(others.length === 0 ? { a, b } : {}), nature: tie.nature.replaceAll('_', ' '), yearFrom: tie.from, yearTo: tie.to ?? null,
-        warn: this.cautions(dossier, tie.text, [tie.from, tie.to ?? tie.from]), cite: this.cite(dossier, tie, tie.text, tie.note),
+        warn: TOLD_WORDS[tie.id]?.warn ?? this.cautions(dossier, tie.text, [tie.from, tie.to ?? tie.from]), cite: this.cite(dossier, tie, tie.text, tie.note),
       });
     }).sort((x, y) => x.yearFrom - y.yearFrom || byId(x, y));
   }
@@ -989,10 +1146,12 @@ class Compiler {
   }
 
   trades(): Map<string, TradeFile> {
+    const drawn = new Set(this.drawnYears().map(({ mark }) => mark.id));
     return new Map(this.built.filter(({ id }) => !this.atlas.byId.has(id)).map((dossier) => {
-      const own = <T>(kept: Kept<T>): boolean => kept.dossier === dossier;
+      // Every figure stands on the page of its place. This file repeats only those that the map shows, whose sources are read from here.
+      const own = <T>(kept: Kept<T>): boolean => kept.dossier === dossier && !(kept.run && !kept.run.map);
       const data = {
-        ...this.figures(this.facts.filter(own), this.flows.filter(own)), ...this.told(dossier, () => true),
+        ...this.figures(this.facts.filter((kept) => own(kept) && drawn.has(kept.item.id)), this.flows.filter(own)), ...this.told(dossier, () => true),
         events: dossier.events.map((item) => this.event(dossier, item)).sort((a, b) => a.year - b.year || byId(a, b)),
       };
       return [dossier.id, { id: dossier.id, name: dossier.name, summary: forReaders(dossier.summary ?? '', this.names), ...data, sources: this.sourcesOf(data) }];
@@ -1028,7 +1187,9 @@ class Compiler {
         quotes: parts?.quotes ?? [], disputes: parts?.disputes ?? [], gaps: parts?.gaps ?? [],
       };
       const rows = land.get(place.id);
-      const held = rows && { cites: Object.fromEntries(unique(rows.flatMap(({ cites }) => cites)).sort().map((id) => [id, this.holdingCite(id)])) };
+      // A passage that the page already has elsewhere is not written twice.
+      const there = new Set(citesIn(data).map(({ item }) => item));
+      const held = rows && { cites: Object.fromEntries(unique(rows.flatMap(({ cites }) => cites)).filter((id) => !there.has(id)).sort().map((id) => [id, this.holdingCite(id)])) };
       if (!home && data.facts.length + data.flows.length + data.events.length === 0 && !held) continue;
       const counted = home ? this.countedWith(place) : [];
       const page = tidy({
@@ -1105,13 +1266,17 @@ class Compiler {
     return tidy({ id, name, also: also && also.length > 0 ? also : undefined, kind, lon, lat, partOf: part_of ?? undefined, page, active, moves: moves && moves.length > 0 ? moves : undefined, edge, built });
   }
 
-  coverage(events: AtlasEvent[]): Coverage {
+  coverage(events: AtlasEvent[]): CoverageFile {
     const years = Array.from({ length: LAST - FIRST + 1 }, (_, i) => FIRST + i);
+    const moving = (year: number, people: boolean): number =>
+      unique(this.flows.filter(({ shown }) => MOVED_PEOPLE.includes(shown.good) === people && gapTo([shown.yearFrom, shown.yearTo], year) === 0).map(({ shown }) => shown.overlap)).length;
     return {
       first: FIRST,
       last: LAST,
       facts: years.map((year) => unique(this.facts.filter(({ shown }) => shown.year === year).map(({ item, overlap }) => overlap ?? item.id)).length),
-      flows: years.map((year) => unique(this.flows.filter(({ shown }) => shown.yearFrom <= year && year <= shown.yearTo).map(({ shown }) => shown.overlap)).length),
+      people: years.map((year) => moving(year, true)),
+      goods: years.map((year) => moving(year, false)),
+      counted: years.map((year) => unique(this.facts.filter(({ shown }) => shown.metric === 'population' && shown.year === year && shown.years === undefined && [shown.value, shown.low, shown.high].some((n) => typeof n === 'number')).map(({ shown }) => shown.place)).sort()),
       events: years.map((year) => events.filter((event) => event.year === year).length),
     };
   }
@@ -1129,14 +1294,14 @@ export interface Compiled {
   flows: FlowsFile;
   holdings: HoldingsFile;
   events: AtlasEvent[];
-  coverage: Coverage;
+  coverage: CoverageFile;
   areasText: string;
   pages: Map<string, PlaceFile>;
   trades: Map<string, TradeFile>;
 }
 
-export function compile(inputs: Inputs): Compiled {
-  const compiler = new Compiler(inputs);
+export function compile(inputs: Inputs, runs: Run[] = readRuns()): Compiled {
+  const compiler = new Compiler(inputs, runs);
   const events = compiler.events();
   const shown = events.map(({ event }) => event).filter(({ year }) => year >= FIRST && year <= LAST);
   const drawn = compiler.drawnYears();

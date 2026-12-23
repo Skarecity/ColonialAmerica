@@ -29,12 +29,17 @@ function isGroup(place: PlaceRow, places: PlaceRow[]): boolean {
   return holdsItsLike && (place.kind === 'nation' || (place.kind === 'colony' && place.page === 'card'));
 }
 
+/** Each place and year with a figure of its people: from coverage.json, which knows every page, or else from the figures on the map. */
+function peopleCounted(facts: AtlasData['facts'], coverage?: Pick<Coverage, 'first' | 'counted'>): { place: string; year: number }[] {
+  if (coverage?.counted) return coverage.counted.flatMap((ids, i) => ids.map((place) => ({ place, year: coverage.first + i })));
+  return facts.filter(({ metric }) => metric === 'population');
+}
+
 /** For each year from `first` to `last`: how many places have a record of how many people lived there. A town counts for its colony. */
-export function placeCounts({ places, facts }: Pick<AtlasData, 'places' | 'facts'>, first: number, last: number): PlaceCount[] {
+export function placeCounts({ places, facts, coverage }: Pick<AtlasData, 'places' | 'facts'> & { coverage?: Pick<Coverage, 'first' | 'counted'> }, first: number, last: number): PlaceCount[] {
   const byId = new Map(places.map((place) => [place.id, place]));
   const counted = new Map<number, Set<string>>();
-  for (const { metric, place, year } of facts) {
-    if (metric !== 'population') continue;
+  for (const { place, year } of peopleCounted(facts, coverage)) {
     const row = byId.get(place);
     const home = row?.kind === 'town' ? row.partOf ?? place : place;
     counted.set(year, (counted.get(year) ?? new Set()).add(home));
