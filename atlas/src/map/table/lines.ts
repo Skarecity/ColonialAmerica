@@ -3,7 +3,7 @@ import type { RibbonSpec } from '../kit/map.ts';
 import type { Crossing } from '../layers/crossings.ts';
 import type { CrossingMark, RouteMark, Scene } from '../marks.ts';
 import { listed, number } from './dom.ts';
-import { waysOf } from './ways.ts';
+import { goodsWays, waysOf } from './ways.ts';
 
 /**
  * The two trades are made of different stuff, so that nobody can take one for the other.
@@ -94,7 +94,7 @@ export function linesOf(scene: Scene, data: AtlasData, flat: boolean, narrow: bo
     });
   }
   for (const mark of scene.routes) {
-    const ways = waysOf(mark.from, [mark.to], data);
+    const ways = goodsWays(mark.from, mark.to, data);
     ways.forEach((path, i) => {
       const known = mark.width !== 'unknown', threads = known ? Math.max(1, Math.round(mark.width[0] as number / ways.length / THREAD)) : 1;
       const sold = mark.leg !== 'first', faint = mark.when === 'near';

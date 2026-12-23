@@ -56,6 +56,7 @@ const HOMELANDS: { id: string; text: string; at: LonLat }[] = [{ id: 'wayuu', te
 /** Where the sign of a line may lie, for the lines that lead the picture of 1788. Others find a spot along their own way. */
 const SIGN_AT: Record<string, LonLat[]> = {
   'saint_domingue>france': [[-66.05, 26], [-66.4, 25.4], [-65.8, 26.6], [-68.4, 24.3], [-67.6, 23.6]], 'jamaica>england': [[-82.3, 16.4], [-81.9, 15.8], [-82.6, 17]],
+  'british_west_indies>england': [[-71.8, 14.6], [-65.9, 14], [-71.8, 13.4], [-73.8, 15.6], [-62.2, 24.4], [-61.6, 23]],
   'africa>saint_domingue': [[-67.3, 22.5], [-67.1, 22.9], [-67.7, 22.1], [-73.6, 15.6], [-70.6, 13.6]],
 };
 
@@ -249,7 +250,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
       for (const line of [...goods, ...most]) {
         const { from, to } = line.mark, spots = SIGN_AT[`${from}>${to}`] ?? along(line.path, [25.2, 24, 22.8, 20, 17.5, 15.4]).map(([x, y]): LonLat => [x + 2.2, y]);
         if (!spots.length) continue;
-        const text = line.trade === 'goods' ? [`${upper((line.mark as RouteMark).good.replaceAll('_', ' and '))} to ${nameOf(to)}`, `${tonnesOf(line.mark as RouteMark)}${from === 'saint_domingue' ? '' : ` from ${nameOf(from)}`}, ${yearsOf(line.mark.years)}`]
+        const text = line.trade === 'goods' ? [`${upper((line.mark as RouteMark).good.replaceAll('_', ' and '))} to ${nameOf(to)}`, `${tonnesOf(line.mark as RouteMark)}${from === 'saint_domingue' ? '' : ` from ${/ (Indies|Islands|Caribbean)$/.test(nameOf(from)) ? 'the ' : ''}${nameOf(from)}`}, ${yearsOf(line.mark.years)}`]
           : ['People brought from Africa', `to ${(line.mark as CrossingMark).places.map(nameOf).join(', ')}, about ${number(Math.round((line.mark as CrossingMark).perYear ?? 0))} a year${line.mark.model ? ` by ${line.mark.model}\u2019${line.mark.model.endsWith('s') ? '' : 's'} model` : ''}`];
         items.push({ id: `sign-${line.id}`, at: spots[0]!, spots, rank: 4, mute: true, must: true, name: el('div', { class: 'tbl-sign', 'data-trade': line.trade, 'data-slim': from === 'jamaica' }, el('b', {}, text[0]!), text[1]!) });
       }

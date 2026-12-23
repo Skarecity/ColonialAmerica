@@ -15,6 +15,11 @@ const PORT: Record<string, string> = {
 const LANDS: Record<string, string[]> = { dutch_guianas: ['suriname', 'demerara'], guianas: ['suriname'], dutch_antilles: ['curacao', 'st_eustatius'], danish_west_indies: ['danish_west_indies'], leeward_islands: ['antigua'], martinique_guadeloupe: ['martinique'], puerto_rico_trinidad: ['puerto_rico'], ceded_islands: ['grenada'], bermuda_bahamas: ['bahamas'] };
 /** The source names no island here, so there is nowhere for a line to go. */
 const NOWHERE = new Set(['british_west_indies', 'french_caribbean', 'west_indies', 'foreign_caribbean', 'spanish_america', 'brazil', 'african_origins']);
+/** Goods of all the British or all the French islands together set out from the open sea between the islands, by the way of lanes.ts: their figures
+ *  are too large to be left off the map because the source names no island. People sold on from there are told in words, as before. */
+const WHOLE = new Set(['british_west_indies', 'french_caribbean']);
+/** They begin north of this, clear of the strokes that stand for the people carried to Jamaica. */
+const CLEAR = 16.9;
 const EUROPE = ['england', 'france', 'spain', 'netherlands', 'denmark', 'portugal', 'northern_europe', 'scotland', 'ireland', 'sweden'];
 
 const found = new Map<string, LonLat[][]>();
@@ -24,6 +29,14 @@ export function waysOf(from: string, to: string[], data: AtlasData): LonLat[][] 
   let ways = found.get(key);
   if (!ways) { ways = look(from, to, data); found.set(key, ways); }
   return ways;
+}
+
+/** The way of a shipment of goods. */
+export function goodsWays(from: string, to: string, data: AtlasData): LonLat[][] {
+  const ways = waysOf(from, [to], data);
+  if (ways.length > 0 || !WHOLE.has(from) || NOWHERE.has(to)) return ways;
+  const way = lane(from, LANDS[to]?.[0] ?? to, data.places).filter(([, lat]) => lat > CLEAR);
+  return way.length > 1 ? [way] : [];
 }
 
 function look(from: string, to: string[], data: AtlasData): LonLat[][] {

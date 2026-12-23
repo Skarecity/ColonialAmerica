@@ -89,3 +89,11 @@ Menders of page sections finish on unit tests and tsc; one picture run of the bu
 ### Ruling for the yearly sugar job, 16:17
 The job may change the examples in `atlas/tests/unit/layers-trade.test.ts` and nothing else in it: same checks and same expected behaviour, on flows that are still drawn, or on a copy of the Barbados record written out in the test. No check is removed or loosened. A check that only made sense for a line no longer drawn becomes one that says so: the record stays in Barbados' place file and is absent from the map in those years. The report lists every example changed. It may then rebuild `atlas/public/data` (data, then stories). The three tests of `crossings.test.tsx` that fail while MENDED is empty must pass after that; if one does not, mend the record in `curation/facts`, not the test.
 The same answer holds for two more files: `layers-people.test.ts` line 189 (Berbice 1762 now shows the count of its own year, the 244 Native people apart) and `page-people.test.tsx` line 101 (the joined lines of the Barbados page that join counts of people, counted from the file's own facts and not through `peopleOf`; add that every other joined line joins figures of goods). Only those expected values change.
+
+### Rulings for the mender of the yearly sugar job, 16:42 (answers to your two questions: yes, and yes)
+- YES: change words about captive people in `curation/facts/flow_slave_trade.json` and `santo_domingo.json` (`why`, `scope`, `text` only) as the reviewer writes, and wherever else your own search of `curation/facts` finds goods words about people. Quotations from a source stay as they are.
+- YES: go over to the brief's narrower rule in `givesWay()`, so that the count of the whole British West Indies of 1787 is drawn in 1787.
+- The line on the map is mended already, by the orchestrator, in `src/map/table/ways.ts`, `lines.ts`, `TableMap.ts` and `tests/unit/ways.test.ts`: do not touch these four. It sets out from the open sea, carries a sign, and a test lists every shipment that has no line.
+- Point 10 of 'Release 1' (AboutPage and the file of a flow) stays with the map's mender.
+### For the map's mender
+- The four files above belong to you again from here on; keep the line, its sign and the test. Point 15 (Saint-Domingue at 1788) is still first.
