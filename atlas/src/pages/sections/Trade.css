@@ -1,0 +1,47 @@
+/* Goods are the light colour of things in motion, never the colour of any people. */
+.pg-trade { display: grid; gap: 12px; }
+.pg-trade > *, .pg-way > * { min-width: 0; }
+.pg-trade-note { font-size: 14px; line-height: 1.4; color: var(--soft); }
+.pg-way { display: grid; gap: 10px; }
+.pg-trade h4 { margin-top: 10px; }
+
+/* The upright line is the place. Ribbons leave it or come in to it. */
+.pg-good { display: grid; gap: 14px; border-left: 3px solid var(--lit); }
+.pg-ribbon { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; align-items: baseline; }
+.pg-ribbon > span, .pg-ribbon > b, .pg-ribbon > small { padding-left: 11px; }
+.pg-ribbon > span { grid-column: 1 / -1; }
+.pg-ribbon > b { font-weight: 600; grid-column: 1; }
+.pg-ribbon > small { grid-column: 1 / -1; line-height: 1.4; }
+.pg-band { --tip: 9px; grid-column: 1 / -1; display: block; width: 100%; height: 3px; margin: 5px 0 6px; color: var(--own); background: currentColor;
+  clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); }
+.pg-band[data-way="in"] { clip-path: polygon(100% 0, var(--tip) 0, 0 50%, var(--tip) 100%, 100% 100%); }
+.pg-band[data-kind="estimated"] { background: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 4.2px); }
+.pg-band[data-kind="modelled"] { background: repeating-linear-gradient(90deg, currentColor 0 10px, transparent 10px 15px); }
+.pg-band[data-look="alone"] { height: 10px; }
+.pg-band[data-look="plain"] { --tip: 3px; }
+.pg-band[data-look="unknown"] { height: 0; background: none; clip-path: none; border-top: 1px dashed currentColor; }
+.pg-ribbon[data-away] .pg-band { opacity: .55; }
+.pg-ribbon[data-away] > b, .pg-ribbon[data-away] > span, .pg-twin tr[data-away] :is(th, b), .pg-series [data-away] { color: var(--soft); }
+
+.pg-twin { border-top: 1px solid color-mix(in srgb, var(--lit) 45%, var(--board)); }
+.pg-twin summary { padding: 8px 0; font-size: 15px; cursor: pointer; }
+.pg-twin table { width: 100%; }
+.tbl .pg-twin :is(td b, td small, .pg-kind) { white-space: normal; }
+.pg-twin td { width: 38%; }
+.pg-series p > span { display: block; }
+
+/* Goods over the years. */
+.pg-series { display: grid; gap: 7px; margin-top: 8px; }
+.pg-line { display: grid; grid-template-columns: auto 1fr; gap: 8px; font-size: 13px; color: var(--soft); font-variant-numeric: lining-nums tabular-nums; }
+.pg-line-y { position: relative; }
+.pg-line-y span { position: absolute; right: 0; transform: translateY(-50%); line-height: 1; white-space: nowrap; }
+.pg-line svg { display: block; min-width: 0; overflow: visible; color: var(--own); }
+.pg-line text { fill: var(--soft); font-size: 13px; text-anchor: middle; }
+.pg-line pattern rect { fill: currentColor; }
+.pg-grid { stroke: color-mix(in srgb, var(--lit) 45%, var(--board)); }
+.pg-now { stroke: var(--ink); stroke-width: 1.5; }
+.pg-join { stroke: currentColor; stroke-width: 1.5; }
+.pg-join[data-style="dashed"] { stroke-dasharray: 5 4; }
+.pg-point { stroke: currentColor; stroke-width: 1.5; }
+.pg-point[data-kind="counted"] { fill: currentColor; }
+.pg-point[data-kind="modelled"] { fill: var(--board); stroke-dasharray: 2.5 2; }

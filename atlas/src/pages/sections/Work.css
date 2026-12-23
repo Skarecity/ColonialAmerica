@@ -1,0 +1,10 @@
+.pg-work, .pg-work-people { display: grid; gap: 12px; }
+.pg-work-rows { display: grid; gap: 16px; }
+.pg-work-rows > li { display: grid; gap: 4px; padding-top: 9px; border-top: 1px solid color-mix(in srgb, var(--lit) 45%, var(--board)); }
+.pg-work-rows h4 small { font-weight: 400; white-space: nowrap; }
+.pg-work dl { display: grid; gap: 3px; font-size: 15px; line-height: 1.4; }
+.pg-work dl > div { display: grid; grid-template-columns: 8.4em 1fr; gap: 10px; }
+.pg-work dt { color: var(--soft); }
+.pg-work summary { padding: 8px 0; font-size: 15px; cursor: pointer; }
+.pg-work-people small { display: block; }
+.pg-work-people [data-away] { color: var(--soft); }

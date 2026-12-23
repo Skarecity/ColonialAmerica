@@ -19,9 +19,15 @@ let state: AtlasState = { year: START, place: null, layers: new Set<Layer>(['peo
 let known: ((id: string) => boolean) | null = null;
 const listeners = new Set<() => void>();
 
+/** Browsers refuse a page that rewrites its address too often, and a dragged slider would, so the address follows a moment later. */
+let writing: ReturnType<typeof setTimeout> | undefined;
+function writeHash() {
+  writing = undefined;
+  if (location.hash !== toHash(state)) history.replaceState(null, '', toHash(state));
+}
 function set(next: Partial<AtlasState>, write = true) {
   state = { ...state, ...next };
-  if (write && typeof location !== 'undefined' && location.hash !== toHash(state)) history.replaceState(null, '', toHash(state));
+  if (write && typeof location !== 'undefined') writing ??= setTimeout(writeHash, 400);
   for (const listener of listeners) listener();
 }
 const inRange = (year: number) => Math.max(FIRST, Math.min(LAST, Math.round(year)));
@@ -52,7 +58,7 @@ export const atlas = {
   /** Call once with the ids of places.json. Reads the address, and follows it from then on. */
   start(isPlace: (id: string) => boolean) {
     known = isPlace;
-    const read = () => set(fromHash(location.hash));
+    const read = () => { clearTimeout(writing); writing = undefined; set(fromHash(location.hash)); };
     read();
     addEventListener('hashchange', read);
     return () => removeEventListener('hashchange', read);

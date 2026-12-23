@@ -1,0 +1,23 @@
+/* Shared by the sections on life, voices, events, gaps and disputes: each is as wide as its panel and lays itself out by that width. */
+:is(.pg-day, .pg-voices, .pg-timeline, .pg-unknown, .pg-disputes) { container-type: inline-size; display: grid; gap: 12px; min-width: 0; }
+:is(.pg-day, .pg-voices, .pg-timeline, .pg-unknown, .pg-disputes) > * { min-width: 0; }
+:is(.pg-day, .pg-voices, .pg-timeline, .pg-unknown, .pg-disputes) :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.pg-more { justify-self: start; min-height: 40px; padding: 6px 14px; border: 1px solid var(--lit); background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.pg-more:hover { background: var(--ink); color: var(--cut); }
+.pg-note { max-width: 68ch; font-size: 14px; line-height: 1.4; color: var(--soft); }
+.pg-caution { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--soft); }
+
+.pg-day dl { display: grid; }
+.pg-day dl > div { padding: 10px 0 11px; border-top: 1px solid color-mix(in srgb, var(--lit) 45%, transparent); }
+.pg-day dt { font-weight: 600; }
+.pg-day dd { max-width: 68ch; }
+.pg-day dd + dd { margin-top: 10px; }
+.pg-day dd p + p { margin-top: 6px; }
+.pg-when { display: block; font-size: 14px; line-height: 1.5; color: var(--soft); }
+/* Another year's record is fainter, and says its year. */
+.pg-day dd[data-away] { color: var(--soft); }
+@container (min-width: 600px) {
+  .pg-day dl > div { display: grid; grid-template-columns: 148px minmax(0, 1fr); column-gap: 24px; }
+  .pg-day dt { grid-row: 1 / span 20; }
+  .pg-day dd { grid-column: 2; }
+}

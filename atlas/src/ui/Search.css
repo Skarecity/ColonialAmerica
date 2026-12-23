@@ -1,0 +1,50 @@
+/* A slot cut into the table, and a board that slides out of it. */
+.tbl-search { position: absolute; z-index: 4; left: 28px; top: 16px; width: 280px; color: var(--ink); font-size: 16px; line-height: 1.3; }
+.tbl-search:focus-within { z-index: 9; }
+.tbl-search-button { display: none; height: 40px; padding: 0 14px; border: 1px solid var(--lit); background: var(--board); color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+@media (hover: hover) { .tbl-search-button:hover { background: var(--ink); color: var(--cut); } }
+.tbl-search-field { position: relative; }
+.tbl-search-field input { box-sizing: border-box; display: block; width: 100%; height: 40px; margin: 0; padding: 0 40px 0 12px; border: 1px solid var(--lit); border-radius: 0; background: var(--cut); color: var(--ink); font: inherit; appearance: none; }
+.tbl-search-field input::placeholder { color: var(--soft); opacity: 1; }
+.tbl-search-field kbd { position: absolute; right: 9px; top: 9px; min-width: 22px; height: 22px; box-sizing: border-box; border: 1px solid var(--lit); color: var(--soft); font: inherit; font-size: 14px; line-height: 20px; text-align: center; pointer-events: none; }
+.tbl-search-field input:is(:focus, :not(:placeholder-shown)) + kbd { display: none; }
+
+.tbl-found { position: absolute; left: 0; right: 0; top: 100%; box-sizing: border-box; max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; background: var(--board); scrollbar-color: var(--lit) transparent; scrollbar-width: thin; }
+.tbl-found:has(li, p:not(:empty)) { margin-top: 5px; border: 1px solid var(--lit); }
+.tbl-found-list { margin: 0; padding: 0; list-style: none; }
+.tbl-found-place { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 7px 12px 8px; cursor: pointer; }
+.tbl-found-place + .tbl-found-place { border-top: 1px solid #4a3540; }
+.tbl-found-place b { font-weight: 600; }
+.tbl-found-what { grid-column: 1 / -1; grid-row: 2; font-size: 14px; color: var(--soft); }
+.tbl-found-later { grid-column: 2; grid-row: 1; font-size: 14px; color: var(--soft); white-space: nowrap; }
+.tbl-found-place[aria-selected="true"] { background: var(--ink); color: var(--cut); }
+.tbl-found-place[aria-selected="true"] .tbl-found-what { color: inherit; }
+/* A place with no page yet can be read about here, and no more: it never lights up as the others do. */
+.tbl-found-place[aria-disabled="true"] { color: var(--soft); cursor: default; }
+.tbl-found-place[aria-disabled="true"] b { font-weight: 400; }
+.tbl-found-place[aria-disabled="true"][aria-selected="true"] { background: var(--cut); color: var(--soft); }
+.tbl-found p { margin: 0; font-size: 14px; color: var(--soft); }
+.tbl-found p:not(:empty) { padding: 8px 12px 9px; }
+.tbl-found p::first-letter { text-transform: uppercase; }
+.tbl-found-list + p:not(:empty) { border-top: 1px solid var(--lit); }
+
+/* The title is at the head of the screen, and the field at its end. */
+@container table (max-width: 1199px) {
+  .tbl-search { left: auto; right: 20px; top: 8px; width: 240px; }
+}
+/* A phone: a button, and the field in place of the title when it is pressed. */
+@container table (max-width: 700px) or ((max-width: 1199px) and (max-height: 559px)) {
+  .tbl-search { right: 16px; top: 6px; width: auto; }
+  .tbl-search-button { display: block; height: 34px; padding: 0 12px; }
+  .tbl-search[data-out="false"] .tbl-search-field { display: none; }
+  .tbl-search[data-out="true"] { left: 0; right: 0; top: 0; box-sizing: border-box; min-height: max(60px, var(--title, 0px)); padding: 10px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px; background: var(--board); }
+  .tbl-search[data-out="true"] .tbl-search-field { grid-area: 1 / 1; position: static; }
+  .tbl-search[data-out="true"] .tbl-search-button { grid-area: 1 / 2; height: 40px; }
+  .tbl-search-field kbd { display: none; }
+  .tbl-found { left: 16px; right: 16px; top: 50px; }
+}
+/* A phone on its side has the switches beside the title, so the button lies on the map below them. */
+@container table (max-width: 1199px) and (max-height: 559px) {
+  .tbl-search[data-out="false"] { left: 20px; right: auto; top: calc(var(--title, 36px) + 36px); }
+}
+@media (forced-colors: active) { .tbl-found-place[aria-selected="true"] { outline: 2px solid; outline-offset: -2px; } }

@@ -1,0 +1,51 @@
+/* The people chart of a place page, in Table's hand: flat, thin rules, the colours of the map. */
+.pg-people { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; }
+.pg-people > * { min-width: 0; }
+.pg-people :is(.pg-people-chart, .pg-people-twin, .pg-people-table, .pg-people-key) { width: 100%; }
+.pg-people h4 { margin-top: 10px; }
+.pg-people-note { font-size: 14px; line-height: 1.4; color: var(--soft); max-width: 62ch; }
+.pg-people-year { font-size: 18px; line-height: 1.36; max-width: 58ch; text-wrap: pretty; }
+.pg-people-year strong { font-weight: 600; }
+/* A figure from another year is fainter and carries its own year. */
+.pg-people-year[data-away] { color: var(--soft); font-size: 17px; }
+.pg-people .pg-people-warn { display: grid; gap: 5px; font-size: 14px; line-height: 1.4; color: var(--soft); max-width: 66ch; }
+.pg-people-warn b { font-weight: 600; }
+
+.pg-people-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.pg-people-chart > svg { display: block; max-width: 100%; touch-action: pan-y; }
+.pg-people svg text { font-size: 13px; fill: var(--soft); font-variant-numeric: lining-nums tabular-nums; }
+.pg-people svg .pg-people-now-year { fill: var(--ink); font-size: 14px; font-weight: 600; }
+.pg-people-grid line { stroke: #4a3540; stroke-width: 1; shape-rendering: crispEdges; }
+.pg-people-base { stroke: var(--lit); stroke-width: 1; shape-rendering: crispEdges; }
+.pg-people-now { stroke: var(--ink); stroke-width: 1.5; }
+.pg-people-join path { fill: none; stroke: currentColor; stroke-width: 2; }
+.pg-people-join[data-part] path { stroke-width: 1.25; }
+.pg-people-join[data-style="dashed"] path { stroke-dasharray: 5 4; }
+.pg-people-join .pg-people-band { fill: currentColor; fill-opacity: .2; stroke: none; }
+.pg-people-mark > * { stroke: currentColor; stroke-width: 1.25; }
+.pg-people-mark .pg-people-mark-under { fill: var(--board); stroke: var(--board); stroke-width: 4; }
+.pg-people-mark .pg-people-mark-ring { fill: var(--ink); stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.pg-people-mark[data-ring] .pg-people-mark-under { stroke-width: 3; }
+.pg-people-mark[data-kind="modelled"] > :not(.pg-people-mark-under, .pg-people-mark-ring) { stroke-width: 1.5; stroke-dasharray: 4 3; }
+.pg-people-swatch .pg-people-mark[data-kind="modelled"] > :not(.pg-people-mark-under, .pg-people-mark-ring), .pg-people-chart .pg-people-mark[data-item*="/obs/"][data-kind="modelled"] > :not(.pg-people-mark-under, .pg-people-mark-ring) { stroke-dasharray: 2.5 1.8; }
+.pg-people-mark[data-item*="/flw/"][data-ring] > * { stroke: var(--ink); }
+.pg-people-hatches { position: absolute; }
+
+.pg-people-key { display: grid; gap: 4px; }
+.pg-people-key ul { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 14px; line-height: 20px; }
+.pg-people-key ul + ul { color: var(--soft); }
+.pg-people-key li { display: flex; align-items: center; gap: 6px; }
+.pg-people-swatch { flex: none; }
+.pg-people-chart p > small { display: block; line-height: 1.4; }
+.pg-people-read { min-height: 3em; font-size: 15px; line-height: 1.42; max-width: 66ch; }
+
+.pg-people-twin { display: grid; gap: 12px; }
+.pg-people-twin[hidden] { display: none; }
+.pg-people .pg-people-table td, .pg-people .pg-people-table th { padding-left: 0; }
+.pg-people .pg-people-table th { width: 1%; padding-right: 14px; white-space: nowrap; text-align: left; }
+.pg-people .pg-people-table td:nth-child(2) { text-align: left; }
+.pg-people .pg-people-table thead th:nth-child(2) { width: auto; }
+.pg-people .pg-people-table :is(td, thead th):last-child { padding-left: 14px; padding-right: 0; text-align: right; }
+.pg-people .pg-people-table small { white-space: normal; }
+.pg-people-table .pg-people-swatch { vertical-align: -3px; margin-right: 6px; }
+@container (max-width: 420px) { .pg-people .pg-people-table tbody th { white-space: normal; } }

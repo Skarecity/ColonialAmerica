@@ -59,3 +59,6 @@ Each chart has a table twin with the same rows. Counted solid, estimated hatched
 - The first map shows places that are `built` or `partial` and lie in the Caribbean and the Guianas. The rest are found in Search as "not built yet".
 - `counted_with` on the map comes from `partOf`: a place with no figure of its own whose group has one that year.
 - Land drawn on the mainland by hand (`style-frames/kit/areas-1788.geojson`) stays for 1776 to 1800 only; in other years the mainland is "not drawn on this map yet".
+- `PeopleMark.parts` never holds the same people twice (this goes before what data.ts allows): where one record covers another's people, keep the one nearer the chosen year, and on a tie the divided groups. A record of only part of a place says so in `label` and is never `total`.
+- The map draws `total` instead of the parts when the total is of the year itself and every part is from another year.
+- Yearly British sugar 1699 to 1775 is compiled from the dossier's run and is the one British sugar line on the map in those years.

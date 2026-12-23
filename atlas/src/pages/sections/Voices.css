@@ -1,0 +1,14 @@
+.pg-voice { display: grid; gap: 10px; padding: 6px 0 12px; }
+.pg-voice + .pg-voice { padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--lit) 45%, transparent); }
+.pg-voices .pg-voice blockquote { display: grid; gap: 10px; margin: 0; align-content: start; }
+.pg-words { font-size: 21px; line-height: 1.36; text-wrap: pretty; overflow-wrap: anywhere; }
+.pg-original { font-size: 15px; line-height: 1.45; font-style: oblique 8deg; color: var(--soft); overflow-wrap: anywhere; }
+.pg-original small { font-style: normal; }
+.pg-voice figcaption { display: grid; gap: 4px; align-content: start; font-size: 15px; line-height: 1.42; }
+.pg-voice figcaption strong { font-weight: 600; }
+.pg-voice figcaption span { color: var(--soft); }
+.pg-voice figcaption b { margin-right: 4px; font-weight: 600; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+@container (min-width: 600px) {
+  .pg-voice { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 28px; }
+  .pg-voice figcaption { padding-top: 5px; }
+}

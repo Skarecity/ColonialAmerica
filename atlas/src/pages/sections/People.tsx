@@ -1,0 +1,311 @@
+// How many people lived here, group by group and year by year, and beside them the people landed from Africa.
+import { area, line } from 'd3-shape';
+import { type PointerEvent, type ReactNode, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { PageFact, PageFlow } from '../../model/data.ts';
+import { range } from '../../model/rules.ts';
+import type { Kind } from '../../model/types.ts';
+import { Cited } from '../cite.tsx';
+import type { SectionProps } from '../types.ts';
+import {
+  amount, FOOT, groupsOf, how, isChart, isWhole, type Joint, labelOf, type Layout, layout, listed, number, type PeopleData, peopleOf, span, toldFor, TOP, unrecorded, when, who,
+} from './people-chart.ts';
+import './People.css';
+
+const COLOURS: Record<string, string> = { african_enslaved: 'conch', african_free: 'straw', european: 'blue', indigenous: 'sea' };
+const colourOf = (group: string) => COLOURS[group] ?? 'bone';
+const HATCHED = ['conch', 'straw', 'blue', 'sea', 'bone'];
+/** How far from a mark the pointer may be and still read it. */
+const REACH = 26;
+
+const isFlow = (item: PageFact | PageFlow): item is PageFlow => 'yearFrom' in item;
+const said = (item: PageFact | PageFlow) => isFlow(item)
+  ? { years: when(item), label: 'People landed from Africa', part: '' }
+  : { years: span(item.years ?? [item.year, item.year]), ...who(item) };
+
+export function People({ file, year, nameOf, openPlace }: SectionProps) {
+  const data = useMemo(() => peopleOf(file), [file]);
+  const [open, setOpen] = useState(false);
+  const id = useId().replace(/\W/g, '');
+  const { rows, landed, others, joint } = data;
+  if (rows.length + landed.length + others.length + joint.length === 0) return null;
+
+  const chart = isChart(data);
+  const { place } = file;
+  const missing = rows.length > 0 && place.built && place.kind === 'colony' ? unrecorded(data) : [];
+  const twin = <>
+    <Rows items={rows} hatch={id} />
+    {landed.length > 0 && <><h4>People landed from Africa</h4><Rows items={landed} hatch={id} /></>}
+    {data.within.length > 0 && <><h4>Already counted in the figures above</h4><Rows items={data.within} hatch={id} /></>}
+  </>;
+  return (
+    <section className="pg-people">
+      <h3>People</h3>
+      <Hatches id={id} />
+      <Year data={data} year={year} built={place.built} />
+      {joint.map((one) => <CountedWith key={`${one.of} ${one.place}`} joint={one} nameOf={nameOf} openPlace={openPlace} />)}
+      {chart && <Chart data={data} year={year} built={place.built} hatch={id} />}
+      {!chart && landed.length > 0 && <Caution />}
+      {missing.length > 0 && <p className="pg-people-note">No separate record found for {listed(missing, 'or')}.</p>}
+      {chart
+        ? <>
+          <button type="button" className="tbl-button" aria-expanded={open} aria-controls={`${id}-table`} onClick={() => setOpen(!open)}>
+            {open ? 'Hide the table' : 'Show every figure in a table'}
+          </button>
+          <div id={`${id}-table`} className="pg-people-twin" hidden={!open}>{twin}</div>
+        </>
+        : rows.length + landed.length > 0 && <div className="pg-people-twin">{twin}</div>}
+      {others.length > 0 && <>
+        <h4>Counted in other ways</h4>
+        <p className="pg-people-note">These records do not count everyone. We leave them in their own units and do not turn them into people.</p>
+        <Rows items={others} hatch={id} />
+      </>}
+    </section>
+  );
+}
+
+/** What was counted in the chosen year, or the nearest record under its own year. */
+function Year({ data, year, built }: { data: PeopleData; year: number; built: boolean }) {
+  if (data.rows.length === 0) return null;
+  const told = toldFor(data.rows, year);
+  if (told.length === 0) {
+    return <p className="pg-people-year">{built ? `No record found of how many people lived here in ${year}, or within 12 years of it.` : `Nothing we have sorted so far says how many people lived here around ${year}.`}</p>;
+  }
+  // One caution may stand on several figures of a count: it is said once, for all of them.
+  const cautions = new Map<string, { warn: string; year: number; labels: string[] }>();
+  for (const fact of told.flatMap(({ facts }) => facts)) {
+    if (!fact.warn) continue;
+    const key = `${fact.year} ${fact.warn}`;
+    const { labels } = cautions.get(key) ?? cautions.set(key, { warn: fact.warn, year: fact.year, labels: [] }).get(key)!;
+    const { label, part } = who(fact);
+    labels.push(part && !isWhole(fact) ? `${label} (${part})` : label);
+  }
+  return <>
+    {told[0]!.year !== year && <p className="pg-people-year">No record found for {year} itself.</p>}
+    {told.map(({ year: own, scope, facts, text }) => (
+      <p key={facts[0]!.id} className="pg-people-year" data-away={own !== year || undefined}>
+        <strong>{own === year ? `In ${own}` : `Nearest record, ${own}`}{scope && `, ${scope}`}:</strong> <Cited items={facts.map((fact) => fact.id)} about={`${text}, ${own}`}>{text}.</Cited>
+      </p>
+    ))}
+    {cautions.size > 0 && <ul className="pg-people-warn">{[...cautions].map(([key, { warn, year: own, labels }]) => <li key={key}><b>{labels.join(', ')}, {own}.</b> {warn}</li>)}</ul>}
+  </>;
+}
+
+const JOINT_WORDS = { people: 'the people here were', landed: 'people landed as captives were', men: 'fighting men were' };
+
+function CountedWith({ joint, nameOf, openPlace }: { joint: Joint; nameOf: (id: string) => string; openPlace: (id: string) => void }) {
+  const name = nameOf(joint.place);
+  const bare = name.replace(/^The /, '');
+  const the = bare !== name || /(islands|indies|guianas|bahamas)$/i.test(name) ? 'the ' : '';
+  const years = joint.years.map(span);
+  return <p>{listed(years)}: {JOINT_WORDS[joint.of]} counted with {the}<button type="button" className="tbl-link" onClick={() => openPlace(joint.place)}>{bare}</button></p>;
+}
+
+const Caution = () => <p className="pg-people-note">People landed are not people alive here: some died, some were sold on.</p>;
+
+// ---- The chart ----------------------------------------------------------------------------------------------------------------------
+
+function Chart({ data, year, built, hatch }: { data: PeopleData; year: number; built: boolean; hatch: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(340);
+  const [picked, setPicked] = useState<PageFact | PageFlow | null>(null);
+  useLayoutEffect(() => {
+    const host = box.current!;
+    const measure = () => setWidth(Math.max(280, Math.floor(host.clientWidth)));
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(host);
+    return () => watch.disconnect();
+  }, []);
+  const at = layout(data, width);
+  const { rows, landed } = data;
+  const ringed = new Set(toldFor(rows, year).flatMap(({ facts }) => facts.map(({ id }) => id)));
+  const current = landed.filter(({ yearFrom, yearTo }) => yearFrom <= year && year <= yearTo);
+  const [fact, flow] = [rows.find((row) => row === picked), landed.find((one) => one === picked)];
+  return (
+    <div className="pg-people-chart" ref={box}>
+      {rows.length > 0 && <>
+        <Key data={data} hatch={hatch} />
+        <Plot at={at} part={at.people} year={year} label={`People recorded here from ${rows[0]!.year} to ${rows.at(-1)!.year}. The table below gives every figure.`} pick={(x, y) => setPicked(closest(rows, at, x, y))}>
+          {data.lines.map((join) => <Join key={`${join.from.id} ${join.to.id}`} join={join} at={at} />)}
+          {[...rows].sort((a, b) => Number(isWhole(b)) - Number(isWhole(a))).map((row) => {
+            const [low, high] = range(row)!;
+            return <Mark key={row.id} id={row.id} group={row.group} kind={row.kind} small={!isWhole(row)} ring={row === fact || ringed.has(row.id)} hatch={hatch} x={at.x(row.year)} top={at.people.y(high)} foot={at.people.y(low)} />;
+          })}
+        </Plot>
+        <Reading item={fact} />
+      </>}
+      {landed.length > 0 && <>
+        <h4>People landed from Africa</h4>
+        {current.map((one) => <p key={one.id}><Cited items={[one.id]} about={landing(one)}>{landing(one)}.</Cited>{one.warn && <small> {one.warn}</small>}</p>)}
+        {current.length === 0 && <p>{built ? 'No record found' : 'Nothing sorted so far tells'} of people landed here from Africa in {year}.</p>}
+        <p className="pg-people-note">People landed are not people alive here: some died, some were sold on. Each bar is everyone landed in its years{rows.length > 0 && ', on the same scale as the people above'}.</p>
+        <Plot at={at} part={at.arrivals} year={year} label={`People landed from Africa, ${landed[0]!.yearFrom} to ${landed.at(-1)!.yearTo}. The table below gives every figure.`} pick={(x) => setPicked(landed.find(({ yearFrom, yearTo }) => at.x(yearFrom) <= x && x <= at.x(yearTo + 1)) ?? null)}>
+          {landed.map((one) => {
+            const [low, high] = range(one)!;
+            const [from, to] = [at.x(one.yearFrom) + 1, at.x(one.yearTo + 1) - 1];
+            const bar = { x: from, width: Math.max(3, to - from) };
+            const { y, base } = at.arrivals;
+            return (
+              <g key={one.id} className="pg-people-mark" data-item={one.id} data-kind={one.kind} data-ring={one === flow || undefined} style={{ color: 'var(--conch)' }}>
+                <rect {...bar} y={y(low)} height={Math.max(0, base - y(low))} fill={fillOf(one.kind, 'conch', hatch)} />
+                {high > low && <rect {...bar} y={y(high)} height={y(low) - y(high)} fill="currentColor" fillOpacity=".25" />}
+              </g>
+            );
+          })}
+        </Plot>
+        <Reading item={flow} />
+      </>}
+    </div>
+  );
+}
+
+const landing = (flow: PageFlow) => `${when(flow)}: ${amount(flow)} people landed, ${how(flow)}`;
+
+/** The mark that the reader points at, in words. */
+function Reading({ item }: { item: PageFact | PageFlow | undefined }) {
+  if (item === undefined) return <p className="pg-people-read pg-people-note">Point at a mark, or touch it, to read it.</p>;
+  const { years, label, part } = said(item);
+  return <p className="pg-people-read" aria-live="polite"><strong>{years}.</strong> {label}{part && ` (${part})`}: <Cited items={[item.id]} about={`${label}, ${years}`}><b>{amount(item)}</b>, {how(item)}.</Cited>{item.warn && <small> {item.warn}</small>}</p>;
+}
+
+function closest(rows: PageFact[], at: Layout, x: number, y: number): PageFact | null {
+  let best: PageFact | null = null;
+  let reach = REACH;
+  for (const fact of rows) {
+    const [low, high] = range(fact)!.map(at.people.y) as [number, number];
+    const away = Math.hypot(at.x(fact.year) - x, y < high ? high - y : y > low ? y - low : 0);
+    if (away < reach) [best, reach] = [fact, away];
+  }
+  return best;
+}
+
+/** The frame that both drawings share: the scale, the years and the line of the chosen year. */
+function Plot({ at, part, year, label, pick, children }: { at: Layout; part: Layout['people']; year: number; label: string; pick: (x: number, y: number) => void; children: ReactNode }) {
+  const point = (event: PointerEvent<SVGSVGElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    pick(event.clientX - box.left, event.clientY - box.top);
+  };
+  const inside = at.first <= year && year <= at.last;
+  const x = at.x(Math.min(at.last, Math.max(at.first, year)));
+  const early = x < at.left + 60;
+  return (
+    <svg width={at.width} height={part.height} role="img" aria-label={label} onPointerMove={point} onPointerDown={point}>
+      {part.ticks.map((tick) => (
+        <g key={tick} className="pg-people-grid">
+          <line x1={at.left} x2={at.width - 10} y1={part.y(tick)} y2={part.y(tick)} />
+          <text x={at.left - 7} y={part.y(tick) + 4.5} textAnchor="end">{number(tick)}</text>
+        </g>
+      ))}
+      <line className="pg-people-base" x1={at.left} x2={at.width - 10} y1={part.base} y2={part.base} />
+      {at.years.map((tick) => <text key={tick} x={at.x(tick)} y={part.base + FOOT - 5} textAnchor="middle">{tick}</text>)}
+      {inside && <line className="pg-people-now" x1={x} x2={x} y1={TOP - 4} y2={part.base} />}
+      <text className="pg-people-now-year" x={early ? Math.max(at.left, x - 16) : Math.min(at.width - 10, x + 16)} y={12} textAnchor={early ? 'start' : 'end'}>
+        {inside ? year : year < at.first ? `${year} is earlier than this chart` : `${year} is later than this chart`}
+      </text>
+      {children}
+    </svg>
+  );
+}
+
+/** A line between two records. Where one of them is a range, a band as wide as what is known. */
+function Join({ join: { from, to, style }, at }: { join: PeopleData['lines'][number]; at: Layout }) {
+  const ends = [from, to].map((fact) => ({ x: at.x(fact.year), low: at.people.y(range(fact)![0]), high: at.people.y(range(fact)![1]) }));
+  const edge = (side: 'low' | 'high') => line<(typeof ends)[number]>().x((end) => end.x).y((end) => end[side])(ends)!;
+  const band = ends.some(({ low, high }) => low !== high);
+  return (
+    <g className="pg-people-join" data-style={style} data-part={!isWhole(from) || undefined} style={{ color: `var(--${colourOf(from.group)})` }}>
+      {band && <path className="pg-people-band" d={area<(typeof ends)[number]>().x((end) => end.x).y0((end) => end.low).y1((end) => end.high)(ends)!} />}
+      <path d={edge('high')} />
+      {band && <path d={edge('low')} />}
+    </g>
+  );
+}
+
+const fillOf = (kind: Kind, colour: string, hatch: string) => (kind === 'counted' ? 'currentColor' : kind === 'estimated' ? `url(#${hatch}-${colour})` : 'var(--board)');
+
+/** Counted is solid, estimated is hatched, modelled is a broken outline. Native people are diamonds. A range is a bar from its low end to its high one. */
+function Mark({ id, group, kind, small, ring, hatch, x, top, foot }: { id?: string; group: string; kind: Kind; small?: boolean; ring?: boolean; hatch: string; x: number; top: number; foot: number }) {
+  const size = small ? 6 : 9;
+  const [across, down] = group === 'african_all' ? [size * 0.6, size * 1.3] : group === 'mixed' || group === 'other' ? [size * 1.3, size * 0.6] : [size, size];
+  const isRange = foot > top;
+  const tall = isRange ? Math.max(3, foot - top) : down;
+  const middle = (top + foot) / 2;
+  const [w, h] = [across / 2, tall / 2];
+  const slope = Math.min(h, w * 1.25);
+  const wide = group === 'indigenous' ? w * 1.25 : w;
+  const shape = group === 'indigenous'
+    ? `M${x} ${middle - (isRange ? h : slope)}L${x + wide} ${middle - (isRange ? h - slope : 0)}V${middle + (isRange ? h - slope : 0)}L${x} ${middle + (isRange ? h : slope)}L${x - wide} ${middle + (isRange ? h - slope : 0)}V${middle - (isRange ? h - slope : 0)}Z`
+    : `M${x - w} ${middle - h}H${x + w}V${middle + h}H${x - w}Z`;
+  const colour = colourOf(group);
+  return (
+    <g className="pg-people-mark" data-item={id} data-kind={kind} data-ring={ring || undefined} style={{ color: `var(--${colour})` }}>
+      {ring && <path className="pg-people-mark-ring" d={shape} />}
+      <path className="pg-people-mark-under" d={shape} />
+      <path d={shape} fill={fillOf(kind, colour, hatch)} />
+    </g>
+  );
+}
+
+function Hatches({ id }: { id: string }) {
+  return (
+    <svg className="pg-people-hatches" width="0" height="0" aria-hidden="true">
+      <defs>
+        {HATCHED.map((colour) => (
+          <pattern key={colour} id={`${id}-${colour}`} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="4" height="4" fill="var(--board)" /><rect width="2" height="4" fill={`var(--${colour})`} />
+          </pattern>
+        ))}
+      </defs>
+    </svg>
+  );
+}
+
+const Swatch = ({ group, kind, small, hatch }: { group: string; kind: Kind; small?: boolean; hatch: string }) => (
+  <svg className="pg-people-swatch" width="16" height="16" aria-hidden="true"><Mark group={group} kind={kind} small={small} hatch={hatch} x={8} top={8} foot={8} /></svg>
+);
+
+/** Only what the chart really shows. */
+function Key({ data: { rows, lines }, hatch }: { data: PeopleData; hatch: string }) {
+  const kinds = (['counted', 'estimated', 'modelled'] as const).filter((kind) => rows.some((row) => row.kind === kind));
+  return (
+    <div className="pg-people-key">
+      <ul>{groupsOf(rows).map((group) => <li key={group}><Swatch group={group} kind="counted" hatch={hatch} />{labelOf(group)}</li>)}</ul>
+      <ul>
+        {kinds.map((kind) => <li key={kind}><Swatch group="total" kind={kind} hatch={hatch} />{kind}</li>)}
+        {rows.some((row) => !isWhole(row)) && <li><Swatch group="total" kind="counted" small hatch={hatch} />only a part of the place or group</li>}
+        {rows.some((row) => row.value === null) && <li><svg className="pg-people-swatch" width="16" height="16" aria-hidden="true"><Mark group="total" kind="counted" hatch={hatch} x={8} top={1} foot={15} /></svg>a range</li>}
+        {lines.some(({ style }) => style === 'dashed') && <li><svg className="pg-people-swatch" width="26" height="16" aria-hidden="true"><g className="pg-people-join" data-style="dashed"><path d="M0 8H26" /></g></svg>not both counted</li>}
+      </ul>
+    </div>
+  );
+}
+
+// ---- The table ----------------------------------------------------------------------------------------------------------------------
+
+function Rows({ items, hatch }: { items: (PageFact | PageFlow)[]; hatch: string }) {
+  if (items.length === 0) return null;
+  return (
+    <table className="pg-people-table">
+      <thead><tr><th scope="col">Year</th><th scope="col">Who</th><th scope="col">How many</th></tr></thead>
+      <tbody>
+        {items.map((item) => {
+          const { years, label, part } = said(item);
+          const people = isFlow(item) || item.basis === 'people';
+          const unit = people ? '' : ` ${item.unit}`;
+          return (
+            <tr key={item.id} data-item={item.id}>
+              <th scope="row">{years}</th>
+              <td>
+                {people && <Swatch group={isFlow(item) ? 'african_enslaved' : item.group} kind={item.kind} small={!isFlow(item) && !isWhole(item)} hatch={hatch} />}{label}
+                {part && <small>{part}</small>}
+                {item.warn && <small>{item.warn}</small>}
+                {item.also?.map((other) => <small key={other.id}>Another record of the same: <Cited items={[other.id]} about={`${label}, ${said(other).years}`}>{amount(other)}, {how(other)}, {said(other).years}</Cited></small>)}
+              </td>
+              <td><Cited items={[item.id]} about={`${label}, ${years}`}><b>{amount(item)}{unit}</b><small>{how(item)}</small></Cited></td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}

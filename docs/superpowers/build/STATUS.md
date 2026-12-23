@@ -3,14 +3,16 @@
 The look is settled: **Table** (`atlas/style-frames/table`). Two other looks were tried and dropped.
 
 ## Milestones
-1. The real app in the Table look on compiled data, 1788. *Script ready: `jobs/a_map.js`*
-2. The time slider, 1492 to 1804, and the four layers. *Script ready: `jobs/b_layers.js`*
-3. Sugar and slave-trade routes over time. *Script ready: `jobs/c_trade.js`*
-4. Full pages for Barbados, Saint-Domingue and the Kalinago. *Scripts still to write: page parts, page writers*
-5. The Barbados sugar works in 3D. *Script still to write*
-6. Audit, then the owner decides whether the rest of the hemisphere is built.
-
-`contract.md` says which file belongs to which job. In the scripts, `@WORK@` stands for a working folder outside the repository.
+Every script is in `jobs/`; `@WORK@` in them stands for a working folder outside the repository. `contract.md` says which file belongs to which job.
+| Milestone | Job | State |
+|---|---|---|
+| M1 The real app in the Table look, 1788 | `a_map.js` | being made |
+| M2 Slider 1492 to 1804 and the layers | `b_layers.js` | being made |
+| M3 Sugar and slave-trade routes over time | `c_trade.js` | being made |
+| M4 Full pages: Barbados, Saint-Domingue, Kalinago | `d_page.js` (parts), `f_stories.js` (texts) | being made |
+| M5 The Barbados sugar works in 3D | `e_scene.js` | being made |
+| Data: second reader | `g_data.js` | being made |
+| M6 Audit; then the owner decides about the rest of the hemisphere | to be written | waits for M1 to M5 |
 
 ## Open before the Caribbean data is called finished
 - The compiled data (`atlas/public/data`, `npm run data`) passes its tests but has had no second reader.

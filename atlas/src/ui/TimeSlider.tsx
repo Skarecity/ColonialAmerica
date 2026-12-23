@@ -1,0 +1,250 @@
+// The rail along the foot of the table: a scale of years with a bar over each, as tall as the number of records that year.
+import { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import type { ReactNode } from 'react';
+import type { AtlasData } from '../data/load.ts';
+import type { Coverage, PlaceRow } from '../model/data.ts';
+import { atlas, useAtlas } from './state.ts';
+import './TimeSlider.css';
+
+const TICKS = [1492, 1550, 1600, 1650, 1700, 1750, 1804];
+const YEARS_A_SECOND = 6;
+/** Every bar stands on a foot this tall, as a share of the strip. Without it a single record could not be seen. */
+const FOOT = 0.07;
+
+// ---- The sums -----------------------------------------------------------------------------------------------------------------------
+
+export interface PlaceCount {
+  /** Places with a figure of that very year for how many people lived there. */
+  counted: number;
+  /** Places that were counted that year only as part of their group of islands. */
+  together: number;
+  /** Places on the map that year whose research is done. */
+  outOf: number;
+}
+
+/** The Leeward Islands are a group: their figure is for all of them, and the islands are the places. Grenada is a place, though Carriacou lies in it. */
+function isGroup(place: PlaceRow, places: PlaceRow[]): boolean {
+  const holdsItsLike = places.some(({ partOf, kind }) => partOf === place.id && kind === place.kind);
+  return holdsItsLike && (place.kind === 'nation' || (place.kind === 'colony' && place.page === 'card'));
+}
+
+/** For each year from `first` to `last`: how many places have a record of how many people lived there. A town counts for its colony. */
+export function placeCounts({ places, facts }: Pick<AtlasData, 'places' | 'facts'>, first: number, last: number): PlaceCount[] {
+  const byId = new Map(places.map((place) => [place.id, place]));
+  const counted = new Map<number, Set<string>>();
+  for (const { metric, place, year } of facts) {
+    if (metric !== 'population') continue;
+    const row = byId.get(place);
+    const home = row?.kind === 'town' ? row.partOf ?? place : place;
+    counted.set(year, (counted.get(year) ?? new Set()).add(home));
+  }
+  const groups = new Set(places.filter((place) => isGroup(place, places)).map(({ id }) => id));
+  const own = places.filter(({ id, built, kind }) => built && !groups.has(id) && (kind === 'colony' || kind === 'nation'));
+
+  return Array.from({ length: last - first + 1 }, (_, i) => {
+    const year = first + i;
+    const found = counted.get(year);
+    const here = own.filter(({ active }) => active[0] <= year && year <= active[1]);
+    const withGroup = ({ id, partOf }: PlaceRow) => partOf !== undefined && groups.has(partOf) && !found?.has(id) && found?.has(partOf);
+    return { counted: here.filter(({ id }) => found?.has(id)).length, together: here.filter(withGroup).length, outOf: here.length };
+  });
+}
+
+/** The sentence for a year, in pieces: those marked `spare` are left out on a narrow screen, and it still reads as a sentence. */
+export interface Piece { text: string; spare?: true }
+export function sentence({ counted, outOf }: PlaceCount): Piece[] {
+  if (counted > 0) return [{ text: `${counted} of ${outOf} places ${counted === 1 ? 'has' : 'have'} a record` }, { text: ' of how many people lived there', spare: true }];
+  return [{ text: 'no record found' }, { text: ' of how many people lived', spare: true }, { text: ' in ' }, { text: 'any of ', spare: true }, { text: `${outOf} places` }];
+}
+
+export interface Records { facts: number; flows: number; events: number }
+export function recordsOf(coverage: Coverage, year: number): Records {
+  const at = (kind: 'facts' | 'flows' | 'events') => coverage[kind][year - coverage.first] ?? 0;
+  return { facts: at('facts'), flows: at('flows'), events: at('events') };
+}
+const total = ({ facts, flows, events }: Records) => facts + flows + events;
+
+/**
+ * `41 figures, 12 movements of people or goods, 3 events`. A kind with no record is left out. The file has one number for people moved
+ * and goods moved, and many of the people were captives, so the word must never be "shipments".
+ */
+export function tally({ facts, flows, events }: Records, short = false): string {
+  const some = (n: number, one: string, many: string, rest = '') => (n > 0 ? [`${n} ${n === 1 ? one : many}${rest}`] : []);
+  const parts = [
+    ...some(facts, 'figure', 'figures'),
+    ...some(flows, 'movement', 'movements', short ? '' : ' of people or goods'),
+    ...some(events, 'event', 'events'),
+  ];
+  return parts.join(', ') || 'no record found';
+}
+
+/** What a screen reader says for a year. */
+export const spoken = (year: number, count: PlaceCount, records: Records) => `${year}: ${sentence(count).map(({ text }) => text).join('')}. ${tally(records)}.`;
+
+/** The nearest year before (-1) or after (1) this one with a record of any kind, or null. */
+export function nextRecord(coverage: Coverage, year: number, way: -1 | 1): number | null {
+  for (let y = year + way; y >= coverage.first && y <= coverage.last; y += way) if (total(recordsOf(coverage, y)) > 0) return y;
+  return null;
+}
+
+/** How tall the bar of a year is, from 0 (no record, no bar) to 1 (the fullest year). */
+export function barHeight(records: number, most: number): number {
+  return records > 0 ? FOOT + (1 - FOOT) * (records / most) : 0;
+}
+
+/** Where Play goes next, or null at the end. */
+export const yearAfter = (year: number, last: number): number | null => (year < last ? year + 1 : null);
+
+// ---- What is drawn ------------------------------------------------------------------------------------------------------------------
+
+const Strip = memo(function Strip({ coverage, year }: { coverage: Coverage; year: number }) {
+  const { most, bars } = useMemo(() => {
+    const totals = Array.from({ length: coverage.last - coverage.first + 1 }, (_, i) => total(recordsOf(coverage, coverage.first + i)));
+    const top = Math.max(1, ...totals);
+    return { most: top, bars: totals.map((n, i) => (n > 0 ? `M${i} 0V${-barHeight(n, top).toFixed(3)}` : '')).join('') };
+  }, [coverage]);
+  const now = Math.max(barHeight(total(recordsOf(coverage, year)), most), FOOT);
+  return (
+    <svg className="tbl-strip" viewBox={`0 -1 ${coverage.last - coverage.first} 1`} preserveAspectRatio="none" aria-hidden="true">
+      <path d={bars} />
+      <path className="tbl-now" d={`M${year - coverage.first} 0V${-now.toFixed(3)}`} />
+    </svg>
+  );
+});
+
+const STILL = '(prefers-reduced-motion: reduce)';
+function useStill(): boolean {
+  return useSyncExternalStore(
+    (changed) => {
+      const query = matchMedia(STILL);
+      query.addEventListener('change', changed);
+      return () => query.removeEventListener('change', changed);
+    },
+    () => matchMedia(STILL).matches,
+    () => false,
+  );
+}
+
+const ICONS = { earlier: 'M10 2 4 8l6 6', later: 'm6 2 6 6-6 6', play: 'M4 2v12l9-6z', stop: 'M3 3h10v10H3z' };
+function Knob({ icon, name, about, off = false, press, ...rest }: { icon: keyof typeof ICONS; name: string; about: string; off?: boolean; press: () => void; 'data-play'?: true }) {
+  return (
+    <button type="button" aria-label={about} aria-disabled={off || undefined} onClick={off ? undefined : press} {...rest}>
+      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon={icon}><path d={ICONS[icon]} /></svg>
+      <span>{name}</span>
+    </button>
+  );
+}
+
+export function TimeSlider({ coverage, data }: { coverage: Coverage; data: AtlasData }) {
+  const { year, setYear } = useAtlas();
+  const { first, last } = coverage;
+  const counts = useMemo(() => placeCounts(data, first, last), [data, first, last]);
+  const [playing, setPlaying] = useState(false);
+  /** Read out after a button is pressed. The slider itself reads out its own value. */
+  const [said, setSaid] = useState('');
+  const still = useStill();
+
+  const input = useRef<HTMLInputElement>(null);
+  const frame = useRef(0);
+  const count = counts[year - first] ?? { counted: 0, together: 0, outOf: 0 };
+  const records = recordsOf(coverage, year);
+  const before = nextRecord(coverage, year, -1);
+  const after = nextRecord(coverage, year, 1);
+
+  // The thumb follows the hand at once; the rest of the atlas follows at most once a frame.
+  const follow = () => {
+    frame.current ||= requestAnimationFrame(() => {
+      frame.current = 0;
+      if (input.current) setYear(Number(input.current.value));
+    });
+  };
+  useEffect(() => () => { cancelAnimationFrame(frame.current); frame.current = 0; }, []);
+  useEffect(() => { if (input.current && !frame.current) input.current.value = String(year); }, [year]);
+
+  const byTens = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    const step = { PageUp: 10, PageDown: -10 }[event.key];
+    if (step === undefined) return;
+    event.preventDefault();
+    const slider = event.currentTarget;
+    slider.value = String(Number(slider.value) + step);
+    follow();
+  };
+
+  useEffect(() => {
+    if (!playing) return;
+    const stop = () => setPlaying(false);
+    // The Play button stops itself, so a press on it must not count here as well: it would stop and then start again.
+    const touched = (event: Event) => {
+      const onPlay = event.target instanceof Element && event.target.closest('[data-play]') !== null;
+      const presses = !(event instanceof KeyboardEvent) || event.key === 'Enter' || event.key === ' ';
+      if (!(onPlay && presses && event.type !== 'wheel')) stop();
+    };
+    const timer = setInterval(() => {
+      const next = yearAfter(atlas.get().year, last);
+      if (next !== null) setYear(next);
+      if (next === null || next === last) stop();
+    }, 1000 / YEARS_A_SECOND);
+    const kinds = ['pointerdown', 'keydown', 'wheel'] as const;
+    for (const kind of kinds) addEventListener(kind, touched, { capture: true, passive: true });
+    return () => {
+      clearInterval(timer);
+      for (const kind of kinds) removeEventListener(kind, touched, { capture: true });
+    };
+  }, [playing, last, setYear]);
+
+  const go = (to: number) => {
+    setYear(to);
+    setSaid(spoken(to, counts[to - first] ?? count, recordsOf(coverage, to)));
+  };
+  const play = () => {
+    if (playing) return setPlaying(false);
+    if (still) return go(Math.min(year + 1, last));
+    if (year === last) setYear(first);
+    setSaid('');
+    setPlaying(true);
+  };
+
+  return (
+    <div className="tbl-rail">
+      <div className="tbl-railhead">
+        <details className="tbl-counts">
+          <summary>
+            <span className="tbl-told"><strong>{year}</strong> {sentence(count).map(({ text, spare }) => (spare ? <span key={text} className="tbl-rest">{text}</span> : text))}</span>
+            <span className="tbl-tally">
+              <span className="tbl-long">{tally(records)}</span>
+              <span className="tbl-short-tally" aria-hidden="true">{tally(records, true)}</span>
+              <span className="tbl-what">What counts</span>
+            </span>
+          </summary>
+          <WhatCounts year={year} count={count} records={records} />
+        </details>
+        <div className="tbl-jumps" role="group" aria-label="Move through the years">
+          <Knob icon="earlier" name="Earlier" about={before === null ? 'Earlier: no record before this year' : `Earlier year with a record: ${before}`} off={before === null} press={() => { if (before !== null) go(before); }} />
+          {still
+            ? <Knob icon="play" name="Next" about="Next year" off={year === last} press={play} data-play />
+            : <Knob icon={playing ? 'stop' : 'play'} name={playing ? 'Stop' : 'Play'} about={playing ? 'Stop' : 'Play, year by year'} press={play} data-play />}
+          <Knob icon="later" name="Later" about={after === null ? 'Later: no record after this year' : `Later year with a record: ${after}`} off={after === null} press={() => { if (after !== null) go(after); }} />
+        </div>
+      </div>
+      <div className="tbl-scale">
+        <Strip coverage={coverage} year={year} />
+        <input ref={input} type="range" className="tbl-years" min={first} max={last} step={1} defaultValue={year} aria-label="Year" aria-valuetext={spoken(year, count, records)} onInput={follow} onKeyDown={byTens} />
+        <div className="tbl-ticks" aria-hidden="true">
+          {TICKS.map((tick) => <span key={tick} style={{ left: `${((tick - first) / (last - first)) * 100}%` }}>{tick}</span>)}
+        </div>
+      </div>
+      <p className="tbl-spoken" role="status">{said}</p>
+    </div>
+  );
+}
+
+function WhatCounts({ year, count, records }: { year: number; count: PlaceCount; records: Records }): ReactNode {
+  return (
+    <div>
+      <p><strong>{year}: {tally(records)}.</strong> The bar over a year stands for all of these together. A year without a bar has no record.</p>
+      <p>A figure is any number in the atlas for that year: people, crops, prices. A movement of people or goods counts in every year that its source covers.</p>
+      <p>A place has a record of its people if someone counted or estimated them that year: all of them, one group, or one part, such as a town.{count.together > 0 && ` In ${year}, ${count.together} more ${count.together === 1 ? 'place was' : 'places were'} counted only together with other islands, and ${count.together === 1 ? 'is' : 'are'} not included.`}</p>
+      <p>The {count.outOf} places are those on the map in {year} that this atlas has researched so far. A few figures are only on the page of a place, not on the map, and those places are not included.</p>
+    </div>
+  );
+}

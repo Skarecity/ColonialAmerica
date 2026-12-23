@@ -1,0 +1,90 @@
+/* The rail of the Table. Where it stands on the table is in styles/table.css; what is in it is here.
+   The rail is 96px high on a desk, 94px below that and 74px on a short screen, as in the Table frame. */
+div.tbl-rail { container: rail / inline-size; padding: 7px 28px 0 26px; }
+
+.tbl-rail .tbl-railhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; height: 36px; }
+.tbl-rail .tbl-counts { min-width: 0; }
+/* The two lines of text are one button, 44px high with the room above them. */
+.tbl-rail .tbl-counts summary { display: block; margin-top: -7px; padding-top: 7px; min-height: 44px; list-style: none; cursor: pointer; white-space: nowrap; text-decoration: none; color: var(--ink); }
+.tbl-rail .tbl-counts summary::-webkit-details-marker { display: none; }
+.tbl-rail .tbl-counts summary:focus-visible { outline-offset: -3px; }
+.tbl-rail .tbl-told { display: block; font-size: 14.5px; line-height: 18px; }
+.tbl-rail .tbl-told strong { font-size: 16px; font-weight: 600; margin-right: 3px; font-variant-numeric: tabular-nums lining-nums; font-variation-settings: "FLAR" 100, "VOLM" 40; }
+.tbl-rail .tbl-tally { display: block; font-size: 13.5px; line-height: 17px; color: var(--soft); }
+.tbl-rail .tbl-short-tally { display: none; }
+.tbl-rail .tbl-what { margin-left: 12px; }
+.tbl-rail :is(.tbl-what, .tbl-short-tally) { text-decoration: underline; text-decoration-color: var(--lit); text-underline-offset: 3px; }
+.tbl-rail summary:hover :is(.tbl-what, .tbl-short-tally) { text-decoration-color: currentColor; }
+.tbl-rail .tbl-counts > div { position: absolute; z-index: 1; left: 16px; right: auto; bottom: calc(100% + 4px); width: min(440px, calc(100% - 32px)); max-height: 60cqh; overflow: auto; padding: 16px 20px 18px; background: var(--board); border: 1px solid var(--lit); font-size: 14.5px; line-height: 1.45; white-space: normal; }
+.tbl-rail .tbl-counts p { margin: 0; }
+.tbl-rail .tbl-counts p + p { margin-top: 8px; }
+.tbl-rail .tbl-counts p strong { font-weight: 600; }
+
+/* The buttons look 28px high and can be pressed over 44. */
+.tbl-rail .tbl-jumps { flex: none; display: flex; margin-top: -7px; }
+.tbl-rail .tbl-jumps button { position: relative; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0 0 0 -1px; padding: 0 10px; border: 0; background: none; font: inherit; font-size: 13.5px; line-height: 18px; color: var(--ink); white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+.tbl-rail .tbl-jumps button::before { content: ""; position: absolute; inset: 8px 0; border: 1px solid var(--lit); }
+.tbl-rail .tbl-jumps button:last-child { flex-direction: row-reverse; }
+.tbl-rail .tbl-jumps :is(svg, span) { position: relative; }
+.tbl-rail .tbl-jumps svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.tbl-rail .tbl-jumps svg:is([data-icon="play"], [data-icon="stop"]) { fill: currentColor; stroke: none; }
+.tbl-rail .tbl-jumps button[data-play] { min-width: 68px; }
+.tbl-rail .tbl-jumps button:hover:not([aria-disabled]) { color: var(--cut); }
+.tbl-rail .tbl-jumps button:hover:not([aria-disabled])::before { background: var(--ink); border-color: var(--ink); }
+.tbl-rail .tbl-jumps button[aria-disabled] { color: var(--soft); cursor: default; }
+.tbl-rail .tbl-jumps button[aria-disabled] :is(svg, span) { opacity: .72; }
+.tbl-rail .tbl-jumps button:focus-visible { outline: none; }
+.tbl-rail .tbl-jumps button:focus-visible::before { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.tbl-rail .tbl-scale { position: relative; height: 52px; }
+.tbl-rail .tbl-strip { position: absolute; left: 0; top: 1px; width: 100%; height: 24px; overflow: visible; }
+.tbl-rail .tbl-strip path { fill: none; stroke: color-mix(in srgb, color-mix(in srgb, var(--own) 80%, var(--sea)) 80%, var(--board)); stroke-width: .62; vector-effect: none; }
+.tbl-rail .tbl-strip .tbl-now { stroke: var(--ink); stroke-width: 4px; vector-effect: non-scaling-stroke; }
+/* 44px high for a finger: it lies over the foot of the bars, the thumb and the years below. */
+.tbl-rail .tbl-years { position: absolute; left: -11px; top: 5px; width: calc(100% + 22px); height: 44px; margin: 0; padding: 0; appearance: none; background: none; cursor: pointer; touch-action: pan-y; }
+.tbl-rail .tbl-years:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; }
+.tbl-rail .tbl-years::-webkit-slider-runnable-track { height: 44px; background: linear-gradient(var(--lit), var(--lit)) center / calc(100% - 22px) 1px no-repeat; }
+.tbl-rail .tbl-years::-moz-range-track { height: 1px; margin: 0 11px; background: var(--lit); }
+.tbl-rail .tbl-years::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: 11px; border: 0; background: var(--ink); clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%); }
+.tbl-rail .tbl-years::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 0; background: var(--ink); clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%); }
+.tbl-rail .tbl-ticks { position: absolute; inset: 37px 0 0; font-size: 13px; line-height: 15px; color: var(--soft); pointer-events: none; }
+.tbl-rail .tbl-ticks span { position: absolute; transform: translateX(-50%); }
+.tbl-rail .tbl-ticks span:first-child { transform: none; }
+.tbl-rail .tbl-ticks span:last-child { transform: translateX(-100%); }
+.tbl-rail .tbl-spoken { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+/* Too narrow for every word: the second half of each line goes, and the panel still has it. */
+@container rail (max-width: 639px) {
+  .tbl-rail :is(.tbl-rest, .tbl-long, .tbl-what) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tbl-rail .tbl-short-tally { display: inline; }
+}
+@container rail (max-width: 480px) {
+  .tbl-rail .tbl-railhead { gap: 6px; }
+  .tbl-rail .tbl-told { font-size: 13.5px; }
+  .tbl-rail .tbl-tally { font-size: 13px; }
+  .tbl-rail .tbl-strip path { stroke-width: .8; }
+  .tbl-rail .tbl-jumps button, .tbl-rail .tbl-jumps button[data-play] { width: 45px; min-width: 45px; margin-left: -1px; padding: 0; }
+  .tbl-rail .tbl-jumps button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tbl-rail .tbl-jumps svg { width: 14px; height: 14px; stroke-width: 2; }
+  .tbl-rail .tbl-ticks span:nth-child(even) { display: none; }
+}
+@container rail (max-width: 355px) {
+  .tbl-rail .tbl-counts summary { white-space: normal; padding-top: 4px; }
+  .tbl-rail .tbl-told { font-size: 13px; line-height: 17px; text-decoration: underline; text-decoration-color: var(--lit); text-underline-offset: 3px; }
+  .tbl-rail .tbl-told strong { font-size: 14px; }
+  .tbl-rail .tbl-short-tally { display: none; }
+}
+@container table (max-width: 1199px) { div.tbl-rail { padding: 5px 20px 0; } }
+@container table (max-width: 520px) { div.tbl-rail { padding-inline: 16px; } }
+@container table (max-width: 1199px) and (max-height: 559px) {
+  .tbl-rail .tbl-railhead { height: 32px; }
+  .tbl-rail .tbl-scale { height: 35px; }
+  .tbl-rail .tbl-years { top: -5px; }
+  .tbl-rail .tbl-strip { top: 0; height: 15px; }
+  .tbl-rail .tbl-ticks { display: none; }
+}
+@media (forced-colors: active) {
+  .tbl-rail .tbl-years::-webkit-slider-thumb { forced-color-adjust: none; background: CanvasText; }
+  .tbl-rail .tbl-years::-moz-range-thumb { forced-color-adjust: none; background: CanvasText; }
+  .tbl-rail .tbl-strip path { stroke: CanvasText; }
+}

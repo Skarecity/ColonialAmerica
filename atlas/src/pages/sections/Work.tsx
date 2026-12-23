@@ -1,0 +1,45 @@
+// What was grown, made and traded, who did the work, and on what terms.
+import type { Economy } from '../../model/data.ts';
+import { Cited } from '../cite.tsx';
+import { span } from '../SourceDrawer.tsx';
+import type { SectionProps } from '../types.ts';
+import './Work.css';
+
+/** Rows that tell of trade in people, or of people reckoned as property. They are told apart from the goods, and never ranked with them. */
+const ABOUT_PEOPLE = /captive|runaway|enslaved (africans|people (as|for))/i;
+const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+const said = (text: string | undefined) => (text && !/^n\/a$/i.test(text.trim()) ? upper(text.trim()) : null);
+
+export function Work({ file, year }: SectionProps) {
+  const order = [...file.economy].sort((a, b) => a.yearFrom - b.yearFrom || (a.rank ?? 99) - (b.rank ?? 99));
+  const goods = order.filter(({ commodity }) => !ABOUT_PEOPLE.test(commodity));
+  const people = order.filter(({ commodity }) => ABOUT_PEOPLE.test(commodity));
+  if (order.length === 0) return null;
+  const holds = (row: Economy) => row.yearFrom <= year && year <= row.yearTo;
+  const now = goods.filter(holds).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.yearFrom - b.yearFrom);
+  const then = goods.filter((row) => !holds(row));
+  return (
+    <section className="pg-work">
+      <h3>Work</h3>
+      {goods.length > 0 && now.length === 0 && <p>No record found here of the work done in {year}.</p>}
+      {now.length > 0 && <Rows rows={now} />}
+      {then.length > 0 && <details open={now.length === 0}><summary>At other times ({then.length})</summary><Rows rows={then} /></details>}
+      {people.length > 0 && <div className="pg-work-people">
+        <h4>People bought, sold and priced as property</h4>
+        {people.map(({ id, yearFrom, yearTo, warn, cite }) => <p key={id} data-away={!holds({ yearFrom, yearTo } as Economy) || undefined}><strong>{span([yearFrom, yearTo])}.</strong> <Cited items={[id]} about={`people sold, ${yearFrom}`}>{cite.text}</Cited>{warn && <small>{warn}</small>}</p>)}
+      </div>}
+    </section>
+  );
+}
+
+function Rows({ rows }: { rows: Economy[] }) {
+  return <ul className="pg-work-rows">{rows.map(({ id, commodity, labour, destination, yearFrom, yearTo, warn, cite }) => <li key={id}>
+    <h4>{upper(commodity)} <small>{span([yearFrom, yearTo])}</small></h4>
+    <dl>
+      {said(labour) && <div><dt>Who did the work</dt><dd>{said(labour)}</dd></div>}
+      {said(destination) && <div><dt>Where it went</dt><dd>{said(destination)}</dd></div>}
+    </dl>
+    <p><Cited items={[id]} about={commodity}>{cite.text}</Cited></p>
+    {warn && <small>{warn}</small>}
+  </li>)}</ul>;
+}
