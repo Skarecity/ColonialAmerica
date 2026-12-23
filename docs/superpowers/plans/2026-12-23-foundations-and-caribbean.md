@@ -201,9 +201,9 @@ expect(project(-60,0)).toEqual([0,0]);
 
 ### Task 10: Sculpted relief, then three style frames
 
-**Files:** Create `blender/{elevation,relief,checks}.py`, `atlas/public/relief/{hemisphere,caribbean}/{color.webp,height.png,meta.json}`, `docs/style-frames/{table,daylight,ocean}/index.html`
+**Files:** Create `blender/{elevation,relief,checks}.py`, `atlas/public/relief/{hemisphere,caribbean}/{shade.webp,height.png,land.webp,meta.json}`, `docs/style-frames/{table,daylight,ocean}/index.html`
 
-**Interfaces — Produces:** `meta.json`: `{ bounds: [x0,y0,x1,y1], width, height, maxElevation, exaggeration }` in map units; `height.png` packs elevation as `R*256+G`, metres above −500.
+**Interfaces — Produces:** `meta.json`: `{ bounds: [x0,y0,x1,y1], width, height, maxElevation, exaggeration }` in map units; `height.png` packs elevation as `R*256+G`, metres above −11,000 (sea floor included). `shade.webp` is neutral light and shadow only; colour is added by the app's theme, so all three style frames share one render. `land.webp` is the land mask.
 
 - [ ] **Step 1:** `elevation.py --sheet caribbean|hemisphere` resamples public elevation tiles onto the map projection. Test: its `project()` matches `tests/fixtures/projection.json` to 1e-4; sampled peaks within 15% of known heights (Pico Duarte 3,098 m, Blue Mountain Peak 2,256 m)
 - [ ] **Step 2:** `relief.py` lights the terrain in Blender. Runs in the background. Check: no seams, coastlines line up with Natural Earth within 2 px, an agent looks at each render
