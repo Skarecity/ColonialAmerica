@@ -3,7 +3,8 @@
 .pg-rel > *, .pg-rel-list li > * { min-width: 0; }
 .pg-rel :is(p, ul) { margin: 0; padding: 0; }
 .pg-rel ul { list-style: none; }
-.pg-rel button { font: inherit; color: inherit; cursor: pointer; }
+/* Never `.pg-rel button`: that would also restyle the source marks. */
+.pg-rel-word, .pg-rel-near button { font: inherit; color: inherit; cursor: pointer; }
 .pg-rel :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .pg-rel-note { font-size: 14px; line-height: 1.4; color: var(--soft); }
 
@@ -62,7 +63,7 @@
 .pg-rel-said { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--lit); max-width: 640px; }
 .pg-rel-what { line-height: 1.35; color: var(--soft); }
 .pg-rel-what b { font-weight: 600; color: var(--ink); }
-.pg-rel-twin summary { padding: 4px 0; cursor: pointer; }
+.pg-rel summary { padding: 8px 0; font-size: 15px; cursor: pointer; }
 .pg-rel-list { max-width: 640px; }
 .pg-rel-list li { display: grid; gap: 6px; padding: 9px 0; border-top: 1px solid var(--lit); }
 .pg-rel-near { display: flex; flex-wrap: wrap; gap: 10px; }

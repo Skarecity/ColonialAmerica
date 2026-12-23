@@ -67,13 +67,14 @@ export function MotherCountry({ file, year, nameOf }: SectionProps) {
       <h3>{names.length > 0 ? names.join(' and ').replace(' and The ', ' and the ') : 'The mother country'}</h3>
       <p className="pg-mother-note">How {place.name} was ruled from Europe: government, tax, trade law and defence.</p>
       {now.length > 0 ? <Rows rows={now} /> : <p>No record found here for {year}.</p>}
-      {then.length > 0 && <details open={now.length === 0}><summary>At other times ({then.length})</summary><Rows rows={then} /></details>}
+      {then.length > 0 && <details open={now.length === 0}><summary>At other times ({then.length})</summary><Rows rows={then} faint /></details>}
     </section>
   );
 }
 
-function Rows({ rows }: { rows: Rule[] }) {
-  return <ul>{rows.map(({ id, yearFrom, yearTo, warn, cite }) => <li key={id}>
+/** `faint`: records of other years than the chosen one. */
+function Rows({ rows, faint }: { rows: Rule[]; faint?: boolean }) {
+  return <ul>{rows.map(({ id, yearFrom, yearTo, warn, cite }) => <li key={id} data-away={faint || undefined}>
     <strong>{span([yearFrom, yearTo])}</strong>
     <p><Cited items={[id]} about={`rule from Europe, ${span([yearFrom, yearTo])}`}>{cite.text}</Cited></p>
     {warn && <small>{warn}</small>}

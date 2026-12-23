@@ -20,7 +20,13 @@ const { features } = read<FeatureCollection<Polygon | MultiPolygon, { area: stri
 
 const unique = (pairs: [string, string][]) => [...new Map(pairs.map((pair) => [pair.join(' to '), pair])).values()];
 const REGIONS = ['senegambia', 'sierra_leone', 'windward_coast', 'gold_coast', 'bight_of_benin', 'bight_of_biafra', 'west_central_africa', 'southeast_africa'];
-const goods = unique(flows.map(({ from, to }) => [from, to]));
+/** Pairs that the map asks for under other names than flows.json has: it knows better where some records belong, and lets an island stand
+ *  for a group that the source does not divide. */
+const RENAMED: [string, string][] = [
+  ['st_eustatius', 'st_kitts'], ['bahamas', 'santo_domingo'], ['bahamas', 'england'], ['england', 'bahamas'], ['england', 'antigua'], ['st_eustatius', 'antigua'], ['antigua', 'united_states'],
+  ['antigua', 'british_north_america'], ['puerto_rico', 'spain'], ['puerto_rico', 'st_croix'], ['central_mexico', 'puerto_rico'], ['suriname', 'england'],
+];
+const goods = unique([...flows.map(({ from, to }): [string, string] => [from, to]), ...RENAMED]);
 const destinations = [...new Set(crossings.periods.flatMap((period) => period.destinations.map(({ id }) => id)))];
 const people = unique([
   ...crossings.periods.flatMap(({ routes }) => routes.map(({ from, to }): [string, string] => [from, to])),
@@ -44,7 +50,7 @@ function curve(from: string, to: string): Point[] {
 
 /** The harbour in places.json where a place's ways begin and end, where that is not close to the place's own mark. */
 const HARBOUR: Record<string, string> = {
-  cuba: 'havana', saint_domingue: 'le_cap', santo_domingo: 'santo_domingo_city', puerto_rico_trinidad: 'san_juan', danish_west_indies: 'christiansted', dutch_antilles: 'curacao', dutch_caribbean: 'curacao',
+  bahamas: 'nassau', cuba: 'havana', saint_domingue: 'le_cap', santo_domingo: 'santo_domingo_city', puerto_rico_trinidad: 'san_juan', danish_west_indies: 'christiansted', dutch_antilles: 'curacao', dutch_caribbean: 'curacao',
   spanish_america: 'cartagena', other_spanish_americas: 'cartagena', spanish_circum_caribbean: 'cartagena', central_america: 'roatan', central_mexico: 'veracruz', guianas: 'demerara', dutch_guianas: 'paramaribo',
   british_guiana: 'demerara', french_guiana: 'cayenne', british_north_america: 'philadelphia', united_states: 'philadelphia', u_s_a_unspecified: 'philadelphia', northern_u_s: 'new_york_city', new_york: 'new_york_city',
   rhode_island: 'newport', acadia_nova_scotia: 'halifax', newfoundland: 'st_johns_newfoundland', carolinas_georgia: 'charles_town', gulf_states: 'new_orleans', louisiana_illinois: 'new_orleans', florida: 'pensacola', chesapeake: 'jamestown',
@@ -56,7 +62,8 @@ const NAMED: Record<string, [string, string]> = {
   'danish_west_indies to puerto_rico_trinidad': ['christiansted', 'puerto_rico'], 'puerto_rico_trinidad to st_croix': ['puerto_rico', 'christiansted'],
   'puerto_rico_trinidad to foreign_caribbean': ['puerto_rico', 'foreign_caribbean'], 'foreign_caribbean to puerto_rico_trinidad': ['foreign_caribbean', 'puerto_rico'],
   'dutch_antilles to leeward_islands': ['st_eustatius', 'st_kitts'], 'ceded_islands to central_america': ['baliceaux', 'roatan'],
-  'bermuda_bahamas to santo_domingo': ['lucayan', 'taino'], 'new_york to bermuda_bahamas': ['new_york_city', 'abaco'],
+  'bermuda_bahamas to santo_domingo': ['lucayan', 'taino'], 'bahamas to santo_domingo': ['lucayan', 'taino'],
+  'leeward_islands to martinique_guadeloupe': ['st_kitts', 'martinique'], 'jamaica to saint_domingue': ['jamaica', 'port_au_prince'], 'new_york to bermuda_bahamas': ['new_york_city', 'abaco'],
 };
 /** Beyond the map, by the place in places.json where the ways point. */
 const BEYOND: Record<string, string> = {
@@ -106,15 +113,16 @@ const fine = (line: Point[]) => line.slice(1).flatMap((b, i) => {
   const parts = Math.max(1, Math.ceil(apart(a, b) / 0.01));
   return Array.from({ length: parts }, (_, k): Point => [a[0] + (b[0] - a[0]) * k / parts, a[1] + (b[1] - a[1]) * k / parts]);
 });
-/** The nearest stretch of a curve: how far off, and on which side of it the point lies, left being more than 0. */
-function beside(p: Point, line: Point[]): { far: number; side: number } {
-  let best = { far: Infinity, side: 0 };
+/** The nearest stretch of a curve: how far off, on which side of it the point lies, left being more than 0, and which way it runs there. */
+function beside(p: Point, line: Point[]): { far: number; side: number; way: Point } {
+  let best = { far: Infinity, side: 0, way: [0, 0] as Point };
   for (let i = 1; i < line.length; i += 1) {
     const [a, b] = [line[i - 1]!, line[i]!];
     const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
     const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
     const far = apart(p, [a[0] + dx * t, a[1] + dy * t]);
-    if (far < best.far) best = { far, side: Math.sign(dx * (p[1] - a[1]) - dy * (p[0] - a[0])) };
+    const long = Math.hypot(dx, dy) || 1;
+    if (far < best.far) best = { far, side: Math.sign(dx * (p[1] - a[1]) - dy * (p[0] - a[0])), way: [dx / long, dy / long] };
   }
   return best;
 }
@@ -148,6 +156,54 @@ describe('ways between places', () => {
     expect(wrong).toEqual([]);
   });
 
+  test('near its own ends, too, a way goes round the land and never over a whole island', () => {
+    const wrong = all.filter((pair) => !NOT_AT_SEA.has(pair.join(' to '))).flatMap(([from, to]) => {
+      const line = curve(from, to);
+      const [start, end] = [line[0]!, line.at(-1)!];
+      let [dry, over, afloat] = [0, 0, false];
+      const across: number[] = [];
+      line.slice(1).forEach((b, i) => {
+        if (Math.min(apart(b, start), apart(b, end)) > 0.5) { afloat = true; return; }
+        const parts = fine([line[i]!, b]);
+        for (const p of parts) {
+          const step = apart(line[i]!, b) / parts.length * 100;
+          if (landAt(p)) { dry += step; if (afloat) over += step; } else { if (over) across.push(over); over = 0; afloat = true; }
+        }
+      });
+      // A harbour may lie a little inside the drawn coast. Land with water on both sides of it is an island crossed.
+      return dry > 4 || across.some((km) => km > 1) ? [`${from} to ${to}: ${dry.toFixed(1)} km on land, ${across.map((km) => km.toFixed(1)).join(' and ') || 0} of it from water to water`] : [];
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  test('captives are not drawn along the goods of the same waters', () => {
+    // The strokes that stand for people reach about this far back from the end of their way, in km. Goods may cross them, and hide a stroke
+    // or two. Goods that run along them, less than 15 km off, would hide them all: the shared water before a port is as much as may be.
+    const goodsOfJamaica = goods.filter((pair) => pair.includes('jamaica') && !pair.includes('saint_domingue'));
+    const STROKES: { people: [string, string]; back: number; most: number; goods: [string, string][] }[] = [
+      { people: ['jamaica', 'saint_domingue'], back: 500, most: 120, goods: goodsOfJamaica },
+      { people: ['africa', 'guadeloupe'], back: 150, most: 25, goods: [['guadeloupe', 'france'], ['guadeloupe', 'england']] },
+      { people: ['africa', 'dominica'], back: 200, most: 25, goods: [['martinique', 'france'], ['guadeloupe', 'france']] },
+    ];
+    const wrong = STROKES.flatMap(({ people, back, most, goods }) => {
+      const line = curve(...people);
+      const end = line.at(-1)!;
+      expect(goods.length).toBeGreaterThan(1);
+      return goods.flatMap((pair) => {
+        const other = curve(...pair);
+        const along = line.slice(1).reduce((sum, b, i) => {
+          const a = line[i]!;
+          const { far, way } = beside(b, other);
+          const step = apart(a, b);
+          const turn = Math.abs((b[0] - a[0]) * way[1] - (b[1] - a[1]) * way[0]) / step;
+          return apart(b, end) * 100 < back && far < 0.15 && turn < 0.5 ? sum + step * 100 : sum;
+        }, 0);
+        return along > most ? [`${people.join(' to ')}, ${Math.round(along)} km along ${pair.join(' to ')}`] : [];
+      });
+    });
+    expect(wrong).toEqual([]);
+  });
+
   test('the same pair always gives the same way, and nobody can spoil it for the next', () => {
     const copy = structuredClone(places);
     for (const [from, to] of [...atSea.slice(0, 20), ...people.slice(0, 20)]) {
@@ -177,6 +233,8 @@ describe('ways between places', () => {
 
   test('ways with a common end share a lane without lying on one another', () => {
     const byHand = new Set(['grenada', 'st_vincent', 'antigua', 'st_kitts', 'barbados', 'dominica', 'st_croix', 'danish_west_indies']);
+    // One record under two names, of which the map draws one: these may lie on one another.
+    const oneRecord = new Set(['central_mexico to puerto_rico_trinidad and central_mexico to puerto_rico', 'bermuda_bahamas to santo_domingo and bahamas to santo_domingo']);
     const wrong: string[] = [];
     atSea.forEach(([from, to], i) => atSea.slice(i + 1).forEach(([from2, to2]) => {
       if (from !== from2 && to !== to2) return;
@@ -188,7 +246,7 @@ describe('ways between places', () => {
       const same = open.filter((p) => beside(p, b).far < 0.03).length;
       if (same > open.length / 2) wrong.push(`${from} to ${to} and ${from2} to ${to2}`);
     }));
-    expect(wrong).toEqual([]);
+    expect(wrong.filter((names) => !oneRecord.has(names))).toEqual([]);
   });
 
   test('ways from the parts of Africa lie in their order from north to south, and none crosses another', () => {

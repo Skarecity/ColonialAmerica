@@ -3,7 +3,7 @@ import { useCallback, useId, useMemo, useState } from 'react';
 import { atlas, FIRST, LAST } from '../../ui/state.ts';
 import { Cited } from '../cite.tsx';
 import type { SectionProps } from '../types.ts';
-import { activeIn, type Bond, draw, frame, gather, nearestYears, others, SIDES, upper, yearsOf } from './relations.ts';
+import { activeIn, type Bond, byRecord, draw, frame, gather, nearestYears, others, type Rec, SIDES, upper, yearsOf } from './relations.ts';
 import './Relations.css';
 
 /** The room in Table's panel, until the page has measured its own. */
@@ -13,37 +13,54 @@ const pair = (b: Bond) => `${b.a.label} and ${b.b.label}`;
 
 export function Relations({ file, story, year, nameOf }: SectionProps) {
   const relations = useMemo(() => gather(file, story, nameOf), [file, story, nameOf]);
-  const { bonds, undrawn, crowded } = relations;
-  if (bonds.length === 0 && undrawn.length === 0) return null;
+  const { bonds, aside, undated } = relations;
+  if (bonds.length + aside.length + undated.length === 0) return null;
   const now = activeIn(bonds, year);
-  const rest = others(bonds, year);
+  // A story has chosen what to show, so what it leaves out stays folded away. Without one, the year's own records are told in full.
+  const beside = story ? [] : activeIn(aside, year);
+  const more = aside.filter((record) => !beside.includes(record));
+  const among = aside.length === 0 ? '' : story ? ' between these parties' : ' between two parties';
+  const rest = others(bonds, year, among);
+  const nothing = !story && beside.length === 0;
   return (
     <section className="pg-rel">
       <h3>{`Who dealt with whom in ${year}`}</h3>
-      {now.length > 0 ? <Diagram relations={relations} now={now} year={year} /> : <NoTie bonds={bonds} year={year} />}
-      {rest && <p className="pg-rel-note">{rest}</p>}
-      {crowded > 0 && (
-        <p className="pg-rel-note">
-          {crowded === 1 ? 'One more record names' : `${crowded} more records name`} three or more parties at once and {crowded === 1 ? 'is' : 'are'} not shown here.
-        </p>
-      )}
-      {undrawn.length > 0 && (
+      {now.length > 0 ? <Diagram relations={relations} now={now} year={year} />
+        : <NoTie what={nothing ? 'a tie' : `a tie${among}`} near={nothing ? [...bonds, ...aside] : bonds} year={year} />}
+      {beside.length > 0 && (
         <>
-          <h4>Ties whose years are not on this page</h4>
-          <ul className="pg-rel-list">
-            {undrawn.map((cite) => <li key={cite.item}><p><Cited items={[cite.item]} about="a tie between parties">{cite.text}</Cited></p></li>)}
-          </ul>
+          <h4>{`Records of ${year} that name several parties`}</h4>
+          <Records list={beside} />
         </>
+      )}
+      {rest && <p className="pg-rel-note">{rest}</p>}
+      {more.length > 0 && (
+        <details>
+          <summary>{story ? 'Other ties, not in the diagram' : `${beside.length > 0 ? 'More records' : 'Records'} that name several parties`} ({more.length})</summary>
+          <Records list={more} />
+        </details>
+      )}
+      {undated.length > 0 && (
+        <details>
+          <summary>More ties, told in words ({undated.length})</summary>
+          <p className="pg-rel-note">These are not in the diagram, because our data for this page does not hold their years.</p>
+          <ul className="pg-rel-list">
+            {undated.map((cite) => <li key={cite.item}><p><Cited items={[cite.item]} about="a tie between parties">{cite.text}</Cited></p></li>)}
+          </ul>
+        </details>
       )}
     </section>
   );
 }
 
-function NoTie({ bonds, year }: { bonds: Bond[]; year: number }) {
-  const near = nearestYears(bonds, year, FIRST, LAST);
+const Records = ({ list }: { list: Rec[] }) => <ul className="pg-rel-list">{list.map((record) => <li key={record.tie} data-aside={record.tie}><Told record={record} /></li>)}</ul>;
+
+/** `near` holds the records whose years are offered instead. */
+function NoTie({ what, near: records, year }: { what: string; near: Rec[]; year: number }) {
+  const near = nearestYears(records, year, FIRST, LAST);
   return (
     <>
-      <p>No record found of a tie between two parties in {year}.{near.length > 0 && ` The nearest ${near.length > 1 ? 'are' : 'is'} from:`}</p>
+      <p>No record found of {what} in {year}.{near.length > 0 && ` The nearest ${near.length > 1 ? 'are' : 'is'} from:`}</p>
       {near.length > 0 && (
         <p className="pg-rel-near">
           {near.map((y) => <button key={y} type="button" aria-label={`Go to ${y}`} onClick={() => atlas.setYear(y)}>{y}</button>)}
@@ -62,9 +79,10 @@ function Diagram({ relations, now, year }: { relations: ReturnType<typeof gather
     watch.observe(host);
     return () => watch.disconnect();
   }, []);
+  // A record is chosen as a whole, with every pair it joins. Until the reader chooses, the one that belongs most to this year: the shortest.
   const [picked, pick] = useState<string | null>(null);
-  // Until the reader chooses, the tie that belongs most to this year: the shortest.
-  const chosen = now.find((b) => b.id === picked) ?? now.reduce((best, b) => (span(b) < span(best) ? b : best));
+  const records = byRecord(now);
+  const chosen = records.find(([b]) => b!.tie === picked) ?? records.reduce((best, r) => (span(r[0]!) < span(best[0]!) ? r : best));
 
   const fixed = useMemo(() => frame(relations, width), [relations, width]);
   const { height, drawn } = draw(fixed, now);
@@ -77,8 +95,8 @@ function Diagram({ relations, now, year }: { relations: ReturnType<typeof gather
     <>
       <div className="pg-rel-diagram" ref={measure} style={{ height }} role="group" aria-label={`Diagram of the ties of ${year}. The same ties follow as a list.`}>
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
-          {[...drawn].sort((x, y) => Number(x.bond === chosen) - Number(y.bond === chosen)).map(({ bond, run: line, ends }) => (
-            <g key={bond.id} className={`pg-rel-tie ${kindClass(bond.nature)}`} data-chosen={bond === chosen}>
+          {[...drawn].sort((x, y) => Number(chosen.includes(x.bond)) - Number(chosen.includes(y.bond))).map(({ bond, run: line, ends }) => (
+            <g key={bond.id} className={`pg-rel-tie ${kindClass(bond.nature)}`} data-chosen={chosen.includes(bond)}>
               {ends.map((d, i) => <path key={i} className="pg-rel-end" d={d} />)}
               <path className="pg-rel-run" d={line} />
               <path className="pg-rel-over" d={line} />
@@ -90,30 +108,31 @@ function Diagram({ relations, now, year }: { relations: ReturnType<typeof gather
         ))}
         {shown.map(({ party, column, top, height: tall }) => (
           <p key={party.id} className="pg-rel-party" data-side={party.side ?? undefined} data-column={column} data-on={involved.has(party.id)}
-            data-chosen={party === chosen.a || party === chosen.b} style={{ top, height: tall, width: names }}><span>{party.label}</span></p>
+            data-chosen={chosen.some((b) => party === b.a || party === b.b)} style={{ top, height: tall, width: names }}><span>{party.label}</span></p>
         ))}
         {drawn.map(({ bond, y }) => (
-          <button key={bond.id} type="button" className="pg-rel-word" data-tie={bond.id} aria-pressed={bond === chosen} aria-controls={said}
+          <button key={bond.id} type="button" className="pg-rel-word" data-tie={bond.tie} aria-pressed={chosen.includes(bond)} aria-controls={said}
             aria-label={`${upper(bond.nature)}, ${yearsOf(bond)}: ${pair(bond)}`} style={{ left: run[0], width: run[1] - run[0], top: y - 28 }}
-            onClick={() => pick(bond.id)}><span>{bond.nature}</span></button>
+            onClick={() => pick(bond.tie)}><span>{bond.nature}</span></button>
         ))}
       </div>
-      <div className="pg-rel-said" id={said} aria-live="polite"><Told bond={chosen} /></div>
-      <details className="pg-rel-twin">
-        <summary>{now.length === 1 ? 'This tie as a list' : `These ${now.length} ties as a list`}</summary>
-        <ul className="pg-rel-list">{now.map((b) => <li key={b.id} data-tie={b.id}><Told bond={b} /></li>)}</ul>
+      <div className="pg-rel-said" id={said} aria-live="polite"><Told record={chosen[0]!} pairs={chosen} /></div>
+      <details>
+        <summary>{records.length === 1 ? 'This tie as a list' : `These ${records.length} ties as a list`}</summary>
+        <ul className="pg-rel-list">{records.map((pairs) => <li key={pairs[0]!.tie} data-tie={pairs[0]!.tie}><Told record={pairs[0]!} pairs={pairs} /></li>)}</ul>
       </details>
     </>
   );
 }
-const span = (b: Bond) => (b.to ?? b.from) - b.from;
+const span = (b: Rec) => (b.to ?? b.from) - b.from;
 
-function Told({ bond }: { bond: Bond }) {
-  const { nature, warn, cite } = bond;
+function Told({ record, pairs = [] }: { record: Rec; pairs?: Bond[] }) {
+  const { nature, warn, cite } = record;
+  const who = (pairs.length > 0 ? pairs.map(pair) : record.who).join('; ');
   return (
     <>
-      <p className="pg-rel-what"><b>{upper(nature)}</b>, {yearsOf(bond)}<br />{pair(bond)}</p>
-      <p><Cited items={[cite.item]} about={`${nature}, ${yearsOf(bond)}, ${pair(bond)}`}>{cite.text}</Cited></p>
+      <p className="pg-rel-what"><b>{upper(nature)}</b>, {yearsOf(record)}<br />{who}</p>
+      <p><Cited items={[cite.item]} about={`${nature}, ${yearsOf(record)}, ${who}`}>{cite.text}</Cited></p>
       {warn && <p className="pg-rel-note">{warn}</p>}
     </>
   );

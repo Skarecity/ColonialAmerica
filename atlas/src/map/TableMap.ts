@@ -380,7 +380,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
       map.paintAreas(colours(grounds));
     }
     grouped = null;
-    map.setUniforms({ uLand: layers.has('land') ? 1 : 0 });
+    if (was?.layers.has('land') !== layers.has('land')) map.setUniforms({ uLand: layers.has('land') ? 1 : 0 });
     if (was?.scene !== scene || was.narrow !== narrow()) draw();
     if (trade) advance();
     was = { scene, layers, narrow: narrow() };

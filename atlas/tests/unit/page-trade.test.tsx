@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import type { HoldingsFile, PageFlow, PlaceFile, PlaceRow } from '../../src/model/data.ts';
 import { HELD, holders, MotherCountry } from '../../src/pages/sections/MotherCountry.tsx';
 import { Trade } from '../../src/pages/sections/Trade.tsx';
-import { isGoods, measures, ribbons } from '../../src/pages/sections/trade-ribbons.ts';
+import { isGoods, measures, ribbons, shipped } from '../../src/pages/sections/trade-ribbons.ts';
 import { Work } from '../../src/pages/sections/Work.tsx';
 import type { SectionProps } from '../../src/pages/types.ts';
 
@@ -82,13 +82,65 @@ describe('trade', () => {
     ] };
     const rows = new Map(ribbons(file, 1728).map((row) => [row.flow.id, row]));
     expect(rows.get('b')!.height).toBeCloseTo(rows.get('a')!.height! / 2);
-    expect([rows.get('c')!.look, rows.get('d')!.look, rows.get('e')!.look, rows.get('f')!.look]).toEqual(['plain', 'unknown', 'plain', 'alone']);
+    expect([rows.get('c')!.look, rows.get('d')!.look, rows.get('e')!.look, rows.get('f')!.look]).toEqual(['plain', 'unknown', 'plain', 'plain']);
+    for (const id of ['c', 'd', 'e', 'f']) expect(rows.get(id)!.height).toBeUndefined();
     expect(html(Trade, file, 1728)).toContain('amount not known');
+  });
+
+  it('draws no quantity for goods that have one weight only', () => {
+    const rows = ribbons(load('saint_domingue'), 1788);
+    expect(rows.filter(({ way }) => way === 'out').map(({ flow }) => flow.good)).toEqual(expect.arrayContaining(['indigo', 'cotton', 'coffee', 'sugar']));
+    for (const row of rows) if (rows.filter(({ flow }) => flow.good === row.flow.good && flow.tonnes).length < 2) expect([row.look, row.height]).toEqual(['plain', undefined]);
+    expect(words(html(Trade, load('saint_domingue'), 1788))).toMatch(/thin arrow gives the direction, not the amount/);
+  });
+
+  it('says that no record is found only where the section prints none', () => {
+    const text = (id: string, year: number) => words(html(Trade, load(id), year));
+    expect(text('barbados', 1700)).toContain('What was sent out near 1700 is in the figures below.');
+    expect(text('barbados', 1700)).toMatch(/14,022 hogsheads/);
+    expect(text('st_kitts', 1730)).toContain('What was sent out near 1730 is in the figures below.');
+    // The hogsheads of 1700 have a unit of their own, so they are in the table, which then stands open, and no chart denies them.
+    expect(html(Trade, load('barbados'), 1700)).toMatch(/<details class="pg-twin" open=""><summary>Other figures for goods/);
+    expect(text('barbados', 1700)).toMatch(/Sugar sent out, in hogsheads\s+No record found in this unit within 12 years of 1700/);
+    // With nothing within reach, the nearest of all records is named, whether a shipment or a yearly figure.
+    expect(text('barbados', 1600)).toMatch(/No record of a shipment found within 12 years of 1600\. The nearest is for 1676:\s+sugar sent out/);
+    for (const id of ['barbados', 'nevis', 'st_kitts', 'montserrat', 'england', 'france', 'suriname', 'jamaica', 'st_croix', 'leeward_islands']) {
+      const file = load(id);
+      const figures = shipped(measures(file));
+      for (let year = 1640; year <= 1804; year += 6) {
+        const drawn = html(Trade, file, year);
+        for (const { name, charts, others } of measures(file)) {
+          const every = [...charts.flatMap(({ facts }) => facts), ...others.map(({ fact }) => fact)];
+          if (!every.some((fact) => (fact.years?.[0] ?? fact.year) - 12 <= year && year <= (fact.years?.[1] ?? fact.year) + 12)) continue;
+          expect(drawn, `${id} ${year}`).not.toMatch(new RegExp(`<h4>${name}[^<]*</h4><p>No record found within`));
+        }
+        const near = figures.filter(({ fact }) => (fact.years?.[0] ?? fact.year) - 12 <= year && year <= (fact.years?.[1] ?? fact.year) + 12);
+        if (near.length === 0) continue;
+        const said = words(drawn);
+        expect(said, `${id} ${year}`).not.toContain('No record of a shipment');
+        for (const [way, moved] of [['out', 'sent out'], ['in', 'brought in']] as const)
+          if (near.some((one) => one.way === way)) expect(said, `${id} ${year}`).not.toMatch(new RegExp(`No record found[^.]*${moved}`));
+      }
+    }
+  });
+
+  it('writes out the hundredweight in the title of a chart and at the first amount, and names our own reckoning in small letters', () => {
+    const text = words(html(Trade, load('barbados'), 1728));
+    expect(text).toContain('Sugar sent out, in hundredweight (cwt)');
+    expect(text.indexOf('hundredweight (cwt)')).toBeLessThan(text.search(/\bcwt\b(?!\))/));
+    expect(text).toContain('modelled by this atlas');
+    expect(text).not.toContain('This atlas');
+    for (const id of [...FIVE, ...MORE]) for (const year of YEARS) {
+      const printed = words(html(Trade, load(id), year).replace(/<small>.*?<\/small>/gs, ''));
+      if (/[\d,]+ (\w+ of [\d to]+ )?cwt\b/.test(printed)) expect(printed, `${id} ${year}`).toContain('hundredweight (cwt)');
+    }
   });
 
   it('prints the own year of a record from another year, and says so where there is none', () => {
     const nevis = load('nevis');
-    expect(words(html(Trade, nevis, 1775))).toMatch(/2,329 hogsheads.*counted , 1770, the nearest record to 1775/s);
+    expect(words(html(Trade, nevis, 1765))).toMatch(/2,329 hogsheads.*counted , 1770, the nearest record to 1765/s);
+    // In 1775 the sugar of 1773 is nearer, so the shipment of 1770 is not called the nearest.
+    expect(words(html(Trade, nevis, 1775))).toMatch(/2,329 hogsheads.*counted , 1770, with a nearer figure below, of 1773.*30,369 cwt , 1773/s);
     expect(words(html(Trade, nevis, 1650))).toMatch(/No record of a shipment found within 12 years of 1650/);
     expect(html(Trade, load('kalinago'), 1650)).toBe('');
   });
@@ -131,6 +183,17 @@ describe('trade', () => {
     expect(rows.length).toBeGreaterThan(0);
     for (const { flow, way } of rows) expect(way === 'on').toBe(flow.leg !== 'first');
     expect(words(html(Trade, load('st_eustatius'), 1779))).toMatch(/Sold on again.*never added to the first/s);
+  });
+});
+
+describe('records of other years', () => {
+  it('are fainter in work and in the mother country, and those of the chosen year are not', () => {
+    for (const [Section, id, year] of [[Work, 'saint_domingue', 1500], [Work, 'barbados', 1700], [MotherCountry, 'barbados', 1690], [MotherCountry, 'cuba', 1762]] as const) {
+      const [now = '', then = ''] = html(Section, load(id), year).split('class="pg-work-people"')[0]!.split(/<details[^>]*>/);
+      expect(now).not.toMatch(/<li data-away/);
+      expect(then).toMatch(/<li data-away="true"/);
+      expect(then).not.toMatch(/<li>/);
+    }
   });
 });
 

@@ -1,5 +1,5 @@
 // The shell of a place page, printed from the real files as the browser would first draw it.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -7,6 +7,7 @@ import type { AtlasData } from '../../src/data/load.ts';
 import type { PlaceFile } from '../../src/model/data.ts';
 import { loadStory, mainGoods, PlacePage, PlaceView } from '../../src/pages/PlacePage.tsx';
 import { amount, itemsOf, SourceDrawer } from '../../src/pages/SourceDrawer.tsx';
+import { isWhole, labelOf, peopleOf, toldFor } from '../../src/pages/sections/people-chart.ts';
 import { Sources } from '../../src/pages/sections/Sources.tsx';
 import type { StoryFile } from '../../src/pages/types.ts';
 
@@ -29,10 +30,12 @@ const PLACES = ['barbados', 'saint_domingue', 'kalinago', 'nevis', 'cuba'];
 const files = PLACES.map(load);
 const storyOf = (id: string) => (existsSync(new URL(`../../public/data/story/${id}.json`, import.meta.url)) ? (json(`story/${id}.json`) as StoryFile) : null);
 const nothing = () => {};
+const built = data.places.filter((place) => place.built).map(({ id }) => id);
 
 const decode = (html: string) => html.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&amp;', '&');
 const words = (html: string) => decode(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 const page = (file: PlaceFile, year: number, story: StoryFile | null = null) => renderToStaticMarkup(createElement(PlaceView, { file, story, data, year, openPlace: nothing }));
+const card = (file: PlaceFile, year: number) => words(page(file, year).match(/<section class="pg-card".*?<\/section>/)![0]);
 const drawer = (file: PlaceFile, items: string[], story: StoryFile | null = null) => renderToStaticMarkup(createElement(SourceDrawer, { items, file, story, onClose: nothing }));
 const printedIds = (text: string) => text.match(/\b[a-z]+_[a-z_]+\b|\b[a-z_]+\/(obs|flw|rel|evt|life|eco|moc|quo)\/\d+/g) ?? [];
 
@@ -61,12 +64,46 @@ describe('the page of a place', () => {
     expect(text).toContain('Main goods in 1788: raw sugar');
   });
 
+  it('says on the card which part of the people a figure counts', () => {
+    expect(card(load('dominica'), 1750)).toContain('Everyone only French settlers and the people they enslaved 3,032 source estimated , 1745');
+    const kitts = card(load('st_kitts'), 1680);
+    expect(kitts).toContain('Enslaved people only the English part 1,436');
+    expect(kitts).toContain('White people only the English part 1,897');
+  });
+
+  it('leaves no group off the card that the People section tells of', () => {
+    expect(card(load('nevis'), 1750)).toMatch(/Enslaved people 8,380 source \w+ , 1756/);
+    expect(card(load('st_kitts'), 1750)).toMatch(/Enslaved people 21,891 source \w+ , 1756/);
+    for (const id of built) {
+      const file = load(id);
+      for (const year of [1650, 1700, 1750, 1788]) {
+        const text = card(file, year);
+        expect(text, `${id} ${year}`).not.toMatch(/\b(NaN|undefined|null)\b/);
+        for (const fact of toldFor(peopleOf(file).rows, year).flatMap(({ facts }) => facts)) {
+          if (isWhole(fact)) expect(text, `${id} ${year}`).toContain(labelOf(fact.group));
+          expect(text, `${id} ${year}`).toContain(`${amount(fact)!.replace(/ people$/, '')} source ${fact.kind}`);
+          if (fact.scope !== 'whole') expect(text.toLowerCase(), `${id} ${year}`).toContain(fact.scope.replace(/^only /, '').toLowerCase());
+        }
+      }
+    }
+  });
+
+  it('never lets a comma or a full stop after a link begin a line', () => {
+    for (const id of built) {
+      for (const year of [1650, 1788]) {
+        const loose = page(load(id), year).replace(/<span class="pg-keep">.*?<\/span>/g, '');
+        expect(loose, id).not.toMatch(/<\/button>(<\/span>)*[,.;]/);
+      }
+    }
+    expect(words(page(load('kalinago'), 1650))).toMatch(/1650: held land, all or in part, on .*Dominica , .* and [^,.]+ \. \d+ sources/);
+  });
+
   it('says so when a place is only partly built', () => {
     expect(words(page(load('british_west_indies'), 1788))).toContain('has not been researched yet');
   });
 
   it('never lists people among the goods', () => {
-    for (const id of data.places.filter((p) => p.built).map((p) => p.id)) {
+    for (const id of built) {
       for (let year = 1500; year <= 1804; year += 20) {
         expect(mainGoods(load(id), year).map((row) => row.commodity).filter((name) => /captive|slave trade|enslaved Africans/i.test(name))).toEqual([]);
       }
@@ -108,6 +145,10 @@ describe('the story file', () => {
     expect(await loadStory('nevis', answer(404, '', 'text/plain'))).toBeNull();
     expect(await loadStory('nevis', answer(200, '<!doctype html>', 'text/html'))).toBeNull();
   });
+  it('is only there for a place that is to have a full page, for the page asks for no other', () => {
+    const cards = readdirSync(new URL('../../public/data/story', import.meta.url)).filter((name) => data.places.find(({ id }) => `${id}.json` === name)?.page !== 'full');
+    expect(cards).toEqual([]);
+  });
   it('is an error where the server fails', async () => {
     await expect(loadStory('nevis', answer(500, '', 'text/plain'))).rejects.toThrow('500');
   });
@@ -144,6 +185,23 @@ describe('the source drawer', () => {
     const text = words(drawer(load('saint_domingue'), ['saint_domingue/quo/007']));
     expect(text).toContain('Ce qui fait la grande force des Espagnols');
     expect(text).toContain('In English: What makes the Spaniards so strong');
+  });
+
+  it('names the speaker and the year of a quotation that a story borrows, and gives it in English', () => {
+    let borrowed = 0;
+    for (const file of files) {
+      const story = storyOf(file.place.id);
+      for (const quote of story?.quotes ?? []) {
+        const text = words(drawer(file, [quote.cite.item], story));
+        const plain = (part: string) => part.replace(/\s+/g, ' ').trim();
+        expect(text, quote.id).toContain(plain(`${quote.author}, ${quote.work}, ${quote.year}`));
+        if (quote.translation) expect(text, quote.id).toContain(plain(`In English: ${quote.translation}`));
+        if (!file.quotes.some(({ id }) => id === quote.id)) borrowed += 1;
+      }
+      const all = itemsOf(file, story);
+      for (const { cite, warn } of story?.records ?? []) if (warn) expect(all.get(cite.item)?.warn, cite.item).toBe(warn);
+    }
+    expect(borrowed).toBeGreaterThan(0);
   });
 
   it('finds what only the story cites', () => {

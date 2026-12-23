@@ -1,5 +1,5 @@
 /* The people chart of a place page, in Table's hand: flat, thin rules, the colours of the map. */
-.pg-people { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; }
+.pg-people { container: pg-people / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; }
 .pg-people > * { min-width: 0; }
 .pg-people :is(.pg-people-chart, .pg-people-twin, .pg-people-table, .pg-people-key) { width: 100%; }
 .pg-people h4 { margin-top: 10px; }
@@ -41,11 +41,19 @@
 
 .pg-people-twin { display: grid; gap: 12px; }
 .pg-people-twin[hidden] { display: none; }
+/* A line breaks between words, never within a year or a name. */
+.pg-people-table { overflow-wrap: normal; }
 .pg-people .pg-people-table td, .pg-people .pg-people-table th { padding-left: 0; }
 .pg-people .pg-people-table th { width: 1%; padding-right: 14px; white-space: nowrap; text-align: left; }
 .pg-people .pg-people-table td:nth-child(2) { text-align: left; }
 .pg-people .pg-people-table thead th:nth-child(2) { width: auto; }
 .pg-people .pg-people-table :is(td, thead th):last-child { padding-left: 14px; padding-right: 0; text-align: right; }
 .pg-people .pg-people-table small { white-space: normal; }
+/* A number stays whole; the words after it may go below. */
+.pg-people-table td b span { white-space: normal; }
 .pg-people-table .pg-people-swatch { vertical-align: -3px; margin-right: 6px; }
-@container (max-width: 420px) { .pg-people .pg-people-table tbody th { white-space: normal; } }
+/* In the panel and on a phone the words need the room: "1784 to" stands above "1787". */
+@container pg-people (max-width: 420px) {
+  .pg-people .pg-people-table tbody th { white-space: normal; min-width: 7.5ch; padding-right: 8px; }
+  .pg-people .pg-people-table td:last-child { padding-left: 10px; }
+}

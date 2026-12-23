@@ -23,7 +23,7 @@ export function Work({ file, year }: SectionProps) {
       <h3>Work</h3>
       {goods.length > 0 && now.length === 0 && <p>No record found here of the work done in {year}.</p>}
       {now.length > 0 && <Rows rows={now} />}
-      {then.length > 0 && <details open={now.length === 0}><summary>At other times ({then.length})</summary><Rows rows={then} /></details>}
+      {then.length > 0 && <details open={now.length === 0}><summary>At other times ({then.length})</summary><Rows rows={then} faint /></details>}
       {people.length > 0 && <div className="pg-work-people">
         <h4>People bought, sold and priced as property</h4>
         {people.map(({ id, yearFrom, yearTo, warn, cite }) => <p key={id} data-away={!holds({ yearFrom, yearTo } as Economy) || undefined}><strong>{span([yearFrom, yearTo])}.</strong> <Cited items={[id]} about={`people sold, ${yearFrom}`}>{cite.text}</Cited>{warn && <small>{warn}</small>}</p>)}
@@ -32,8 +32,9 @@ export function Work({ file, year }: SectionProps) {
   );
 }
 
-function Rows({ rows }: { rows: Economy[] }) {
-  return <ul className="pg-work-rows">{rows.map(({ id, commodity, labour, destination, yearFrom, yearTo, warn, cite }) => <li key={id}>
+/** `faint`: records of other years than the chosen one. */
+function Rows({ rows, faint }: { rows: Economy[]; faint?: boolean }) {
+  return <ul className="pg-work-rows">{rows.map(({ id, commodity, labour, destination, yearFrom, yearTo, warn, cite }) => <li key={id} data-away={faint || undefined}>
     <h4>{upper(commodity)} <small>{span([yearFrom, yearTo])}</small></h4>
     <dl>
       {said(labour) && <div><dt>Who did the work</dt><dd>{said(labour)}</dd></div>}

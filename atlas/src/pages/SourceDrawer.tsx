@@ -51,7 +51,9 @@ export function itemsOf(file: PlaceFile, story: StoryFile | null): Map<string, F
   figures(file.flows, (flow) => span([flow.yearFrom, flow.yearTo]) + (flow.per === 'period' && flow.yearFrom < flow.yearTo ? ', all the years together' : flow.per === 'year' && flow.yearFrom < flow.yearTo ? ', in an average year' : ''));
   for (const { id, cite, warn } of [...file.ties, ...file.life, ...file.economy, ...file.motherCountry]) add(id, { cite, warn });
   for (const { id, cite, warn, title, year } of file.events as AtlasEvent[]) add(id, { cite, warn, title: `${title}, ${year}` });
-  for (const { id, cite, translation, author, work, year } of file.quotes) add(id, { cite, translation, title: `${author}, ${work}, ${year}` });
+  // The quotations and relations of a story may stand in another dossier's file: the story has them in full, its `cites` only the passage.
+  for (const { id, cite, warn } of story?.records ?? []) add(id, { cite, warn });
+  for (const { id, cite, translation, author, work, year } of [...file.quotes, ...(story?.quotes ?? [])]) add(id, { cite, translation, title: `${author}, ${work}, ${year}` });
   for (const cites of [file.land?.cites, story?.cites]) for (const [id, cite] of Object.entries(cites ?? {})) add(id, { cite });
   return found;
 }
@@ -70,7 +72,7 @@ const WHAT: Record<Kind, string> = {
 
 /** Solid, hatched or dashed, and always the word as well. */
 export function KindMark({ kind, model }: { kind: Kind; model?: string }) {
-  return <span className="pg-kind"><i data-kind={kind} aria-hidden="true" />{KINDS[kind].toLowerCase()}{kind === 'modelled' && model ? ` by ${model}` : ''}</span>;
+  return <span className="pg-kind"><i data-kind={kind} aria-hidden="true" />{KINDS[kind].toLowerCase()}{kind === 'modelled' && model ? ` by ${model === 'This atlas' ? 'this atlas' : model}` : ''}</span>;
 }
 
 export function Citation({ source }: { source: Source }) {

@@ -4,14 +4,14 @@ import licences from '../../../curation/licences.json';
 import { type AtlasData, loadAtlas, loadPlace } from '../data/load.ts';
 import * as land from '../map/layers/land.ts';
 import * as people from '../map/layers/people.ts';
-import type { Economy, PlaceFile, PlaceRow } from '../model/data.ts';
-import type { Basis } from '../model/types.ts';
+import type { Economy, PageFact, PlaceFile, PlaceRow } from '../model/data.ts';
 import { atlas } from '../ui/state.ts';
 import { Cited, SourceContext } from './cite.tsx';
 import { Day } from './sections/Day.tsx';
 import { Disputes } from './sections/Disputes.tsx';
 import { MotherCountry } from './sections/MotherCountry.tsx';
 import { People } from './sections/People.tsx';
+import { groupsOf, peopleOf, toldFor, who } from './sections/people-chart.ts';
 import { Relations } from './sections/Relations.tsx';
 import { Sources } from './sections/Sources.tsx';
 import { Timeline } from './sections/Timeline.tsx';
@@ -19,7 +19,7 @@ import { Trade } from './sections/Trade.tsx';
 import { Unknown } from './sections/Unknown.tsx';
 import { Voices } from './sections/Voices.tsx';
 import { Work } from './sections/Work.tsx';
-import { amount, itemsOf, KindMark, SourceDrawer } from './SourceDrawer.tsx';
+import { amount, itemsOf, KindMark, SourceDrawer, span } from './SourceDrawer.tsx';
 import type { SectionProps, StoryFile } from './types.ts';
 import './PlacePage.css';
 
@@ -43,8 +43,10 @@ type Shared = Omit<SectionProps, 'file' | 'story'>;
 /** What stands before the name of a group inside a sentence: "the" for `French Caribbean`, nothing for `Bermuda and the Bahamas`. */
 const article = (name: string) => (/^(?!The |.* and ).*(islands|indies|caribbean)$/i.test(name) ? 'the ' : '');
 
-function PlaceLink({ row, open }: { row: PlaceRow; open: (id: string) => void }) {
-  return <button type="button" className="tbl-link" onClick={() => open(row.id)}>{row.name}</button>;
+/** `mark`: the comma or full stop after the name, which would otherwise be free to begin the next line. */
+function PlaceLink({ row, open, mark }: { row: PlaceRow; open: (id: string) => void; mark?: string }) {
+  const link = <button type="button" className="tbl-link" onClick={() => open(row.id)}>{row.name}</button>;
+  return mark ? <span className="pg-keep">{link}{mark}</span> : link;
 }
 
 /** Who held the place in the year, in the words of the map, with the sources that this page has. */
@@ -73,7 +75,7 @@ function Holder({ place, data, year, known, placeOf, openPlace }: Shared & { pla
     const rows = [...new Set(held.map(({ area }) => data.holdings.pages[area] ?? area))].flatMap((id) => placeOf(id) ?? []);
     if (rows.length === 0) return null;
     return <p className="pg-holder"><Cited items={[...new Set(held.flatMap(({ cites }) => cites))].filter(known)} about={`the land they held in ${year}`}>
-      <strong>{year}:</strong> held land, all or in part, on {rows.map((row, i) => <span key={row.id}>{i === 0 ? '' : i === rows.length - 1 ? ' and ' : ', '}<PlaceLink row={row} open={openPlace} /></span>)}.
+      <strong>{year}:</strong> held land, all or in part, on {rows.map((row, i) => <span key={row.id}>{i === 0 ? '' : i === rows.length - 1 ? ' and ' : ' '}<PlaceLink row={row} open={openPlace} mark={i < rows.length - 2 ? ',' : i === rows.length - 1 ? '.' : ''} /></span>)}
     </Cited></p>;
   }
   return null;
@@ -85,17 +87,12 @@ function Family({ place, data, placeOf, openPlace }: Shared & { place: PlaceRow;
   const parts = data.places.filter((row) => row.partOf === place.id && (row.built || row.partial));
   if (!group && parts.length === 0) return null;
   return <div className="pg-family">
-    {group && <p>Part of {article(group.name)}<PlaceLink row={group} open={openPlace} />{place.kind === 'colony' && (group.built || group.partial) ? `. What the sources tell only of ${article(group.name)}${group.name.replace(/^The /, 'the ')} together is on that page.` : '.'}</p>}
+    {group && <p>Part of {article(group.name)}<PlaceLink row={group} open={openPlace} mark="." />{place.kind === 'colony' && (group.built || group.partial) && ` What the sources tell only of ${article(group.name)}${group.name.replace(/^The /, 'the ')} together is on that page.`}</p>}
     {parts.length > 0 && <p className="tbl-links"><span>{place.kind === 'nation' ? 'Their own pages:' : 'Within it:'}</span>{parts.map((row) => <PlaceLink key={row.id} row={row} open={openPlace} />)}</p>}
   </div>;
 }
 
-const GROUPS: Record<string, [words: string, swatch: string]> = {
-  african_enslaved: ['Enslaved people', 'enslaved'], african_free: ['Free people of colour', 'freeOfColour'], african_all: ['Black people, enslaved and free', 'undivided'],
-  mixed: ['People of mixed descent', 'undivided'], european: ['White people', 'white'], indigenous: ['Native people', 'native'], other: ['Others', 'undivided'], total: ['Everyone counted', 'undivided'],
-};
-
-const BASES: Partial<Record<Basis, string>> = { fighting_men: ': fighting men', households: ': households', tributaries: ': on tax lists' };
+const SWATCHES: Record<string, string> = { african_enslaved: 'enslaved', african_free: 'freeOfColour', european: 'white', indigenous: 'native' };
 
 /** Goods and trades of the year by rank. People are never listed with goods: the slave trade is told under People and Work. */
 const ABOUT_PEOPLE = /captive|enslaved (africans|people (as|for))/i;
@@ -104,30 +101,39 @@ export function mainGoods(file: PlaceFile, year: number): Economy[] {
   return goods.sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)).slice(0, 3);
 }
 
+/**
+ * The people of the card: the same records that the People section tells for the year, in the order of the map. Men able to fight,
+ * households and people on tax lists come from the map's own choice, for that section only lists them.
+ */
+export function cardPeople(file: PlaceFile, year: number, onMap: string[]): PageFact[] {
+  const told = toldFor(peopleOf(file).rows, year).flatMap(({ facts }) => facts);
+  return [...groupsOf(told).flatMap((group) => told.filter((fact) => fact.group === group)), ...file.facts.filter(({ id, basis }) => basis !== 'people' && onMap.includes(id))];
+}
+
 /** What a place without a written page shows first: its people, its goods, and how far the work on it has come. */
 function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFile; data: AtlasData }) {
   const { place } = file;
   const mark = useMemo(() => people.view(data, year).find((m) => m.place === place.id), [data, year, place.id]);
-  const parts = [...(mark?.parts ?? []), ...(mark?.total ? [mark.total] : [])];
+  const facts = useMemo(() => cardPeople(file, year, (mark?.parts ?? []).map(({ item }) => item)), [file, year, mark]);
   const goods = mainGoods(file, year);
   const group = mark?.with ? placeOf(mark.with) : undefined;
   const nation = place.kind === 'nation';
   return <section className="pg-card" aria-labelledby="pg-card-title">
     <h3 id="pg-card-title">{place.built ? 'In short' : 'Partly built'}</h3>
     {place.built && <>
-      {parts.length > 0
-        ? <table><tbody>{parts.map((part) => {
-            const [words, swatch] = GROUPS[part.group] ?? ['Others', 'undivided'];
-            const label = words + (BASES[part.basis] ?? '');
-            return <tr key={part.item} data-away={part.when === 'near' || undefined}>
-              <th scope="row"><i className={`tbl-swatch tbl-${swatch}`} data-kind={part.kind} />{label}</th>
-              <td><Cited items={[part.item]} about={`${label}, ${part.year}`}><b>{part.unit === 'people' ? amount(part)!.replace(/ people$/, '') : amount(part)}</b></Cited><small><KindMark kind={part.kind} model={part.model} />, {part.year}</small></td>
+      {facts.length > 0
+        ? <table><tbody>{facts.map((fact) => {
+            const { label, part } = who(fact);
+            const when = span(fact.years ?? [fact.year, fact.year]);
+            return <tr key={fact.id} data-away={fact.year !== year || undefined}>
+              <th scope="row"><i className={`tbl-swatch tbl-${SWATCHES[fact.group] ?? 'undivided'}`} data-kind={fact.kind} />{label}{part && <small>{part}</small>}</th>
+              <td><Cited items={[fact.id]} about={[label, part, when].filter(Boolean).join(', ')}><b>{fact.unit === 'people' ? amount(fact)!.replace(/ people$/, '') : amount(fact)}</b></Cited><small><KindMark kind={fact.kind} model={fact.model} />, {when}</small></td>
             </tr>;
           })}</tbody></table>
-        : group ? <p>People: {mark!.label}. No figure for {place.name} alone was found near {year}. See <PlaceLink row={group} open={openPlace} />.</p>
+        : group ? <p>People: {mark!.label}. No figure for {place.name} alone was found near {year}. See <PlaceLink row={group} open={openPlace} mark="." /></p>
         : <p>People: no record found of how many {nation ? 'they were' : 'lived here'} within twelve years of {year}.</p>}
       {goods.length > 0
-        ? <p>Main goods in {year}: {goods.map((row, i) => <span key={row.id}>{i > 0 && ', '}<Cited items={[row.id]} about={row.commodity}>{row.commodity}</Cited></span>)}.</p>
+        ? <p>Main goods in {year}: {goods.map((row, i) => <span key={row.id}>{i > 0 && ' '}<Cited items={[row.id]} about={row.commodity}>{row.commodity}{i < goods.length - 1 ? ',' : '.'}</Cited></span>)}</p>
         : <p>Main goods: no record found for {year}.</p>}
     </>}
     <p className="pg-status">{!place.built
@@ -238,7 +244,8 @@ async function loadAll(id: string, given: AtlasData | undefined, named: (place: 
   const place = data.places.find((row) => row.id === id);
   named(place);
   if (!place || !(place.built || place.partial)) return { id, at: 'unbuilt', place, data };
-  const [file, story] = await Promise.all([loadPlace(id), loadStory(id)]);
+  // A story is written only for a place that is to have a full page. For the others there is no file to ask for.
+  const [file, story] = await Promise.all([loadPlace(id), place.page === 'full' ? loadStory(id) : null]);
   return { id, at: 'ready', file, story, data };
 }
 
@@ -247,6 +254,22 @@ const NARROW = '(max-width: 1199px)';
 const useNarrow = () => useSyncExternalStore(
   (changed) => { const query = matchMedia(NARROW); query.addEventListener('change', changed); return () => query.removeEventListener('change', changed); },
   () => matchMedia(NARROW).matches, () => false);
+
+/** Where the reader is: the part of the page that stands just under what stays in view, and how far down in it, from 0 to 1. */
+interface Spot { part: Element; down: number }
+const lineOf = (page: HTMLElement) => page.getBoundingClientRect().top + parseFloat(getComputedStyle(page).scrollPaddingTop);
+function spotOf(page: HTMLElement): Spot | null {
+  if (page.scrollTop === 0) return null;
+  const line = lineOf(page);
+  const part = [...page.querySelectorAll('.tbl-lead, .pg-body > :not(.pg-links)')].find((each) => each.getBoundingClientRect().bottom > line);
+  if (!part) return null;
+  const { top, height } = part.getBoundingClientRect();
+  return { part, down: Math.max(0, (line - top) / height) };
+}
+function goBack(page: HTMLElement, { part, down }: Spot) {
+  const { top, height } = part.getBoundingClientRect();
+  page.scrollTop += top + down * height - lineOf(page);
+}
 
 /** `data`: the atlas's loaded files, if the caller has them. Without them the page loads its own copy. */
 export function PlacePage({ id, year, data }: { id: string; year: number; data?: AtlasData }) {
@@ -270,9 +293,27 @@ export function PlacePage({ id, year, data }: { id: string; year: number; data?:
     const opener = document.activeElement as HTMLElement | null;
     return () => { if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true }); };
   }, []);
+  // The head stays in view while the page scrolls under it, so the page must know how high it is.
+  useEffect(() => {
+    const head = page.current!.querySelector<HTMLElement>('.tbl-head')!;
+    const watch = new ResizeObserver(() => page.current?.style.setProperty('--head', `${head.offsetHeight}px`));
+    watch.observe(head);
+    return () => watch.disconnect();
+  }, []);
+  // The reader may widen, narrow or fold the page from anywhere in it, and goes on reading at the same words.
+  const spot = useRef<Spot | null>(null);
+  const setWidth = (next: boolean) => {
+    if (wide || !narrow) spot.current = spotOf(page.current!);
+    setWide(next);
+  };
+  useLayoutEffect(() => {
+    if (narrow && !wide) page.current!.scrollTop = 0;
+    else if (spot.current) { goBack(page.current!, spot.current); spot.current = null; }
+  }, [wide, narrow]);
   // A reader on the keyboard is taken to the name of each new place.
   useEffect(() => {
     page.current!.scrollTop = 0;
+    spot.current = null;
     if (matchMedia(NARROW).matches) setWide(false);
     if (document.activeElement?.matches(':focus-visible')) title.current!.focus({ preventScroll: true });
   }, [id]);
@@ -282,14 +323,14 @@ export function PlacePage({ id, year, data }: { id: string; year: number; data?:
   const keys = (event: KeyboardEvent) => {
     if (event.key !== 'Escape' || event.defaultPrevented) return;
     event.stopPropagation();
-    if (wide) setWide(false); else atlas.close();
+    if (wide) setWidth(false); else atlas.close();
   };
   return (
     <aside ref={page} className="tbl-page pg-page" data-open="true" data-wide={wide} data-full={wide} aria-label={name} onKeyDown={keys}>
       <div className="tbl-head">
         <h2 ref={title} tabIndex={-1}>{name}</h2>
         <div className="pg-buttons">
-          {now.at === 'ready' && <button type="button" className="tbl-close" aria-expanded={wide} onClick={() => setWide(!wide)}>{wide ? (narrow ? 'Show the map' : 'Narrower') : narrow ? 'Read on' : 'Wider'}</button>}
+          {now.at === 'ready' && <button type="button" className="tbl-close" aria-expanded={wide} onClick={() => setWidth(!wide)}>{wide ? (narrow ? 'Show the map' : 'Narrower') : narrow ? 'Read on' : 'Wider'}</button>}
           <button type="button" className="tbl-close" onClick={() => atlas.close()}>Close</button>
         </div>
       </div>

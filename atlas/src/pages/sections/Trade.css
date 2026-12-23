@@ -12,13 +12,14 @@
 .pg-ribbon > span { grid-column: 1 / -1; }
 .pg-ribbon > b { font-weight: 600; grid-column: 1; }
 .pg-ribbon > small { grid-column: 1 / -1; line-height: 1.4; }
-.pg-band { --tip: 9px; grid-column: 1 / -1; display: block; width: 100%; height: 3px; margin: 5px 0 6px; color: var(--own); background: currentColor;
+.pg-band { --tip: 9px; grid-column: 1 / -1; display: block; width: 100%; height: 3px; margin: 5px 0 6px; color: var(--own); background: var(--fill, currentColor);
   clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); }
 .pg-band[data-way="in"] { clip-path: polygon(100% 0, var(--tip) 0, 0 50%, var(--tip) 100%, 100% 100%); }
-.pg-band[data-kind="estimated"] { background: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 4.2px); }
-.pg-band[data-kind="modelled"] { background: repeating-linear-gradient(90deg, currentColor 0 10px, transparent 10px 15px); }
-.pg-band[data-look="alone"] { height: 10px; }
-.pg-band[data-look="plain"] { --tip: 3px; }
+.pg-band[data-kind="estimated"] { --fill: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 4.2px); }
+.pg-band[data-kind="modelled"] { --fill: repeating-linear-gradient(90deg, currentColor 0 10px, transparent 10px 15px); }
+/* No weight to compare: a thin arrow with a head of its own, so that it is never taken for a very light ribbon. */
+.pg-band[data-look="plain"] { height: 9px; background: linear-gradient(currentColor 0 0) var(--head, right) / 10px 100% no-repeat, var(--fill, linear-gradient(currentColor 0 0)); margin: 2px 0 3px; clip-path: polygon(0 3px, calc(100% - 10px) 3px, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, calc(100% - 10px) 6px, 0 6px); }
+.pg-band[data-look="plain"][data-way="in"] { --head: left; clip-path: polygon(100% 3px, 10px 3px, 10px 0, 0 50%, 10px 100%, 10px 6px, 100% 6px); }
 .pg-band[data-look="unknown"] { height: 0; background: none; clip-path: none; border-top: 1px dashed currentColor; }
 .pg-ribbon[data-away] .pg-band { opacity: .55; }
 .pg-ribbon[data-away] > b, .pg-ribbon[data-away] > span, .pg-twin tr[data-away] :is(th, b), .pg-series [data-away] { color: var(--soft); }

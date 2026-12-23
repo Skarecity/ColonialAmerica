@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 import type { PageFact, PlaceFile, PlaceRow } from '../../src/model/data.ts';
-import { layout, peopleOf, toldFor } from '../../src/pages/sections/people-chart.ts';
+import { layout, peopleOf, repick, toldFor } from '../../src/pages/sections/people-chart.ts';
 import { People } from '../../src/pages/sections/People.tsx';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../../public/data/${path}`, import.meta.url), 'utf8'));
@@ -31,26 +31,63 @@ describe.each(FIVE)('the people of %s', (id) => {
 
   test('the chart and its table hold the same records, each with its source', () => {
     const markup = html(file, 1788);
-    const { rows, landed, within, others } = peopleOf(file);
+    const { rows, landed, within, others, moved } = peopleOf(file);
     const drawn = itemsIn(markup, 'g');
     const listed = itemsIn(markup, 'tr');
     const told = [...rows, ...landed].map((item) => item.id).sort();
     if (id === 'kalinago') expect(drawn).toEqual([]);
     else expect(drawn).toEqual(told);
-    expect(listed).toEqual([...told, ...within.map((item) => item.id), ...others.map((item) => item.id)].sort());
+    expect(listed).toEqual([...told, ...within.map((item) => item.id), ...others.map((item) => item.id), ...moved.map((item) => item.id)].sort());
     expect(markup.match(/<tr .*?<\/tr>/gs)!.every((row) => row.includes('class="cite"'))).toBe(true);
   });
 });
 
+const allFiles = () => readdirSync(new URL('../../public/data/place', import.meta.url)).map((name) => [name, load(name.replace('.json', ''))] as const);
+
 test('every other place reads as plain words too', () => {
-  for (const name of readdirSync(new URL('../../public/data/place', import.meta.url))) {
-    const file = load(name.replace('.json', ''));
+  for (const [name, file] of allFiles()) {
     for (const year of [1600, 1788]) {
       const markup = html(file, year);
       expect(textOf(markup), name).not.toMatch(/NaN|undefined|\bnull\b|Infinity|\b[a-z]+_[a-z_]+\b|\/(obs|flw)\//);
       expect(markup, name).not.toMatch(/="[^"]*(NaN|undefined|Infinity)/);
     }
   }
+});
+
+test('everyone on record as brought, landed or sent away is on the page of either end, once', () => {
+  for (const [name, file] of allFiles()) {
+    const here = [
+      ...file.flows.filter(({ good }) => ['captives', 'native_captives', 'migrants', 'deported'].includes(good)),
+      ...file.facts.filter(({ metric, basis }) => basis === 'people' && /^(captives_(landed|embarked|shipped_on)|people_deported|migrants_landed)$/.test(metric)),
+    ].map(({ id }) => id);
+    const shown = itemsIn(html(file, 1788), 'tr');
+    expect(here.filter((id) => shown.filter((one) => one === id).length !== 1), name).toEqual([]);
+  }
+});
+
+describe('people brought from, or sent to, other places', () => {
+  const list = (id: string) => textOf(html(load(id), 1788)).split('People brought from, or sent to, other places')[1] ?? '';
+
+  test('the years, the other place, the amount, how it is known and its caution', () => {
+    expect(list('dominica')).toMatch(/1784 to 1787 Enslaved people sent or sold on to the French Caribbean From Dominica alone.* 4,960 each year estimated/);
+    expect(list('dominica')).toMatch(/1751 to 1800 Enslaved people sent or sold on to other places only voyages with a surviving record .* 24,690 modelled by SlaveVoyages/);
+    expect(list('jamaica')).toMatch(/1770 to 1776 Enslaved people sent or sold on to Saint-Domingue smuggled .* 5,000 each year estimated/);
+    expect(list('saint_domingue')).toMatch(/Enslaved people sent or sold on from Jamaica smuggled .* 5,000 each year/);
+    expect(list('barbados')).toMatch(/1655 People who left for Jamaica .* 3,300 estimated/);
+    expect(list('barbados')).toMatch(/1743 to 1746 People taken by force to Essequibo .* 50 estimated/);
+    expect(list('barbados')).toContain('42,091');
+    expect(list('maroons')).toMatch(/1571 People who came from Panama and Cartagena .* 300 in the year estimated/);
+  });
+
+  test('never drawn, and never in the same record twice', () => {
+    for (const [name, file] of allFiles()) {
+      const { rows, landed, within, others, moved } = peopleOf(file);
+      const ids = [...rows, ...landed, ...within, ...others, ...moved].map(({ id }) => id);
+      expect(new Set(ids).size, name).toBe(ids.length);
+      const drawn = itemsIn(html(file, 1788), 'g');
+      expect(moved.filter(({ id }) => drawn.includes(id)), name).toEqual([]);
+    }
+  });
 });
 
 describe('what is drawn', () => {
@@ -74,6 +111,9 @@ describe('what is drawn', () => {
     const { landed, within } = peopleOf(load('cuba'));
     expect(landed.map(({ id }) => id)).toEqual(['cuba/flw/001', 'cuba/flw/002', 'cuba/flw/003', 'cuba/flw/004', 'cuba/flw/005']);
     expect(within.map(({ id }) => id).sort()).toEqual(['cuba/flw/006', 'cuba/flw/007', 'cuba/flw/013']);
+    const text = textOf(html(load('cuba'), 1788));
+    expect(text).toContain('Other records of the same people These overlap the figures above, so they are not drawn and never added to them. A count and a model may disagree.');
+    expect(text).not.toContain('Already counted');
   });
 
   test('a range is a bar and is said as a range', () => {
@@ -95,6 +135,39 @@ describe('the chosen year', () => {
     expect(textOf(html(load('barbados'), 1500))).toContain('No record found of how many people lived here in 1500');
   });
 
+  test('a total stands after the groups and is none of them', () => {
+    expect(toldFor(peopleOf(load('cuba')).rows, 1788).map(({ text }) => text)).toContain('84,590 enslaved people, 54,152 free people of colour and 133,559 white people; 272,301 people in all, counted');
+  });
+
+  test('Black people counted together are not told again as enslaved people', () => {
+    const { rows } = peopleOf(load('barbados'));
+    const black = (year: number) => toldFor(rows, year).flatMap(({ facts }) => facts).filter(({ group }) => group.startsWith('african')).map(({ group, year: own }) => [group, own]);
+    expect(black(1670)).toEqual([['african_all', 1668]]);
+    expect(black(1672)).toEqual([['african_enslaved', 1673]]);
+    // The chart and the table keep both.
+    expect(rows.filter(({ year }) => year === 1668 || year === 1673).map(({ group }) => group)).toEqual(expect.arrayContaining(['african_all', 'african_enslaved']));
+    // As far from the one as from the other: the divided groups say more.
+    const tie = rows.map((row) => (row.group === 'african_all' ? { ...row, year: 1667 } : row));
+    expect(toldFor(tie, 1670).flatMap(({ facts }) => facts).some(({ group }) => group === 'african_all')).toBe(false);
+  });
+
+  test('free people counted together are not told again by group', () => {
+    const { rows } = peopleOf(load('puerto_rico'));
+    const free = (year: number) => toldFor(rows, year).flatMap(({ facts }) => facts).filter(({ group }) => ['other', 'african_free', 'european'].includes(group)).map(({ group, year: own }) => [group, own]);
+    expect(free(1768)).toEqual([['other', 1765]]);
+    expect(free(1774)).toEqual([['african_free', 1776], ['european', 1776]]);
+  });
+
+  test('a nation without a record near the year has no single "here"', () => {
+    const text = textOf(html(load('kalinago'), 1700));
+    expect(text).toContain('No record found, within 12 years of 1700, of how many there were in all. Numbers for single islands are on the pages of those islands.');
+    expect(text).not.toContain('lived here');
+    // A Maroon town stood in one place, on one island.
+    const town = textOf(html(load('accompong'), 1788));
+    expect(town).toContain('No record found, within 12 years of 1788, of how many there were in all.');
+    expect(town).not.toContain('single islands');
+  });
+
   test('a part speaks only where no record covers the whole', () => {
     const texts = toldFor(peopleOf(load('saint_domingue')).rows, 1775).map(({ text }) => text).join(' ');
     expect(texts).toContain('291,999 enslaved people');
@@ -102,6 +175,24 @@ describe('the chosen year', () => {
     // Two peoples of one island, each under its own year.
     const native = toldFor(peopleOf(load('st_vincent')).rows, 1764).flatMap(({ facts }) => facts).filter(({ group }) => group === 'indigenous');
     expect(new Set(native.map(({ scope }) => scope))).toEqual(new Set(['only the Garifuna', 'only the Kalinago']));
+  });
+});
+
+describe('the mark that is read out', () => {
+  const [one, two] = peopleOf(load('barbados')).rows as [PageFact, PageFact];
+
+  test('stays while the pointer crosses empty chart to its source, until a press beside every mark', () => {
+    const near = repick(null, one, 'hover');
+    expect(repick(near, null, 'hover')?.item).toBe(one);
+    expect(repick(near, two, 'hover')?.item).toBe(two);
+    expect(repick(near, null, 'press')).toBeNull();
+  });
+
+  test('once pressed, stays although the pointer passes over others; a finger that slides reads on', () => {
+    const held = repick(null, one, 'press');
+    expect(repick(held, two, 'hover')?.item).toBe(one);
+    expect(repick(held, two, 'press')?.item).toBe(two);
+    expect(repick(held, two, 'drag')?.item).toBe(two);
   });
 });
 

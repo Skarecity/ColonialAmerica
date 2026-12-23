@@ -31,6 +31,8 @@ export function stageFlat(options: StageOptions): Stage {
   /** The view that is about to be painted, and whether the painted one is out of date. */
   let [due, stale] = [null as Box | null, false];
   let [timer, waiting, gone] = [0, 0, false];
+  /** Whether the designer's `flat` asked for an area in the last painting. If not, new colours for the areas would change nothing. */
+  let asked = false;
 
   function bake(box: Box, w: number, h: number): Piece {
     const image = Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -68,8 +70,8 @@ export function stageFlat(options: StageOptions): Stage {
         const away = side * Math.max(side * lie(1), 0.75 * texel, 2.5 * pixel);
         return Math.abs(close) < Math.abs(away) ? close : away;
       },
-      get held() { return held ??= g.land ? area(x, y, false) : NONE; },
-      get claim() { return claim ??= g.land ? area(x, y, true) : NONE; },
+      get held() { asked = true; return held ??= g.land ? area(x, y, false) : NONE; },
+      get claim() { asked = true; return claim ??= g.land ? area(x, y, true) : NONE; },
     };
     for (let j = 0; j < h; j += 1) for (let i = 0; i < w; i += 1, o += 4) {
       x = g.at[0] = box[0] + (i + 0.5) / w * (box[2] - box[0]);
@@ -92,6 +94,7 @@ export function stageFlat(options: StageOptions): Stage {
     stale = true;
     if (gone || !sheets[0]) return;
     const { box } = sheets[0];
+    asked = false;
     whole = bake(box, WHOLE, Math.round(WHOLE * (box[3] - box[1]) / (box[2] - box[0])));
     options.redraw();
   }
@@ -182,10 +185,16 @@ export function stageFlat(options: StageOptions): Stage {
     heightAt: () => 0,
     isLand: (x, y) => isLand(sheets[0], sheets[1], x, y),
     setAreas(make) { makeGrid = make; placeAreas(); repaint(); },
-    paintAreas(paint) { if (grid) { paintGrid(grid, paint); ink(); later(); } },
+    paintAreas(paint) {
+      if (!grid) return;
+      const look = () => JSON.stringify(grid!.list.map(({ paint, soft }) => [paint, soft])), before = look();
+      paintGrid(grid, paint);
+      ink();
+      if (asked && look() !== before) later();
+    },
     areas: () => grid,
     light(places) {
-      stale ||= Boolean(grid?.list.some(({ properties: { place } }) => lit.has(place) !== places.has(place)));
+      stale ||= asked && Boolean(grid?.list.some(({ properties: { place } }) => lit.has(place) !== places.has(place)));
       lit = places;
     },
     setUniforms: later,

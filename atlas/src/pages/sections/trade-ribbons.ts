@@ -1,7 +1,7 @@
 // What the trade section shows for a year: which records, how wide each ribbon, and the series drawn over the years.
 import { drawable } from '../../model/flows.ts';
-import type { Line, PageFact, PageFlow, PlaceFile } from '../../model/data.ts';
-import { range } from '../../model/rules.ts';
+import type { Line, PageFact, PageFlow, PlaceFile, Span } from '../../model/data.ts';
+import { nearest, range } from '../../model/rules.ts';
 
 /** People are not goods: whatever moved them, they are never in this section. */
 const PEOPLE = new Set(['captives', 'native_captives', 'migrants', 'deported']);
@@ -37,9 +37,9 @@ export interface Ribbon {
   gap: number;
   /** A nearer record tells of a part of this trade only, so the whole is shown in its place. */
   whole: boolean;
-  /** `scale`: height by weight, against the heaviest of the same good. `alone`: a yearly weight, but no other of the same good to set it against.
-   *  `plain`: the amount is known, but not a yearly weight. `unknown`: no amount. */
-  look: 'scale' | 'alone' | 'plain' | 'unknown';
+  /** `scale`: height by weight, against the heaviest of the same good. `plain`: the amount is known, but no other yearly weight of the same good
+   *  to set it against, so only the direction is drawn. `unknown`: no amount. */
+  look: 'scale' | 'plain' | 'unknown';
   /** Pixels, for `scale` only. */
   height?: number;
 }
@@ -53,7 +53,12 @@ export function groupBy<T>(items: T[], key: (item: T) => string): Map<string, T[
 /** As in rules.ts: a record further away than this is not shown for a year. */
 export const REACH = 12;
 const TALLEST = 26;
-const away = (flow: PageFlow, year: number) => Math.max(flow.yearFrom - year, year - flow.yearTo, 0);
+const yearsOf = (record: PageFact | PageFlow): Span => ('year' in record ? record.years ?? [record.year, record.year] : [record.yearFrom, record.yearTo]);
+/** Years between the chosen year and the years a record is for: none where they hold it. */
+export function away(record: PageFact | PageFlow, year: number): number {
+  const [from, to] = yearsOf(record);
+  return Math.max(from - year, year - to, 0);
+}
 
 /** The records to show for a year: for each good and each pair of places the nearest within 12 years, and nothing twice. */
 export function ribbons(file: PlaceFile, year: number): Ribbon[] {
@@ -70,9 +75,8 @@ export function ribbons(file: PlaceFile, year: number): Ribbon[] {
   return rows.map(({ flow, gap, whole }): Ribbon => {
     const out = flow.from === file.place.id;
     const base = { flow, gap, whole, way: flow.leg === 'first' ? (out ? 'out' as const : 'in' as const) : 'on' as const, other: out ? flow.to : flow.from };
-    if (!scaled(flow)) return { ...base, look: range(flow) ?? flow.low ?? flow.high ? 'plain' : 'unknown' };
     const weights = rows.filter((row) => row.flow.good === flow.good && scaled(row.flow)).map((row) => row.flow.tonnes![0]);
-    if (weights.length === 1) return { ...base, look: 'alone' };
+    if (!scaled(flow) || weights.length === 1) return { ...base, look: range(flow) ?? flow.low ?? flow.high ? 'plain' : 'unknown' };
     return { ...base, look: 'scale', height: Math.max(2, (flow.tonnes![0] / Math.max(...weights)) * TALLEST) };
   }).sort((a, b) => goodName(a.flow.good).localeCompare(goodName(b.flow.good)) || (b.height ?? 0) - (a.height ?? 0) || (a.flow.id < b.flow.id ? -1 : 1));
 }
@@ -85,9 +89,21 @@ function nearestOf(flows: PageFlow[], year: number): PageFlow[] {
 /** Only yearly weights can be set side by side: a total for fifty years, or one ship, is no yearly trade. */
 const scaled = (flow: PageFlow) => flow.tonnes !== undefined && flow.per === 'year';
 
-/** The years nearest to the chosen one that have any record of goods, for a year that has none within reach. */
-export function closest(file: PlaceFile, year: number): PageFlow | null {
-  return file.flows.filter((flow) => isGoods(flow.good)).reduce<PageFlow | null>((best, flow) => (best === null || away(flow, year) < away(best, year) ? flow : best), null);
+/** The record of goods sent or received nearest to the chosen year, for a year that has none within reach. Of two equally far the earlier one. */
+export function closest(file: PlaceFile, year: number): { record: PageFact | PageFlow; what: string; years: Span } | null {
+  const all = [
+    ...file.flows.filter((flow) => isGoods(flow.good)).map((flow) => ({ record: flow, what: goodName(flow.good) })),
+    ...shipped(measures(file)).map(({ fact, name }) => ({ record: fact, what: name })),
+  ].map((one) => ({ ...one, years: yearsOf(one.record) }));
+  return all.sort((a, b) => away(a.record, year) - away(b.record, year) || a.years[0] - b.years[0])[0] ?? null;
+}
+
+/** The figure over the years that is nearer to the chosen year than a ribbon is, for the same good sent the same way. An average put together from
+ *  other figures here is no nearer than they are. */
+export function nearerFigure({ flow, gap, other }: Ribbon, figures: Shipped[], year: number): PageFact | null {
+  const metric = `${flow.good}_${flow.to !== other ? 'imported' : flow.leg === 'first' ? 'exported' : 'reexported'}`;
+  const facts = figures.map(({ fact }) => fact).filter((fact) => fact.metric === metric && !(fact.years && fact.holds) && away(fact, year) < gap);
+  return nearestFigures(facts, year)[0] ?? null;
 }
 
 /** The years of an amount, and whether it is for one of them or for all. */
@@ -125,6 +141,20 @@ export interface Measure {
   charts: Series[];
   /** All other figures, for a table alone. `within` is the charted or listed figure that already counts them. */
   others: { fact: PageFact; within?: PageFact }[];
+}
+
+export interface Shipped { fact: PageFact; name: string; way: 'out' | 'in' }
+/** The figures over the years that tell of goods sent out or brought in, as the ribbons do. What was made there is not among them. */
+export function shipped(all: Measure[]): Shipped[] {
+  return all.filter(({ metric }) => /_(exported|imported|reexported)$|^exports_value$/.test(metric)).flatMap(({ metric, name, charts, others }) =>
+    [...charts.flatMap(({ facts }) => facts), ...others.map(({ fact }) => fact)].map((fact) => ({ fact, name, way: metric.endsWith('_imported') ? 'in' as const : 'out' as const })));
+}
+
+/** The figures to print for a year: the nearest within reach, and any others of the same year. An average stands for every year that it covers. */
+export function nearestFigures(facts: PageFact[], year: number): PageFact[] {
+  const middleFirst = [...facts].sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year) || a.year - b.year);
+  const near = nearest(middleFirst.map((fact) => ({ fact, year: Math.min(Math.max(year, yearsOf(fact)[0]), yearsOf(fact)[1]) })), year, REACH);
+  return near.state === 'none' ? [] : facts.filter((fact) => fact.year === near.item.fact.year);
 }
 
 export function measures(file: PlaceFile): Measure[] {

@@ -2,7 +2,7 @@ import type { Area } from '../../data/load.ts';
 import type { LonLat } from '../kit/map.ts';
 
 /** Which places find room first. */
-export const ORDER = ['jamaica', 'saint_domingue', 'cuba', 'santo_domingo', 'puerto_rico', 'guadeloupe', 'martinique', 'barbados', 'kalinago', 'garifuna', 'bahoruco', 'st_vincent', 'dominica', 'grenada', 'trinidad', 'st_kitts', 'curacao', 'st_lucia', 'st_croix', 'tobago', 'antigua', 'bahamas',
+export const ORDER = ['jamaica', 'saint_domingue', 'cuba', 'santo_domingo', 'puerto_rico', 'barbados', 'guadeloupe', 'martinique', 'kalinago', 'garifuna', 'bahoruco', 'st_vincent', 'dominica', 'grenada', 'trinidad', 'st_kitts', 'curacao', 'st_lucia', 'st_croix', 'tobago', 'antigua', 'bahamas',
   'suriname', 'demerara', 'essequibo', 'berbice', 'cayenne', 'saramaka', 'ndyuka', 'nevis', 'montserrat', 'st_eustatius', 'st_thomas', 'accompong', 'st_john', 'kalina', 'lokono', 'turks_islands'];
 export const SHORT: Record<string, string> = {
   tortola: 'Tortola', trelawny_town: 'Trelawny Town', charles_town_maroons: 'Charles Town', moore_town: 'Moore Town', bahoruco: 'Bahoruco', accompong: 'Accompong Maroons', santo_domingo: 'Santo Domingo',

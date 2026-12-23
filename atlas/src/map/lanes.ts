@@ -1,6 +1,6 @@
 /**
  * Sea ways between places, for the curved ribbons of the map. They are drawings of a direction: from where, through which passage, to
- * where. No source gives these courses, and none is the track of a voyage. The map says so beside them.
+ * where. No source gives these courses, and none is the track of a voyage. The page of a goods line says so.
  *
  * The ways of 1788 were drawn by hand and stand here as they were. Every other way runs through a hand-made net of points at sea, by the
  * shortest way between the ports of its two places, and is then bent like a draughtsman's batten, in the clear water round those points.
@@ -28,14 +28,17 @@ const SEA: Record<string, [lon: number, lat: number, clear: number]> = {
   virgin_p: [-65.15, 18.25, 12], virgin_pn: [-65.16, 18.52, 23], anegada: [-63.78, 18.6, 33], anegada_s: [-63.6, 18.15, 36],
   anegada_n: [-63.7, 19.3, 90], kitts_n: [-62.75, 17.55, 19], kitts_ne: [-62.35, 18.1, 48], antigua_w: [-62.2, 17.35, 39],
   barbuda_w: [-62.15, 17.9, 35], guadeloupe_n: [-61.55, 16.73, 29], guadeloupe_ne: [-60.9, 17.05, 72], cabrits: [-61.63, 15.5, 14],
-  dominica_nw: [-61.8, 15.69, 25], dominica_n: [-61.45, 15.735, 13], dominica_ne: [-60.8, 15.75, 42], dominica_s: [-61.2, 15.04, 21],
-  dominica_sw: [-61.52, 15.02, 27], pelee: [-61.33, 14.93, 15], grande_terre: [-61.25, 16.085, 10], petite_terre: [-61.08, 16.075, 12],
+  dominica_nw: [-61.8, 15.69, 25], dominica_n: [-61.45, 15.735, 13], dominica_ne: [-60.55, 15.7, 66], dominica_s: [-61.2, 15.04, 21],
+  dominica_sw: [-61.52, 15.02, 27], pelee: [-61.42, 14.93, 20], martinique_n: [-61.15, 14.97, 11],
+  martinique_ne: [-60.3, 14.9, 57], marie_w: [-61.47, 15.97, 11],
   desirade: [-60.75, 16.08, 36], tobago_se: [-60.42, 11.05, 28], stlucia_n: [-60.95, 14.25, 18], stlucia_s: [-61.03, 13.53, 23],
   stvincent_s: [-61.1, 13.1, 9], bequia_n: [-61.22, 13.075, 4], bequia_w: [-61.37, 13.08, 14], grenada_s: [-61.7, 11.7, 38],
-  tobago_n: [-60.7, 11.75, 53], tobago_s: [-60.85, 10.98, 19], bocas: [-61.85, 10.85, 14],
+  grenada_sw: [-61.87, 11.95, 10], tobago_n: [-60.7, 11.75, 53], tobago_s: [-60.85, 10.98, 19], bocas: [-61.85, 10.85, 14], bocas_in: [-61.8, 10.65, 14],
   // South of the great islands
-  croix_w: [-65.05, 17.86, 19], vieques_s: [-65.5, 17.85, 30], gonave_n: [-73.5, 19.2, 36], st_marc: [-72.88, 18.97, 11],
-  croix_s: [-64.6, 17.35, 47], croix_n: [-64.75, 17.98, 23], rico_s: [-66.4, 17.5, 56], mona_s: [-67.7, 17.5, 71], mona_se: [-67.55, 17.85, 35],
+  croix_w: [-65.05, 17.86, 19], vieques_s: [-65.5, 17.85, 30], gonave_n: [-73.5, 19.2, 36], navassa_e: [-74.78, 18.42, 27],
+  dame_marie: [-74.65, 18.9, 41], st_marc: [-72.88, 18.97, 11],
+  croix_s: [-64.6, 17.35, 47], croix_ne: [-64.55, 17.84, 7], croix_e: [-64.43, 17.72, 12], croix_sw: [-65.03, 17.6, 16],
+  croix_n: [-64.75, 17.98, 23], rico_s: [-66.4, 17.5, 56], mona_s: [-67.7, 17.5, 71], mona_se: [-67.55, 17.85, 35],
   saona_s: [-68.7, 17.65, 59], domingo_s: [-69.9, 17.8, 59], beata: [-71.5, 17.15, 50], tiburon: [-74, 17.6, 55], jamaica_e: [-75.7, 17.7, 52],
   morant: [-76.25, 17.68, 24], portland: [-77.2, 17.55, 19], jamaica_ne: [-75.4, 18.6, 41], jamaica_s: [-77.7, 17.4, 57],
   jamaica_w: [-79.3, 17.9, 99], cayman_s: [-81.8, 18.85, 66], cayman_w: [-84, 20.3, 173],
@@ -101,22 +104,25 @@ const PORTS: Record<string, LonLat> = {
 /** Groups of islands with no port of their own. Their ways begin and end at the group's own mark on the map. */
 const GROUPS = ['british_west_indies', 'french_caribbean', 'foreign_caribbean', 'west_indies', 'leeward_islands', 'ceded_islands', 'martinique_guadeloupe', 'bermuda_bahamas'];
 
-/** Which points join, in chains. */
+/** Which points join, in chains. The ways out of Guadeloupe, of Martinique and from Jamaica to Port-au-Prince take the channels that they do
+ *  so that goods never run along the strokes that stand for captives. */
 const CHAINS = [
   'kingston portland jamaica_s jamaica_w cayman_s cayman_w yucatan cuba_nw havana_n keys florida_s florida_n florida_out north_9',
   'havana havana_n old_w old_1 old_2 old_3 old_e tortuga_n hisp_n1 hisp_n2 mona_n pr_n virgin_n anegada_n leeward_ne', 'havana cuba_nw',
   'keys old_w', 'yucatan gulf_e mississippi', 'gulf_e pensacola', 'gulf_e cuba_nw gulf_s', 'yucatan gulf_s gulf_w veracruz', 'gulf_s gulf_e',
   'gulf_w campeche', 'kingston morant jamaica_e jamaica_ne windward_s windward old_e', 'windward tortuga_n',
   'windward crooked_s crooked crooked_n north_4', 'tortuga_n caicos_s caicos caicos_n north_3', 'caicos_n north_4', 'cap_francais tortuga_n',
-  'cap_francais hisp_n1', 'cap_francais caicos_s', 'port_au_prince st_marc gonave_n windward_s', 'puerto_plata hisp_n1', 'puerto_plata hisp_n2',
+  'cap_francais hisp_n1', 'cap_francais caicos_s', 'port_au_prince st_marc gonave_n windward_s', 'gonave_n dame_marie navassa_e jamaica_e',
+  'puerto_plata hisp_n1', 'puerto_plata hisp_n2',
   'santiago windward_s', 'santiago jamaica_ne', 'san_juan pr_n', 'san_juan virgin_n', 'guayama vieques_s croix_w christiansted', 'guayama rico_s',
   'ponce guayama', 'vieques_s croix_s', 'charlotte_amalie virgin_p', 'charlotte_amalie croix_n', 'ponce rico_s',
-  'christiansted croix_n virgin_p virgin_pn virgin_n', 'christiansted croix_s', 'road_town virgin_n', 'long_island crooked_n', 'long_island crooked',
+  'christiansted croix_n virgin_p virgin_pn virgin_n', 'christiansted croix_ne croix_e croix_s', 'croix_w croix_sw croix_s', 'croix_sw basin_1',
+  'road_town virgin_n', 'long_island crooked_n', 'long_island crooked',
   'nassau eleuthera_n north_5', 'eleuthera_n north_4', 'abaco north_5', 'abaco north_9', 'st_george trunk_1', 'st_george north_10',
   'st_george north_7', 'jamaica_e tiburon beata domingo_s saona_s mona_s rico_s croix_s saba_w statia_s nevis_s', 'guadeloupe_n guadeloupe_ne',
   'beata mona_s', 'mona_s mona_se mona mona_nw mona_n', 'santo_domingo_town domingo_s', 'santo_domingo_town saona_s',
   'croix_s anegada_s anegada anegada_n', 'croix_n anegada_s', 'croix_n anegada', 'saba_n anegada_s', 'saba_n oranjestad', 'saba_w saba_n',
-  'oranjestad statia_s', 'oranjestad kitts_n', 'basseterre statia_s', 'basseterre kitts_n kitts_ne leeward_ne', 'basseterre nevis_s',
+  'oranjestad statia_s', 'basseterre statia_s', 'basseterre statia_ch kitts_n kitts_ne leeward_ne', 'basseterre nevis_s',
   'charlestown nevis_s', 'charlestown statia_s', 'plymouth nevis_s', 'plymouth montserrat_w',
   'nevis_s nevis_se nevis_e antigua_w barbuda_w leeward_ne', 'guadeloupe_n montserrat_e nevis_e', 'statia_s statia_ch kitts_n',
   'montserrat_e antigua_w', 'kitts_ne barbuda_w', 'st_johns antigua_w', 'st_johns antigua_sw guadeloupe_n', 'antigua_sw montserrat_e',
@@ -125,12 +131,12 @@ const CHAINS = [
   'guadeloupe_w dominica_nw dominica_n dominica_ne dominica_e', 'dominica_w dominica_sw dominica_s dominica_e', 'martinique_w pelee',
   'martinique_w stlucia_n martinique_e', 'martinique_w stlucia_s barbados_n', 'stvincent_w stlucia_s', 'stvincent_s barbados_w barbados_n',
   'grenada_w grenada_s tobago_n tobago_e', 'grenada_s margarita_n', 'tobago_s grenada_s', 'tobago_s trinidad_e', 'bocas grenada_s',
-  'port_of_spain bocas margarita_n', 'pointe_a_pitre grande_terre petite_terre desirade dominica_e', 'desirade antigua_e', 'desirade east_3',
+  'port_of_spain bocas_in bocas margarita_n', 'pointe_a_pitre marie_w dominica_n', 'desirade dominica_e', 'desirade antigua_e', 'desirade east_3',
   'desirade dominica_ne', 'roseau dominica_w', 'dominica_w cabrits dominica_nw', 'roseau cabrits', 'roseau dominica_sw',
-  'saint_pierre pelee dominica_s', 'saint_pierre dominica_w', 'saint_pierre martinique_w', 'castries stlucia_n', 'castries martinique_w',
+  'saint_pierre pelee martinique_n martinique_ne east_3', 'saint_pierre dominica_w', 'saint_pierre martinique_w', 'castries stlucia_n', 'castries martinique_w',
   'stvincent_s bequia_n bequia_w stvincent_w', 'kingstown stvincent_s', 'kingstown stvincent_w', 'baliceaux stvincent_s', 'bequia_w grenada_w',
   'bequia_w ceded_islands', 'baliceaux barbados_w', 'bridgetown barbados_w', 'bridgetown barbados_s', 'barbados_s tobago_e', 'barbados_s east_1',
-  'barbados_w tobago_e', 'st_georges grenada_w', 'st_georges grenada_s', 'scarborough tobago_se tobago_e', 'tobago_se trinidad_e',
+  'barbados_w tobago_e', 'st_georges grenada_w', 'st_georges grenada_sw grenada_s', 'scarborough tobago_se tobago_e', 'tobago_se trinidad_e',
   'scarborough tobago_s', 'curacao_n aruba_n guajira cartagena_n cartagena', 'willemstad curacao_w curacao_n',
   'willemstad curacao_e roques_s testigos grenada_w', 'testigos grenada_s', 'margarita_n testigos', 'curacao_w aruba_n',
   'oranjestad_aruba aruba_nw aruba_n', 'kralendijk curacao_e', 'la_guaira roques_s', 'curacao_n margarita_n', 'cartagena_n basin_s portobelo',
@@ -208,6 +214,10 @@ const PORTS_OF_PAIR: Record<string, [from: string, to: string]> = {
   'dutch_antilles>leeward_islands': ['oranjestad', 'basseterre'], // from St Eustatius to St Kitts
   'ceded_islands>central_america': ['baliceaux', 'roatan'], // the Garifuna, put ashore on Roatán
   'bermuda_bahamas>santo_domingo': ['long_island', 'puerto_plata'], // the Lucayans, taken from the Bahamas
+  'bahamas>santo_domingo': ['long_island', 'puerto_plata'], // the same people: the map gives the Bahamas as their home
+  'leeward_islands>martinique_guadeloupe': ['basseterre', 'saint_pierre'], // people sent from St Kitts alone
+  // The record names no port. This end only keeps the captives clear of the sugar lane, so that they can be counted.
+  'jamaica>saint_domingue': ['kingston', 'port_au_prince'],
   'new_york>bermuda_bahamas': ['new_york_bay', 'abaco'], // loyalists bound for Abaco
 };
 

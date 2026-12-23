@@ -50,13 +50,12 @@ function contents({ subject, scene, data, openPlace, about }: Omit<Props, 'close
   }
   if (subject.type === 'goods') {
     const now = scene.routes.find(({ id }) => id === subject.mark.id), mark = now ?? subject.mark;
-    const { good, from, to, label, kind, model, warn, item, legal } = mark;
+    const { good, from, to, label, kind, model, item, legal } = mark;
     return { name: `${upper(good.replaceAll('_', ' and '))}, ${nameOf(from)} to ${nameOf(to)}`, body: <>
       {!now && <p className="pg-status">This record is not for {year}, so its line is not on the map now.</p>}
       <p>{label} <Cited items={[item]} about={label} /></p>
       <p><KindMark kind={kind} model={model} /></p>
       {legal !== 'recorded' && <p>{legal === 'smuggled' ? 'Smuggled: the law of the time did not allow this trade.' : 'Partly smuggled: some of this trade was against the law of the time.'}</p>}
-      {warn && <p className="tbl-note">{warn}</p>}
       <p className="tbl-note">The way the line takes over the sea is ours. No source here gives the course of a voyage.</p>
       <p className="tbl-links">{[from, to].map(link)}</p>
     </> };

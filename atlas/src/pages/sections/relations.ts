@@ -5,21 +5,26 @@ import type { Story, StoryFile } from '../types.ts';
 export type Side = Story['actors'][number]['side'];
 /** `side` is null where no page is written: we do not guess it from a name. */
 export interface Party { id: string; label: string; side: Side | null }
-/** One record between two parties. A record that a story joins to several pairs gives one bond for each. */
-export interface Bond { id: string; nature: string; a: Party; b: Party; from: number; to: number | null; warn?: string; cite: FullCite }
+/** One recorded tie, whoever it joins. `tie` is its own id, `who` the parties as the record names them. */
+export interface Rec { tie: string; who: string[]; nature: string; from: number; to: number | null; warn?: string; cite: FullCite }
+/** One line of the diagram. A record that a story joins to several pairs gives one bond for each: count records, never bonds. */
+export interface Bond extends Rec { id: string; a: Party; b: Party }
 export interface Relations {
   parties: Party[];
   bonds: Bond[];
-  /** Records that a story names but whose years, or parties, are not in our files: told in words, never drawn. */
-  undrawn: FullCite[];
-  /** Records naming more than two parties. Who dealt with whom is a judgement, so without a story none is drawn. */
-  crowded: number;
+  /**
+   * Records with their years that are told in words, not drawn. Without a story: those naming more than two parties, because who
+   * dealt with whom is then a judgement. With one: those of the place that the story does not join to its parties.
+   */
+  aside: Rec[];
+  /** Records that a story names but whose years are not in our files. */
+  undated: FullCite[];
 }
 
 export const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 export function gather(file: PlaceFile, story: StoryFile | null, nameOf: (id: string) => string): Relations {
-  return story ? fromStory(file, story) : fromFacts(file, nameOf);
+  return story ? fromStory(file, story, nameOf) : fromFacts(file, nameOf);
 }
 
 function fromFacts(file: PlaceFile, nameOf: (id: string) => string): Relations {
@@ -31,47 +36,56 @@ function fromFacts(file: PlaceFile, nameOf: (id: string) => string): Relations {
     parties.set(label, known);
     return known;
   };
-  const bonds: Bond[] = [];
-  let crowded = 0;
+  const [bonds, aside]: [Bond[], Rec[]] = [[], []];
   for (const tie of file.ties) {
-    if (tie.a === undefined || tie.b === undefined) crowded++;
-    else bonds.push(bond(tie, party(tie.a), party(tie.b)));
+    if (tie.a === undefined || tie.b === undefined) aside.push(rec(tie, nameOf));
+    else bonds.push(bond(rec(tie, nameOf), party(tie.a), party(tie.b)));
   }
-  return { parties: [...parties.values()], bonds: inOrder(bonds), undrawn: [], crowded };
+  return { parties: [...parties.values()], bonds: inOrder(bonds), aside: inOrder(aside), undated: [] };
 }
 
-function fromStory(file: PlaceFile, story: StoryFile): Relations {
+function fromStory(file: PlaceFile, story: StoryFile, nameOf: (id: string) => string): Relations {
   const parties = new Map(story.actors.map((actor) => [actor.id, actor satisfies Party]));
-  const records = new Map(file.ties.map((tie) => [tie.id, tie]));
+  // Many ties of a story stand in another dossier's file, so the story brings those records itself.
+  const records = new Map([...file.ties, ...(story.records ?? [])].map((tie) => [tie.id, rec(tie, nameOf)]));
   const bonds: Bond[] = [];
-  const undrawn = new Map<string, FullCite>();
+  const undated = new Map<string, FullCite>();
   for (const { item, a, b } of story.ties) {
     const [tie, one, other] = [records.get(item), parties.get(a), parties.get(b)];
-    const cite = tie?.cite ?? story.cites[item];
     if (tie && one && other && one !== other) bonds.push(bond(tie, one, other));
-    else if (cite) undrawn.set(item, cite);
+    else if (!tie && story.cites[item]) undated.set(item, story.cites[item]);
   }
-  return { parties: story.actors, bonds: inOrder(bonds), undrawn: [...undrawn.values()], crowded: 0 };
+  const drawn = new Set(bonds.map((b) => b.tie));
+  const aside = [...records.values()].filter(({ tie }) => !drawn.has(tie));
+  return { parties: story.actors, bonds: inOrder(bonds), aside: inOrder(aside), undated: [...undated.values()] };
 }
 
-function bond(tie: PageTie, a: Party, b: Party): Bond {
-  const { nature, yearFrom: from, yearTo: to, warn, cite } = tie;
-  return { id: `${tie.id} ${a.id} ${b.id}`, nature, a, b, from, to, cite, ...(warn ? { warn } : {}) };
+function rec({ id: tie, parties, nature, yearFrom: from, yearTo: to, warn, cite }: PageTie, nameOf: (id: string) => string): Rec {
+  return { tie, who: parties.map((words) => upper(nameOf(words))), nature, from, to, cite, ...(warn ? { warn } : {}) };
 }
-const inOrder = (bonds: Bond[]) => [...bonds].sort((x, y) => x.from - y.from || end(x) - end(y) || (x.id < y.id ? -1 : 1));
+const bond = (record: Rec, a: Party, b: Party): Bond => ({ ...record, id: `${record.tie} ${a.id} ${b.id}`, a, b });
+const inOrder = <T extends Rec>(list: T[]) => [...list].sort((x, y) => x.from - y.from || end(x) - end(y) || (x.tie < y.tie ? -1 : x.tie > y.tie ? 1 : 0));
+
+/** The bonds of each record together, in their order. */
+export function byRecord(bonds: Bond[]): Bond[][] {
+  const records = new Map<string, Bond[]>();
+  for (const b of bonds) records.set(b.tie, [...(records.get(b.tie) ?? []), b]);
+  return [...records.values()];
+}
 
 /** Where no end is recorded, only the first year is certain. */
-const end = (b: Bond) => b.to ?? b.from;
-export const activeIn = (bonds: Bond[], year: number) => bonds.filter((b) => b.from <= year && year <= end(b));
+const end = (b: Rec) => b.to ?? b.from;
+export const activeIn = <T extends Rec>(list: T[], year: number): T[] => list.filter((b) => b.from <= year && year <= end(b));
 
-export function yearsOf(b: Bond): string {
+export function yearsOf(b: Rec): string {
   if (b.to === null) return `${b.from}, no end recorded`;
   return b.from === b.to ? String(b.from) : `${b.from} to ${b.to}`;
 }
 
-/** How many ties the year leaves out, and when they were. Null if there are none. */
-export function others(bonds: Bond[], year: number): string | null {
-  const groups = [['earlier', bonds.filter((b) => end(b) < year)], ['later', bonds.filter((b) => b.from > year)]] as const;
+/** How many records the year leaves out of the diagram, and when they were. Null if there are none. `among` narrows down which are counted. */
+export function others(bonds: Bond[], year: number, among = ''): string | null {
+  const records = byRecord(bonds).map(([first]) => first!);
+  const groups = [['earlier', records.filter((b) => end(b) < year)], ['later', records.filter((b) => b.from > year)]] as const;
   const count = groups[0][1].length + groups[1][1].length;
   if (count === 0) return null;
   const parts = groups.filter(([, list]) => list.length > 0).map(([when, list]) => {
@@ -79,11 +93,11 @@ export function others(bonds: Bond[], year: number): string | null {
     const how = list.length < count ? `${list.length} ${when}` : count > 1 ? `all ${when}` : when;
     return `${how}, ${list.length === 1 ? yearsOf(list[0]!) : first === last ? `in ${first}` : `between ${first} and ${last}`}`;
   });
-  return `${count === 1 ? 'One other tie is' : `${count} other ties are`} on record${count === 1 || parts.length > 1 ? ':' : ','} ${parts.join('; ')}.`;
+  return `${count === 1 ? `One other tie${among} is` : `${count} other ties${among} are`} on record${count === 1 || parts.length > 1 ? ':' : ','} ${parts.join('; ')}.`;
 }
 
 /** The closest years, before and after, that have a tie and that the slider can reach. */
-export function nearestYears(bonds: Bond[], year: number, first: number, last: number): number[] {
+export function nearestYears(bonds: Rec[], year: number, first: number, last: number): number[] {
   const before = Math.max(...bonds.map(end).filter((y) => y < year && y >= first));
   const after = Math.min(...bonds.map((b) => b.from).filter((y) => y > year && y <= last));
   return [before, after].filter(Number.isFinite);

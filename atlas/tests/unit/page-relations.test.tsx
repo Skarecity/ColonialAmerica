@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { PageTie, PlaceFile, PlaceRow } from '../../src/model/data.ts';
-import { activeIn, draw, frame, gather, nearestYears } from '../../src/pages/sections/relations.ts';
+import { activeIn, byRecord, draw, frame, gather, nearestYears, others } from '../../src/pages/sections/relations.ts';
 import { Relations } from '../../src/pages/sections/Relations.tsx';
 import type { StoryFile } from '../../src/pages/types.ts';
 
@@ -11,12 +11,19 @@ const names = new Map(read<PlaceRow[]>('places.json').map((p) => [p.id, p.name])
 const nameOf = (id: string) => names.get(id) ?? id;
 const files = ['barbados', 'saint_domingue', 'kalinago', 'nevis', 'cuba'].map((id) => read<PlaceFile>(`place/${id}.json`));
 const [barbados, saintDomingue, , nevis] = files as [PlaceFile, PlaceFile, PlaceFile, PlaceFile];
+const tortuga = read<PlaceFile>('place/tortuga.json');
+/** The places whose page is written, each with its story. */
+const told = files.slice(0, 3).map((file) => [file, read<StoryFile>(`story/${file.place.id}.json`)] as const);
+const everyPage: (readonly [PlaceFile, StoryFile | null])[] = [...files.map((file) => [file, null] as const), [tortuga, null], ...told];
 const YEARS = Array.from({ length: 1804 - 1492 + 1 }, (_, i) => 1492 + i);
 
 const html = (file: PlaceFile, year: number, story: StoryFile | null = null) => renderToStaticMarkup(
   <Relations file={file} story={story} year={year} nameOf={nameOf} placeOf={() => undefined} openPlace={() => {}} />);
 const text = (markup: string) => markup.replace(/<[^>]*>/g, ' ').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-const tiesIn = (markup: string, tag: string) => [...markup.matchAll(new RegExp(`<${tag}[^>]*data-tie="([^"]*)"`, 'g'))].map((m) => m[1]).sort();
+/** The ids of the records in the diagram (button), in its list (li), or told beside it (aside). A record may have several buttons. */
+const tiesIn = (markup: string, tag: 'button' | 'li') => [...markup.matchAll(new RegExp(`<${tag}[^>]*data-tie="([^"]*)"`, 'g'))].map((m) => m[1]!).sort();
+const asideIn = (markup: string) => [...markup.matchAll(/data-aside="([^"]*)"/g)].map((m) => m[1]!);
+const distinct = <T,>(list: T[]) => [...new Set(list)];
 
 /** A made-up arrangement of real records of Saint-Domingue. */
 const story: StoryFile = {
@@ -34,12 +41,12 @@ const story: StoryFile = {
 
 describe('the relations of a place', () => {
   it('prints no broken value and no id, in any year', () => {
-    for (const file of files) for (const year of YEARS) {
-      const markup = html(file, year);
+    for (const [file, its] of everyPage) for (const year of YEARS) {
+      const markup = html(file, year, its);
       expect(markup).not.toMatch(/NaN|Infinity|undefined/);
       expect(text(markup)).not.toMatch(/\bnull\b|\b[a-z]+_[a-z_]+\b|\/rel\/\d/);
     }
-  });
+  }, 30_000);
 
   it('draws and lists the same ties, all of the chosen year, each with its source', () => {
     for (const file of files) for (const year of [1500, 1650, 1694, 1788]) {
@@ -47,30 +54,67 @@ describe('the relations of a place', () => {
       const drawn = tiesIn(markup, 'button');
       expect(drawn).toEqual(tiesIn(markup, 'li'));
       expect(drawn.length).toBe(file.ties.filter((t) => t.a && t.b && t.yearFrom <= year && year <= t.yearTo!).length);
-      expect(markup.match(/class="cite"/g)?.length ?? 0).toBe(drawn.length ? drawn.length + 1 : 0);
+      expect(markup.match(/class="cite"/g)?.length ?? 0).toBe((drawn.length ? drawn.length + 1 : 0) + asideIn(markup).length);
+    }
+  });
+
+  it('counts records, not pairs: those of the year and the others are together every record once', () => {
+    for (const [file, its] of everyPage) {
+      const { bonds, aside, undated } = gather(file, its, nameOf);
+      const records = distinct(bonds.map((b) => b.tie));
+      const onFile = distinct([...file.ties, ...(its?.records ?? [])].map((t) => t.id));
+      expect(records.length + aside.length + undated.length).toBe(onFile.length);
+      for (const year of YEARS) {
+        const said = /(\d+|One) other tie/.exec(others(bonds, year) ?? '')?.[1] ?? '0';
+        const now = byRecord(activeIn(bonds, year)).length;
+        expect(now + (said === 'One' ? 1 : Number(said))).toBe(records.length);
+      }
+    }
+  });
+
+  it('hides no record: each is drawn, told beside the diagram, or counted among the other years', () => {
+    for (const [file, its] of everyPage) for (const year of [1500, 1653, 1700, 1788]) {
+      const markup = html(file, year, its);
+      const { bonds, aside } = gather(file, its, nameOf);
+      expect(distinct(tiesIn(markup, 'button'))).toEqual(distinct(activeIn(bonds, year).map((b) => b.tie)).sort());
+      expect([...asideIn(markup)].sort()).toEqual(aside.map((t) => t.tie).sort());
+      if (its && aside.length > 0) expect(text(markup)).toContain(`Other ties, not in the diagram (${aside.length})`);
     }
   });
 
   it('says how many other ties there are and when', () => {
     // Of 21 ties between two parties, those of 1640, 1688 and 1721 last until 1807.
-    expect(text(html(barbados, 1788))).toContain('18 other ties are on record, all earlier, between 1500 and 1695.');
-    expect(text(html(barbados, 1650))).toMatch(/13 other ties are on record: 1 earlier, 1500 to 1541; 12 later, between 1661 and 1807\./);
+    expect(text(html(barbados, 1788))).toContain('18 other ties between two parties are on record, all earlier, between 1500 and 1695.');
+    expect(text(html(barbados, 1650))).toMatch(/13 other ties between two parties are on record: 1 earlier, 1500 to 1541; 12 later, between 1661 and 1807\./);
   });
 
   it('offers the nearest years where a year has none', () => {
-    const { bonds } = gather(saintDomingue, null, nameOf);
-    const empty = YEARS.find((y) => activeIn(bonds, y).length === 0 && nearestYears(bonds, y, 1492, 1804).length === 2)!;
+    const { bonds, aside } = gather(saintDomingue, null, nameOf);
+    const all = [...bonds, ...aside];
+    const empty = YEARS.find((y) => activeIn(all, y).length === 0 && nearestYears(all, y, 1492, 1804).length === 2)!;
     const markup = html(saintDomingue, empty);
-    expect(text(markup)).toContain(`No record found of a tie between two parties in ${empty}.`);
-    for (const y of nearestYears(bonds, empty, 1492, 1804)) {
+    expect(text(markup)).toContain(`No record found of a tie in ${empty}.`);
+    for (const y of nearestYears(all, empty, 1492, 1804)) {
       expect(markup).toContain(`Go to ${y}`);
-      expect(activeIn(bonds, y).length).toBeGreaterThan(0);
+      expect(activeIn(all, y).length).toBeGreaterThan(0);
     }
     expect(markup).not.toContain('<svg');
   });
 
-  it('is left out where no record names just two parties', () => {
-    expect(html(nevis, 1700)).toBe('');
+  it('offers the nearest year with a diagram where a year has only records of several parties', () => {
+    expect(text(html(tortuga, 1653))).toContain('No record found of a tie between two parties in 1653. The nearest is from: 1666');
+  });
+
+  it('tells the records that name several parties, and leaves the section out only where there is no tie at all', () => {
+    const during = html(nevis, 1700);
+    expect(text(during)).toContain('No record found of a tie between two parties in 1700.');
+    expect(text(during)).toMatch(/Records of 1700 that name several parties Law , 1700 to 1701 Enslaved Africans; White inhabitants of Nevis; Nevis Assembly In 1700-01 Nevis passed a slave act/);
+    expect(text(during)).toContain('More records that name several parties (1)');
+    const after = html(nevis, 1788);
+    expect(text(after)).toContain('No record found of a tie in 1788. The nearest is from: 1701');
+    expect(text(after)).toContain('Records that name several parties (2)');
+    expect(text(html(tortuga, 1788))).toContain('Records that name several parties (3)');
+    expect(html({ ...nevis, ties: [] }, 1700)).toBe('');
   });
 
   it('shows the words of a source as words, never as markup', () => {
@@ -87,7 +131,7 @@ describe('the relations of a place', () => {
   });
 
   it('keeps every party in one place, and lets no two names or words of a year overlap', () => {
-    for (const relations of [...files.map((f) => gather(f, null, nameOf)), gather(saintDomingue, story, nameOf)]) for (const width of [308, 327, 820]) {
+    for (const relations of [...everyPage.map(([f, its]) => gather(f, its, nameOf)), gather(saintDomingue, story, nameOf)]) for (const width of [308, 327, 820]) {
       const fixed = frame(relations, width);
       for (const year of YEARS) {
         const now = activeIn(relations.bonds, year);
@@ -108,11 +152,37 @@ describe('the relations of a place', () => {
 
   it('with a story, shows its parties by side and joins one record to every pair it names', () => {
     const markup = html(saintDomingue, 1788, story);
-    expect(tiesIn(markup, 'button').length).toBe(3);
-    expect(tiesIn(markup, 'li')).toEqual(tiesIn(markup, 'button'));
+    expect(tiesIn(markup, 'button')).toEqual(['saint_domingue/rel/002', 'saint_domingue/rel/002', 'saint_domingue/rel/009']);
+    // One record is one entry of the list, with all its pairs, and is chosen as a whole.
+    expect(tiesIn(markup, 'li')).toEqual(['saint_domingue/rel/002', 'saint_domingue/rel/009']);
+    expect(text(markup)).toContain('These 2 ties as a list');
+    expect(text(markup)).toContain('France and Enslaved Africans; Planters and Enslaved Africans');
+    const pressed = [...markup.matchAll(/<button[^>]*data-tie="([^"]*)" aria-pressed="true"/g)].map((m) => m[1]);
+    expect(distinct(pressed).length).toBe(1);
+    expect(pressed.length).toBe(tiesIn(markup, 'button').filter((id) => id === pressed[0]).length);
     for (const { label } of story.actors) expect(text(markup)).toContain(label);
     expect(text(markup)).not.toMatch(/\b[a-z]+_[a-z_]+\b/);
     // A record whose years are not on this page is told, not drawn.
+    expect(text(markup)).toContain('More ties, told in words (1)');
     expect(text(markup)).toContain('A record of another page.');
+  });
+
+  it('draws the ties of other dossiers that a story brings, each in its own years', () => {
+    for (const [file, its] of told) {
+      const { bonds, undated } = gather(file, its, nameOf);
+      expect(undated).toEqual([]);
+      const brought = its.records!.filter((t) => !file.ties.some((own) => own.id === t.id));
+      expect(brought.length).toBeGreaterThan(0);
+      for (const { id, yearFrom, yearTo } of brought) expect(bonds.find((b) => b.tie === id)).toMatchObject({ from: yearFrom, to: yearTo });
+    }
+  });
+
+  it('gives a record the same words in the diagram as in the list', () => {
+    for (const [file, its] of told) for (const year of [1660, 1700, 1788]) {
+      const markup = html(file, year, its);
+      expect(distinct(tiesIn(markup, 'button'))).toEqual(tiesIn(markup, 'li'));
+      const list = text(markup.slice(markup.indexOf('as a list</summary>')));
+      for (const b of activeIn(gather(file, its, nameOf).bonds, year)) expect(list).toContain(`${b.a.label} and ${b.b.label}`);
+    }
   });
 });

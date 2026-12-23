@@ -46,9 +46,8 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
         pair([el('span', { class: 'tbl-faint' }, one('enslaved', 3000)), 'from another year'], [span(), 'a range']), row(el('span', { class: 'tbl-none' }), 'No record found'), row(el('span', { class: 'tbl-peg' }), 'Counted with a neighbour'), row(el('span', { class: 'tbl-cross' }), 'Come closer for its count')),
     ] },
     { layer: 'trade', about: 'Key to Trade', marks: [
-      line(people(), 'People brought from Africa.', ...either('A stroke is 100 people landed in an average year, by SlaveVoyages’ model. ', 'The wider, the more people landed in an average year, by SlaveVoyages’ model. ')),
-      line(sugar(), 'Goods shipped away.', ...either(`A thread is ${number(THREAD)} tonnes a year. Hatched: estimated. Dashed: worked out. Dotted: weight unknown, not small. Two threads apart: sold on. Fainter: another year.`, 'The wider, the more. Hatched: estimated, and widened so that it shows. Dashed: weight unknown or worked out, or sold on. Fainter: another year.')),
-      el('div', { class: 'tbl-goods' }, el('label', {}, 'Goods to show ', menu), el('span', {}, native(), ' Native people taken captive')),
+      line(people(), 'People brought from Africa.', ...either('A stroke is 100 landed in an average year, by SlaveVoyages’ model.', 'Wider: more landed in an average year, by SlaveVoyages’ model.'), el('span', { class: 'tbl-native-taken' }, native(), ' Native people taken captive')),
+      line(el('span', { class: 'tbl-goods' }, sugar(64), menu), 'Goods shipped away.', ...either(`A thread is ${number(THREAD)} tonnes a year. Hatched: estimated. Dashed: worked out. Dotted: weight unknown, not small. Two threads apart: sold on. Fainter: another year.`, 'The wider, the more. Hatched: estimated, and widened so that it shows. Dashed: weight unknown or worked out, or sold on. Fainter: another year.')),
     ] },
     { layer: 'land', about: 'Key to Land', marks: [
       list(...Object.keys(METAL).map(crown), row(swatch(OWN), 'Native, Maroon'), row(swatch(OTHER), 'Others, named'), row(swatch(METAL.spain!.color, 0, true), 'Only claimed, by the crown of that colour'), row(el('i', { class: 'tbl-metal tbl-blurred' }), 'Blurred edge: we infer where it ran')),
@@ -88,8 +87,9 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
     turns = [];
     for (const cell of laid.filter((one) => one !== first && one !== manner).concat(laid.filter((one) => one === manner))) {
       const last = turns.at(-1);
-      if (last && long([...last, cell]) <= left) last.push(cell); else turns.push([...stays, cell]);
+      if (last && long([...last, cell]) <= left) last.push(cell); else turns.push(long([...stays, cell]) <= left ? [...stays, cell] : [cell]);
     }
+    if (stays.length && !turns.some((list) => list.includes(first))) turns.unshift(stays);
     turn = Math.min(turn, turns.length - 1);
     lay();
   }

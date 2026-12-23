@@ -22,11 +22,11 @@ const piece = ({ group, low, high, kind, year, when }: PeoplePart): Piece => ({ 
  *  Households, fighting men and people counted for a tax are not people counted one by one, so they give no squares: `asides` tells them. */
 export function pieces(mark: PeopleMark | undefined): Piece[] {
   if (!mark) return [];
-  // A figure for all Black people may take in the enslaved beside it, and `other` may overlap its neighbours: the page tells both in words.
-  const divided = mark.parts.some(({ basis, group }) => basis === 'people' && group === 'african_enslaved');
-  const parts = mark.parts.filter(({ basis, group }) => basis === 'people' && group !== 'other' && !(group === 'african_all' && divided)).map(piece);
-  if (parts.length) return parts.sort((a, b) => PARTS.indexOf(a.part) - PARTS.indexOf(b.part));
-  return mark.total?.basis === 'people' ? [piece(mark.total)] : [];
+  // The layer has already left out any record that counts the same people twice.
+  const parts = mark.parts.filter(({ basis }) => basis === 'people'), { total } = mark, whole = total?.basis === 'people' ? [piece(total)] : [];
+  // A total of the year itself says more of it than groups from other years.
+  if (!parts.length || (whole.length && total!.when === 'exact' && parts.every(({ when }) => when === 'near'))) return whole;
+  return parts.map(piece).sort((a, b) => PARTS.indexOf(a.part) - PARTS.indexOf(b.part));
 }
 export const asides = (mark: PeopleMark | undefined): PeoplePart[] => (mark ? [...mark.parts, ...(mark.total ? [mark.total] : [])] : []).filter(({ basis }) => basis !== 'people' && basis !== 'not_people');
 
