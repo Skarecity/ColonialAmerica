@@ -142,7 +142,9 @@ export function who(fact: PageFact): { label: string; part: string } {
     const group = fact.metric.startsWith('captives') || fact.group === 'other' || fact.group === 'total' ? '' : labelOf(fact.group);
     return { label: MOVED[fact.metric]!, part: [group, fact.scope === 'whole' ? '' : fact.scope].filter(Boolean).join(', ') };
   }
-  const label = fact.basis !== 'people' ? (OTHER_COUNTS[fact.metric] ?? OTHER_COUNTS[fact.basis] ?? 'Other counts') : labelOf(fact.group);
+  // A total of some of the people is never told as a total of everyone.
+  const label = fact.basis !== 'people' ? (OTHER_COUNTS[fact.metric] ?? OTHER_COUNTS[fact.basis] ?? 'Other counts')
+    : fact.group === 'total' && !isWhole(fact) ? 'Part of the people' : labelOf(fact.group);
   if (fact.group === 'other' && !isWhole(fact)) return { label: upper(fact.scope.slice('only '.length)), part: '' };
   const group = fact.basis !== 'people' && fact.group !== 'total' && GROUPS[fact.group] ? GROUPS[fact.group]!.label : '';
   return { label, part: [group, fact.scope === 'whole' ? '' : fact.scope].filter(Boolean).join(', ') };

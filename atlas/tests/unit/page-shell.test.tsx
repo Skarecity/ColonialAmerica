@@ -65,7 +65,7 @@ describe('the page of a place', () => {
   });
 
   it('says on the card which part of the people a figure counts', () => {
-    expect(card(load('dominica'), 1750)).toContain('Everyone only French settlers and the people they enslaved 3,032 source estimated , 1745');
+    expect(card(load('dominica'), 1750)).toContain('Part of the people only French settlers and the people they enslaved 3,032 source estimated , 1745');
     const kitts = card(load('st_kitts'), 1680);
     expect(kitts).toContain('Enslaved people only the English part 1,436');
     expect(kitts).toContain('White people only the English part 1,897');
@@ -81,6 +81,7 @@ describe('the page of a place', () => {
         expect(text, `${id} ${year}`).not.toMatch(/\b(NaN|undefined|null)\b/);
         for (const fact of toldFor(peopleOf(file).rows, year).flatMap(({ facts }) => facts)) {
           if (isWhole(fact)) expect(text, `${id} ${year}`).toContain(labelOf(fact.group));
+          if (fact.group === 'total' && fact.basis === 'people' && !isWhole(fact)) expect(text, `${id} ${year}`).toContain('Part of the people');
           expect(text, `${id} ${year}`).toContain(`${amount(fact)!.replace(/ people$/, '')} source ${fact.kind}`);
           if (fact.scope !== 'whole') expect(text.toLowerCase(), `${id} ${year}`).toContain(fact.scope.replace(/^only /, '').toLowerCase());
         }
@@ -96,6 +97,12 @@ describe('the page of a place', () => {
       }
     }
     expect(words(page(load('kalinago'), 1650))).toMatch(/1650: held land, all or in part, on .*Dominica , .* and [^,.]+ \. \d+ sources/);
+  });
+
+  it('gives the Dutch islands only their part of St Martin', () => {
+    const text = words(page(load('st_martin'), 1788));
+    expect(text).toContain('The Dutch part of the island belongs with the Dutch Caribbean islands.');
+    expect(text).not.toContain('Part of the Dutch Caribbean islands');
   });
 
   it('says so when a place is only partly built', () => {

@@ -45,8 +45,10 @@ const article = (name: string) => (/^(?!The |.* and ).*(islands|indies|caribbean
 
 /** `mark`: the comma or full stop after the name, which would otherwise be free to begin the next line. */
 function PlaceLink({ row, open, mark }: { row: PlaceRow; open: (id: string) => void; mark?: string }) {
-  const link = <button type="button" className="tbl-link" onClick={() => open(row.id)}>{row.name}</button>;
-  return mark ? <span className="pg-keep">{link}{mark}</span> : link;
+  // A long name may break over two lines, so its stop goes inside the link and cannot be left alone at the edge.
+  const long = Boolean(mark) && row.name.length > 28;
+  const link = <button type="button" className="tbl-link" onClick={() => open(row.id)}>{row.name}{long && mark}</button>;
+  return mark && !long ? <span className="pg-keep">{link}{mark}</span> : link;
 }
 
 /** Who held the place in the year, in the words of the map, with the sources that this page has. */
@@ -87,7 +89,8 @@ function Family({ place, data, placeOf, openPlace }: Shared & { place: PlaceRow;
   const parts = data.places.filter((row) => row.partOf === place.id && (row.built || row.partial));
   if (!group && parts.length === 0) return null;
   return <div className="pg-family">
-    {group && <p>Part of {article(group.name)}<PlaceLink row={group} open={openPlace} mark="." />{place.kind === 'colony' && (group.built || group.partial) && ` What the sources tell only of ${article(group.name)}${group.name.replace(/^The /, 'the ')} together is on that page.`}</p>}
+    {group && place.id === 'st_martin' && <p>The Dutch part of the island belongs with {article(group.name)}<PlaceLink row={group} open={openPlace} mark="." /></p>}
+    {group && place.id !== 'st_martin' && <p>Part of {article(group.name)}<PlaceLink row={group} open={openPlace} mark="." />{place.kind === 'colony' && (group.built || group.partial) && ` What the sources tell only of ${article(group.name)}${group.name.replace(/^The /, 'the ')} together is on that page.`}</p>}
     {parts.length > 0 && <p className="tbl-links"><span>{place.kind === 'nation' ? 'Their own pages:' : 'Within it:'}</span>{parts.map((row) => <PlaceLink key={row.id} row={row} open={openPlace} />)}</p>}
   </div>;
 }
