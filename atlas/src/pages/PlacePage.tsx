@@ -226,6 +226,9 @@ export function PlaceView({ file, story, data, year, openPlace, folded = false }
 
 // ---- Loading
 
+/** The places whose story is written. For the others there is no file to ask for, and a browser reports every request that finds none as an error. */
+export const STORIES: ReadonlySet<string> = new Set(['barbados', 'kalinago', 'saint_domingue']);
+
 /** The story of a place, or null where none is written yet. A server without the file may answer with its start page instead. */
 export async function loadStory(id: string, get: (address: string) => Promise<Response> = (address) => fetch(address)): Promise<StoryFile | null> {
   const response = await get(`./data/story/${id}.json`);
@@ -249,8 +252,7 @@ async function loadAll(id: string, given: AtlasData | undefined, named: (place: 
   const place = data.places.find((row) => row.id === id);
   named(place);
   if (!place || !(place.built || place.partial)) return { id, at: 'unbuilt', place, data };
-  // A story is written only for a place that is to have a full page. For the others there is no file to ask for.
-  const [file, story] = await Promise.all([loadPlace(id), place.page === 'full' ? loadStory(id) : null]);
+  const [file, story] = await Promise.all([loadPlace(id), STORIES.has(id) ? loadStory(id) : null]);
   return { id, at: 'ready', file, story, data };
 }
 

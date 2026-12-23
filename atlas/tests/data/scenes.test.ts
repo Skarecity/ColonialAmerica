@@ -13,7 +13,7 @@ const MOST_TRIANGLES = 250_000;
 const MOST_BYTES = 8_000_000;
 
 interface Gltf {
-  nodes?: { name?: string; mesh?: number; children?: number[]; extensions?: { EXT_mesh_gpu_instancing?: { attributes: Record<string, number> } } }[];
+  nodes?: { name?: string; mesh?: number; children?: number[]; matrix?: number[]; translation?: number[]; extensions?: { EXT_mesh_gpu_instancing?: { attributes: Record<string, number> } } }[];
   meshes?: { name?: string; primitives: { mode?: number; indices?: number; attributes: Record<string, number> }[] }[];
   accessors?: { count: number; bufferView?: number; byteOffset?: number; componentType: number; min?: number[]; max?: number[] }[];
   bufferViews?: { byteOffset?: number; byteStride?: number }[];
@@ -100,6 +100,13 @@ describe.each(names)('the scene %s', (name) => {
     expect(drawn.length).toBeGreaterThan(0);
     const strange = [...drawn.map((node) => node.name), ...meshes.map((mesh) => mesh.name)].filter((mesh) => !objectOf(mesh ?? '', objects));
     expect(strange).toEqual([]);
+  });
+
+  it('has a model whose things stand apart, each in its own place', (context) => {
+    if (!existsSync(file)) context.skip(`public/scenes/${name}.glb is not made yet`);
+    const { nodes = [] } = describeModel(readFileSync(file));
+    const spots = nodes.filter(({ mesh }) => mesh !== undefined).map((node) => `mesh ${node.mesh} at ${(node.matrix?.slice(12, 15) ?? node.translation ?? [0, 0, 0]).map((v) => v.toFixed(2)).join(' ')}`);
+    expect(spots.filter((spot, i) => spots.indexOf(spot) !== i)).toEqual([]);
   });
 
   it('has a model that states its sizes in the numbers as they are stored', (context) => {

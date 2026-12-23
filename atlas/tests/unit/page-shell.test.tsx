@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import type { AtlasData } from '../../src/data/load.ts';
 import type { PlaceFile } from '../../src/model/data.ts';
-import { loadStory, mainGoods, PlacePage, PlaceView } from '../../src/pages/PlacePage.tsx';
+import { loadStory, mainGoods, PlacePage, PlaceView, STORIES } from '../../src/pages/PlacePage.tsx';
 import { amount, itemsOf, SourceDrawer } from '../../src/pages/SourceDrawer.tsx';
 import { isWhole, labelOf, peopleOf, toldFor } from '../../src/pages/sections/people-chart.ts';
 import { Sources } from '../../src/pages/sections/Sources.tsx';
@@ -171,9 +171,10 @@ describe('the story file', () => {
     expect(await loadStory('nevis', answer(404, '', 'text/plain'))).toBeNull();
     expect(await loadStory('nevis', answer(200, '<!doctype html>', 'text/html'))).toBeNull();
   });
-  it('is only there for a place that is to have a full page, for the page asks for no other', () => {
-    const cards = readdirSync(new URL('../../public/data/story', import.meta.url)).filter((name) => data.places.find(({ id }) => `${id}.json` === name)?.page !== 'full');
-    expect(cards).toEqual([]);
+  it('is asked for only where one is written, and then always', () => {
+    const written = readdirSync(new URL('../../public/data/story', import.meta.url)).map((name) => name.replace(/\.json$/, ''));
+    expect([...STORIES].sort()).toEqual(written.sort());
+    expect(written.filter((id) => data.places.find((place) => place.id === id)?.page !== 'full')).toEqual([]);
   });
   it('is an error where the server fails', async () => {
     await expect(loadStory('nevis', answer(500, '', 'text/plain'))).rejects.toThrow('500');
