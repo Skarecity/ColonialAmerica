@@ -3,9 +3,10 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { type AtlasData, loadPlace, loadTrade } from '../data/load.ts';
 import type { PlaceFile } from '../model/data.ts';
 import { type OpenSource, Cited, SourceContext } from '../pages/cite.tsx';
-import { KindMark, SourceDrawer } from '../pages/SourceDrawer.tsx';
+import { itemsOf, KindMark, SourceDrawer } from '../pages/SourceDrawer.tsx';
 import type { Subject } from './TableMap.ts';
 import { CrossingsPanel } from './layers/CrossingsPanel.tsx';
+import { titleOf } from './layers/trade.ts';
 import type { LandMark, Scene } from './marks.ts';
 import { upper } from './table/words.ts';
 
@@ -50,8 +51,8 @@ function contents({ subject, scene, data, openPlace, about }: Omit<Props, 'close
   }
   if (subject.type === 'goods') {
     const now = scene.routes.find(({ id }) => id === subject.mark.id), mark = now ?? subject.mark;
-    const { good, from, to, label, kind, model, item, legal } = mark;
-    return { name: `${upper(good.replaceAll('_', ' and '))}, ${nameOf(from)} to ${nameOf(to)}`, body: <>
+    const { from, to, label, kind, model, item, legal } = mark;
+    return { name: titleOf(mark), body: <>
       {!now && <p className="pg-status">This record is not for {year}, so its line is not on the map now.</p>}
       <p>{label} <Cited items={[item]} about={label} /></p>
       <p><KindMark kind={kind} model={model} /></p>
@@ -76,7 +77,7 @@ function contents({ subject, scene, data, openPlace, about }: Omit<Props, 'close
   return { name, body: <><p className="tbl-note">{year}</p>{marks.map(tell)}{placeOf(page) && <p className="tbl-links">{link(page)}</p>}</> };
 }
 
-/** The drawer needs the file that holds the passage: that of the dossier an item is named after. */
+/** The drawer needs the file that holds the passage. */
 function Source({ items, data, close }: { items: string[]; data: AtlasData; close: () => void }) {
   const [file, setFile] = useState<PlaceFile | 'failed' | null>(null);
   useEffect(() => {
@@ -88,13 +89,20 @@ function Source({ items, data, close }: { items: string[]; data: AtlasData; clos
   return file && <SourceDrawer items={items} file={file} story={null} onClose={close} />;
 }
 
-async function fileOf(item: string, data: AtlasData): Promise<PlaceFile> {
+/** A record stands in the files of the places that it names. Only if none of them has it, it is in the file of the dossier it is named after. */
+export async function fileOf(item: string, data: AtlasData, get?: Parameters<typeof loadPlace>[1]): Promise<PlaceFile> {
   const { source, warn } = data.flows.crossings;
   if (item === source.id) {
     const cite = { item, dossier: 'slavevoyages', text: `${source.citation} ${warn}`, sourceIds: [source.id], verification: 'read_in_source' as const };
     return { ...NOTHING, land: { cites: { [item]: cite } }, sources: [source], place: data.places[0]! };
   }
-  const id = item.split('/')[0]!, place = data.places.find((row) => row.id === id);
-  return place && (place.built || place.partial) ? loadPlace(id) : { ...(await loadTrade(id)), place: data.places[0]! };
+  const dossier = item.split('/')[0]!, flow = data.flows.flows.find(({ id }) => id === item), event = data.events.find(({ id }) => id === item);
+  for (const id of new Set([...(flow ? [flow.from, flow.to] : []), ...(event?.places ?? []), dossier])) {
+    const place = data.places.find((row) => row.id === id);
+    if (!place || !(place.built || place.partial)) continue;
+    const file = await loadPlace(id, get);
+    if (itemsOf(file, null).has(item)) return file;
+  }
+  return { ...(await loadTrade(dossier, get)), place: data.places[0]! };
 }
 const NOTHING = { facts: [], lines: [], flows: [], ties: [], life: [], economy: [], motherCountry: [], events: [], quotes: [], disputes: [], gaps: [] };
