@@ -11,8 +11,19 @@ import html, json, os, re, sys, urllib.parse, urllib.request
 CACHE = os.environ.get("SRC_CACHE", os.path.join(tempfile.gettempdir(), "atlas-sources"))
 UA = {"User-Agent": "research-text-reader/1.0"}
 
+# Hosts that a request may be sent on to. Full texts come from archive.org itself; its numbered servers are closed to us
+# unless SRC_SERVERS names them (commas between).
+OPEN = {"archive.org", "www.gutenberg.org", *filter(None, os.environ.get("SRC_SERVERS", "").split(","))}
+
+class KnownHosts(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        host = urllib.parse.urlsplit(newurl).hostname
+        if host not in OPEN:
+            raise SystemExit(f"{req.full_url}: sent on to {host}, which is not open to us. Not asked.")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
 def get(url, timeout=40):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+    with urllib.request.build_opener(KnownHosts).open(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
         return r.read().decode("utf-8", "ignore")
 
 def path_for(ref):
