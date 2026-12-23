@@ -1,23 +1,32 @@
 {
-  "about": "Judgements on the tables that a dossier holds under `series` or `tables`, one row for each year. `npm run data` makes one figure or flow of each year of a column, with the id dossier/ser/run/year, and /suffix where a run gives more than one column. No number stands here: each comes from the dossier. `text`, `warn` and `note` may name another column of the same row in curly brackets. `years` keeps only those years, and `skip` leaves out years that stand in the dossier as single items. `doubt_years` are the years whose `reading_doubt` in the dossier is about this column. `within` names larger counts, by overlap name or by item id, each with the years it covers. `map`: a run on the map is drawn in its own years only, and never stands in for another; with `whole` it is also the one line of its trade in those years, with `year` one line among others; without it the run is for the pages only, and stands only in the file of its place. `blank_years`: the source has the year and enters nothing.",
+  "about": "Judgements on the tables that a dossier holds under `series` or `tables`, one row for each year. `npm run data` makes one figure or flow of each year of a column, with the id dossier/ser/run/year, and /suffix where a run gives more than one column. No number stands here: each comes from the dossier. `text`, `warn` and `note` may name another column of the same row in curly brackets. `years` keeps only those years, and `skip` leaves out years that stand in the dossier as single items. `cautions` adds words to the caution of one year (`1702`) or of several (`1699-1754`). `doubt_years` are the years whose `reading_doubt` in the dossier is about this column. `within` names larger counts, by overlap name or by item id, each with the years it covers. `map`: a run on the map is drawn in its own years only, and never stands in for another; with `whole` it is also the one line of its trade in those years, with `year` one line among others; without it the run is for the pages only, and stands only in the file of its place. `blank_years`: the source has the year and enters nothing.",
   "runs": [
     {
       "table": "flow_sugar/british_sugar_customs_1699_1775", "columns": ["imported_cwt"], "map": "whole", "unit": "cwt", "verification": "read_in_source",
       "why_read": "The table says that we read it ourselves, in three editions of Edwards and in Macpherson, and compared them.",
       "flow": { "good": "sugar", "per": "year", "leg": "first", "legal": "recorded", "kind": "counted", "rule": "warn", "why": "Customs figures for all the British islands together. Legal trade only.", "overlap": "sugar-british_west_indies-england" },
       "text": { "1699": "Sugar from the British islands entered at the English customs in {year}.", "1755": "Sugar from the British islands entered at the customs of Great Britain in {year}." },
+      "cautions": { "1699-1754": "Until 1754 for England alone, without Scotland.", "1755-1775": "From 1755 Scotland is counted too." },
       "sources_from": { "macpherson3": 1760 },
       "doubt_years": [1709, 1714, 1718, 1726, 1728, 1745, 1754],
       "within": { "sugar_imported-england-1700": [1700, 1700], "flow_sugar/obs/002": [1710, 1710], "sugar_imported-england-1720": [1720, 1720], "sugar_imported-england-1730": [1730, 1730], "sugar_imported-england-1740": [1740, 1740], "sugar_imported-england-1750": [1750, 1750], "sugar_imported-england-1760": [1760, 1760], "sugar_imported-england-1770": [1770, 1770], "sugar_imported-england-1775": [1775, 1775] }
     },
     {
-      "table": "flow_sugar/british_sugar_customs_1699_1775", "columns": ["raw_reexported_cwt"], "suffix": "reexported", "unit": "cwt", "verification": "read_in_source",
+      "table": "flow_sugar/british_sugar_customs_1699_1775", "columns": ["raw_reexported_cwt"], "suffix": "reexported", "unit": "cwt", "verification": "read_in_source", "years": [1699, 1754],
       "why_read": "As for the sugar brought in. The source names no country it went to, so there is no line on the map.",
       "fact": { "kind": "counted", "model": null, "rule": "warn", "why": "Raw sugar only, by the customs figures. The source does not say where it went.", "place": "england", "scope": "only raw sugar from England", "basis": "not_people", "series": "sugar_reexported" },
-      "text": { "1699": "Sugar from the British islands sent out of England again in {year}.", "1755": "Sugar from the British islands sent out of Great Britain again in {year}." },
+      "text": { "1699": "Sugar from the British islands sent out of England again in {year}." },
       "sources_from": { "macpherson3": 1760 },
-      "doubt_years": [1701, 1774],
+      "doubt_years": [1701],
       "skip": { "1700": "flow_sugar/obs/011", "1753": "flow_sugar/obs/012" }
+    },
+    {
+      "table": "flow_sugar/british_sugar_customs_1699_1775", "columns": ["raw_reexported_cwt"], "suffix": "reexported", "unit": "cwt", "verification": "read_in_source", "years": [1755, 1775],
+      "why_read": "As for the sugar brought in. From 1755 the customs of Scotland are in the figures too, so these years have a scope of their own, and no line joins them to the years before.",
+      "fact": { "kind": "counted", "model": null, "rule": "warn", "why": "Raw sugar only, by the customs figures. The source does not say where it went.", "place": "england", "scope": "only raw sugar from Great Britain", "basis": "not_people", "series": "sugar_reexported" },
+      "text": { "1755": "Sugar from the British islands sent out of Great Britain again in {year}." },
+      "sources_from": { "macpherson3": 1760 },
+      "doubt_years": [1774]
     },
     {
       "table": "flow_sugar/english_imports_by_colony_1727_1730_cwt", "columns": ["Barbados"], "suffix": "barbados", "unit": "cwt", "verification": "read_in_source", "years": [1727, 1729],
@@ -111,8 +120,8 @@
     }
   ],
   "left_out": {
-    "flow_sugar/jamaica_sugar_exports_1736_1752": "The number of every year already stands in words beside the two averages on Jamaica's page, and the files are near their limit of size.",
-    "flow_sugar/jamaica_sugar_into_london_1756_1772": "The number of every year already stands in words beside the two averages on Jamaica's page, and the files are near their limit of size.",
+    "flow_sugar/jamaica_sugar_exports_1736_1752": "The number of every year already stands in words beside the two averages on Jamaica's page. With this table and the next as rows of their own, all the files together would pass their limit of 6 MB.",
+    "flow_sugar/jamaica_sugar_into_london_1756_1772": "The number of every year already stands in words beside the two averages on Jamaica's page. With this table and the one before as rows of their own, all the files together would pass their limit of 6 MB.",
     "flow_sugar/snapshot_about_1790_tonnes": "Our own conversions of figures that already stand as single items.",
     "flow_sugar/duty_on_sugar_to_north_america_1745_1751": "Money raised by a duty at two rates, which does not give the weight of the sugar.",
     "flow_sugar/sugar_into_great_britain_by_island_1773": "Every row already stands as a single item on the page of its island.",

@@ -116,8 +116,10 @@ const EVENT_WORDS: Record<string, { title?: string; warn?: string }> = {
   'taino_kalinago/evt/014': { warn: 'How many people were shipped is not settled: one account has 2,248 put aboard, another 2,026 landed, and we have seen both only in search results.' },
 };
 
-/** One end of a movement of people that its name gives too broadly. The raids of 1509 to 1514 were on the Lucayan people of the Bahamas, not on Bermuda. */
+/** One end of a movement of people that its name gives too broadly. */
 const FLOW_ENDS: Record<string, { from?: string; to?: string }> = {
+  // The raids of 1509 to 1518 were on the Lucayan people of the Bahamas, not on Bermuda.
+  'santo_domingo/flw/002': { from: 'bahamas' },
   'taino_kalinago/flw/001': { from: 'bahamas' },
 };
 
@@ -128,6 +130,9 @@ const TOLD_WORDS: Record<string, { text?: string; labour?: string; warn?: string
     labour: 'Enslaved and free Black hucksters',
     text: 'The enslaved took an active part in the island\'s food market. They sold vegetables they had grown or saved from rations, small livestock, poultry, fodder and firewood, in spite of laws meant to stop them. Many townspeople, white people among them, depended on it.',
   },
+  // The people sold are named by the text, never as what a ship carried.
+  'ceded_islands/eco/006': { labour: 'Merchants and ship crews' },
+  'flow_sugar/eco/010': { labour: 'Ship crews' },
 };
 
 /** Areas of areas/caribbean.geojson that are no place of their own, and the place whose page tells who held them. */
@@ -316,9 +321,28 @@ const REWORDED: [from: string, to: string][] = [
   ['treaties of 1739; see above.', 'treaties of 1739.'],
   [' (see the observations)', ''],
   ['The biggest British sugar flow', 'The biggest British sugar trade'],
-  ['The flows here are onward shipments', 'The figures here are onward shipments'],
   ['; archive.org scan ashorthistoryba00frergoog', ''],
   ['Both are marked as recalled.', 'Both come from general knowledge.'],
+  // People are not imports, exports or deliveries.
+  ['does not add up to its printed import total', 'does not add up to its printed total of people brought in'],
+  ["the exports match the Report's own total of 137,014 exactly, and the imports come within 310", "the people sent out match the Report's own total of 137,014 exactly, and the people brought in come within 310"],
+  ['What the French Guinea Company delivered.', 'How many people the French Guinea Company brought.'],
+  ['counts people delivered to Spanish America', 'counts people taken to Spanish America'],
+  ['South Sea Company deliveries by port now come from', 'The numbers of people whom the South Sea Company brought to each port now come from'],
+  ['has a table of deliveries for 1714-39', 'has a table of the people whom the Company brought in 1714-39'],
+  ['The flows here are onward shipments only', 'The figures here count only people sold on from one colony to another'],
+  ['the Royal African Company delivered 46,396 people', 'the Royal African Company brought 46,396 people'],
+  ['takes on the supply of Spanish America: 38,250 people in nine years.', 'takes on a contract to bring 38,250 people to Spanish America in nine years.'],
+  ["Jamaica's recorded exports of enslaved people fall from", 'The number of enslaved people recorded as sent out of Jamaica falls from'],
+  ['Slave imports. Bolingbroke', 'How many enslaved people were brought in. Bolingbroke'],
+  ["Trinidad's slave imports after 1783 are mixed with Tobago's", 'The enslaved people brought to Trinidad after 1783 are counted together with those brought to Tobago'],
+  ['had captured the supply of captives to Spanish America', 'had taken over the sale of captives to Spanish America'],
+  ['licensed private contractors to supply captives', 'licensed private contractors to bring captives'],
+  ["About 3,600 people were delivered to Spain's mainland colonies", "About 3,600 people were taken to Spain's mainland colonies"],
+  ['agreed to deliver a thousand Africans to them', 'agreed to bring a thousand Africans to them'],
+  ['He was asking for more slave imports', 'He was asking for more enslaved people to be brought in'],
+  ['Not what the average person fetched.', 'Not what the average person was sold for.'],
+  ['A cargo in 1722 fetched 125 a head.', 'The people on one ship in 1722 were sold for 125 each.'],
   // Orders to those who draw the atlas, turned into what they mean for a reader.
   [' Show it as a claim, dashed, never as a border.', ' It was a claim on paper, not a border.'],
   ['so do not draw a rise from it to 1757', 'so it does not show a rise to 1757'],
@@ -483,6 +507,7 @@ export interface Run {
   years?: Span;
   skip?: Record<string, string>;
   doubt_years?: number[];
+  /** Words added to the caution of one year (`1702`) or of several (`1699-1754`). */
   cautions?: Record<string, string>;
   within?: Record<string, Span>;
   map?: 'whole' | 'year';
@@ -494,6 +519,13 @@ interface RunTable { source_ids: string[]; verification?: Cite['verification']; 
 type YearRow = Record<string, unknown> & { year: number };
 
 const readRuns = (): Run[] => (JSON.parse(readFileSync(join(import.meta.dirname, '../../curation/series.json'), 'utf8')) as { runs: Run[] }).runs;
+
+/** `1702` or `1699-1754`, as curation/series.json writes the years of a caution. */
+function spanOf(years: string): Span {
+  const [from = NaN, to = from] = years.split('-').map(Number);
+  if (!(from <= to)) throw new Error(`"${years}" in curation/series.json is no year and no span of years.`);
+  return [from, to];
+}
 
 /** Every kind of table as one row for each year, with a value under the name of each column. */
 function yearRows({ columns = [], rows }: RunTable): YearRow[] {
@@ -671,6 +703,7 @@ class Compiler {
     const table = must(series[name] ?? tables[name], `${id} has no table ${name}, which curation/series.json names.`);
     const rows = yearRows(table).filter(({ year }) => !run.skip?.[year] && gapTo(run.years ?? [year, year], year) === 0);
     const within = Object.entries(run.within ?? {}).map(([whole, years]) => ({ whole: this.nameOf(whole), years }));
+    const cautions = Object.entries(run.cautions ?? {}).map(([years, caution]) => ({ years: spanOf(years), caution }));
     if (run.flow && run.blank_years) this.blank.set(run.flow.overlap, run.blank_years);
     for (const row of rows) {
       const { year } = row;
@@ -684,7 +717,7 @@ class Compiler {
       const [, text = ''] = must(Object.entries(run.text).filter(([from]) => Number(from) <= year).at(-1), `${run.table} has no text for ${year}.`);
       const doubt = run.doubt_years?.includes(year) ? `The old print is hard to read for this year: ${String(row.reading_doubt)}.` : '';
       const judged = must(run.flow ?? run.fact, `${run.table} is neither a flow nor a figure.`);
-      const why = [words(judged.why), run.cautions?.[year], doubt].filter(Boolean).join(' ');
+      const why = [words(judged.why), ...cautions.filter(({ years }) => gapTo(years, year) === 0).map(({ caution }) => caution), doubt].filter(Boolean).join(' ');
       const value = sum(known.map(([, part]) => part));
       const kg = weightOf(run.unit, this.rules);
       const tonnes = kg?.map((weight) => Number(((value * weight) / 1000).toPrecision(5))) as Span | undefined;
@@ -921,10 +954,8 @@ class Compiler {
         const rank = (mark: Mark): number[] => [Number(isPart(mark)), gapTo(mark.years, year), ...mark.order];
         return near.sort((a, b) => compare(rank(a), rank(b)) || byId(a, b)).slice(0, 1);
       });
-      // A region gives way to a record of one place in it, unless only the region's own was counted in this very year.
-      const isOfYear = (mark: Mark): boolean => gapTo(mark.years, year) === 0;
-      const givesWay = (mark: Mark): boolean => mark.wide
-        && !(mark.kept.flow?.kind === 'counted' && isOfYear(mark) && !nearest.some((other) => !other.wide && isOfYear(other) && clashes.get(mark)?.has(other)));
+      // A region gives way to a record of one place in it, but not in a year when its own shipments were counted.
+      const givesWay = (mark: Mark): boolean => mark.wide && !(mark.kept.flow?.kind === 'counted' && gapTo(mark.years, year) === 0);
       const rank = (mark: Mark): number[] => [Number(!mark.whole), Number(!mark.kept.flow), Number(givesWay(mark)), Number(isLesser(mark)), gapTo(mark.years, year), depth(mark)];
       nearest.sort((a, b) => compare(rank(a), rank(b)) || byId(a, b));
       const chosen: Mark[] = [];

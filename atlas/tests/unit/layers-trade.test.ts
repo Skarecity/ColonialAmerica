@@ -183,7 +183,7 @@ describe('label: what kind of trade it was', () => {
     expect(mark(1512, 'puerto_rico_trinidad/flw/001').label).not.toContain('as a group');
     expect(mark(1505, 'santo_domingo/flw/001').label).toMatch(/^Gold from Santo Domingo \(Hispaniola; the crown’s share alone\) to Spain/);
     expect(mark(1620, 'bermuda_bahamas/flw/002').label).toMatch(/^Tobacco from Bermuda and the Bahamas \(Bermuda alone\) to England/);
-    expect(mark(1787, 'leeward_islands/flw/009').label).toMatch(/^Rum from the Leeward Islands to the United States/);
+    expect(mark(1786, 'leeward_islands/flw/009').label).toMatch(/^Rum from the Leeward Islands to the United States/);
     expect(mark(1765, 'puerto_rico_trinidad/flw/007').label).toContain(' from Puerto Rico and Trinidad (five towns of Puerto Rico alone) to ');
     // The inspector reckoned the clothes of the people he had counted, all of them in Puerto Rico.
     expect(mark(1765, 'puerto_rico_trinidad/flw/008').label).toMatch(/^Cloth from .+ to Puerto Rico and Trinidad \(Puerto Rico alone\), 1765: /);

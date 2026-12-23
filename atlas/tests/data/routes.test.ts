@@ -142,6 +142,7 @@ describe('goods', () => {
         expect(line).toMatchObject({ from: 'british_west_indies', years: [year, year], when: 'exact', kind: 'counted' });
         expect(line!.amount).toContain(cwt.toLocaleString('en-GB'));
         expect(line!.label).toMatch(/all the British islands together\. Legal trade only\./);
+        expect(line!.label).toContain(year < 1755 ? 'Until 1754 for England alone, without Scotland.' : 'From 1755 Scotland is counted too.');
         // A hundredweight of 112 lb is 50.80 kg.
         for (const width of line!.width as [number, number]) expect(Math.abs(width / (cwt * 0.05080235) - 1)).toBeLessThan(0.0001);
       }

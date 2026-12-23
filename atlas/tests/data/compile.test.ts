@@ -338,6 +338,8 @@ describe('yearly tables', () => {
       // A hundredweight of 112 lb is 50.80 kg. Five figures are given.
       for (const tonnes of flow!.tonnes!) expect(Math.abs(tonnes / (value * 0.05080235) - 1)).toBeLessThan(0.0001);
       expect(flow!.warn).toMatch(/all the British islands together\. Legal trade only\./);
+      // Part of the jump from 1754 to 1755 is Scotland, which the customs figures take in from that year on.
+      expect([year, flow!.warn!.includes('Until 1754 for England alone, without Scotland.'), flow!.warn!.includes('From 1755 Scotland is counted too.')]).toEqual([year, year < 1755, year >= 1755]);
       // Two of the nine doubts are about the sugar sent out again, and stand with that figure.
       const [own, other] = [flow, page('england').facts.find((f) => f.id === `${sugarId(year)}/reexported`)];
       const [doubted, clear] = doubt?.startsWith('re-export') ? [other, own] : [own, other];
@@ -363,6 +365,19 @@ describe('yearly tables', () => {
     expect(again.map((f) => f.year)).toEqual(customs.map(({ year }) => year).filter((year) => ![1700, 1753].includes(year)));
     for (const f of again) expect([f.year, f.value]).toEqual([f.year, customs.find(({ year }) => year === f.year)!.raw_reexported_cwt]);
     expect(again.filter((f) => onMap.has(f.id) || !/does not say where it went/.test(f.warn ?? ''))).toEqual([]);
+  });
+
+  it('says of each year whether the customs were those of England or of Great Britain, and joins no line from the one to the other', () => {
+    const { facts, lines } = page('england');
+    const again = facts.filter((f) => f.metric === 'sugar_reexported' && !f.years && f.scope.startsWith('only raw sugar'));
+    expect(again).toHaveLength(77);
+    for (const f of again) expect([f.year, f.scope]).toEqual([f.year, `only raw sugar from ${f.year < 1755 ? 'England' : 'Great Britain'}`]);
+    // Macpherson was read for the years from 1760 on.
+    expect(again.filter((f) => f.id.includes('/ser/') && f.cite.sourceIds.includes('flow_sugar/macpherson3') !== (f.year >= 1760)).map((f) => f.id)).toEqual([]);
+    const sugar = new Map(facts.filter((f) => f.metric.startsWith('sugar_')).map((f) => [f.id, f.year]));
+    const joined = lines.flatMap(({ from, to }) => (sugar.has(from) && sugar.has(to) ? [[sugar.get(from)!, sugar.get(to)!]] : []));
+    expect(joined.length).toBeGreaterThan(60);
+    expect(joined.filter(([from, to]) => from! < 1755 && to! >= 1755)).toEqual([]);
   });
 
   it('never puts the people on a customs list with goods, on the map, or beside those landed from Africa as if they were more', () => {
@@ -398,6 +413,12 @@ describe('records of the very year', () => {
     }
   });
 
+  it('shows the rum of all the British islands counted in 1787 in that year, and that of the Leeward Islands alone in the years around it', () => {
+    const rum = (year: number) => out.flows.flows.filter((f) => f.good === 'molasses_rum' && f.to === 'united_states' && ['british_west_indies', 'leeward_islands'].includes(f.from) && inside(year, f.drawn)).map((f) => [f.id, f.value]);
+    expect(rum(1787)).toEqual([['flow_sugar/flw/017', 1620205]]);
+    for (const year of [1786, 1788]) expect(rum(year)).toEqual([['leeward_islands/flw/009', 665600]]);
+  });
+
   it('shows the people of Berbice counted in 1762 and of Guadeloupe counted in 1687 in those years', () => {
     const enslaved = (place: string, year: number) => out.factsMap.find((f) => f.place === place && f.metric === 'population' && f.group === 'african_enslaved' && inside(year, f.drawn));
     expect(enslaved('berbice', 1762)).toMatchObject({ year: 1762, value: 3833 });
@@ -416,15 +437,29 @@ describe('records of the very year', () => {
 
 describe('words about people', () => {
   it('never speaks of captive or moved people as of goods', () => {
-    const CARGO = /\bre-?export|\bimport(s|ed|ation)?\b|\bexport(s|ed)?\b|\bdeliver(ed|y|ies)\b|\bshipments?\b|\blading\b|\bcargo|\bsupply contract/i;
-    const people = everyPage.flatMap(([, data]) => [...withCopies(data.flows).filter((f) => ['captives', 'native_captives', 'migrants', 'deported'].includes(f.good)), ...withCopies(data.facts).filter((f) => f.id.includes('/ser/') && f.basis === 'people')]);
+    const CARGO = /\bre-?export|\bimport(s|ed|ation)?\b|\bexport(s|ed)?\b|\bdeliver(ed|y|ies)\b|\bshipments?\b|\blading\b|\bcargo|\bsupply contract|\bfetched\b|\bpesos a head\b/i;
+    const people = everyPage.flatMap(([, data]) => [...withCopies(data.flows).filter((f) => ['captives', 'native_captives', 'migrants', 'deported'].includes(f.good)), ...withCopies(data.facts).filter((f) => f.basis === 'people' || f.metric.startsWith('captive'))]);
+    const said = (x: PageFact | PageFlow) => `${'scope' in x ? x.scope : ''} ${x.cite.text} ${x.warn ?? ''} ${x.cite.formula ?? ''}`;
     expect(people.length).toBeGreaterThan(100);
-    expect([...new Set(people.filter((x) => CARGO.test(`${x.cite.text} ${x.warn ?? ''} ${x.cite.formula ?? ''}`)).map((x) => `${x.id}: ${x.cite.text} ${x.warn ?? ''} ${x.cite.formula ?? ''}`))]).toEqual([]);
+    expect([...new Set(people.filter((x) => CARGO.test(said(x))).map((x) => `${x.id}: ${said(x)}`))]).toEqual([]);
+  });
+
+  it('never tells in any passage of imports, exports or deliveries of people', () => {
+    const OF_PEOPLE = /\b(imports?|exports?|shipments?|deliver(y|ies)|supply) of (the )?(enslaved |captive )?(people|africans|slaves|captives)\b|\b(slave|captive)s? (imports?|exports?|shipments?|deliveries)\b|\bdeliver(ed)? ([\w,]+ ){0,2}(people|africans|slaves|captives)\b|\b(people|africans|slaves|captives) (were |it )?delivered\b|\bthemselves were the cargo\b|\bcargo was captive/i;
+    // What an old writer said, and the title of a book, stay as they are.
+    const told = (value: unknown, key = ''): string[] => {
+      if (typeof value === 'string') return ['evidence', 'citation', 'translation'].includes(key) ? [] : [value];
+      if (Array.isArray(value)) return value.flatMap((item) => told(item, key));
+      return typeof value === 'object' && value !== null ? Object.entries(value).flatMap(([name, item]) => told(item, name)) : [];
+    };
+    const slips = [...files].filter(([path]) => path.endsWith('.json')).flatMap(([path, text]) => told(JSON.parse(text)).filter((w) => OF_PEOPLE.test(w)).map((w) => `${path}: ${w}`));
+    expect([...new Set(slips)]).toEqual([]);
   });
 
   it('gives the corrected ends and words on the pages as well as on the map', () => {
     const on = (place: string, id: string) => withCopies(page(place).flows).find((f) => f.id === id);
-    expect(on('bahamas', 'taino_kalinago/flw/001')).toMatchObject({ from: 'bahamas', to: 'santo_domingo' });
+    // Two witnesses to one set of raids on the Lucayan people.
+    for (const id of ['taino_kalinago/flw/001', 'santo_domingo/flw/002']) for (const place of ['bahamas', 'santo_domingo']) expect(on(place, id), `${place} ${id}`).toMatchObject({ from: 'bahamas', to: 'santo_domingo' });
     expect(on('st_kitts', 'leeward_islands/flw/011')).toMatchObject({ from: 'st_eustatius', to: 'st_kitts' });
     expect(on('dominica', 'ceded_islands/flw/005')!.cite.text).toBe('Of 6,203 people landed at Dominica each year, four in five were sold on. Edwards names French and Spanish colonists as the buyers.');
     const [spanish] = everyPage.flatMap(([, data]) => withCopies(data.flows)).filter((f) => f.id === 'dutch_antilles/flw/007');
