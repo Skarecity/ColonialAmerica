@@ -25,7 +25,43 @@ const markOf = (from: AtlasData, place: string, year: number): PeopleMark => {
 const mark = (place: string, year: number): PeopleMark => markOf(data, place, year);
 const part = (m: PeopleMark, group: string, basis = 'people'): PeoplePart | undefined => m.parts.find((p) => p.group === group && p.basis === basis);
 const figures = (m: PeopleMark): PeoplePart[] => (m.total ? [...m.parts, m.total] : m.parts);
+/** What stands on the map: "european 1668", in the order of the mark. */
+const groupsOf = (m: PeopleMark): string[] => m.parts.map((p) => `${p.group} ${p.year}`);
 const inside = (year: number, { drawn }: MapFact): boolean => drawn.some(([from, to]) => from <= year && year <= to);
+
+/**
+ * Records that count the same people, listed by hand from the dossiers: the one that takes in the others, then those others. A star: the
+ * others are only a few of its people, so they never stand in its place.
+ */
+const TWICE: Record<string, string[]> = {
+  barbados: ['barbados/obs/008 > barbados/obs/007 barbados/obs/011 barbados/obs/012', '*barbados/obs/009 barbados/obs/010 barbados/obs/015 > barbados/obs/060'],
+  bahamas: ['bermuda_bahamas/obs/025 bermuda_bahamas/obs/027 bermuda_bahamas/obs/029 bermuda_bahamas/obs/059 > bermuda_bahamas/obs/031', 'bermuda_bahamas/obs/022 > bermuda_bahamas/obs/023'],
+  berbice: ['*guianas/obs/009 > guianas/obs/008'],
+  cayenne: ['guianas/obs/025 > guianas/obs/027'],
+  cuba: ['cuba/obs/006 > cuba/obs/002'],
+  curacao: ['dutch_antilles/obs/003 > dutch_antilles/obs/014'],
+  dominica: ['ceded_islands/obs/069 > ceded_islands/obs/002 ceded_islands/obs/003 ceded_islands/obs/004 ceded_islands/obs/006'],
+  jamaica: [
+    'jamaica/obs/015 jamaica/obs/021 jamaica/obs/024 jamaica/obs/027 > jamaica/obs/014 jamaica/obs/016 jamaica/obs/017 jamaica/obs/018 jamaica/obs/020 jamaica/obs/022 '
+      + 'jamaica/obs/023 jamaica/obs/025 jamaica/obs/026 jamaica/obs/028 jamaica/obs/029 jamaica/obs/067 jamaica/obs/068 jamaica/obs/069',
+  ],
+  martinique: ['*martinique_guadeloupe/obs/017 > martinique_guadeloupe/obs/021'],
+  puerto_rico: ['puerto_rico_trinidad/obs/011 > puerto_rico_trinidad/obs/016 puerto_rico_trinidad/obs/017 taino_kalinago/obs/028'],
+  saint_domingue: ['saint_domingue/obs/001 > saint_domingue/obs/002 saint_domingue/obs/003 saint_domingue/obs/005'],
+  santo_domingo: ['santo_domingo/obs/056 > santo_domingo/obs/052'],
+  st_eustatius: ['dutch_antilles/obs/026 dutch_antilles/obs/029 dutch_antilles/obs/032 > dutch_antilles/obs/027 dutch_antilles/obs/028 dutch_antilles/obs/030 dutch_antilles/obs/031 '
+    + 'dutch_antilles/obs/033 dutch_antilles/obs/034 dutch_antilles/obs/055 dutch_antilles/obs/056 dutch_antilles/obs/057'],
+  st_lucia: ['ceded_islands/obs/042 > ceded_islands/obs/073'],
+  st_thomas: ['*danish_west_indies/obs/011 danish_west_indies/obs/012 > danish_west_indies/obs/025'],
+  suriname: [
+    'suriname/obs/091 > suriname/obs/089 suriname/obs/090', 'suriname/obs/002 > suriname/obs/004 suriname/obs/005 suriname/obs/051',
+    'suriname/obs/015 > suriname/obs/011 suriname/obs/012 suriname/obs/013 suriname/obs/014 suriname/obs/059 suriname/obs/060 suriname/obs/061',
+  ],
+};
+const twiceAt = (place: string) => (TWICE[place] ?? []).map((row) => {
+  const [wholes, parts] = row.replace('*', '').split(' > ').map((ids) => ids.split(' ')) as [string[], string[]];
+  return { few: row.startsWith('*'), wholes, parts };
+});
 
 // ---- Made-up rows for the edge cases
 const place = (over: Partial<PlaceRow> = {}): PlaceRow => ({
@@ -93,7 +129,7 @@ describe('people: one place in one year', () => {
   });
 
   test('a figure for part of a place says so', () => {
-    expect(part(mark('barbados', 1681), 'other')?.warn).toMatch(/^Not everyone: only Jewish residents\./);
+    expect(part(mark('trinidad', 1733), 'other')?.warn).toMatch(/^Not everyone: only free adult men\./);
     expect(part(mark('grenada', 1777), 'european')?.warn).toMatch(/^Takes in more than the name says: with the Grenadines\./);
   });
 
@@ -101,6 +137,117 @@ describe('people: one place in one year', () => {
     const m = mark('jamaica', 1739);
     expect(part(m, 'european')).toMatchObject({ kind: 'modelled', model: 'Edward Long' });
     expect(m.label).toMatch(/worked out by Edward Long for 1739/);
+  });
+});
+
+describe('people: nobody stands twice', () => {
+  test('Puerto Rico in 1765: the enslaved and all free people, not the free groups of 1776 as well', () => {
+    const m = mark('puerto_rico', 1765);
+    expect(m.parts.map((p) => [p.group, p.value])).toEqual([['african_enslaved', 5037], ['other', 39846]]);
+    expect(m.total?.value).toBe(44883);
+    expect(m.label).toBe('counted in 1765');
+  });
+
+  test('Puerto Rico from 1771: the groups of 1776 are nearer than all free people of 1765', () => {
+    expect(groupsOf(mark('puerto_rico', 1770))).toEqual(['african_enslaved 1765', 'other 1765']);
+    expect(groupsOf(mark('puerto_rico', 1771))).toEqual(['african_enslaved 1776', 'african_free 1776', 'european 1776', 'indigenous 1777']);
+  });
+
+  test('Barbados in 1668: all Black people of that year, not the enslaved of 1673 as well', () => {
+    expect(groupsOf(mark('barbados', 1668))).toEqual(['african_all 1668', 'european 1668']);
+    expect(mark('barbados', 1668).label).toBe('estimated for 1668');
+    expect(groupsOf(mark('barbados', 1661))).toEqual(['african_enslaved 1655', 'european 1655']);
+    expect(groupsOf(mark('barbados', 1671))).toEqual(['african_enslaved 1673', 'european 1673']);
+  });
+
+  test('as near on both sides, the divided groups stay', () => {
+    expect(groupsOf(mark('cuba', 1541))).toEqual(['african_enslaved 1532', 'european 1532', 'indigenous 1532']);
+    expect(groupsOf(mark('cuba', 1542))).toEqual(['european 1532', 'indigenous 1550', 'other 1550']);
+  });
+
+  test('Maroons and the nations of the interior are not among the free people of a colony', () => {
+    expect(groupsOf(mark('suriname', 1751))).toEqual(['african_enslaved 1752', 'african_free 1760', 'other 1752']);
+    expect(groupsOf(mark('cayenne', 1775))).toEqual(['african_enslaved 1775', 'indigenous 1777', 'other 1775']);
+  });
+
+  test('a few people never push out the record that they are part of, though theirs is nearer', () => {
+    expect(groupsOf(mark('barbados', 1681))).toEqual(['african_enslaved 1680', 'european 1684']);
+    expect(groupsOf(mark('berbice', 1762))).toEqual(['african_enslaved 1764', 'european 1762']);
+    expect(groupsOf(mark('st_thomas', 1688))).toEqual(['african_enslaved 1688', 'european 1688']);
+    // The 134 enslaved Native people of Suriname have their own line on the list, beside the Africans.
+    expect(groupsOf(mark('suriname', 1684))).toContain('indigenous 1684');
+  });
+
+  test('a total of part of a place gives way to the groups it is made of, unless it is nearer', () => {
+    expect(groupsOf(mark('st_eustatius', 1742))).toEqual(['african_enslaved 1742', 'european 1742']);
+    expect(groupsOf(mark('dominica', 1738))).toEqual(['african_enslaved 1732', 'european 1732', 'indigenous 1732']);
+    // The Kalinago are not in the figure for the French and the people they enslaved.
+    expect(groupsOf(mark('dominica', 1745))).toContain('total 1745');
+    expect(groupsOf(mark('dominica', 1740))).toEqual(['indigenous 1732', 'total 1745']);
+  });
+
+  test('the groups of one year never come to more than everyone counted that year', () => {
+    const over = all.flatMap(({ year, marks }) => marks.flatMap(({ place: id, parts, total }) => {
+      const same = parts.filter((p) => p.basis === 'people' && p.year === total?.year);
+      return total && same.reduce((sum, p) => sum + p.low, 0) > total.high ? [`${id} ${year}`] : [];
+    }));
+    expect(over).toEqual([]);
+  });
+});
+
+describe('people: a figure for some of the people never passes for all', () => {
+  test('one town or district is no total of the place, and the label names it', () => {
+    for (const [id, year, value, label] of [
+      ['cuba', 1735, 12403, 'counted in 1745, only Puerto Príncipe'],
+      ['santo_domingo', 1799, 27000, 'estimated for 1789, only Santiago and its district'],
+    ] as const) {
+      const m = mark(id, year);
+      expect(m.total).toBeUndefined();
+      expect(part(m, 'total')).toMatchObject({ value });
+      expect(part(m, 'total')?.warn).toMatch(/^Not everyone: only /);
+      expect(m.label).toBe(label);
+    }
+  });
+
+  test('162 free men are not the people of Trinidad', () => {
+    expect(mark('trinidad', 1733).label).toBe('counted in 1733, only free adult men');
+  });
+
+  test('records of different parts say that they are not everyone', () => {
+    const rows = [fact({ scope: 'only the port' }), fact({ group: 'african_enslaved', scope: 'only two parishes' })];
+    expect(markOf(atlasOf([place()], rows), 'isle', 1700).label).toBe('counted in 1700, not everyone');
+    const mixed = [fact(), fact({ group: 'african_enslaved', scope: 'only two parishes' })];
+    expect(markOf(atlasOf([place()], mixed), 'isle', 1700).label).toBe('counted in 1700, not everyone');
+    // With a total of the whole place beside them, everyone is there.
+    expect(markOf(atlasOf([place()], [...mixed, fact({ group: 'total', value: 5000 })]), 'isle', 1700).label).toBe('counted in 1700');
+  });
+
+  test('each way of counting names its own part', () => {
+    expect(mark('saint_domingue', 1730).label).toBe('estimated for 1730; counted in 1730, only the South province');
+  });
+
+  test('a figure that takes in other islands names them', () => {
+    expect(mark('grenada', 1777).label).toBe('counted in 1777, with the Grenadines');
+  });
+
+  test('no label is silent where every figure covers only a part, and no such figure is a total', () => {
+    const byId = new Map(data.facts.map((f) => [f.id, f]));
+    const partial = (p: PeoplePart): boolean => byId.get(p.item)!.scope.startsWith('only ');
+    const silent = all.flatMap(({ year, marks }) => marks.filter((m) => m.parts.length > 0 && !m.total && m.parts.every(partial) && !/, (only|not everyone)/.test(m.label)).map((m) => `${m.place} ${year}`));
+    expect(silent).toEqual([]);
+    expect(all.flatMap(({ marks }) => marks).filter(({ total }) => total && partial(total))).toEqual([]);
+  });
+});
+
+describe('people: how near a mark is', () => {
+  test('fighting men or households of the year do not make old figures for people this year\'s', () => {
+    for (const [id, year] of [['jamaica', 1733], ['suriname', 1672], ['st_vincent', 1779], ['berbice', 1782], ['dominica', 1791], ['panama_maroons', 1573]] as const) {
+      const m = mark(id, year);
+      expect(m.parts.some((p) => p.basis !== 'people' && p.when === 'exact')).toBe(true);
+      expect([id, m.state]).toEqual([id, 'near']);
+    }
+    // Where there is nothing but households, theirs is the year that counts.
+    expect(mark('san_juan', 1644).state).toBe('exact');
   });
 });
 
@@ -138,6 +285,25 @@ describe('people: places counted only with others', () => {
     expect(mark('bequia', 1672).state).toBe('none');
   });
 
+  test('a town was in no count made before it existed', () => {
+    expect(mark('santo_domingo_city', 1498)).toEqual({ place: 'santo_domingo_city', state: 'none', parts: [], label: 'no record found' });
+    expect(mark('bridgetown', 1628).state).toBe('none');
+    expect(mark('port_au_prince', 1749).state).toBe('none');
+    const founded = new Map(data.places.filter((p) => p.kind === 'town').map((p) => [p.id, p.active[0]]));
+    for (const { marks } of all) {
+      for (const m of marks) if (m.with && founded.has(m.place)) expect(Number(/\d{4}/.exec(m.label)![0])).toBeGreaterThanOrEqual(founded.get(m.place)!);
+    }
+  });
+
+  test('a town on the main island is in the count of the main island', () => {
+    expect(mark('basse_terre', 1685)).toMatchObject({ state: 'counted_with', with: 'guadeloupe', label: 'counted with Guadeloupe in 1687, only the main island, without Marie-Galante' });
+    expect(mark('marie_galante', 1685).state).toBe('none');
+  });
+
+  test('the city of Santo Domingo is counted with the colony of that name', () => {
+    expect(mark('santo_domingo_city', 1606).label).toBe('counted with the colony of Santo Domingo in 1606');
+  });
+
   test('an island is never said to be counted with a group unless its own page says so too', () => {
     const groups = new Map<string, Set<string>>();
     for (const { id, built, kind } of data.places) {
@@ -162,7 +328,7 @@ describe('people: every year of the slider', () => {
     }
   });
 
-  test('every figure is a record drawn that year, unchanged, and none is left out', () => {
+  test('every figure is a record drawn that year, unchanged, and only what counts the same people again is left out', () => {
     const byId = new Map(data.facts.map((f) => [f.id, f]));
     for (const { year, marks } of all) {
       for (const m of marks) {
@@ -178,8 +344,16 @@ describe('people: every year of the slider', () => {
           if (f.warn) expect(p.warn).toContain(f.warn);
         }
         const drawn = data.facts.filter((f) => f.place === m.place && f.basis !== 'not_people' && inside(year, f)).map((f) => f.id);
-        expect(shown.map((p) => p.item).sort()).toEqual(drawn.sort());
-        const states = { exact: shown.some((p) => p.when === 'exact'), near: shown.length > 0 && shown.every((p) => p.when === 'near') };
+        const items = new Set(shown.map((p) => p.item));
+        const pairs = twiceAt(m.place).map(({ few, wholes, parts }) => ({ few, whole: drawn.filter((id) => wholes.includes(id)), parts: drawn.filter((id) => parts.includes(id)) }))
+          .filter(({ whole, parts }) => whole.length > 0 && parts.length > 0);
+        const out = new Set(pairs.flatMap(({ few, whole, parts }) => {
+          const away = (ids: string[]): number => Math.min(...ids.map((id) => Math.abs(byId.get(id)!.year - year)));
+          return few || away(whole) < away(parts) ? parts : whole;
+        }));
+        expect([m.place, year, [...items].sort()]).toEqual([m.place, year, drawn.filter((id) => !out.has(id)).sort()]);
+        const dated = shown.some((p) => p.basis === 'people') ? shown.filter((p) => p.basis === 'people') : shown;
+        const states = { exact: dated.some((p) => p.when === 'exact'), near: dated.length > 0 && dated.every((p) => p.when === 'near') };
         if (m.state === 'exact' || m.state === 'near') expect(states[m.state]).toBe(true);
         else expect([shown, m.total]).toEqual([[], undefined]);
         expect(m.state === 'counted_with').toBe(m.with !== undefined);
@@ -203,11 +377,20 @@ describe('people: made-up rows', () => {
     expect(m.parts.map((p) => p.group)).toEqual(['african_enslaved', 'african_free']);
   });
 
-  test('all Black people of another year stay, with a caution that they are no further group', () => {
-    const whole = fact({ group: 'african_all', value: 90, year: 1695 });
-    const m = markOf(atlasOf([place()], [whole, fact({ group: 'african_enslaved', value: 70 })]), 'isle', 1700);
-    expect(part(m, 'african_all')?.warn).toBe('This is for all Black people, enslaved and free, so it cannot be added to what is shown beside it for enslaved people.');
-    expect(part(markOf(atlasOf([place()], [whole]), 'isle', 1700), 'african_all')?.warn).toBeUndefined();
+  test('of all Black people and the enslaved in different years, the nearer record stays, and alone it is always shown', () => {
+    const rows = atlasOf([place()], [fact({ group: 'african_all', value: 90, year: 1695 }), fact({ group: 'african_enslaved', value: 70 })]);
+    expect([1697, 1698].map((year) => groupsOf(markOf(rows, 'isle', year)))).toEqual([['african_all 1695'], ['african_enslaved 1700']]);
+    expect(groupsOf(markOf(atlasOf([place()], [fact({ group: 'african_all', year: 1695 })]), 'isle', 1700))).toEqual(['african_all 1695']);
+  });
+
+  test('a record without a usable number pushes nothing out', () => {
+    const rows = [fact({ group: 'african_all', value: null, low: 5000 }), fact({ group: 'african_enslaved', year: 1695 })];
+    expect(markOf(atlasOf([place()], rows), 'isle', 1700)).toMatchObject({ parts: [{ group: 'african_enslaved' }], label: 'counted in 1695' });
+  });
+
+  test('fighting men are never the same people as a count of everyone', () => {
+    const rows = [fact({ group: 'african_all' }), fact({ group: 'african_enslaved', basis: 'fighting_men', unit: 'men' })];
+    expect(markOf(atlasOf([place()], rows), 'isle', 1700).parts).toHaveLength(2);
   });
 
   test('goods are never people', () => {

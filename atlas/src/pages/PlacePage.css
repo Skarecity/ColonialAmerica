@@ -1,0 +1,59 @@
+/* The page of a place, on Table's own panel (`tbl-page` in styles/table.css). Here is only what the panel did not have yet. */
+.pg-page { overflow-wrap: anywhere; }
+.pg-buttons { display: flex; flex: none; gap: 8px; }
+.pg-page[data-wide="true"] { width: min(900px, 100%); z-index: 7; }
+.pg-page p { text-wrap: pretty; }
+
+.pg-page .tbl-lead { justify-items: stretch; }
+.pg-holder { line-height: 1.4; }
+.pg-holder strong { font-weight: 600; }
+.pg-holder small { display: block; margin-top: 3px; line-height: 1.4; }
+.pg-lede { display: grid; gap: 10px; }
+.pg-small { font-size: 14px; line-height: 1.4; color: var(--soft); }
+.pg-status { padding: 10px 12px; border: 1px solid var(--lit); background: var(--cut); font-size: 15px; line-height: 1.42; }
+.pg-page > .pg-status, .pg-page > div > .pg-status { margin-top: 16px; }
+.pg-status .tbl-button { margin-top: 10px; }
+.pg-family .tbl-links { align-items: baseline; gap: 2px 14px; }
+.pg-family { display: grid; gap: 6px; font-size: 15px; line-height: 1.42; }
+
+.pg-card { display: grid; gap: 10px; }
+.pg-card h3:first-child { margin-top: 4px; }
+.pg-card tr[data-away] td b, .pg-card tr[data-away] .tbl-swatch { opacity: .72; }
+.pg-card td { white-space: nowrap; }
+
+/* Counted solid, estimated hatched, modelled dashed: the same three marks beside every figure. */
+.pg-kind { white-space: nowrap; }
+.pg-kind i { display: inline-block; width: 15px; height: 9px; margin-right: 6px; color: var(--ink); background: currentColor; }
+.pg-kind i[data-kind="estimated"] { background: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 4.2px); }
+.pg-kind i[data-kind="modelled"] { background: none; border: 1.5px dashed; }
+.pg-page .tbl-swatch[data-kind="modelled"] { background: none; border: 1.5px dashed; }
+
+.pg-picture { margin-top: 8px; }
+.pg-picture img { display: block; width: auto; max-width: 100%; height: auto; max-height: 460px; }
+.pg-picture figcaption { display: grid; gap: 6px; margin-top: 10px; font-size: 15px; line-height: 1.42; }
+.pg-picture summary { cursor: pointer; }
+.pg-picture details p { margin-top: 6px; }
+
+.pg-links { margin: 0 -24px 0 -28px; padding: 9px 24px 8px 28px; border-block: 1px solid var(--lit); background: var(--board); font-size: 15px; line-height: 1.3; }
+.pg-part { scroll-margin-top: 8px; }
+.pg-part:empty { display: none; }
+.pg-part:focus { outline: none; }
+
+/* The mark that opens a source. */
+.cite { display: inline-block; margin-left: 5px; padding: 0 5px; border: 1px solid var(--lit); background: none; color: var(--soft); font: 400 13px/17px var(--face); vertical-align: 1px; white-space: nowrap; cursor: pointer; }
+.cite:hover { background: var(--ink); color: var(--cut); }
+
+.pg-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@container table (max-width: 1199px) {
+  .pg-page[data-wide="true"] { width: auto; }
+  .pg-page .tbl-body { max-width: 760px; }
+  .pg-page[data-full="false"] .pg-holder small { display: none; }
+  .pg-links { margin-inline: 0; padding-inline: 0; }
+}
+@container table (min-width: 1200px) {
+  .pg-page[data-wide="true"] { padding-inline: 48px 44px; }
+  .pg-page[data-wide="true"] .pg-part { scroll-margin-top: 70px; }
+  .pg-page[data-wide="true"] .pg-links { position: sticky; top: -22px; z-index: 2; margin-inline: -48px -44px; padding-inline: 48px 44px; }
+  .pg-page[data-wide="true"] :is(.pg-lede, .pg-holder) { max-width: 660px; }
+}

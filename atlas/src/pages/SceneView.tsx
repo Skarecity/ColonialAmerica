@@ -1,0 +1,140 @@
+// A scene of one place: its picture at once, and the model behind it when the reader asks. The drawing code and the model load only then.
+import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
+import { canDraw, canRetry, type Failure, failureOf, fetchModel, sayFailure, SceneError } from './scene/fetch.ts';
+import { Card, Lede, List, Sources } from './scene/Notes.tsx';
+import { type Sheet, sheetOf } from './scene/sheet.ts';
+import type { Stage, Tag } from './scene/stage.ts';
+import './SceneView.css';
+
+const stillness = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const address = (scene: string, type: 'webp' | 'glb') => `./scenes/${scene}.${type}`;
+
+export function SceneView({ scene }: { scene: string }) {
+  const sheet = sheetOf(scene);
+  return sheet && <SceneBoard key={scene} sheet={sheet} />;
+}
+
+type Phase = { at: 'picture' } | { at: 'loading'; share: number | null } | { at: 'open' } | { at: 'failed'; why: Failure };
+
+export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet; /** For the tests, which draw a state without a browser. */ start?: Phase }) {
+  const { rows } = sheet;
+  const [phase, setPhase] = useState<Phase>(start);
+  const [picture, setPicture] = useState(true);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [rested, setRested] = useState<string | null>(null);
+  const [stage, setStage] = useState<Stage | null>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const tag = useRef<HTMLParagraphElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const help = useId();
+  const running = phase.at === 'loading' || phase.at === 'open';
+  const shown = rows.find(({ object }) => object === (chosen ?? rested)) ?? null;
+
+  useEffect(() => {
+    if (!running) return;
+    const stop = new AbortController();
+    const { signal } = stop;
+    let mine: Stage | null = null;
+    const fail = (error: unknown) => { if (!signal.aborted) setPhase({ at: 'failed', why: failureOf(error) }); };
+    const label = (at: Tag | null) => {
+      const element = tag.current;
+      if (!element) return;
+      element.hidden = at === null;
+      if (!at) return;
+      element.textContent = rows.find(({ object }) => object === at.object)?.label ?? '';
+      const wide = host.current!.clientWidth;
+      const half = Math.min(wide, element.offsetWidth) / 2;
+      element.style.translate = `${Math.max(half, Math.min(wide - half, at.x)) - half}px ${Math.max(4, at.y - element.offsetHeight - 14)}px`;
+    };
+    async function open() {
+      if (!canDraw()) throw new SceneError('webgl');
+      const [{ raise }, bytes] = await Promise.all([
+        import('./scene/stage.ts').catch(() => { throw new SceneError('network'); }),
+        fetchModel(address(sheet.id, 'glb'), signal, (share) => setPhase({ at: 'loading', share })),
+      ]);
+      if (signal.aborted || !host.current) return;
+      const raised = await raise(host.current, bytes, {
+        objects: new Set(rows.map(({ object }) => object)), still: stillness, tag: label,
+        rest: setRested, tap: setChosen, lost: () => fail(new SceneError('lost')),
+      });
+      if (signal.aborted) return raised.dispose();
+      mine = raised;
+      setStage(raised);
+      setPhase({ at: 'open' });
+    }
+    host.current?.focus({ preventScroll: true });
+    open().catch(fail);
+    return () => { stop.abort(); mine?.dispose(); setStage(null); };
+  }, [running, sheet]);
+
+  useEffect(() => { stage?.choose(chosen, false); }, [stage, chosen]);
+
+  const choose = (object: string) => { setChosen(object); stage?.choose(object, true); };
+  const next = (by: number) => {
+    const at = rows.indexOf(shown!);
+    choose(rows[at < 0 ? (by > 0 ? 0 : rows.length - 1) : (at + by + rows.length) % rows.length]!.object);
+  };
+  const close = () => { setPhase({ at: 'picture' }); setChosen(null); setRested(null); requestAnimationFrame(() => button.current?.focus()); };
+  // Escape lets go of the chosen thing first. Only the next press is for the page behind.
+  const keys = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || !chosen) return;
+    event.stopPropagation();
+    setChosen(null);
+  };
+
+  return (
+    <Sources sheet={sheet}><section className="scene" aria-label={sheet.title} data-at={phase.at} onKeyDown={keys}>
+      <div className="scene-in">
+        <div className="scene-side">
+          {(picture || running) && (
+            <div className="scene-view">
+              {picture && <img src={address(sheet.id, 'webp')} width={1600} height={900} alt={`${sheet.title}: a model seen from above.`} onError={() => setPicture(false)} />}
+              {running && <>
+                <div ref={host} className="scene-stage" role="group" tabIndex={0} aria-label={`${sheet.title}, a model to look round`} aria-describedby={help} />
+                <p ref={tag} className="scene-tag" aria-hidden="true" hidden />
+              </>}
+              {phase.at === 'loading' && <p className="scene-wait" role="status">Loading the model{phase.share !== null && <span aria-hidden="true"> {Math.round(phase.share * 100)}%</span>}</p>}
+            </div>
+          )}
+          {!running && (phase.at !== 'failed' || canRetry(phase.why)) && (
+            <button ref={button} type="button" className="scene-open" onClick={() => setPhase({ at: 'loading', share: null })}>
+              {phase.at === 'failed' ? 'Try again' : 'Look round the sugar works'}
+            </button>
+          )}
+          {running && <>
+            <div className="scene-tools">
+              <button type="button" onClick={() => stage?.turn(-0.4, 0)} aria-label="Turn to the left"><span aria-hidden="true">↶</span></button>
+              <button type="button" onClick={() => stage?.turn(0.4, 0)} aria-label="Turn to the right"><span aria-hidden="true">↷</span></button>
+              <button type="button" onClick={() => stage?.nearer(0.7)} aria-label="Closer"><span aria-hidden="true">+</span></button>
+              <button type="button" onClick={() => stage?.nearer(1.4)} aria-label="Further away"><span aria-hidden="true">−</span></button>
+              <button type="button" onClick={() => { setChosen(null); stage?.whole(); }}>Whole</button>
+              <button type="button" className="scene-close" onClick={close}>Close</button>
+            </div>
+            <p id={help} className="scene-small">
+              <span className="scene-mouse">Drag to turn and tilt. Press the model, then use the wheel to come closer. </span>
+              <span className="scene-touch">Drag sideways to turn. Use two fingers to tilt and come closer. </span>
+              <span className="scene-hidden">Arrow keys turn and tilt, plus and minus come closer and go back, 0 shows the whole model.</span>
+            </p>
+          </>}
+        </div>
+        <div className="scene-words">
+          {phase.at === 'failed' && <p className="scene-failed" role="status">{sayFailure(phase.why, picture)}</p>}
+          {(phase.at === 'picture' || phase.at === 'failed') && <Lede sheet={sheet} />}
+          {phase.at !== 'picture' && rows.length > 0 && <>
+            <div className="scene-steps">
+              <button type="button" onClick={() => next(-1)} aria-label="The thing before"><span aria-hidden="true">‹</span></button>
+              <p>{shown ? `${rows.indexOf(shown) + 1} of ${rows.length}` : `${rows.length} things to look at`}</p>
+              <button type="button" onClick={() => next(1)} aria-label="The next thing"><span aria-hidden="true">›</span></button>
+            </div>
+            <div className="scene-card" aria-live="polite">
+              {shown ? <Card row={shown} missing={stage !== null && !stage.objects.has(shown.object)} />
+                : <p>{phase.at === 'failed' ? 'Step through them, or choose one from the list.' : 'Point at a thing or press it to read what it is and how we know.'}</p>}
+            </div>
+            <List sheet={sheet} chosen={shown?.object ?? null} choose={choose} open={phase.at === 'failed'} />
+          </>}
+          <p className="scene-small">{sheet.scale_note}</p>
+        </div>
+      </div>
+    </section></Sources>
+  );
+}

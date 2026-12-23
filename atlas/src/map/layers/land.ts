@@ -66,33 +66,33 @@ const EMPTY = new Set([
 ]);
 
 /**
- * Who comes first on shared ground where the order in `first` would put someone else there: by area and first year of the holder's row,
- * read one by one from the notes of the rows. It is the one that held most of the ground; where that changed within the year, the later.
+ * The rows of shared ground whose holders come first where the order in `first` would put someone else there: by area, first year and
+ * holder, read one by one from the notes. They held most of the ground; where that changed within the year, the later comes first.
  */
-export const LEAD: Record<string, string> = {
+export const LEAD = new Set([
   // The rebels "soon held almost all the colony", the Dutch only a corner.
-  'berbice 1763': 'Berbice rebels',
+  'berbice 1763 Berbice rebels',
   // The Taíno "held most of the island" while Spanish troops hunted them.
-  'cuba 1511': 'taino',
+  'cuba 1511 taino',
   // The insurgents "held most of the island for over a year", the British the main town.
-  'grenada 1795': 'Insurgents led by Julien Fédon',
+  'grenada 1795 Insurgents led by Julien Fédon',
   // Our reading: the English had the town, and the Spaniards "held out in the country".
-  'jamaica 1655': 'england',
+  'jamaica 1655 england',
   // France took "most of the colony" from February. Toussaint Louverture laid down his arms on 1 May.
-  'saint_domingue 1802': 'france',
+  'saint_domingue 1802 france',
   // The French "lost it all again": the open country from the summer, then the coast towns.
-  'saint_domingue 1803': 'Armies of the war of independence',
+  'saint_domingue 1803 Armies of the war of independence',
   // The rebels "held most of the island" from 23 November.
-  'st_john 1733': 'Amina rebels',
+  'st_john 1733 Amina rebels',
   // Divided as it had been before 1666, when England came first, and as it was again from 1699.
-  'st_kitts 1671': 'england',
+  'st_kitts 1671 england',
   // Britain held "Kingstown and the forts close to it". The Garifuna reached the hills above the town.
-  'st_vincent 1795': 'garifuna',
-  // "The shape is far larger" than the English post of 1630 and the French settlement of 1640. Kali’na, Lokono and Warao held the rest.
-  'suriname 1492': 'kalina',
+  'st_vincent 1795 garifuna',
+  // "The shape is far larger" than the English post of 1630 and the French settlement of 1640. These three nations held the rest.
+  'suriname 1492 kalina', 'suriname 1492 lokono', 'suriname 1492 Warao',
   // The island's own peoples "held nearly all of it at first". Spain had one town.
-  'trinidad 1591': 'Native nations of Trinidad',
-};
+  'trinidad 1591 Native nations of Trinidad',
+]);
 
 interface HeldRow extends Holding {
   /** First year of the unbroken run of rows in which this holder held the area. */
@@ -159,9 +159,9 @@ function holding(rows: HeldRow[]): HeldRow[] {
 }
 
 type HeldBy = Holder & { row: HeldRow };
-const leads = (row: Holding): boolean => LEAD[`${row.area} ${row.from}`] === row.holder;
+const leads = (row: Holding): boolean => LEAD.has(`${row.area} ${row.from} ${row.holder}`);
 /**
- * Who comes first on shared ground, and so gives the mark its holder and the map its colour: the one named in LEAD, then one that is
+ * Who comes first on shared ground, and so gives the mark its holder and the map its colour: those in LEAD, then one that is
  * documented before one that is inferred, then the one that had been there longer, then by name. The label names them all.
  */
 const first = (a: HeldBy, b: HeldBy): number =>

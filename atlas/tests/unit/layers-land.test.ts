@@ -144,7 +144,7 @@ describe('land: who is named, and how', () => {
 
   test('every such choice made by hand is about a row of shared ground that the record still has', () => {
     const shared = new Set(rows.filter((r) => r.shared).map((r) => `${r.area} ${r.from} ${r.holder}`));
-    expect(Object.entries(land.LEAD).map(([row, holder]) => `${row} ${holder}`).filter((row) => !shared.has(row))).toEqual([]);
+    expect([...land.LEAD].filter((row) => !shared.has(row))).toEqual([]);
   });
 
   test('spells names as the notes beside them do', () => {
