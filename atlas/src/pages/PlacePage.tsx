@@ -76,7 +76,9 @@ function Holder({ place, data, year, known, placeOf, openPlace }: Shared & { pla
   }
   if (place.kind === 'nation') {
     const held = data.holdings.rows.filter((row) => row.holder === place.id && row.level !== 'claimed' && row.from <= year && year <= row.to);
-    const rows = [...new Set(held.map(({ area }) => data.holdings.pages[area] ?? area))].flatMap((id) => placeOf(id) ?? []);
+    const rows = [...new Set(held.map(({ area }) => data.holdings.pages[area] ?? area))].flatMap((id) => placeOf(id) ?? [])
+      // The ground of a town or a Maroon settlement was held long before the place was there.
+      .filter(({ active }) => active[0] <= year && year <= active[1]);
     if (rows.length === 0) return null;
     return <p className="pg-holder"><Cited items={[...new Set(held.flatMap(({ cites }) => cites))].filter(known)} about={`the land they held in ${year}`}>
       <strong>{year}:</strong> held land, all or in part, on {rows.map((row, i) => <span key={row.id}>{i === 0 ? '' : i === rows.length - 1 ? ' and ' : ' '}<PlaceLink row={row} open={openPlace} mark={i < rows.length - 2 ? ',' : i === rows.length - 1 ? '.' : ''} /></span>)}
@@ -343,7 +345,7 @@ export function PlacePage({ id, year, data }: { id: string; year: number; data?:
   return (
     <aside ref={page} className="tbl-page pg-page" data-open="true" data-wide={wide} data-full={wide} aria-label={name} onKeyDown={keys}>
       <div className="tbl-head">
-        <h2 ref={title} tabIndex={-1}>{name}</h2>
+        <h2 ref={title} tabIndex={-1}>{/ \(.*\)$/.test(name) ? <>{name.replace(/\(.*\)$/, '')}<small>{name.match(/\(.*\)$/)![0]}</small></> : name}</h2>
         <div className="pg-buttons">
           {now.at === 'ready' && <button type="button" className="tbl-close" aria-expanded={wide} onClick={() => setWidth(!wide)}>{wide ? (narrow ? 'Show the map' : 'Narrower') : narrow ? 'Read on' : 'Wider'}</button>}
           <button type="button" className="tbl-close" onClick={() => atlas.close()}>Close</button>

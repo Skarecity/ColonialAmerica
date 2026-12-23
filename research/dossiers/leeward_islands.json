@@ -3193,24 +3193,53 @@
    "year": 1678,
    "title": "Stapleton counts the islands",
    "text": "Governor Stapleton sent London a count of men, women and children. Whites still outnumbered enslaved Africans on the four main islands, 10,408 to 8,449.",
-   "recalled_part": "The printed total also takes in Statia, Saba, Tortola and Anguilla.",
    "source_ids": [
     "csp1677"
    ],
    "verification": "read_in_source",
-   "evidence": "Total number of persons, 19,692"
+   "evidence": "Total number of persons, 19,692",
+   "more_evidence": [
+    {
+     "source_id": "csp1677",
+     "evidence": "white men 695, women 539, children 663, negroes 1,436"
+    },
+    {
+     "source_id": "csp1677",
+     "evidence": "Total number of whites, men, women, and children, 3,521, of which 800 are Irish and 51 Scotch, and 3,849 negroes"
+    },
+    {
+     "source_id": "csp1677",
+     "evidence": "Total number of whites, men, women, and children, 2,682 [...] and 992 negroes"
+    },
+    {
+     "source_id": "csp1677",
+     "evidence": "Total number of whites, men, women, and children, 2,308, including 610 Irish and 98 Scotch, and 2,172 negroes"
+    }
+   ],
+   "note": "The two sums are ours, from the printed totals of the four islands. The printed total of everyone also takes in Statia, Saba, Tortola and Anguilla."
   },
   {
    "id": "leeward_islands/evt/006",
    "year": 1706,
    "title": "Nevis falls",
-   "text": "A French force took Nevis, until then the centre of Leeward trade.",
-   "recalled_part": "The French carried off over 3,000 enslaved people, by most accounts, and Nevis never regained its lead. We did not find the number in an opened source.",
+   "text": "A French force took Nevis. Its commander, D’Iberville, certified that he had carried off 3,187 Black people. He made the settlers promise to hand over 1,400 more.",
+   "recalled_part": "Until then Nevis had led the trade of the Leeward Islands. It never did so again.",
    "source_ids": [
-    "oliver1"
+    "oliver1",
+    "csp1706"
    ],
    "verification": "read_in_source",
-   "evidence": "Nevis has capitulated to the French"
+   "evidence": "Nevis has capitulated to the French",
+   "more_evidence": [
+    {
+     "source_id": "csp1706",
+     "evidence": "Certificate by M. D’Iberville that he has taken 3,187 negroes from Nevis, 2,387 for the fleet and 800 for the filibusters."
+    },
+    {
+     "source_id": "csp1706",
+     "evidence": "the said inhabitants undertake to bring to Martinique in 3 months from to-day 1,400 negroes, or 100 pieces of eight for each they fail to bring"
+    }
+   ]
   },
   {
    "id": "leeward_islands/evt/007",
@@ -3228,7 +3257,7 @@
    "year": 1713,
    "title": "St Kitts becomes wholly British",
    "text": "The peace of Utrecht gave Britain the French half of St Kitts. The government sold the French estates, and sugar spread across them.",
-   "recalled_part": "The last clause is shown by the population figures: 7,321 enslaved in 1720, 19,174 in 1745.",
+   "recalled_part": "The last clause is shown by the figures that we chart: 7,321 enslaved in 1720, 19,174 in 1745.",
    "source_ids": [
     "edwards1"
    ],
@@ -3240,7 +3269,7 @@
    "year": 1736,
    "title": "The Antigua conspiracy",
    "text": "Court, Tomboy and Hercules were broken on the wheel for planning to seize the island. Four more people were burned the same day, and the killing went on into 1737.",
-   "recalled_part": "Not in the quoted passage: the killing went on into 1737, and the governor's list has 88 people executed by 18 February (see the observations).",
+   "recalled_part": "Not in the quoted passage: the killing went on into 1737, and the governor's list, in the Calendar of State Papers for 1737, has 88 people executed by 18 February.",
    "source_ids": [
     "oliver1",
     "csp1737"
@@ -3264,9 +3293,13 @@
    "id": "leeward_islands/evt/011",
    "year": 1768,
    "title": "The St Patrick's Day plan on Montserrat",
-   "text": "Enslaved people on Montserrat planned a rising for 17 March, when the Irish planters would be celebrating. They were betrayed and nine were executed. Montserrat now marks the day.",
-   "source_ids": [],
-   "verification": "recalled"
+   "text": "Enslaved people on Montserrat planned to rise on St Patrick's Day, when the settlers met to celebrate. A woman overheard two of the leaders, and the plan was found out. Southey, who wrote sixty years later, says that several people were executed, three were put to the rack, and several killed themselves.",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The plot was to have been carried into execution upon St. Patrick's day, which the inhabitants usually assembled together to commemorate. [...] Several of the conspirators were executed ; three suffered the rack, and several destroyed themselves.",
+   "recalled_part": "Montserrat now marks the day."
   },
   {
    "id": "leeward_islands/evt/012",
@@ -3423,6 +3456,13 @@
    "type": "primary",
    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1677-1680",
    "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1677-1680"
+  },
+  {
+   "id": "csp1706",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1706-1708, June (London, edited by Cecil Headlam), no. 357: the papers on the surrender of Nevis, April 1706",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1706-june-1708",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1706-june-1708"
   },
   {
    "id": "csp1737",
@@ -3676,6 +3716,13 @@
    "url": "https://archive.org/details/bim_early-english-books-1475-1640_the-true-travels-advent_smith-john-governor-of_1629"
   },
   {
+   "id": "southey2",
+   "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
+   "type": "secondary",
+   "ref": "ia:chronologicalhis02sout",
+   "url": "https://archive.org/details/chronologicalhis02sout"
+  },
+  {
    "id": "csp1724",
    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1724-1725 (London, 1936), no. 260 viii: Governor John Hart's replies to the queries of the Board of Trade, 10 July 1724",
    "type": "primary",
@@ -3695,11 +3742,11 @@
   "Nevis sugar in 1730: Pitman (1917) prints 66,059 cwt. The Calendar of State Papers prints the same account with 60,059, and only that makes the column add up to its total. We use 60,059.",
   "Antigua in 1770 and 1773: Bryan Edwards says there were \"no crops of any kind\" in 1770, 1773 and 1778 because of drought. Campbell, printing an account of 1770 a few years later, has 20,116 hogsheads shipped to Great Britain. British customs weighed 83,965 cwt from Antigua in 1773, less than half a good year but far from nothing. Young said in 1807 that Edwards's statement \"must certainly admit of qualification\". We use Campbell and the customs.",
   "Weight or casks: customs counted hundredweight, island officers counted casks, and the two cannot be joined safely. For 1728 the governor reports 12,351 hogsheads, 8,252 tierces and 4,099 barrels of brown sugar from Antigua, and English customs 187,260 cwt. That points to casks much lighter than the 16 cwt hogshead of the 1780s.",
-  "Antigua's sugar in the early 1720s: 12,000 hogsheads a year, or about 6,000. In July 1724 Governor Hart wrote that Antigua sent out 12,000 hogsheads a year \"at a medium of seven years past\". The customs officer's account for 1721-1729 averages 6,145, and its first four years are 1,460, 4,459, 6,279 and 5,395. That account also lists 5,656 tierces and 3,540 barrels a year. Our guess is that Hart turned every cask into hogsheads. If a tierce held two thirds of a hogshead and a barrel half (sizes from general knowledge, not read in a source), the account comes to about 11,700 a year. English customs weighed 121,324 cwt a year from Antigua over seven years from 1722. By our sum that is about 12,000 hogsheads of 10 cwt, or 9,300 of 13 cwt, so Hart may have meant the whole export. This does not close the whole gap: 1721-1724 alone come to about 9,500, and we do not know which seven years Hart meant. We chart the yearly account, and do not put Hart's figure on the same line.",
+  "Antigua's sugar in the early 1720s: 12,000 hogsheads a year, or about 6,000. In July 1724 Governor Hart wrote that Antigua sent out 12,000 hogsheads a year \"at a medium of seven years past\". The customs officer's account for 1721-1729 averages 6,145, and its first four years are 1,460, 4,459, 6,279 and 5,395. That account also lists 5,656 tierces and 3,540 barrels a year. Our guess is that Hart turned every cask into hogsheads. We take a tierce as two thirds of a hogshead and a barrel as half: these sizes are from general knowledge, not read in a source. Counted so, the account comes to about 11,700 a year. English customs weighed 121,324 cwt a year from Antigua over seven years from 1722. By our sum that is about 12,000 hogsheads of 10 cwt, or 9,300 of 13 cwt, so Hart may have meant the whole export. This does not close the whole gap: 1721-1724 alone come to about 9,500, and we do not know which seven years Hart meant. We chart the yearly account, and do not put Hart's figure on the same line.",
   "Whites in the return of 1745. Pitman prints it twice. In his appendix the whites are 3,538 on Antigua, 2,377 on St Kitts, 857 on Nevis and 1,117 on Montserrat, 7,889 in all, with the militia in a column beside them. On page 58, under 1744, he has 4,955, 3,222, 1,166 and 1,528, or 10,871. Each of these is the first number plus the militia. If the militia was left out of the first list, white numbers fell on all four islands by 1756. If it was already in, they rose on every island but Antigua. Pitman took the first view: he wrote that whites \"either remained stationary or actually declined\". The report of 1789 also has the governor saying in 1756 that whites had decreased since the last accounts. We could not see the original (C.O. 152:25, Y 154). Until someone does, show 7,889 to 10,871 for 1745.",
   "Whites in the Virgin Islands in 1756. The report of 1789 prints 481 men and carries that number through its total of white men (3,669) and its total of whites (9,959). That makes 1,263 whites. Pitman, from the Colonial Office papers, prints 401 men, and the eight rows of his table add up to 401. That makes 1,184. One of the two miscopied a digit. The rows by island make us prefer 1,184, but only the original (C.O. 152:28) can settle it.",
   "White men on St Kitts in 1756. Pitman's appendix prints 992, the report of 1789 prints 922. With 922 the report's column of men adds up to its printed total. The 2,713 whites in Pitman's own table on page 58 also need 922. So 992 is a slip.",
-  "Barbuda in the 1740s. Southey, writing in 1827, says the population \"was estimated at 1200 souls\" in 1745. A modern thesis built on the Codrington papers has 172 enslaved people in 1746. The estate records are the better source, and the 1,200 should not be charted.",
+  "Barbuda in the 1740s. Southey, writing in 1827, says the population \"was estimated at 1200 souls\" in 1745. A modern thesis built on the Codrington papers, of which we have read only a summary, has 172 enslaved people in 1746. The estate records are the better source, and the 1,200 should not be charted.",
   "Where Stapleton burned the Kalinago canoes in 1683. Oliver's short abstract of his letter of 15 June names only Dominica, with 46 large canoes taken and 300 houses burned. The fuller abstract of the letter in the Calendar of State Papers divides the canoes: thirty-five at St Vincent and eleven at Dominica. We follow the fuller one.",
   "What became of King Tegreman's family. John Smith (1630) names the king's little son Tegramund, saved and taken to England. Hilton (1675) names the king Tegreman and does not mention a son. The two names may be one name passed from father to son, or Smith may have given the child his father's name."
  ],
@@ -3708,7 +3755,7 @@
   "The weight of sugar each island sent to Britain is known year by year for 1722-1730, and again for 1773. That yearly weight is what is missing for 1731-1772 and 1774-1775. For those years we have only casks (1733 and 1770), averages from the 4½ per cent duty up to 1734, and the duty on sugar sent to North America in 1745-1751. The Inspector General's ledgers (Customs 3) and the Naval Officers' lists (C.O. 157) at Kew should hold it.",
   "How many Kalinago lived on these islands in 1624 is unknown. The sources give only a count of the dead at St Kitts.",
   "Almost everything about enslaved people was written by owners, officials or visitors. Equiano is the one exception opened here. The 1736 trial record (CO 9/10-11) holds testimony, but given under threat of death.",
-  "The people carried off from Nevis in 1706 and the Montserrat plan of 1768 were not found in an opened source. Both are marked as recalled. CO 152 and CO 243 at Kew should hold the papers.",
+  "We know the Montserrat plan of 1768 only from Southey, who wrote sixty years later. CO 152 at Kew should hold the papers of the time.",
   "Births and deaths among the enslaved were not registered, so the gap between arrivals and survivors cannot be split into deaths and resale to other colonies.",
   "David Barry Gaspar, Bondmen and Rebels; Richard Sheridan, Sugar and Slavery; and Natalie Zacek, Settler Society in the English Leeward Islands, are the main modern studies. None could be opened.",
   "The printed calendars also have single quarters from Naval Officers' lists: Nevis from April to December 1705, Montserrat in 1704-05, Antigua in 1704 and 1712. They miss parts of the year, so we do not chart them.",

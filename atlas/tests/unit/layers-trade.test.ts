@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it, test } from 'vitest';
 import { loadAtlas } from '../../src/data/load.ts';
 import type { AtlasData } from '../../src/data/load.ts';
-import { GOODS, menu, titleOf, view } from '../../src/map/layers/trade.ts';
+import { boughtBy, GOODS, menu, titleOf, view } from '../../src/map/layers/trade.ts';
 import type { RouteMark } from '../../src/map/marks.ts';
 import type { MapFlow, PlaceFile } from '../../src/model/data.ts';
 
@@ -61,6 +61,12 @@ describe('one line, as the map gets it', () => {
       const sugar = view(data, year, 'sugar').filter(({ to, leg }) => to === 'england' && leg === 'first');
       expect(sugar.map(({ item }) => item)).toEqual([`flow_sugar/ser/british_sugar_customs_1699_1775/${year}`]);
     }
+  });
+
+  it('the yearly British sugar goes to England until 1754, and to England and Scotland from 1755', () => {
+    const line = (year: number) => view(data, year, 'sugar').find(({ item }) => item.startsWith('flow_sugar/ser/'))!;
+    for (const year of [1699, 1754]) expect([boughtBy(line(year)), titleOf(line(year))], `${year}`).toEqual([undefined, 'Sugar from the British West Indies to England']);
+    for (const year of [1755, 1760, 1775]) expect([boughtBy(line(year)), titleOf(line(year))], `${year}`).toEqual(['England and Scotland', 'Sugar from the British West Indies to England and Scotland']);
   });
 
   it('carries the caution of the record', () => {
@@ -157,7 +163,7 @@ describe('label: what kind of trade it was', () => {
 
   test('smuggled goods are called smuggled', () => {
     expect(mark(1787, 'martinique_guadeloupe/flw/011').label).toMatch(/^Smuggled syrup from Martinique and Guadeloupe \(Guadeloupe alone\)/);
-    expect(mark(1700, 'jamaica/flw/009').label).toContain('Legal and smuggled trade together.');
+    expect(mark(1791, 'ceded_islands/flw/011').label).toContain('Legal and smuggled trade together.');
   });
 
   test('a group of islands is called a group, and a single island is not', () => {
@@ -186,7 +192,7 @@ describe('label: what kind of trade it was', () => {
     expect(mark(1786, 'leeward_islands/flw/009').label).toMatch(/^Rum from the Leeward Islands to the United States/);
     expect(mark(1765, 'puerto_rico_trinidad/flw/007').label).toContain(' from Puerto Rico and Trinidad (five towns of Puerto Rico alone) to ');
     // The inspector reckoned the clothes of the people he had counted, all of them in Puerto Rico.
-    expect(mark(1765, 'puerto_rico_trinidad/flw/008').label).toMatch(/^Cloth from .+ to Puerto Rico and Trinidad \(Puerto Rico alone\), 1765: /);
+    expect(mark(1765, 'puerto_rico_trinidad/flw/008').label).toMatch(/^Smuggled cloth from .+ to Puerto Rico and Trinidad \(Puerto Rico alone\), 1765: /);
   });
 
   test('the heading of a line is the start of its label, without the year', () => {

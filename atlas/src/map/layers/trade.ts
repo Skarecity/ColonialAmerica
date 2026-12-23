@@ -53,7 +53,7 @@ const CARGOES: Record<string, string> = { ship: 'in one ship', fleet: 'in one fl
  * Flows whose overlap name does not say all of it, though their own source names one island (`part`) or one kind of the good (`kind`),
  * or counts only some islands of a group (`from`, as it stands in a sentence).
  */
-const NAMED_IN_SOURCE: Record<string, { part?: string; kind?: string; from?: string }> = {
+const NAMED_IN_SOURCE: Record<string, { part?: string; kind?: string; from?: string; to?: string }> = {
   'puerto_rico_trinidad/flw/001': { part: 'puerto_rico' },
   'puerto_rico_trinidad/flw/002': { part: 'puerto_rico' },
   'puerto_rico_trinidad/flw/003': { part: 'puerto_rico' },
@@ -68,6 +68,11 @@ const NAMED_IN_SOURCE: Record<string, { part?: string; kind?: string; from?: str
   'martinique_guadeloupe/flw/011': { kind: 'syrup' },
   'saint_domingue/flw/017': { kind: 'syrup' },
 };
+/** The customs figures of the British sugar run take in Scotland from 1755 on. */
+const WITH_SCOTLAND = /^flow_sugar\/ser\/british_sugar_customs_1699_1775\/17(5[5-9]|[67]\d)$/;
+const namedIn = (id: string): (typeof NAMED_IN_SOURCE)[string] | undefined => (WITH_SCOTLAND.test(id) ? { to: 'England and Scotland' } : NAMED_IN_SOURCE[id]);
+/** Where the goods went, when the source counts more than the place at the end of the line. */
+export const boughtBy = ({ id }: Pick<RouteMark, 'id'>): string | undefined => namedIn(id)?.to;
 
 /** The lines of a year, of one good or, for null, of all. */
 export function view(data: AtlasData, year: number, good: string | null): RouteMark[] {
@@ -164,12 +169,12 @@ function labelOf(flow: MapFlow, year: number, when: RouteMark['when'], width: Ro
 
 /** What was counted, and where, when that is less than all of the good or all of the place. */
 function partOf(flow: MapFlow, places: Map<string, PlaceRow>): { what: string; from: string; to: string; partOfGroup: boolean } {
-  const named = NAMED_IN_SOURCE[flow.id];
+  const named = namedIn(flow.id);
   const word = named?.part ?? fourthWord(flow);
   const place = places.get(word);
   const part = place ? { at: place.partOf === flow.to ? 'to' : 'from', name: nameOf(place.id, places) } : PARTS[word];
   const end = (side: 'from' | 'to'): string => {
-    const name = (side === 'from' ? named?.from : undefined) ?? nameOf(flow[side], places);
+    const name = named?.[side] ?? nameOf(flow[side], places);
     if (part?.at !== side) return name;
     // One pair of brackets, for a name that has its own: Santo Domingo (Hispaniola).
     return name.endsWith(')') ? `${name.slice(0, -1)}; ${part.name} alone)` : `${name} (${part.name} alone)`;

@@ -11,7 +11,7 @@ const data = { places: json('places.json'), facts: json('facts-map.json'), flows
 /** These touch no place of this map. */
 const ELSEWHERE = ['rhode_island>west_africa', 'france>northern_europe', 'brazil>portugal', 'denmark>amsterdam'];
 /** The source names neither an island nor a port at one end, and the amounts are small. The pages tell of them. */
-const NO_PORT = ['martinique_guadeloupe>foreign_caribbean', 'st_vincent>spanish_america', 'bermuda_bahamas>west_indies', 'spanish_america>jamaica', 'puerto_rico_trinidad>foreign_caribbean', 'foreign_caribbean>puerto_rico_trinidad'];
+const NO_PORT = ['martinique_guadeloupe>foreign_caribbean', 'st_vincent>spanish_america', 'bermuda_bahamas>west_indies', 'puerto_rico_trinidad>foreign_caribbean', 'foreign_caribbean>puerto_rico_trinidad'];
 
 it('no shipment is left off the map in silence, in any year', () => {
   const missing = new Set<string>();

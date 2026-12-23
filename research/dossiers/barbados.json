@@ -1355,13 +1355,20 @@
    "from": 1627,
    "to": 1690,
    "nature": "forced_labour",
-   "text": "Not all servants came by choice. After storming Drogheda in 1649, Cromwell wrote that when a party of defenders surrendered, he had the officers and every tenth soldier killed \"and the rest shipped for Barbados\".",
+   "text": "Not all servants came by choice. After storming Drogheda in 1649, Cromwell wrote that when a party of defenders surrendered, he had the officers and every tenth soldier killed \"and the rest shipped for Barbados\". Ligon says that servants belonged to their masters for five years, by the law of the island, and enslaved people and their children for ever.",
    "source_ids": [
-    "harlow"
+    "harlow",
+    "ligon1657"
    ],
    "verification": "read_in_source",
    "evidence": "When they submitted, these officers were knocked on the head, and every tenth man of the soldiers killed, and the rest shipped for Barbados",
-   "recalled_part": "Others were volunteers bound for about five years, convicts, or people kidnapped. Their bondage ended; that of Africans did not, and it passed to their children (Ligon says the same). Most of the Drogheda garrison was massacred outright; the men shipped were a small remnant."
+   "more_evidence": [
+    {
+     "source_id": "ligon1657",
+     "evidence": "The flaves and their pofterity, being fubjed to their Ma. fters for even are kept and preferv'd with greater care then the fer- vants„ who are theirs but for fiveyeers, according to the law of the Hand."
+    }
+   ],
+   "recalled_part": "Others were volunteers, convicts, or people kidnapped. Most of the Drogheda garrison was massacred outright; the men shipped were a small remnant."
   },
   {
    "id": "barbados/rel/004",
@@ -1477,8 +1484,9 @@
    "source_ids": [
     "fisher"
    ],
-   "verification": "search_snippet",
-   "recalled_part": "The nations are named from general knowledge of the war."
+   "verification": "read_in_source",
+   "recalled_part": "The nations are named from general knowledge of the war.",
+   "evidence": "When Indians were refused at various destinations, it was due to the risk of purchasing hostile or rebellious Indians who might run away or foment rebellion, not because of a wider moral prohibition against Indian slavery. In 1675 and 1676, Barbados, Jamaica, and Bermuda all passed laws of various kinds prohibiting the importation of New England Indians. [...] Barbados explicitly required the return of New England Indians under penalty of a hefty fine in June 1676."
   },
   {
    "id": "barbados/rel/011",
@@ -1541,7 +1549,7 @@
    "to": 1650,
    "nature": "enslavement",
    "text": "Ligon asked why the enslaved had not risen, and gave three reasons. They were not allowed to touch weapons, the drills and gunfire of the militia frightened them, and they came from many parts of Africa and could not understand one another.",
-   "recalled_part": "This is the view of a man who ran a plantation. The plots of 1675 and 1692 show that such barriers could be overcome.",
+   "recalled_part": "This is the view of a man who helped to manage a plantation. The plots of 1675 and 1692 show that such barriers could be overcome.",
    "source_ids": [
     "ligon1657"
    ],
@@ -2570,7 +2578,8 @@
   },
   {
    "id": "fisher",
-   "citation": "Linford D. Fisher, \"'Dangerous Designes': The 1676 Barbados Act to Prohibit New England Indian Slave Importation\", William and Mary Quarterly (2014) (seen only through search results)",
+   "ref": "local:fisher_2017_pmc5654607",
+   "citation": "Linford D. Fisher, \"'Why shall wee have peace to bee made slaves': Indian Surrenderers During and After King Philip's War\", Ethnohistory 64:1 (2017), pp. 91-114, https://doi.org/10.1215/00141801-3688391",
    "type": "secondary",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5654607"
   },

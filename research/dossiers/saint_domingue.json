@@ -4,7 +4,7 @@
   "obs": 76,
   "eco": 9,
   "life": 16,
-  "rel": 26,
+  "rel": 28,
   "moc": 7,
   "flw": 19,
   "evt": 21,
@@ -12,7 +12,7 @@
  },
  "name": "Saint-Domingue",
  "kind": "colony",
- "summary": "Saint-Domingue, the western third of Hispaniola, began as a haven for French hunters and sea raiders on land the Spanish had emptied. Within a century it was the richest plantation colony in the Americas, and among the deadliest. In 1789 about 40,000 whites and 28,000 free people of colour lived among some 452,000 enslaved people, two thirds of them born in Africa. Sugar filled the plains and coffee the mountains; nearly all of it was owed by law to France, while North American and Jamaican traders supplied food and captives on the side. Deaths ran far ahead of births, so growth depended on ships: more than 770,000 Africans were landed alive. Free people of colour, some of them planters, were rich enough to demand equality and were humiliated by law for it. Maroons held the border mountains for generations. In August 1791 the enslaved of the North rose. They forced France to abolish slavery, outlasted British, Spanish and French armies, and in 1804 founded Haiti.",
+ "summary": "Saint-Domingue, the western third of Hispaniola, began as a haven for French hunters and sea raiders on land the Spanish had emptied. Within a century it was the richest plantation colony in the Americas, and among the deadliest. In 1789 about 40,000 whites and 28,000 free people of colour lived among some 452,000 enslaved people, two thirds of them born in Africa. Sugar filled the plains and coffee the mountains; nearly all of it was owed by law to France, while traders from North America and Jamaica brought food on the side, and sold captive people there. Deaths ran far ahead of births, so growth depended on ships: more than 770,000 Africans were landed alive. Free people of colour, some of them planters, were rich enough to demand equality and were humiliated by law for it. Maroons held the border mountains for generations. In August 1791 the enslaved of the North rose. They forced France to abolish slavery, outlasted British, Spanish and French armies, and in 1804 founded Haiti.",
  "observations": [
   {
    "id": "saint_domingue/obs/001",
@@ -1052,7 +1052,13 @@
     "lacroix2"
    ],
    "verification": "read_in_source",
-   "evidence": "5o,ooo 5o,ooo 20,000 120,000 43,420,270 Caropêche. 47,i6i 1,392,407 5,329,066"
+   "evidence": "5o,ooo 5o,ooo 20,000 120,000 43,420,270 Caropêche. 47,i6i 1,392,407 5,329,066",
+   "more_evidence": [
+    {
+     "source_id": "lacroix2",
+     "evidence": "Café. 6,338,754 ^4986,950 18,294,566 [...] 20,000 120,000 43,420,270"
+    }
+   ]
   },
   {
    "id": "saint_domingue/obs/067",
@@ -1283,16 +1289,22 @@
    "from": 1735,
    "to": 1803,
    "rank": 2,
-   "labour": "Enslaved Africans, on estates often owned by free people of colour or poorer whites",
+   "labour": "Enslaved Africans",
    "destination": "France, re-exported across Europe",
-   "text": "The boom crop after 1763. It opened the mountains, which sugar could not use: the North alone had 2,009 coffee estates in 1789. It survived the war far better than sugar did.",
+   "text": "The boom crop after 1763. It opened the mountains, which sugar could not use: the North alone had 2,009 coffee estates in 1789. In the parish of Saint-Louis du Nord people of colour owned 15 of the 60. It survived the war far better than sugar did.",
    "source_ids": [
     "moreau1",
     "lacroix2"
    ],
    "verification": "read_in_source",
    "evidence": "& cent foixante- dix 'mille efclaves , parmi lefquels le rapport des nègres eft à celui des négreffes comme neuf eft à fept. La Partie du Nord renferme à elle feule, 288 fucre- ries j 443 indigcteries j 66 cotonneries , 2,009 cafeteries",
-   "recalled_part": "General knowledge, not in the cited passage: who owned the estates."
+   "recalled_part": "General knowledge, not in the cited passage: that sugar could not use the mountains.",
+   "more_evidence": [
+    {
+     "source_id": "moreau1",
+     "evidence": "elle a 60 cafeteries, dont 15 appartiennent à des gens de couleur"
+    }
+   ]
   },
   {
    "id": "saint_domingue/eco/007",
@@ -1479,12 +1491,18 @@
    "id": "saint_domingue/life/013",
    "aspect": "health",
    "period": "1770s",
-   "text": "Deaths ran at almost twice births, so the estates lived on new captives. Hilliard blames early overwork, worst for people sent straight to clear cold, foggy coffee mountains.",
+   "text": "Hilliard d’Auberteuil, a lawyer in the colony, reckoned in 1776 that deaths among enslaved people were almost twice births. He blames early overwork, worst for people sent straight from the ships to clear cold, foggy coffee mountains.",
    "source_ids": [
     "hilliard1"
    ],
    "verification": "read_in_source",
-   "evidence": "elles ont coûté la vie a beaucoup de Nègres nouvellement pris en Guinée, qui ont été livrés trop-tôt à de rudes travaux dans des montagnes couvertes de brouil- lards"
+   "evidence": "elles ont coûté la vie a beaucoup de Nègres nouvellement pris en Guinée, qui ont été livrés trop-tôt à de rudes travaux dans des montagnes couvertes de brouil- lards",
+   "more_evidence": [
+    {
+     "source_id": "hilliard1",
+     "evidence": "La population des esclaves dans la Colonie, a été jusqu'à présent très-faible, & les renaissances ont été presque doublées par les mortalités"
+    }
+   ]
   },
   {
    "id": "saint_domingue/life/014",
@@ -1749,16 +1767,35 @@
     "Britain",
     "Spain"
    ],
-   "from": 1793,
+   "from": 1794,
    "to": 1798,
    "nature": "war",
-   "text": "Britain, invited by royalist planters, and Spain both invaded. Toussaint first fought for Spain, then joined the French Republic in 1794 after it accepted emancipation. British troops died of disease faster than in battle, and Britain left in 1798.",
+   "text": "White settlers of the Grande Anse, in the south-west, put themselves under the British king in September 1793. Toussaint Louverture fought for Spain until 6 May 1794, when he led four thousand men over to the French Republic. From then on he fought the Spanish and the British. At Port-au-Prince, which the British took in 1794, yellow fever killed nearly seven hundred of their soldiers within two months. On 2 May 1798 the British general agreed with him to leave all his posts in the west.",
    "source_ids": [
     "stoddard"
    ],
    "verification": "read_in_source",
-   "evidence": "within two months swept away nearly seven hundred of the British soldiers",
-   "recalled_part": "General knowledge, not in the cited passage: the alliances and the British departure in 1798. The passage covers only deaths from fever."
+   "evidence": "Yellow fever broke out among the English regiments at Port-au-Prince and within two months swept away nearly seven hundred of the British soldiers",
+   "recalled_part": "General knowledge, not in the cited passages: Spain and Britain were allies, and the last British troops left in 1798.",
+   "note": "The years are those of Toussaint's own war with Britain. Stoddard, who is hostile to him, says that he had the Spanish soldiers under him killed as he changed sides.",
+   "more_evidence": [
+    {
+     "source_id": "stoddard",
+     "evidence": "on Septem- ber 3, 1793, the Confederates of the Grande Anse signed a treaty with the Governor of Jamaica which formally transferred their allegiance to the British Crown."
+    },
+    {
+     "source_id": "stoddard",
+     "evidence": "on the 6th of May, 1794, Toussaint suddenly massacred the Spanish soldiers under his orders and led his four thousand negro troops into Republican territory."
+    },
+    {
+     "source_id": "stoddard",
+     "evidence": "had driven the English from their footholds on the Cordon de Ouest"
+    },
+    {
+     "source_id": "stoddard",
+     "evidence": "On the 2d of May, the English general signed an agreement with Toussaint for the evacuation of Port-au-Prince and all the other posts in the West."
+    }
+   ]
   },
   {
    "id": "saint_domingue/rel/014",
@@ -1984,6 +2021,111 @@
    ],
    "verification": "read_in_source",
    "evidence": "Par cette Ordonnance les Nègres arrêtés à VEspagnol sont condamnés à avoir le jarret coupé. M. de Galiffet donna le premier V exemple de V exécution de cette Ordonnance sur un de ses Nègres ; mais s''appercevant que les Habitans éprouvoient une grande répugnance à infliger à leurs Esclaves un châtiment qui en diminuait la valeur , il se détermina à suspendre son Ordonnance dès le mois d'Octobre suivant"
+  },
+  {
+   "id": "saint_domingue/rel/027",
+   "parties": [
+    "Black and mixed armies of Saint-Domingue",
+    "French army of Leclerc and Rochambeau"
+   ],
+   "from": 1802,
+   "to": 1803,
+   "nature": "war",
+   "text": "The colony's generals fought Leclerc's army, then made terms in the spring of 1802. Leclerc let Toussaint retire to one of his estates, and kept his generals and troops in service. Word that slavery was kept in Martinique, and of what had been done in Guadeloupe, made the Black generals distrustful. In the autumn Clervaux, a general of mixed descent, and Pétion attacked Le Cap; Christophe and Dessalines followed. During the attack French sailors drowned disarmed Black soldiers, a thousand to twelve hundred by the account of Lacroix. He says that the French had lost more than five thousand men in battle by the spring, and that by the attack twenty-four thousand of the thirty-four thousand who had landed were dead. On 19 November 1803 Rochambeau agreed to give up Le Cap within ten days.",
+   "note": "Lacroix was a general in Leclerc's army, and the numbers of the dead are his. He dates the attack to September 1802, Stoddard to October. Rainsford's copy of the surrender misprints its year as 1802.",
+   "source_ids": [
+    "lacroix2",
+    "rainsford",
+    "stoddard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "la désertion de Christo- phe était le signal de la défection générale de la population de couleur. En effet, elle fut suivie peu de jours après de celle de Dessali-^ NES et de celle de toutes les troupes noires à ses ordres.",
+   "more_evidence": [
+    {
+     "source_id": "lacroix2",
+     "evidence": "La soumission de Christophe entraîna celle de Dessalines , qui , à son tour , amena celle de Toussaint -Louvertijre."
+    },
+    {
+     "source_id": "lacroix2",
+     "evidence": "Vos généraux et vos troupes seront employés et traités comme le reste de mon armée. Quant à vous, vous désirez du repos"
+    },
+    {
+     "source_id": "lacroix2",
+     "evidence": "Je vous laisse le maître de vous retirer sur celle de vos habita- tions qui vous conviendra le mieux."
+    },
+    {
+     "source_id": "lacroix2",
+     "evidence": "avait déjà perdu plus de cinq mille hommes dans les combats"
+    },
+    {
+     "source_id": "lacroix2",
+     "evidence": "La nouvelle des ëvënemens qui s'étaient pas- sés à la Guadeloupe , le maintien de l'esclavage à la Martinique , des propos indiscrets et des insinuations étrangères fomentaient déjà chez les principaux chefs noirs la défiance"
+    },
+    {
+     "source_id": "stoddard",
+     "evidence": "On October 10, the mulatto general, Clervaux, suddenly revolted and carried with him all his troops."
+    },
+    {
+     "source_id": "lacroix2",
+     "evidence": "les rebelles sous les ordres de Cler- mux et de Pétion , réunis aux cultivateurs des environs du Cap , commencèrent leur attaque"
+    },
+    {
+     "source_id": "lacroix2",
+     "evidence": "Les flots engloutirent en un instant mille à douze cents malheureux"
+    },
+    {
+     "source_id": "lacroix2",
+     "evidence": "successivement ar- rivé trente-quatre mille hommes portant fusil. Vingt -quatre mille étaient morts"
+    },
+    {
+     "source_id": "rainsford",
+     "evidence": "I. The Town of the Cape, and the forts dependent thereon, shall be given up in ten days, reckoning from to-morrow, the 28th of Brumaire (Nov. 18), to the general-in-chief. Dessalines."
+    }
+   ]
+  },
+  {
+   "id": "saint_domingue/rel/028",
+   "parties": [
+    "Armies of Toussaint Louverture",
+    "Armies of André Rigaud in the South"
+   ],
+   "from": 1799,
+   "to": 1800,
+   "nature": "war",
+   "text": "Men of colour who did not want command to pass to men of unmixed African descent gathered round Rigaud, who ruled the South and had Black regiments too. Each side accused the other of selling itself to the British and wanting slavery back, and neither thought of taking prisoners. The larger Black army drove Rigaud back into the southern peninsula, and at the end of July 1800 he left by sea. Toussaint then put Dessalines over the South. Lacroix repeats a rumour that ten thousand people of colour were killed there by Dessalines's orders.",
+   "note": "Lacroix, a French general, came only in 1802, after this war, and writes of both sides with contempt. The ten thousand is public talk, not a count. Stoddard, who is hostile to both generals, gives the same number and names Lacroix among his sources.",
+   "source_ids": [
+    "lacroix1",
+    "stoddard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "il n'entra dans la pensée de personne qu'on pût faire des prisonniers : de part et d'autre on se traitait de brigands et l'on se prodiguait les ou- trages avec lesquels le fanatisme des partis étouffe les cris de l'humanité, sous prétexte de félonie. On s'accusait réciproquement d'être des traî- tres, d'être vendus aux Anglais et de vouloir rétablir l'esclavage.",
+   "more_evidence": [
+    {
+     "source_id": "lacroix1",
+     "evidence": "La caste des hommes de couleur, alarmée de ridée de voir passer le commandement dans le sang pur des Africains , vint se grouper avec empressement sous les ordres du général Ri- gaud."
+    },
+    {
+     "source_id": "stoddard",
+     "evidence": "even his black regiments fought stoutly against their | brethren of the North, but by the turn of the year, after three months’ desperate fighting, Toussaint’s superior numbers had driven Rigaud into the peninsula of the South."
+    },
+    {
+     "source_id": "stoddard",
+     "evidence": "On the last day of July, Rigaud and his principal officers took ship for the Danish island of Saint Thomas"
+    },
+    {
+     "source_id": "stoddard",
+     "evidence": "He therefore appointed the sinister Dessalines Governor of the South with gen- eral orders for the “pacification” of the country."
+    },
+    {
+     "source_id": "lacroix1",
+     "evidence": "le général Dessalines fut choisi … par ToussAiNT-LouvERïURE pour être l'exécuteur de sa haute justice."
+    },
+    {
+     "source_id": "lacroix1",
+     "evidence": "s'il faut en croire la voix publique , dix mille victimes de couleur périrent en sacrifice."
+    }
+   ]
   }
  ],
  "mother_country": [
@@ -2986,11 +3128,11 @@
   "Enslaved population about 1789: 405,000 (official 1788 return, in Stoddard), 452,000 (Moreau), 455,000 (1791 valuation in Edwards), 480,000 (Edwards for 1790, including town servants), 500,000 declared and 700,000 claimed (Malenfant, a planter). Owners hid people to avoid the head tax. We use Moreau because his provincial figures add up.",
   "Whites about 1789: 28,000 (official) to 40,000 (Moreau). Edwards counts 30,831 without soldiers and sailors. Free people of colour: 20,000 (the intendant Marbois for 1787, in Edwards), 26,600 (the same Marbois for 1789, in Stoddard), 24,000 (Edwards), 28,000 (Moreau), 36,000 (Malenfant).",
   "Free people of colour about 1780: 7,055 or 12,000. Necker, the French finance minister, prints a count of 1779 with 7,055 'coloured people'. Moreau says that more than 6,000 were counted in 1770 and double that ten years later. His figure is a round number, and Necker's may leave out people the officials missed. We could not see the returns behind either. Show 7,055 to 12,000 as a range.",
-  "1720s: Charlevoix gives 30,000 free people and 100,000 enslaved for 1726, while the census figure quoted by Popkin is 79,545 enslaved in 1730. We treat Charlevoix's as a rhetorical round number.",
+  "1720s: Charlevoix gives 30,000 free people and 100,000 enslaved for 1726. A search summary of a history by Popkin, which we have not read, has 79,545 enslaved in 1730. We treat Charlevoix's as a rhetorical round number.",
   "Mid-century: an official memoir gives 230,000 enslaved in 1754, yet the 1763 rolls list 206,539. War, famine and under-registration may each explain part of it.",
   "Free or mixed people in 1681: Stoddard reads 210 'mulattoes', Moreau 480 including Native people. Moreau adds that only whites were then free.",
   "Arrivals of captives: Edwards has 30,839 (1787) and 29,506 (1788); Peytraud has 31,171 and 30,097.",
-  "Output under Toussaint: the accounts printed by Lacroix give 18.5 million of raw sugar and 43.4 million of coffee for 1801. Franklin gives 53.4 million lb of sugar and 34.4 million of coffee for an undated 'most productive year'. We use Lacroix, who prints departmental lines, though he warns that Toussaint had reason to colour his accounts.",
+  "Output under Toussaint: the accounts printed by Lacroix give 18.5 million of raw sugar and 43.4 million of coffee for 1801. Franklin gives 53.4 million lb of sugar and 34.4 million of coffee for an undated 'most productive year'. We use Lacroix, who prints departmental lines, though he says that nearly everything in the spending accounts of the same year was false.",
   "Value of trade: Lacroix gives exports of 461 million livres tournois for 1789, far above the 133.5 million livres tournois (200.3 million colonial livres) in the export table Edwards printed. The two do not measure the same thing and Lacroix's is not used.",
   "Date of the Maniel agreement: Stoddard says 1784; Moreau, who prints the steps, shows negotiation from 1783 and ratification on 12 June 1785.",
   "End of the war: Stoddard dates Rochambeau's sailing to 10 November 1803, but other accounts put it at the end of the month. He dates the proclamation defending the killings to April 1805, while Rainsford, published in 1805, prints it as April 1804. We follow 1804.",
@@ -3002,7 +3144,7 @@
   "Sugar in 1767. Hilliard d’Auberteuil has 56.1 million pounds of white and 80.7 million of raw sugar made. Raynal has 51.6 million and 72.7 million shipped through customs. Both can be right: the difference, about a tenth, is sugar used at home or smuggled."
  ],
  "gaps": [
-  "No full run of colony censuses from 1700 to 1789 was opened. The figures for 1715 and 1730 rest on a search digest of Popkin's book. James Pritchard's In Search of Empire (2004) has a table of the colony's population from 1681 to 1730 and would settle them, but it can only be borrowed. For the years between 1739 and 1763 we found no colony total at all. Moreau de Saint-Méry prints parish figures (1739, 1751, 1752, 1753) and one for the South province (1751), but not every parish for the same year, so they cannot be added up. The originals are in the French overseas archives (Archives nationales d'outre-mer, series G1).",
+  "No full run of colony censuses from 1700 to 1789 was opened. The number of enslaved people for 1730 rests on a search result for Popkin's book, which we have not read. James Pritchard's In Search of Empire (2004) has a table of the colony's population from 1681 to 1730 and would settle it, but it can only be borrowed. For the years between 1739 and 1763 we found no colony total at all. Moreau de Saint-Méry prints parish figures (1739, 1751, 1752, 1753) and one for the South province (1751), but not every parish for the same year, so they cannot be added up. The originals are in the French overseas archives (Archives nationales d'outre-mer, series G1).",
   "No testimony by a person while enslaved in the colony was found. Everything on daily life comes from planters, officials, travellers and, later, Vastey. Runaway advertisements in the Affiches américaines and court interrogations would come closest.",
   "Death, birth and sickness rates rest on contemporaries' estimates. Plantation accounts studied by Gabriel Debien and David Geggus would give measured rates.",
   "The African origins of people landed here are not quantified. The saved SlaveVoyages table gives regions only for the French Caribbean as a whole.",

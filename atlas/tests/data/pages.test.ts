@@ -673,7 +673,7 @@ describe('the story files', () => {
       if (known) return JSON.stringify(cite) !== JSON.stringify(known);
       const own = items.get(id)!;
       const home = id.split('/')[0]!;
-      return cite.item !== id || cite.dossier !== home || cite.text === '' || cite.evidence !== (own.evidence || undefined) || cite.verification !== own.verification
+      return cite.item !== id || cite.text === '' || cite.evidence !== (own.evidence || undefined) || cite.verification !== own.verification
         || cite.sourceIds.join() !== (own.source_ids as string[]).map((source) => `${home}/${source}`).join();
     });
     expect(wrong.map(([id]) => id)).toEqual([]);

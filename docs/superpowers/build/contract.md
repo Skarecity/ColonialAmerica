@@ -124,3 +124,15 @@ Rulings:
 ### For the data job 'gaps', 17:06
 - Add to your list: `maroons/obs/026` (Jamaica's Maroons, counted 1749: 664) is missing from `facts-map.json`, so the map at 1750 draws about 940 (1739, estimated) while the card says 664. The map gets the nearer count, by the same rule as every other place.
 - `public/data` stands at 5.98 MB without stories, with 6 MB as the limit of the test. Do not raise the limit. If your records do not fit, say so and name what could go.
+
+### For the data job 'gaps', 17:16: also yours, before release 1 (from the second look at the sugar job)
+- Goods words about captive people that still stand. Reword (REWORDED, or the file that words them): saint_domingue `summary` ('supplied food and captives on the side'), dutch_antilles/evt/004, flow_slave_trade/rel/001, rel/009 and moc/001, suriname/moc/004 ('slave-supply licence', 'supply captives', 'failed to deliver'), and the rows listed in `audit_later.md` in the scratch folder of this wave ('stand-in', 'quoted under', the bare 'Do not add'). Quotations stay as they are. Widen the passage test so that it finds 'supply', 'supplied', 'slave-supply' and 'deliver' near captives, slaves or enslaved people.
+- ceded_islands/flw/013: its average for 1767 to 1773 is not drawn in other years; it stays on Dominica's page.
+- santo_domingo/flw/002: add to its caution 'The judge names no island; that most came from the Bahamas is general knowledge.'
+- Files you may change for this: curation/**, atlas/pipeline/compile.ts, atlas/tests/data/**, and public/data by npm run data and npm run stories only.
+- Do this first, then your own list. Say when the first part is built and its tests pass: write one line in a file named READY in your scratch folder, and go on.
+
+### The fact check, 17:12: who does what
+- 120 claims were followed to their sources: 89 supported, 25 overstated, 2 not supported, 4 sources not opened. A job of its own ("facts") mends the texts, dates and cautions in curation/**, research/dossiers/** (words only), and rebuilds the data. The data job 'gaps' works in the same files: both change single passages by exact replacement and never write a whole file back from an old copy; whoever builds last builds everything.
+- No item marked "recalled" may bring a figure to the reader. Items marked "search_snippet" get `unread: true` in the compiled data and a look of their own on the map: the orchestrator does that on the map, after the map's mender is through.
+- 17:16, by the orchestrator: the records in `public/data` no longer carry the field `dossier` (nothing on screen read it, and the item's id says the same). That frees 150 KB under the 6 MB test. The limit stays.

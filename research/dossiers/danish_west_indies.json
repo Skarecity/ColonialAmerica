@@ -1558,13 +1558,19 @@
    "to": 1700,
    "value": 18146,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate of Africans landed alive. Those who died at sea are not counted. St. Thomas was then mainly a market. Many of these people were sold on to other colonies.",
+   "text": "SlaveVoyages estimate of Africans landed alive. Those who died at sea are not counted. St. Thomas was a slave market as well as a plantation island, and the estimate does not say who was sold on to other colonies.",
    "source_ids": [
-    "slavevoyages"
+    "slavevoyages",
+    "westergaard"
    ],
    "verification": "read_in_source",
    "evidence": "1676-1700: 18,146 people landed in Danish West Indies (region group: Danish West Indies).",
-   "recalled_part": "The remarks on what drove each period, and on resale, are general knowledge and are not in the dataset."
+   "more_evidence": [
+    {
+     "source_id": "westergaard",
+     "evidence": "Dutch interlopers furnished far greater numbers of slaves for the St. Thomas market than the Danish Company"
+    }
+   ]
   },
   {
    "id": "danish_west_indies/flw/002",
@@ -1577,11 +1583,17 @@
    "unit": "people landed alive in the period",
    "text": "SlaveVoyages estimate of Africans landed alive. Those who died at sea are not counted. Dutch smugglers brought others who may not be counted here.",
    "source_ids": [
-    "slavevoyages"
+    "slavevoyages",
+    "westergaard"
    ],
    "verification": "read_in_source",
    "evidence": "1701-1725: 8,059 people landed in Danish West Indies (region group: Danish West Indies).",
-   "recalled_part": "The remarks on what drove each period, and on resale, are general knowledge and are not in the dataset."
+   "more_evidence": [
+    {
+     "source_id": "westergaard",
+     "evidence": "Dutch interlopers furnished far greater numbers of slaves for the St. Thomas market than the Danish Company"
+    }
+   ]
   },
   {
    "id": "danish_west_indies/flw/003",
@@ -1592,13 +1604,12 @@
    "to": 1750,
    "value": 4515,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate of Africans landed alive. Those who died at sea are not counted. Famine, the St. John rising and the Company's withdrawal from the trade.",
+   "text": "SlaveVoyages estimate of Africans landed alive. Those who died at sea are not counted.",
    "source_ids": [
     "slavevoyages"
    ],
    "verification": "read_in_source",
-   "evidence": "1726-1750: 4,515 people landed in Danish West Indies (region group: Danish West Indies).",
-   "recalled_part": "The remarks on what drove each period, and on resale, are general knowledge and are not in the dataset."
+   "evidence": "1726-1750: 4,515 people landed in Danish West Indies (region group: Danish West Indies)."
   },
   {
    "id": "danish_west_indies/flw/004",
@@ -1609,13 +1620,12 @@
    "to": 1775,
    "value": 18272,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate of Africans landed alive. Those who died at sea are not counted. St. Croix filled with sugar estates.",
+   "text": "SlaveVoyages estimate of Africans landed alive. Those who died at sea are not counted.",
    "source_ids": [
     "slavevoyages"
    ],
    "verification": "read_in_source",
-   "evidence": "1751-1775: 18,272 people landed in Danish West Indies (region group: Danish West Indies).",
-   "recalled_part": "The remarks on what drove each period, and on resale, are general knowledge and are not in the dataset."
+   "evidence": "1751-1775: 18,272 people landed in Danish West Indies (region group: Danish West Indies)."
   },
   {
    "id": "danish_west_indies/flw/005",
@@ -1626,13 +1636,12 @@
    "to": 1800,
    "value": 37763,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate of Africans landed alive. Those who died at sea are not counted. The peak. After 1792 planters were buying ahead of the ban.",
+   "text": "SlaveVoyages estimate of Africans landed alive. Those who died at sea are not counted. This is the largest number for any 25 years.",
    "source_ids": [
     "slavevoyages"
    ],
    "verification": "read_in_source",
-   "evidence": "1776-1800: 37,763 people landed in Danish West Indies (region group: Danish West Indies).",
-   "recalled_part": "The remarks on what drove each period, and on resale, are general knowledge and are not in the dataset."
+   "evidence": "1776-1800: 37,763 people landed in Danish West Indies (region group: Danish West Indies)."
   },
   {
    "id": "danish_west_indies/flw/006",
@@ -1643,13 +1652,12 @@
    "to": 1825,
    "value": 17225,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate of Africans landed alive. Those who died at sea are not counted. Mostly before the ban of 1803 and the British occupation of 1807. The period runs past the end of this dossier.",
+   "text": "SlaveVoyages estimate of Africans landed alive. Those who died at sea are not counted. The period runs past the last year of this atlas.",
    "source_ids": [
     "slavevoyages"
    ],
    "verification": "read_in_source",
-   "evidence": "1801-1825: 17,225 people landed in Danish West Indies (region group: Danish West Indies).",
-   "recalled_part": "The remarks on what drove each period, and on resale, are general knowledge and are not in the dataset."
+   "evidence": "1801-1825: 17,225 people landed in Danish West Indies (region group: Danish West Indies)."
   },
   {
    "id": "danish_west_indies/flw/007",
@@ -1820,7 +1828,7 @@
    "id": "danish_west_indies/evt/001",
    "year": 1672,
    "title": "Danes settle St. Thomas",
-   "text": "The Danish West India Company, chartered in 1671, sent out settlers and convicts. Most died. In 1673 a ship of the Danish African company brought 103 enslaved Africans.",
+   "text": "The Danish West India Company, chartered in 1671, sent out settlers and convicts. Most died. A ship that the Danish African company sent out in 1673 brought 103 enslaved Africans.",
    "source_ids": [
     "westergaard"
    ],
@@ -1956,19 +1964,29 @@
    ],
    "verification": "read_in_source",
    "evidence": "A great part of the buildings throughout the island are levelled to the ground",
-   "recalled_part": "The date, the paper and what followed are general knowledge."
+   "more_evidence": [
+    {
+     "source_id": "westergaard",
+     "evidence": "On August 31, 1772, St. Croix was visited by a hurricane which was described in the local newspaper [...] attention was attracted to his ability and he was sent to King's College, New York"
+    }
+   ]
   },
   {
    "id": "danish_west_indies/evt/013",
    "year": 1792,
    "title": "Edict against the slave trade",
-   "text": "Danish subjects were forbidden to trade in Africans, from 1803. Over the next ten years the trade grew instead.",
+   "text": "A royal order of 16 March 1792 forbade Danish subjects to trade in Africans, but only from the beginning of 1803.",
    "source_ids": [
     "larsen1950"
    ],
    "verification": "read_in_source",
    "evidence": "a royal ordinance of March 16, 1792, prohibiting the importation and ex- portation, though not the selling, of slaves.",
-   "recalled_part": "The growth is shown by the SlaveVoyages estimate for 1776-1800."
+   "more_evidence": [
+    {
+     "source_id": "larsen1950",
+     "evidence": "Prohibition of the exportation of slaves from Danish Guinea in Africa and the importation of Negro slaves to the Danish West Indies after the beginning of 1803"
+    }
+   ]
   },
   {
    "id": "danish_west_indies/evt/014",
@@ -2222,6 +2240,6 @@
   "The islands' Native history before 1672 is barely covered in these texts. Archaeology is the main source, and none was read for this dossier.",
   "The full text of the 1755 slave ordinance and the 1792 edict was not read, only summaries by Larsen and Westergaard. The voices of enslaved people in court records, studied by Gunvor Simonsen in Slave Stories (2017), were not reached either.",
   "How much of the sugar sold through St. Thomas came from French, Dutch and Spanish islands. The free port kept no separate count that we could find. The customs accounts are in the Danish National Archives (Rigsarkivet).",
-  "Free people of colour on each island in the 1750s. The 1755 total of 1,841 \"whites\" is known to hide some of them. Hall's book and Eva Lawaetz, Free Coloured in St. Croix, 1744-1816 (1979), should have the numbers. The lists of 1755 for St. Croix survive in Rigsarkivet."
+  "Free people of colour on each island in the 1750s. The 1755 total of 1,841 \"whites\", which we have seen only in a search result, is known to hide some of them. Hall's book and Eva Lawaetz, Free Coloured in St. Croix, 1744-1816 (1979), should have the numbers. The lists of 1755 for St. Croix survive in Rigsarkivet."
  ]
 }

@@ -41,7 +41,7 @@ export function view(data: AtlasData, year: number): PeopleMark[] {
 function markOf(entry: Entry, index: Map<string, Entry>, year: number): PeopleMark {
   const place = entry.row.id;
   const drawn = drawnIn(entry, year);
-  if (drawn.length === 0) return countedWith(entry, index, year) ?? { place, state: 'none', parts: [], label: 'no record found' };
+  if (drawn.length === 0) return countedWith(entry, index, year) ?? toldAt(place, index, year) ?? { place, state: 'none', parts: [], label: 'no record found' };
   // A record without a number is still a record, though nothing can be drawn from it.
   const facts = withoutLeftOver(withoutOverlap(drawn.filter((fact) => range(fact) !== null), entry.overlaps, year), entry.facts);
   if (facts.length === 0) return { place, state: 'none', parts: [], label: 'a record without a usable number' };
@@ -173,6 +173,18 @@ function countedWith({ row, groups }: Entry, index: Map<string, Entry>, year: nu
     return { place: row.id, state: 'counted_with', parts: [], with: group.id, label: withLabel(near.item, group) };
   }
   return null;
+}
+
+/** The figures for Native people in early Hispaniola are of the Taíno, and stand under the island's name. */
+const TOLD_AT: Record<string, string> = { taino: 'santo_domingo' };
+
+/** People whose figure stands on another mark. Without this their own mark would say that no record was found. */
+function toldAt(place: string, index: Map<string, Entry>, year: number): PeopleMark | null {
+  const entry = index.get(TOLD_AT[place] ?? '');
+  const facts = entry ? drawnIn(entry, year).filter((fact) => fact.group === 'indigenous' && fact.basis === 'people') : [];
+  const near = nearest(facts, year, Infinity);
+  if (!entry || near.state === 'none') return null;
+  return { place, state: 'counted_with', parts: [], with: entry.row.id, label: `${wordsFor(near.item).join(' ')} ${near.item.year}, on the mark of ${entry.row.name}` };
 }
 
 function takesIn({ place, scope }: MapFact, row: PlaceRow, names: string[]): boolean {

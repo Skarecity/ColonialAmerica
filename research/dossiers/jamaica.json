@@ -1971,13 +1971,12 @@
    "to": 1825,
    "value": 68902,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate of people landed from Africa. It leaves out those who died at sea, and does not subtract people sold on to other colonies. Nearly all of these arrived before abolition took effect in 1808.",
+   "text": "SlaveVoyages estimate of people landed from Africa. It leaves out those who died at sea, and does not subtract people sold on to other colonies. The period runs past the last year of this atlas.",
    "source_ids": [
     "sv"
    ],
    "verification": "read_in_source",
-   "evidence": "1801-1825: 68,902 people landed in Jamaica (region group: British Caribbean).",
-   "recalled_part": "The point about 1808 is general knowledge."
+   "evidence": "1801-1825: 68,902 people landed in Jamaica (region group: British Caribbean)."
   },
   {
    "id": "jamaica/flw/008",
@@ -2003,19 +2002,32 @@
   },
   {
    "id": "jamaica/flw/009",
-   "commodity": "silver coin",
-   "from_place": "spanish_america",
-   "to_place": "jamaica",
+   "commodity": "gold and silver, coin and uncoined",
+   "from_place": "jamaica",
+   "to_place": "england",
    "from": 1700,
    "to": 1700,
    "value": 150000,
    "unit": "pounds a year, as merchants told the governor (\"the least quantity\")",
-   "text": "Governor Beeston reported in 1700 that at least £150,000 a year reached Jamaica, mostly from selling enslaved people, flour and provisions to Spaniards.",
+   "text": "Governor Beeston valued the gold and silver shipped from Jamaica to England at no less than £150,000 a year. Merchants had told him so, and most of it, he wrote in March 1701, came from selling enslaved people, flour and other food.",
    "source_ids": [
+    "csp1701",
+    "csp1700",
     "pit"
    ],
    "verification": "read_in_source",
-   "evidence": "150,000^^ is the least Quantity that is Yearly sent here, most where of arises from the sale of neg^s^ flower, and other Provision"
+   "evidence": "As for the money, I am well assured from the merchants that 150,000/. is the least quantity that is yearly sent hence, most whereof arises from the sale of negroes, flower and other provisions",
+   "more_evidence": [
+    {
+     "source_id": "csp1700",
+     "evidence": "An estimate of what value is shipped annually from Jamaica to England. [...] In gold and silver, coin and uncoined, there goes not less than .. 150,000l."
+    },
+    {
+     "source_id": "pit",
+     "evidence": "150,000^^ is the least Quantity that is Yearly sent here, most where of arises from the sale of neg^s^ flower, and other Provision"
+    }
+   ],
+   "note": "Pitman prints the governor's words as \"sent here\", which turns the trade round. The Calendar of State Papers has \"sent hence\", and Beeston's estimate of April 1700 lists this money among what is shipped to England."
   },
   {
    "id": "jamaica/flw/010",
@@ -2061,7 +2073,7 @@
    "unit": "quintals",
    "text": "About 20,000 quintals of salted cod came from Newfoundland.",
    "note": "The source gives no separate value for the cod. Its price is already inside the £30,000 that Jamaica imported from the remaining British colonies in America, so never add the two.",
-   "recalled_part": "General knowledge, not in the cited passage: a quintal was about 112 pounds, and salt cod was a main protein in the rations of enslaved people.",
+   "recalled_part": "General knowledge, not in the cited passage: a quintal was a hundredweight, and salt cod was a main protein in the rations of enslaved people.",
    "source_ids": [
     "ed1"
    ],
@@ -2198,12 +2210,12 @@
    "year": 1494,
    "title": "Columbus lands",
    "text": "Columbus reached Jamaica, probably at Dry Harbour on the north coast.",
-   "recalled_part": "The year is general knowledge.",
    "source_ids": [
     "hb"
    ],
    "verification": "read_in_source",
-   "evidence": "Columbus landed in Jamaica, probably iat Dry Harbour (May 4)"
+   "evidence": "Columbus landed in Jamaica, probably iat Dry Harbour (May 4)",
+   "note": "The handbook prints the year in a column of its own."
   },
   {
    "id": "jamaica/evt/002",
@@ -2441,8 +2453,8 @@
    "text": "This number we firmly believe to have perished of famine, or of diseases contracted by scanty and unwholesome diet, between the latter end of 1780, and the beginning of 1787.",
    "author": "Committee of the Jamaica Assembly",
    "work": "Report printed in Bryan Edwards, History, vol. 2",
-   "year": 1793,
-   "context": "On fifteen thousand enslaved people. The planters were blaming British trade policy. The scan drops a few letters.",
+   "year": 1788,
+   "context": "On fifteen thousand enslaved people. The committee presented this report on 12 November 1788, and Edwards printed it in 1793. The planters were blaming British trade policy. The scan drops a few letters.",
    "source_ids": [
     "ed2"
    ],
@@ -2451,6 +2463,20 @@
   }
  ],
  "sources": [
+  {
+   "id": "csp1700",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1700 (London, 1910), no. 347: an estimate of what value is shipped annually from Jamaica to England, 20 April 1700",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1700",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1700"
+  },
+  {
+   "id": "csp1701",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1701 (London, 1910), no. 251: Governor Beeston's letter of 14 March 1701",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1701",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1701"
+  },
   {
    "id": "pit",
    "citation": "Frank Wesley Pitman, The Development of the British West Indies, 1700-1763 (New Haven, 1917), with appendices printing Colonial Office returns",

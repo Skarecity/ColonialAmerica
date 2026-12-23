@@ -72,7 +72,7 @@ function fromStory(story: StoryFile, quotes: Quote[]): Voice[] {
 }
 
 function reachedUs(cite: FullCite, ...told: (string | undefined)[]): string[] {
-  const unread = cite.recalledPart && `From general knowledge, not checked in a source: ${cite.recalledPart}`;
+  const unread = cite.recalledPart && `Not in the passage we read, and not checked unless a source is named: ${cite.recalledPart}`;
   return [...new Set([...told, cite.note, unread].filter((words): words is string => Boolean(words)))];
 }
 

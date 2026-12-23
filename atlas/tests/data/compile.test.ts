@@ -129,7 +129,7 @@ describe('what may be shown', () => {
 
   it('shows what was seen only in a search result, or recalled, with that status on it', () => {
     const all = [...everyPage.flatMap(([, data]) => cites(data)), ...[out.factsMap, out.flows, out.events, out.holdings].flatMap(cites)];
-    const mislabelled = all.filter((c) => c.dossier !== 'transfers' && (c.verification !== (runRows.get(c.item) ?? entries.get(c.item))?.verification || (c.recalledPart === undefined) !== !entries.get(c.item)?.recalled_part));
+    const mislabelled = all.filter((c) => !c.item.startsWith('transfer/') && (c.verification !== (runRows.get(c.item) ?? entries.get(c.item))?.verification || (c.recalledPart === undefined) !== !entries.get(c.item)?.recalled_part));
     expect([...new Set(mislabelled.map((c) => c.item))]).toEqual([]);
     expect(new Set(all.map((c) => c.verification))).toEqual(new Set(['read_in_source', 'search_snippet', 'recalled']));
   });

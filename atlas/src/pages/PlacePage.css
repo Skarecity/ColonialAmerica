@@ -23,7 +23,12 @@
 .pg-card { display: grid; gap: 10px; }
 .pg-card h3:first-child { margin-top: 4px; }
 .pg-card tr[data-away] td b, .pg-card tr[data-away] .tbl-swatch { opacity: .72; }
-.pg-card td { white-space: nowrap; }
+.pg-card td :is(b, button) { white-space: nowrap; }
+/* In the narrow column a long source goes on the next line; it never pushes the figure off the page. */
+.pg-card td small, .pg-card td .pg-kind { white-space: normal; }
+.pg-card th { min-width: 9.5em; overflow-wrap: break-word; }
+.pg-page h2 { overflow-wrap: break-word; }
+.pg-page h2 small { font-size: .72em; }
 /* A group that is not divided has a hollow square on the map. Here its square must say how the figure was made, as for the others. */
 .pg-card .tbl-swatch.tbl-undivided[data-kind="counted"] { background: currentColor; }
 .pg-card .tbl-swatch.tbl-undivided[data-kind="estimated"] { background: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 4.2px); border-width: 1px; }

@@ -328,7 +328,10 @@ describe('people: places counted only with others', () => {
       groups.set(id, new Set(((JSON.parse(readFileSync(file, 'utf8')) as PlaceFile).countedWith ?? []).map((c) => c.place)));
     }
     const wrong = all.flatMap(({ year, marks }) => marks.filter((m) => m.with !== undefined && groups.has(m.place) && !groups.get(m.place)!.has(m.with)).map((m) => `${m.place} ${year}`));
-    expect(wrong).toEqual([]);
+    // The Taíno are no island in a group: their own page compares its figure with the one for Hispaniola in so many words.
+    expect(wrong.filter((mark) => !mark.startsWith('taino '))).toEqual([]);
+    const taino = JSON.parse(readFileSync(new URL('place/taino.json', DATA), 'utf8')) as PlaceFile;
+    expect(taino.facts.find(({ id }) => id === 'taino_kalinago/obs/002')?.warn).toContain('for Hispaniola alone is far higher, 200,000 to 300,000');
   });
 });
 
@@ -446,5 +449,16 @@ describe('people: made-up rows', () => {
 
   test('a place outside its active years has no mark', () => {
     expect(people.view(atlasOf([place({ active: [1600, 1650] })], [fact()]), 1700)).toEqual([]);
+  });
+
+  test('one people with two estimates stands on the map once, and its own mark says where its figure is', () => {
+    for (const year of [1492, 1500, 1504]) {
+      const marks = people.view(data, year);
+      const taino = marks.find((m) => m.place === 'taino')!, island = marks.find((m) => m.place === 'santo_domingo')!;
+      expect(taino, `${year}`).toMatchObject({ parts: [], state: 'counted_with', with: 'santo_domingo' });
+      expect(taino.label).toMatch(/^estimated for \d{4}, on the mark of Santo Domingo \(Hispaniola\)$/);
+      expect(island.parts.length, `${year}`).toBeGreaterThan(0);
+    }
+    expect(people.view(data, 1492).find((m) => m.place === 'santo_domingo')!.parts[0]).toMatchObject({ low: 200_000, high: 300_000, warn: expect.stringContaining('15,300 to 81,500') });
   });
 });

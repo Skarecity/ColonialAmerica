@@ -69,11 +69,12 @@
    "high": 300000,
    "unit": "persons",
    "scope": "whole island",
-   "note": "The best-known cautious modern estimate, by the demographer Massimo Livi Bacci (2003), as we remember it. We saw only the article title this session. One of four rival figures for 1492: show them side by side, never as a series or a sum.",
+   "note": "A modern estimate by the demographer Massimo Livi Bacci. He argues from how many people the land could feed, how much gold was dug, and the number and size of chiefdoms and villages. Roberto Cassá, by his own reckoning, has 225,000 to 275,000. One of four rival figures for 1492: show them side by side, never as a series or a sum.",
    "source_ids": [
-    "livibacci"
+    "livibacci2006"
    ],
-   "verification": "recalled"
+   "verification": "read_in_source",
+   "evidence": "puede decirse que la «verdadera» población de la isla tiene una máxima probabilidad de estar entre las doscientas mil y las trescientas mil unidades y una muy escasa probabilidad, rápidamente tendente a cero, de tener dimensiones superiores a cuatrocientas mil o inferiores a cien mil unidades."
   },
   {
    "id": "santo_domingo/obs/005",
@@ -110,12 +111,27 @@
    "metric": "population",
    "group": "indigenous",
    "year": 1510,
-   "value": 33523,
+   "value": 33528,
    "unit": "persons",
-   "scope": "whole island",
-   "note": "Widely quoted for Diego Colón's count. It appeared in a search digest this session, but we could not tell which page it came from.",
-   "source_ids": [],
-   "verification": "recalled"
+   "scope": "people shared out in the allotment (repartimiento) of 1510",
+   "note": "The people whom Governor Diego Colón shared out among the colonists, not everyone on the island. The lists are lost. Livi Bacci has the total from the historian Juan Bautista Muñoz. We read both books in scans: Livi Bacci prints 33,528, Cassá 33,928.",
+   "source_ids": [
+    "livibacci2006",
+    "cassa_tainos",
+    "lascasas4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La documentación del repartimiento ordenado por Diego en mayo de 1510 se ha perdido, pero la cifra de 33.528 indios repartidos la menciona Muñoz, que probablemente tuvo acceso a las fuentes originales.",
+   "more_evidence": [
+    {
+     "source_id": "cassa_tainos",
+     "evidence": "Censo del Repartimiento de Diego Colón 33,928"
+    },
+    {
+     "source_id": "lascasas4",
+     "evidence": "cuando los mismos frailes de Sancto Domingo vinieron á esta isla, que fué el año de 10, dijo que se habian contado todos dos veces y no se hallaron sino 46.000"
+    }
+   ]
   },
   {
    "id": "santo_domingo/obs/008",
@@ -1206,7 +1222,7 @@
    "id": "santo_domingo/life/012",
    "aspect": "work",
    "period": "1780s",
-   "text": "The herdsman went barefoot, hunted wild cattle with a lance, and carried the meat home on his shoulders. His soles grew a layer of horn as thick as a finger.",
+   "text": "The herdsman went barefoot, hunted wild cattle with a lance, and carried the meat home on his shoulders. Sánchez Valverde, whom Moreau copies here, says that his soles grew a layer of horn as thick as a finger.",
    "source_ids": [
     "moreau1"
    ],
@@ -1424,11 +1440,18 @@
    "from": 1605,
    "to": 1606,
    "source_ids": [
-    "garcia"
+    "garcia",
+    "lugo"
    ],
    "verification": "read_in_source",
    "evidence": "Por una real orden inicua, que dejó atónitos a todos los hombres pensa- dores, se mandó a destruir en 1606 las poblaciones de Puerto Plata, Montecristi, Bayajá, y Yaguana o Santa María del Puerto, que eran las que por su situación daban vida al comercio de contrabando y sacaban de él las mayores ventajas, precisamente cuando la paz con la Inglaterra aseguraba a España la navegación libre y expedita de las Américas, cuyas costas podía resguardar con la poderosa marina de que disponía. En vano habrían pretendido sus habitantes suplicar de una medida que los condenaba a la miseria, pues el acto habría sido calificado de rebeldía y castigado severamente; de suerte que sometiéndose a la fuerza de las circunstancias, obedecieron resignados a la orden terminante que se les dio de abandonar sus lares para ir a fundar en el interior de la isla dos nuevas poblaciones: la ciudad de San Juan Bautista de Bayaguana, que brindó asilo a los habitantes de Bayajá y Yaguana",
-   "recalled_part": "The new towns were Bayaguana and Monte Plata. The clearances began in 1605, and the deserted coast later drew French settlers."
+   "more_evidence": [
+    {
+     "source_id": "lugo",
+     "evidence": "Partió, pues, el Presidente Antonio Osorio, a mediado Febrero de 1605, hacia el Norte de la isla."
+    }
+   ],
+   "recalled_part": "The new towns were Bayaguana and Monte Plata. The deserted coast later drew French settlers."
   },
   {
    "id": "santo_domingo/rel/011",
@@ -1851,24 +1874,36 @@
    "year": 1495,
    "title": "The gold tribute",
    "text": "Columbus imposes a tribute in gold on the Taíno: a hawk's bell full from each person over fourteen every three months.",
-   "recalled_part": "The year is general knowledge.",
    "source_ids": [
     "lascasas2"
    ],
    "verification": "read_in_source",
-   "evidence": "todos los de catorce años arriba, detresen tres meses un cascabel de los de Flandes, digo lo hueco de un cascabel, lleno de oro"
+   "evidence": "todos los de catorce años arriba, detresen tres meses un cascabel de los de Flandes, digo lo hueco de un cascabel, lleno de oro",
+   "more_evidence": [
+    {
+     "source_id": "lascasas2",
+     "evidence": "en 24 del mes de Marzo de 1495, salió de la Isabela"
+    }
+   ],
+   "note": "Las Casas gives 1495 for the campaign, and tells of the tribute that followed it."
   },
   {
    "id": "santo_domingo/evt/002",
    "year": 1503,
    "title": "Massacre in Xaragua",
    "text": "Governor Ovando's men kill the leaders and many people of the western chiefdom and hang its ruler, Anacaona.",
-   "recalled_part": "The year is general knowledge.",
    "source_ids": [
     "lascasas3"
    ],
    "verification": "read_in_source",
-   "evidence": "fueron grandes los es- tragos y crueldades que en hombres, viejos y niños inocentes hicieron, y el número de gentes que mataron"
+   "evidence": "fueron grandes los es- tragos y crueldades que en hombres, viejos y niños inocentes hicieron, y el número de gentes que mataron",
+   "more_evidence": [
+    {
+     "source_id": "lascasas3",
+     "evidence": "Y porque ya en este tiempo éramos el año de 1503"
+    }
+   ],
+   "note": "Las Casas gives the year at the end of the chapter before this one."
   },
   {
    "id": "santo_domingo/evt/003",
@@ -1959,13 +1994,19 @@
    "id": "santo_domingo/evt/010",
    "year": 1605,
    "title": "The north and west are emptied",
-   "text": "To end smuggling, the crown demolishes its ports on the north and west coasts and marches the people inland. It takes until 1606.",
-   "recalled_part": "Start in 1605 and end in 1606 are general knowledge; Moreau gives only 1606.",
+   "text": "To end smuggling, the crown demolishes its ports on the north and west coasts and marches the people inland. Governor Osorio sets out in February 1605, and the work goes on into 1606.",
    "source_ids": [
-    "moreau1"
+    "moreau1",
+    "lugo"
    ],
    "verification": "read_in_source",
-   "evidence": "to demolifh, in 1606, the maritime places which ferved as an outlet to it 5 and obliged the inhabitants of many of the northern parts to retire into the interior of the illand"
+   "evidence": "to demolifh, in 1606, the maritime places which ferved as an outlet to it 5 and obliged the inhabitants of many of the northern parts to retire into the interior of the illand",
+   "more_evidence": [
+    {
+     "source_id": "lugo",
+     "evidence": "Partió, pues, el Presidente Antonio Osorio, a mediado Febrero de 1605, hacia el Norte de la isla."
+    }
+   ]
   },
   {
    "id": "santo_domingo/evt/011",
@@ -2229,6 +2270,20 @@
    "url": "https://acento.com.do/opinion/la-estructura-social-de-santo-domingo-en-el-siglo-xvii-9593231.html"
   },
   {
+   "id": "livibacci2006",
+   "citation": "Massimo Livi Bacci, Los estragos de la conquista: quebranto y declive de los indios de América (Barcelona: Crítica, 2006), pp. 133-135. Spanish translation of Conquista (Bologna, 2005)",
+   "type": "secondary",
+   "ref": "ia:livi-bacci-massimo.-los-estragos-de-la-conquistaocr-2006",
+   "url": "https://archive.org/details/livi-bacci-massimo.-los-estragos-de-la-conquistaocr-2006"
+  },
+  {
+   "id": "cassa_tainos",
+   "citation": "Roberto Cassá, Los taínos de la Española, pp. 191 and 196",
+   "type": "secondary",
+   "ref": "ia:roberto-cassa-los-tainos-de-la-espanola",
+   "url": "https://archive.org/details/roberto-cassa-los-tainos-de-la-espanola"
+  },
+  {
    "id": "livibacci",
    "citation": "Massimo Livi Bacci, \"Return to Hispaniola: Reassessing a Demographic Catastrophe\", Hispanic American Historical Review 83:1 (2003), 3-51. Not opened; title seen in a search result",
    "type": "secondary",
@@ -2236,7 +2291,7 @@
   },
   {
    "id": "fernandes",
-   "citation": "Daniel M. Fernandes et al., \"A genetic history of the pre-contact Caribbean\", Nature 590 (2021). Seen only as a search result; used in disputes",
+   "citation": "Daniel M. Fernandes et al., \"A genetic history of the pre-contact Caribbean\", Nature 590 (2021). Full text read through PubMed Central",
    "type": "secondary",
    "url": "https://ideas.repec.org/a/nat/nature/v590y2021i7844d10.1038_s41586-020-03053-2.html"
   },
@@ -2308,7 +2363,7 @@
   }
  ],
  "disputes": [
-  "How many Taíno lived here in 1492 is the great unsettled question. Contemporaries said one million (Oviedo), 1.13 million (Zuazo) or over three million (Las Casas). None had a count. Livi Bacci argued from food, gold output and the 1514 lists for something like 200,000 to 300,000 (our recollection). An ancient DNA study of 2021 (Fernandes and others, seen only in search results) goes lower: it argues that totals in the hundreds of thousands are too large, and its press coverage speaks of tens of thousands. That method measures breeding populations, and turning it into a head count involves a further guess.",
+  "How many Taíno lived here in 1492 is the great unsettled question. Contemporaries said one million (Oviedo), 1.13 million (Zuazo) or over three million (Las Casas). None had a count. Livi Bacci argues from the land, the gold dug and the number of villages for 200,000 to 300,000 as the likeliest range, and Cassá for 225,000 to 275,000. An ancient DNA study of 2021 (Fernandes and others) goes lower. It argues that totals in the hundreds of thousands are too large; by our sum from its numbers, at most 15,300 to 81,500 people lived on Hispaniola and Puerto Rico together. That method measures breeding populations, and turning it into a head count involves a further guess.",
   "The 1514 total: the surviving lists add up to about 26,200, while Las Casas says 13,000 or 14,000. The lists count people assigned to masters, children included, and leave out those in hiding.",
   "What killed the Taíno. Smallpox came in December 1518, when the count had already fallen from 60,000 (1508) to about 11,000 (1518). War, hunger, forced labour, broken families and moving people about did most of the damage first. Earlier epidemics have been proposed but are not proven.",
   "Extinction or survival. Oviedo, Bigges and Moreau call the Taíno extinct. Moreau also reports people at Bánica in 1744 who proved descent from Enriquillo's followers, and islanders who claimed Taíno ancestry with pride. Many Dominicans have Taíno ancestry; \"extinct\" describes legal communities, not descendants.",
@@ -2318,7 +2373,7 @@
   "Enslaved people around 1600: the 1606 census gives 9,648, and its five kinds of work add up to exactly that. Newspaper and web essays give 10,959 or 10,999 for the same years. We found no source for either and do not use them. Of the census itself we have read only Lugo's summary.",
   "Echagoian's 20,000 enslaved people (c. 1568) and Velasco's 12,000 to 13,000 (c. 1574) are too far apart for the date alone to explain. Both are estimates.",
   "\"Mild\" slavery: Moreau and Sánchez Valverde say the enslaved in the 1780s were fed and treated almost as their owners were. Both were slaveholding society's own witnesses, and Moreau wanted to show the Spanish as idle. In the sugar years of the 1560s Echagoian described overwork, hunger and no sleep.",
-  "Total population of 1681: a garbled web copy of a modern essay gives 6,265. Another search result gives 6,312 people old enough to confess, among them 2,434 Spaniards, 2,195 enslaved people and 1,640 free people of mixed descent. We remember 7,500 from Moya Pons. None is entered.",
+  "Total population of 1681: a garbled web copy of a modern essay gives 6,265. Another search result gives 6,312 people old enough to confess, among them 2,434 Spaniards, 2,195 enslaved people and 1,640 free people of mixed descent. Neither total is among our figures.",
   "Date of Echagoian's report. The editor of 1864 matched it to a report the king acknowledged in November 1561, but the text describes an earthquake it dates to 2 November 1564. We use the customary 1568.",
   "Seville receipts: the figures for 1509 onward cover all the Indies. They seem to rest on the same treasurers' books as the Puerto Rico gold shipments in the Puerto Rico dossier, so the two must not be added.",
   "Enslaved people in the 1780s. We have found no count of them that can be checked. Sánchez Valverde says 12,000 to 14,000, Moreau 15,000 of his 125,000, and García 14,000 of 117,300 for about 1780 but about 30,000 of 152,640 for 1785. The historian Roberto Cassá is quoted for 25,000, within Sánchez Valverde's total of 100,000 to 125,000 (an article in Perífrasis, 2014, seen only in a search result). The draft Black Code of December 1784 points lower: it reckons about 15,000 Black people and pardos primerizos, enslaved and free together, so fewer than 15,000 of these were enslaved; enslaved people of the other mixed classes are not in its number. Sevilla Soler uses this to argue that they were considerably fewer than the one in eight that some writers give. We show 12,000 to 14,000 as a contemporary's estimate that may be too high, and do not use 25,000 or 30,000. Dividing any of these by the census total of 60,962 would mix unlike sources.",

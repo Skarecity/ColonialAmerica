@@ -11,7 +11,6 @@ export type Basis = 'people' | 'fighting_men' | 'tributaries' | 'households' | '
 export interface Cite {
   item: string;
   /** In older files only; the item's id says the same. */
-  dossier?: string;
   text: string;
   evidence?: string;
   recalledPart?: string;
@@ -39,6 +38,8 @@ export interface Fact {
   model?: string;
   /** A caution shown to readers beside the figure. */
   warn?: string;
+  /** Nobody read this number in its source: we saw it only in a search result, a summary or another writer's book. */
+  unread?: true;
   cite: Cite;
 }
 
@@ -64,6 +65,8 @@ export interface Flow {
   kind: Kind;
   model?: string;
   warn?: string;
+  /** As for a figure: nobody read this number in its source. */
+  unread?: true;
   /** Flows that describe the same goods share this name, and only one of them is drawn. */
   overlap: string;
   cite: Cite;

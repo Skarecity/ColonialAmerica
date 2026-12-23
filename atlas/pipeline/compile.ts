@@ -113,8 +113,16 @@ const RETOLD: Record<string, string> = {
 /** What a kept telling still needs: a title that says no more than its words do, or the caution of the one left out. */
 const EVENT_WORDS: Record<string, { title?: string; warn?: string }> = {
   'maroons/evt/010': { title: 'Peace with Cudjoe' },
-  'taino_kalinago/evt/014': { warn: 'How many people were shipped is not settled: one account has 2,248 put aboard, another 2,026 landed, and we have seen both only in search results.' },
+  'taino_kalinago/evt/014': { warn: 'How many people were shipped is not settled: one account has 2,248 put aboard, another 2,026 landed, and we have seen both only in search results. The source that we read gives no date for the voyage; 1797 too comes from search results.' },
+  'leeward_islands/evt/002': { warn: 'This was about 1626. Edwards, whom we read, gives no year.' },
+  'bermuda_bahamas/evt/006': { warn: 'The account that we follow gives no year. A history of 1902 has 1648, and another, of 1905, has 1649.' },
+  'bermuda_bahamas/evt/015': { warn: 'The year is approximate.' },
+  'maroons/evt/002': { warn: 'The year is approximate.' },
+  'maroons/evt/007': { warn: 'The year is approximate.' },
 };
+
+/** Events whose year is the usual one and no more: the passage that we read tells what happened and gives no year. */
+const YEAR_NOT_READ = new Set(['santo_domingo/evt/003', 'santo_domingo/evt/007', 'suriname/evt/004']);
 
 /** One end of a movement of people that its name gives too broadly. */
 const FLOW_ENDS: Record<string, { from?: string; to?: string }> = {
@@ -247,6 +255,9 @@ const IN_BRACKETS = new RegExp(String.raw`\s*\([^()]*${ITEM_ID}[^()]*\)`, 'g');
 const SEE_ITEM = new RegExp(String.raw`[;:,]\s*see (?:also )?${ITEM_ID}(?: and ${ITEM_ID})*`, 'g');
 const HAS_ITEM = new RegExp(String.raw`${ITEM_ID}|\btables\.\w|"tables"`);
 
+/** A trade that its own source shows ending soon after: its line stands in its own years alone. */
+const OWN_YEARS = new Set(['ceded_islands/flw/013']);
+
 /** Some notes speak of how the atlas was made: of its files, its sorting and its checks. Each wording is replaced by one with the same meaning. */
 const REWORDED: [from: string, to: string][] = [
   ['This is Oldendorp\'s German version, with the long s modernised.', 'This is Oldendorp\'s German version, with its old letter forms modernised.'],
@@ -258,7 +269,6 @@ const REWORDED: [from: string, to: string][] = [
   ['The Martinique and Guadeloupe dossier has the treaty', 'The page for Martinique and Guadeloupe has the treaty'],
   ['The Martinique and Guadeloupe dossier has more on Baba', 'The page for Martinique has more on Baba'],
   ['The Santo Domingo dossier tells the story', 'The page for Santo Domingo tells the story'],
-  ["The Santo Domingo dossier recalls Livi Bacci's 200,000-300,000.", 'Livi Bacci has 200,000-300,000 (from general knowledge, not checked).'],
   ['The Saint-Domingue dossier now uses', 'The page for Saint-Domingue uses'],
   ['The Taíno, Lucayan, Kalinago and Garifuna dossier sets out', 'The page for the Taíno, Lucayan, Kalinago and Garifuna sets out'],
   ['see the Taíno, Lucayan, Kalinago and Garifuna dossier', 'see the page for the Garifuna'],
@@ -266,7 +276,6 @@ const REWORDED: [from: string, to: string][] = [
   ['The Leeward Islands (St Kitts, Nevis, Antigua, Montserrat) dossier gives', 'The page for the Leeward Islands gives'],
   ['The Leeward Islands dossier has the same letter, canoes and houses', 'A shorter passage here tells of the same letter, canoes and houses'],
   ['The Ceded Islands dossier tells the same expedition', 'Another passage here tells the same expedition'],
-  ['put aboard (Ceded Islands dossier)', 'put aboard (another account)'],
   ['see the Suriname dossier', 'see the page for Suriname'],
   ['has its own dossier', 'has its own page'],
   ['See the Jamaica dossier for the little there is.', 'The page for Jamaica has the little there is.'],
@@ -285,7 +294,6 @@ const REWORDED: [from: string, to: string][] = [
   [' (central Mexico dossier)', ''],
   [' (silver dossier)', ''],
   [' See the dossier on Native enslavement.', ''],
-  ['Modern estimates in the Bahamas dossier put', 'Modern estimates put'],
   ['The number living there before 1634 is not known to this dossier.', 'We found no number for the people living there before 1634.'],
   ['quoted elsewhere in this dossier', 'quoted elsewhere in this atlas'],
   ['other sources in this dossier', 'other sources in this atlas'],
@@ -386,7 +394,6 @@ const REWORDED: [from: string, to: string][] = [
   ['Seen only in a search digest of the article; the page was not opened.', 'Seen only in a search result for the article; the page was not opened.'],
   ['from a search digest of the transcription', 'from a search result for the transcription'],
   ['From a search digest of a blog post', 'From a search result for a blog post'],
-  ["rest on a search digest of Popkin's book", "rest on a search result for Popkin's book"],
   ['seen only through a search digest', 'seen only in a search result'],
   ['seen only in a search digest', 'seen only in a search result'],
   ['seen only in search digests', 'seen only in search results'],
@@ -770,7 +777,6 @@ class Compiler {
     ];
     return tidy({
       item: item.id,
-      dossier: dossier.id,
       text: forReaders(text, this.names),
       evidence: item.evidence || undefined,
       recalledPart: recalled || undefined,
@@ -794,7 +800,7 @@ class Compiler {
     const shown: PageFact = tidy({
       id: item.id, place: this.atlas.get(judged.place).id, scope: judged.scope, group: item.group, basis: judged.basis, metric: judged.series,
       year: item.year, years: several ? years : undefined, ...amount(item), unit: unitOf(item, judged, this.rules), kind: judged.kind,
-      model: judged.model ?? undefined, warn: judged.why || undefined, show: series.show, cite,
+      model: judged.model ?? undefined, warn: judged.why || undefined, ...unread(item), show: series.show, cite,
     });
     return { dossier, item, judged, shown, within: [judged.within ?? []].flat(), overlap: judged.overlap, years };
   }
@@ -806,7 +812,7 @@ class Compiler {
     const shown: PageFlow = tidy({
       id: item.id, good: judged.good, from: this.atlas.get(from).id, to: this.atlas.get(to).id, yearFrom: item.from, yearTo: item.to,
       per: judged.per, ...amount(item), unit: unitOf(item, judged, this.rules), tonnes: judged.tonnes, leg: judged.leg, legal: judged.legal,
-      kind: judged.kind, model: judged.model ?? undefined, warn: judged.why || undefined, overlap: judged.overlap,
+      kind: judged.kind, model: judged.model ?? undefined, warn: judged.why || undefined, ...unread(item), overlap: judged.overlap,
       cite: this.cite(dossier, item, judged.text ?? item.text, judged.text === undefined ? item.note : undefined),
     });
     return { dossier, item, judged, shown, within: [judged.within ?? []].flat(), overlap: judged.overlap, years: [item.from, item.to] };
@@ -827,7 +833,7 @@ class Compiler {
     const facts = this.merged(this.facts).map(({ main }) => main);
     const figures = facts.flatMap((kept): Mark[] => {
       const { shown, judged, item, overlap, within, years, run } = kept;
-      if (run && !run.map) return [];
+      if ((run && !run.map) || this.rules.binding[item.id]?.rule === 'own_page') return [];
       const { act, product } = seriesOf(judged.series, this.rules);
       const step = act === undefined ? undefined : STEPS[act];
       if (!PEOPLE_ON_MAP.includes(judged.series) && step === undefined) return [];
@@ -845,7 +851,7 @@ class Compiler {
       // People taken from Africa are drawn from the SlaveVoyages table alone, which gives the part of Africa too.
       if (shown.good === 'captives' && shown.leg === 'first' && this.fromAfrica(shown.from)) return [];
       return [{
-        id: item.id, years, whole: run?.map === 'whole', once: shown.per === 'once' || run !== undefined, overlap, within, kept: { flow: shown },
+        id: item.id, years, whole: run?.map === 'whole', once: shown.per === 'once' || run !== undefined || OWN_YEARS.has(item.id), overlap, within, kept: { flow: shown },
         slot: shown.overlap, at: [shown.from, shown.to], goods: [shown.good], step: shown.leg, wide: this.isWide(shown.from),
         // The same choice as `drawable` in src/model/flows.ts.
         order: [Number(shown.kind !== 'counted'), years[1] - years[0]],
@@ -922,6 +928,16 @@ class Compiler {
     return takesIn(region, inside) || (this.atlas.get(inside.place).kind !== 'town' && takesIn(inside, region));
   }
 
+  /**
+   * True for the free people of colour of a colony where the map has no record of anyone else that year.
+   * They were a few among many, and alone they would pass for everyone who lived there.
+   */
+  private isLeftAlone({ kept: { fact } }: Mark, chosen: Mark[]): boolean {
+    const isFew = ({ group, scope, basis }: PageFact): boolean => ['african_free', 'mixed'].includes(group) && scope === 'whole' && basis === 'people';
+    if (!fact || !isFew(fact) || this.atlas.get(fact.place).kind !== 'colony') return false;
+    return !chosen.some(({ kept: { fact: other } }) => other?.place === fact.place && other.basis === 'people' && !isFew(other));
+  }
+
   /** The years in which each mark is on the map. */
   drawnYears(): { mark: Mark; drawn: Span[] }[] {
     const marks = this.marks();
@@ -962,8 +978,8 @@ class Compiler {
       for (const mark of nearest) {
         if (chosen.some((other) => clashes.get(mark)?.has(other))) continue;
         chosen.push(mark);
-        years.get(mark)?.push(year);
       }
+      for (const mark of chosen) if (!this.isLeftAlone(mark, chosen)) years.get(mark)?.push(year);
     }
     return marks.map((mark) => ({ mark, drawn: spans(years.get(mark) ?? []) })).filter(({ drawn }) => drawn.length > 0).sort((a, b) => byId(a.mark, b.mark));
   }
@@ -1019,7 +1035,8 @@ class Compiler {
   }
 
   private event(dossier: FullDossier, item: Happening): AtlasEvent {
-    const { title = item.title, warn = this.cautions(dossier, item.text, [item.year, item.year]) } = EVENT_WORDS[item.id] ?? {};
+    const caution = YEAR_NOT_READ.has(item.id) ? `The passage that we read gives no year; ${item.year} is the usual date.` : this.cautions(dossier, item.text, [item.year, item.year]);
+    const { title = item.title, warn = caution } = EVENT_WORDS[item.id] ?? {};
     return tidy({
       id: item.id, year: item.year, title, places: this.placesOf(dossier, item), warn, cite: this.cite(dossier, item, item.text, item.note),
     });
@@ -1060,7 +1077,7 @@ class Compiler {
     });
     const [first, ...more] = sources.map(({ evidence }, i) => ({ sourceId: keys[i], evidence }));
     return tidy({
-      item: `transfer/${id}`, dossier: 'transfers', text: forReaders(note, this.names), evidence: first?.evidence, sourceIds: unique(keys),
+      item: `transfer/${id}`, text: forReaders(note, this.names), evidence: first?.evidence, sourceIds: unique(keys),
       verification: sources.every(({ verification }) => verification === 'read_in_source') ? 'read_in_source' as const : 'search_snippet' as const,
       more: more.length > 0 ? more : undefined,
     });
@@ -1189,12 +1206,17 @@ class Compiler {
     }));
   }
 
+  /** Whether the page of `place`, one end of a flow, tells that flow. */
+  isToldAt(place: string, from: string, to: string): boolean {
+    const isBuilt = (id: string): boolean => this.built.some((dossier) => dossier.id === this.atlas.get(id).dossier);
+    return isBuilt(place) || !(isBuilt(from) || isBuilt(to));
+  }
+
   /** The pages of all built places, and a part of a page for any other place that they say something about. */
   pages(events: { dossier: FullDossier; event: AtlasEvent }[]): Map<string, PlaceFile> {
     const homes = new Map(this.built.map((dossier) => [dossier.id, dossier]));
     const land = groupBy(this.holdings().rows, ({ area }) => AREA_PAGES[area] ?? area);
     const pages = new Map<string, PlaceFile>();
-    const isBuilt = (id: string): boolean => homes.has(this.atlas.get(id).dossier ?? '');
     for (const place of this.atlas.rows) {
       const home = place.dossier === null ? undefined : homes.get(place.dossier);
       const isHome = home?.id === place.id;
@@ -1209,7 +1231,7 @@ class Compiler {
         ...this.figures(
           this.facts.filter(({ shown }) => shown.place === place.id),
           // A flow is told in full at each end that has a page. England's file holds only what no such page tells.
-          this.flows.filter(({ shown: { from, to } }) => (from === place.id || to === place.id) && (home || !(isBuilt(from) || isBuilt(to)))),
+          this.flows.filter(({ shown: { from, to } }) => (from === place.id || to === place.id) && this.isToldAt(place.id, from, to)),
         ),
         // From other dossiers come only the relations in which this place's people are a party, not each one that mentions it.
         ties: [...(parts?.ties ?? []), ...(tied ?? []).flatMap((dossier) => this.ties(dossier, ({ parties }) => names(parties.join('. '))))].sort((a, b) => a.yearFrom - b.yearFrom || byId(a, b)),
@@ -1286,7 +1308,7 @@ class Compiler {
     const flows = (['from', 'to'] as const).flatMap((way) => this.flows.filter((kept) => {
       const { shown, years } = kept;
       const own = this.flows.some((other) => other.shown.good === shown.good && other.shown[way] === place.id && meets(other.years, years));
-      return regions.has(shown[way]) && isThere(years) && !own && shares(kept, shown[way]);
+      return regions.has(shown[way]) && isThere(years) && !own && this.isToldAt(shown[way], shown.from, shown.to) && shares(kept, shown[way]);
     }).map(({ shown, years }): CountedWith => ({ place: shown[way], item: shown.id, of: shown.good, way, years })));
     const key = ({ item: _item, ...rest }: CountedWith): string => JSON.stringify(rest);
     return [...groupBy([...figures, ...flows], key).values()].flatMap(([first]) => first ?? [])
@@ -1313,9 +1335,12 @@ class Compiler {
   }
 }
 
+/** Marks a number that nobody read in its source: it stood in a search result, a summary or another writer's book. */
+const unread = ({ verification }: Entry): { unread?: true } => (verification === 'search_snippet' ? { unread: true } : {});
+
 /** The part of a cite that the map carries. The passage waits in the page file of the place. */
-function light({ item, dossier, text, recalledPart, sourceIds, verification }: FullCite): Cite {
-  return tidy({ item, dossier, text, recalledPart, sourceIds, verification });
+function light({ item, text, recalledPart, sourceIds, verification }: FullCite): Cite {
+  return tidy({ item, text, recalledPart, sourceIds, verification });
 }
 
 /** Everything the atlas loads. */

@@ -4,24 +4,24 @@ The look is settled: **Table** (`atlas/style-frames/table`). Two other looks wer
 
 ## Milestones
 Every script is in `jobs/`; `@WORK@` in them stands for a working folder outside the repository. `contract.md` says which file belongs to which job.
-| Milestone | Job | State at 16:20 UTC |
+| Milestone | Job | State at 18:10 UTC |
 |---|---|---|
-| M1 The real app in the Table look, 1788 | `a_map.js`, `k_mapreview.js` | made and committed; first review running |
-| M2 Slider 1492 to 1804 and the layers | `b_layers.js`, `j_mend.js` | made; layers, search and slider reviewed and mended |
-| M3 Sugar and slave-trade routes over time | `c_trade.js`, `i_sugar.js` | trade and crossings reviewed; sea lanes passed; yearly British sugar before 1776 being made |
-| M4 Full pages: Barbados, Saint-Domingue, Kalinago | `d_page.js` (parts), `f_stories.js` (texts) | texts reviewed and copy-edited; page parts mended, second review running |
-| M5 The Barbados sugar works in 3D | `e_scene.js` | fact sheet reviewed; viewer being mended after review; model being made |
-| Data: second reader | `g_data.js` | passed at 720c672 |
-| M6 Audit; then the owner decides about the rest of the hemisphere | `h_audit.js` | waits for M1 to M5 |
+| M1 The real app in the Table look, 1788 | `a_map.js`, `k_mapreview.js`, `q_secondlook.js` | committed; first review mended; second look at ddf38b1 running |
+| M2 Slider 1492 to 1804 and the layers | `b_layers.js`, `j_mend.js` | reviewed and mended |
+| M3 Sugar and slave-trade routes over time | `c_trade.js`, `i_sugar.js` | reviewed; yearly British sugar 1699 to 1775 passed its second look |
+| M4 Full pages: Barbados, Saint-Domingue, Kalinago | `d_page.js`, `f_stories.js` | reviewed; wars of 1799 to 1803 added to Saint-Domingue and passed |
+| M5 The Barbados sugar works in 3D | `e_scene.js` | model made; failed its first review (clothes, furnace mouths, a roof, a stair); being mended; not offered in release 1 |
+| Data: second reader, fact check | `g_data.js`, `m_facts.js`, `n_facts_mend.js` | 120 claims drawn by a fixed seed: 89 supported, 25 worded too strongly, 2 not supported, 4 not opened; all 31 mended, second look running |
+| M6 Audit; then the owner decides about the rest of the hemisphere | `h_audit.js` | waits for M1 to M5; checks every sentence of the three pages and every flow |
 
-Release 1 is M1 and M2 with the place pages. It goes out when the map's review has passed and is built from a commit, never from the working folder.
+Release 1 is M1 and M2 with the place pages. It is built from a commit, never from the working folder, after the map's second look and the fact check's second look.
 
 ## Open
-- All six browser tests have passed at their limit of 90 seconds, but not in one run: five on a21cae5 with other work on the machine; the sixth, which drags the slider through every year on the flat map with all four layers, ran out of time there and passed alone on 63af73a in 51 seconds (load 3.3 on four cores, no other browser). A run of all six together on the release commit is still owed.
-- Speed of the flat map (no WebGL) with all four layers: a year takes 44 ms (1700 to 1740) or 98 ms (1760 to 1800) in the middle case, but 3 and 6 of 40 steps took from 0.16 to 1.1 seconds. Cause not traced.
-- 63af73a drops the block and name of Saint-Domingue from the opening view of 1788 (a21cae5 had them). First point for the map's mender.
-- On the map: a widened page covers part of the slider; the plain mainland has no line in the key of Land; Dominica has no name in Land at 1700; the phone opens on more than half South America.
-- Three small wordings in the data (`REWORDED` in `atlas/pipeline/compile.ts`), after the sugar job.
+- All six browser tests, and four new ones, in one run on the release commit: owed.
+- With Land switched on as well, dragging through the years is jerky (300 to 580 ms of script a year in the middle case, 1.1 s at worst; 58 ms with the layers the app opens with). The ground is painted again for every year. First job for the slider after release 1.
+- Beside a widened page the strip of map can show another island than the page's.
+- 82 figures and 3 movements (1 of them on the map) were seen only in a search result. They carry a question mark and say so. Ten library sites would have to be opened to read them (`jobs/p_read_unread.js`).
+- "Places have a record of how many people lived there" at 1492, where nobody counted: "an estimate or a count" (M6).
 - `curation/facts-unjudged/`: California and New France, sorted but not yet read by a second judge. The other 68 mainland files are not started (`jobs/sort_hemisphere.js`). Not needed for milestones 1 to 6.
 
 ## Rulings so far

@@ -30,6 +30,8 @@ export interface Item {
   must?: boolean;
   /** It is written on a line, and may cover it. */
   over?: boolean;
+  /** Its name may stand farther off, rather than not at all. */
+  sure?: boolean;
   /** A town: its name stands close by, since other towns are near. */
   town?: boolean;
   /** Where a sign or a date may lie: its middle, best first. It has neither dot nor tie. */
@@ -343,7 +345,7 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
     const vital = (pin: Pin) => !pin.mute && !event(pin) && (near || !!pin.plate || !!pin.must || pin.id === chosen);
     /** What it costs to leave a name out, and a block. Far off, a small island whose name finds no room is better shown by its cross
      *  than by a block on a long tie that nobody can put a name to. */
-    const left = (pin: Pin) => pin.mute ? pin.must ? 9000 : pin.id.startsWith('year') ? 160 : 45 : event(pin) ? 150 : pin.id === chosen || pin.id === amid ? 6000 : near ? (pin.plate ? 2500 : 900) : pin.rank < 12.5 ? w < SMALL ? 6000 : 2600 : pin.rank < 21 ? 6000 - pin.rank * 160 : pin.plate ? w < SMALL ? 900 : 1400 : pin.must ? 900 : 45;
+    const left = (pin: Pin) => pin.sure ? 2600 : pin.mute ? pin.must ? 9000 : pin.id.startsWith('year') ? 160 : 45 : event(pin) ? 150 : pin.id === chosen || pin.id === amid ? 6000 : near ? (pin.plate ? 2500 : 900) : pin.rank < 12.5 ? w < SMALL ? 6000 : 2600 : pin.rank < 21 ? 6000 - pin.rank * 160 : pin.plate ? w < SMALL ? 900 : 1400 : pin.must ? 900 : 45;
     const out = (pin: Pin) => !pin.plate ? 0 : event(pin) ? 900 : pin.rank < 12.5 || pin.id === chosen || pin.id === amid ? 8000 : 0;
     /** What it costs a name to stand where it would be read as belonging to something else. */
     const misread = (pin: Pin, rect: Rect, plate: Rect | null) => {
@@ -376,7 +378,7 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
     /** The best spot for a name beside this block, or beside the dot. */
     const nameSpot = (pin: Pin, seat: Seat | null): Spot | null => {
       const size = pin.size.name, plate = seat?.rect ?? null, dot = pin.mark;
-      let [best, least] = [null as Spot | null, pin.id === chosen || pin.id === amid || (w < SMALL && greatest(pin)) ? 2000 : vital(pin) || (pin.mute && pin.must) ? 700 : pin.mute ? 420 : 110];
+      let [best, least] = [null as Spot | null, pin.sure || pin.id === chosen || pin.id === amid || (w < SMALL && greatest(pin)) ? 2000 : vital(pin) || (pin.mute && pin.must) ? 700 : pin.mute ? 420 : 110];
       const look = ([x, y]: Point, base: number, start?: Point) => {
         const middle: Point = [Math.round(x), Math.round(y)], cost = priceName(pin, seat, middle, base, start, least);
         if (cost < least) [best, least] = [{ middle, base, start, cost }, cost];

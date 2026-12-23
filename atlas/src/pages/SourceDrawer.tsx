@@ -108,7 +108,7 @@ function Item({ found: { cite, title, translation, figure, when, kind, model, wa
         ? <ul className="pg-item-sources">{cited.map((source) => <li key={source.id}><Citation source={source} /></li>)}</ul>
         : <p>No source is recorded for this.</p>}
       <p className="pg-read">{READ[cite.verification]}</p>
-      {cite.recalledPart && <p className="pg-read">From general knowledge, not checked: {cite.recalledPart.replace(/^general knowledge[^:]*:\s*/i, '')}</p>}
+      {cite.recalledPart && <p className="pg-read">Not in the passage we read, and not checked unless a source is named: {cite.recalledPart.replace(/^general knowledge[^:]*:\s*/i, '')}</p>}
     </li>
   );
 }

@@ -35,6 +35,8 @@ export const SIDE: Record<string, number> = { cuba: 270, jamaica: 180, saint_dom
 export const BESIDE: Record<string, string> = { saint_domingue: 'santo_domingo', santo_domingo: 'saint_domingue' };
 /** Names that are never left out for want of room: they are tied to their mark and stand on clear water. */
 export const MUST = new Set(['kalinago', 'garifuna', 'antigua']);
+/** Names that have to be there while their people held the ground: until Enriquillo's peace of 1533, the Taíno on Hispaniola. */
+export const SURE_UNTIL: Record<string, number> = { taino: 1533 };
 
 /** The ends of an island, for one that has no line above: leeward side first, then windward, south and north. */
 export function endsOf({ geometry }: Area): [lon: number, lat: number, way: number][] {

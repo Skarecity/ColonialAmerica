@@ -5,6 +5,7 @@ import { project, unproject } from '../model/projection.ts';
 import type { Layer } from '../ui/state.ts';
 import { type Hit, type LonLat, type Padding, createMap } from './kit/map.ts';
 import { Eye, type Frame } from './kit/view.ts';
+import { boughtBy } from './layers/trade.ts';
 import type { CrossingMark, EventMark, LandMark, PeopleMark, RouteMark, Scene } from './marks.ts';
 import { GROUPS, isActive, placesOn, spotOf } from './places.ts';
 import { el, number } from './table/dom.ts';
@@ -15,7 +16,7 @@ import { type Line, linesOf, ribbonGlsl, tonnesOf } from './table/lines.ts';
 import { WHOLE } from './table/ways.ts';
 import { asides, pieces, plateOf, yearOf } from './table/marks.ts';
 import { type Item, pinsOver } from './table/pins.ts';
-import { BESIDE, MUST, ORDER, SHORES, SHORT, SIDE, endsOf } from './table/where.ts';
+import { BESIDE, MUST, ORDER, SHORES, SHORT, SIDE, SURE_UNTIL, endsOf } from './table/where.ts';
 import { groupOf, livedOf, upper } from './table/words.ts';
 
 /** What the reader can ask about that is not a place. */
@@ -237,13 +238,14 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
       aside ? el('span', { class: 'tbl-when tbl-families' }, near ? ` ${groupOf(aside)}, ${aside.year}` : ` ${aside.year}`) : null,
       showing && partner && !town && near ? el('span', { class: 'tbl-when tbl-inside' }, `counted with ${bare(byId.get(partner)?.name ?? partner)}`) : null,
       holderLine(holder));
-    const small = rank < 0 || (narrow() && (rank > 26 || spot[1] < 9));
+    const sure = year <= (SURE_UNTIL[id] ?? 0);
+    const small = !sure && (rank < 0 || (narrow() && (rank > 26 || spot[1] < 9)));
     // On a narrow screen, and for a group of islands, the great blocks look for their room before any other.
     const great = list.reduce((sum, { low }) => sum + low, 0) > MANY && (narrow() || rank < 0);
     return {
       id, at: spot, shores: shoresOf(id), dot, spare: !nation && !!plate, plate, name: nation && !plate && !wanted && told.has(id) ? undefined : name,
       rank: 10 + (great ? rank < 0 ? 2 : rank / 20 : rank < 0 ? town ? 75 : 60 : native && !plate ? Math.min(rank, 9) : rank), side: SIDE[id], ground: GROUND[id],
-      island: outlines.has(id) && !nation && spot[1] > 9, partner, beside: BESIDE[id], must: MUST.has(id) || (!plate && ((rank >= 0 && rank < 8) || native)), town, within: town ? TOWNS : small && !(plate && !narrow()) ? 14.5 : undefined,
+      island: outlines.has(id) && !nation && spot[1] > 9, partner, beside: BESIDE[id], sure, must: sure || MUST.has(id) || (!plate && ((rank >= 0 && rank < 8) || native)), town, within: town ? TOWNS : small && !(plate && !narrow()) ? 14.5 : undefined,
     };
   }
 
@@ -266,7 +268,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
       for (const line of [...goods, ...most]) {
         const { from, to } = line.mark, spots = SIGN_AT[`${from}>${to}`] ?? along(line.path, [25.2, 24, 22.8, 20, 17.5, 15.4]).map(([x, y]): LonLat => [x + 2.2, y]);
         if (!spots.length) continue;
-        const text = line.trade === 'goods' ? [`${upper((line.mark as RouteMark).good.replaceAll('_', ' and '))} to ${nameOf(to)}`, `${tonnesOf(line.mark as RouteMark)}${from === 'saint_domingue' ? '' : ` from ${/ (Indies|Islands|Caribbean)$/.test(nameOf(from)) ? 'the ' : ''}${nameOf(from)}`}, ${yearsOf(line.mark.years)}`]
+        const text = line.trade === 'goods' ? [`${upper((line.mark as RouteMark).good.replaceAll('_', ' and '))} to ${boughtBy(line.mark as RouteMark) ?? nameOf(to)}`, `${tonnesOf(line.mark as RouteMark)}${from === 'saint_domingue' ? '' : ` from ${/ (Indies|Islands|Caribbean)$/.test(nameOf(from)) ? 'the ' : ''}${nameOf(from)}`}, ${yearsOf(line.mark.years)}`]
           : ['People brought from Africa', `to ${(line.mark as CrossingMark).places.map(nameOf).join(', ')}, about ${number(Math.round((line.mark as CrossingMark).perYear ?? 0))} a year${line.mark.model ? ` by ${line.mark.model}\u2019${line.mark.model.endsWith('s') ? '' : 's'} model` : ''}`];
         items.push({ id: `sign-${line.id}`, at: spots[0]!, spots, rank: 4, mute: true, must: true, name: el('div', { class: 'tbl-sign', 'data-trade': line.trade, 'data-slim': from === 'jamaica' }, el('b', {}, text[0]!), text[1]!) });
       }
