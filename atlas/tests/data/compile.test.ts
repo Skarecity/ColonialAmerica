@@ -742,8 +742,17 @@ describe('the files', () => {
     expect([...files].filter(([path, text]) => second.get(path) !== text).map(([path]) => path)).toEqual([]);
   });
 
-  it('take less than 6 MB in all', () => {
-    expect([...files.values()].reduce((bytes, text) => bytes + Buffer.byteLength(text), 0)).toBeLessThan(6e6);
+  it('take less than 330 KB for the page of any one place, and less than 60 KB compressed', () => {
+    // A reader loads this file when a page opens, and no other place's. Jamaica has the largest.
+    const pages = [...files.keys()].filter((path) => path.startsWith('place/'));
+    expect(pages.length).toBeGreaterThan(100);
+    expect(pages.filter((path) => Buffer.byteLength(files.get(path)!) >= 330_000 || size(path) >= 60_000)).toEqual([]);
+  });
+
+  it('take less than 1.45 MB for what is loaded at the start, and less than 8 MB in all', () => {
+    const bytes = (paths: string[]): number => paths.reduce((sum, path) => sum + Buffer.byteLength(files.get(path)!), 0);
+    expect(bytes([...files.keys()].filter((path) => !/^(place|trade)\//.test(path)))).toBeLessThan(1.45e6);
+    expect(bytes([...files.keys()])).toBeLessThan(8e6);
   });
 
   it('take less than 600 KB, compressed, at first view, with relative addresses', async () => {

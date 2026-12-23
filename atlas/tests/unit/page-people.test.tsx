@@ -176,6 +176,17 @@ describe('the chosen year', () => {
     expect(town).not.toContain('single islands');
   });
 
+  test('a list of the whole place keeps its own year, as on the map', () => {
+    const told = (place: string, year: number) => toldFor(peopleOf(load(place)).rows, year).map(({ year: own, scope, text }) => [own, scope, text]);
+    // The Company's tax lists stood unread beside a census eight or eleven years away.
+    expect(told('st_thomas', 1691)[0]).toEqual([1691, undefined, '555 enslaved people (only people on the tax lists) and 389 white people, counted']);
+    expect(told('st_croix', 1745)[0]).toEqual([1745, 'only people on the tax lists', '2,878 enslaved people, counted']);
+    // In a year that has both, the count of everyone speaks.
+    const [row] = peopleOf(load('st_thomas')).rows.filter(({ group }) => group === 'african_enslaved');
+    const both = [{ scope: 'only people on the tax lists', value: 70 }, { scope: 'whole', value: 90 }].map((over, i) => ({ ...row!, year: 1700, ...over, id: `test/obs/${i}` }));
+    expect(toldFor(both, 1700).flatMap(({ facts }) => facts.map(({ value }) => value))).toEqual([90]);
+  });
+
   test('a part speaks only where no record covers the whole', () => {
     const texts = toldFor(peopleOf(load('saint_domingue')).rows, 1775).map(({ text }) => text).join(' ');
     expect(texts).toContain('291,999 enslaved people');

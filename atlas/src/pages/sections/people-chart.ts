@@ -132,6 +132,9 @@ export function how({ kind, model, cite }: { kind: Kind; model?: string; cite: P
 /** Whether a figure covers all of the place, or even more than it. The others count a part. */
 export const isWhole = ({ scope }: PageFact): boolean => !scope.startsWith('only ');
 
+/** People on a list that somebody kept, for a tax or an allotment. Some may be missing, but the list is of the whole place and no part of it. */
+const isList = ({ scope }: PageFact): boolean => /^only people (listed in the allotment|on (the .*(lists?|register)|whom .* tax was paid))$/.test(scope);
+
 /** The groups on record here, in the usual order. */
 export const groupsOf = (rows: PageFact[]): string[] => ORDER.filter((group) => rows.some((row) => row.group === group));
 export const labelOf = (group: string): string => GROUPS[group]?.label ?? 'People';
@@ -184,7 +187,9 @@ export interface Told { year: number; kind: Kind; model?: string; scope?: string
 export function toldFor(rows: PageFact[], year: number): Told[] {
   const told = ORDER.flatMap((group) => {
     const all = rows.filter((row) => row.group === group);
-    const whole = recordsNear(all.filter(isWhole), year);
+    // As on the map, a list of everyone keeps its own year: a count from years away does not take its place.
+    const near = recordsNear(all.filter((row) => isWhole(row) || isList(row)), year);
+    const whole = near.some(isWhole) ? near.filter(isWhole) : near;
     const scopes = new Set(all.filter((row) => !isWhole(row)).map(({ scope }) => scope));
     const parts = [...scopes].flatMap((scope) => recordsNear(all.filter((row) => row.scope === scope), year));
     return whole.length > 0 ? whole : parts;

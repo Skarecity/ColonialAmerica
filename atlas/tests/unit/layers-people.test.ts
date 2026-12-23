@@ -37,8 +37,8 @@ const TWICE: Record<string, string[]> = {
   barbados: ['barbados/obs/008 > barbados/obs/007 barbados/obs/011 barbados/obs/012', '*barbados/obs/009 barbados/obs/010 barbados/obs/015 > barbados/obs/060'],
   bahamas: ['bermuda_bahamas/obs/025 bermuda_bahamas/obs/027 bermuda_bahamas/obs/029 bermuda_bahamas/obs/059 > bermuda_bahamas/obs/031', 'bermuda_bahamas/obs/022 > bermuda_bahamas/obs/023'],
   berbice: ['*guianas/obs/009 > guianas/obs/008'],
-  // All free people of 1775, and the white people of other years.
-  cayenne: ['guianas/obs/025 > guianas/obs/027 guianas/obs/056 guianas/obs/057 guianas/obs/058'],
+  // All free people of 1775, and the white people and free people of colour of other years.
+  cayenne: ['guianas/obs/025 > guianas/obs/027 guianas/obs/056 guianas/obs/057 guianas/obs/058 guianas/obs/060 guianas/obs/061'],
   cuba: ['cuba/obs/006 > cuba/obs/002'],
   curacao: ['dutch_antilles/obs/003 > dutch_antilles/obs/014'],
   dominica: ['ceded_islands/obs/069 > ceded_islands/obs/002 ceded_islands/obs/003 ceded_islands/obs/004 ceded_islands/obs/006'],
