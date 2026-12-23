@@ -3,7 +3,9 @@
    `--head` is its height, set by the page; `--stuck` is what is left of it once 8 px stand above the name. */
 .tbl-page.pg-page { --top: 22px; --left: 28px; --right: 24px; --stuck: calc(var(--head, 65px) + 8px - var(--top)); padding-top: 0; scroll-padding-top: calc(var(--stuck) + 8px); overflow-wrap: anywhere; }
 .pg-page .tbl-head { position: sticky; top: calc(8px - var(--top)); z-index: 3; margin: 0 calc(-1 * var(--right)) -8px calc(-1 * var(--left)); padding: var(--top) var(--right) 8px var(--left); background: var(--board) url("../styles/wood.webp"); }
-.pg-buttons { display: flex; flex: none; gap: 8px; }
+/* A name that does not fit beside the buttons stands under them, over the whole width, and does not break at its hyphen. */
+.pg-page .tbl-head { flex-wrap: wrap-reverse; align-items: flex-end; gap: 8px 14px; }
+.pg-buttons { display: flex; flex: none; gap: 8px; margin-left: auto; }
 .pg-page[data-wide="true"] { width: min(900px, 100%); z-index: 7; }
 .pg-page p { text-wrap: pretty; }
 
