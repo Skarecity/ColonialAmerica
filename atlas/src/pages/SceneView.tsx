@@ -122,7 +122,7 @@ export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet;
             <p id={help} className="scene-small">
               <span className="scene-mouse">Drag to turn and tilt. Press the model, then use the wheel to come closer. </span>
               <span className="scene-touch">Drag sideways to turn. Use two fingers to tilt and come closer. </span>
-              <span className="scene-hidden">Arrow keys turn and tilt, plus and minus come closer and go back, 0 shows the whole model.</span>
+              <span className="scene-keys">Keys: arrows turn and tilt, + comes closer, − goes back, 0 shows the whole.</span>
             </p>
           </>}
         </div>

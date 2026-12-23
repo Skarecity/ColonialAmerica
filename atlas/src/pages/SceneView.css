@@ -31,9 +31,7 @@
 .scene-tools .scene-close { margin-left: auto; }
 .scene-tools + p { margin-top: 7px; }
 .scene button:hover { background: var(--ink); color: var(--cut); }
-/* The keys are named for whoever uses them. */
-.scene:has(.scene-stage:focus-visible) .scene-hidden { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
-@media (hover: none) { .scene-mouse { display: none; } }
+@media (hover: none) { .scene-mouse { display: none; } .scene-keys { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (hover: hover) { .scene-touch { display: none; } }
 
 .scene-words { display: grid; gap: 12px; align-content: start; }
@@ -44,7 +42,7 @@
 .scene-steps p { font-size: 15px; font-variant-numeric: tabular-nums; }
 .scene-card { display: grid; gap: 7px; align-content: start; }
 /* The pointer changes the words under a narrow model: this keeps the page below from jumping. */
-@media (hover: hover) { @container scene (max-width: 759px) { .scene-card { min-height: 190px; } } }
+@media (hover: hover) { @container scene (max-width: 879px) { .scene-card { min-height: 190px; } } }
 .scene-basis { padding-bottom: 7px; border-bottom: 1px solid var(--lit); font-size: 15px; line-height: 1.4; }
 .scene-basis b { font-weight: 600; }
 .scene-basis[data-basis="guessed"] { border-bottom-style: dashed; }
@@ -76,7 +74,7 @@
 @media (max-width: 1199px) { .scene-drawer { inset: auto 0 0; width: auto; border-left: 0; padding-inline: 20px; } }
 
 @container scene (max-width: 559px) { .scene:is([data-at="loading"], [data-at="open"]) .scene-view { aspect-ratio: 5 / 4; } }
-@container scene (min-width: 760px) {
+@container scene (min-width: 880px) {
   .scene-in { grid-template-columns: minmax(0, 1fr) minmax(270px, 340px); gap: 24px; align-items: start; }
   .scene-side { position: sticky; top: 12px; }
 }
