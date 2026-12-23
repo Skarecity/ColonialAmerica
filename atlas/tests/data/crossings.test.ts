@@ -53,8 +53,11 @@ describe('people taken across the ocean', () => {
     for (const period of periods) {
       for (const year of period.years) {
         const marks = ocean(year);
-        expect(sum(marks.map((mark) => mark.landed))).toBe(period.landed);
-        expect(marks.map((mark) => mark.died)).toEqual(period.destinations.filter((d) => d.landed > 0).map((d) => (bears(period, d.id) ? d.died : undefined)));
+        // The average is not drawn where slavery had been ended in law by then. Nothing else is left out.
+        const out = period.destinations.filter(({ stopped }) => stopped && stopped[0] <= year && year <= stopped[1]);
+        expect(out.map(({ id }) => id).sort()).toEqual(year === 1800 ? ['french_guiana', 'guadeloupe', 'saint_domingue'] : year === 1801 ? ['guadeloupe'] : []);
+        expect(sum(marks.map((mark) => mark.landed))).toBe(period.landed - sum(out.map((d) => d.landed)));
+        expect(marks.map((mark) => mark.died)).toEqual(period.destinations.filter((d) => d.landed > 0 && !out.includes(d)).map((d) => (bears(period, d.id) ? d.died : undefined)));
         for (const mark of marks) {
           expect(mark.years).toEqual(period.years);
           expect(mark.perYear! * (period.years[1] - period.years[0] + 1)).toBeCloseTo(mark.landed!, 6);

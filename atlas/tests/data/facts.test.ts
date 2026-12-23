@@ -631,10 +631,15 @@ describe('countFaults', () => {
     expect(other({ year: 1788 })).toEqual([]);
   });
 
-  it('lets a part be a year away from its whole, and no more', () => {
-    const taken = (year: number) => counted((f) => { f.copy = fact({ place: 'nevis', within: all }); }, { theme: { ...theme, observations: [count('theme/obs/001', 9000, { year })] } });
-    expect(taken(1773)).toEqual([]);
-    expect(taken(1771)).toEqual([expect.stringMatching(/nothing named ".*" is of the same years/)]);
+  it('lets a part be a year away from its whole, and no more, but for people living in a place, whom the map carries twelve years to each side', () => {
+    const taken = (year: number, more: Partial<JudgedFact> = {}) => counted((f) => { f.copy = fact({ place: 'nevis', within: all, ...more }); }, { theme: { ...theme, observations: [count('theme/obs/001', 9000, { year })] } });
+    const landed = { series: 'captives_landed' };
+    const isFar = [expect.stringMatching(/nothing named ".*" is of the same years/)];
+    expect(taken(1773, landed)).toEqual([]);
+    expect(taken(1771, landed)).toEqual(isFar);
+    // The whole is of 1774. Two counts can meet in one year of the map as long as they are no more than twice twelve years apart.
+    expect([1773, 1771, 1750].map((year) => taken(year))).toEqual([[], [], []]);
+    expect(taken(1749)).toEqual(isFar);
   });
 
   it('links a figure to the flow that carries the same goods', () => {

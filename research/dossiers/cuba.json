@@ -68,12 +68,12 @@
    "value": 322,
    "unit": "householders, not persons",
    "scope": "whole island",
-   "note": "Wright's estimate for the middle of the 16th century, built from town lists of 1544. She says she does not believe the figures to be accurate.",
+   "note": "Wright's estimate for the middle of the 16th century, built from town lists of 1544.",
    "source_ids": [
     "wright"
    ],
    "verification": "read_in_source",
-   "evidence": "the total population of Cuba at the middle of the sixteenth cen- tury was approximately 322 Spaniards (house-holders), say 1000 Cubenos, and perhaps 800 black and Indian slaves. I do not believe these figures to be accurate"
+   "evidence": "the total population of Cuba at the middle of the sixteenth cen- tury was approximately 322 Spaniards (house-holders), say 1000 Cubenos, and perhaps 800 black and Indian slaves. I do not believe these figures to be accurate in the sense in which population is reckoned nowadays"
   },
   {
    "id": "cuba/obs/005",
@@ -88,7 +88,7 @@
     "wright"
    ],
    "verification": "read_in_source",
-   "evidence": "the total population of Cuba at the middle of the sixteenth cen- tury was approximately 322 Spaniards (house-holders), say 1000 Cubenos, and perhaps 800 black and Indian slaves. I do not believe these figures to be accurate"
+   "evidence": "the total population of Cuba at the middle of the sixteenth cen- tury was approximately 322 Spaniards (house-holders), say 1000 Cubenos, and perhaps 800 black and Indian slaves. I do not believe these figures to be accurate in the sense in which population is reckoned nowadays"
   },
   {
    "id": "cuba/obs/006",
@@ -103,7 +103,7 @@
     "wright"
    ],
    "verification": "read_in_source",
-   "evidence": "the total population of Cuba at the middle of the sixteenth cen- tury was approximately 322 Spaniards (house-holders), say 1000 Cubenos, and perhaps 800 black and Indian slaves. I do not believe these figures to be accurate"
+   "evidence": "the total population of Cuba at the middle of the sixteenth cen- tury was approximately 322 Spaniards (house-holders), say 1000 Cubenos, and perhaps 800 black and Indian slaves. I do not believe these figures to be accurate in the sense in which population is reckoned nowadays"
   },
   {
    "id": "cuba/obs/007",
@@ -248,7 +248,7 @@
    "value": 133559,
    "unit": "persons",
    "scope": "whole island",
-   "note": "Census of las Casas. White men plus white women, from Sagra's table of four censuses (1774, 1792, 1817, 1827). Humboldt thought this census far too low.",
+   "note": "Census of las Casas, which Humboldt dates 1791. White men plus white women, from Sagra's table of four censuses (1774, 1792, 1817, 1827). Humboldt thought this census far too low.",
    "derived": true,
    "formula": "72299 + 61260 = 133559",
    "source_ids": [
@@ -265,7 +265,7 @@
    "value": 54152,
    "unit": "persons",
    "scope": "whole island",
-   "note": "'Free coloured', the census category, from Sagra's table.",
+   "note": "'Free coloured', the census category, from Sagra's table. Humboldt dates the census 1791.",
    "source_ids": [
     "sagra"
    ],
@@ -280,7 +280,7 @@
    "value": 84590,
    "unit": "persons",
    "scope": "whole island",
-   "note": "47,424 men and 37,166 women. The slave count nearly doubled in eighteen years.",
+   "note": "47,424 men and 37,166 women. The slave count nearly doubled in eighteen years. Humboldt dates the census 1791.",
    "derived": true,
    "formula": "47424 + 37166 = 84590",
    "source_ids": [
@@ -297,7 +297,7 @@
    "value": 272301,
    "unit": "persons",
    "scope": "whole island",
-   "note": "Sum of the classes. Humboldt gives 272,141 and believed the truth could not be less than 362,700.",
+   "note": "Sum of the classes. Humboldt dates the census 1791, gives 272,141 and believed the truth could not be less than 362,700.",
    "derived": true,
    "formula": "133559 + 54152 + 84590 = 272301",
    "source_ids": [
@@ -934,7 +934,7 @@
    "rank": 5,
    "labour": "people enslaved by the Crown, who also farmed and defended the coast",
    "destination": "gun foundries in Havana and Spain",
-   "text": "At El Cobre near Santiago the Crown took over the mines and the enslaved community in the 1670s.",
+   "text": "At El Cobre near Santiago the crown took over the mines and the enslaved community, probably in 1670; an older history has it in 1663.",
    "from": 1599,
    "to": 1800,
    "recalled_part": "Mining had begun by about 1600 under private contractors. The end date is the freedom edict, not the end of copper.",
@@ -971,7 +971,7 @@
    "id": "cuba/life/003",
    "aspect": "food",
    "period": "c. 1804",
-   "text": "On sugar estates the enslaved were given dried beef from Buenos Aires and Caracas, salt fish, plantains, pumpkins, sweet potatoes and maize.",
+   "text": "On sugar estates the enslaved were given dried beef from Buenos Aires and Caracas, or salt fish when meat was dear, with plantains, pumpkins, sweet potatoes and maize.",
    "source_ids": [
     "humboldt_en"
    ],
@@ -993,12 +993,12 @@
    "id": "cuba/life/005",
    "aspect": "health",
    "period": "c. 1800-1825",
-   "text": "Of Africans newly landed, Humboldt still reckoned ten to twelve in every hundred died.",
+   "text": "Of Africans newly landed, Humboldt still reckoned that ten to twelve in every hundred died, and six to eight on some well run sugar estates.",
    "source_ids": [
     "humboldt_en"
    ],
    "verification": "read_in_source",
-   "evidence": "The mean mortality of the newly imported negroes is still from ten to twelve per cent"
+   "evidence": "The mean mortality of the newly imported negroes is still from ten to twelve per cent.,1 and from observations made on several well conducted sugar plantations, it may fall to even six or eight per cent"
   },
   {
    "id": "cuba/life/006",
@@ -1178,18 +1178,24 @@
   {
    "id": "cuba/rel/004",
    "parties": [
-    "Native Cubans",
+    "Native people of Cuba, the mainland and other islands",
     "Spanish Crown"
    ],
    "nature": "law",
-   "text": "Governor Angulo travelled the island, proclaiming the Indian slaves free in one town after another.",
-   "from": 1550,
-   "to": 1556,
+   "text": "On arriving late in 1549, Governor Angulo proclaimed Cuba's own Native people free. In 1552 and 1553 he did the same for the Indian slaves, who came from the mainland and other islands.",
+   "from": 1549,
+   "to": 1553,
    "source_ids": [
     "wright"
    ],
    "verification": "read_in_source",
-   "evidence": "Angulo returned to Cuba via Santiago, where he pro- claimed the Indian slaves of that region free: he trav- elled overland toward Havana, repeating this proclama- tion at Baracoa, Bayamo, Trinidad and Puerto Principe"
+   "evidence": "Angulo returned to Cuba via Santiago, where he pro- claimed the Indian slaves of that region free: he trav- elled overland toward Havana, repeating this proclama- tion at Baracoa, Bayamo, Trinidad and Puerto Principe",
+   "more_evidence": [
+    {
+     "source_id": "wright",
+     "evidence": "in November, 1552, he proclaimed the liberty of Indian slaves"
+    }
+   ]
   },
   {
    "id": "cuba/rel/005",
@@ -1347,7 +1353,7 @@
     "Spanish Crown"
    ],
    "nature": "alliance",
-   "text": "By 1737 Havana had a battalion of 882 'pardos' and another of 412 free Black men, each under its own commander: Antonio de Flores and Manuel Correa.",
+   "text": "By 1737 Havana had a battalion of 882 'pardos' and another of 412 free Black men, each under its own commander. Arrate, who wrote in 1761, names them: Antonio de Flores and Manuel Correa.",
    "from": 1600,
    "to": 1810,
    "recalled_part": "'Pardo' and 'moreno' are the Spanish militia's own categories. Service brought legal privileges.",
@@ -1498,7 +1504,7 @@
    "id": "cuba/moc/004",
    "from": 1740,
    "to": 1760,
-   "text": "In the twenty years of the Royal Company of Havana, Cuba gained eighty new or restored sugar mills, and royal duties more than tripled on the twenty years before 1734.",
+   "text": "Between 1740 and 1760, the years that Aimes gives the Royal Company of Havana, Cuba gained eighty new or restored sugar mills, and royal duties were more than three times those of 1714 to 1734. Sagra gives the company only 14 years.",
    "recalled_part": "Merchants outside the company, and the growers it bought from, resented its prices.",
    "source_ids": [
     "aimes"
@@ -1534,7 +1540,7 @@
    "id": "cuba/moc/007",
    "from": 1789,
    "to": 1810,
-   "text": "On 28 February 1789 the king let Spaniards and foreigners bring in Africans free of duty and sell them at whatever price they could get. At least one in three had to be women.",
+   "text": "On 28 February 1789 the king let Spaniards and foreigners bring in Africans free of duty for two years, at certain ports, and sell them at whatever price they could get. At least one in three had to be women.",
    "recalled_part": "Planters had asked for it. The permission was renewed and widened from 1791.",
    "source_ids": [
     "aimes"
@@ -1854,11 +1860,11 @@
    "from_place": "havana",
    "to_place": "spain",
    "from": 1740,
-   "to": 1760,
+   "to": 1754,
    "value": 5250,
    "unit": "arrobas a year (upper limit)",
    "text": "Under the monopoly of the Royal Company of Havana, three ships a year came from Spain. In any four years they carried away less than 21,000 arrobas of sugar.",
-   "note": "The source gives the numbers in words. Sagra says the Company lasted 14 years; his source for its founding is an order of December 1740. The span here follows Aimes, already in this dossier, who gives 1740 to 1760.",
+   "note": "The source gives the numbers in words. The years are ours: Sagra says that the Company lasted 14 years, and dates the order that founded it to December 1740. Another historian, Aimes, has it selling until 1760.",
    "derived": true,
    "formula": "less than 21,000 arrobas in four years; 21,000 / 4 = 5,250 a year",
    "source_ids": [
@@ -1873,12 +1879,13 @@
    "id": "cuba/evt/001",
    "year": 1511,
    "title": "Conquest begins",
-   "text": "Velázquez set up his base at Baracoa and hunted those who resisted into the mountains. Hatuey was burned at the stake.",
+   "text": "Velázquez set up his base at Baracoa and hunted those who resisted into the mountains. Hatuey was burned at the stake, in about 1512.",
    "source_ids": [
     "wright"
    ],
    "verification": "read_in_source",
-   "evidence": "They found themselves involved soon after their landing in an active campaign against the natives whom they hunted into the mountains. Hatuey was betrayed into their hands and was burned at the stake, to the last refusing all consolations of their church, which the Spaniards offered him, lest on dying he go to their heaven only to find Christians there! Hatuey's death did not end the struggle: a follower and fellow- countryman of his named Caguax assumed leadership of the Cubefios. Velazquez established his base of operations at Baracoa"
+   "evidence": "They found themselves involved soon after their landing in an active campaign against the natives whom they hunted into the mountains. Hatuey was betrayed into their hands and was burned at the stake, to the last refusing all consolations of their church, which the Spaniards offered him, lest on dying he go to their heaven only to find Christians there! Hatuey's death did not end the struggle: a follower and fellow- countryman of his named Caguax assumed leadership of the Cubefios. Velazquez established his base of operations at Baracoa",
+   "recalled_part": "The passage gives no year for his death."
   },
   {
    "id": "cuba/evt/002",
@@ -1894,13 +1901,19 @@
   {
    "id": "cuba/evt/003",
    "year": 1553,
-   "title": "Freedom proclaimed for Native Cubans",
-   "text": "Governor Angulo crossed the island proclaiming the Indian slaves free.",
+   "title": "Indian slaves proclaimed free",
+   "text": "Governor Angulo crossed the island proclaiming free the Indian slaves bought from elsewhere. He had proclaimed Cuba's own Native people free when he arrived.",
    "source_ids": [
     "wright"
    ],
    "verification": "read_in_source",
-   "evidence": "Angulo returned to Cuba via Santiago, where he pro- claimed the Indian slaves of that region free: he trav- elled overland toward Havana, repeating this proclama- tion at Baracoa, Bayamo, Trinidad and Puerto Principe"
+   "evidence": "Angulo returned to Cuba via Santiago, where he pro- claimed the Indian slaves of that region free: he trav- elled overland toward Havana, repeating this proclama- tion at Baracoa, Bayamo, Trinidad and Puerto Principe",
+   "more_evidence": [
+    {
+     "source_id": "wright",
+     "evidence": "proclaimed the \" en tire liberty\" of the Cubenos ... the settlers had purchased what natives of the continent and of other islands they held as slaves"
+    }
+   ]
   },
   {
    "id": "cuba/evt/004",
@@ -1917,18 +1930,18 @@
    "id": "cuba/evt/005",
    "year": 1574,
    "title": "Cáceres ordinances",
-   "text": "New rules made anyone who wanted land for cattle apply to the town council.",
+   "text": "Anyone who wanted land for cattle applied to the town council, as before. Now they also had to state its bounds and call in the nearest neighbours, who could object.",
    "recalled_part": "They also dealt with runaways and with slaves living on their own account, and shaped Cuban local law for centuries.",
    "source_ids": [
     "wright"
    ],
    "verification": "read_in_source",
-   "evidence": "In a series of ordinances which he laid down in 1574, Dr. Caceres prescribed that any applicant for a grant of lands for cattle raising (these grants seem to have been in usu- fruct only) must apply to the town council"
+   "evidence": "in 1574, Dr. Caceres prescribed that any applicant for a grant of lands for cattle raising ... must apply to the town council ... as had been the custom evidently from earliest times. But now he must specify in detail the location and boundaries ... and summon the nearest neigh- bors"
   },
   {
    "id": "cuba/evt/006",
    "year": 1717,
-   "title": "First tobacco rising",
+   "title": "Tobacco growers rise",
    "text": "On 21 August some five hundred men seized Havana's cattle supply at Jesús del Monte.",
    "recalled_part": "The growers were fighting the Crown's new tobacco monopoly.",
    "source_ids": [
@@ -1941,12 +1954,19 @@
    "id": "cuba/evt/007",
    "year": 1740,
    "title": "Royal Company of Havana",
-   "text": "The company began twenty years of sales, including 4,986 enslaved people.",
+   "text": "Aimes says that the company sold 4,986 enslaved people between 1740 and 1760; Sagra gives it only 14 years.",
    "source_ids": [
-    "aimes"
+    "aimes",
+    "gapb_sagra1831"
    ],
    "verification": "read_in_source",
-   "evidence": "From 1740 to 1760, this company sold 4986 negroes at an average price of 144 pesos per head, over 4000 being sold on credit, or paid for with rer ith I 24 Slavery in Cuba tobacco, then the chief commodity"
+   "evidence": "From 1740 to 1760, this company sold 4986 negroes at an average price of 144 pesos per head, over 4000 being sold on credit, or paid for with rer ith I 24 Slavery in Cuba tobacco, then the chief commodity",
+   "more_evidence": [
+    {
+     "source_id": "gapb_sagra1831",
+     "evidence": "en los 14 años de su existencia"
+    }
+   ]
   },
   {
    "id": "cuba/evt/008",
@@ -1968,16 +1988,23 @@
    "derived": true,
    "formula": "96440 + 30847 + 44333 = 171620",
    "source_ids": [
-    "aimes"
+    "aimes",
+    "leriverend"
    ],
    "verification": "read_in_source",
-   "evidence": "The census of 1 774 showed a population of 96,440 whites, 30,847 free negroes and mulattoes, and 44.333 negro and mulatto slaves"
+   "evidence": "The census of 1 774 showed a population of 96,440 whites, 30,847 free negroes and mulattoes, and 44.333 negro and mulatto slaves",
+   "more_evidence": [
+    {
+     "source_id": "leriverend",
+     "evidence": "el año 1774 no se confeccionaría el primer censo"
+    }
+   ]
   },
   {
    "id": "cuba/evt/010",
    "year": 1789,
-   "title": "Slave trade thrown open",
-   "text": "The king allowed foreigners as well as Spaniards to sell Africans in Cuba, duty free.",
+   "title": "Slave trade opened to foreigners",
+   "text": "The king allowed foreigners as well as Spaniards to sell Africans in Cuba, duty free, at certain ports and for two years.",
    "source_ids": [
     "aimes"
    ],
@@ -2039,7 +2066,7 @@
    "author": "Francisco Cagigal de la Vega, governor of Cuba",
    "work": "Letter to the Crown, 1752, translated in Aimes, A History of Slavery in Cuba (1907)",
    "year": 1752,
-   "context": "The governor explains why the island must keep buying Africans: mills bought men only, and replaced the dead. The Spanish original was not seen; this is Aimes's English.",
+   "context": "The governor explains why the island must keep buying Africans: estates did not keep both men and women, and replaced the dead by buying. The Spanish original was not seen; this is Aimes's English.",
    "translation": "",
    "source_ids": [
     "aimes"
@@ -2342,6 +2369,13 @@
    "type": "secondary",
    "ref": "ia:diccionariogeog00pezugoog",
    "url": "https://archive.org/details/diccionariogeog00pezugoog"
+  },
+  {
+   "id": "leriverend",
+   "citation": "Julio Le Riverend, Historia económica de Cuba (Havana, 1974 edition)",
+   "type": "secondary",
+   "ref": "ia:le-riverend-j.-historia-economica-de-cuba-ocr-1974",
+   "url": "https://archive.org/details/le-riverend-j.-historia-economica-de-cuba-ocr-1974"
   }
  ],
  "disputes": [

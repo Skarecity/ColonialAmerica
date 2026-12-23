@@ -43,7 +43,7 @@ const PARTS: Record<string, { at: 'from' | 'to'; name: string }> = {
   crown: { at: 'from', name: 'the crown’s share' },
   fleet: { at: 'from', name: 'one fleet' },
   ship: { at: 'from', name: 'one ship' },
-  five_towns: { at: 'from', name: 'five towns of Puerto Rico' },
+  five_towns: { at: 'from', name: 'five towns' },
   essequibo_demerara: { at: 'from', name: 'Essequibo and Demerara' },
   hamburg: { at: 'to', name: 'Hamburg' },
 };
@@ -54,10 +54,7 @@ const CARGOES: Record<string, string> = { ship: 'in one ship', fleet: 'in one fl
  * or counts only some islands of a group (`from`, as it stands in a sentence).
  */
 const NAMED_IN_SOURCE: Record<string, { part?: string; kind?: string; from?: string; to?: string }> = {
-  'puerto_rico_trinidad/flw/001': { part: 'puerto_rico' },
-  'puerto_rico_trinidad/flw/002': { part: 'puerto_rico' },
-  'puerto_rico_trinidad/flw/003': { part: 'puerto_rico' },
-  'puerto_rico_trinidad/flw/008': { part: 'puerto_rico', kind: 'cloth' },
+  'puerto_rico_trinidad/flw/008': { kind: 'cloth' },
   'danish_west_indies/flw/010': { part: 'puerto_rico' },
   'bermuda_bahamas/flw/002': { part: 'bermuda' },
   'ceded_islands/flw/007': { kind: 'rum' },
@@ -172,7 +169,8 @@ function partOf(flow: MapFlow, places: Map<string, PlaceRow>): { what: string; f
   const named = namedIn(flow.id);
   const word = named?.part ?? fourthWord(flow);
   const place = places.get(word);
-  const part = place ? { at: place.partOf === flow.to ? 'to' : 'from', name: nameOf(place.id, places) } : PARTS[word];
+  // A line that already ends at the island needs no word on it.
+  const part = place && [flow.from, flow.to].includes(place.id) ? undefined : place ? { at: place.partOf === flow.to ? 'to' : 'from', name: nameOf(place.id, places) } : PARTS[word];
   const end = (side: 'from' | 'to'): string => {
     const name = named?.[side] ?? nameOf(flow[side], places);
     if (part?.at !== side) return name;

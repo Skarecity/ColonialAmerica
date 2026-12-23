@@ -1,7 +1,7 @@
 {
  "id": "leeward_islands",
  "id_counter": {
-  "obs": 103,
+  "obs": 104,
   "eco": 8,
   "life": 15,
   "rel": 30,
@@ -12,7 +12,7 @@
  },
  "name": "Leeward Islands (St Kitts, Nevis, Antigua, Montserrat)",
  "kind": "colony",
- "summary": "Four small islands show what sugar did to people. The English landed on St Kitts in 1624, were fed by the Kalinago, and with the French massacred them. The two nations then shared and fought over the island until 1713. In 1678 the four English colonies were still mostly white, and a third of the whites were Irish; on Montserrat seven in ten were. By 1774 about 81,000 enslaved people lived there under fewer than 7,000 whites, twelve to one. Ships had to land far more than that: about 319,000 Africans in all, because deaths outran births and some were sold on. Rich owners bought out small farmers and moved to England. Enslaved people fled to the hills, killed a harsh master and fed the towns from their gardens. On Antigua in 1736 officials said they had uncovered a plan to seize the island under a man named Court, and burned dozens alive. Olaudah Equiano bought his freedom on Montserrat. By 1798 lawmakers admitted that the population could not sustain itself.",
+ "summary": "Four small islands show what sugar did to people. The English landed on St Kitts in 1624, were fed by the Kalinago, and with the French massacred them. The two nations then shared and fought over the island until 1713. In 1678 the four English colonies were still mostly white, and a third of the whites were Irish; on Montserrat seven in ten were. By 1774 about 81,000 enslaved people lived there under fewer than 7,000 whites, twelve to one. Ships had to land far more than that: about 319,000 Africans in all, because deaths outran births and some were sold on. Rich owners bought out small farmers and moved to England. Enslaved people fled to the hills, killed a master and sold food in the towns. On Antigua in 1736 officials said they had uncovered a plan to seize the island under a man named Court, and burned dozens alive. Olaudah Equiano bought his freedom on Montserrat. In 1798 lawmakers wrote of causes that \"may have impeded the natural Increase\" of enslaved people.",
  "observations": [
   {
    "id": "leeward_islands/obs/001",
@@ -609,12 +609,12 @@
    "value": 10000,
    "unit": "persons",
    "scope": "Montserrat",
-   "note": "Rounded. The scan of the 1789 report reads \"19,000\"; its other returns for the island (8,853 in 1756, 8,310 in 1788) fit 10,000.",
+   "note": "Rounded. Another scan of the 1789 report reads \"19,000\"; its other returns for the island (8,853 in 1756, 8,310 in 1788) fit 10,000.",
    "source_ids": [
-    "edwards1"
+    "report1789b"
    ],
    "verification": "read_in_source",
-   "evidence": "about ten thoufand ne- groes"
+   "evidence": "Whites. Negroes. Antigua — 2,590 — 375,808 Montſerrat — 1, 300 — 10,000"
   },
   {
    "id": "leeward_islands/obs/039",
@@ -713,10 +713,17 @@
    "scope": "French quarters of St Kitts",
    "note": "By 1682 it was 2,977. The French held both ends of the island.",
    "source_ids": [
-    "higham"
+    "higham",
+    "peytraud_b"
    ],
    "verification": "read_in_source",
-   "evidence": "their total popula- tion in 1 67 1 was 3652 whites and 4468 negroes; eleven years later it had fallen slightly, standing at 2977 whites and 4301 slaves"
+   "evidence": "their total popula- tion in 1 67 1 was 3652 whites and 4468 negroes; eleven years later it had fallen slightly, standing at 2977 whites and 4301 slaves",
+   "more_evidence": [
+    {
+     "source_id": "peytraud_b",
+     "evidence": "A Saint-Christophe ^ en 1671, il y a 4.468 noirs, 2.810 blancs et 93 mulâtres"
+    }
+   ]
   },
   {
    "id": "leeward_islands/obs/046",
@@ -1900,6 +1907,21 @@
    "evidence_2": "Tortola 181 138 146 3864 157 58 122 40 Spanish Town 127 95 174 1204 62 8 100 12"
   },
   {
+   "id": "leeward_islands/obs/104",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1743,
+   "value": 3000,
+   "unit": "persons",
+   "scope": "Anguilla, Virgin Gorda and Tortola together",
+   "note": "Round number.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1743, An- guilla, Spanish Town, and Tortola, with 3000 slaves"
+  },
+  {
    "id": "leeward_islands/obs/102",
    "metric": "population",
    "group": "african_enslaved",
@@ -1922,11 +1944,12 @@
    "value": 172,
    "unit": "persons",
    "scope": "Barbuda",
-   "note": "From the abstract of a thesis on the years when the Codrington family held the island. It rises to 503 by 1831, by births and not by new arrivals.",
+   "note": "From the owners’ list of 1746, as Margaret Tweedy read it. There were 196 in 1761 and 503 in 1831. She is fairly certain that the growth after 1761 came from births on the island; before that, people may have been moved from Antigua.",
    "source_ids": [
     "gapc_barbuda_thesis"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "In 1746, the date of the first relevant Barbudan slave list, there were 172 slaves on Barbuda. Numbers had increased to 190 in 1756, and 196 in 1761"
   }
  ],
  "economy": [
@@ -2033,7 +2056,7 @@
    "rank": 5,
    "labour": "Enslaved people, on Sundays and in their own time",
    "destination": "Sunday market at St John's, Antigua",
-   "text": "Enslaved gardeners fed the towns. A visitor in 1787 wrote that their Sunday market kept the whites from starving.",
+   "text": "On Antigua enslaved gardeners filled the Sunday market with vegetables. A visitor in 1787 wrote that their pigs, goats and fowls kept the whites from starving when ships could not come.",
    "recalled_part": "The date range is approximate; the passage describes 1787.",
    "source_ids": [
     "oliver1"
@@ -2049,13 +2072,19 @@
    "rank": 1,
    "labour": "Not applicable",
    "destination": "A few dozen large owners, more and more of them absent",
-   "text": "Sugar swallowed the small farms. Governor Hart said in 1724 that rich men had \"Ingross'd such vast Tracts of Land\" that poor settlers had no room.",
+   "text": "Governor Hart told the people of Antigua in 1724 that rich men had \"Ingross'd such vast Tracts of Land\" that poor settlers had no room.",
    "recalled_part": "The dates and the destination line are general knowledge.",
    "source_ids": [
     "pitman"
    ],
    "verification": "read_in_source",
-   "evidence": "The real cause why there are so few White People is, that the wealthy Inhabitants of this Island have Ingross'd such vast Tracts of Land, that there is not Room for a Number of poorer Inhabi- tants"
+   "evidence": "The real cause why there are so few White People is, that the wealthy Inhabitants of this Island have Ingross'd such vast Tracts of Land, that there is not Room for a Number of poorer Inhabi- tants",
+   "more_evidence": [
+    {
+     "source_id": "pitman",
+     "evidence": "Governor Hart, in 1724, told the Antiguans"
+    }
+   ]
   }
  ],
  "life": [
@@ -2063,7 +2092,7 @@
    "id": "leeward_islands/life/001",
    "aspect": "work",
    "period": "St Kitts, 1760s-1780s",
-   "text": "The plantation bell rang at four in the morning to call people to the field. James Ramsay, a clergyman on the island, compared the discipline to a regiment's.",
+   "text": "On St Kitts the plantation bell rang at four in the morning to call people to the field. James Ramsay, a clergyman there, compared the discipline to a regiment's.",
    "source_ids": [
     "ramsay"
    ],
@@ -2074,7 +2103,7 @@
    "id": "leeward_islands/life/002",
    "aspect": "work",
    "period": "St Kitts, 1774-75",
-   "text": "Janet Schaw, a guest of the planters, saw a driver with two whips behind every ten people. All were bare to the waist, women too, and the scars showed.",
+   "text": "On St Kitts Janet Schaw, a guest of the planters, saw a driver with two whips behind every ten people. All were bare to the waist, women too, and the scars showed.",
    "source_ids": [
     "schaw"
    ],
@@ -2085,7 +2114,7 @@
    "id": "leeward_islands/life/003",
    "aspect": "food",
    "period": "Antigua, 1787",
-   "text": "A field worker's ration for a week was three to five quarts of beans, rice or corn, with three or four salt herrings or about two pounds of salt meat.",
+   "text": "On Antigua a field worker's ration for a week was three to five quarts of beans, rice or corn, with three or four salt herrings or about two pounds of salt meat.",
    "source_ids": [
     "oliver1"
    ],
@@ -2096,7 +2125,7 @@
    "id": "leeward_islands/life/004",
    "aspect": "housing",
    "period": "St Kitts, 1760s-1780s",
-   "text": "People built their own houses. Each man cut timber in the mountains, and he and his wife carried it down on Sundays, their one free day.",
+   "text": "Enslaved people on St Kitts built their own houses. Each man cut timber in the mountains, and he and his wife carried it down on Sundays.",
    "source_ids": [
     "ramsay"
    ],
@@ -2107,7 +2136,7 @@
    "id": "leeward_islands/life/005",
    "aspect": "dress",
    "period": "Antigua, 1787",
-   "text": "Owners issued a blanket, a piece of woollen cloth called a babbaw to wrap the waist, a blue woollen jacket and a cap of several colours.",
+   "text": "On Antigua a field worker was given a blanket, a piece of woollen cloth called a babbaw to wrap the waist, a blue woollen jacket and a cap of several colours.",
    "source_ids": [
     "oliver1"
    ],
@@ -2118,7 +2147,7 @@
    "id": "leeward_islands/life/006",
    "aspect": "learning",
    "period": "Antigua, 1788",
-   "text": "Musicians played African tunes on the banjar, an ancestor of the banjo made from half a calabash, and on the toombah, a drum with jingles. A white visitor credited the invention to Africans.",
+   "text": "On Antigua musicians played African tunes on the banjar, an ancestor of the banjo made from half a calabash, and on the toombah, a drum with jingles. A white visitor credited the invention to Africans.",
    "recalled_part": "The link to the modern banjo is general knowledge.",
    "source_ids": [
     "oliver1"
@@ -2130,7 +2159,7 @@
    "id": "leeward_islands/life/007",
    "aspect": "religion",
    "period": "Antigua, about 1760",
-   "text": "Nathaniel Gilbert, a slaveholder and Speaker of the assembly, became a Methodist and preached to the people he held. The society numbered about 200.",
+   "text": "Nathaniel Gilbert, a slaveholder and Speaker of Antigua's assembly, became a Methodist and preached to the people he held. The society numbered about 200.",
    "recalled_part": "It is usually called the first Methodist society in the Americas.",
    "source_ids": [
     "oliver1"
@@ -2142,7 +2171,7 @@
    "id": "leeward_islands/life/008",
    "aspect": "religion",
    "period": "Antigua, 1756-1798",
-   "text": "Moravian missionaries baptised 11,787 Black Antiguans between 1756 and August 1798: 3,933 men, 5,676 women and 2,178 children. Far more women than men chose to join.",
+   "text": "Moravian missionaries on Antigua baptised 11,787 Black people between 1756 and August 1798: 3,933 men, 5,676 women and 2,178 children.",
    "source_ids": [
     "oliver1"
    ],
@@ -2153,7 +2182,7 @@
    "id": "leeward_islands/life/009",
    "aspect": "health",
    "period": "Antigua, 1778-1780",
-   "text": "A doctor testified that nearly a fifth of the island's enslaved people died of dysentery in three years.",
+   "text": "A doctor testified that nearly a fifth of Antigua's enslaved people died of dysentery in three years.",
    "recalled_part": "These were years of drought and of war with America, which cut off food imports.",
    "source_ids": [
     "oliver1"
@@ -2165,8 +2194,7 @@
    "id": "leeward_islands/life/010",
    "aspect": "health",
    "period": "Antigua, 1788",
-   "text": "Lockjaw struck babies within eight or nine days of birth and nearly always killed. Dr. Adair, a witness from Antigua, had seen it only in Black infants, enslaved and free. It is one reason births never made good the deaths.",
-   "recalled_part": "The last sentence is our reading.",
+   "text": "Lockjaw struck babies within eight or nine days of birth and nearly always killed. Dr. Adair, a witness from Antigua, had seen it only in Black infants, enslaved and free.",
    "source_ids": [
     "report1789"
    ],
@@ -2177,7 +2205,7 @@
    "id": "leeward_islands/life/011",
    "aspect": "family",
    "period": "St Kitts, 1760s",
-   "text": "A white man and a free Black woman, who owned land and enslaved people on Montserrat, were refused a church wedding. They were married in a boat on the water instead.",
+   "text": "Equiano tells of a white man who wanted to marry a free Black woman, an owner of land and enslaved people on Montserrat. The clergyman refused to marry them in church, so they were married in a boat on the water.",
    "source_ids": [
     "equiano"
    ],
@@ -2199,7 +2227,7 @@
    "id": "leeward_islands/life/013",
    "aspect": "law",
    "period": "Montserrat, 1693",
-   "text": "Stealing goods worth twelve pence could bring death. For less, the penalty was a severe whipping and the loss of both ears.",
+   "text": "On Montserrat a Black person who stole stock or food worth twelve pence could be put to death. For less, the penalty was a severe whipping and the loss of both ears; a second theft meant death.",
    "source_ids": [
     "report1789"
    ],
@@ -2210,7 +2238,7 @@
    "id": "leeward_islands/life/014",
    "aspect": "law",
    "period": "Antigua, 1787",
-   "text": "A Black stranger found without work could be jailed and advertised as a runaway. If nobody claimed the prisoner, two magistrates could order a sale at auction, free or not.",
+   "text": "On Antigua a Black stranger found without work could be jailed and advertised as a runaway. If nobody claimed the prisoner, two magistrates could order a sale at auction, free or not.",
    "source_ids": [
     "oliver1"
    ],
@@ -2221,7 +2249,7 @@
    "id": "leeward_islands/life/015",
    "aspect": "towns",
    "period": "St John's, Antigua, 1769",
-   "text": "Fire nearly destroyed St John's on 17 August 1769. More than 260 houses burned, with wharves and cranes.",
+   "text": "Fire nearly destroyed St John's on Antigua on 17 August 1769. More than 260 houses burned, with wharves and cranes.",
    "source_ids": [
     "edwards1"
    ],
@@ -2273,7 +2301,7 @@
    "from": 1629,
    "to": 1640,
    "nature": "enslavement",
-   "text": "The founder of the English colony held 24 enslaved Native people on his plantation. One woman and 24 others ran away and were brought back from Antigua.",
+   "text": "An old servant swore in 1675 that Sir Thomas Warner, founder of the English colony, had once held 24 enslaved Native people on his plantation. One woman and 24 others ran away and were brought back from Antigua.",
    "recalled_part": "The end date is approximate. The source says \"Indians\"; Kalinago is our reading.",
    "source_ids": [
     "oliver1"
@@ -2307,13 +2335,24 @@
    "from": 1674,
    "to": 1675,
    "nature": "war",
-   "text": "Philip Warner led 300 men to Dominica. A ship's commander swore that he made his Kalinago allies drunk and had them killed, among them \"Indian\" Warner, said to be his half-brother. Warner's friends swore it was a fair fight.",
+   "text": "Philip Warner led 300 men to Dominica. A ship's commander swore that he made his Kalinago allies drunk and had them killed, among them \"Indian\" Warner, said to be his half-brother. Seven of his officers certified that he fell in open fighting.",
    "recalled_part": "The half-brother claim was itself disputed in 1675.",
    "source_ids": [
-    "oliver1"
+    "oliver1",
+    "gapd_csp1675"
    ],
    "verification": "read_in_source",
-   "evidence": "Colonel Warner afterwards invited the said Indian Warner and 60 or 70 Indians, men, women, and children, to a treat, and having made them all drunk, killed them nearly all"
+   "evidence": "Colonel Warner afterwards invited the said Indian Warner and 60 or 70 Indians, men, women, and children, to a treat, and having made them all drunk, killed them nearly all",
+   "more_evidence": [
+    {
+     "source_id": "oliver1",
+     "evidence": "it is authoritatively declared by eye- witnesses, that the reports of his having killed Indian Warner are utterly false, as he was slaine in the throng in fair & open war but by what hand none knows"
+    },
+    {
+     "source_id": "gapd_csp1675",
+     "evidence": "certify in the capacity of commissioned officers that all such reports are false and untrue"
+    }
+   ]
   },
   {
    "id": "leeward_islands/rel/006",
@@ -2399,13 +2438,19 @@
    "from": 1650,
    "to": 1807,
    "nature": "enslavement",
-   "text": "Planters knew captives by the coasts they came from. A 1750 memorial said the islands faced ruin without \"Caramantee, Fantee and Poppa\" people.",
+   "text": "Planters knew captives by the coasts they came from. In 1750 the planters of Antigua wrote that they would be ruined for want of \"Caramantee, Fantee and Poppa\" people.",
    "recalled_part": "Coromantee meant mostly Akan people of the Gold Coast; Popo was a port on the Slave Coast.",
    "source_ids": [
     "pitman"
    ],
    "verification": "read_in_source",
-   "evidence": "must be inevitably ruined for want of Caramantee, Fantee and Poppa Negroes"
+   "evidence": "must be inevitably ruined for want of Caramantee, Fantee and Poppa Negroes",
+   "more_evidence": [
+    {
+     "source_id": "pitman",
+     "evidence": "the planters of Antigua framed a memorial"
+    }
+   ]
   },
   {
    "id": "leeward_islands/rel/011",
@@ -2456,14 +2501,23 @@
    "from": 1736,
    "to": 1737,
    "nature": "resistance",
-   "text": "Officials believed that Court, a Coromantee man, had been crowned king before more than 2,000 people as part of an island-wide rising. The record comes from the judges who had the accused killed.",
-   "recalled_part": "Not in the quoted passage: Court's Gold Coast birth, and Tomboy's lead among the island-born, are from the judges' report of 30 December 1736.",
+   "text": "Eyewitnesses and informers told of meetings by night in the woods, where more than 2,000 people saw one of their own crowned king. The judges wrote that Court, a Coromantee man, had secretly taken the title of king. The record comes from the side that had the accused killed.",
    "source_ids": [
     "oliver1",
     "csp1737"
    ],
    "verification": "read_in_source",
-   "evidence": "The slaves used to meet at night in the woods, and over 2000 of them were present when one of their number was crowned king"
+   "evidence": "The slaves used to meet at night in the woods, and over 2000 of them were present when one of their number was crowned king",
+   "more_evidence": [
+    {
+     "source_id": "csp1737",
+     "evidence": "covertly assumed among his countrymen here the title of king"
+    },
+    {
+     "source_id": "csp1737",
+     "evidence": "those born on the Gold Coast whom we style coromantees, led by Court a slave of Thomas Kerby"
+    }
+   ]
   },
   {
    "id": "leeward_islands/rel/014",
@@ -2474,7 +2528,7 @@
    "from": 1721,
    "to": 1723,
    "nature": "trade",
-   "text": "The Dutch free port next door supplied what the law forbade. At least 1,000 captives were smuggled from St Eustatius into St Kitts in about two years.",
+   "text": "The Dutch free port next door supplied what the law forbade. Governor Hart said that at least 1,000 captives were smuggled from St Eustatius into St Kitts between 1721 and 1723.",
    "source_ids": [
     "pitman"
    ],
@@ -2492,7 +2546,7 @@
    "to": 1644,
    "nature": "law",
    "text": "An act of Antigua, dated 20 November, was “against carnal copulation between Christian and heathen”. Only the title is given here. In its words, at least, the line it drew was religion and not colour.",
-   "recalled_part": "The act is dated 1644. It is one of the island's earliest surviving laws, and is usually read as aimed at both Africans and Native people.",
+   "recalled_part": "The act is dated 1644, and is usually read as aimed at both Africans and Native people.",
    "source_ids": [
     "gapd_csp1675"
    ],
@@ -2705,7 +2759,7 @@
    "from": 1639,
    "to": 1639,
    "nature": "resistance",
-   "text": "In November 1639 more than sixty enslaved people of the French quarter, with their wives and children, left for the mountain above Pointe de Sable and built a house on a height that was hard to reach. Du Tertre says they came down every day to rob and shoot arrows at settlers on the road. Governor Poincy sent five hundred men. Some escaped. Many were burned alive in their houses, and those captured were quartered.",
+   "text": "In November 1639 more than sixty enslaved people of the French quarter, with their wives and children, left for the mountain above Pointe de Sable and built a house on a height that was hard to reach. Du Tertre says they came down every day to rob and shoot arrows at settlers on the road. Governor Poincy sent five hundred men. Some escaped. Several were burned alive in their houses, and those captured were quartered.",
    "source_ids": [
     "dutertre1"
    ],
@@ -2754,12 +2808,18 @@
    ],
    "nature": "war",
    "text": "After the Kalinago were driven off St Kitts, King Tegreman's young son was taken to England by the merchant Ralph Merifield, who raised him among his own children.",
-   "note": "John Smith calls the boy Tegramund and says his parents had been killed or had fled. He does not call the boy a slave. We found nothing more about his life.",
+   "note": "John Smith calls the boy Tegramund and says his parents had been killed or had fled. He does not call the boy a slave. The years are approximate. We found nothing more about his life.",
    "source_ids": [
     "gapf_smith1630"
    ],
    "verification": "read_in_source",
    "evidence": "Tegramwnd, a little childe the Kings ſonne, his parents being {laine, or fled, was by great chance ſaved, and carctully broughe to England dy Maſter Merifield,who brought him from thence, and brin- eth him up as his owne children",
+   "more_evidence": [
+    {
+     "source_id": "gapf_smith1630",
+     "evidence": "all the Indians forced out of the Ile,for they had done much miſchiefe amongſt the French,in cutting their throats, burning their houſes"
+    }
+   ],
    "from": 1626,
    "to": 1629
   }
@@ -2804,7 +2864,7 @@
    "id": "leeward_islands/moc/004",
    "from": 1706,
    "to": 1713,
-   "text": "Settlers killed Governor Daniel Parke in 1710. London investigated, pardoned everyone, and later gave two of the leaders council seats. The enslaved rebels of 1736 were burned alive.",
+   "text": "Settlers on Antigua killed Governor Daniel Parke in 1710. London investigated, pardoned everyone, and later gave two of the leaders council seats. Enslaved people accused of a plot there in 1736 were burned alive.",
    "recalled_part": "The dates and the comparison are ours.",
    "source_ids": [
     "edwards1"
@@ -2816,7 +2876,7 @@
    "id": "leeward_islands/moc/005",
    "from": 1713,
    "to": 1807,
-   "text": "St Kitts was so profitable that most of its owners lived in England. Ramsay said they thought and dreamed \"of nothing but sugar\".",
+   "text": "Ramsay wrote that the soil of St Kitts was so rich that most of its owners could live in England, where they thought and dreamed \"of nothing but sugar\".",
    "recalled_part": "The date range is approximate; Ramsay wrote in 1784.",
    "source_ids": [
     "ramsay"
@@ -3223,7 +3283,6 @@
    "year": 1706,
    "title": "Nevis falls",
    "text": "A French force took Nevis. Its commander, D’Iberville, certified that he had carried off 3,187 Black people. He made the settlers promise to hand over 1,400 more.",
-   "recalled_part": "Until then Nevis had led the trade of the Leeward Islands. It never did so again.",
    "source_ids": [
     "oliver1",
     "csp1706"
@@ -3256,8 +3315,7 @@
    "id": "leeward_islands/evt/008",
    "year": 1713,
    "title": "St Kitts becomes wholly British",
-   "text": "The peace of Utrecht gave Britain the French half of St Kitts. The government sold the French estates, and sugar spread across them.",
-   "recalled_part": "The last clause is shown by the figures that we chart: 7,321 enslaved in 1720, 19,174 in 1745.",
+   "text": "The peace of Utrecht gave Britain the French half of St Kitts. The government sold the French estates.",
    "source_ids": [
     "edwards1"
    ],
@@ -3268,7 +3326,7 @@
    "id": "leeward_islands/evt/009",
    "year": 1736,
    "title": "The Antigua conspiracy",
-   "text": "Court, Tomboy and Hercules were broken on the wheel for planning to seize the island. Four more people were burned the same day, and the killing went on into 1737.",
+   "text": "Court, Tomboy and Hercules were broken on the wheel, accused of planning to seize the island. Four more people were burned the same day, and the killing went on into 1737.",
    "recalled_part": "Not in the quoted passage: the killing went on into 1737, and the governor's list, in the Calendar of State Papers for 1737, has 88 people executed by 18 February.",
    "source_ids": [
     "oliver1",
@@ -3315,13 +3373,13 @@
   {
    "id": "leeward_islands/evt/013",
    "year": 1798,
-   "title": "A law to slow the dying",
-   "text": "A joint assembly of the islands set minimum rations and other rules for owners. It admitted that something had \"impeded the natural Increase\" of enslaved people, and hoped that births would replace the slave trade.",
+   "title": "A law on the treatment of enslaved people",
+   "text": "A joint assembly of the islands set minimum rations and other rules for owners. Its act spoke of causes that \"may have impeded the natural Increase\" of enslaved people, and hoped to lessen the need for the slave trade and in time to end it.",
    "source_ids": [
     "laws1805"
    ],
    "verification": "read_in_source",
-   "evidence": "to obviate the Causes which hitherto may have impeded the natural Increase of Negroes already in these Islands gradually; as they hope to diminish the Necessity of the Slave Trade"
+   "evidence": "to obviate the Causes which hitherto may have impeded the natural Increase of Negroes already in these Islands gradually; as they hope to diminish the Necessity of the Slave Trade, and ultimately to lead to its final Termination"
   },
   {
    "id": "leeward_islands/evt/014",
@@ -3335,7 +3393,7 @@
    "id": "leeward_islands/evt/015",
    "year": 1726,
    "title": "Drought halves two islands' sugar",
-   "text": "No rain fell on Antigua for eight months. Water was shipped in from Guadeloupe and Montserrat at 15 shillings a hogshead, and Governor Hart wrote that many cattle and enslaved people died. Nevis lost its crops too. St Kitts and Montserrat had better weather. English customs show the result: Antigua fell from 149,421 cwt in 1725 to 67,678 in 1726, and Nevis from 59,402 to 25,856.",
+   "text": "No rain fell on Antigua for eight months. Water was shipped in from Guadeloupe and Montserrat at 15 shillings a hogshead, and Governor Hart wrote that many cattle and enslaved people died. Nevis lost its crops too. St Kitts and Montserrat had better weather. English customs show the result: Antigua and Nevis each sent less than half the sugar of the year before.",
    "source_ids": [
     "gapa_csp1726",
     "gapa_csp1730"
@@ -3351,7 +3409,8 @@
      "source_id": "gapa_csp1730",
      "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Nevis, 58,724. 1. 8. ; 56,489. 0. 18. ; 52,939. 0. 1. ; 59,402. 2. 18. ; 25,856. 1. 18. ; 30,233. 2. 22. ; 50,293. 3. 9. Average, 47,701."
     }
-   ]
+   ],
+   "note": "Some of that sugar may have been foreign, entered as the island's own."
   }
  ],
  "primary_quotes": [
@@ -3473,7 +3532,7 @@
   },
   {
    "id": "oliver1",
-   "citation": "Vere Langford Oliver, The History of the Island of Antigua, vol. 1 (London, 1894); prints extracts from council minutes, governors' letters, depositions and John Luffman's letters of 1786-88",
+   "citation": "Vere Langford Oliver, The History of the Island of Antigua, vol. 1 (London, 1894), which prints old letters and records",
    "type": "primary",
    "ref": "ia:historyofislando01oliv",
    "url": "https://archive.org/details/historyofislando01oliv"
@@ -3564,7 +3623,7 @@
   },
   {
    "id": "gapa_csp1730",
-   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1730, no. 176: \"Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728\", signed by John Oxenford, Assistant Inspector General of Customs [C.O. 152/17]; no. 326 ix: \"Account of Exports from Antigua, 25th Dec., 1720-1729\"",
+   "citation": "Calendar of State Papers, America and West Indies, 1730, no. 176 (sugar brought to England from the Leeward Islands, 1721-1728) and no. 326 ix (exports of Antigua, 1720-1729)",
    "type": "primary",
    "ref": "ia:calendarofstatep1730grea",
    "url": "https://archive.org/details/calendarofstatep1730grea"
@@ -3620,7 +3679,7 @@
   },
   {
    "id": "gapa_sheffield1784",
-   "citation": "John Lord Sheffield, Observations on the Commerce of the American States (Dublin: P. Byrne, 1784), appendix: account of all sugar, rum and coffee imported into and exported from Great Britain, Christmas 1772 to Christmas 1773, by country, signed by John Tomkyns and Richard Gardner of the custom houses in London and Edinburgh",
+   "citation": "John Lord Sheffield, Observations on the Commerce of the American States (Dublin, 1784), appendix: the customs account of sugar, rum and coffee, Christmas 1772 to Christmas 1773",
    "type": "primary",
    "ref": "ia:cihm_41941",
    "url": "https://archive.org/details/cihm_41941"
@@ -3648,16 +3707,17 @@
   },
   {
    "id": "gapc_pitman_b",
-   "citation": "The same book as pitman, another scan, with a more legible text of the Virgin Islands table (Appendix I, p. 383)",
+   "citation": "Frank Wesley Pitman, The Development of the British West Indies, 1700-1763 (New Haven, 1917), in a second scan with a more legible text of the Virgin Islands table (Appendix I, p. 383)",
    "type": "secondary",
    "ref": "ia:developmentbrit01pitmgoog",
    "url": "https://archive.org/details/developmentbrit01pitmgoog"
   },
   {
    "id": "gapc_barbuda_thesis",
-   "citation": "Margaret T. Tweedy, A history of Barbuda under the Codringtons, 1738-1833 (M.Litt. thesis, University of Birmingham, 1981), abstract (read in a scholarly index record; the thesis was not opened)",
+   "citation": "Margaret T. Tweedy, A History of Barbuda under the Codringtons, 1738-1833 (M.Litt. thesis, University of Birmingham, 1981), pp. 207-208, from the owners’ lists",
    "type": "secondary",
-   "url": "https://etheses.bham.ac.uk/id/eprint/5356/"
+   "url": "https://etheses.bham.ac.uk/id/eprint/5356/5/Tweedy81MLitt.pdf",
+   "ref": "local:tweedy_1981_barbuda"
   },
   {
    "id": "gapd_csp1675",
@@ -3728,10 +3788,17 @@
    "type": "primary",
    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1724-1725",
    "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1724-1725"
+  },
+  {
+   "id": "peytraud_b",
+   "citation": "Lucien Peytraud, L'esclavage aux Antilles françaises avant 1789 (Paris, 1897)",
+   "type": "secondary",
+   "ref": "ia:lesclavageauxant00peyt",
+   "url": "https://archive.org/details/lesclavageauxant00peyt"
   }
  ],
  "disputes": [
-  "Who struck first on St Kitts in 1626? Du Tertre and the settler John Hilton say the Kalinago planned to kill the colonists and that a Native woman gave warning. Bryan Edwards, writing from the same sources, thought the settlers had seized land and imagined the plot. No Kalinago account survives. All agree that the settlers killed them by night.",
+  "Who struck first on St Kitts in 1626? Du Tertre and the settler John Hilton say the Kalinago planned to kill the colonists and that a Native woman gave warning. Bryan Edwards, who had read Du Tertre, thought the settlers had seized land and imagined the plot. No Kalinago account survives. All agree that the settlers killed them by night.",
   "Executions after the 1736 Antigua conspiracy. The counts rise with the date. The judges' report of 30 December 1736 has 47 (12, then 35 more), and Oliver, from the council minutes, repeats 47 up to 24 January. A letter of 15 January 1737 in the Gentleman's Magazine has 69. The governor's list, which runs to 18 February, has 88. We use 88 as the full count. The same papers list 42 and then 36 people to be banished; Oliver has 37. Historians also differ on how far the plot was real, since the evidence came from terrified prisoners.",
   "Philip Warner on Dominica, 1674-75: one deposition says he murdered his Kalinago allies at a feast; others, gathered by his friends, say \"Indian\" Warner died in open fight. They also disagree on whether the two men were half-brothers.",
   "St Kitts about 1790: the 1788 official return gives 1,912 whites and 20,435 enslaved. Edwards says about 4,000 whites and taxes on 26,000 enslaved. We chart the return.",
@@ -3746,7 +3813,7 @@
   "Whites in the return of 1745. Pitman prints it twice. In his appendix the whites are 3,538 on Antigua, 2,377 on St Kitts, 857 on Nevis and 1,117 on Montserrat, 7,889 in all, with the militia in a column beside them. On page 58, under 1744, he has 4,955, 3,222, 1,166 and 1,528, or 10,871. Each of these is the first number plus the militia. If the militia was left out of the first list, white numbers fell on all four islands by 1756. If it was already in, they rose on every island but Antigua. Pitman took the first view: he wrote that whites \"either remained stationary or actually declined\". The report of 1789 also has the governor saying in 1756 that whites had decreased since the last accounts. We could not see the original (C.O. 152:25, Y 154). Until someone does, show 7,889 to 10,871 for 1745.",
   "Whites in the Virgin Islands in 1756. The report of 1789 prints 481 men and carries that number through its total of white men (3,669) and its total of whites (9,959). That makes 1,263 whites. Pitman, from the Colonial Office papers, prints 401 men, and the eight rows of his table add up to 401. That makes 1,184. One of the two miscopied a digit. The rows by island make us prefer 1,184, but only the original (C.O. 152:28) can settle it.",
   "White men on St Kitts in 1756. Pitman's appendix prints 992, the report of 1789 prints 922. With 922 the report's column of men adds up to its printed total. The 2,713 whites in Pitman's own table on page 58 also need 922. So 992 is a slip.",
-  "Barbuda in the 1740s. Southey, writing in 1827, says the population \"was estimated at 1200 souls\" in 1745. A modern thesis built on the Codrington papers, of which we have read only a summary, has 172 enslaved people in 1746. The estate records are the better source, and the 1,200 should not be charted.",
+  "Barbuda in the 1740s. Southey, writing in 1827, says the population \"was estimated at 1200 souls\" in 1745. A modern thesis built on the Codrington papers, whose chapter on the population we have read, has 172 enslaved people in 1746. The estate records are the better source, and the 1,200 should not be charted.",
   "Where Stapleton burned the Kalinago canoes in 1683. Oliver's short abstract of his letter of 15 June names only Dominica, with 46 large canoes taken and 300 houses burned. The fuller abstract of the letter in the Calendar of State Papers divides the canoes: thirty-five at St Vincent and eleven at Dominica. We follow the fuller one.",
   "What became of King Tegreman's family. John Smith (1630) names the king's little son Tegramund, saved and taken to England. Hilton (1675) names the king Tegreman and does not mention a son. The two names may be one name passed from father to son, or Smith may have given the child his father's name."
  ],

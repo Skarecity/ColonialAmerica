@@ -75,9 +75,10 @@ describe('one line, as the map gets it', () => {
   });
 
   it('says in the label itself where the record names no destination, because the map prints only the label', () => {
-    expect(mark(1802, 'jamaica/flw/013').label).toMatch(/the line to England is a guess\.$/);
+    // The coffee of 1802 is the part that the book itself sends to Great Britain.
+    expect(mark(1802, 'jamaica/flw/013').label).not.toContain('guess');
     for (const [year, item, words] of [
-      [1804, 'jamaica/flw/014', 'the line to England is a guess'], [1752, 'guianas/flw/010', 'the line to France is a guess'],
+      [1752, 'guianas/flw/010', 'the line to France is a guess'],
       [1776, 'ceded_islands/flw/006', 'the source names no destination'], [1776, 'ceded_islands/flw/007', 'the source names no destination'],
       [1776, 'ceded_islands/flw/008', 'the source names no destination'], [1804, 'ceded_islands/flw/010', 'the return names none'],
       [1788, 'flow_sugar/flw/007', 'the line to northern Europe is our reading'], [1790, 'flow_sugar/flw/010', 'which names no destination'],
@@ -175,7 +176,7 @@ describe('label: what kind of trade it was', () => {
 
   test('a group line names only the islands that the record holds', () => {
     const { label } = mark(1804, 'ceded_islands/flw/010');
-    expect(label).toMatch(/^Sugar from Dominica, St Vincent, Grenada and Tobago to England, 1805: 51,127 hogsheads a year/);
+    expect(label).toMatch(/^Sugar from Dominica, St Vincent, Grenada and Tobago to England, 1805: 51,127 hogsheads of 13 cwt a year/);
     expect(label).toContain('This line stands for Dominica, St Vincent, Grenada and Tobago as a group, not for any one place in it.');
     // St Lucia comes only in the record's own caution, which says that it is left out.
     expect(label.replace('added together, without St Lucia;', '')).not.toContain('St Lucia');
@@ -185,14 +186,14 @@ describe('label: what kind of trade it was', () => {
     expect(mark(1787, 'bermuda_bahamas/flw/009').label).toMatch(/^Cotton from Bermuda and the Bahamas \(the Bahamas alone\) to England/);
     expect(mark(1750, 'suriname/flw/008').label).toMatch(/^Coffee from Suriname to the Netherlands \(Amsterdam alone\)/);
     expect(mark(1768, 'martinique_guadeloupe/flw/021').label).toMatch(/^Raw sugar from Guadeloupe to France/);
-    expect(mark(1512, 'puerto_rico_trinidad/flw/001').label).toMatch(/^Gold from Puerto Rico and Trinidad \(Puerto Rico alone\) to Spain/);
+    expect(mark(1512, 'puerto_rico_trinidad/flw/001').label).toMatch(/^Gold from Puerto Rico to Spain/);
     expect(mark(1512, 'puerto_rico_trinidad/flw/001').label).not.toContain('as a group');
     expect(mark(1505, 'santo_domingo/flw/001').label).toMatch(/^Gold from Santo Domingo \(Hispaniola; the crown’s share alone\) to Spain/);
     expect(mark(1620, 'bermuda_bahamas/flw/002').label).toMatch(/^Tobacco from Bermuda and the Bahamas \(Bermuda alone\) to England/);
     expect(mark(1786, 'leeward_islands/flw/009').label).toMatch(/^Rum from the Leeward Islands to the United States/);
-    expect(mark(1765, 'puerto_rico_trinidad/flw/007').label).toContain(' from Puerto Rico and Trinidad (five towns of Puerto Rico alone) to ');
+    expect(mark(1765, 'puerto_rico_trinidad/flw/007').label).toContain(' from Puerto Rico (five towns alone) to ');
     // The inspector reckoned the clothes of the people he had counted, all of them in Puerto Rico.
-    expect(mark(1765, 'puerto_rico_trinidad/flw/008').label).toMatch(/^Smuggled cloth from .+ to Puerto Rico and Trinidad \(Puerto Rico alone\), 1765: /);
+    expect(mark(1765, 'puerto_rico_trinidad/flw/008').label).toMatch(/^Smuggled cloth from .+ to Puerto Rico, 1765: /);
   });
 
   test('the heading of a line is the start of its label, without the year', () => {
@@ -211,6 +212,11 @@ describe('label: what kind of trade it was', () => {
   test('every part that the data names has its words, and none of them is an id', () => {
     for (const flow of data.flows.flows.filter((f) => GOODS.some(({ id }) => id === f.good) && f.overlap.split('-').length > 3)) {
       const { label } = mark(flow.drawn[0]![0], flow.id);
+      // Where the line already ends at the part itself, the end names it and no more words are needed.
+      if ([flow.from, flow.to].includes(flow.overlap.split('-')[3]!)) {
+        expect(label, flow.overlap).not.toContain(' alone)');
+        continue;
+      }
       const whole = made({ ...flow, id: 'made/flw/001', overlap: flow.overlap.split('-').slice(0, 3).join('-') }, flow.drawn[0]![0]).label;
       expect(label.split(':')[0], flow.overlap).not.toBe(whole.split(':')[0]);
     }

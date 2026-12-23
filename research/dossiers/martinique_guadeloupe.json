@@ -1,7 +1,7 @@
 {
  "id": "martinique_guadeloupe",
  "id_counter": {
-  "obs": 66,
+  "obs": 68,
   "eco": 9,
   "life": 17,
   "rel": 31,
@@ -235,7 +235,7 @@
    "value": 2681,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "Census count of whites, including indentured servants.",
+   "note": "Census count of white people. The historian who prints it does not say whether indentured servants are in it.",
    "source_ids": [
     "peytraud"
    ],
@@ -265,11 +265,12 @@
    "value": 16071,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "From a search digest of a blog post that cites the census; not checked in the original.",
+   "note": "White people. The post calls the number official.",
    "source_ids": [
     "tanlistwa"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "In 1700, there were officially 507 free people of color for 6567 white people, 993 for 9106 in 1719, 1693 for 16071 in 1742."
   },
   {
    "id": "martinique_guadeloupe/obs/015",
@@ -340,11 +341,12 @@
    "value": 1693,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "From a search digest of a blog post that cites the census.",
+   "note": "Free people of colour. The post calls the number official.",
    "source_ids": [
     "tanlistwa"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "In 1700, there were officially 507 free people of color for 6567 white people, 993 for 9106 in 1719, 1693 for 16071 in 1742."
   },
   {
    "id": "martinique_guadeloupe/obs/019",
@@ -415,8 +417,8 @@
    "low": 4167,
    "high": 4267,
    "unit": "persons",
-   "scope": "Guadeloupe and its dependent islands",
-   "note": "Peytraud reads the census as 4,267 blacks. Mims, from the same archives, prints 4,167 slaves.",
+   "scope": "Guadeloupe",
+   "note": "Peytraud reads the census as 4,267 Blacks; Mims, from the same archives, prints 4,167 slaves.",
    "source_ids": [
     "peytraud",
     "mims"
@@ -467,7 +469,7 @@
    "year": 1710,
    "value": 9706,
    "unit": "persons",
-   "scope": "Guadeloupe and its dependent islands",
+   "scope": "Guadeloupe",
    "note": "The scan misreads the last digit as G; the total of 14,975 confirms 9,706.",
    "source_ids": [
     "satineau"
@@ -485,7 +487,7 @@
    "value": 26801,
    "unit": "persons",
    "scope": "Guadeloupe and its dependent islands",
-   "note": "Census of 15 April 1730: 14,487 taxable adults, 8,572 children, 3,742 infirm. Boyer-Peyreleau prints the same total. The jump from 1710 is too large for births.",
+   "note": "Census of 15 April 1730: 14,487 taxable adults, 8,572 children, and 3,742 people in one line for mixed descent, the infirm and Native people. Boyer-Peyreleau prints the same total. The jump from 1710 is too large for births.",
    "source_ids": [
     "satineau"
    ],
@@ -516,7 +518,7 @@
    "year": 1759,
    "value": 41140,
    "unit": "persons",
-   "scope": "Guadeloupe and its dependent islands",
+   "scope": "Guadeloupe",
    "note": "On the eve of the British conquest.",
    "source_ids": [
     "raynal6"
@@ -610,7 +612,7 @@
    "value": 550,
    "unit": "persons",
    "scope": "Guadeloupe, first landing",
-   "note": "Men who sailed, most of them indentured. Famine and disease soon killed most.",
+   "note": "Men on board the first two ships from Dieppe.",
    "source_ids": [
     "mims"
    ],
@@ -624,8 +626,8 @@
    "year": 1671,
    "value": 3083,
    "unit": "persons",
-   "scope": "Guadeloupe and its dependent islands",
-   "note": "Census count of whites.",
+   "scope": "Guadeloupe",
+   "note": "Census count of white people.",
    "source_ids": [
     "peytraud"
    ],
@@ -639,7 +641,7 @@
    "year": 1710,
    "value": 4689,
    "unit": "persons",
-   "scope": "Guadeloupe and its dependent islands",
+   "scope": "Guadeloupe",
    "note": "Census count of whites.",
    "source_ids": [
     "satineau"
@@ -716,7 +718,7 @@
    "year": 1710,
    "value": 580,
    "unit": "persons",
-   "scope": "Guadeloupe and its dependent islands",
+   "scope": "Guadeloupe",
    "note": "Headed 'libres': free people of colour.",
    "source_ids": [
     "satineau"
@@ -919,7 +921,7 @@
    "year": 1788,
    "value": 427,
    "unit": "works",
-   "scope": "Guadeloupe and its dependent islands",
+   "scope": "Guadeloupe",
    "note": "Years 1787-88, which Satineau calls the most flourishing of the old regime.",
    "source_ids": [
     "satineau"
@@ -966,7 +968,7 @@
    "year": 1788,
    "value": 31184000,
    "unit": "French pounds (livres)",
-   "scope": "Guadeloupe and its dependent islands",
+   "scope": "Guadeloupe",
    "note": "Raw and clayed sugar, year 1787-88.",
    "source_ids": [
     "satineau"
@@ -1034,6 +1036,36 @@
    "verification": "read_in_source",
    "evidence": "6,725 9,706 13,271 17,184 31,539 26 801 40,525 71,751 77,957 80,000",
    "evidence_2": "43,815 35,496 50,959 84,876 91,869"
+  },
+  {
+   "id": "martinique_guadeloupe/obs/067",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1804,
+   "value": 94912,
+   "unit": "persons",
+   "scope": "Guadeloupe and its dependent islands",
+   "note": "From a table of the returns after 1802. The scan cuts off the year, but the row stands between 1803 and 1805.",
+   "source_ids": [
+    "boyer2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "b4 | 11,288] 6,705 94912 112,904"
+  },
+  {
+   "id": "martinique_guadeloupe/obs/068",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1678,
+   "value": 5085,
+   "unit": "persons",
+   "scope": "Martinique",
+   "note": "Peytraud's word is \"nègres\". In 1664 the number was 2,704.",
+   "source_ids": [
+    "peytraud"
+   ],
+   "verification": "read_in_source",
+   "evidence": "dès 1678, il y a 5.085 nègres, tandis qu'il n’y a plus que 2.490 blancs"
   }
  ],
  "economy": [
@@ -1075,14 +1107,21 @@
    "rank": 2,
    "labour": "Enslaved Africans on smaller hill farms",
    "destination": "France",
-   "text": "Coffee came to Martinique with two plants brought by Captain de Clieu in 1723. It suited the hills and planters who could not afford a sugar works. Boyer says Martinique alone soon grew more than France could drink.",
+   "text": "Coffee came to Martinique with two plants brought by Captain de Clieu, in 1723 by Boyer's account and in 1726 by Raynal's. It suited the hills and planters who could not afford a sugar works. Boyer says Martinique alone soon grew more than France could drink.",
    "source_ids": [
-    "boyer2"
+    "boyer2",
+    "raynal6"
    ],
    "verification": "read_in_source",
    "evidence": "Les deux plants que le capitaine Declieux apporta : à la Martinique, en 1723, (2), y prospérèrent avec. une telle rapidité , que l'intendant Blondel constata , le 22. février 1726",
    "from": 1723,
-   "to": 1802
+   "to": 1802,
+   "more_evidence": [
+    {
+     "source_id": "raynal6",
+     "evidence": "Mr. Defclieux, who was intruded to carry them over to Martinico, in 1726"
+    }
+   ]
   },
   {
    "id": "martinique_guadeloupe/eco/004",
@@ -1194,7 +1233,7 @@
    "id": "martinique_guadeloupe/life/002",
    "aspect": "work",
    "period": "c. 1650s",
-   "text": "A sugar mill never stopped in crop time. Du Tertre describes two gangs of enslaved workers, each working twelve hours without a break, changing at noon and midnight.",
+   "text": "Du Tertre, who lived in the French islands, wrote that the enslaved people who boiled the sugar were usually divided into two gangs. Each worked twelve hours without a break, changing at noon and midnight.",
    "source_ids": [
     "dutertre2"
    ],
@@ -1238,7 +1277,7 @@
    "id": "martinique_guadeloupe/life/006",
    "aspect": "learning",
    "period": "c. 1650s",
-   "text": "People sang as they worked, and the songs told everything their masters and drivers did to them, good and bad. Song kept the record that no court would take.",
+   "text": "People sang as they worked, and the songs told everything their masters and drivers did to them, good and bad.",
    "source_ids": [
     "dutertre2"
    ],
@@ -1316,7 +1355,7 @@
    "id": "martinique_guadeloupe/life/013",
    "aspect": "family",
    "period": "18th century",
-   "text": "Freedom often ran through women held by white men. A Guadeloupe memoir claims that 95 of every 100 people freed were such women or their children. Its tone is hostile and the figure is a guess, but it names a real pattern of power.",
+   "text": "A Guadeloupe memoir claims that 95 of every 100 people freed were women whom their owners kept as favourites, or children of such women. Its tone is hostile and the figure is a guess.",
    "source_ids": [
     "peytraud"
    ],
@@ -1410,7 +1449,7 @@
     "Africans escaped from slavery"
    ],
    "nature": "alliance",
-   "text": "Africans fled French plantations for Kalinago country on Martinique's windward side, came back by night to bring others out, and fought beside the Kalinago with bows and clubs. The bond had limits: Du Tertre says some were later sold to the Spanish.",
+   "text": "Africans fled French plantations for Kalinago country on Martinique's windward side, came back by night to bring others out, and fought beside the Kalinago with bows and clubs. The bond had limits: Du Tertre says that the Kalinago received them well at first, and soon went and sold them in the Spanish islands.",
    "note": "Who came back for whom is told in rel/016, from the same page.",
    "source_ids": [
     "dutertre1"
@@ -1433,15 +1472,36 @@
     "French settlers"
    ],
    "nature": "land_loss",
-   "text": "The French drove every Kalinago community out of the Capesterre, their last part of Martinique. Du Tertre gives a reason: no planter could keep enslaved people while the Kalinago gave them shelter and canoes.",
+   "text": "After three Frenchmen were killed, the French shot the Kalinago leader Nicolas and 13 of his people at Saint-Pierre. Late in 1658 they drove every Kalinago community out of the Capesterre, the last Kalinago part of Martinique. Du Tertre gives a reason: no planter could keep enslaved people while the Kalinago gave them shelter and canoes.",
    "source_ids": [
     "dutertre1"
    ],
    "verification": "read_in_source",
    "evidence": "tandis que les Sauvagesleur donneroient retraite , ouleurs préteroicnt leurs pirogues pours'en aller ailleurs, chaflerencab. {olument tous les Sauvages de Ja Capfterre",
-   "recalled_part": "General knowledge: the usual date of 1658 for the expulsion.",
    "from": 1658,
-   "to": 1658
+   "to": 1658,
+   "more_evidence": [
+    {
+     "source_id": "dutertre1",
+     "evidence": "le fieur Belin habitant des : lus confiderables , y fut afommé avec deux autres"
+    },
+    {
+     "source_id": "dutertre1",
+     "evidence": "Il defcenditluy dix-fepriéme au Fort faint Pierre, vint dans la place , & fe mît à boire dél’eau de vicavec quelques François"
+    },
+    {
+     "source_id": "dutertre1",
+     "evidence": "cinq furent tuez dansla orande Place, fept dans la fucre- rie de Madame du Parquet, unautre dausles cannes, & trois furent arreftés prifonniers"
+    },
+    {
+     "source_id": "dutertre1",
+     "evidence": "Nicolas fe fauvant vers la Pirogue,receut un coup de moufqueton dans le corps"
+    },
+    {
+     "source_id": "dutertre1",
+     "evidence": "la paifble poffefion de toute l’Ifle de la Martini- que demeura aux François vers la fin de l’année mil fix cens cinquante-huict"
+    }
+   ]
   },
   {
    "id": "martinique_guadeloupe/rel/005",
@@ -1531,7 +1591,7 @@
     "Colonial officials"
    ],
    "nature": "flight",
-   "text": "Running away never stopped. In 1713 the governor-general himself wrote that most maroons were driven to it by the injustice, greed and harshness of their masters. Guadeloupe counted 351 absent in 1739, Martinique 400 to 500 in the 1760s.",
+   "text": "In 1713 the governor-general himself wrote that most maroons were driven to it by the injustice, greed and harshness of their masters. Guadeloupe counted 351 absent in 1739, Martinique 400 to 500 in the 1760s.",
    "source_ids": [
     "peytraud"
    ],
@@ -1581,7 +1641,7 @@
     "Captive Africans"
    ],
    "nature": "enslavement",
-   "text": "Britain held Guadeloupe from 1759 to 1763 and opened it to its slave traders, who landed 18,721 Africans in about four years. The occupation made planters richer and the island far more dependent on slavery.",
+   "text": "Britain held Guadeloupe from 1759 to 1763 and sent 18,721 enslaved Africans there, hoping to profit in time from their labour. Raynal says that it gave the island back in a flourishing state.",
    "source_ids": [
     "raynal6"
    ],
@@ -1912,7 +1972,7 @@
   },
   {
    "id": "martinique_guadeloupe/moc/002",
-   "text": "Colbert turned the islands into a French market. In 1662 only three or four French ships a year came out of some 150. By 1683 more than 200 did, and the Dutch were shut out. The crown took over direct rule in 1674.",
+   "text": "By Colbert's estimate only three or four of the 150 ships that traded in the French islands in 1662 came from France. By 1683 more than 200 French ships a year traded at Martinique, Guadeloupe and Saint-Domingue, and the Dutch had been driven out. The crown took over direct rule in 1674.",
    "source_ids": [
     "mims"
    ],
@@ -1935,7 +1995,7 @@
   },
   {
    "id": "martinique_guadeloupe/moc/004",
-   "text": "White planters could defy the king. In May 1717 the militia of Martinique arrested the governor and the intendant, who had cracked down on foreign trade and banned new sugar works, and shipped them back to France. The colonists protested their loyalty all the while.",
+   "text": "In May 1717 the militia of Martinique arrested the governor and the intendant, who had cracked down on foreign trade and banned new sugar works, and shipped them back to France. The colonists protested their loyalty all the while.",
    "source_ids": [
     "daney3"
    ],
@@ -1957,7 +2017,7 @@
   },
   {
    "id": "martinique_guadeloupe/moc/006",
-   "text": "At the peace of 1763 France gave up Canada and took back Martinique and Guadeloupe, which says what sugar was worth to it. Britain returned: it held Martinique from 1794 to 1802, and with it slavery, which France had abolished.",
+   "text": "At the peace of 1763 France gave up Canada and took back Martinique and Guadeloupe. Britain returned: it held Martinique from 1794 to 1802, and with it slavery, which France had abolished.",
    "source_ids": [
     "raynal6"
    ],
@@ -2392,7 +2452,7 @@
    "id": "martinique_guadeloupe/evt/002",
    "year": 1636,
    "title": "War for food in Guadeloupe",
-   "text": "Starving, the French attacked the Kalinago to take their gardens. Famine went on for nearly five years, followed by sickness that killed almost everywhere.",
+   "text": "Starving, the French attacked the Kalinago to take their gardens. Famine went on for nearly five years. Du Tertre says that hunger, sickness and the cruelty of the commanders brought death almost everywhere.",
    "source_ids": [
     "dutertre1"
    ],
@@ -2403,7 +2463,7 @@
    "id": "martinique_guadeloupe/evt/003",
    "year": 1656,
    "title": "Rising in Guadeloupe",
-   "text": "Forty determined Africans met on the appointed day, seized a plantation and its weapons, and took to the woods for about two weeks. Du Tertre, though hostile, says they fought for their liberty. The leaders were put to death with great cruelty.",
+   "text": "Forty determined Africans met on the appointed day, killed the people of a plantation and took its weapons. For about two weeks they raided from the woods and killed the French people they caught. Du Tertre, though hostile, says they fought for their liberty. Nearly all were caught. Many were put to death with great cruelty, and the youngest were whipped and had their ears cut.",
    "source_ids": [
     "dutertre1"
    ],
@@ -2459,12 +2519,19 @@
    "id": "martinique_guadeloupe/evt/008",
    "year": 1727,
    "title": "Earthquake",
-   "text": "Three days of shocks shook Martinique on and after 7 November. The cacao trees died soon after, and coffee took their place.",
+   "text": "Shocks went on for three days in Martinique from 7 November, says Daney; the historian Boyer-Peyreleau prints 7 September. The cacao trees died soon after, and coffee took their place.",
    "source_ids": [
-    "daney3"
+    "daney3",
+    "boyer2"
    ],
    "verification": "read_in_source",
-   "evidence": "Le 7 novembre de cette année, la Martinique fut ébranlée par un tremblement de terre, le plus violent que l'on eût encore ressenti"
+   "evidence": "Le 7 novembre de cette année, la Martinique fut ébranlée par un tremblement de terre, le plus violent que l'on eût encore ressenti",
+   "more_evidence": [
+    {
+     "source_id": "boyer2",
+     "evidence": "le wemblement de erre du 7 septembre 1727; Qui fit périr tous ses cacaotiers"
+    }
+   ]
   },
   {
    "id": "martinique_guadeloupe/evt/009",
@@ -2495,7 +2562,7 @@
    "year": 1789,
    "date": "31 August 1789",
    "title": "Rising at Saint-Pierre",
-   "text": "Enslaved people said that the new governor had brought an order from the king to free them all. On 31 August they gathered at the Rivière des Pères and went armed from plantation to plantation calling for revolt. The next day several gangs refused to work.",
+   "text": "Enslaved people said that the new governor had brought an order from the king to free them all. On 31 August they gathered at the Rivière des Pères and went armed from plantation to plantation calling for revolt. The next day several gangs refused to work. Our only account is by Moreau de Saint-Méry, a colonial deputy who blamed the abolitionists.",
    "note": "The same page says that letters in the name of the enslaved reached the commander at Saint-Pierre on 28 August and the governor on 29 August. The island's armed forces hunted the rebels down, and the courts condemned the leaders. The only account read is by a colonial deputy who blamed the abolitionists.",
    "source_ids": [
     "moreau1791",
@@ -2558,7 +2625,7 @@
    "id": "martinique_guadeloupe/evt/015",
    "year": 1802,
    "title": "Slavery restored",
-   "text": "On 17 July 1802 Richepance, commanding Bonaparte's army in Guadeloupe, issued an order that ended eight years of freedom. The consuls in Paris had signed their own order only the day before, so his did not wait for it. Solitude, a woman of colour who had joined the rebels while pregnant, was put to death on 29 November, after giving birth.",
+   "text": "On 17 July 1802 Richepance, commanding Bonaparte's army in Guadeloupe, issued an order that ended eight years of freedom. The consuls in Paris had signed their own order only the day before, so his did not wait for it. Solitude, a woman of colour who was pregnant and stayed with the rebels, was put to death on 29 November, after giving birth.",
    "source_ids": [
     "lacour3"
    ],
@@ -2829,9 +2896,10 @@
   },
   {
    "id": "tanlistwa",
-   "citation": "Colorism and life opportunities during Slavery #5, Tan Listwa (2023), citing the 1742 and 1788 censuses of Martinique",
+   "citation": "Jessica Pierre-Louis, historian, “Colorism and life opportunities during Slavery #5”, post on her blog Tan Listwa (17 August 2023)",
    "type": "secondary",
-   "url": "https://tanlistwa.com/2023/08/17/colorism-and-life-opportunities-during-slavery-5-the-imbalance-in-relations/"
+   "url": "https://tanlistwa.com/2023/08/17/colorism-and-life-opportunities-during-slavery-5-the-imbalance-in-relations/",
+   "ref": "local:tanlistwa_colorism_5"
   },
   {
    "id": "schnakenbourg2009",
@@ -2861,7 +2929,7 @@
   },
   {
    "id": "moreaujonnes_b",
-   "citation": "The same book, another scan that keeps the years in the table of Martinique's censuses (p. 17)",
+   "citation": "Alexandre Moreau de Jonnès, Recherches statistiques sur l'esclavage colonial et sur les moyens de le supprimer (Paris, 1842), in a second scan that keeps the years in the table of Martinique's censuses (p. 17)",
    "type": "secondary",
    "ref": "ia:recherchesstati00jonngoog",
    "url": "https://archive.org/details/recherchesstati00jonngoog"
@@ -2931,14 +2999,14 @@
   "How fast the enslaved died: Peytraud settles on a yearly loss of about 2.5 per cent beyond births. Boyer-Peyreleau, a colonial officer, repeats a much worse estimate of one in fifteen.",
   "Guadeloupe's coffee trees: the 1739 census lists 865,803, while Satineau, citing Ballet, gives only 187,430 for 1740. We leave coffee trees out of the numbers.",
   "Whether the officers who rose in 1802 fought for general freedom or first of all for their own rank and citizenship is debated by historians such as Frédéric Régent. The proclamation of 10 May speaks of both.",
-  "Martinique's enslaved population in 1788. Moreau de Jonnès, who worked from official papers, prints 83,416, beside 10,603 whites and 4,851 free people of colour. A blog post, seen only in a search digest, gives the same whites and free people but 71,438 enslaved. We use 83,416. It adds up to the printed total of 98,870 and fits his other years, 78,598 in 1784 and 83,965 in 1790. We do not know where the lower number comes from. A manuscript note by Moreau de Saint-Méry has 76,000. Peytraud dates it to about 1780, but its Saint-Domingue figure, 452,000, is the one Moreau printed for 1789. All of these are declared or reported numbers, and owners hid people from the tax.",
+  "Martinique's enslaved population in 1788. Moreau de Jonnès, who worked from official papers, prints 83,416, beside 10,603 whites and 4,851 free people of colour. A blog post by the historian Jessica Pierre-Louis gives the same whites and free people but 71,438 enslaved. We use 83,416. It adds up to the printed total of 98,870 and fits his other years, 78,598 in 1784 and 83,965 in 1790. We do not know where the lower number comes from. A manuscript note by Moreau de Saint-Méry has 76,000. Peytraud dates it to about 1780, but its Saint-Domingue figure, 452,000, is the one Moreau printed for 1789. All of these are declared or reported numbers, and owners hid people from the tax.",
   "Date of Martinique's 11,619 whites and 2,892 free people of colour. Daney gives 1779. Necker prints them under 1776 with 71,268 enslaved people, and so does Moreau de Jonnès, who worked from official papers. We use 1776. Necker says he had the colonial figures only indirectly, from notes he collected, since the colonies were not under his ministry. We cannot tell whether Moreau de Jonnès copied him or saw the return itself.",
   "Which year Guadeloupe had 9,643 whites and 41,140 enslaved people. Southey puts the count in 1755, Raynal gives it as the state of the island when the British took it in 1759. A count of 1753 with 9,134 whites and 40,525 enslaved fits either. The numbers may have been a few years old when the British found them.",
   "When did owners begin to be paid for enslaved people put to death by the courts? Moreau de Saint-Méry knew no older ruling than one by Martinique's council of 16 July 1665. Du Tertre shows it nine years earlier: after the rising of 1656 Governor Houël made all Guadeloupe's settlers pay for the people he had executed."
  ],
  "gaps": [
   "We found no figure for the Kalinago of either island before or during the French conquest, and no account by a Kalinago writer. Their speeches survive only through French missionaries.",
-  "Martinique's returns of 1734 and 1742 and Schnakenbourg's figures for 1671 and 1682 were seen only in search digests. The census originals (French colonial archives, series G1, nos. 468 to 472) would settle them. They would also show why a blog post gives 71,438 enslaved people for 1788 where Moreau de Jonnès prints 83,416.",
+  "Martinique's return of 1734 and Schnakenbourg's figures for 1671 and 1682 were seen only in search digests, and the numbers for 1742 were read in a historian's blog post that names no census. The census originals (French colonial archives, series G1, nos. 468 to 472) would settle them. They would also show why the same post gives 71,438 enslaved people for 1788 where Moreau de Jonnès prints 83,416.",
   "No yearly export series was found for either island before 1775, only single years, such as 1769 for Martinique and 1768 for Guadeloupe. Schnakenbourg's Statistiques of 1977 could not be opened.",
   "Trade between the islands is mostly missing. Captives re-sold from Martinique to Guadeloupe, or smuggled from Dominica, Barbados and St Eustatius, are not in the SlaveVoyages numbers.",
   "No birth, death or age tables for enslaved people were found, and no words from an enslaved person of these islands before 1789 except through officials, priests and planters.",

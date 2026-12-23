@@ -203,13 +203,22 @@ describe('what the map draws', () => {
   const maybeApart = (a: { place: string; year: number }, b: { place: string; year: number }) =>
     [[a, b], [b, a]].some(([large, small]) => large!.place === 'grenada' && large!.year === 1753 && small!.place === 'carriacou');
 
+  /**
+   * The Maroons, the Garifuna and the Kalinago lived on land of their own beside the colony, and no count of it has them in it. Each people
+   * or band has a figure of its own, which stands beside the colony's and beside that of another band.
+   */
+  const OWN_LAND = /^only (?!.*(without|outside|inside)).*(Maroon|Garifuna|Kalinago|of the interior| Town$)/;
+  const isApart = (a: { place: string; scope: string }, b: { place: string; scope: string }) => a.place === b.place && a.scope !== b.scope && (OWN_LAND.test(a.scope) || OWN_LAND.test(b.scope));
+  /** The English colonies of the Leeward Islands in 1672, and the French half of St Kitts in 1671: different people. */
+  const isOtherHalf = (a: { scope: string }, b: { scope: string }) => [[a, b], [b, a]].some(([one, two]) => one!.scope === 'only the English colonies' && two!.scope === 'only the French part');
+
   it('never shows a region beside one of its islands, or two figures for one group at one place', () => {
     const clashes = new Set<string>();
     for (const year of YEARS) {
       const drawn = out.factsMap.filter((f) => inside(year, f.drawn));
       for (const a of drawn) {
         for (const b of drawn) {
-          if (a.id >= b.id || a.metric !== b.metric || a.group !== b.group || maybeApart(a, b)) continue;
+          if (a.id >= b.id || a.metric !== b.metric || a.group !== b.group || maybeApart(a, b) || isApart(a, b) || isOtherHalf(a, b)) continue;
           if (a.place === b.place || above(a.place).has(b.place) || above(b.place).has(a.place)) clashes.add(`${a.id} and ${b.id}`);
         }
       }
@@ -239,8 +248,9 @@ describe('what the map draws', () => {
     const drawn = (place: string, group: string, year: number) => out.factsMap.find((f) => f.place === place && f.group === group && f.metric === 'population' && inside(year, f.drawn))?.value;
     // Everyone counted on Carriacou in 1750 is there, white and Black.
     expect([drawn('grenada', 'european', 1750), drawn('carriacou', 'european', 1750), drawn('carriacou', 'african_all', 1750)]).toEqual([1263, 92, 107]);
-    // The count of 1777 was of Grenada with the Grenadines, so Carriacou has no figure beside it.
-    expect([drawn('grenada', 'european', 1770), drawn('carriacou', 'european', 1770)]).toEqual([1324, undefined]);
+    // The counts of 1771 and 1777 were of Grenada with the Grenadines, so Carriacou has no figure beside them.
+    expect([drawn('grenada', 'european', 1770), drawn('carriacou', 'european', 1770)]).toEqual([1661, undefined]);
+    expect([drawn('grenada', 'european', 1777), drawn('carriacou', 'european', 1777)]).toEqual([1324, undefined]);
   });
 
   it('shows a record in its own years, or as the nearest one within 12 years, and one voyage only in its own', () => {
@@ -254,17 +264,26 @@ describe('what the map draws', () => {
   it('picks, for each place and group, the nearest figure for all of the place, and one for a part of it only failing that', () => {
     const own = (f: (typeof out.factsMap)[number]): Span => f.years ?? [f.year, f.year];
     const gap = (f: (typeof out.factsMap)[number], year: number) => Math.max(own(f)[0] - year, year - own(f)[1], 0);
-    // Three counts take in the whole place but for a small part, which their scope names. The nearest year decides between them and the rest.
-    const NEARLY_WHOLE = ['only the colony, without its new tax-free plantations', 'only the main island, without Marie-Galante', 'only civilians, without the garrison'];
-    const isPart = (f: (typeof out.factsMap)[number]) => f.scope.startsWith('only ') && !NEARLY_WHOLE.includes(f.scope);
-    const keyOf = (f: (typeof out.factsMap)[number]) => JSON.stringify([f.place, f.metric, f.group]);
+    // These counts take in the whole colony but for a small part, or everyone on a list. The nearest year decides between them and the rest.
+    const NEARLY_WHOLE = ['only the main island, without Marie-Galante', 'only civilians, without the garrison', 'only people on the tax lists', 'only people on the head-tax lists', 'only people on whom head tax was paid', 'only white and enslaved people', 'only outside Garifuna and Kalinago land'];
+    // A list keeps its own year, though it may leave people out, and so does a figure for goods, which the map does not draw. A district
+    // gives even its own year to a count of the whole colony.
+    const A_LIST = /^only people (listed in the allotment|on (the .*(lists?|register)|whom .* tax was paid))$/;
+    // A count of the men is no district, but it does not speak for everyone either.
+    const ONLY_MEN = 'only men';
+    const isPart = (f: (typeof out.factsMap)[number]) => f.scope.startsWith('only ') && f.scope !== ONLY_MEN && !f.scope.startsWith('only the colony, without ') && !NEARLY_WHOLE.includes(f.scope);
+    // A people with land of its own is another question than the colony beside it.
+    const keyOf = (f: (typeof out.factsMap)[number]) => JSON.stringify([f.place, f.metric, f.group, OWN_LAND.test(f.scope) ? f.scope : '']);
+    // The years of curation/breaks.json, which no figure crosses.
+    const isCut = (f: (typeof out.factsMap)[number], year: number) => inputs.breaks.some((row) => (row.items ? row.items.includes(f.id) : row.places.includes(f.place) && (row.groups?.includes(f.group) ?? true))
+      && ((own(f)[1] < row.year && row.year <= year) || (year < row.year && row.year <= own(f)[0])));
     const missed: string[] = [];
     for (const key of new Set(out.factsMap.map(keyOf))) {
       const figures = out.factsMap.filter((f) => keyOf(f) === key);
       for (const year of YEARS) {
         const shown = figures.find((f) => inside(year, f.drawn));
         if (!shown) continue;
-        const better = figures.filter((f) => gap(f, year) <= 12 && (isPart(f) === isPart(shown) ? gap(f, year) < gap(shown, year) : isPart(shown)));
+        const better = figures.filter((f) => gap(f, year) <= 12 && !isCut(f, year) && (isPart(f) === isPart(shown) ? gap(f, year) < gap(shown, year) : isPart(shown) && f.scope !== ONLY_MEN && !((A_LIST.test(shown.scope) || shown.basis === 'not_people') && gap(shown, year) === 0 && gap(f, year) > 0)));
         if (better.length > 0) missed.push(`${year} ${shown.id}, not ${better.map((f) => f.id).join(' or ')}`);
       }
     }
@@ -407,10 +426,12 @@ describe('records of the very year', () => {
 
   it('shows the foreign molasses counted in 1769, and keeps the sugar of the French islands in the years after', () => {
     expect(drawnIn('flow_sugar/flw/014', 1769)).toBe(true);
-    // Martinique and Guadeloupe have one line together.
-    for (const from of ['saint_domingue', 'martinique_guadeloupe']) {
-      for (const year of [1774, 1776, 1777, 1778]) expect([from, year, out.flows.flows.some((f) => f.good === 'sugar' && f.from === from && f.to === 'france' && inside(year, f.drawn))]).toEqual([from, year, true]);
-    }
+    // Cayenne is no island, and has a small line of its own.
+    const toFrance = (year: number) => out.flows.flows.filter((f) => f.good === 'sugar' && f.from !== 'cayenne' && f.to === 'france' && f.leg === 'first' && inside(year, f.drawn));
+    // Raw and clayed sugar of all the French islands together, in the years for which it was reckoned, and no island beside it.
+    for (const year of [1774, 1776, 1777, 1778]) expect([year, toFrance(year).map((f) => f.id)]).toEqual([year, ['flow_sugar/flw/019', 'flow_sugar/flw/020']]);
+    // In 1775 the islands have a record of the very year. Martinique and Guadeloupe have one line together.
+    expect([...new Set(toFrance(1775).map((f) => f.from))].sort()).toEqual(['martinique_guadeloupe', 'saint_domingue']);
   });
 
   it('shows the rum of all the British islands counted in 1787 in that year, and that of the Leeward Islands alone in the years around it', () => {
@@ -468,7 +489,7 @@ describe('words about people', () => {
   });
 
   it('claims no more for Barbados than its sources do', () => {
-    expect(page('barbados').ties.find((x) => x.id === 'barbados/rel/004')?.warn).toMatch(/one book’s view\. Later historians dispute/);
+    expect(page('barbados').ties.find((x) => x.id === 'barbados/rel/004')?.warn).toMatch(/^Later historians dispute that Dutch ships/);
     const market = page('barbados').economy.find((x) => x.id === 'barbados/eco/007')!;
     expect(`${market.cite.text} ${market.labour}`).not.toMatch(/ran much of|many of them women/);
   });

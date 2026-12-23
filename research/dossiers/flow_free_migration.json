@@ -1054,15 +1054,25 @@
    "from": 1635,
    "to": 1715,
    "rank": 4,
-   "labour": "Mostly young men from Normandy and the west coast, bound for three years (\"thirty-six months\")",
+   "labour": "Servants, large numbers of them taken on in the ports of Normandy, usually bound for three years (\"thirty-six months\")",
    "destination": "Martinique, Guadeloupe, Saint-Domingue, Canada",
-   "text": "Planters paid captains 1,000 to 1,200 pounds of tobacco for a servant. A man might have seven or eight masters in three years.",
+   "text": "Planters paid captains 1,000 to 1,200 pounds of tobacco for a servant. A man might have seven or eight masters in three years. A royal order of 1670 cut the term to eighteen months.",
    "recalled_part": "The nickname \"thirty-six months\".",
    "source_ids": [
     "mims"
    ],
    "verification": "read_in_source",
-   "evidence": "It was not unusual for a servant to have seven or eight masters during the three years.* This form of contract proved so profitable to planters that they were willing to pay to ship captains 1000 to 1200 pounds of tobacco for servants."
+   "evidence": "It was not unusual for a servant to have seven or eight masters during the three years.* This form of contract proved so profitable to planters that they were willing to pay to ship captains 1000 to 1200 pounds of tobacco for servants.",
+   "more_evidence": [
+    {
+     "source_id": "mims",
+     "evidence": "Large num- bers of them were drafted in the Norman ports and sent out to the islands"
+    },
+    {
+     "source_id": "mims",
+     "evidence": "Thus by an arret of February 28, 1670, the term of service was reduced from three years to eighteen months"
+    }
+   ]
   },
   {
    "id": "flow_free_migration/eco/005",
@@ -1837,13 +1847,21 @@
    "id": "flow_free_migration/evt/011",
    "year": 1764,
    "title": "Disaster at Kourou",
-   "text": "France ships thousands of settlers to Guiana to replace lost Canada. When the survivors were counted there were 918. Malouet put the dead at fourteen thousand.",
+   "text": "France ships thousands of settlers to Guiana to replace lost Canada. When the survivors were counted there were 918. Malouet later wrote that the scheme had cost the state fourteen thousand men.",
    "recalled_part": "The link to the loss of Canada and the exact year.",
    "source_ids": [
-    "ternaux"
+    "ternaux",
+    "malouet"
    ],
    "verification": "read_in_source",
-   "evidence": "n'y trouva-t-il plus que neuf cent dix-huit survivants : tout le reste avait succombé; et cepeudaut M. Malouet en fait monter le nombre à quatorze mille"
+   "evidence": "n'y trouva-t-il plus que neuf cent dix-huit survivants : tout le reste avait succombé; et cepeudaut M. Malouet en fait monter le nombre à quatorze mille",
+   "more_evidence": [
+    {
+     "source_id": "malouet",
+     "evidence": "cet exemple frappant, qui coûtoifc [...] à l'État quatorze mille hommes et trente mil- lions"
+    }
+   ],
+   "note": "Malouet’s number was read in machine-read text."
   },
   {
    "id": "flow_free_migration/evt/012",
@@ -2294,6 +2312,13 @@
    "citation": "Notes on Bernard Bailyn, Voyagers to the West (1986) (seen as a search result)",
    "type": "secondary",
    "url": "https://www.cameronblevins.org/quals/Bailyn_VoyagerstotheWest.html"
+  },
+  {
+   "id": "malouet",
+   "citation": "V. P. Malouet, Collection de mémoires et correspondances officielles sur l'administration des colonies, vol. 1 (Paris, 1802)",
+   "type": "primary",
+   "ref": "ia:collectiondem01malo",
+   "url": "https://archive.org/details/collectiondem01malo"
   }
  ],
  "disputes": [
@@ -2304,7 +2329,7 @@
   "Germans to Philadelphia, 1749: older books give 25 ships and 7,049 people (Diffenderffer) or 12,000 (Proud); the lists show 22 ships and 6,787. For 1750 a newspaper gives 4,317 registered; the lists add up to 3,984 on fourteen ships.",
   "Convicts: Butler (1896) reports one estimate of about 50,000 in all; the Maryland dossier has 400 to 500 a year and at least 20,000 for that colony; Fogleman has about 52,200 for all thirteen colonies in 1700-1775. They fit together if Maryland took about two in five.",
   "Canada: the old count of about 10,000 French settlers for 1608-1760 counted those who stayed. Boleda finds at least 30,000 arrivals. A search result also credits Yves Landry with about 33,500 who spent at least one winter. Two out of three did not found a family there.",
-  "Kourou, 1763-1765: Malouet put the dead at fourteen thousand, Ternaux-Compans repeats it, and the Guianas dossier has 9,000 to 14,000 deaths among perhaps 11,000 to 12,000 migrants. Fourteen thousand dead cannot be right if only 12,000 went.",
+  "Kourou, 1763-1765: Malouet wrote that the scheme cost the state fourteen thousand men, and Ternaux-Compans took that for the dead. The Guianas dossier has about 9,000 deaths among perhaps 10,000 to 14,000 people who sailed; the thesis that quotes them also says that disease took six settlers in ten, about 6,300 by our sum. Fourteen thousand dead cannot be right if only 12,000 went.",
   "Forced or chosen? Prendergast says 34,000 were shipped out of Ireland in 1651-1654, but most were soldiers sent to Spain and other armies in Europe. The number is often misused as a count of Irish people sent to the Caribbean."
  ],
  "gaps": [

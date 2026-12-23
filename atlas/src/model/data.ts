@@ -54,7 +54,9 @@ export interface PlaceRow {
 /**
  * The years in which the map shows a figure or flow, worked out by the rules of curation/RULES.md, so that nothing is ever on the map
  * twice: not two copies of a count, a region beside its islands, nor a total beside the shipments it adds up. Outside its own years,
- * at most 12 away, it is the nearest record: draw it faded, under its own year.
+ * at most 12 away and never across a year in which the place became another (curation/breaks.json), it is the nearest record: draw it
+ * faded, under its own year. The map draws goods as lines and leaves out the figures for them (`not_people`), so a line never gives way to
+ * one, and such a figure may stand in its own year beside a line that was carried there. Whoever draws them must then leave out the line.
  */
 export interface Drawn {
   drawn: Span[];
@@ -102,6 +104,8 @@ export interface Destination {
   landed: number;
   /** Left out where the table shows people put aboard and nobody landed. */
   died?: number;
+  /** Years of the period in which slavery was ended in law here, so that the average of all its years is not drawn in them. */
+  stopped?: Span;
 }
 
 /** flows.json */

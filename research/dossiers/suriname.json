@@ -1,7 +1,7 @@
 {
  "id": "suriname",
  "id_counter": {
-  "obs": 91,
+  "obs": 93,
   "eco": 7,
   "life": 14,
   "rel": 16,
@@ -12,7 +12,7 @@
  },
  "name": "Suriname",
  "kind": "colony",
- "summary": "Suriname was a plantation colony at the edge of a forest its enslaved people could reach. English settlers sent by Lord Willoughby of Barbados founded it around 1650, on land where Native nations far outnumbered them. The Dutch took it in 1667. A Kalina war nearly ended it around 1680. From 1683 a chartered society of three owners, one of them the city of Amsterdam, held it. Sugar came first. Coffee joined it after 1724, and from the 1750s Amsterdam lenders paid for more, until credit collapsed around 1773. By 1788 about four estates in five were owned from Holland. Portuguese Jews had freedom of worship, their own town and at one time over a quarter of the plantations. An estimate for 1791 has about 53,000 of 58,000 people enslaved, leaving out Maroons and Native people. Courts and planters punished with great cruelty, and thousands escaped. Two Maroon nations, the Ndyuka and the Saramaka, fought until treaties of 1760 and 1762 recognised them as free. Newer bands under Boni fought on. In 1799 the colony passed under British protection.",
+ "summary": "Suriname was a plantation colony at the edge of a forest its enslaved people could reach. English settlers from Barbados founded it around 1650, with a ship from Lord Willoughby, on land where Native nations far outnumbered them. The Dutch took it in 1667. A Kalina war nearly ended it around 1680. From 1683 a chartered society of three owners, one of them the city of Amsterdam, held it. Sugar came first. Coffee joined it in the 1720s, and from the 1750s Amsterdam lenders paid for more, until credit collapsed around 1773. By 1788 about four estates in five were owned from Holland. Portuguese Jews had freedom of worship, their own town and at one time over a quarter of the plantations. An estimate for 1791 has about 53,000 of 58,000 people enslaved, leaving out Maroons and Native people. Courts and planters punished with great cruelty, and thousands escaped. Two Maroon nations, the Ndyuka and the Saramaka, fought until treaties of 1760 and 1762 recognised them as free. Newer bands under Boni fought on. In 1799 the colony passed under British protection.",
  "observations": [
   {
    "id": "suriname/obs/001",
@@ -37,12 +37,23 @@
    "value": 1000,
    "unit": "inhabitants",
    "scope": "whole colony, as reported to a London committee",
-   "note": "A round figure given in the minutes of a committee for foreign plantations; it does not say whether enslaved people are included.",
+   "note": "A round figure from the minutes of a committee for foreign plantations.",
    "source_ids": [
-    "csp1661"
+    "csp1661",
+    "arends"
    ],
    "verification": "read_in_source",
-   "evidence": "The King’s interest in Surinam extends to the Orinoco;*the whole tract of land is about 350 square leagues with 1,000 inhabitants"
+   "evidence": "The King’s interest in Surinam extends to the Orinoco;*the whole tract of land is about 350 square leagues with 1,000 inhabitants",
+   "more_evidence": [
+    {
+     "source_id": "csp1661",
+     "evidence": "About 4,000 inhabitants"
+    },
+    {
+     "source_id": "arends",
+     "evidence": "1661 2,000 1,000 Williamson 1923:163; Van der Meiden 1987:20"
+    }
+   ]
   },
   {
    "id": "suriname/obs/003",
@@ -196,6 +207,21 @@
    "evidence": "1720 13,604 933 Postma 1990: 185 head tax data 1725 14,327 947 Postma 1990: 185 head tax data 1730 18,190 1,085 Postma 1990: 185 head tax data"
   },
   {
+   "id": "suriname/obs/092",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1735,
+   "value": 22196,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "From the head-tax lists, which miss people.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1735 22,196 1,266 Postma 1990: 185 head tax data"
+  },
+  {
    "id": "suriname/obs/057",
    "metric": "population",
    "group": "african_enslaved",
@@ -264,7 +290,7 @@
    "high": 1750,
    "unit": "persons",
    "scope": "whole colony, Christians and Jews",
-   "note": "An estimate made in 1788 from old lists of families. The author rounds it to nearly 1,800.",
+   "note": "The author rounds it to nearly 1,800.",
    "derived": true,
    "formula": "300 to 350 families x 5 persons",
    "source_ids": [
@@ -297,13 +323,12 @@
    "value": 3356,
    "unit": "persons",
    "scope": "whole colony, garrison left out",
-   "note": "Of these, 1,311 were Jews. The writer was himself one of the leaders of the Jewish community.",
+   "note": "Of these, 1,311 were Jews. The leaders of the Portuguese Jewish community put the book together, as its title page says.",
    "source_ids": [
     "essai"
    ],
    "verification": "read_in_source",
-   "evidence": "de forte que dans la totalité de 3356 blancs dans la* Colonie, il s'y trouve le nom- bre de 1 311 Juifs, ce qui fait au de là du tien de la Population des Blancs en général",
-   "recalled_part": "That the authors were the regents of the Portuguese Jewish community, led by David Nassy, is general knowledge."
+   "evidence": "de forte que dans la totalité de 3356 blancs dans la* Colonie, il s'y trouve le nom- bre de 1 311 Juifs, ce qui fait au de là du tien de la Population des Blancs en général"
   },
   {
    "id": "suriname/obs/010",
@@ -376,7 +401,7 @@
    "value": 1888,
    "unit": "persons",
    "scope": "free people of colour, whole colony",
-   "note": "From a head-tax list. The list was called an underestimate at the time: it left out children under three and some free people of colour. Even so it supports the higher figure of 1791 rather than the 650 of 1788.",
+   "note": "The list was called an underestimate at the time. Even so it supports the higher figure of 1791 rather than the 650 of 1788.",
    "source_ids": [
     "branashute"
    ],
@@ -527,7 +552,7 @@
    "value": 400,
    "unit": "plantations",
    "scope": "whole colony",
-   "note": "115 of them belonged to Jewish planters.",
+   "note": "A little more than 400 in all, says Wolbers. 115 of them belonged to Jewish planters.",
    "source_ids": [
     "wolbers"
    ],
@@ -587,7 +612,7 @@
    "value": 500,
    "unit": "houses",
    "scope": "Paramaribo",
-   "note": "All of wood. Wolbers quotes a description from the time of the French attack.",
+   "note": "About 500, all of wood. Wolbers quotes a description from the time of the French attack.",
    "source_ids": [
     "wolbers"
    ],
@@ -1399,7 +1424,7 @@
    "value": 1217,
    "unit": "persons",
    "scope": "whole colony, whites on the head-tax list",
-   "note": "1,028 people over twelve and 189 children under twelve. Settlers paid no head tax for their first ten years, so newcomers are missing. Arends says it is unclear whether soldiers are included.",
+   "note": "1,028 people over twelve and 189 children under twelve. Arends says it is unclear whether soldiers are included.",
    "source_ids": [
     "arends"
    ],
@@ -1438,6 +1463,28 @@
    "verification": "read_in_source",
    "evidence": "1752 1.062 ca. 1.000 (2.062) ca. 720",
    "evidence_2": "Gedurende de achttiende eeuw was de meerderheid van de vrije stads- bewoners van Europese origine en vormden zwarten een minderheid"
+  },
+  {
+   "id": "suriname/obs/093",
+   "metric": "population",
+   "group": "total",
+   "year": 1663,
+   "value": 4000,
+   "unit": "inhabitants",
+   "scope": "whole colony, as a settler reported it",
+   "note": "“About 4,000 inhabitants”, in a letter that Renatus Enys sent to London after he landed in August 1663.",
+   "source_ids": [
+    "csp1661",
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "577. Renatus Enys to Sec. Sir Henry Bennet. After a prosperous voyage of nine weeks they arrived in safety, 27th August. [...] About 4,000 inhabitants. The country begins to be populous",
+   "more_evidence": [
+    {
+     "source_id": "arends",
+     "evidence": "This number is based on the fact that the total population for this year is given as ca 4,000, combined with Rens’ estimate of the number of slaves as 1,500-2,000."
+    }
+   ]
   }
  ],
  "economy": [
@@ -1455,7 +1502,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "Het hoofdbestaan der inwoners was de landbouw, en wel voornamelijk de suikercultuur; deze was langen tijd bijna de eenigste geweest; van de ruim 400 plantaadjes, in 1730 in cultuur, waren verre de meesten voor de suikercultuur ingerigt",
-   "recalled_part": "The labour and destination fields are general knowledge."
+   "recalled_part": "Who did the work and where the sugar went are told by Wolbers and Arends."
   },
   {
    "id": "suriname/eco/002",
@@ -1471,7 +1518,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "In 1724 werd de eerste koffij van Suriname te Amsterdam aangebragt. Vele suikerplantaadjes werden opgebroken om zich op het bouwen der koffij toe te leggen; mede liet men hiervoor nu de indigo-teelt varen",
-   "recalled_part": "By value coffee overtook sugar in the middle of the century."
+   "recalled_part": "In the second half of the century coffee overtook sugar as the chief product (Van Stipriaan)."
   },
   {
    "id": "suriname/eco/003",
@@ -1528,13 +1575,18 @@
    "rank": 6,
    "labour": "Enslaved mill and still-house workers",
    "destination": "North America",
-   "text": "American ships took molasses and brought food. Rum was drunk in the colony, because it could not compete with English rum abroad.",
+   "text": "American ships brought what the plantations needed and took molasses and rum, which sold poorly in Europe. About 1800, says Wolbers, no rum was sent out: it could not compete with English rum.",
    "source_ids": [
     "wolbers"
    ],
    "verification": "read_in_source",
    "evidence": "dus 6000 vaten melassie, waarvan een gedeelte in de Kolonie gebruikt en het verdere naar Amerika, niet naar Holland, werd verzonden. De van de suiker verkregen Rum werd niet uitgevoerd; in Holland verkoos men liever den Arak uit Java, en op vreemde markten kon men niet tegen de Engelschen concurreeren, zoodat de Rum tot binnenlandsch gebruik bleef beperkt",
-   "recalled_part": "The passage describes about 1800. That American ships brought provisions is general knowledge."
+   "more_evidence": [
+    {
+     "source_id": "wolbers",
+     "evidence": "Amerikaansche schepen toch bragten steeds die goederen aan, welke onontbeerlijk voor de plantaadjes waren; terwijl hunne retourvracht uit Melassie en Dram, beide in Europa niet zeer gewild, bestond"
+    }
+   ]
   },
   {
    "id": "suriname/eco/007",
@@ -1613,7 +1665,7 @@
    "id": "suriname/life/006",
    "aspect": "housing",
    "period": "c. 1750",
-   "text": "Town houses stood on stone footings, with hardwood frames, plank walls and roofs of wooden shingles. Windows had shutters or gauze instead of glass. Kitchens, stables and slave quarters opened on to a yard behind.",
+   "text": "Town houses stood on stone footings, with hardwood frames, plank walls and roofs of wooden shingles. Few windows had glass; most had shutters or frames of gauze or cloth. Kitchens, stables and slave quarters opened on to a yard.",
    "source_ids": [
     "wolbers"
    ],
@@ -2202,7 +2254,7 @@
    "to": 1774,
    "value": 471310,
    "unit": "hogsheads",
-   "text": "Total of 25 years. Fermin says the list covers Amsterdam only; Rotterdam took a good deal more.",
+   "text": "Total of 25 years, from Fermin’s list.",
    "source_ids": [
     "fermin"
    ],
@@ -2218,7 +2270,7 @@
    "to": 1774,
    "value": 227712935,
    "unit": "pounds (Dutch)",
-   "text": "Total of 25 years. Fermin says the list covers Amsterdam only; Rotterdam took a good deal more.",
+   "text": "Total of 25 years, from Fermin’s list.",
    "source_ids": [
     "fermin"
    ],
@@ -2234,7 +2286,7 @@
    "to": 1774,
    "value": 5262870,
    "unit": "pounds (Dutch)",
-   "text": "Total of 25 years. Fermin says the list covers Amsterdam only; Rotterdam took a good deal more.",
+   "text": "Total of 25 years, from Fermin’s list.",
    "source_ids": [
     "fermin"
    ],
@@ -2250,7 +2302,7 @@
    "to": 1774,
    "value": 1600650,
    "unit": "pounds (Dutch)",
-   "text": "Total of 25 years. Fermin says the list covers Amsterdam only; Rotterdam took a good deal more.",
+   "text": "Total of 25 years, from Fermin’s list.",
    "source_ids": [
     "fermin"
    ],
@@ -2291,21 +2343,36 @@
    ],
    "verification": "read_in_source",
    "evidence": "fe feroit accru , ii les cinq; cens foixante raille gallons de lirop , û les cent foixante-iix mille gallons de rum livrés à l'Amérique Septentrionale avoient pris la foute de TEurope",
-   "recalled_part": "The year is that of the crop figures just before this passage. The buyers were mostly New Englanders; that is general knowledge."
+   "recalled_part": "The year is that of the crop figures just before this passage."
   }
  ],
  "events": [
   {
    "id": "suriname/evt/001",
    "year": 1650,
-   "title": "Willoughby’s settlers arrive",
-   "text": "Lord Willoughby sent settlers from Barbados. He later came himself and spent, by his own account, nearly £20,000 on the colony.",
+   "title": "Settlers arrive from Barbados",
+   "text": "Royalist exiles in Barbados were planning a colony in Suriname in 1650 when Lord Willoughby arrived there and gave them a ship. He went himself two years later. By 1661 he had spent nearly £20,000 on the colony.",
    "source_ids": [
-    "csp1661"
+    "csp1661",
+    "harlow"
    ],
    "verification": "read_in_source",
    "evidence": "Lord Willoughby has expended at Surinam nearly twenty thousand pounds",
-   "recalled_part": "Sources date the settlement to 1650 or 1651."
+   "recalled_part": "Sources date the settlement to 1650 or 1651.",
+   "more_evidence": [
+    {
+     "source_id": "harlow",
+     "evidence": "the royalist exiles in Barbados determined to try their fortune in Raleigh’s famous country"
+    },
+    {
+     "source_id": "harlow",
+     "evidence": "furnished the settlers with a ship and commodities for trade with the natives"
+    },
+    {
+     "source_id": "csp1661",
+     "evidence": "Two years later, for the better settling of the colony, he went in person"
+    }
+   ]
   },
   {
    "id": "suriname/evt/002",
@@ -2321,7 +2388,7 @@
   {
    "id": "suriname/evt/003",
    "year": 1667,
-   "title": "The English retake it",
+   "title": "The English retake Suriname",
    "text": "An English fleet landed in October. In the fort were 225 men, of whom 54 were killed or wounded.",
    "source_ids": [
     "csp1661"
@@ -2333,7 +2400,7 @@
    "id": "suriname/evt/004",
    "year": 1675,
    "title": "English planters leave for Jamaica",
-   "text": "Royal commissioners took about 1,200 people, free and enslaved, to Jamaica. The Dutch refused to let ten Jewish families go with their 322 slaves.",
+   "text": "Three commissioners of the English Crown took 1,200 people, white and Black, to Jamaica. In 1677 the English ambassador complained that ten Jewish families and their slaves, 322 people, had been refused leave to go.",
    "source_ids": [
     "hart"
    ],
@@ -2356,7 +2423,7 @@
    "id": "suriname/evt/006",
    "year": 1712,
    "title": "The French ransom",
-   "text": "Jacques Cassard’s fleet seized the plantations and demanded f 747,350, about a third of all property. It was paid partly in sugar and 734 enslaved people.",
+   "text": "Jacques Cassard’s fleet seized the plantations and demanded 747,350 Suriname guilders, more than a third of all property. It was paid partly in sugar and 734 enslaved people.",
    "source_ids": [
     "wolbers"
    ],
@@ -2366,8 +2433,8 @@
   {
    "id": "suriname/evt/007",
    "year": 1724,
-   "title": "First coffee reaches Amsterdam",
-   "text": "A German silversmith named Hansbach was the first to raise coffee trees in the colony. The planter de Neale got seeds from him with drink and presents, and made the fortune.",
+   "title": "First Suriname coffee reaches Amsterdam",
+   "text": "A German silversmith named Hansbach had been the first to raise coffee trees in the colony. The planter de Neale got seeds from him with drink and presents, and made the fortune.",
    "source_ids": [
     "wolbers"
    ],
@@ -2422,31 +2489,55 @@
    "id": "suriname/evt/012",
    "year": 1773,
    "title": "Credit crash",
-   "text": "Protested bills flooded the court, and estates passed to lenders in Holland. The colony owed about 50 million guilders.",
+   "text": "In August 1773, 36 residents complained that seizures for debt grew daily. Protested bills had flooded the court, and estates passed to lenders in Holland. Wolbers puts the colony’s debt at 50 million guilders.",
    "source_ids": [
     "wolbers"
    ],
    "verification": "read_in_source",
    "evidence": "en hunne goederen gingen over in de handen der geldschieters, die er echter dadelijk aanzienlijk bij verloren",
-   "recalled_part": "The crash is usually tied to the Amsterdam panic of 1772-73."
+   "recalled_part": "The crash is usually tied to the Amsterdam panic of 1772-73.",
+   "more_evidence": [
+    {
+     "source_id": "wolbers",
+     "evidence": "36 ingezetenen onderteekend. Deze ingezetenen beklaagden zich daarin over »de dagelijks toenemende vervolgingen en executiën"
+    },
+    {
+     "source_id": "wolbers",
+     "evidence": "eene schuld van 50 millioen gulden aan Hollandsche kooplieden"
+    }
+   ]
   },
   {
    "id": "suriname/evt/013",
    "year": 1777,
    "title": "Fourgeoud’s troops go home",
-   "text": "Of nearly 1,200 soldiers sent from Holland, fewer than a hundred came back. The Maroons they had fought crossed the Marowijne into French territory.",
+   "text": "Of nearly 1,200 soldiers sent from Holland, wrote Stedman, one of them, fewer than a hundred came back. He sailed on 1 April 1777; the historian Wolbers has Fourgeoud leaving a year later. Many of the Maroons they had fought had crossed the Marowijne into French territory.",
    "source_ids": [
-    "sted2"
+    "sted2",
+    "wolbers"
    ],
    "verification": "read_in_source",
    "evidence": "out of the number of near twelve hundred able-bodied men, not one hundred returned to their friends and their country",
-   "recalled_part": "Stedman left in 1777. The Maroons’ retreat is on an earlier page."
+   "more_evidence": [
+    {
+     "source_id": "wolbers",
+     "evidence": "Bonni was intusschen met een groot gedeelte der zijnen (Baron was gesneuveld), [574] over de Marowyne getrokken."
+    },
+    {
+     "source_id": "wolbers",
+     "evidence": "den 1ste April 1778 verliet Fourgeoud met het overschot der troepen"
+    },
+    {
+     "source_id": "sted2",
+     "evidence": "weighed anchor on the morning of the ift of April, 1777"
+    }
+   ]
   },
   {
    "id": "suriname/evt/014",
    "year": 1799,
    "title": "British occupation",
-   "text": "The council surrendered to a British fleet on 16 August or soon after, and put the colony under British protection.",
+   "text": "A British fleet came in sight on 13 August and called on the colony to surrender on the 16th. The council of war agreed, and Suriname was put under British protection.",
    "source_ids": [
     "wolbers"
    ],

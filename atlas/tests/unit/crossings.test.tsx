@@ -2,9 +2,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { SLAVERY_ENDED } from '../../pipeline/compile.ts';
 import { loadAtlas } from '../../src/data/load.ts';
 import { CrossingsPanel } from '../../src/map/layers/CrossingsPanel.tsx';
-import { deathsInWords, inside, onward, partlyInside, peoplePerStroke } from '../../src/map/layers/crossings.ts';
+import { deathsInWords, inside, onward, partlyInside, peoplePerStroke, view } from '../../src/map/layers/crossings.ts';
 
 const folder = join(import.meta.dirname, '../../public/data');
 const data = await loadAtlas(async (address) => new Response(readFileSync(join(folder, address.replace('./data/', '')))));
@@ -278,5 +279,23 @@ describe('CrossingsPanel', () => {
         expect(text).not.toMatch(/NaN|null|undefined|Infinity|[a-z]_[a-z]|\b0 people|\b1 people|\bcargo|\bshipment/i);
       }
     }
+  });
+});
+
+describe('lines from Africa', () => {
+  const to = (year: number) => view(data, year).filter(({ leg }) => leg === 'ocean').map((mark) => mark.to);
+
+  it('bring nobody into slavery at a place after it was ended there in law', () => {
+    // The average for Saint-Domingue is of 1776 to 1800, and the Convention ended slavery in the French colonies on 4 February 1794.
+    expect(to(1793)).toEqual(expect.arrayContaining(['saint_domingue', 'guadeloupe', 'french_guiana', 'martinique']));
+    for (const year of [1794, 1797, 1800]) for (const id of ['saint_domingue', 'guadeloupe', 'french_guiana']) expect(to(year), `${id} ${year}`).not.toContain(id);
+    // Martinique was in British hands and never saw the decree applied.
+    expect(to(1797)).toContain('martinique');
+    expect([1801, 1802].map((year) => to(year).includes('guadeloupe'))).toEqual([false, true]);
+  });
+
+  it('name an event of our own records for each end of slavery', () => {
+    const years = new Map(data.events.map(({ id, year }) => [id, year]));
+    for (const { event, years: [from] } of Object.values(SLAVERY_ENDED)) expect(years.get(event), event).toBe(from);
   });
 });

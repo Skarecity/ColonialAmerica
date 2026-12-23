@@ -2766,19 +2766,21 @@
    "to_place": "england",
    "from": 1802,
    "to": 1802,
-   "value": 17961923,
+   "value": 16711591,
    "unit": "pounds in that year",
-   "text": "All destinations; most went to Britain.",
+   "text": "Coffee sent to Great Britain in 1802. All the coffee that left the island that year came to 17,961,923 lb.",
    "normalized": {
-    "value": 8147,
+    "value": 7580,
     "unit": "tonnes per year",
     "formula": "English pounds x 0.4536 kg"
    },
+   "derived": true,
+   "formula": "5,103,119 from the smaller ports + (12,799,595 - 65,921 - 41,381 - 1,083,821) from Kingston = 16,711,591",
    "source_ids": [
     "renny"
    ],
    "verification": "read_in_source",
-   "evidence": "648] 14,08 4 13,401,468 591| 7,793 17,961,923"
+   "evidence": "65,921 bags of coffee. ... 41,381 bags of coffee. ... 1,083,821 bags of coffee. ... 12,799,595 lbs. of coffee. From the Out-Ports. To Great. Britain ... 5,103,119 Ibs of coffee"
   },
   {
    "id": "flow_cacao_coffee_cotton_hides/flw/021",

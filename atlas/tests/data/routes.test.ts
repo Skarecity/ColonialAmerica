@@ -79,12 +79,14 @@ describe('goods', () => {
     for (const flow of rows.filter(({ id, overlap }) => !sorted.test(overlap) || id === 'leeward_islands/flw/009')) {
       const label = trade.view(data, flow.drawn[0]![0], flow.good).find((mark) => mark.item === flow.id)!.label.split(':')[0]!;
       for (const [words, passage] of Object.entries(said)) {
-        if (!label.replace('Smuggled ', '').toLowerCase().startsWith(`${words} from`.toLowerCase()) && !label.includes(`(${words})`)) continue;
+        // A line that ends at Puerto Rico itself names that one island as much as the words in brackets do.
+        const isIsland = words === 'Puerto Rico alone' && [flow.from, flow.to].includes('puerto_rico');
+        if (!isIsland && !label.replace('Smuggled ', '').toLowerCase().startsWith(`${words} from`.toLowerCase()) && !label.includes(`(${words})`)) continue;
         expect(passages.get(flow.id), flow.id).toMatch(passage);
         checked += 1;
       }
     }
-    expect(checked).toBe(12);
+    expect(checked).toBe(13);
   });
 
   it('no two lines are of one overlap group, and none already holds another', () => {

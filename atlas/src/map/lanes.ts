@@ -210,12 +210,11 @@ const PORT_OF: Record<string, string> = {
 const PORTS_OF_PAIR: Record<string, [from: string, to: string]> = {
   'danish_west_indies>puerto_rico_trinidad': ['christiansted', 'guayama'], // people who fled over the strait
   'puerto_rico_trinidad>st_croix': ['guayama', 'christiansted'],
-  'puerto_rico_trinidad>foreign_caribbean': ['ponce', 'foreign_caribbean'], // the southern towns' unlawful trade
+  'puerto_rico>foreign_caribbean': ['ponce', 'foreign_caribbean'], // the southern towns' unlawful trade
   'dutch_antilles>leeward_islands': ['oranjestad', 'basseterre'], // from St Eustatius to St Kitts
   'ceded_islands>central_america': ['baliceaux', 'roatan'], // the Garifuna, put ashore on Roatán
   'bermuda_bahamas>santo_domingo': ['long_island', 'puerto_plata'], // the Lucayans, taken from the Bahamas
   'bahamas>santo_domingo': ['long_island', 'puerto_plata'], // the same people: the map gives the Bahamas as their home
-  'leeward_islands>martinique_guadeloupe': ['basseterre', 'saint_pierre'], // people sent from St Kitts alone
   // The record names no port. This end only keeps the captives clear of the sugar lane, so that they can be counted.
   'jamaica>saint_domingue': ['kingston', 'port_au_prince'],
   'new_york>bermuda_bahamas': ['new_york_bay', 'abaco'], // loyalists bound for Abaco

@@ -155,12 +155,12 @@ export function view(data: AtlasData, year: number): Crossing[] {
   return [...ocean(data, year), ...onward(data, year)];
 }
 
-/** One mark for each destination where anyone was landed in the period that holds the year. */
+/** One mark for each destination where anyone was landed in the period that holds the year, except after slavery was ended there. */
 function ocean(data: AtlasData, year: number): Crossing[] {
   const period = periodAt(data, year);
   if (!period) return [];
   const { model, warn, source } = data.flows.crossings;
-  return period.destinations.filter((destination) => destination.landed > 0).map((destination) => {
+  return period.destinations.filter(({ landed, stopped }) => landed > 0 && !(stopped && holds(stopped, year))).map((destination) => {
     const { id, name, places, landed } = destination;
     const died = deadAt(period, destination);
     const perYear = landed / lengthOf(period.years);

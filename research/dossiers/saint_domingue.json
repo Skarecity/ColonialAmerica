@@ -1,7 +1,7 @@
 {
  "id": "saint_domingue",
  "id_counter": {
-  "obs": 76,
+  "obs": 78,
   "eco": 9,
   "life": 16,
   "rel": 28,
@@ -12,7 +12,7 @@
  },
  "name": "Saint-Domingue",
  "kind": "colony",
- "summary": "Saint-Domingue, the western third of Hispaniola, began as a haven for French hunters and sea raiders on land the Spanish had emptied. Within a century it was the richest plantation colony in the Americas, and among the deadliest. In 1789 about 40,000 whites and 28,000 free people of colour lived among some 452,000 enslaved people, two thirds of them born in Africa. Sugar filled the plains and coffee the mountains; nearly all of it was owed by law to France, while traders from North America and Jamaica brought food on the side, and sold captive people there. Deaths ran far ahead of births, so growth depended on ships: more than 770,000 Africans were landed alive. Free people of colour, some of them planters, were rich enough to demand equality and were humiliated by law for it. Maroons held the border mountains for generations. In August 1791 the enslaved of the North rose. They forced France to abolish slavery, outlasted British, Spanish and French armies, and in 1804 founded Haiti.",
+ "summary": "Saint-Domingue, the western third of Hispaniola, began as a haven for French hunters and sea raiders on land the Spanish had emptied. Within a century it was the richest plantation colony in the Americas, and among the deadliest. In 1789 about 40,000 whites and 28,000 free people of colour lived among some 452,000 enslaved people, two thirds of them born in Africa. Sugar filled the plains and coffee the mountains; nearly all of it was owed by law to France, while traders from North America and Jamaica brought food on the side, and sold captive people there. Deaths ran far ahead of births, so growth depended on ships: more than 770,000 Africans were landed alive. Free people of colour, some of them planters, were rich enough to demand equality and were humiliated by law for it. Maroons held the border mountains for generations. In August 1791 the enslaved of the North rose. French commissioners there declared slavery ended in 1793, and France abolished it in all its colonies in 1794. The freed people outlasted British, Spanish and French armies, and in 1804 founded Haiti.",
  "observations": [
   {
    "id": "saint_domingue/obs/001",
@@ -53,8 +53,8 @@
    "group": "mixed",
    "year": 1681,
    "unit": "persons",
-   "scope": "whole colony",
-   "note": "'Mulattoes' in the census; the word is the source's. Moreau found 480 for the same census, but his figure lumps in Native people held in the colony.",
+   "scope": "free people only, by Stoddard’s account",
+   "note": "\"Mulattoes\" in the census; the word is the source's.",
    "value": 210,
    "source_ids": [
     "stoddard"
@@ -103,7 +103,7 @@
    "year": 1701,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "Round figure from an official memoir, not a census.",
+   "note": "Round figure from an official memoir written in 1765, not a census.",
    "value": 20000,
    "source_ids": [
     "peytraud"
@@ -133,12 +133,13 @@
    "year": 1715,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "Whites. From a search digest of the publisher's excerpt of Popkin's book. The page was not opened, and the figure was not found in any open book we searched.",
+   "note": "White people.",
    "value": 6668,
    "source_ids": [
     "popkin"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "In 1687, there were just 4,411 whites and 3,358 enslaved blacks in Saint-Domingue; by 1715, the figures were 6,668 whites and 35,451 blacks, and in 1730 the enslaved population had risen to 79,545."
   },
   {
    "id": "saint_domingue/obs/009",
@@ -147,12 +148,13 @@
    "year": 1715,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "From a search digest of the publisher's excerpt of Popkin's book. The page was not opened, and the figure was not found in any open book we searched.",
+   "note": "Popkin prints only “blacks” for this year. He sets the number between two for enslaved people, of 1687 and 1730, so we read it as enslaved people.",
    "value": 35451,
    "source_ids": [
     "popkin"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "In 1687, there were just 4,411 whites and 3,358 enslaved blacks in Saint-Domingue; by 1715, the figures were 6,668 whites and 35,451 blacks, and in 1730 the enslaved population had risen to 79,545."
   },
   {
    "id": "saint_domingue/obs/010",
@@ -176,12 +178,13 @@
    "year": 1730,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "From a search digest of the publisher's excerpt of Popkin's book. The page was not opened, and the figure was not found in any open book we searched. Charlevoix's round 100,000 for 1726 does not fit it; see disputes.",
+   "note": "Charlevoix's round 100,000 for 1726 does not fit it; see disputes.",
    "value": 79545,
    "source_ids": [
     "popkin"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "In 1687, there were just 4,411 whites and 3,358 enslaved blacks in Saint-Domingue; by 1715, the figures were 6,668 whites and 35,451 blacks, and in 1730 the enslaved population had risen to 79,545."
   },
   {
    "id": "saint_domingue/obs/012",
@@ -190,7 +193,7 @@
    "year": 1754,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "From Beaumont's memoir of 1765, an official estimate. Higher than the 1763 census, so probably too high or the census too low.",
+   "note": "From Beaumont's memoir of 1765, an official estimate. Higher than the rolls of 1763, so either it is too high or the rolls are too low.",
    "value": 230000,
    "source_ids": [
     "peytraud"
@@ -393,7 +396,7 @@
    "year": 1788,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "Official returns, rounded by Stoddard, who warns they are too low because planters evaded the head tax. A different basis from Moreau's 1789 figures; do not join them in one line.",
+   "note": "Official return, rounded by Stoddard, who thinks the census far from accurate. He speaks of false returns, made to avoid the head tax, only for the enslaved. A different basis from Moreau's 1789 figures; do not join them in one line.",
    "value": 28000,
    "source_ids": [
     "stoddard"
@@ -408,7 +411,7 @@
    "year": 1788,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "Official returns, rounded by Stoddard, who warns they are too low because planters evaded the head tax. A different basis from Moreau's 1789 figures; do not join them in one line.",
+   "note": "Official return, rounded by Stoddard, who thinks the census far from accurate. He speaks of false returns, made to avoid the head tax, only for the enslaved. A different basis from Moreau's 1789 figures; do not join them in one line.",
    "value": 22000,
    "source_ids": [
     "stoddard"
@@ -423,13 +426,19 @@
    "year": 1788,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "Official returns, rounded by Stoddard, who warns they are too low because planters evaded the head tax. A different basis from Moreau's 1789 figures; do not join them in one line.",
+   "note": "Official returns, rounded by Stoddard, who warns they are too low because planters evaded the head tax. The intendant, Barbé-Marbois, put them at 400,000. A different basis from Moreau's 1789 figures; do not join them in one line.",
    "value": 405000,
    "source_ids": [
     "stoddard"
    ],
    "verification": "read_in_source",
-   "evidence": "slightly under 28,000 whites, 22,000 free colored, and some 405,000 slaves"
+   "evidence": "slightly under 28,000 whites, 22,000 free colored, and some 405,000 slaves",
+   "more_evidence": [
+    {
+     "source_id": "stoddard",
+     "evidence": "estimates the whites at 35,500, the free colored at 26,600, and the slaves at 400,000"
+    }
+   ]
   },
   {
    "id": "saint_domingue/obs/027",
@@ -1202,6 +1211,36 @@
    "verification": "read_in_source",
    "evidence": "en 1751 , 650 blancs, 360 affranchis & 9,932 efclaves",
    "evidence_2": "en 1730, 706 blancs, ^^^ affranchis & 7,646 efclaves"
+  },
+  {
+   "id": "saint_domingue/obs/077",
+   "metric": "population",
+   "group": "total",
+   "year": 1669,
+   "value": 1500,
+   "unit": "persons",
+   "scope": "men on Tortuga and the coast of Saint-Domingue",
+   "note": "\"More than 1,500\" men, up from about 400 four years earlier, in a memoir that Governor d'Ogeron had handed to the minister Colbert in Paris. Charlevoix prints it. The year is our reckoning: d'Ogeron became governor in 1665 and says that was four years ago.",
+   "source_ids": [
+    "charlevoix2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "environ 400. hommes, lorfque j’en fus fait Gouverneur 3 ® il y a quatre ans : il y en a préfentement plus de 1500."
+  },
+  {
+   "id": "saint_domingue/obs/078",
+   "metric": "population",
+   "group": "total",
+   "year": 1679,
+   "value": 7000,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "A round figure from a census, by Charlevoix, who tells it under 1680 as the count of the year before. At least 3,000 of the people could be relied on for raids. He gives 7,848 settlers two years later.",
+   "source_ids": [
+    "charlevoix2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Par le récenfement de l’année précédente il s’y étoittrouvé 7000. perfonnes,dont il y en avoit au moins 3000. fur lefquels on pouvoit compter"
   }
  ],
  "economy": [
@@ -1212,14 +1251,24 @@
    "to": 1690,
    "rank": 2,
    "labour": "Independent hunters (boucaniers) and their indentured servants",
-   "destination": "Passing French, Dutch and English ships",
-   "text": "Before there were plantations, Frenchmen without a royal title hunted the wild cattle left by Spanish settlement and sold the hides. Governor d'Ogeron's task from 1665 was to turn hunters and sea raiders into settlers.",
+   "destination": "Dutch traders, then French ships",
+   "text": "Before there were plantations, Frenchmen, most of them Normans, settled on the north coast, which the Spanish had almost abandoned, and hunted the wild cattle there. They smoked the beef, and Dutch traders took the hides in payment for goods. Governor d'Ogeron's task from 1665 was to turn hunters and sea raiders into settlers.",
    "source_ids": [
     "charlevoix2"
    ],
    "verification": "read_in_source",
    "evidence": "c’é- toit un des endroits de rifle, ou nos Boucaniers fe refu« gioient plus ordinairement alors , quand ils étoient pour- fuivis par la Cinquantaine",
-   "recalled_part": "General knowledge, not in the cited passage: the trade and its dates."
+   "recalled_part": "General knowledge, not in the cited passage: the dates, and the trade with French ships.",
+   "more_evidence": [
+    {
+     "source_id": "charlevoix2",
+     "evidence": "La plupart de ces nouveaux Colons étoient Normands"
+    },
+    {
+     "source_id": "charlevoix2",
+     "evidence": "& de recevoir en payement les Cuirs"
+    }
+   ]
   },
   {
    "id": "saint_domingue/eco/002",
@@ -1227,14 +1276,21 @@
    "from": 1660,
    "to": 1700,
    "rank": 1,
-   "labour": "French indentured servants (engagés), then enslaved Africans",
+   "labour": "Small settlers, French indentured servants (engagés) and a few enslaved people",
    "destination": "France",
-   "text": "The first cash crop, grown on small farms by white servants bound for a term. Moreau says that indigo and above all sugar replaced them with enslaved Africans.",
+   "text": "Small settlers grew it with their own hands, beside white servants bound for a term and a few enslaved people. Moreau says that indigo and above all sugar replaced the servants with enslaved Africans.",
    "source_ids": [
-    "moreau1"
+    "moreau1",
+    "stoddard"
    ],
    "verification": "read_in_source",
-   "evidence": "la culture de l'indigo & furtout celle de la canne à lucre , exigèrent impérieufement des individus plus capables"
+   "evidence": "la culture de l'indigo & furtout celle de la canne à lucre , exigèrent impérieufement des individus plus capables",
+   "more_evidence": [
+    {
+     "source_id": "stoddard",
+     "evidence": "These had been grown by many small proprietors of modest fortune, with the aid of white indentured servants and a few slaves"
+    }
+   ]
   },
   {
    "id": "saint_domingue/eco/003",
@@ -1259,12 +1315,19 @@
    "rank": 3,
    "labour": "Enslaved Africans",
    "destination": "France, and by smuggling to foreign colonies",
-   "text": "The bridge crop between tobacco and sugar: it needed less capital than a mill. The West alone still had 1,804 indigo works in 1789.",
+   "text": "Indigo came between tobacco and sugar. Governor Ducasse wrote about 1699 that one had to be rich to make sugar, and needed some capital even for indigo. The West alone still had 1,804 indigo works in 1789.",
    "source_ids": [
-    "moreau2"
+    "moreau2",
+    "charlevoix2"
    ],
    "verification": "read_in_source",
-   "evidence": "On compte dans la Partie de l'Oueft 3 14 fucreries , dont 180 ne font que du fuci-e brut; 1804 indigoteries ; 541 cotonneries ; 811 cafeteries"
+   "evidence": "On compte dans la Partie de l'Oueft 3 14 fucreries , dont 180 ne font que du fuci-e brut; 1804 indigoteries ; 541 cotonneries ; 811 cafeteries",
+   "more_evidence": [
+    {
+     "source_id": "charlevoix2",
+     "evidence": "riche , pour faire des Sucreries: il faut même avoir des 30 fonds, pour faire de l’Indigo"
+    }
+   ]
   },
   {
    "id": "saint_domingue/eco/005",
@@ -1330,13 +1393,12 @@
    "rank": 5,
    "labour": "Enslaved Africans in the mills",
    "destination": "British mainland colonies, later the United States",
-   "text": "France did not want molasses, which competed with its brandy. North American ships took it for flour, rice, butter, salt fish and boards.",
+   "text": "North American ships took syrup from Saint-Domingue in part payment for flour, rice, butter, salt fish and boards. Hilliard put these goods at four million livres a year, almost two million of it paid in syrup.",
    "source_ids": [
     "hilliard1"
    ],
    "verification": "read_in_source",
-   "evidence": "nous payons aux Colonies Anglaifes pour de la farine , du ris , du beurre , des viandes & poiifons falés , des planches & des ftrremens , quatre millions , dont près de deux millions en fyrop",
-   "recalled_part": "General knowledge, not in the cited passage: why France did not want molasses."
+   "evidence": "nous payons aux Colonies Anglaifes pour de la farine , du ris , du beurre , des viandes & poiifons falés , des planches & des ftrremens , quatre millions , dont près de deux millions en fyrop"
   },
   {
    "id": "saint_domingue/eco/009",
@@ -1345,7 +1407,7 @@
    "to": 1791,
    "labour": "n/a",
    "destination": "n/a",
-   "text": "A valuation of the colony for 1791 counts 455,000 enslaved people at 2,500 livres each: 1,137.5 million livres, about three quarters of a total of 1,487.8 million. Land, buildings and machinery made up the rest.",
+   "text": "A valuation of the colony's plantations for 1791 counts 455,000 enslaved people at 2,500 livres each: 1,137.5 million livres, about three quarters of a total of 1,487.8 million. Land, buildings and machinery made up the rest.",
    "source_ids": [
     "edwards1797"
    ],
@@ -1358,7 +1420,7 @@
    "id": "saint_domingue/life/001",
    "aspect": "work",
    "period": "c. 1789",
-   "text": "The working day was opened with the whip. Wimpffen, a traveller, woke to its cracking and saw men and women waiting along a wall for the signal to start.",
+   "text": "Wimpffen, a traveller, woke to the cracking of whips and saw men and women waiting along a wall for the signal to start work.",
    "source_ids": [
     "wimpffen"
    ],
@@ -1369,12 +1431,18 @@
    "id": "saint_domingue/life/002",
    "aspect": "work",
    "period": "1790s",
-   "text": "On a coffee estate the task was set by weight. Laborie, a planter writing for British readers, asks a hundred pounds of coffee cherries a day from each picker.",
+   "text": "Dried coffee was sorted by hand before it was sold. Laborie, a planter writing for British readers, asked a hundred pounds a day of each person at this work. House servants, young people who did not go to the field, pregnant women and nurses did it.",
    "source_ids": [
     "laborie"
    ],
    "verification": "read_in_source",
-   "evidence": "Each negroe is required to pick a handled pounds of coffec pcr day"
+   "evidence": "Each negroe is required to pick a handled pounds of coffec pcr day",
+   "more_evidence": [
+    {
+     "source_id": "laborie",
+     "evidence": "All this work of preparation is performed by the houfe fervants, the young people who do not go to the field, the women with child, or the nurfes"
+    }
+   ]
   },
   {
    "id": "saint_domingue/life/003",
@@ -1458,7 +1526,7 @@
    "id": "saint_domingue/life/010",
    "aspect": "religion",
    "period": "1780s",
-   "text": "Many Kongo people arrived already knowing Catholicism, which the Kingdom of Kongo had taken from the Portuguese long before.",
+   "text": "Many Kongo people, says Moreau, had some ideas of Catholicism, which had come to them from the Portuguese, mixed with Islam and other beliefs.",
    "source_ids": [
     "moreau1"
    ],
@@ -1491,7 +1559,7 @@
    "id": "saint_domingue/life/013",
    "aspect": "health",
    "period": "1770s",
-   "text": "Hilliard d’Auberteuil, a lawyer in the colony, reckoned in 1776 that deaths among enslaved people were almost twice births. He blames early overwork, worst for people sent straight from the ships to clear cold, foggy coffee mountains.",
+   "text": "Hilliard d’Auberteuil, a lawyer in the colony, reckoned in 1776 that deaths among enslaved people were almost twice births. He blames early overwork, worst for people sent straight from the ships to coffee mountains covered with fog, where the climate was against them and fit food was often lacking.",
    "source_ids": [
     "hilliard1"
    ],
@@ -1636,12 +1704,18 @@
    "from": 1702,
    "to": 1785,
    "nature": "resistance",
-   "text": "For more than 85 years a free community held the Bahoruco mountains on the Franco-Spanish border. They raided plantations, recruited from them and fought off repeated expeditions, using ditches set with pine stakes and hidden by vines.",
+   "text": "For more than 85 years a free community held the Bahoruco mountains on the Franco-Spanish border. They raided plantations and, says Moreau, carried people off and held some in slavery; others, who came to them freely, were let in after a test. Expeditions killed or captured many of them. In December 1761 their attackers fell into ditches set with pine stakes and hidden under vines.",
    "source_ids": [
     "moreau2"
    ],
    "verification": "read_in_source",
-   "evidence": "14 mulâtres, formant â-peu-près la moitié des attaquans ,- furent eftropiés"
+   "evidence": "14 mulâtres, formant â-peu-près la moitié des attaquans ,- furent eftropiés",
+   "more_evidence": [
+    {
+     "source_id": "moreau2",
+     "evidence": "ils enlevaient àuffi d'autres nègres dont ils faifaient de véritables efclaves"
+    }
+   ]
   },
   {
    "id": "saint_domingue/rel/006",
@@ -1719,7 +1793,7 @@
    "from": 1697,
    "to": 1795,
    "nature": "treaty",
-   "text": "The two colonies shared an island, a cattle trade and a border that runaways crossed. A series of agreements promised to return them, the last signed in February 1776, but Spanish officials and settlers often found it useful not to.",
+   "text": "The two colonies shared an island, a cattle trade and a border that runaways crossed. A series of agreements promised to return them; the last was signed in February 1776 and confirmed by both courts in June 1777. But Spanish officials and settlers often found it useful not to.",
    "source_ids": [
     "peytraud"
    ],
@@ -1752,13 +1826,13 @@
    "from": 1791,
    "to": 1793,
    "nature": "war",
-   "text": "The rising of August 1791 was the largest and most successful by enslaved people in the Americas. Within two months, Edwards reckoned, 100,000 were in arms, 180 sugar estates and about 900 coffee and other plantations were destroyed, 2,000 whites and over 10,000 insurgents were dead.",
+   "text": "In August 1791 the enslaved people of the northern plain rose. By the reckoning that Edwards repeats, within two months 100,000 were in arms, 180 sugar estates and about 900 coffee and other plantations had been destroyed, and more than 2,000 whites and more than 10,000 insurgents were dead.",
    "source_ids": [
     "edwards1797"
    ],
    "verification": "read_in_source",
    "evidence": "Of the infurgents, it was reckoned that upwards of ten thoufand had perifhed by the {word or by famine",
-   "recalled_part": "General knowledge, not in the cited passage: the comparison with other risings."
+   "recalled_part": "General knowledge, not in the cited passage: it became the largest and most successful rising of enslaved people in the Americas."
   },
   {
    "id": "saint_domingue/rel/013",
@@ -1806,13 +1880,24 @@
    "from": 1801,
    "to": 1802,
    "nature": "law",
-   "text": "Toussaint's constitution abolished slavery for ever and in the same document tied cultivators to the estates. He wanted export crops to pay for an army. Many freed people wanted land of their own, and some rose against him in 1801.",
+   "text": "Toussaint's constitution abolished slavery for ever and in the same document tied cultivators to the estates. He wanted export crops to pay for an army. The workers were deeply discontented. When people of the northern plain rose and killed several hundred white people, he put the rising down and had his nephew, General Moyse, shot.",
    "source_ids": [
     "const1801",
     "stoddard"
    ],
    "verification": "read_in_source",
-   "evidence": "14. La colonie, étant essentiel- lement agricole , ne peut souffrir la moindre interruption dans les tra- vaux de ses cultivateurs"
+   "evidence": "14. La colonie, étant essentiel- lement agricole , ne peut souffrir la moindre interruption dans les tra- vaux de ses cultivateurs",
+   "recalled_part": "It is generally said that many freed people wanted land of their own.",
+   "more_evidence": [
+    {
+     "source_id": "stoddard",
+     "evidence": "an insurrection of the Plain and the massacre of several hundred whites"
+    },
+    {
+     "source_id": "stoddard",
+     "evidence": "Moyse was summarily shot"
+    }
+   ]
   },
   {
    "id": "saint_domingue/rel/015",
@@ -1823,7 +1908,7 @@
    "from": 1666,
    "to": 1675,
    "nature": "forced_labour",
-   "text": "Men who paid a servant's fare from France, fifty-six livres, could sell him to one another for three years. An overseer with a stick worked them, sick or well, and some were beaten so badly that they never got up. Exquemelin was put up for sale himself on Tortuga. His buyer gave him half the food he needed. When he fell ill, an enslaved Black woman brought him an egg a day.",
+   "text": "Men who paid a servant's fare from France, fifty-six livres, could sell him to one another for three years. An overseer with a stick worked them, sick or well, and some were beaten so badly that they never got up. Exquemelin was put up for sale himself on Tortuga. His buyer gave him half of the food and clothing that he needed. When he fell ill, an enslaved Black woman brought him an egg a day.",
    "source_ids": [
     "gape_oexmelin"
    ],
@@ -1876,7 +1961,7 @@
    "from": 1679,
    "to": 1679,
    "nature": "resistance",
-   "text": "Padrejean killed his Spanish master, was given his freedom on Tortuga and cleared land near Port-de-Paix. In 1679 he persuaded some enslaved people nearby to kill the French of the district and then cross to the Spanish side. Charlevoix says they needed little persuading. Nearly all the Africans in the French colony had been taken from the Spaniards, and many wished to go back.",
+   "text": "Padrejean killed his Spanish master, was given his freedom on Tortuga and cleared land near Port-de-Paix. In 1679 he persuaded some enslaved people nearby to kill the French of the district and then cross to the Spanish side. Charlevoix says they needed little persuading. Nearly all the Africans in the French colony had been taken from the Spaniards, and several still had some wish to go back to their former masters.",
    "source_ids": [
     "charlevoix2"
    ],
@@ -2145,7 +2230,7 @@
    "id": "saint_domingue/moc/002",
    "from": 1722,
    "to": 1724,
-   "text": "When the Compagnie des Indes was given a monopoly on bringing captives, whites rebelled. Armed women of Le Cap attacked its agents in 1722 and its country house was burned. The settlers said they obeyed the king but would have no company.",
+   "text": "When the Compagnie des Indes was given a monopoly on bringing captives, whites rebelled. In 1722 armed women of Le Cap wrecked the house where its employees lived, and soon after its country house was burned. The settlers said they obeyed the king but would have no company.",
    "source_ids": [
     "charlevoix2"
    ],
@@ -2486,7 +2571,7 @@
    "to": 1776,
    "value": 2000000,
    "unit": "colonial livres a year, value (estimate)",
-   "text": "Nearly half of what the English colonies sold was paid for in syrup, much of it for distilling into rum.",
+   "text": "Nearly half of what the English colonies sold here was paid for in syrup.",
    "source_ids": [
     "hilliard1"
    ],
@@ -2555,34 +2640,47 @@
    "id": "saint_domingue/evt/003",
    "year": 1697,
    "title": "Peace of Ryswick",
-   "text": "The peace ended raids between the French and Spanish sides and left France in possession of the west.",
+   "text": "The peace ended the fighting between the French and Spanish sides of the island.",
    "source_ids": [
     "charlevoix2"
    ],
    "verification": "read_in_source",
-   "evidence": "La Paix de Rijwifi arrête toutes les hojlilités"
+   "evidence": "La Paix de Rijwifi arrête toutes les hojlilités",
+   "recalled_part": "It left France in possession of the west, though no article of the treaty says so."
   },
   {
    "id": "saint_domingue/evt/004",
    "year": 1722,
    "title": "Revolt against the company",
-   "text": "Women of Le Cap armed themselves and attacked the employees of the Compagnie des Indes. The unrest lasted into 1724.",
+   "text": "Armed women of Le Cap, led by the widow Sagona, marched on the house of the Compagnie des Indes to put its employees on a ship. They found nobody there, and wrecked the house. The unrest lasted into 1724.",
    "source_ids": [
     "charlevoix2"
    ],
    "verification": "read_in_source",
-   "evidence": "Des Femmes du Cap vont en armes infulter les Employés de la Compagnie"
+   "evidence": "Des Femmes du Cap vont en armes infulter les Employés de la Compagnie",
+   "more_evidence": [
+    {
+     "source_id": "charlevoix2",
+     "evidence": "Elles ne trouvèrent perfonne dans la Maifon de l’Afrique, St en ayant rompu les portes & les fenêtres"
+    }
+   ]
   },
   {
    "id": "saint_domingue/evt/005",
    "year": 1734,
    "title": "Polydor's band destroyed",
-   "text": "Settlers and an enslaved man, Laurent called Cézar, brought down the maroon leader Polydor in the Trou district. Laurent was freed for it.",
+   "text": "Settlers and an enslaved man, Laurent called Cézar, brought down the maroon leader Polydor in the Trou district. Laurent was freed for it on 28 June 1734; the fight itself has no date.",
    "source_ids": [
     "moreau1"
    ],
    "verification": "read_in_source",
-   "evidence": "le nègre Polydor à la tête d'une bande de nègres armés, qui fut enfin détruite par la réunion des habitans du lieu & des environs"
+   "evidence": "le nègre Polydor à la tête d'une bande de nègres armés, qui fut enfin détruite par la réunion des habitans du lieu & des environs",
+   "more_evidence": [
+    {
+     "source_id": "moreau1",
+     "evidence": "obtint des Adminiftrateurs le 28 Juin 1734 , la liberté"
+    }
+   ]
   },
   {
    "id": "saint_domingue/evt/006",
@@ -2654,7 +2752,7 @@
   {
    "id": "saint_domingue/evt/012",
    "year": 1794,
-   "title": "France ratifies abolition",
+   "title": "France abolishes slavery in its colonies",
    "text": "On 4 February 1794 the Convention rose as one, and its president proclaimed the abolition of slavery in the French colonies.",
    "recalled_part": "The fighting in Saint-Domingue had already brought freedom about.",
    "source_ids": [
@@ -2667,7 +2765,7 @@
    "id": "saint_domingue/evt/013",
    "year": 1801,
    "title": "Toussaint takes Santo Domingo",
-   "text": "The Spanish flag came down in the city on 27 January, and for a time one Black-led government ruled the whole island.",
+   "text": "The Spanish flag came down in the city of Santo Domingo on 27 January, and for a time one Black-led government ruled the whole island.",
    "source_ids": [
     "lacroix2"
    ],
@@ -2678,7 +2776,7 @@
    "id": "saint_domingue/evt/014",
    "year": 1801,
    "title": "Constitution of Toussaint Louverture",
-   "text": "It declared slavery abolished for ever, made Toussaint governor for life and kept the colony nominally French.",
+   "text": "It declared slavery abolished for ever and made Toussaint governor for life. The colony stayed part of the French empire, but under laws of its own.",
    "source_ids": [
     "const1801"
    ],
@@ -2689,7 +2787,7 @@
    "id": "saint_domingue/evt/015",
    "year": 1802,
    "title": "Leclerc's army and yellow fever",
-   "text": "Toussaint was seized and shipped to France in June. By the first week of that month 3,000 French soldiers were dead of fever. Black officers who had joined Leclerc went back into revolt in the autumn.",
+   "text": "Toussaint was seized and shipped to France in June. Before the first week of that month was out, 3,000 French soldiers were dead of fever. Black officers who had joined Leclerc went back into revolt in the autumn.",
    "source_ids": [
     "stoddard",
     "lacroix2"
@@ -2724,12 +2822,19 @@
    "id": "saint_domingue/evt/018",
    "year": 1804,
    "title": "Killing of the remaining whites",
-   "text": "Between January and April Dessalines ordered most of the remaining French men, women and children killed, town by town. He defended it publicly as just retribution.",
+   "text": "Between January and April Dessalines ordered most of the remaining French men, women and children killed, town by town. He defended it in public as just retribution, in a proclamation of 28 April 1804. Stoddard, who tells of the killings, misdates both to 1805.",
    "source_ids": [
-    "stoddard"
+    "stoddard",
+    "rainsford"
    ],
    "verification": "read_in_source",
-   "evidence": "began at Port-au-Prince in the first days of January, but on the 17th and 18th March they 350 FRENCH REVOLUTION IN SAN DOMINGO were finished off en masse"
+   "evidence": "began at Port-au-Prince in the first days of January, but on the 17th and 18th March they 350 FRENCH REVOLUTION IN SAN DOMINGO were finished off en masse",
+   "more_evidence": [
+    {
+     "source_id": "rainsford",
+     "evidence": "Head-Quarters at the Cape, 28th April, 1804, first year of independence. The Governor-General, (Signed) Dessalines."
+    }
+   ]
   },
   {
    "id": "saint_domingue/evt/019",
@@ -2757,7 +2862,7 @@
   {
    "id": "saint_domingue/evt/021",
    "year": 1691,
-   "title": "A plot punished at the Cap",
+   "title": "A plot punished in the plain of the Cap",
    "text": "On 11 November a war council had two enslaved men burned alive for treason. Louis Blaise, a white servant condemned with them, was shot, for want of an executioner, and his body thrown on the fire.",
    "source_ids": [
     "loix1"
@@ -2841,7 +2946,7 @@
    "author": "Hilliard d'Auberteuil",
    "work": "Considérations sur l'état présent de la colonie française de Saint-Domingue, vol. 1",
    "year": 1776,
-   "context": "A colonial lawyer calculating how many captives the colony had to buy.",
+   "context": "A lawyer in the colony, in a book printed in 1776, working out how much cultivation had really grown between 1763 and 1767.",
    "translation": "A third of the Blacks from Guinea usually die in the first three years after being transplanted, and the working life of one accustomed to the country cannot be put at more than fifteen years.",
    "source_ids": [
     "hilliard1"
@@ -3014,9 +3119,10 @@
   },
   {
    "id": "popkin",
-   "citation": "Jeremy D. Popkin, A Concise History of the Haitian Revolution (Wiley), publisher's excerpt, seen only through a search digest",
+   "citation": "Jeremy D. Popkin, A Concise History of the Haitian Revolution, second edition (Wiley), p. 14, in the publisher’s free excerpt, which leaves out his notes",
    "type": "secondary",
-   "url": "https://catalogimages.wiley.com/images/db/pdf/9781119746331.excerpt.pdf"
+   "url": "https://catalogimages.wiley.com/images/db/pdf/9781119746331.excerpt.pdf",
+   "ref": "local:popkin_2021_excerpt"
   },
   {
    "id": "dessalles2",
@@ -3125,17 +3231,17 @@
   }
  ],
  "disputes": [
-  "Enslaved population about 1789: 405,000 (official 1788 return, in Stoddard), 452,000 (Moreau), 455,000 (1791 valuation in Edwards), 480,000 (Edwards for 1790, including town servants), 500,000 declared and 700,000 claimed (Malenfant, a planter). Owners hid people to avoid the head tax. We use Moreau because his provincial figures add up.",
+  "Enslaved population about 1789: 405,000 (official 1788 return, in Stoddard), about 400,000 (the intendant Barbé-Marbois, in Stoddard), 452,000 (Moreau), 455,000 (1791 valuation in Edwards), 480,000 (Edwards for 1790, including town servants), 500,000 declared and 700,000 claimed (Malenfant, a planter). Owners hid people to avoid the head tax. For 1788 the map uses the official return. For 1789 it uses Moreau, whose provincial figures add up.",
   "Whites about 1789: 28,000 (official) to 40,000 (Moreau). Edwards counts 30,831 without soldiers and sailors. Free people of colour: 20,000 (the intendant Marbois for 1787, in Edwards), 26,600 (the same Marbois for 1789, in Stoddard), 24,000 (Edwards), 28,000 (Moreau), 36,000 (Malenfant).",
   "Free people of colour about 1780: 7,055 or 12,000. Necker, the French finance minister, prints a count of 1779 with 7,055 'coloured people'. Moreau says that more than 6,000 were counted in 1770 and double that ten years later. His figure is a round number, and Necker's may leave out people the officials missed. We could not see the returns behind either. Show 7,055 to 12,000 as a range.",
-  "1720s: Charlevoix gives 30,000 free people and 100,000 enslaved for 1726. A search summary of a history by Popkin, which we have not read, has 79,545 enslaved in 1730. We treat Charlevoix's as a rhetorical round number.",
+  "1720s: Charlevoix gives 30,000 free people and 100,000 enslaved for 1726. Jeremy Popkin's modern history has 79,545 enslaved in 1730. We treat Charlevoix's as a rhetorical round number.",
   "Mid-century: an official memoir gives 230,000 enslaved in 1754, yet the 1763 rolls list 206,539. War, famine and under-registration may each explain part of it.",
   "Free or mixed people in 1681: Stoddard reads 210 'mulattoes', Moreau 480 including Native people. Moreau adds that only whites were then free.",
   "Arrivals of captives: Edwards has 30,839 (1787) and 29,506 (1788); Peytraud has 31,171 and 30,097.",
   "Output under Toussaint: the accounts printed by Lacroix give 18.5 million of raw sugar and 43.4 million of coffee for 1801. Franklin gives 53.4 million lb of sugar and 34.4 million of coffee for an undated 'most productive year'. We use Lacroix, who prints departmental lines, though he says that nearly everything in the spending accounts of the same year was false.",
   "Value of trade: Lacroix gives exports of 461 million livres tournois for 1789, far above the 133.5 million livres tournois (200.3 million colonial livres) in the export table Edwards printed. The two do not measure the same thing and Lacroix's is not used.",
   "Date of the Maniel agreement: Stoddard says 1784; Moreau, who prints the steps, shows negotiation from 1783 and ratification on 12 June 1785.",
-  "End of the war: Stoddard dates Rochambeau's sailing to 10 November 1803, but other accounts put it at the end of the month. He dates the proclamation defending the killings to April 1805, while Rainsford, published in 1805, prints it as April 1804. We follow 1804.",
+  "End of the war: Stoddard dates Rochambeau's sailing to 10 November 1803, but other accounts put it at the end of the month. He puts the killing of the remaining French, and the proclamation defending it, in early 1805, while Rainsford, published in 1805, prints the proclamation with the date of 28 April 1804. We follow 1804.",
   "French losses in 1802-03: Stoddard's 50,000 soldiers sent, of whom only a few thousand returned, is one of several estimates and includes prisoners and deserters. It is not entered as an observation.",
   "Whether a ceremony at Bois Caïman preceded the August 1791 rising is argued among historians. It is left out of the events.",
   "Date of the great export table (70.2 million lb of white sugar, 93.2 million of raw, 68.2 million of coffee): Edwards prints it for 1791. Barbé-Marbois, who ran the colony's finances, printed the same totals for 1788 in accounts published in 1790. A table printed in 1790 cannot be for 1791, so we date it to 1788.",
@@ -3144,7 +3250,7 @@
   "Sugar in 1767. Hilliard d’Auberteuil has 56.1 million pounds of white and 80.7 million of raw sugar made. Raynal has 51.6 million and 72.7 million shipped through customs. Both can be right: the difference, about a tenth, is sugar used at home or smuggled."
  ],
  "gaps": [
-  "No full run of colony censuses from 1700 to 1789 was opened. The number of enslaved people for 1730 rests on a search result for Popkin's book, which we have not read. James Pritchard's In Search of Empire (2004) has a table of the colony's population from 1681 to 1730 and would settle it, but it can only be borrowed. For the years between 1739 and 1763 we found no colony total at all. Moreau de Saint-Méry prints parish figures (1739, 1751, 1752, 1753) and one for the South province (1751), but not every parish for the same year, so they cannot be added up. The originals are in the French overseas archives (Archives nationales d'outre-mer, series G1).",
+  "No full run of colony censuses from 1700 to 1789 was opened. The numbers for 1715 and 1730 rest on Popkin's modern history, and the pages that we could read do not name his source. James Pritchard's In Search of Empire (2004) has a table of the colony's population from 1681 to 1730 and would settle it, but it can only be borrowed. For the years between 1739 and 1763 the only colony total that we found is a memoir's round 230,000 enslaved people for 1754. Moreau de Saint-Méry prints parish figures (1739, 1751, 1752, 1753) and one for the South province (1751), but not every parish for the same year, so they cannot be added up. The originals are in the French overseas archives (Archives nationales d'outre-mer, series G1).",
   "No testimony by a person while enslaved in the colony was found. Everything on daily life comes from planters, officials, travellers and, later, Vastey. Runaway advertisements in the Affiches américaines and court interrogations would come closest.",
   "Death, birth and sickness rates rest on contemporaries' estimates. Plantation accounts studied by Gabriel Debien and David Geggus would give measured rates.",
   "The African origins of people landed here are not quantified. The saved SlaveVoyages table gives regions only for the French Caribbean as a whole.",

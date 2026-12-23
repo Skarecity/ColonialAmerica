@@ -97,6 +97,24 @@ export interface Overlap {
   why: string;
 }
 
+/**
+ * One row of curation/breaks.json: a year in which what a figure told of a place stopped being true, so that none is carried across it.
+ * curation/RULES.md, "The years in which a figure is drawn", says how to add one.
+ */
+export interface Break {
+  places: string[];
+  /** The first year of the new state. */
+  year: number;
+  /** Only figures for these groups, such as `african_enslaved` at the end of slavery. Left out: everybody, and goods too. */
+  groups?: string[];
+  /** Only these figures or flows, by id. Left out: all. */
+  items?: string[];
+  /** What happened, in one plain sentence. */
+  what: string;
+  /** The event, transfer, figure or other item that says so, by id. */
+  source: string;
+}
+
 /** A dossier with the file that sorts it. */
 export interface Sorted {
   dossier: Dossier;
@@ -573,6 +591,18 @@ const meet = (a: Item, b: Item): boolean => span(a)[0] <= span(b)[1] && span(b)[
 /** The same, but a count may be of the year before or after: Havana was counted in 1791 for the census of 1792. */
 const near = (a: Item, b: Item): boolean => meet(a, b) || (oneYear(a) && oneYear(b) && Math.abs(years(a)[0] - years(b)[0]) === 1);
 
+/** The map carries a count of people up to twelve years to each side (curation/RULES.md, "The years in which a figure is drawn"). */
+const CARRIED = 12;
+/** The counts of people who lived in a place. People shipped or sold in one year are never carried to another. */
+const LIVED_THERE = ['population', 'fighting_men', 'tributaries', 'households'];
+
+/** True when two counts of people may be carried into one year, so that a link between them keeps the same people from being drawn twice. */
+const meetCarried = (a: { item: Item; j: object }, b: { item: Item; j: object }): boolean => {
+  const isCarried = ({ j }: { j: object }): boolean => 'series' in j && LIVED_THERE.includes(j.series as string);
+  const [[from, to], [first, last]] = [span(a.item), span(b.item)];
+  return isCarried(a) && isCarried(b) && first - to <= 2 * CARRIED && from - last <= 2 * CARRIED;
+};
+
 /**
  * Faults that show only when files are read together. `within` hides a part where its whole is drawn, so every whole must
  * exist and cover some of the same years; and a part of a trade must not be drawn beside the whole of it.
@@ -666,9 +696,10 @@ export function countFaults(sorted: Sorted[], waiting: Dossier[], rules: Rules):
   for (const { item, j } of facts) {
     const above = listOf(j.within);
     for (const name of above) {
-      const wholes = [...[...facts, ...flows].filter((other) => means(name, other.j.overlap)).map((other) => other.item), ...onRoute(name, waiting)];
+      const named = [...facts, ...flows].filter((other) => means(name, other.j.overlap));
+      const wholes = [...named.map((other) => other.item), ...onRoute(name, waiting)];
       if (wholes.length === 0) faults.push(`${item.id}: there is no figure or flow named "${name}" for it to be within`);
-      else if (!wholes.some((whole) => near(whole, item))) faults.push(`${item.id}: nothing named "${name}" is of the same years`);
+      else if (!wholes.some((whole) => near(whole, item)) && !named.some((whole) => meetCarried(whole, { item, j }))) faults.push(`${item.id}: nothing named "${name}" is of the same years`);
     }
     const carried = flows.find(({ item: flow, j: judged }) => isAbout(j, judged.good) && amount(flow) === amount(item) && meet(flow, item)
       && [flow.from_place, flow.to_place, ...judged.overlap.split('-').slice(1, 3)].includes(j.place));
@@ -697,6 +728,16 @@ interface Count {
 
 /** Goods sent out were made before, and brought in after. No other steps hold the same goods. */
 const NEXT: Record<string, string> = { made: 'sent', sent: 'brought' };
+
+/** The one place that an `only to …`, `only from …` or `only the port of …` names as the other end of a trade. */
+export function endOf(scope: string, { double_counts: { ends } }: Rules): { way: 'to' | 'from'; place: string } | undefined {
+  if (!scope.startsWith('only ')) return undefined;
+  for (const [words, place] of Object.entries(ends).sort(([a], [b]) => b.length - a.length)) {
+    const [, way] = new RegExp(`\\b(to|from|the port of) ${words}(?!\\p{L})`, 'u').exec(scope) ?? [];
+    if (way !== undefined) return { way: way === 'from' ? 'from' : 'to', place };
+  }
+  return undefined;
+}
 
 function countOfFlow(item: Item, j: JudgedFlow, rules: Rules): Count {
   const [, from = null, to = null, kind = ''] = j.overlap.split('-');
@@ -814,12 +855,48 @@ export function overlapFaults(rows: Overlap[], sorted: Sorted[], waiting: Dossie
     if (a.j.within !== undefined && !rows.some((row) => row.others.includes(a.item.id))) faults.push(`${a.item.id} is within "${listOf(a.j.within).join('" and "')}", but no row leaves it out`);
     both.forEach((b, i) => {
       const copies = i > at && a.j.overlap !== undefined && a.j.overlap === b.j.overlap && (a.count || meet(a.item, b.item));
-      const part = isWithin(a.j, b.j) && near(a.item, b.item);
+      const part = isWithin(a.j, b.j) && (near(a.item, b.item) || meetCarried(a, b));
       const missing = (copies && !listed(b.j.overlap, a.item.id, b.item.id) && !listed(b.j.overlap, b.item.id, a.item.id)) || (part && !listed(b.j.overlap, b.item.id, a.item.id));
       if (missing) faults.push(`${a.item.id} and ${b.item.id} count the same, but no row holds both`);
     });
   });
   return faults;
+}
+
+const BREAK_FIELDS = { needed: ['places', 'year', 'what', 'source'], may: ['groups', 'items'] };
+
+/** What a row of breaks.json may point at: every figure and flow, the groups they count, the places, and every id that can be a source. */
+export interface BreakKeys {
+  items: Set<string>;
+  groups: Set<string>;
+  places: Set<string>;
+  sources: Set<string>;
+}
+
+/** Faults in curation/breaks.json. Whether a row changes the map is for a test to say, because only the compiler knows. */
+export function breakFaults(rows: Break[], known: BreakKeys): string[] {
+  const seen = new Set<string>();
+  return rows.flatMap((row) => {
+    const shape = fieldFaults(row, BREAK_FIELDS);
+    const name = `break of ${String(row.year)} in ${String(row.places)}`;
+    if (shape.length > 0) return shape.map((fault) => `${name}: ${fault}`);
+    const { places, year, groups, items, what, source } = row;
+    const key = JSON.stringify([places, year, groups, items]);
+    const found = [
+      ...(places.length === 0 ? ['it names no place'] : []),
+      ...places.filter((place) => !known.places.has(place)).map((place) => `"${place}" is no place in places.json`),
+      ...(Number.isInteger(year) && year > 1492 && year <= 1804 ? [] : ['the year must be from 1493 to 1804']),
+      ...(groups?.length === 0 || items?.length === 0 ? ['an empty list: leave the field out'] : []),
+      ...(groups && items ? ['give groups or items, not both'] : []),
+      ...(groups ?? []).filter((group) => !known.groups.has(group)).map((group) => `no figure counts the group "${group}"`),
+      ...(items ?? []).filter((id) => !known.items.has(id)).map((id) => `"${id}" is no observation or flow`),
+      ...(known.sources.has(source) ? [] : [`its source "${source}" does not exist`]),
+      ...(seen.has(key) ? ['the same break stands twice'] : []),
+      ...sentenceFaults('what', what),
+    ];
+    seen.add(key);
+    return found.map((fault) => `${name}: ${fault}`);
+  });
 }
 
 function fieldFaults(judged: object, fields: { needed: string[]; may: string[] }): string[] {
@@ -854,10 +931,10 @@ function whyFaults(item: Item, j: { rule: Rule; why: string; text?: string }, ru
 }
 
 /** A `why` is one plain sentence and a `text` may be several. Neither sends a reader to an item id. */
-function sentenceFaults(name: 'why' | 'text', words: string): string[] {
+function sentenceFaults(name: 'why' | 'text' | 'what', words: string): string[] {
   const faults: string[] = [];
   if (!SENTENCE.test(words) || words.length > 240) faults.push(`${name} "${words}" must be plain sentences, up to 240 characters`);
-  else if (name === 'why' && NEXT_SENTENCE.test(words)) faults.push(`why "${words}" must be one sentence`);
+  else if (name !== 'text' && NEXT_SENTENCE.test(words)) faults.push(`${name} "${words}" must be one sentence`);
   if (ITEM_ID.test(words)) faults.push(`"${words}" names an item id, which means nothing to a reader`);
   return faults;
 }

@@ -1,7 +1,7 @@
 {
  "id": "santo_domingo",
  "id_counter": {
-  "obs": 59,
+  "obs": 60,
   "eco": 10,
   "life": 16,
   "rel": 21,
@@ -241,13 +241,13 @@
   {
    "id": "santo_domingo/obs/015",
    "metric": "population",
-   "group": "african_enslaved",
+   "group": "african_all",
    "year": 1574,
    "low": 12000,
    "high": 13000,
    "unit": "persons",
    "scope": "whole island",
-   "note": "López de Velasco, the royal cosmographer, from reports sent to Spain. The source writes the number in words.",
+   "note": "López de Velasco, the royal cosmographer, from reports sent to Spain: \"more than twelve or thirteen thousand\" Black people on the island. He does not say how many were enslaved. The source writes the number in words.",
    "source_ids": [
     "velasco"
    ],
@@ -271,17 +271,18 @@
   },
   {
    "id": "santo_domingo/obs/017",
-   "metric": "population old enough for confession",
+   "metric": "population",
    "group": "african_enslaved",
    "year": 1681,
    "value": 2195,
    "unit": "persons",
    "scope": "whole Spanish colony",
-   "note": "Archbishop Fernández de Navarrete's count, as quoted in a newspaper essay. Another search result says it listed only people old enough to confess, so young children are missing. Do not read it as a fall from the 9,648 of 1606 without that warning.",
+   "note": "From the register of Archbishop Fernández de Navarrete, as a newspaper essay quotes it. A web page that we have seen only as a search result says that the register lists only people old enough to confess. If so, young children are missing.",
    "source_ids": [
     "acento2"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Para 1681, según el padrón del arzobispo Navarrete, solo quedaban 2,195 esclavos en toda la colonia, una cifra irrisoria comparada con los 10,959 que había a principios de siglo."
   },
   {
    "id": "santo_domingo/obs/018",
@@ -931,6 +932,21 @@
    ],
    "verification": "read_in_source",
    "evidence": "Outre cela à 7. lieuës de la Capitale , il y avoit environ 1 200. Negres fugitifs , qui s’étoient cantonnés & retranchés fur une Montagne"
+  },
+  {
+   "id": "santo_domingo/obs/060",
+   "metric": "population",
+   "group": "total",
+   "year": 1782,
+   "value": 12024,
+   "unit": "persons",
+   "scope": "Santiago",
+   "note": "From the census of 1782-83. Sevilla Soler does not say whether the country round the town is counted. For the capital’s 14,059, in the same sentence, she says that it is the whole district.",
+   "source_ids": [
+    "sevilla"
+   ],
+   "verification": "read_in_source",
+   "evidence": "siendo las ciudades más pobladas la capital, con 14.059 en toda su jurisdicción, Santiago de los Caballeros con 12.024, y Con- cepción de la Vega con 11.839"
   }
  ],
  "economy": [
@@ -956,7 +972,7 @@
    "rank": 1,
    "labour": "Enslaved Africans; Spanish overseers and a few sugar masters",
    "destination": "Spain (Seville and Cádiz)",
-   "text": "The first lasting sugar industry in the Americas. Before sugar, says Oviedo, ships went home to Spain empty; now they left loaded, at better freight rates than on the way out.",
+   "text": "Before sugar, says Oviedo, ships went home to Spain empty; now they left loaded, at better freight rates than on the way out.",
    "from": 1516,
    "to": 1600,
    "source_ids": [
@@ -964,7 +980,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "hasta que ovo acúcares en ella, las naos 419 tornaban vacias á España, é agora yan cargadas della é con mayores fletes de los que para acá traen, é con mas ganancia",
-   "recalled_part": "\"First in the Americas\", the dates, and Seville and Cádiz as the ports are general knowledge. Oviedo says only Spain."
+   "recalled_part": "The dates, and Seville and Cádiz as the ports, are general knowledge. Oviedo says only Spain."
   },
   {
    "id": "santo_domingo/eco/003",
@@ -1068,7 +1084,7 @@
    "rank": 3,
    "labour": "Island crews, thought the bravest and most skilled at this work",
    "destination": "Sold in Santo Domingo",
-   "text": "Licensed raiders seized smugglers' boats and, in wartime, British ships. Some prizes carried enslaved Africans, who were taken with the cargo. In the war that began in 1761 one captain, Lorenzo Daniel, took more than sixty British vessels.",
+   "text": "Licensed raiders seized smugglers' boats and, in wartime, British ships. On some prizes they found a considerable number of Black men and women. In the war that began in 1761 one captain, Lorenzo Daniel, took more than sixty British vessels.",
    "from": 1720,
    "to": 1783,
    "source_ids": [
@@ -1177,7 +1193,7 @@
    "id": "santo_domingo/life/008",
    "aspect": "work",
    "period": "c. 1568",
-   "text": "Enslaved Africans did nearly all the work of the sugar mills, skilled and unskilled, including smithing and carpentry. Only the steward, the overseer and some sugar masters were Spanish.",
+   "text": "Judge Echagoian, writing of Santo Domingo about 1568, says that enslaved Africans did nearly all the work of the sugar mills, skilled and unskilled, including smithing and carpentry. Only the steward, the overseer and some sugar masters were Spanish.",
    "source_ids": [
     "cdi1"
    ],
@@ -1283,7 +1299,7 @@
     "Spain"
    ],
    "nature": "tribute",
-   "text": "Columbus ordered every person over fourteen near the gold fields to fill a hawk's bell with gold every three months; others owed an arroba of cotton. The chief Guarionex offered to plant a vast cassava field instead, since his people did not know how to mine. Columbus refused, then halved the amount. Many fled to the hills.",
+   "text": "Columbus ordered every person of fourteen and over near the gold fields to fill a hawk's bell with gold every three months; others owed an arroba of cotton. The chief Guarionex offered to plant a vast cassava field instead, since his people did not know how to mine. Columbus refused, then halved the amount. Many fled to the hills.",
    "recalled_part": "The start date of 1495 is general knowledge.",
    "from": 1495,
    "to": 1500,
@@ -1334,7 +1350,7 @@
     "Spanish slavers"
    ],
    "nature": "enslavement",
-   "text": "As the Taíno died, ships took people from islands officially called \"useless\". Zuazo says 15,000 were brought and more than 13,000 of them died. Free in law, the survivors were branded on the face and sold.",
+   "text": "As the Taíno died, ships took people from islands officially called \"useless\". Zuazo says up to 15,000 were brought and more than 13,000 of them died. Free in law, the survivors were branded on the face and sold.",
    "recalled_part": "That most came from the Bahamas (the Lucayan people), and the dates, are general knowledge.",
    "from": 1509,
    "to": 1518,
@@ -1419,7 +1435,7 @@
     "Governor Diego Colón and planters"
    ],
    "nature": "resistance",
-   "text": "The rising began on the governor's own sugar estate the day after Christmas 1521. About twenty men, most of them Wolof speakers, joined as many others and marched toward Azua, killing nine Spaniards. They meant to attack the next mill, where more than 120 Africans worked, and then take the town. They were defeated, and captives were hanged along the road.",
+   "text": "The rising began on the governor's own sugar estate the day after Christmas 1521 (1522 in Oviedo, whose year began at Christmas). About twenty men, most of them Wolof speakers, joined as many others and marched toward Azua, killing nine Spaniards. They meant to attack the next mill, where more than 120 Africans worked, and then take the town. They were defeated, and captives were hanged along the road.",
    "recalled_part": "It is the first large recorded rising of enslaved Africans in the Americas.",
    "from": 1521,
    "to": 1522,
@@ -1461,7 +1477,7 @@
     "France"
    ],
    "nature": "flight",
-   "text": "Officials gathered refugees from French slavery to send them back, and Spanish colonists stopped it by force. The refugees founded the free Black town of San Lorenzo de los Mina, near the capital. Some townspeople descended from people carried off in the raids of 1691 and 1695.",
+   "text": "Officials gathered refugees from French slavery to send them back, and Spanish colonists stopped it by force. These refugees, and people whom the Spanish had carried off in the raids of 1691 and 1695, settled in the free Black town of San Lorenzo de los Mina, near the capital. Moreau dates this to 1719 in one volume and 1723 in the other; royal letters show such a village by March 1679.",
    "note": "Moreau dates the clash to 1719 in one volume and 1723 in the other. Royal letters show that people who had fled the French already had a village by March 1679; see the disputes.",
    "from": 1719,
    "to": 1801,
@@ -1602,7 +1618,7 @@
    "from": 1677,
    "to": 1679,
    "nature": "flight",
-   "text": "Most of the people who had escaped from the French were declared free by the courts of Santo Domingo. Judge Juan de Padilla, acting governor from July 1677, gave them a village and set them to work on the city wall. There were sixteen at first and more than sixty by March 1679, as news of freedom drew others.",
+   "text": "Most of the people who had escaped from the French were declared free by the courts of Santo Domingo. Judge Juan de Padilla, acting governor from July 1677, gave them a village and set them to work on the city wall. The letter that says so gives no year for the village. There were sixteen at first and more than sixty by March 1679, as news of freedom drew others.",
    "note": "The royal letter gives no year for the village; it says only that Padilla was acting governor. García dates that post from 15 July 1677 and says he held it for more than a year. The year 1677 is therefore the earliest possible, not a recorded date.",
    "source_ids": [
     "gape_konetzke2",
@@ -1659,7 +1675,7 @@
   },
   {
    "id": "santo_domingo/moc/002",
-   "text": "Santo Domingo was the first seat of Spanish rule in the Americas. Its high court, the Audiencia, once covered Yucatán and part of the mainland; by the 1570s it still oversaw Cuba, Jamaica, Puerto Rico and Venezuela.",
+   "text": "Santo Domingo had the first and oldest high court, or Audiencia, of Spanish America. It once covered Yucatán and part of the mainland; by the 1570s it still oversaw Cuba, Jamaica, Puerto Rico and Venezuela.",
    "from": 1511,
    "to": 1795,
    "source_ids": [
@@ -1692,15 +1708,15 @@
   },
   {
    "id": "santo_domingo/moc/005",
-   "text": "War opened a gap in the trade laws. Monte Cristi and Puerto Plata were allowed free commerce for ten years, and Sánchez Valverde says it saved both towns and made them rich.",
-   "recalled_part": "This was about 1755-1765, mainly trade with British North America.",
+   "text": "During the last war but one between France and Britain, Monte Cristi and Puerto Plata were allowed free commerce for ten years. Sánchez Valverde says that the war and this freedom saved both towns and made them rich.",
+   "recalled_part": "The dates, about 1755 to 1765, are ours: he names the Seven Years’ War only as the last war but one. That the trade was mainly with British North America is general knowledge.",
    "from": 1755,
    "to": 1765,
    "source_ids": [
     "valverde"
    ],
    "verification": "read_in_source",
-   "evidence": "haberse concedido á aque- llos Puertos, y Poblaciones el Comercio libre por diez años, ó se hubieran enteramente acabado, ó es^ tubieran cómo Sabana^ Sabana de la Mar^ y Sama\" ná. Con aquella franqueza no solo se mantubieron ,se ,. enriquecieron , y crecieron sus Pobladores"
+   "evidence": "á no ^aber sobrevenido / cÁ última guerra anterior á ésta , entre la Fran^ {T cia , y la Inglaterra , y haberse concedido á aque- llos Puertos, y Poblaciones el Comercio libre por diez años, ó se hubieran enteramente acabado, ó es^ tubieran cómo Sabana^ Sabana de la Mar^ y Sama\" ná. Con aquella franqueza no solo se mantubieron ,se ,. enriquecieron , y crecieron sus Pobladores"
   },
   {
    "id": "santo_domingo/moc/006",
@@ -1873,7 +1889,7 @@
    "id": "santo_domingo/evt/001",
    "year": 1495,
    "title": "The gold tribute",
-   "text": "Columbus imposes a tribute in gold on the Taíno: a hawk's bell full from each person over fourteen every three months.",
+   "text": "Columbus imposes a tribute on the Taíno. In Cibao, the Vega Real and near the mines, each person of fourteen and over owes a hawk's bell full of gold every three months; everyone else, an arroba of cotton.",
    "source_ids": [
     "lascasas2"
    ],
@@ -1909,24 +1925,36 @@
    "id": "santo_domingo/evt/003",
    "year": 1511,
    "title": "Montesinos's sermon",
-   "text": "A Dominican friar asks the settlers by what right they hold the Indians in such cruel servitude. They walk out angry.",
+   "text": "A Dominican friar asks the settlers by what right they hold the Indians in such cruel servitude. He leaves the church full of murmuring, and after dinner the settlers go to rebuke him.",
    "recalled_part": "The year is general knowledge.",
    "source_ids": [
     "lascasas3"
    ],
    "verification": "read_in_source",
-   "evidence": "con qué derecho y con qué justicia teneis en tan cruel y horrible servidumbre aquestos indios"
+   "evidence": "con qué derecho y con qué justicia teneis en tan cruel y horrible servidumbre aquestos indios",
+   "more_evidence": [
+    {
+     "source_id": "lascasas3",
+     "evidence": "queda la iglesia llena de murmuro"
+    }
+   ]
   },
   {
    "id": "santo_domingo/evt/004",
    "year": 1516,
-   "title": "Sugar begins",
-   "text": "The surgeon Velosa makes the first good sugar in Santo Domingo with a horse mill. The governing friars then lend 500 gold pesos to anyone who will build a mill.",
+   "title": "A horse mill for sugar",
+   "text": "Sugar was first made on the island at La Vega, about 1505 or 1506. About 1516 the surgeon Velosa makes better sugar in the city of Santo Domingo, with a horse mill. The friars who govern and the royal officials then lend 500 gold pesos of the king's to settlers who will build a mill.",
    "source_ids": [
     "lascasas5"
    ],
    "verification": "read_in_source",
-   "evidence": "llamado el bachiller Vellosa, porque era cirujano, na— tural de la villa de Berlanga, cerca del año de 516, el cual hizo el primero en aquella ciudad azúcar, hechos algunos ins- trumentos más convenientes, y asi mejor y más blanca que la primera de la Vega, y el primero fué que della hizo alfeñique y yo lo vi; éste dióse muy de propósito á esta granjeria y al— canzó a hacer uno que llaman trapiche que es molino ó inge— nio que se trae con caballos, donde las cañas se estrujan ó exprimen, y se les saca el zumo melífluo de que se hace el azúcar. Viendo los padres de Sant Hierónimo, que alli esta— ban, la buena muestra que el bachiller habia mostrado para salir con aquella granjeria, y como sería muy provechosa para animar á otros que se diesen á ella ordenaron con los Oidores de la Audiencia y Oficiales del Rey, que de la Real hacienda se prestasen 500 pesos de oro al vecino que se pusiese á hacer ingenio grande ó chico para hacer azúcar"
+   "evidence": "llamado el bachiller Vellosa, porque era cirujano, na— tural de la villa de Berlanga, cerca del año de 516, el cual hizo el primero en aquella ciudad azúcar, hechos algunos ins- trumentos más convenientes, y asi mejor y más blanca que la primera de la Vega, y el primero fué que della hizo alfeñique y yo lo vi; éste dióse muy de propósito á esta granjeria y al— canzó a hacer uno que llaman trapiche que es molino ó inge— nio que se trae con caballos, donde las cañas se estrujan ó exprimen, y se les saca el zumo melífluo de que se hace el azúcar. Viendo los padres de Sant Hierónimo, que alli esta— ban, la buena muestra que el bachiller habia mostrado para salir con aquella granjeria, y como sería muy provechosa para animar á otros que se diesen á ella ordenaron con los Oidores de la Audiencia y Oficiales del Rey, que de la Real hacienda se prestasen 500 pesos de oro al vecino que se pusiese á hacer ingenio grande ó chico para hacer azúcar",
+   "more_evidence": [
+    {
+     "source_id": "lascasas5",
+     "evidence": "Seria ésto por el año de 1505 ó 1506"
+    }
+   ]
   },
   {
    "id": "santo_domingo/evt/005",
@@ -1944,7 +1972,7 @@
    "id": "santo_domingo/evt/006",
    "year": 1521,
    "title": "Rising on Diego Colón's estate",
-   "text": "Some forty enslaved Africans, many of them Wolof, rise on 26 December and march on Azua. They are defeated by horsemen and many are hanged.",
+   "text": "Some forty enslaved Africans, many of them Wolof, rise on 26 December and march on Azua. They are defeated by horsemen and many are hanged. Oviedo writes 1522, because his year began at Christmas.",
    "note": "Oviedo writes \"the second day of Christmas, at the beginning of the year 1522\", because his year began at Christmas.",
    "source_ids": [
     "oviedo1"
@@ -1969,14 +1997,14 @@
    "id": "santo_domingo/evt/008",
    "year": 1564,
    "title": "Earthquake destroys La Vega",
-   "text": "The great stone church and the friary of the gold-rush town of La Vega collapse.",
+   "text": "The great stone church and the friary of the gold-rush town of La Vega collapse. Echagoian, a judge who wrote not long after, gives the date as 2 November 1564.",
    "note": "Echagoian gives 2 November 1564. Modern accounts usually say December 1562.",
    "source_ids": [
     "cdi1"
    ],
    "verification": "read_in_source",
    "evidence": "Cuando la dicha ciudad de la Vega cayó de un temblor de tierra, que ftié á 2 de noviembre de 1564 afios, los qUe tenian el dicho palo no se descalabraron ni murieron, como entre otros fueron los frailes franciscos de la dicha ciudad de la Vega que lo tenían, porque sé'^ca* yó el dicho monasterio, y asimismo la, iglesia colegial que era muy grande y fuerte de cantería, se cayó toda salvo la' parte donde estaba la cruz",
-   "recalled_part": "The town was then moved to a new site."
+   "recalled_part": "Modern accounts usually say December 1562. The town was then moved to a new site."
   },
   {
    "id": "santo_domingo/evt/009",
@@ -2265,9 +2293,10 @@
   },
   {
    "id": "acento2",
-   "citation": "\"El ocaso de la élite colonial: de señores de ingenio a hateros empobrecidos\", Acento (Santo Domingo). Seen only as a search result; the search digest did not name the page outright, and this is the best match",
+   "citation": "Manuel Núñez Asencio, “La estructura social de Santo Domingo en el siglo XVII”, essay in the newspaper Acento (Santo Domingo), 18 December 2025. It names no page of the register",
    "type": "secondary",
-   "url": "https://acento.com.do/opinion/la-estructura-social-de-santo-domingo-en-el-siglo-xvii-9593231.html"
+   "url": "https://acento.com.do/opinion/la-estructura-social-de-santo-domingo-en-el-siglo-xvii-9593231.html",
+   "ref": "local:acento_nunez_2025"
   },
   {
    "id": "livibacci2006",
@@ -2371,7 +2400,7 @@
   "The colony's size about 1737-40. An official count of 1737 says 6,000 (in Sánchez Valverde and Moreau). Sevilla Soler thinks this may mean households, not people; at four to a household that would be 24,000 (our sum). Archbishop Álvarez de Abreu's report on his tour of 1739-40 has been added up in different ways: 25,806 (Sevilla Soler, whose book we read), 30,058 (Moya Pons) and 12,259 (Larrazábal Blanco, seen only in a search result). The report gives people for some places, households for others and men under arms for others, so the total depends on how these are turned into people. We use 25,806, a rough figure: Sevilla Soler herself warns that the report is not reliable. We have not seen the report. Moya Pons is also the source of 18,410 for 1718.",
   "The colony's size in the 1780s. The census of 1782-83, made from the parish registers, found 60,962 people, leaving out only the new village of Las Caobas. Sevilla Soler, who worked from it in the archive, puts the true total at no more than about 65,000. Three other figures are also below 100,000: 54,000 in the draft Black Code of December 1784, about 70,000 in Pedro Catani's report of 1788, and about 80,000 for 1783 in Moya Pons (the last two as Sevilla Soler gives them). The 54,000 is from the copy in Seville, where the clerk's list of corrections confirms it; by the editor's notes the copy in Cuba reads 36,000. The high figures are 100,000 to 125,000 (Sánchez Valverde, followed by Moreau), 117,300 (parish registers of about 1780, in García) and 152,640 (registers of 1785, in García). Sánchez Valverde was pleading for investment. García's totals are also said to come from parish registers, and we cannot explain the gap. We use 60,962 as the count and give the high figures only as claims.",
   "Enslaved people around 1600: the 1606 census gives 9,648, and its five kinds of work add up to exactly that. Newspaper and web essays give 10,959 or 10,999 for the same years. We found no source for either and do not use them. Of the census itself we have read only Lugo's summary.",
-  "Echagoian's 20,000 enslaved people (c. 1568) and Velasco's 12,000 to 13,000 (c. 1574) are too far apart for the date alone to explain. Both are estimates.",
+  "Echagoian has 20,000 enslaved people (c. 1568). Velasco has \"more than twelve or thirteen thousand\" Black people (c. 1574) and does not say how many were enslaved. Both are estimates.",
   "\"Mild\" slavery: Moreau and Sánchez Valverde say the enslaved in the 1780s were fed and treated almost as their owners were. Both were slaveholding society's own witnesses, and Moreau wanted to show the Spanish as idle. In the sugar years of the 1560s Echagoian described overwork, hunger and no sleep.",
   "Total population of 1681: a garbled web copy of a modern essay gives 6,265. Another search result gives 6,312 people old enough to confess, among them 2,434 Spaniards, 2,195 enslaved people and 1,640 free people of mixed descent. Neither total is among our figures.",
   "Date of Echagoian's report. The editor of 1864 matched it to a report the king acknowledged in November 1561, but the text describes an earthquake it dates to 2 November 1564. We use the customary 1568.",
@@ -2382,13 +2411,13 @@
  "gaps": [
   "No yearly figures for gold or sugar from Hispaniola alone were found. The Seville receipts cover all the Indies. The island's smelting accounts (Archivo General de Indias, Justicia and Contaduría) and Pierre and Huguette Chaunu's Séville et l'Atlantique would supply them.",
   "The 1606 census itself was not opened, only Américo Lugo's summary of it. It lists households, livestock, crops and enslaved people by owner, and would give the best single picture of the colony. It is printed in Emilio Rodríguez Demorizi's Relaciones históricas de Santo Domingo, vol. 2, from page 376.",
-  "Population between 1606 and 1718 is almost blank. We have two estimates for 1665, printed about 1730, and one unchecked figure for the enslaved in 1681. What became of the people moved inland in 1605-06 is little known, and we found no document of the colony's maroon towns in their own words. Letters of the high court in the Archive of the Indies (Santo Domingo) are the place to look.",
+  "Population between 1606 and 1718 is almost blank. We have two estimates for 1665, printed about 1730, and one figure for the enslaved in 1681, as a newspaper essay quotes it. What became of the people moved inland in 1605-06 is little known, and we found no document of the colony's maroon towns in their own words. Letters of the high court in the Archive of the Indies (Santo Domingo) are the place to look.",
   "Arrivals of enslaved Africans are not measured. The SlaveVoyages table saved for this project has no separate line for Spanish Hispaniola, and its captives sit within wider Spanish American groups. Alex Borucki, David Eltis and David Wheat (American Historical Review, 2015) discuss the island's share.",
   "Smuggling cannot be counted for any period, though for long stretches it was most of the trade.",
   "No Taíno or African voice survives in its own words in what we read. Guarionex, Enriquillo and the rebels of 1521 speak only through Spanish writers. Court records of the Audiencia are the likeliest place for testimony.",
   "The oldest surviving slave laws of the Americas, issued here on 6 January 1522, were found only as search results. Anthony Stevens-Acevedo's edition (CUNY Dominican Studies Institute) prints them.",
   "Women appear mostly as victims or in remarks on dress. Notarial and parish records would show market women, landholders and free Black families.",
-  "The total for 1718 and the enslaved count of 1681 were seen only in search results. The books of Frank Moya Pons and Carlos Larrazábal Blanco behind them are open only to library borrowers. Archbishop Álvarez de Abreu's report, printed in Emilio Rodríguez Demorizi's Relaciones históricas de Santo Domingo, vol. 3, pp. 259-271, would settle 1739-40; we found no open copy. As Sevilla Soler uses it, it gives totals by town, with no split between white, enslaved, free and Native people. She gives no other total before 1769. The census of 1782-83 (Archivo General de Indias, Santo Domingo 988) is known to us only through María Rosario Sevilla Soler's book.",
+  "The total for 1718 was seen only in a search result, and the enslaved count of 1681 only as a newspaper essay quotes it. The books of Frank Moya Pons and Carlos Larrazábal Blanco behind them are open only to library borrowers. Archbishop Álvarez de Abreu's report, printed in Emilio Rodríguez Demorizi's Relaciones históricas de Santo Domingo, vol. 3, pp. 259-271, would settle 1739-40; we found no open copy. As Sevilla Soler uses it, it gives totals by town, with no split between white, enslaved, free and Native people. She gives no other total before 1769. The census of 1782-83 (Archivo General de Indias, Santo Domingo 988) is known to us only through María Rosario Sevilla Soler's book.",
   "No figure for sugar shipped from Santo Domingo between 1700 and 1775 was found. Sánchez Valverde’s remark of 1785, that almost none left, may be the reason. Customs papers in Seville (Archivo General de Indias) could show the small lots sent to Puerto Rico.",
   "The names, nations and number of the founders of San Lorenzo de los Minas. A newspaper history gives seventy-three founders, but we could not open it or its source. Amadeo Julián's studies in the journal Clío, and the Archive of the Indies (Santo Domingo, legajo 874), would settle it."
  ]

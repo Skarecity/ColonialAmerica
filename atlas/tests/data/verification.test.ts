@@ -102,9 +102,17 @@ describe('what nobody read', () => {
     expect(figures.some((figure) => 'good' in figure) && figures.some((figure) => 'metric' in figure)).toBe(true);
   });
 
-  it('keeps out the three figures that were shown as counts and that nobody has read', () => {
-    const unseen = ['saint_domingue/obs/008', 'saint_domingue/obs/009', 'danish_west_indies/obs/060'];
-    expect(figures.filter(({ id }) => unseen.includes(id)).map(({ id }) => id)).toEqual([]);
+  it('shows three figures that were once kept out only because each has now been read, and says that nobody knows who counted', () => {
+    const sources = new Map([...out.pages.values()].flatMap(({ sources: listed }) => listed.map(({ id, citation }) => [id, citation] as const)));
+    for (const [id, from] of [['saint_domingue/obs/008', /Popkin/], ['saint_domingue/obs/009', /Popkin/], ['danish_west_indies/obs/060', /as given in an article/]] as const) {
+      const shown = figures.filter((figure) => figure.id === id);
+      expect(shown.length, id).toBeGreaterThan(0);
+      for (const { unread, warn, cite } of shown) {
+        expect([id, unread, cite.verification]).toEqual([id, undefined, 'read_in_source']);
+        expect(warn, id).toMatch(/does not say who counted|do not (say who counted|name its source)/);
+        expect(cite.sourceIds.map((source) => sources.get(source)).join(), id).toMatch(from);
+      }
+    }
   });
 
   it('never draws the free people of colour of a colony as if nobody else lived there', () => {
@@ -113,7 +121,7 @@ describe('what nobody read', () => {
     const isFew = ({ group, scope }: MapFact): boolean => ['african_free', 'mixed'].includes(group) && scope === 'whole';
     const alone = Array.from({ length: 1804 - 1492 + 1 }, (_, i) => 1492 + i).flatMap((year) => {
       const there = people.filter(({ drawn }) => drawn.some(([from, to]) => from <= year && year <= to));
-      return there.filter((fact) => isFew(fact) && there.every((other) => other.place !== fact.place || isFew(other))).map(({ id }) => `${year} ${id}`);
+      return there.filter((fact) => isFew(fact) && there.every((other) => other.place !== fact.place || isFew(other))).map(({ id, year: own }) => `${year} ${id}${own === year ? ', its own year' : ''}`);
     });
     expect(people.some(isFew)).toBe(true);
     expect(alone).toEqual([]);

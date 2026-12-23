@@ -12,14 +12,18 @@ import { segments } from '../src/model/rules.ts';
 import type { Cite, Fact } from '../src/model/types.ts';
 import { load } from './load.ts';
 import type { CuratedPlace, Entry, FullDossier, Happening, Inputs, Movement, Observation, PrintedTable, Relation, Transfer, VoyagePeriod } from './load.ts';
-import { unitOf, weightOf } from './validate.ts';
-import type { JudgedFact, JudgedFlow, Rules } from './validate.ts';
+import { endOf, unitOf, weightOf } from './validate.ts';
+import type { Break, JudgedFact, JudgedFlow, Rules } from './validate.ts';
 
 /** The years of the slider. */
 const FIRST = 1492;
 const LAST = 1804;
 /** History rule: how far from its own year a record may still stand in for a year without one. */
 const REACH = 12;
+/** Groups of one return from different years never add up exactly. Beyond this much more than everybody, one of them is of another time. */
+const TOO_MANY = 1.1;
+/** A line carried from another year may show up to this many times what its place sent out in a nearer year. */
+const TOO_MUCH = 2;
 
 // ---- Choices made here, because no curated table holds them yet ------------------------------------------------------------------------
 
@@ -113,12 +117,10 @@ const RETOLD: Record<string, string> = {
 /** What a kept telling still needs: a title that says no more than its words do, or the caution of the one left out. */
 const EVENT_WORDS: Record<string, { title?: string; warn?: string }> = {
   'maroons/evt/010': { title: 'Peace with Cudjoe' },
-  'taino_kalinago/evt/014': { warn: 'How many people were shipped is not settled: one account has 2,248 put aboard, another 2,026 landed, and we have seen both only in search results. The source that we read gives no date for the voyage; 1797 too comes from search results.' },
+  'taino_kalinago/evt/014': { warn: 'How many people were shipped is not settled: one account has 2,248 put aboard, another 2,026 landed, and we have seen both only in search results.' },
   'leeward_islands/evt/002': { warn: 'This was about 1626. Edwards, whom we read, gives no year.' },
   'bermuda_bahamas/evt/006': { warn: 'The account that we follow gives no year. A history of 1902 has 1648, and another, of 1905, has 1649.' },
   'bermuda_bahamas/evt/015': { warn: 'The year is approximate.' },
-  'maroons/evt/002': { warn: 'The year is approximate.' },
-  'maroons/evt/007': { warn: 'The year is approximate.' },
 };
 
 /** Events whose year is the usual one and no more: the passage that we read tells what happened and gives no year. */
@@ -129,11 +131,22 @@ const FLOW_ENDS: Record<string, { from?: string; to?: string }> = {
   // The raids of 1509 to 1518 were on the Lucayan people of the Bahamas, not on Bermuda.
   'santo_domingo/flw/002': { from: 'bahamas' },
   'taino_kalinago/flw/001': { from: 'bahamas' },
+  // Edwards names St Kitts, Martinique and Hispaniola. The caution says that nobody knows how many went to each.
+  'leeward_islands/flw/012': { from: 'st_kitts', to: 'martinique' },
+  // The sources write of Puerto Rico alone.
+  'puerto_rico_trinidad/flw/001': { from: 'puerto_rico' },
+  'puerto_rico_trinidad/flw/002': { from: 'puerto_rico' },
+  'puerto_rico_trinidad/flw/003': { from: 'puerto_rico' },
+  'puerto_rico_trinidad/flw/004': { from: 'puerto_rico' },
+  'puerto_rico_trinidad/flw/005': { to: 'puerto_rico' },
+  'puerto_rico_trinidad/flw/006': { to: 'puerto_rico' },
+  'puerto_rico_trinidad/flw/007': { from: 'puerto_rico' },
+  'puerto_rico_trinidad/flw/008': { to: 'puerto_rico' },
 };
 
 /** Texts that claim more than their sources do: a caution to add, or words closer to the passage that was read. */
 const TOLD_WORDS: Record<string, { text?: string; labour?: string; warn?: string }> = {
-  'barbados/rel/004': { warn: 'This is one book’s view. Later historians dispute that Dutch ships brought most of them.' },
+  'barbados/rel/004': { warn: 'Later historians dispute that Dutch ships brought most of the captives.' },
   'barbados/eco/007': {
     labour: 'Enslaved and free Black hucksters',
     text: 'The enslaved took an active part in the island\'s food market. They sold vegetables they had grown or saved from rations, small livestock, poultry, fodder and firewood, in spite of laws meant to stop them. Many townspeople, white people among them, depended on it.',
@@ -247,6 +260,8 @@ function tidy<T extends object>(item: T): T {
 
 /** How far a year lies outside a span. 0 inside it. */
 const gapTo = ([from, to]: Span, year: number): number => (year < from ? from - year : year > to ? year - to : 0);
+/** How far two spans lie apart: 0 where they meet. */
+const apart = (a: Span, b: Span): number => Math.max(a[0] - b[1], b[0] - a[1], 0);
 
 // ---- Words for readers -----------------------------------------------------------------------------------------------------------------
 
@@ -426,8 +441,38 @@ const LEFT_OUT = /\b(without|except|excluding|leaves? out|left out|missing|not (
 /** Words in a scope that take in the small islands under a larger one, without naming them. */
 const WITH_ALL = /\b(whole colony|dependent islands|Grenadines)\b/;
 
-/** The scope of a count of the whole place but for a small part that its source left out. Leaving out the Maroons, a people of thousands, is no small part. */
-const NEARLY_WHOLE = /^only (the colony, without its new tax-free plantations|the main island, without Marie-Galante|civilians, without the garrison)$/;
+/**
+ * The scope of a count that still speaks for the whole colony: all of it but a small part, or everyone on a list that left some out.
+ * A district, a town, one owner's people or one band never do. A colony "without Maroons" is the colony: they lived outside it.
+ */
+const NEARLY_WHOLE = /^only (the colony, without .*|the main island, without Marie-Galante|civilians, without the garrison|people on the (head-)?tax lists|people on whom head tax was paid|white and enslaved people|outside Garifuna and Kalinago land)$/;
+
+/** People on a list that somebody kept, which may leave many out. It is nearer to the whole colony than to a part of it. */
+const A_LIST = /^only people (listed in the allotment|on (the .*(lists?|register)|whom .* tax was paid))$/;
+/** A count of the men of a whole colony. It is no district, so the nearer year decides between it and a count of everyone. */
+const ONLY_MEN = 'only men';
+
+/** Scopes that give one power's share of a divided island or group: the English part and the French part of St Kitts hold different people. */
+const SHARE_OF = /^only the (English|French|Dutch|Danish|Spanish) (?:part|side|colony|colonies)\b/;
+
+/** A count of one part of a colony's land. After "only" stands the name of a province, a parish or some towns, and no people. */
+const ONE_DISTRICT = /^only (?!Protestants)(the \p{Lu}\p{L}+ province|the parish of .+|\p{Lu}[\p{L}’']+(?:(?: |, | and )\p{Lu}[\p{L}’']+)*(?: and its district)?)$/u;
+
+/** A total that leaves out free people of colour, who may then stand beside it. */
+const WHITE_AND_ENSLAVED = 'only white and enslaved people';
+
+/**
+ * A people with towns or land of its own beside the colony, such as the Maroons of Jamaica or the Garifuna of St Vincent. No count of the
+ * colony has them in it, so their figure stands beside the colony's own and neither gives way to the other.
+ */
+const LIVES_OUTSIDE = /^only (?!.*(without|outside|inside)).*(Maroon|Garifuna|Kalinago|of the interior| Town$)/;
+
+/** True for a figure that answers for all of its place. */
+const speaksForAll = (fact: PageFact | undefined): boolean => !fact?.scope.startsWith('only ') || NEARLY_WHOLE.test(fact.scope);
+/** The same, and for the people on a list as well. */
+const isWhole = (fact: PageFact | undefined): boolean => speaksForAll(fact) || A_LIST.test(fact?.scope ?? '');
+/** True for a count of the people of one district and no more. */
+const isOfDistrict = (fact: PageFact): boolean => fact.basis === 'people' && ONE_DISTRICT.test(fact.scope);
 
 /** One coast under two names, before and after 1776. */
 const ONE_COAST = ['british_north_america', 'united_states'];
@@ -563,9 +608,18 @@ const means = (name: string, overlap: string | undefined): boolean =>
   overlap !== undefined && (name === overlap || (name.split('-').length === 2 && overlap.startsWith(`${name}-`) && overlap.split('-').length === 3));
 const holds = (whole: { overlap?: string }, part: { within: string[] }): boolean => part.within.some((name) => means(name, whole.overlap));
 
-/** The years of a run share one name, and a total holds only those years that lie in its own. */
-const holdsInTime = (whole: KeptFact | KeptFlow, part: KeptFact | KeptFlow): boolean =>
-  holds(whole, part) && ((!whole.run && !part.run) || (whole.years[0] <= part.years[1] && part.years[0] <= whole.years[1]));
+const isOfPeople = ({ shown }: KeptFact | KeptFlow): boolean => 'basis' in shown && shown.basis !== 'not_people';
+
+/**
+ * The years of a run share one name, and a total holds only those years that lie in its own. The people of a town in 1749 are named within
+ * a count of 1739 so that the map never carries both into one year, but the older number does not hold the younger.
+ */
+const holdsInTime = (whole: KeptFact | KeptFlow, part: KeptFact | KeptFlow): boolean => {
+  if (!holds(whole, part)) return false;
+  const gap = Math.max(whole.years[0] - part.years[1], part.years[0] - whole.years[1]);
+  if (whole.run || part.run) return gap <= 0;
+  return gap <= 1 || !isOfPeople(whole) || !isOfPeople(part);
+};
 
 function seriesOf(name: string, rules: Rules): { show: PageFact['show']; join_years?: number; product?: string; act?: string } {
   const listed = rules.series[name];
@@ -602,9 +656,20 @@ interface Mark {
   goods: string[];
   step?: string;
   wide: boolean;
+  /** For a return that gives a number for each of several places in its region: those places. */
+  tells: string[];
   overlap?: string;
   within: string[];
 }
+
+/** Everything the map may show, with the marks that count some of the same people or goods as each, which can never stand beside it. */
+interface Field { marks: Mark[]; slots: Map<string, Mark[]>; rivals: Map<Mark, Set<Mark>>; nearer: Map<Mark, Mark[]>; groupsOf: Map<Mark, Mark[]> }
+
+/** A figure for goods. The map leaves these out and draws the trade as lines (src/map/layers/people.ts), so no line ever gives way to one. */
+const isGoods = ({ kept: { fact } }: Mark): boolean => fact?.basis === 'not_people';
+
+/** The two sides to which a figure is carried from its own year. */
+const SIDES = [0, 1] as const;
 
 function compare(a: number[], b: number[]): number {
   for (const [i, n] of a.entries()) if (n !== (b[i] ?? 0)) return n - (b[i] ?? 0);
@@ -632,6 +697,20 @@ function readTable({ rows }: PrintedTable): { columns: string[]; cells: Map<stri
   return { columns: header.slice(1), cells: new Map(body.map(([region = '', ...cells]) => [region, cells.map(number)])) };
 }
 
+/**
+ * Years in which slavery was ended in law at a place of landing, by the event named. The SlaveVoyages number is one average for some 25
+ * years, and the map must not bring people into slavery at a place, a year after it was ended there. Guadeloupe had it back in 1802.
+ */
+export const SLAVERY_ENDED: Record<string, { years: Span; event: string }> = {
+  saint_domingue: { years: [1794, 1804], event: 'saint_domingue/evt/012' },
+  guadeloupe: { years: [1794, 1801], event: 'martinique_guadeloupe/evt/013' },
+  french_guiana: { years: [1794, 1800], event: 'guianas/evt/012' },
+};
+function stopped(id: string, [from, to]: Span): Span | undefined {
+  const { years } = SLAVERY_ENDED[id] ?? {};
+  return years && years[0] <= to && from <= years[1] ? [Math.max(from, years[0]), Math.min(to, years[1])] : undefined;
+}
+
 function crossingsIn({ years, embarked, disembarked }: VoyagePeriod, nameOf: (place: string) => string): CrossingPeriod {
   const [aboard, landed] = [readTable(embarked), readTable(disembarked)];
   if (aboard.columns.join() !== landed.columns.join()) throw new Error(`The two SlaveVoyages tables for ${years.join('-')} do not have the same columns.`);
@@ -644,7 +723,7 @@ function crossingsIn({ years, embarked, disembarked }: VoyagePeriod, nameOf: (pl
     destinations: columns.map(({ column, i, id }) => {
       const [on, off] = [totalOf(aboard, i), totalOf(landed, i)];
       const { places, name } = destinationIn(column, years);
-      return tidy({ id, name: name ?? places.map(nameOf).join(' and '), places, landed: off, died: off === 0 || off > on ? undefined : on - off });
+      return tidy({ id, name: name ?? places.map(nameOf).join(' and '), places, landed: off, died: off === 0 || off > on ? undefined : on - off, stopped: stopped(id, years) });
     }),
     // One cell of the table cannot tell how many died: some show more people landed than put aboard.
     routes: [...landed.cells].filter(([region]) => region !== 'Totals').flatMap(([region, cells]) => columns.flatMap(({ i, id }) => {
@@ -840,8 +919,8 @@ class Compiler {
       if (this.isSumOfParts(kept, facts)) return [];
       return [{
         id: item.id, years, whole: false, once: false, overlap, within, kept: { fact: shown },
-        slot: JSON.stringify([shown.place, shown.metric, shown.group, shown.basis]),
-        at: [shown.place], goods: product === undefined ? [] : GOODS_OF[product] ?? [product], step,
+        slot: JSON.stringify([shown.place, shown.metric, shown.group, shown.basis, ...(LIVES_OUTSIDE.test(shown.scope) ? [shown.scope] : [])]),
+        at: [shown.place], goods: product === undefined ? [] : GOODS_OF[product] ?? [product], step, tells: this.toldApart(shown),
         wide: this.isWide(shown.place), order: [Number(shown.scope !== 'whole'), Number(shown.kind !== 'counted'), years[1] - years[0], shown.year],
       }];
     });
@@ -852,7 +931,7 @@ class Compiler {
       if (shown.good === 'captives' && shown.leg === 'first' && this.fromAfrica(shown.from)) return [];
       return [{
         id: item.id, years, whole: run?.map === 'whole', once: shown.per === 'once' || run !== undefined || OWN_YEARS.has(item.id), overlap, within, kept: { flow: shown },
-        slot: shown.overlap, at: [shown.from, shown.to], goods: [shown.good], step: shown.leg, wide: this.isWide(shown.from),
+        slot: shown.overlap, at: [shown.from, shown.to], goods: [shown.good], step: shown.leg, wide: this.isWide(shown.from), tells: [],
         // The same choice as `drawable` in src/model/flows.ts.
         order: [Number(shown.kind !== 'counted'), years[1] - years[0]],
       }];
@@ -884,7 +963,10 @@ class Compiler {
     if (one && other) {
       if (one.place === other.place && one.group !== other.group) return false;
       if (holds(a, b) || holds(b, a)) return true;
+      if (one.place === other.place && one.scope !== other.scope && (LIVES_OUTSIDE.test(one.scope) || LIVES_OUTSIDE.test(other.scope))) return false;
       if (!this.atlas.meets(one.place, other.place) || this.mayLeaveOut(one, other) || this.mayLeaveOut(other, one)) return false;
+      const [share, second] = [one, other].map(({ scope }) => SHARE_OF.exec(scope)?.[1]);
+      if (share !== undefined && second !== undefined && share !== second) return false;
       if (one.group !== other.group) return this.sharesPeople(one, other) || this.sharesPeople(other, one);
       return one.metric === other.metric || (a.step === 'first' && b.step === 'first' && a.goods.some((good) => b.goods.includes(good)));
     }
@@ -899,7 +981,16 @@ class Compiler {
     const fact = one ?? other;
     const step = one ? a.step : b.step;
     if (!flow || !fact) return false;
-    return step === 'in' ? this.atlas.meets(flow.to, fact.place) : step === flow.leg && this.atlas.meets(flow.from, fact.place);
+    // What went to Great Britain alone is none of what went to North America.
+    const end = endOf(fact.scope, this.rules);
+    if (step === 'in') return this.atlas.meets(flow.to, fact.place) && (end?.way !== 'from' || this.meetsAtSea(flow.from, end.place));
+    return step === flow.leg && this.atlas.meets(flow.from, fact.place) && (end === undefined || end.way === 'from' || this.meetsAtSea(flow.to, end.place));
+  }
+
+  /** Where a line starts. Its name may be finer than its first place: `sugar-cuba-spain-havana` is what the port of Havana sent. */
+  private startOf({ from, overlap }: PageFlow): string {
+    const detail = overlap.split('-')[3] ?? '';
+    return this.atlas.byId.has(detail) && this.atlas.regionsOf(detail).has(from) ? detail : from;
   }
 
   /** True when the last words of two names say that they are different goods, as with rum and molasses, which share a name in our list. */
@@ -938,50 +1029,268 @@ class Compiler {
     return !chosen.some(({ kept: { fact: other } }) => other?.place === fact.place && other.basis === 'people' && !isFew(other));
   }
 
-  /** The years in which each mark is on the map. */
-  drawnYears(): { mark: Mark; drawn: Span[] }[] {
+  /**
+   * True for a group where the map knows everyone from another year, and all the groups beside that total come to less than a tenth of it.
+   * A mark is drawn from its groups, so 2,302 Native people would pass for all 115,557 people of Puerto Rico.
+   */
+  private isTooFew({ kept: { fact } }: Mark, chosen: Mark[]): boolean {
+    if (!fact || fact.group === 'total' || fact.basis !== 'people' || LIVES_OUTSIDE.test(fact.scope)) return false;
+    const here = chosen.flatMap(({ kept: { fact: other } }) => (other?.place === fact.place && other.basis === 'people' && other.metric === fact.metric && !LIVES_OUTSIDE.test(other.scope) ? [other] : []));
+    const everybody = here.find((other) => other.group === 'total' && speaksForAll(other));
+    const groups = here.filter(({ group }) => group !== 'total');
+    // The map can draw the rest of a total that is of the same year.
+    return everybody !== undefined && groups.every(({ year }) => year !== everybody.year) && sum(groups.map(({ high, value }) => high ?? value ?? 0)) * 10 < (everybody.low ?? everybody.value ?? 0);
+  }
+
+  // ---- The years of the map (curation/RULES.md, "The years in which a figure is drawn")
+
+  /** The places in its region for which a return prints a number each, such as the four Leeward Islands in the return of 1672. */
+  private toldApart({ place, basis, cite: { text, formula = '', evidence = '' } }: PageFact): string[] {
+    if (basis === 'not_people') return [];
+    const inside = this.atlas.rows.filter(({ id, kind }) => kind !== 'town' && this.atlas.regionsOf(id).has(place));
+    if (inside.length < 2) return [];
+    const words = plainWords(`${text} ~ ${formula} ~ ${evidence}`);
+    const beside = (name: string): boolean => new RegExp(`(?<!\\p{L})${name}["\\s,:}=—-]{0,6}\\d|\\d[\\d,]*(?: \\p{L}+){0,2} ${name}(?!\\p{L})`, 'u').test(words);
+    const told = inside.filter(({ name, also = [] }) => [name, ...also].some((word) => beside(plainWords(word).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))).map(({ id }) => id);
+    return told.length < 2 ? [] : told;
+  }
+
+  private known?: Field;
+
+  /** Worked out once: a break changes how far a figure is carried, never whom it counts. */
+  private field(): Field {
+    if (this.known) return this.known;
     const marks = this.marks();
-    const clashes = new Map(marks.map((mark) => [mark, new Set<Mark>()]));
+    const rivals = new Map(marks.map((mark) => [mark, new Set<Mark>()]));
     for (const [i, a] of marks.entries()) {
       for (const b of marks.slice(i + 1)) {
-        if (a.slot === b.slot || !this.clash(a, b)) continue;
-        clashes.get(a)?.add(b);
-        clashes.get(b)?.add(a);
+        if (a.slot !== b.slot && !this.clash(a, b)) continue;
+        rivals.get(a)?.add(b);
+        rivals.get(b)?.add(a);
       }
     }
-    const slots = [...groupBy(marks, ({ slot }) => slot).values()];
+    // The returns of a wider group that have a number of their own for this place and these people.
+    const nearer = new Map(marks.map((mark) => [mark, marks.filter(({ tells, kept }) => {
+      const [own, wide] = [mark.kept.fact, kept.fact];
+      return own !== undefined && wide !== undefined && tells.includes(own.place) && own.metric === wide.metric && own.group === wide.group && own.basis === wide.basis;
+    })]));
+    // The other groups that the same return counted at the same place.
+    const isGroup = ({ kept: { fact } }: Mark): boolean => fact?.basis === 'people' && fact.group !== 'total';
+    const returns = groupBy(marks.filter(isGroup), ({ years, kept: { fact } }) => `${fact?.place} ${fact?.metric} ${years.join('-')}`);
+    const groupsOf = new Map([...returns.values()].flatMap((groups) => groups.map((mark) => [mark, groups] as const)));
+    return this.known = { marks, slots: groupBy(marks, ({ slot }) => slot), rivals, nearer, groupsOf };
+  }
+
+  /** True when a break of curation/breaks.json touches this figure or line. */
+  private touches({ id, at, kept: { fact } }: Mark, { places, groups, items }: Break): boolean {
+    return items ? items.includes(id) : at.some((place) => places.includes(place)) && (groups === undefined || (fact !== undefined && groups.includes(fact.group)));
+  }
+
+  /** The furthest years a mark may be carried to: twelve to each side, but never across a break, nor to a year in which its place was not there. */
+  private reachOf(mark: Mark, breaks: Break[]): Span {
+    const { years, once, at } = mark;
+    if (once) return years;
+    const active = at.map((place) => this.atlas.get(place).active);
+    let [first, last] = [Math.max(years[0] - REACH, ...active.map(([from]) => from)), Math.min(years[1] + REACH, ...active.map(([, to]) => to))];
+    for (const row of breaks) {
+      if (!this.touches(mark, row)) continue;
+      if (years[1] < row.year) last = Math.min(last, row.year - 1);
+      if (years[0] >= row.year) first = Math.max(first, row.year);
+    }
+    return [Math.min(first, years[0]), Math.max(last, years[1])];
+  }
+
+  /**
+   * True when a total does not go with a count of the enslaved people from another year. It goes with the count in its own return, or, where
+   * that has none, with the one nearest to it in time. Beside another count, more than a tenth of everybody would seem to be free people
+   * who were never there: the 10,200 of St Croix in 1755, 8,897 of them enslaved, beside the 2,878 enslaved people of 1745.
+   */
+  private isOfAnotherTime(total: Mark, count: Mark, breaks: Break[]): boolean {
+    const all = total.kept.fact;
+    if (!isWhole(all) || !isWhole(count.kept.fact)) return false;
+    const isCut = (other: Mark): boolean => breaks.some((row) => (this.touches(total, row) || this.touches(other, row)) && (total.years[1] < row.year) !== (other.years[1] < row.year));
+    const counts = (this.field().slots.get(count.slot) ?? []).filter((other) => isWhole(other.kept.fact) && !isCut(other));
+    const nearest = Math.min(...counts.map(({ years }) => apart(years, total.years)));
+    const range = ({ kept: { fact } }: Mark): Span => [fact?.low ?? fact?.value ?? 0, fact?.high ?? fact?.value ?? 0];
+    const tenth = (TOO_MANY - 1) * (all?.high ?? all?.value ?? 0);
+    return counts.filter(({ years }) => apart(years, total.years) === nearest).every((own) => apart(range(own), range(count)) > tenth);
+  }
+
+  /**
+   * True when a figure cannot be of the same time as those that already stand at its place: one group would be more than everybody, or a
+   * total would stand beside a count of the enslaved people that does not go with it, or over a nearer return of every group. The groups of
+   * one return are judged as one, for without its free people of colour a return would say that there were none.
+   */
+  private isAtOdds(mark: Mark, year: number, chosen: Iterable<Mark>, breaks: Break[]): boolean {
+    const { fact: own } = mark.kept;
+    if (!own || own.basis !== 'people') return false;
+    const here = [...chosen, mark, ...this.field().groupsOf.get(mark) ?? []].filter(({ kept: { fact } }) => fact?.place === own.place && fact.basis === 'people' && fact.metric === own.metric && !LIVES_OUTSIDE.test(fact.scope));
+    const of = (group: string): Mark | undefined => here.find(({ kept: { fact } }) => fact?.group === group);
+    const everybody = of('total');
+    if (!everybody) return false;
+    const africans = of('african_all') ?? of('african_enslaved');
+    const groups = [of('european'), africans, ...(of('african_all') ? [] : [of('african_free')])];
+    // Free people of colour were few almost everywhere, so white and enslaved people of a nearer year tell of everybody.
+    if (mark === everybody && [of('european'), africans].every((group) => group !== undefined && gapTo(group.years, year) < gapTo(mark.years, year))) return true;
+    if (africans && this.isOfAnotherTime(everybody, africans, breaks)) return true;
+    const { value, high, scope } = everybody.kept.fact ?? {};
+    const most = high ?? value ?? Infinity;
+    const least = groups.flatMap((group) => (group === undefined || (scope === WHITE_AND_ENSLAVED && group.kept.fact?.group === 'african_free') ? [] : [group.kept.fact?.low ?? group.kept.fact?.value ?? 0]));
+    return least.some((people) => people > most) || sum(least) > most * TOO_MANY;
+  }
+
+  /**
+   * True when a line from another year would show more than twice as much as its island grew or sent out in all, by a nearer record in the
+   * same measure. The map does not draw that record, and a gap is better than a line known to be wrong: Jamaica sent England over four
+   * times as much coffee in 1802 as left the island in 1793.
+   */
+  private isTooMuch(line: Mark, year: number, reaches: (mark: Mark, year: number) => boolean): boolean {
+    const { flow } = line.kept;
+    if (!flow) return false;
+    const nearer = [...this.field().rivals.get(line) ?? []].filter((mark) => {
+      const { fact } = mark.kept;
+      return isGoods(mark) && fact !== undefined && fact.unit === flow.unit && fact.years === undefined && gapTo(mark.years, year) < gapTo(line.years, year) && reaches(mark, year)
+        && (holds(mark, line) || (fact.place === flow.from && speaksForAll(fact)));
+    });
+    const nearest = Math.min(...nearer.map(({ years }) => gapTo(years, year)));
+    const least = (flow.low ?? flow.value ?? 0) / (flow.per === 'period' ? line.years[1] - line.years[0] + 1 : 1);
+    const most = nearer.filter(({ years }) => gapTo(years, year) === nearest).map(({ kept: { fact } }) => fact?.high ?? fact?.value ?? Infinity);
+    return most.length > 0 && most.every((all) => least > all * TOO_MUCH);
+  }
+
+  /**
+   * The years in which each mark is on the map. Every mark first stands in its own years. Then all are carried outwards together, one year
+   * at a time, so that a year without a record of its own goes to the nearest one, and none is carried past the middle between two. People
+   * and lines are settled first, and the figures for goods afterwards, because the map does not show those.
+   */
+  drawnYears(breaks: Break[] = this.inputs.breaks): { mark: Mark; drawn: Span[] }[] {
+    const { marks, slots, rivals, nearer, groupsOf } = this.field();
+    const reach = new Map(marks.map((mark) => [mark, this.reachOf(mark, breaks)]));
+    const reaches = (mark: Mark, year: number): boolean => gapTo(reach.get(mark) ?? mark.years, year) === 0;
+    const on = new Map<number, Set<Mark>>();
+    for (let year = FIRST - REACH; year <= LAST + REACH; year += 1) on.set(year, new Set());
+    const at = (year: number): Set<Mark> => on.get(year) ?? new Set();
+    const isBlank = ({ kept: { flow } }: Mark, year: number): boolean => this.blank.get(flow?.overlap ?? '')?.includes(year) === true;
+    const taken = (mark: Mark, year: number): Mark[] => [...rivals.get(mark) ?? []].filter((rival) => at(year).has(rival));
+    const isLinked = (a: Mark, b: Mark): boolean => holds(a, b) || holds(b, a);
+
     // A broad place comes before the places in it, so that a group of islands is not cut down to the one island with a record.
-    const depth = ({ at }: Mark): number => sum(at.map((place) => this.atlas.regionsOf(place).size));
+    const depth = ({ at: places }: Mark): number => sum(places.map((place) => this.atlas.regionsOf(place).size));
     // A town, or a small island beside a large one, must not push out the colony that it belongs to.
     const isLesser = ({ kept: { fact } }: Mark): boolean => {
-      if (fact === undefined) return false;
+      if (fact === undefined || fact.basis === 'not_people') return false;
       const { kind, part_of } = this.atlas.get(fact.place);
       return kind === 'town' || MAIN_ISLANDS.has(part_of ?? '');
     };
-    // A line does not run to a place that is not there yet, or no longer, except in the very years of its own figure.
-    const isThere = ({ kept: { flow }, at }: Mark, year: number): boolean => flow === undefined || at.every((place) => gapTo(this.atlas.get(place).active, year) === 0);
-    // One district must not pass for the whole colony because its record is a few years nearer. A count of the colony without one part of it may.
-    const isPart = ({ kept: { fact } }: Mark): boolean => fact !== undefined && fact.scope.startsWith('only ') && !NEARLY_WHOLE.test(fact.scope);
+    // One district must not pass for the whole colony.
+    const isPart = ({ kept: { fact } }: Mark): boolean => !speaksForAll(fact) && fact?.scope !== ONLY_MEN && !LIVES_OUTSIDE.test(fact?.scope ?? '');
+    // Nor must it stand beside a count of the whole colony: the white people of the South province beside everyone enslaved in Saint-Domingue
+    // would give a false proportion.
+    const isDistrictBeside = ({ kept: { fact } }: Mark, stands: (other: Mark) => boolean): boolean => fact !== undefined && isOfDistrict(fact)
+      && marks.some((other) => other.kept.fact?.place === fact.place && other.kept.fact.basis === 'people' && speaksForAll(other.kept.fact) && stands(other));
+    // A region gives way to a record of one place in it, but not in a year when its own shipments were counted.
+    const givesWay = ({ wide, kept: { flow } }: Mark): boolean => wide && flow?.kind !== 'counted';
+    const isUnread = ({ kept: { fact, flow } }: Mark): boolean => (fact ?? flow)?.unread === true;
+
+    // 1. Each in its own years. A year goes to a figure of another year in three cases only: to one for the whole colony, for a figure that
+    // counts one district, even of another group; to one that curation/overlaps.json names as the whole of this, for a part of the same place and for a town in its
+    // colony; and to a line, for goods that it carries, alone or with those of the islands around.
+    const heldBack = (mark: Mark, year: number): boolean => {
+      const { fact } = mark.kept;
+      if (!fact || fact.basis === 'not_people') return false;
+      if (isPart(mark) && !isWhole(fact) && (slots.get(mark.slot) ?? []).some((other) => speaksForAll(other.kept.fact) && reaches(other, year))) return true;
+      if (isDistrictBeside(mark, (other) => reaches(other, year))) return true;
+      return [...rivals.get(mark) ?? []].some((whole) => {
+        const { fact: all } = whole.kept;
+        if (!all || all.basis !== fact.basis || !holds(whole, mark) || !reaches(whole, year)) return false;
+        return gapTo(whole.years, year) > 0 && (all.place === fact.place || this.atlas.get(fact.place).kind === 'town');
+      });
+    };
+    const isLineOver = ({ kept: { flow } }: Mark, mark: Mark): boolean => {
+      const start = flow && this.startOf(flow);
+      return start !== undefined && mark.at.some((place) => this.atlas.regionsOf(place).has(start));
+    };
+    // A figure for goods of this very year stands beside a line that was only carried there, unless the line has the same goods in it.
+    const isFree = (mark: Mark, year: number): boolean => taken(mark, year).every((rival) => isGoods(mark) && rival.kept.flow && gapTo(rival.years, year) > 0 && !isLinked(rival, mark) && !isLineOver(rival, mark));
+    // The Protestants of Curaçao come after the Protestants and Jews together, whom the same census counted.
+    const isShareOf = (mark: Mark): boolean => [...rivals.get(mark) ?? []].some((whole) => holds(whole, mark) && whole.slot === mark.slot && whole.years[0] <= mark.years[1] && mark.years[0] <= whole.years[1]);
+    const first = (mark: Mark): number[] => [Number(!mark.whole), Number(!mark.kept.flow), Number(givesWay(mark)), Number(isLesser(mark)), depth(mark), Number(isPart(mark)), Number(isShareOf(mark)), Number(isUnread(mark)), ...mark.order];
+    const ranked = [...marks].sort((a, b) => compare(first(a), first(b)) || byId(a, b));
+
+    // 2. A figure that another keeps out of its own years is not carried to others, unless that one counts a whole trade or a group of islands
+    // at once, with this one in it, or is one of the single years of which this figure is the average.
+    const own = (mark: Mark): number[] => [...on.keys()].filter((year) => gapTo(mark.years, year) === 0);
+    const takesIn = ({ whole, wide, at: places }: Mark, mark: Mark): boolean => whole || wide || (mark.kept.fact !== undefined && places.some((place) => mark.at.some((inside) => this.atlas.regionsOf(inside).has(place) && this.atlas.get(inside).kind !== 'town')));
+    const isYearOf = (one: Mark, average: Mark): boolean => one.once && one.slot === average.slot && average.years[1] > average.years[0];
+    const isAtHome = (mark: Mark): boolean => own(mark).some((year) => at(year).has(mark)
+      || (!isGoods(mark) && taken(mark, year).length > 0 && taken(mark, year).every((other) => takesIn(other, mark) || holds(mark, other) || isYearOf(other, mark))));
+    const next = (mark: Mark): number[] => [Number(isUnread(mark)), Number(!mark.kept.flow), depth(mark), ...mark.order];
+
+    const settle = (those: Mark[], stages: ((mark: Mark) => boolean)[]): void => {
+      const stand = (may: (mark: Mark, year: number) => boolean): void => {
+        const mine = ranked.filter((mark) => those.includes(mark));
+        for (const year of on.keys()) for (const mark of mine) if (gapTo(mark.years, year) === 0 && !isBlank(mark, year) && may(mark, year) && isFree(mark, year)) at(year).add(mark);
+      };
+      stand((mark, year) => !heldBack(mark, year));
+      const carried = those.filter((mark) => !mark.once && isAtHome(mark));
+      // The same people counted another way, such as the men able to fight or those on a tax list. A record of everyone, or of nearly everyone,
+      // is carried no further than halfway to it either.
+      const otherwise = new Map(carried.map((mark) => [mark, carried.filter((other) => {
+        const [one, second] = [mark.kept.fact, other.kept.fact];
+        return one !== undefined && second !== undefined && one.basis !== second.basis && one.place === second.place && one.group === second.group && isWhole(one) && isWhole(second);
+      })]));
+      const ended = new Set<string>();
+      // The groups of one return come and go together. Where a figure for a wider place has one of them in it, and that place shows the others
+      // too, none of them is carried there: the white people of Carriacou in 1750 would pass for everyone beside Grenada's number for 1763,
+      // which has Carriacou's Black people in it.
+      const isLeftBehind = (mark: Mark, year: number): boolean => (groupsOf.get(mark) ?? []).some((other) => {
+        if (other === mark || !reaches(other, year) || (slots.get(other.slot) ?? []).some((same) => at(year).has(same))) return false;
+        const wider = taken(other, year).flatMap(({ kept: { fact } }) => (fact && fact.place !== other.kept.fact?.place && other.at.some((place) => this.atlas.regionsOf(place).has(fact.place)) ? [fact.place] : []));
+        return [...at(year)].some(({ kept: { fact } }) => fact?.basis === 'people' && fact.group === mark.kept.fact?.group && wider.includes(fact.place));
+      });
+      for (const isIn of stages) {
+        const stage = carried.filter(isIn).sort((a, b) => compare(next(a), next(b)) || byId(a, b));
+        for (let gap = 1; gap <= REACH; gap += 1) {
+          for (const mark of stage) {
+            const isOfPlace = mark.kept.fact !== undefined && !isGoods(mark);
+            for (const side of SIDES) {
+              const year = side === 0 ? mark.years[0] - gap : mark.years[1] + gap;
+              const key = `${mark.id} ${side}`;
+              if (!reaches(mark, year) || ended.has(key) || isBlank(mark, year)) continue;
+              // It stops where another figure for the same people is nearer, and a part of a colony where one for all of it reaches. A weaker
+              // witness to the same count, which curation/overlaps.json keeps off the map, stops nothing.
+              const isOff = (other: Mark): boolean => isOfPlace && isLinked(other, mark) && !carried.includes(other) && !at(year).has(other);
+              const same = (slots.get(mark.slot) ?? []).filter((other) => other !== mark && reaches(other, year) && !isOff(other));
+              const isNearerSame = same.some((other) => (isPart(mark) ? at(year).has(other) || speaksForAll(other.kept.fact) || gapTo(other.years, year) < gap : !isPart(other) && (at(year).has(other) || gapTo(other.years, year) < gap)));
+              const isCountedNearer = (otherwise.get(mark) ?? []).some((other) => reaches(other, year) && gapTo(other.years, year) < gap + Number(mark.kept.fact?.basis !== 'people' && other.kept.fact?.basis === 'people'));
+              // Nor is it carried past the middle to a figure of which curation/overlaps.json makes it the whole or a part.
+              const isLinkedNearer = isOfPlace && [...rivals.get(mark) ?? []].some((other) => carried.includes(other) && isLinked(other, mark) && reaches(other, year) && gapTo(other.years, year) < gap);
+              // The figure of a town does not come back beyond the years that a carried figure for its colony has filled, nor one for goods
+              // beyond the years of a line.
+              const isPast = taken(mark, year).some((other) => (isGoods(mark) ? other.kept.flow !== undefined : isLesser(mark) && !isLesser(other) && gapTo(other.years, year) > 0));
+              if (isNearerSame || isCountedNearer || isLinkedNearer || isPast || isDistrictBeside(mark, (other) => reaches(other, year)) || this.isTooMuch(mark, year, reaches)) ended.add(key);
+              else if (taken(mark, year).length === 0 && !this.isNearer(nearer.get(mark) ?? [], mark, year) && !this.isAtOdds(mark, year, at(year), breaks) && !isLeftBehind(mark, year)) at(year).add(mark);
+            }
+          }
+        }
+      }
+      stand((mark, year) => !isDistrictBeside(mark, (other) => at(year).has(other)));
+    };
+    settle(marks.filter((mark) => !isGoods(mark)), [(mark) => !mark.wide && !isLesser(mark), (mark) => !mark.wide && isLesser(mark), ({ wide }) => wide]);
+    settle(marks.filter(isGoods), [({ wide }) => !wide, ({ wide }) => wide]);
+
     const years = new Map(marks.map((mark) => [mark, [] as number[]]));
     for (let year = FIRST; year <= LAST; year += 1) {
-      const nearest = slots.flatMap((slot) => {
-        if (this.blank.get(slot[0]?.kept.flow?.overlap ?? '')?.includes(year)) return [];
-        const near = slot.filter((mark) => gapTo(mark.years, year) === 0 || (!mark.once && gapTo(mark.years, year) <= REACH && isThere(mark, year)));
-        const rank = (mark: Mark): number[] => [Number(isPart(mark)), gapTo(mark.years, year), ...mark.order];
-        return near.sort((a, b) => compare(rank(a), rank(b)) || byId(a, b)).slice(0, 1);
-      });
-      // A region gives way to a record of one place in it, but not in a year when its own shipments were counted.
-      const givesWay = (mark: Mark): boolean => mark.wide && !(mark.kept.flow?.kind === 'counted' && gapTo(mark.years, year) === 0);
-      const rank = (mark: Mark): number[] => [Number(!mark.whole), Number(!mark.kept.flow), Number(givesWay(mark)), Number(isLesser(mark)), gapTo(mark.years, year), depth(mark)];
-      nearest.sort((a, b) => compare(rank(a), rank(b)) || byId(a, b));
-      const chosen: Mark[] = [];
-      for (const mark of nearest) {
-        if (chosen.some((other) => clashes.get(mark)?.has(other))) continue;
-        chosen.push(mark);
-      }
-      for (const mark of chosen) if (!this.isLeftAlone(mark, chosen)) years.get(mark)?.push(year);
+      const chosen = [...at(year)];
+      for (const mark of chosen) if (gapTo(mark.years, year) === 0 || !(this.isLeftAlone(mark, chosen) || this.isTooFew(mark, chosen))) years.get(mark)?.push(year);
     }
     return marks.map((mark) => ({ mark, drawn: spans(years.get(mark) ?? []) })).filter(({ drawn }) => drawn.length > 0).sort((a, b) => byId(a.mark, b.mark));
+  }
+
+  /** True when a return of a wider group, with a number of its own for this place, is nearer to the year, or as near and read where this figure was not. */
+  private isNearer(returns: Mark[], mark: Mark, year: number): boolean {
+    const gap = gapTo(mark.years, year);
+    return returns.some((wide) => gapTo(wide.years, year) < gap || (gapTo(wide.years, year) === gap && mark.kept.fact?.unread === true && wide.kept.fact?.unread !== true));
   }
 
   crossings(): Crossings {

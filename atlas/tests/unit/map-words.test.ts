@@ -27,7 +27,7 @@ it('names a line of goods as its page does, and never calls Native captives "sol
 });
 
 it('draws those whom a total of the same year has beside its groups as not divided, with its own range, and says so', () => {
-  const mark = markOf('santo_domingo', 1785), { total } = mark, drawn = pieces(mark), sum = (key: 'low' | 'high') => drawn.reduce((all, piece) => all + piece[key], 0);
+  const mark = markOf('barbados', 1629), { total } = mark, drawn = pieces(mark), sum = (key: 'low' | 'high') => drawn.reduce((all, piece) => all + piece[key], 0);
   expect(drawn.map(({ part }) => part)).toEqual(['enslaved', 'undivided']);
   expect([sum('low'), sum('high')]).toEqual([total!.low, total!.high]);
   expect(drawn[1]!.kind).toBe(total!.kind);

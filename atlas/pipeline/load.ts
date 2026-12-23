@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { AreaProperties, Holding } from '../src/model/data.ts';
 import type { Cite } from '../src/model/types.ts';
 import { readRules } from './validate.ts';
-import type { FactsFile, Overlap, Rules } from './validate.ts';
+import type { Break, FactsFile, Overlap, Rules } from './validate.ts';
 
 /** What every dossier item has. */
 export interface Entry {
@@ -125,6 +125,8 @@ export interface Inputs {
   places: CuratedPlace[];
   rules: Rules;
   overlaps: Overlap[];
+  /** curation/breaks.json: the years across which no figure is carried. */
+  breaks: Break[];
   holdings: Holding[];
   transfers: Transfer[];
   areas: AreasFile;
@@ -160,6 +162,7 @@ export function load(root: string): Inputs {
     places: read<CuratedPlace[]>('curation/places.json'),
     rules: readRules(root),
     overlaps: read<Overlap[]>('curation/overlaps.json'),
+    breaks: read<Break[]>('curation/breaks.json'),
     holdings: read<Holding[]>('curation/holdings/caribbean.json'),
     transfers: read<Transfer[]>('curation/transfers.json'),
     areas: JSON.parse(areasText) as AreasFile,

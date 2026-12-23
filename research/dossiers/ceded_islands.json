@@ -1,7 +1,7 @@
 {
  "id": "ceded_islands",
  "id_counter": {
-  "obs": 84,
+  "obs": 92,
   "eco": 9,
   "life": 22,
   "rel": 36,
@@ -67,7 +67,7 @@
    "value": 1718,
    "unit": "persons",
    "scope": "Dominica",
-   "note": "First British return. Raynal gives only about 600 whites and 2,000 enslaved at the peace.",
+   "note": "From a return that Thomas Southey printed in 1827, under the year 1763.",
    "source_ids": [
     "southey2"
    ],
@@ -97,7 +97,7 @@
    "value": 5872,
    "unit": "persons",
    "scope": "Dominica",
-   "note": "First British return. Raynal gives only about 600 whites and 2,000 enslaved at the peace.",
+   "note": "From a return that Thomas Southey printed in 1827, under the year 1763.",
    "source_ids": [
     "southey2"
    ],
@@ -112,7 +112,7 @@
    "value": 3350,
    "unit": "persons",
    "scope": "Dominica",
-   "note": "Peak of the first land boom.",
+   "note": "The same return has 750 free Black people.",
    "source_ids": [
     "southey2"
    ],
@@ -127,12 +127,12 @@
    "value": 18753,
    "unit": "persons",
    "scope": "Dominica",
-   "note": "Peak of the first land boom.",
+   "note": "The lieutenant-governor said that 6,000 more enslaved people were needed each year.",
    "source_ids": [
     "southey2"
    ],
    "verification": "read_in_source",
-   "evidence": "The population of Dominica was returned at 3350 Whites, 750 free Negroes, and 18,753 slaves."
+   "evidence": "The population of Dominica was returned at 3350 Whites, 750 free Negroes, and 18,753 slaves. Lieutenant-Governor Stuart stated, that 6000 Negroes were annually necessary, which would cost £30 per head."
   },
   {
    "id": "ceded_islands/obs/009",
@@ -218,7 +218,7 @@
    "value": 1594,
    "unit": "persons",
    "scope": "Dominica",
-   "note": "From Sir William Young's Common-place Book. Young says his 1805 figures for this island come from an actual return.",
+   "note": "From Sir William Young's Common-place Book.",
    "source_ids": [
     "southey3",
     "young1807"
@@ -281,7 +281,7 @@
    "value": 53,
    "unit": "persons",
    "scope": "Grenada",
-   "note": "Southey: \"free people of colour\". Raynal: \"free savages or mulattoes\", so some were probably Kalinago. Printed in words.",
+   "note": "Southey calls them \"free people of colour\". The source prints the number in words.",
    "source_ids": [
     "southey2"
    ],
@@ -416,7 +416,7 @@
    "value": 1125,
    "unit": "persons",
    "scope": "Grenada and the British Grenadines",
-   "note": "Southey himself calls this \"a remarkable number of free Negroes\". The jump from 415 in 1771 and 210 in 1777 may be a change in counting.",
+   "note": "Southey himself calls this \"a remarkable number of free Negroes\".",
    "source_ids": [
     "southey2"
    ],
@@ -446,7 +446,7 @@
    "value": 1100,
    "unit": "persons",
    "scope": "Grenada",
-   "note": "From Sir William Young's Common-place Book. Young says his 1805 figures for this island are an estimate, not a return.",
+   "note": "From Sir William Young's Common-place Book.",
    "source_ids": [
     "southey3",
     "young1807"
@@ -462,7 +462,7 @@
    "value": 800,
    "unit": "persons",
    "scope": "Grenada",
-   "note": "From Sir William Young's Common-place Book. Young says his 1805 figures for this island are an estimate, not a return. The source's words are 'free Negroes' or 'free people of colour'; the count covers Black and mixed-descent people together.",
+   "note": "From Sir William Young's Common-place Book. The source's words are 'free Negroes' or 'free people of colour'; the count covers Black and mixed-descent people together.",
    "source_ids": [
     "southey3",
     "young1807"
@@ -478,7 +478,7 @@
    "value": 20000,
    "unit": "persons",
    "scope": "Grenada",
-   "note": "From Sir William Young's Common-place Book. Young says his 1805 figures for this island are an estimate, not a return. A sugar table under the same year gives 21,000.",
+   "note": "From Sir William Young's Common-place Book.",
    "source_ids": [
     "southey3",
     "young1807"
@@ -524,7 +524,7 @@
    "value": 2000,
    "unit": "persons",
    "scope": "St Vincent: Garifuna (\"Black Caribs\")",
-   "note": "British estimates, made while officials wanted the land. The 4,633 people captured in 1796 suggest it was far too low.",
+   "note": "From Thomas Southey’s history of 1827, under the year 1763.",
    "source_ids": [
     "southey2"
    ],
@@ -539,7 +539,7 @@
    "value": 4633,
    "unit": "persons",
    "scope": "St Vincent: Garifuna who had surrendered since 4 July 1796",
-   "note": "A count of prisoners, not of the whole people.",
+   "note": "The count runs from 4 July 1796 and takes in women and children.",
    "source_ids": [
     "southey3"
    ],
@@ -599,7 +599,7 @@
    "value": 16500,
    "unit": "persons",
    "scope": "St Vincent",
-   "note": "From Sir William Young's Common-place Book. Young says his 1805 figures for this island come from an actual return. A sugar table under the same year gives 15,000.",
+   "note": "From Sir William Young's Common-place Book.",
    "source_ids": [
     "southey3",
     "young1807"
@@ -625,32 +625,46 @@
   {
    "id": "ceded_islands/obs/041",
    "metric": "population",
-   "group": "mixed",
+   "group": "african_free",
    "year": 1772,
    "value": 663,
    "unit": "persons",
    "scope": "St Lucia (French)",
-   "note": "Breen's column headed 'Coloured'.",
+   "note": "Breen heads this column 'Coloured'. Raynal prints the same number, for 1 January 1772, as free Black people.",
    "source_ids": [
-    "breen1844"
+    "breen1844",
+    "raynal1776"
    ],
    "verification": "read_in_source",
-   "evidence": "1772 1789 1810 1 1825 * 1843 2,018 2,198 1,210 1,194 1,039 663 1,588 1,878 3,871 5,287 12,795 17,992 14,397 13,530 14,368 15,476 21,778 17,485 18,595 20,694"
+   "evidence": "1772 1789 1810 1 1825 * 1843 2,018 2,198 1,210 1,194 1,039 663 1,588 1,878 3,871 5,287 12,795 17,992 14,397 13,530 14,368 15,476 21,778 17,485 18,595 20,694",
+   "more_evidence": [
+    {
+     "source_id": "raynal1776",
+     "evidence": "On the firft of January, 1772 [...] that of the blacks to 663 freemen, and 12,795 flaves"
+    }
+   ]
   },
   {
    "id": "ceded_islands/obs/042",
    "metric": "population",
-   "group": "african_all",
+   "group": "african_enslaved",
    "year": 1772,
    "value": 12795,
    "unit": "persons",
    "scope": "St Lucia (French)",
-   "note": "Breen's column headed 'Blacks'. It is not split into free and enslaved. The scan lists whole columns; each row was checked against its total.",
+   "note": "Breen heads this column 'Blacks'. Raynal prints the same number, for 1 January 1772, as enslaved people.",
    "source_ids": [
-    "breen1844"
+    "breen1844",
+    "raynal1776"
    ],
    "verification": "read_in_source",
-   "evidence": "1772 1789 1810 1 1825 * 1843 2,018 2,198 1,210 1,194 1,039 663 1,588 1,878 3,871 5,287 12,795 17,992 14,397 13,530 14,368 15,476 21,778 17,485 18,595 20,694"
+   "evidence": "1772 1789 1810 1 1825 * 1843 2,018 2,198 1,210 1,194 1,039 663 1,588 1,878 3,871 5,287 12,795 17,992 14,397 13,530 14,368 15,476 21,778 17,485 18,595 20,694",
+   "more_evidence": [
+    {
+     "source_id": "raynal1776",
+     "evidence": "On the firft of January, 1772 [...] that of the blacks to 663 freemen, and 12,795 flaves"
+    }
+   ]
   },
   {
    "id": "ceded_islands/obs/043",
@@ -733,12 +747,13 @@
    "year": 1791,
    "value": 15102,
    "unit": "persons",
-   "scope": "Tobago (French)",
-   "note": "About 94 per cent enslaved, according to the same page.",
+   "scope": "Tobago",
+   "note": "The study says that about 94 per cent of these people were enslaved.",
    "source_ids": [
     "countrystudies"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Its population in 1791 was 15,102, about 94 percent of whom were slaves."
   },
   {
    "id": "ceded_islands/obs/049",
@@ -843,13 +858,19 @@
    "value": 4600,
    "unit": "hogsheads of sugar",
    "scope": "Dominica",
-   "note": "One year's exports. The words \"Average 1805\" in the heading belong to the rum, cotton and coffee columns in Young's book, which Southey copied. The sugar column adds up to its printed total.",
+   "note": "Hogsheads of 13 hundredweight. One year's exports. The words \"Average 1805\" in the heading belong to the rum, cotton and coffee columns in Young's book, which Southey copied. The sugar column adds up to its printed total.",
    "source_ids": [
     "southey3",
     "young1807b"
    ],
    "verification": "read_in_source",
-   "evidence": "Table of West India Exports, | Return to H.C., 1806, Sor 1895. ’ Average 1805. Hhds. of Sugar. Negroes. Jamaica - - 126,000 - 260,000 Barbadoes - 9,000 | - 62,500 nae Se = é 3,200 | - 36,000 St. Kitt’s - - 8,000 | - 26,000 Nevis - = 92,400] - 9,000 Montserrat - 2,000; - 9,000 Tortola, &c. + 2,500 | - 8,500 Dominica - ~ 4,600 | - 22,083 St. Vincent’s - 17,200 | - 15,000 Grenada - - 14,000{ - 21,000 Tobago - - 15,327 | - 14,883"
+   "evidence": "Table of West India Exports, | Return to H.C., 1806, Sor 1895. ’ Average 1805. Hhds. of Sugar. Negroes. Jamaica - - 126,000 - 260,000 Barbadoes - 9,000 | - 62,500 nae Se = é 3,200 | - 36,000 St. Kitt’s - - 8,000 | - 26,000 Nevis - = 92,400] - 9,000 Montserrat - 2,000; - 9,000 Tortola, &c. + 2,500 | - 8,500 Dominica - ~ 4,600 | - 22,083 St. Vincent’s - 17,200 | - 15,000 Grenada - - 14,000{ - 21,000 Tobago - - 15,327 | - 14,883",
+   "more_evidence": [
+    {
+     "source_id": "young1807b",
+     "evidence": "Hogshead 13 Cwt."
+    }
+   ]
   },
   {
    "id": "ceded_islands/obs/055",
@@ -859,13 +880,19 @@
    "value": 17200,
    "unit": "hogsheads of sugar",
    "scope": "St Vincent",
-   "note": "One year's exports. The words \"Average 1805\" in the heading belong to the rum, cotton and coffee columns in Young's book, which Southey copied. The sugar column adds up to its printed total. By now former Garifuna land was open to planters.",
+   "note": "Hogsheads of 13 hundredweight. One year's exports. The words \"Average 1805\" in the heading belong to the rum, cotton and coffee columns in Young's book, which Southey copied. The sugar column adds up to its printed total. By now former Garifuna land was open to planters.",
    "source_ids": [
     "southey3",
     "young1807b"
    ],
    "verification": "read_in_source",
-   "evidence": "Table of West India Exports, | Return to H.C., 1806, Sor 1895. ’ Average 1805. Hhds. of Sugar. Negroes. Jamaica - - 126,000 - 260,000 Barbadoes - 9,000 | - 62,500 nae Se = é 3,200 | - 36,000 St. Kitt’s - - 8,000 | - 26,000 Nevis - = 92,400] - 9,000 Montserrat - 2,000; - 9,000 Tortola, &c. + 2,500 | - 8,500 Dominica - ~ 4,600 | - 22,083 St. Vincent’s - 17,200 | - 15,000 Grenada - - 14,000{ - 21,000 Tobago - - 15,327 | - 14,883"
+   "evidence": "Table of West India Exports, | Return to H.C., 1806, Sor 1895. ’ Average 1805. Hhds. of Sugar. Negroes. Jamaica - - 126,000 - 260,000 Barbadoes - 9,000 | - 62,500 nae Se = é 3,200 | - 36,000 St. Kitt’s - - 8,000 | - 26,000 Nevis - = 92,400] - 9,000 Montserrat - 2,000; - 9,000 Tortola, &c. + 2,500 | - 8,500 Dominica - ~ 4,600 | - 22,083 St. Vincent’s - 17,200 | - 15,000 Grenada - - 14,000{ - 21,000 Tobago - - 15,327 | - 14,883",
+   "more_evidence": [
+    {
+     "source_id": "young1807b",
+     "evidence": "Hogshead 13 Cwt."
+    }
+   ]
   },
   {
    "id": "ceded_islands/obs/056",
@@ -875,13 +902,19 @@
    "value": 14000,
    "unit": "hogsheads of sugar",
    "scope": "Grenada",
-   "note": "One year's exports. The words \"Average 1805\" in the heading belong to the rum, cotton and coffee columns in Young's book, which Southey copied. The sugar column adds up to its printed total.",
+   "note": "Hogsheads of 13 hundredweight. One year's exports. The words \"Average 1805\" in the heading belong to the rum, cotton and coffee columns in Young's book, which Southey copied. The sugar column adds up to its printed total.",
    "source_ids": [
     "southey3",
     "young1807b"
    ],
    "verification": "read_in_source",
-   "evidence": "Table of West India Exports, | Return to H.C., 1806, Sor 1895. ’ Average 1805. Hhds. of Sugar. Negroes. Jamaica - - 126,000 - 260,000 Barbadoes - 9,000 | - 62,500 nae Se = é 3,200 | - 36,000 St. Kitt’s - - 8,000 | - 26,000 Nevis - = 92,400] - 9,000 Montserrat - 2,000; - 9,000 Tortola, &c. + 2,500 | - 8,500 Dominica - ~ 4,600 | - 22,083 St. Vincent’s - 17,200 | - 15,000 Grenada - - 14,000{ - 21,000 Tobago - - 15,327 | - 14,883"
+   "evidence": "Table of West India Exports, | Return to H.C., 1806, Sor 1895. ’ Average 1805. Hhds. of Sugar. Negroes. Jamaica - - 126,000 - 260,000 Barbadoes - 9,000 | - 62,500 nae Se = é 3,200 | - 36,000 St. Kitt’s - - 8,000 | - 26,000 Nevis - = 92,400] - 9,000 Montserrat - 2,000; - 9,000 Tortola, &c. + 2,500 | - 8,500 Dominica - ~ 4,600 | - 22,083 St. Vincent’s - 17,200 | - 15,000 Grenada - - 14,000{ - 21,000 Tobago - - 15,327 | - 14,883",
+   "more_evidence": [
+    {
+     "source_id": "young1807b",
+     "evidence": "Hogshead 13 Cwt."
+    }
+   ]
   },
   {
    "id": "ceded_islands/obs/057",
@@ -891,13 +924,19 @@
    "value": 15327,
    "unit": "hogsheads of sugar",
    "scope": "Tobago",
-   "note": "One year's exports. The words \"Average 1805\" in the heading belong to the rum, cotton and coffee columns in Young's book, which Southey copied. The sugar column adds up to its printed total. Young says again on another page that Tobago made 15,327 hogsheads in 1805.",
+   "note": "Hogsheads of 13 hundredweight. One year's exports. The words \"Average 1805\" in the heading belong to the rum, cotton and coffee columns in Young's book, which Southey copied. The sugar column adds up to its printed total. Young says again on another page that Tobago made 15,327 hogsheads in 1805.",
    "source_ids": [
     "southey3",
     "young1807b"
    ],
    "verification": "read_in_source",
-   "evidence": "Table of West India Exports, | Return to H.C., 1806, Sor 1895. ’ Average 1805. Hhds. of Sugar. Negroes. Jamaica - - 126,000 - 260,000 Barbadoes - 9,000 | - 62,500 nae Se = é 3,200 | - 36,000 St. Kitt’s - - 8,000 | - 26,000 Nevis - = 92,400] - 9,000 Montserrat - 2,000; - 9,000 Tortola, &c. + 2,500 | - 8,500 Dominica - ~ 4,600 | - 22,083 St. Vincent’s - 17,200 | - 15,000 Grenada - - 14,000{ - 21,000 Tobago - - 15,327 | - 14,883"
+   "evidence": "Table of West India Exports, | Return to H.C., 1806, Sor 1895. ’ Average 1805. Hhds. of Sugar. Negroes. Jamaica - - 126,000 - 260,000 Barbadoes - 9,000 | - 62,500 nae Se = é 3,200 | - 36,000 St. Kitt’s - - 8,000 | - 26,000 Nevis - = 92,400] - 9,000 Montserrat - 2,000; - 9,000 Tortola, &c. + 2,500 | - 8,500 Dominica - ~ 4,600 | - 22,083 St. Vincent’s - 17,200 | - 15,000 Grenada - - 14,000{ - 21,000 Tobago - - 15,327 | - 14,883",
+   "more_evidence": [
+    {
+     "source_id": "young1807b",
+     "evidence": "Hogshead 13 Cwt."
+    }
+   ]
   },
   {
    "id": "ceded_islands/obs/058",
@@ -923,7 +962,7 @@
    "unit": "hundredweight",
    "scope": "Grenada, 20 January 1763 to 20 January 1764",
    "place": "grenada",
-   "note": "The first year after the war. Coffee exports were 1,707,305 lb. Pitman, from Colonial Office papers, has 4,126,363 lb of sugar (about 36,800 cwt) for the ten months before.",
+   "note": "Coffee exports were 1,707,305 lb. Pitman, from Colonial Office papers, has 4,126,363 lb of sugar (about 36,800 cwt) for the ten months before.",
    "normalized": {
     "value": 3382,
     "unit": "tonnes",
@@ -990,7 +1029,7 @@
    "unit": "hundredweight a year",
    "scope": "Dominica, entered as British-grown, yearly average 1767-1769",
    "place": "dominica",
-   "note": "From customs returns laid before the House of Commons in 1806. The same return has three times as much coffee. Year by year: 1767 8,764, 1768 1,499, 1769 1,560.",
+   "note": "From customs returns laid before the House of Commons in 1806. The same return has three times as much coffee.",
    "normalized": {
     "value": 200,
     "unit": "tonnes",
@@ -1230,12 +1269,12 @@
    "value": 92,
    "unit": "persons",
    "scope": "Carriacou",
-   "note": "The first French census of the island: 92 whites, 92 \"blacks\" and 15 \"mulattoes\", 199 people in all.",
+   "note": "White people in what the website calls the first census of the island: 199 people in all.",
    "source_ids": [
-    "gapc_wiki_carriacou",
     "carriacou_history"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "1750, the first census of the island was conducted. It recorded 199 people (92 Whites, 92 Blacks and 15 Mixed Race, people of African descent were mostly enslaved) living in Carriacou."
   },
   {
    "id": "ceded_islands/obs/075",
@@ -1245,14 +1284,14 @@
    "value": 107,
    "unit": "persons",
    "scope": "Carriacou",
-   "note": "The first French census of the island: 92 whites, 92 \"blacks\" and 15 \"mulattoes\", 199 people in all. The websites say people of African descent were mostly enslaved, without a number.",
+   "note": "92 Black people and 15 of mixed descent, beside 92 white people, in what the website calls the first census of the island. Most of them were enslaved, it says, but it gives no number.",
    "derived": true,
-   "formula": "92 \"blacks\" + 15 \"mulattoes\" = 107",
+   "formula": "92 “Blacks” + 15 “Mixed Race” = 107",
    "source_ids": [
-    "gapc_wiki_carriacou",
     "carriacou_history"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "1750, the first census of the island was conducted. It recorded 199 people (92 Whites, 92 Blacks and 15 Mixed Race, people of African descent were mostly enslaved) living in Carriacou."
   },
   {
    "id": "ceded_islands/obs/076",
@@ -1293,7 +1332,7 @@
    "value": 100,
    "unit": "persons",
    "scope": "St Vincent: Kalinago (\"Red\" or \"Yellow\" Caribs)",
-   "note": "The same estimate, which appears to be by Maximin de Bompar, governor general of the French Windward Islands; seen only in search extracts. Its words are \"Red Caribs\". Hulme says that estimates for the middle of the century run from 100 to 500. An outside return of 1735 had 4,000.",
+   "note": "The same estimate, which appears to be by Maximin de Bompar, governor general of the French Windward Islands. Its words are \"Red Caribs\". An outside return of 1735 had 4,000.",
    "source_ids": [
     "gapc_taylor2012",
     "gapc_hulme"
@@ -1309,7 +1348,7 @@
    "high": 10000,
    "unit": "people",
    "scope": "St Vincent",
-   "note": "A Jesuit's estimate, printed in 1655; no one counted. The source writes the numbers as words, “neuf a dix nulie” (the scan's reading of “neuf à dix mille”). He says only Kalinago lived there, in several villages under their own captains.",
+   "note": "Printed in 1655. The source writes the numbers as words, “neuf a dix nulie” (the scan's reading of “neuf à dix mille”). He says only Kalinago lived there, in several villages under their own captains.",
    "source_ids": [
     "gape_pelleprat"
    ],
@@ -1339,12 +1378,24 @@
    "value": 3000,
    "unit": "persons",
    "scope": "St Vincent: Garifuna (\"Black Charaibs, or free Negroes\")",
-   "note": "Sir William Young, who wrote to justify their removal. Another British figure for the same year is 2,000. Young puts the Kalinago ('Red Charaibs') at about 100. In 1787 a neighbour wrote that most had moved to Tobago and Trinidad.",
+   "note": "The writer is Sir William Young. He puts the Kalinago ('Red Charaibs') at about 100; Edwards says that not more than a hundred families of them were left. In 1787 a neighbour, George Davidson, wrote that the Garifuna had driven the Kalinago to the leeward side, and that most had gone to Tobago and Trinidad.",
    "source_ids": [
-    "young1795"
+    "young1795",
+    "gapf_davidson1787",
+    "edwards1793"
    ],
    "verification": "read_in_source",
-   "evidence": "The island was at that time inhabited by about 3000 Black Charaibs, or free. Negroes, by 4000 French (their Negroes included), and by about 100 Red Cha- raibs, or Indians; so reduced were that aboriginal people"
+   "evidence": "The island was at that time inhabited by about 3000 Black Charaibs, or free. Negroes, by 4000 French (their Negroes included), and by about 100 Red Cha- raibs, or Indians; so reduced were that aboriginal people",
+   "more_evidence": [
+    {
+     "source_id": "gapf_davidson1787",
+     "evidence": "drove the Yellow Caribbs to the Leeward part of the land [...] The greater part of the latter went to the Iflands of Tobago and % rinidade"
+    },
+    {
+     "source_id": "edwards1793",
+     "evidence": "Yellow Cha- raibes, not more than a hundred families ſurvived in 1763"
+    }
+   ]
   },
   {
    "id": "ceded_islands/obs/082",
@@ -1391,23 +1442,149 @@
    ],
    "verification": "read_in_source",
    "evidence": "several hundred persons of all descriptions surrendered. [...] On the 26th of October, the numbers that had surrendered amounted to 5,080, men, women and children [...] since the 4th of July 725 brigands had surrendered, and 4633 Caribs, including women and children"
+  },
+  {
+   "id": "ceded_islands/obs/085",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1763,
+   "value": 12000,
+   "unit": "persons",
+   "scope": "Grenada and the British Grenadines",
+   "note": "The same return has 1,225 white and 455 free Black people.",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The population of the Grenadas was returned at 1225 Whites, 455 free Negroes, and 12,000 slaves."
+  },
+  {
+   "id": "ceded_islands/obs/086",
+   "metric": "population",
+   "group": "european",
+   "year": 1766,
+   "value": 2020,
+   "unit": "persons",
+   "scope": "Dominica",
+   "note": "The same return has 8,497 enslaved people, and no line for free Black people.",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The population of Dominica was returned at 2020 Whites, and 8497 slaves."
+  },
+  {
+   "id": "ceded_islands/obs/087",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1766,
+   "value": 8497,
+   "unit": "persons",
+   "scope": "Dominica",
+   "note": "The same return has 2,020 white people.",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The population of Dominica was returned at 2020 Whites, and 8497 slaves."
+  },
+  {
+   "id": "ceded_islands/obs/088",
+   "metric": "population",
+   "group": "european",
+   "year": 1771,
+   "value": 1661,
+   "unit": "persons",
+   "scope": "Grenada and the British Grenadines",
+   "note": "Grenada and the smaller islands ruled with it.",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The population-return for this year, for the Grenadas, was 1661 Whites, 415 free Negroes, and 26,211 slaves."
+  },
+  {
+   "id": "ceded_islands/obs/089",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1773,
+   "value": 750,
+   "unit": "persons",
+   "scope": "Dominica",
+   "note": "The source’s words are “free Negroes”.",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The population of Dominica was returned at 3350 Whites, 750 free Negroes, and 18,753 slaves."
+  },
+  {
+   "id": "ceded_islands/obs/090",
+   "metric": "population",
+   "group": "european",
+   "year": 1780,
+   "value": 1066,
+   "unit": "persons",
+   "scope": "Dominica, under French occupation",
+   "note": "France held the island from 1778 to 1783.",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The population of Dominica was returned at 1066 Whites, 543 free Negroes, and 12,713 slaves."
+  },
+  {
+   "id": "ceded_islands/obs/091",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1780,
+   "value": 543,
+   "unit": "persons",
+   "scope": "Dominica, under French occupation",
+   "note": "The source’s words are “free Negroes”.",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The population of Dominica was returned at 1066 Whites, 543 free Negroes, and 12,713 slaves."
+  },
+  {
+   "id": "ceded_islands/obs/092",
+   "metric": "population",
+   "group": "european",
+   "year": 1783,
+   "value": 996,
+   "unit": "persons",
+   "scope": "Grenada and the British Grenadines",
+   "note": "Grenada and the smaller islands ruled with it.",
+   "source_ids": [
+    "southey2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The return of the population of the Grenades, for this year, was 996 Whites, 1125 free Negroes, and 24,620 slaves. This is a remarkable number of free Negroes."
   }
  ],
  "economy": [
   {
    "id": "ceded_islands/eco/001",
    "commodity": "Provisions, poultry and cotton",
-   "from": 1700,
-   "to": 1750,
+   "from": 1732,
+   "to": 1732,
    "rank": 5,
-   "labour": "Kalinago families, French smallholders and a few hundred enslaved people",
+   "labour": "French settlers, a few free people of colour and 338 enslaved people",
    "destination": "Martinique",
-   "text": "Before sugar, Dominica was Martinique's kitchen garden. In 1732 its settlers raised poultry, grew provisions for Martinique and tended about 72,000 cotton shrubs.",
+   "text": "In 1732 French settlers, a few free people of colour and 338 enslaved people raised poultry on Dominica, grew provisions for Martinique and tended about 72,000 cotton shrubs.",
    "source_ids": [
     "raynal1783"
    ],
    "verification": "read_in_source",
-   "evidence": "They were all employed in breeding poultry, in raifing provifions for the confumption of Martinico^ and in cultivating feventy-two thoufand two hun.- dred cotton fhrubs."
+   "evidence": "They were all employed in breeding poultry, in raifing provifions for the confumption of Martinico^ and in cultivating feventy-two thoufand two hun.- dred cotton fhrubs.",
+   "more_evidence": [
+    {
+     "source_id": "raynal1783",
+     "evidence": "three hundred and forty-nine French- men occupied a part of the coaft [...] twenty-three free Mulattoes, and three hundred and thirty-eight flaves"
+    }
+   ]
   },
   {
    "id": "ceded_islands/eco/002",
@@ -1416,7 +1593,7 @@
    "to": 1762,
    "rank": 2,
    "labour": "Enslaved Africans",
-   "destination": "France, largely through Martinique",
+   "destination": "not stated in the source",
    "text": "By 1753 French Grenada had 83 sugar plantations and 2.7 million coffee trees.",
    "source_ids": [
     "southey2"
@@ -1432,7 +1609,7 @@
    "to": 1779,
    "rank": 1,
    "labour": "Enslaved Africans, about 18,000 of them on sugar estates",
-   "destination": "Britain",
+   "destination": "not named by Edwards; customs accounts of 1770 and 1773 show much of the sugar going to Britain",
    "text": "In 1776 Grenada and its dependencies exported goods worth at least £600,000 sterling. The sugar came from 106 plantations worked by 18,293 enslaved people.",
    "source_ids": [
     "edwards1793"
@@ -1447,7 +1624,7 @@
    "to": 1764,
    "rank": 4,
    "labour": "French smallholders and enslaved people",
-   "destination": "Martinique and France",
+   "destination": "not stated in the source",
    "text": "About 1764 St Vincent produced 12,000 rolls (andouilles) of tobacco, 7,900 hundredweight of cocoa and 14,700 of coffee.",
    "source_ids": [
     "southey2"
@@ -1477,7 +1654,7 @@
    "from": 1766,
    "to": 1793,
    "rank": 1,
-   "labour": "Merchants and ship crews; the enslaved themselves were the cargo",
+   "labour": "Merchants and ship crews",
    "destination": "French and Spanish colonies",
    "text": "Trading vessels from most of the foreign West Indies came to Dominica. French and Spanish buyers bought large numbers of captives there, along with British goods, and paid in bullion, indigo and cotton.",
    "source_ids": [
@@ -1494,8 +1671,8 @@
    "to": 1789,
    "rank": 3,
    "labour": "Enslaved Africans",
-   "destination": "France",
-   "text": "St Lucia came late to sugar. Its first estate began at Vieux Fort in April 1765; about 30 were established when the 1780 hurricane destroyed most of their buildings.",
+   "destination": "not stated in the source",
+   "text": "St Lucia came late to sugar. Its first estate began at Vieux Fort in April 1765; at least 30 were established when the 1780 hurricane destroyed most of their buildings.",
    "source_ids": [
     "breen1844"
    ],
@@ -1509,7 +1686,7 @@
    "to": 1790,
    "rank": 3,
    "labour": "Enslaved Africans",
-   "destination": "Britain; France from 1781",
+   "destination": "not stated in the source",
    "text": "Ants destroyed much of Tobago's early cane. Planters turned to cotton, about 800,000 lb a crop, and to indigo.",
    "source_ids": [
     "raynal1783"
@@ -1524,7 +1701,7 @@
    "to": 1795,
    "rank": 5,
    "labour": "Garifuna men and women; a few enslaved workers",
-   "destination": "St Vincent planters; Martinique",
+   "destination": "St Vincent planters",
    "text": "A Garifuna canoe crew of ten could take forty hogsheads of sugar out to a ship in one morning, for a dollar a man. Du Vallée, brother of the chief Chatoyer, grew cotton with nine enslaved workers.",
    "source_ids": [
     "youngtour"
@@ -1572,7 +1749,7 @@
    "id": "ceded_islands/life/004",
    "aspect": "work",
    "period": "1788",
-   "text": "In Dominica each enslaved family had a garden to work on Sundays, and usually one more day a week, except during the sugar harvest.",
+   "text": "By an account given to the Privy Council, each enslaved family in Dominica had a garden to work on Sundays, and usually one more day a week, except during the sugar harvest.",
    "source_ids": [
     "report1789"
    ],
@@ -1671,7 +1848,7 @@
    "id": "ceded_islands/life/012",
    "aspect": "family",
    "period": "1788",
-   "text": "In the French islands, Tobago above all, an enslaved woman's work was cut according to how many children she had. With six, she was freed.",
+   "text": "The Privy Council was told that in the French islands, and in Tobago in particular, an enslaved woman’s work was cut according to how many children she had. With six, she was freed.",
    "source_ids": [
     "report1789"
    ],
@@ -1705,7 +1882,7 @@
    "id": "ceded_islands/life/015",
    "aspect": "health",
    "period": "1796-1797",
-   "text": "Disease and war together destroyed whole units in St Lucia. The British 31st Regiment landed 915 strong; within a year it had lost 22 officers and 841 men.",
+   "text": "The British 31st Regiment landed in St Lucia 915 strong. Within a year it had lost 22 officers and 841 men to disease and war.",
    "source_ids": [
     "breen1844"
    ],
@@ -1727,8 +1904,8 @@
    "id": "ceded_islands/life/017",
    "aspect": "food",
    "period": "1787",
-   "text": "Garifuna ate mostly roots and vegetables, above all cassava, baked into cakes on iron plates bought from Europeans. They used little salt. Sometimes they made tumallen, a peppery sauce of cassava juice boiled with sea water and crab or crawfish. From the end of July, when young fish crowded up the rivers, hundreds of people went to gather them. Dried in the sun, the fish kept for some time.",
-   "note": "From George Davidson, a planter on their border who often judges them harshly.",
+   "text": "George Davidson, a planter on their border, wrote in 1787 that the Garifuna ate mostly roots and vegetables, above all cassava, baked into cakes on iron plates bought from Europeans. They used little salt. Sometimes they made tumallen, a peppery sauce of cassava juice boiled with sea water and crab or crawfish. From the end of July, when young fish crowded up the rivers, hundreds of people went to gather them. Dried in the sun, the fish kept for some time.",
+   "note": "Davidson often judges them harshly.",
    "source_ids": [
     "gapf_davidson1787"
    ],
@@ -1739,7 +1916,7 @@
    "id": "ceded_islands/life/018",
    "aspect": "housing",
    "period": "1787",
-   "text": "Older Garifuna houses were bent boughs set in the ground at both ends, about 14 feet by 12, neatly thatched with reed. By 1787 many were framed in hardwood posts and rafters, with woven walls and cedar doors that turned on wooden pivots.",
+   "text": "George Davidson wrote in 1787 that Garifuna houses had been bent boughs set in the ground at both ends, about 14 feet by 12, neatly thatched with reed. Now they were framed in hardwood posts and rafters, with woven walls and cedar doors that turned on wooden pivots.",
    "note": "The source writes the measurements in words.",
    "source_ids": [
     "gapf_davidson1787"
@@ -1763,7 +1940,7 @@
    "id": "ceded_islands/life/020",
    "aspect": "work",
    "period": "1780s",
-   "text": "Garifuna women carried goods for sale fifteen miles from the border to the market at Kingstown. Garifuna who had settled on English estates used their canoes to help ship the estates' goods, at a Spanish dollar a day each.",
+   "text": "By Sir William Young’s account, Garifuna women carried goods for sale fifteen miles from the border to the market at Kingstown. Garifuna who had settled on English estates used their canoes to help ship the estates' goods, at a Spanish dollar a day each.",
    "note": "Young says the women were 'laden like beasts of burden' and driven along by the men with the flat of the sword. He was making a case for expelling all the Garifuna. 'Kingston' in the source is Kingstown.",
    "source_ids": [
     "young1795"
@@ -1775,8 +1952,8 @@
    "id": "ceded_islands/life/021",
    "aspect": "learning",
    "period": "by 1788 to 1790",
-   "text": "By 1788 Methodists had built a school for Garifuna children near the Byera river. A chief's small son learned to spell, and the missionary Baxter learned their language. Then French priests on Martinique told visiting Garifuna traders that the missionaries were spies for the king of England, sent to explore their land before an army came. Faces turned gloomy, and Baxter and his wife hurried away.",
-   "note": "Told by Thomas Coke, who founded the mission. Britain did seize the land a few years later.",
+   "text": "By 1788 Methodists had built a school for Garifuna children near the Byera river. A chief's small son learned to spell, and the missionary Baxter learned their language. Then, says Thomas Coke, who founded the mission, French priests on Martinique told visiting Garifuna traders that the missionaries were spies for the king of England, sent to explore their land before an army came. Faces turned gloomy, and Baxter and his wife hurried away.",
+   "note": "Britain did seize the land a few years later.",
    "source_ids": [
     "gapf_coke1810"
    ],
@@ -1800,7 +1977,7 @@
   {
    "id": "ceded_islands/rel/001",
    "parties": [
-    "Kalinago of Dominica and St Vincent",
+    "Kalinago of Dominica, and others not named",
     "England"
    ],
    "from": 1639,
@@ -1822,7 +1999,7 @@
    "from": 1650,
    "to": 1654,
    "nature": "land_loss",
-   "text": "The French gave a chief some hatchets, knives and a barrel of brandy, called it a purchase and claimed the island. The Kalinago killed settlers they caught alone. French troops then set out to destroy them all; the last threw themselves from a cliff the French named Leapers' Hill.",
+   "text": "Raynal says that the French gave a chief some hatchets, some knives and a barrel of brandy, and imagined that they had bought the island. Du Tertre says that the chief, Kaïeroüane, asked for goods in exchange, and that his people kept their villages. War followed. The Kalinago killed settlers they caught alone. French troops set out to destroy them all, and forty people threw themselves from a cliff the French named Leapers’ Hill.",
    "note": "Raynal himself dates the French settlement to 1651. We start in 1650 because Du Tertre, the fullest account we read, has June 1650; see the disputes.",
    "source_ids": [
     "raynal1783",
@@ -1839,13 +2016,17 @@
     {
      "source_id": "raynal1783",
      "evidence": "had formed, as early as the year 1638, the projed of fettling there, yet they never carried it into execution till the year 1651"
+    },
+    {
+     "source_id": "dutertre1667",
+     "evidence": "il falloit qu'illeur donnât dé latraitteen échange [...] s'y refervant tousjours leurs Carbets & leurs habitations"
     }
    ]
   },
   {
    "id": "ceded_islands/rel/003",
    "parties": [
-    "Kalinago of Dominica, St Vincent and Grenada",
+    "Kalinago of all the islands, Dominica, St Vincent and Grenada among them",
     "France"
    ],
    "from": 1654,
@@ -1881,7 +2062,7 @@
     "Africans in St Vincent",
     "Kalinago of St Vincent"
    ],
-   "from": 1635,
+   "from": 1667,
    "to": 1763,
    "nature": "intermarriage",
    "text": "The Garifuna grew out of African and Kalinago families in St Vincent. Raynal reported three origin stories: a wrecked slave ship, escape from nearby plantations, and captives taken from the Spanish. However they came, he wrote, Kalinago families gave them their daughters in marriage.",
@@ -1889,7 +2070,8 @@
     "raynal1783"
    ],
    "verification": "read_in_source",
-   "evidence": "a race of Africans, whofe origin was never pofitively afcertained. It is faid, that a Ihip carrying Negroes for fale, foundered on the coaft of St. Vincent ; and the Haves who efcaped the wreck, were received as brethren by the favages. Others pretend that thefe Negroes were deferters, who ran away from the plantations of the neighbouring colonies. A third tradition fays, that this foreign race comes from the Blacks whom the Caribs took from the Spaniards in the firll wars between thofe Europeans and the Indians. If we may credit Du Tertre, the moft antient hiftorian, who has written an account of the An- tilles, thofe terrible favages, who were fo inve- terate againft their mailers, fpared the cap- tive llaves,brought them home, and rellored them to liberty that they might enjoy life, that is, the comiïion blelTings of nature, which no man has a right . IN THE EAST AND WEST INDIES. 37-9 a right to withhold from any of his fellow-crea- tures. Their kindnefs did not flop here: for by whatever chance thefe ftrangers were brought into the ifland, the proprietors of it gave them their daughters in marriage j and the race that fprang from this mixture, were called black Caribs."
+   "evidence": "a race of Africans, whofe origin was never pofitively afcertained. It is faid, that a Ihip carrying Negroes for fale, foundered on the coaft of St. Vincent ; and the Haves who efcaped the wreck, were received as brethren by the favages. Others pretend that thefe Negroes were deferters, who ran away from the plantations of the neighbouring colonies. A third tradition fays, that this foreign race comes from the Blacks whom the Caribs took from the Spaniards in the firll wars between thofe Europeans and the Indians. If we may credit Du Tertre, the moft antient hiftorian, who has written an account of the An- tilles, thofe terrible favages, who were fo inve- terate againft their mailers, fpared the cap- tive llaves,brought them home, and rellored them to liberty that they might enjoy life, that is, the comiïion blelTings of nature, which no man has a right . IN THE EAST AND WEST INDIES. 37-9 a right to withhold from any of his fellow-crea- tures. Their kindnefs did not flop here: for by whatever chance thefe ftrangers were brought into the ifland, the proprietors of it gave them their daughters in marriage j and the race that fprang from this mixture, were called black Caribs.",
+   "note": "The years are only a bracket. Raynal gives none; he names Du Tertre, whose book came out in 1667."
   },
   {
    "id": "ceded_islands/rel/006",
@@ -2039,7 +2221,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "since the 4th of July 725 brigands had surrendered, and 4633 Caribs, including women and children. From Baliseau, the Caribs were removed, by order of government, to the island of Rattan in the. Bay of Honduras, ‘Implements of husbandry were given them, and provisions suffi- cient to maintain them until their own crops should be ready.",
-   "recalled_part": "They had risen in March 1795 with French Republican support and fought on after Chatoyer was killed. British troops burned their houses, canoes and crops. About half the prisoners died on Baliceaux."
+   "recalled_part": "They had risen in March 1795 with French Republican support and fought on after Chatoyer was killed. British troops burned their houses, canoes and crops. That about half the prisoners died on Baliceaux we have seen only in search results."
   },
   {
    "id": "ceded_islands/rel/014",
@@ -2067,7 +2249,7 @@
    "from": 1763,
    "to": 1807,
    "nature": "land_loss",
-   "text": "By 1791 only twenty or thirty Kalinago families were left on Dominica's east coast. They supplied planters with fish, game and fine baskets. Atwood called it a country 'which was originally their own'.",
+   "text": "By 1791 no more than twenty or thirty Kalinago families were left on Dominica's east coast. They supplied planters with fish, game and fine baskets. Atwood called it a country 'which was originally their own'.",
    "source_ids": [
     "atwood1791"
    ],
@@ -2089,7 +2271,29 @@
     "gapc_honychurch"
    ],
    "verification": "read_in_source",
-   "evidence": "Dominica provided a new frontier for poorer whites and freed slaves, By 1750 the Caribs had been forced to withdraw from the leeward side of the island and settle m small groups on the rough and rocky north-east quarter* Soon they were seldom seen except when they came to trade for rum or made fishing trips along the coast."
+   "evidence": "Dominica provided a new frontier for poorer whites and freed slaves, By 1750 the Caribs had been forced to withdraw from the leeward side of the island and settle m small groups on the rough and rocky north-east quarter* Soon they were seldom seen except when they came to trade for rum or made fishing trips along the coast.",
+   "more_evidence": [
+    {
+     "source_id": "gapc_honychurch",
+     "evidence": "Luisa de Navarette, who was captured by the Kalinago during an attack on Puerto Rico in 1576 and who lived as their captive on Dominica for four years"
+    },
+    {
+     "source_id": "gapc_honychurch",
+     "evidence": "In 1564 the French captain Rene Laudonnicrc recalls"
+    },
+    {
+     "source_id": "gapc_honychurch",
+     "evidence": "In March 1607 an English group in three ships [...] landed for two days to refresh themselves"
+    },
+    {
+     "source_id": "gapc_honychurch",
+     "evidence": "On 7 February 1686, French and English officials in America signed a Treaty which included an agreement that Dominica would be a neutral island belonging only to the Kalinagos"
+    },
+    {
+     "source_id": "gapc_honychurch",
+     "evidence": "From the 1690s French lumbermen had made settlements [...] by 1727 there were fifty to sixty French families in Dominica"
+    }
+   ]
   },
   {
    "id": "ceded_islands/rel/017",
@@ -2152,13 +2356,13 @@
    "from": 1651,
    "to": 1654,
    "nature": "war",
-   "text": "After Leapers' Hill the Kalinago of Grenada's windward side fought on, killing settlers they caught alone. The French governor, Le Comte, came at dawn with 150 men. He went from house to house killing everyone he met, women and children too. He burned the houses, tore up the food crops and seized every canoe, so that no one could fetch help. He drowned on the way home.",
+   "text": "After Leapers' Hill the Kalinago of Grenada's windward side fought on, killing settlers they caught alone. The French governor, Le Comte, came at dawn with 150 men. He went from house to house killing everyone he met, women and children too. He burned the houses, tore up the food crops and seized every canoe, so that no one could fetch help. He drowned on the way home. Du Tertre gives no year for the raid.",
    "source_ids": [
     "dutertre1667"
    ],
    "verification": "read_in_source",
    "evidence": "cuoient fans mi- fericorde tous ceux qu'ilstrouvoient à la chaffe danslesbois , au tant foitpeu écartés du Fort,par ce moyen ils en maffacrerent plu- fieurs fans qu’on s’en apperceut, ny qu'on les pourfuivit; mais leur rufe ayantefté découverte; cela obligea le fieur le Cont- te de reprendre les: armes ,.& . d'aller avec:1$0. hommes: à: la Capfterre pour leur faire la guerre, & tâcher de les y furprendre, comme il avoit fait au Morne des Sauteurs […] foldats; & les ayant fürpris à la pointe du iour , il les mit en dé route, puis allant de carbet en carbet il tua tout ce qu'il ren« contra, fans pardonner aux femmes, ny aux enfans. Il fit faire -enfuite les mefmes actes d’hoftilité qu'auparavant car ilfitbrü- ‘er les cafes & arracher tous les vivres; mais ce qui rendit fa viétoire plus complerte, ce fut qu'ayant trouvé toutes les - pirogues & tous les canots dans une riviere , il s’en faifit, & leur ofta par cette prife-le moyen d'aller implorer le fecours […] par la mort déplorable de M. le Com- te ; car comme il-s'en retournoit par mer à [a Baffe-terre, cout -glorieux de l'avantage qu'il venoit de remporter fur fes en: ‘nemys,; le canot où il eftoit tourna & fe renverfa dans la mer",
-   "recalled_part": "Du Tertre gives no year for the raid, only that it came some time after Leapers' Hill. Du Tertre dates the French landing to June 1650 and the start of the war to eight months later, so early 1651. Le Comte's death is usually put in 1654."
+   "recalled_part": "Du Tertre dates the French landing to June 1650 and the start of the war to eight months later. Le Comte's death is usually put in 1654."
   },
   {
    "id": "ceded_islands/rel/021",
@@ -2201,13 +2405,19 @@
    "from": 1654,
    "to": 1654,
    "nature": "war",
-   "text": "In 1654 a ship's master had a man of St Vincent flogged raw. A drunken Frenchman then tried to shoot another in a quarrel. The Kalinago killed him in his bed, then two Jesuits and the two boys who served them. Martinique's governor sent 150 picked men with orders to kill every Kalinago and not to spare babies in the cradle. The people fought from behind a wall of canoes filled with sand. The French killed many of them, then burned and killed for eight days, until the rest reached the mountains.",
+   "text": "In 1654 a ship's master had a man of St Vincent flogged raw: a pretext for war, Du Tertre says, not its cause. A drunken Frenchman then tried to shoot another in a quarrel. The Kalinago killed him in his bed, then two Jesuits and the two boys who served them. Martinique's governor sent 150 picked men with orders to kill every Kalinago and not to spare babies in the cradle. The people fought from behind a wall of canoes filled with sand. The French killed many of them, then burned and killed for eight days, until the rest reached the mountains.",
    "source_ids": [
     "dutertre1667"
    ],
    "verification": "read_in_source",
    "evidence": "il fit attacher ceSauvagcau maft defon batteau, &le fit foüe. ter par fes matelots avec canc de cruauté , qu'ils luy déchirerent tout le corps […] Au mefine temps un François pris de vin & d’eau de vie, ayanteû querelle avec un Sauvage de lIfle de Saint Vincent, leur conteftation alla fi avant, qu'ill'eüttué, fi fon piftolet n'eût pas manque fur Iuy ; dequoy ce Sauvage ayant averti les au- tres Sauvages, ils vinrent auffi- toft en troupeau lieu où ileftoic , & l'afflommerent dans fon li&. Ceux-cy ayantcommis ce meur- tre, crûrent qu'il n'en falloir pas demeurer là; c'eft pourquoy ils furent de carbets encarbets avertirles Sauvages qu'ils avoient commencé la guerre, qu’il falloir la pourfuivre, & tuer ceux qui eftoient pour lors dansleurifle. Les plus animez fejoigni- rent à eux, & furent à la cafe des RR. PP. Iefuittes, où 1lsaf- fommerent le R. P. Aubergeon, qui celebroit atuellement la Melle, &le R.P.Guéimu qui eftoit prochel'Autel, avec deux jeunes garçons qui les fervoient […] choifi cent cinquante des plus braves hommes de fon [ile , dent aux Ant-IÎles de l'Anièrique. 45 il donna la conduite au fieur de la Pierriere fon Lieutenant : il les mic fur ce navire, dans ces barques, & furcebatteau, &les envoya à Saint Vincent, avec ordre de faire main-baffe für tous les Sauvages, & de ne pas épargner mefime les enfans au berceau: Cette petite flotc eftant arrivée à Saint Vincent, ils y trouvetent tous les Sauvages retranchez , detriere des canots & des pirogues qu'ils avoient mis boutàbout, &rem- ee | Æ ni! pli de fable […] quanrité en furent tués & plufieurs bleflez. Nos François furent huit jours dans certe Ifle ,brûlant & ravageant tous les carbets, & tuant autant de Sauvages qu'ils en rencontroient, jufqu’à ce queces- barbares ayant gagné les montagnes",
-   "recalled_part": "Du Tertre calls the flogging a pretext. The true cause of the war, he says, was French settlement on Marie-Galante, St Lucia and Grenada."
+   "recalled_part": "The true cause of the war, Du Tertre says, was French settlement on Marie-Galante, St Lucia and Grenada.",
+   "more_evidence": [
+    {
+     "source_id": "dutertre1667",
+     "evidence": "à un Sauvage de l'île de Saint Vincent, pour pretexte de leurs violences"
+    }
+   ]
   },
   {
    "id": "ceded_islands/rel/024",
@@ -2324,7 +2534,7 @@
    ],
    "nature": "treaty",
    "text": "The peace of October 1748, signed at Aix-la-Chapelle, is often said to have made St Vincent, Dominica, Tobago and St Lucia neutral and left them to the Caribs. The printed treaty names none of these islands and never mentions the Caribs. It hands back conquests and puts everything else back as it was, 'or ought to be', before the war.",
-   "note": "We read the treaty in English and French and searched four scans of it. The only island in the Americas it names is Cape Breton. Edwards (1793) has the neutrality claim, and Southey (1827) and Shephard (1831) add the words about the Caribs. The two crowns had agreed in 1730 to clear three of the islands until ownership was settled.",
+   "note": "We read the treaty in English and French and searched four scans of it. The only island in the Americas it names is Cape Breton. Edwards (1793) has the neutrality claim, and Southey (1827) and Shephard (1831) add the words about the Caribs.",
    "source_ids": [
     "gapf_aix1748",
     "southey2"
@@ -2544,7 +2754,7 @@
    "to": 1750,
    "value": 463,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for Grenada, then French. Direct landings only: people brought on from other colonies are not counted.",
+   "text": "SlaveVoyages estimate for Grenada, then French.",
    "source_ids": [
     "slavevoyages"
    ],
@@ -2578,7 +2788,7 @@
    "to": 1800,
    "value": 167600,
    "unit": "people landed alive in the period",
-   "text": "The peak. SlaveVoyages estimates for Dominica, Grenada and St Vincent, added. The sheet has no line for St Lucia and merges Tobago with Trinidad.",
+   "text": "The peak. SlaveVoyages estimates for Dominica, Grenada and St Vincent, added.",
    "source_ids": [
     "slavevoyages"
    ],
@@ -2596,7 +2806,7 @@
    "to": 1825,
    "value": 21607,
    "unit": "people landed alive in the period",
-   "text": "Last years of the legal British trade, which ended in 1807-08. Dominica, Grenada and St Vincent added.",
+   "text": "Last years of the legal British trade, which ended in 1807-08. SlaveVoyages estimates.",
    "source_ids": [
     "slavevoyages"
    ],
@@ -2630,7 +2840,7 @@
    "to": 1776,
    "value": 14012157,
    "unit": "lb of muscovado sugar",
-   "text": "Exports of raw sugar from Grenada and its dependencies. About 9.3 million lb of part-refined 'clayed' sugar went as well. Edwards names no destination; most would have gone to Britain.",
+   "text": "Exports of raw sugar from Grenada and its dependencies. Bryan Edwards prints the number.",
    "source_ids": [
     "edwards1793"
    ],
@@ -2646,7 +2856,7 @@
    "to": 1776,
    "value": 818700,
    "unit": "gallons",
-   "text": "Exports from Grenada and its dependencies. Edwards names no destination, and some rum probably went to Ireland or North America.",
+   "text": "Exports from Grenada and its dependencies. Bryan Edwards prints the number.",
    "source_ids": [
     "edwards1793"
    ],
@@ -2662,7 +2872,7 @@
    "to": 1776,
    "value": 1827166,
    "unit": "lb",
-   "text": "Exports from Grenada and its dependencies. Edwards names no destination.",
+   "text": "Exports from Grenada and its dependencies. Bryan Edwards prints the number.",
    "source_ids": [
     "edwards1793"
    ],
@@ -2695,7 +2905,7 @@
    "to": 1805,
    "value": 51127,
    "unit": "hogsheads",
-   "text": "Sugar exports of Dominica, St Vincent, Grenada and Tobago, added, from a return to the House of Commons. The table names no destination.",
+   "text": "Sugar exports of Dominica, St Vincent, Grenada and Tobago, added, from a return to the House of Commons. A hogshead here is 13 cwt.",
    "source_ids": [
     "southey3",
     "young1807b"
@@ -2704,7 +2914,13 @@
    "evidence": "Table of West India Exports, | Return to H.C., 1806, Sor 1895. ’ Average 1805. Hhds. of Sugar. Negroes. Jamaica - - 126,000 - 260,000 Barbadoes - 9,000 | - 62,500 nae Se = é 3,200 | - 36,000 St. Kitt’s - - 8,000 | - 26,000 Nevis - = 92,400] - 9,000 Montserrat - 2,000; - 9,000 Tortola, &c. + 2,500 | - 8,500 Dominica - ~ 4,600 | - 22,083 St. Vincent’s - 17,200 | - 15,000 Grenada - - 14,000{ - 21,000 Tobago - - 15,327 | - 14,883",
    "derived": true,
    "formula": "4,600 + 17,200 + 14,000 + 15,327",
-   "recalled_part": "British law sent nearly all of it to Britain."
+   "recalled_part": "British law sent nearly all of it to Britain.",
+   "more_evidence": [
+    {
+     "source_id": "young1807b",
+     "evidence": "Hogshead 13 Cwt."
+    }
+   ]
   },
   {
    "id": "ceded_islands/flw/011",
@@ -2811,7 +3027,7 @@
   {
    "id": "ceded_islands/evt/001",
    "year": 1640,
-   "title": "Kalinago retake St Lucia",
+   "title": "Kalinago drive the English off St Lucia",
    "text": "In August Kalinago warriors attacked the English settlers on St Lucia and drove the survivors off the island.",
    "source_ids": [
     "breen1844"
@@ -2823,8 +3039,8 @@
    "id": "ceded_islands/evt/002",
    "year": 1651,
    "title": "Leapers' Hill, Grenada",
-   "text": "French troops trapped a group of Kalinago above a cliff. Forty were killed on the spot. Forty more covered their eyes and jumped into the sea. Two officers quarrelled over a captured girl of twelve or thirteen, and a third shot her dead.",
-   "note": "Du Tertre gives no date for the day. He has the French reach Grenada in June 1650 and the war begin eight months later, so 1651 is the earliest year his account allows.",
+   "text": "French troops trapped a group of Kalinago above a cliff. Forty were killed on the spot. Forty more covered their eyes and jumped into the sea. Two officers quarrelled over a captured girl of twelve or thirteen, and a third shot her dead. The year is the earliest that Du Tertre’s account allows.",
+   "note": "Du Tertre gives no date for the day. He has the French reach Grenada in June 1650 and the war begin eight months later.",
    "source_ids": [
     "dutertre1667"
    ],
@@ -2946,7 +3162,7 @@
    "id": "ceded_islands/evt/012",
    "year": 1796,
    "title": "Grenada rising crushed",
-   "text": "By 19 June the British held every rebel post. Fédon escaped into the woods. An overturned canoe led officials to suppose he had drowned.",
+   "text": "By 19 June the British held every rebel post. Fédon escaped into the woods. An overturned canoe led people to suppose that he had drowned.",
    "source_ids": [
     "southey3"
    ],
@@ -2969,7 +3185,7 @@
    "id": "ceded_islands/evt/014",
    "year": 1801,
    "title": "Plot in Tobago",
-   "text": "Officials said enslaved people planned a rising for Christmas night 1801, with burning cane fields as the signal. General Carmichael learned of it and stopped it with no more than 200 soldiers.",
+   "text": "A history quoted by Woodcock says that enslaved people planned a rising for Christmas night 1801, with burning cane fields as the signal. General Carmichael learned of it and stopped it with no more than 200 soldiers.",
    "source_ids": [
     "woodcock1867"
    ],
@@ -2992,7 +3208,7 @@
    "author": "Ottobah Cugoano",
    "work": "Thoughts and Sentiments on the Evil and Wicked Traffic of the Slavery and Commerce of the Human Species",
    "year": 1787,
-   "context": "Cugoano, taken from the Fante coast as a boy, on his months of slavery in Grenada about 1770. Long s and scanning errors modernised.",
+   "context": "Cugoano, taken from the Fante coast as a boy, wrote in 1787 of his months of slavery in Grenada about 1770. Long s and scanning errors modernised.",
    "source_ids": [
     "cugoano1787"
    ],
@@ -3005,7 +3221,7 @@
    "author": "Chatoyer, chief of the Garifuna, as reported by a priest working for the British",
    "work": "An Account of the Black Charaibs in the Island of St Vincent's (Sir William Young)",
    "year": 1795,
-   "context": "Answer to a British envoy at Grand Sable, June 1768. Reported speech, printed by an enemy of the Garifuna; punctuation modernised.",
+   "context": "Answer to a British envoy at Grand Sable, June 1768. Reported speech, printed in 1795 by an enemy of the Garifuna; punctuation modernised.",
    "source_ids": [
     "young1795"
    ],
@@ -3018,7 +3234,7 @@
    "author": "Garifuna leaders, in a British official report",
    "work": "Authentic Papers relative to the Expedition against the Charibbs",
    "year": 1773,
-   "context": "About 200 armed Garifuna stopping a road survey, 1769. Long s and scanning errors modernised.",
+   "context": "About 200 armed Garifuna stopping a road survey, 1769, in papers printed in 1773. Long s and scanning errors modernised.",
    "source_ids": [
     "authentic1773"
    ],
@@ -3031,7 +3247,7 @@
    "author": "A Garifuna landowner, as told by Raynal",
    "work": "A Philosophical and Political History of the Settlements and Trade of the Europeans, vol. 6",
    "year": 1783,
-   "context": "Reply to a Frenchman holding up a deed bought from a Kalinago. Raynal never visited; treat it as an anecdote. The words 'fays a black Carib' are cut and the spelling modernised.",
+   "context": "Reply to a Frenchman holding up a deed bought from a Kalinago. Raynal never visited; treat it as an anecdote. It is from the English edition of 1783. The words 'fays a black Carib' are cut and the spelling modernised.",
    "source_ids": [
     "raynal1783"
    ],
@@ -3044,7 +3260,7 @@
    "author": "Jean-Baptiste Du Tertre",
    "work": "Histoire générale des Antilles habitées par les François, vol. 1",
    "year": 1667,
-   "context": "French soldiers' attack on the Kalinago of Grenada, 1651 by his own dates. Du Tertre was a missionary in the islands. French spelling modernised.",
+   "context": "French soldiers' attack on the Kalinago of Grenada, 1651 by his own dates. Du Tertre was a missionary in the islands; his book came out in 1667. French spelling modernised.",
    "source_ids": [
     "dutertre1667"
    ],
@@ -3085,7 +3301,7 @@
    "author": "Chatoyer, Garifuna chief, in a declaration printed by his enemy Sir William Young",
    "work": "An Account of the Black Charaibs in the Island of St. Vincent's",
    "year": 1795,
-   "context": "Dated Châteaubelair, 12 March, 'the 1st year of our Liberty', and said to have been found in his pocket when he was killed two days later. As Young printed it, it goes on to threaten Frenchmen who held back with fire and sword: their estates would be burned and their wives and children murdered. Only Young's English text is known to us. Young says he wrote it 'under French nomination and authority'.",
+   "context": "Dated Châteaubelair, 12 March, 'the 1st year of our Liberty', and said to have been found in his pocket when he was killed two days later. As Young printed it, it goes on to threaten Frenchmen who held back with fire and sword: their estates would be burned and their wives and children murdered. Only Young's English text is known to us. Young calls him a chief 'under French nomination and authority'.",
    "source_ids": [
     "young1795"
    ],
@@ -3168,6 +3384,13 @@
    "type": "primary",
    "ref": "ia:b33275944_0001",
    "url": "https://archive.org/details/b33275944_0001"
+  },
+  {
+   "id": "raynal1776",
+   "citation": "Abbé Raynal, A Philosophical and Political History of the Settlements and Trade of the Europeans in the East and West Indies, vol. 3, trans. J. Justamond (London: T. Cadell, 1776)",
+   "type": "primary",
+   "ref": "ia:philosophicalpol03rayn_0",
+   "url": "https://archive.org/details/philosophicalpol03rayn_0"
   },
   {
    "id": "raynal1783",
@@ -3266,9 +3489,10 @@
   },
   {
    "id": "countrystudies",
-   "citation": "Library of Congress, Caribbean Islands: A Country Study, Tobago history page (seen as a search result)",
+   "citation": "Library of Congress, Caribbean Islands: A Country Study, history of Tobago, in a copy at countrystudies.us",
    "type": "secondary",
-   "url": "https://countrystudies.us/caribbean-islands/39.htm"
+   "url": "https://countrystudies.us/caribbean-islands/39.htm",
+   "ref": "local:countrystudies_caribbean_39"
   },
   {
    "id": "murphy2019",
@@ -3296,9 +3520,10 @@
   },
   {
    "id": "carriacou_history",
-   "citation": "History page of carriacou.biz, on the French census of Carriacou of January 1750 (seen as a search result)",
+   "citation": "History page of carriacou.biz, a local website",
    "type": "secondary",
-   "url": "https://carriacou.biz/history/"
+   "url": "https://carriacou.biz/history/",
+   "ref": "local:carriacou_biz_history"
   },
   {
    "id": "gapa_pitman1917",
@@ -3323,7 +3548,7 @@
   },
   {
    "id": "gapa_sheffield1784",
-   "citation": "John Lord Sheffield, Observations on the Commerce of the American States (Dublin: P. Byrne, 1784), appendix: account of all sugar, rum and coffee imported into and exported from Great Britain, Christmas 1772 to Christmas 1773, by country, signed by John Tomkyns and Richard Gardner of the custom houses in London and Edinburgh",
+   "citation": "John Lord Sheffield, Observations on the Commerce of the American States (Dublin, 1784), appendix: the customs account of sugar, rum and coffee, Christmas 1772 to Christmas 1773",
    "type": "primary",
    "ref": "ia:cihm_41941",
    "url": "https://archive.org/details/cihm_41941"
@@ -3354,12 +3579,6 @@
    "citation": "Christian Schnakenbourg, \"L'économie de Sainte-Lucie à l'époque française (1763-1789)\", Bulletin de la Société d'Histoire de la Guadeloupe, no. 194 (2023), 21-36 (seen as a web search result; the page was not opened)",
    "type": "secondary",
    "url": "https://doi.org/10.7202/1099598ar"
-  },
-  {
-   "id": "gapc_wiki_carriacou",
-   "citation": "\"History of Carriacou\", Wikipedia (seen as a web search result; the page was not opened)",
-   "type": "secondary",
-   "url": "https://en.wikipedia.org/wiki/History_of_Carriacou"
   },
   {
    "id": "gapc_taylor2012",
@@ -3494,17 +3713,17 @@
   }
  ],
  "disputes": [
-  "Where the Garifuna came from. Young (1795) tells of a slave ship wrecked off Bequia about 1675, whose survivors the Kalinago enslaved until they rebelled. A 1773 official paper has a ship bound for Barbados wrecked on St Vincent itself. Raynal lists three stories: shipwreck, runaways from nearby colonies, and captives taken from the Spanish. Young was arguing for their removal, and a 2021 article (garcia2021, abstract only) finds fabrications in his book. La Borde (1674) has an older version still: see the taino_kalinago dossier. We follow no single story.",
+  "Where the Garifuna came from. Young (1795) tells of a slave ship wrecked off Bequia about 1675, whose survivors the Kalinago enslaved until they rebelled. A 1773 official paper has a ship bound for Barbados wrecked on St Vincent itself. Raynal lists three stories: shipwreck, runaways from nearby colonies, and captives taken from the Spanish. Young was arguing for their removal, and an article of 2021 by Doris Garcia, of which we read only the abstract, finds fabrications in his book. La Borde (1674) has an older version still: see the taino_kalinago dossier. We follow no single story.",
   "How many Garifuna there were. None of the figures is a count, and all come from outsiders. A return of 1735 says 6,000. For 1752 Taylor's appendix, seen only in search extracts, lists 3,000 to 4,000 Garifuna and about 100 Kalinago. That estimate appears to be by Maximin de Bompar, whose term as governor general at Martinique Daney dates from November 1750 to 1757. The appendix also lists a claim of more than 20,000 Garifuna under 1760, and one of 7,000 Garifuna and 300 Kalinago under 1760 or 1761. The extracts do not show safely who made either; the printed appendix would settle it. British papers of the 1760s and 1770s say about 2,000, and Young says 3,000 for 1763. Southey (1827) adds that in 1763 'the Caribs' were supposed to have more than a thousand fighting men. That is a guess, not a count; with women and children it would mean well over 2,000 people. In 1787 a neighbour, George Davidson, wrote that few people put them below 5,000 and that this was too low. More than 4,600 surrendered in 1796. So fast a rise is unlikely. The low figures suited people who wanted the land, and were probably too small. We chart 3,000 to 4,000 for 1752.",
   "How many Garifuna surrendered in 1796, and how many died on Baliceaux. Southey, from a general's letter of 18 October, has 4,633 Caribs and, counted apart, 725 'brigands': 5,358 in all. Shephard (1831) has 5,080 people by 26 October and does not separate them, so his figure may take in some of the 'brigands'. Even then the two totals do not agree. Accounts seen only in search results give between 4,195 and 4,776 sent to the islet, 2,248 put on ships and about 2,026 landed on Roatán. All imply that about half died within months.",
   "Dominica's Kalinago count of 938 belongs to 1732 (Raynal). Southey printed it under 1632, and later books may repeat his error.",
-  "Dominica in 1763. The British return has 1,718 whites and 5,872 enslaved; Raynal has about 600 and 2,000. Raynal's may be an older French figure.",
+  "Dominica in 1763. The British return has 1,718 whites and 5,872 enslaved; Raynal has 600 white people and 2,000 'Negroes'. Raynal's may be an older French figure.",
   "The date of the first French landing in Grenada, and of the deaths at Leapers' Hill. Du Tertre has Du Parquet sail for the island in June 1650 and the Kalinago begin the war eight months later. By his account the deaths at the cliff cannot be earlier than 1651. Edwards, who takes his story from Du Tertre, also has June 1650 for the landing. Raynal has 1651. Many modern histories have 1649 for the landing and 1650 for the deaths (recalled; none was opened). We follow the books we read: 1650 for the landing, 1651 for Leapers' Hill.",
   "The date of the Garifuna treaty. The scan of Young's book prints '1779' in several places for the war and treaty, but his own newspaper extract is dated 27 February 1773. We use 1773.",
-  "Landed is not settled. SlaveVoyages has about 101,000 captives landed in Dominica from 1751 to 1800, yet its enslaved population never passed 19,000 in the returns before 1800. In the mid-1780s four in five were re-exported. For 1763-73 alone a historian's abstract gives more than 80,000 people trafficked into all the ceded islands (murphy2019).",
+  "Landed is not settled. SlaveVoyages has about 101,000 captives landed in Dominica from 1751 to 1800, yet its enslaved population never passed 19,000 in the returns before 1800. In the mid-1780s four in five were re-exported. For 1763-73 alone an abstract by the historian Tessa Murphy, which we saw only as a search result, gives more than 80,000 people trafficked into all the ceded islands.",
   "Tobago's 1776 and 1787 figures. Southey says Tobago was 'about the same as St Lucia', and the 1787 table seems to reuse that guess. A search result gives 2,597 whites in 1776, up from 238 in 1770, which also looks too high: the return of June 1771 counts 243. We leave the 1776 and 1787 figures out of the series.",
   "Dominica's 1789 sugar export is 5,450 hogsheads in Young's Common-place Book (1807) and 15,450 in Southey, who copied it from Young. Young is right: his column comes within 120 of its printed total with 5,450, and about 10,000 over with 15,450. Atwood also counted no more than fifty working sugar estates.",
-  "How fast Grenada grew from 1753 to 1777. The 1753 count of 11,991 enslaved people does not say whether it takes in Carriacou and the other small islands; the 1777 count of 35,118 does, with about 9,000 people there. The doubt is small. Raynal gives the first cotton growers on Carriacou eight or nine hundred enslaved people, and a French census of January 1750, seen only in a search result, found about 200 people of all kinds. So Grenada itself held about 11,000 to 12,000 in 1753 and about 26,000 in 1777. The French census returns (ANOM, G1) would settle it.",
+  "How fast Grenada grew from 1753 to 1777. The 1753 count of 11,991 enslaved people does not say whether it takes in Carriacou and the other small islands; the 1777 count of 35,118 does, with about 9,000 people there. The doubt is small. Raynal gives the first cotton growers on Carriacou eight or nine hundred enslaved people, and the first census of that island, in 1750, found 199 people of all kinds, as a local history website tells it. So Grenada itself held about 11,000 to 12,000 in 1753 and about 26,000 in 1777. The French census returns (ANOM, G1) would settle it.",
   "Grenada's sugar when Britain took it in 1762: Edwards says the crop equalled about 11,000 hogsheads of 15 cwt, or 165,000 cwt. Export accounts have 4,273 hogsheads for March 1762 to January 1763 and 66,579 cwt for the next year. Edwards may give a good year before the war. The accounts record what was shipped.",
   "Dominica in 1770: Campbell has 307 hogsheads of sugar sent to Great Britain. The customs return printed by Young has 12,841 cwt of British sugar, about a thousand hogsheads, and 14,517 cwt of foreign. We chart the customs return.",
   "St Lucia in the 1740s. Wikipedia has 3,455 people in 1745, 2,573 of them enslaved. Schnakenbourg's article of 2023 has 3,025 and 2,083 for 1747. War may explain a fall, or the two may count different people. Both were seen only in search results. We chart the article.",
@@ -3514,7 +3733,7 @@
   "Was “Indian” Warner Sir Thomas Warner's son? Du Tertre, Lord Willoughby (1668) and Codrington (1672) say so. In December 1675 old servants swore that he was not. The taino_kalinago dossier sets out both sides.",
   "How much land was left at Morne Ronde in 1805: 230 acres in Shephard, 250 in Ober (in the taino_kalinago dossier).",
   "What the treaty of Aix-la-Chapelle (1748) says about these islands. Edwards (1793) says it declared St Vincent, Dominica, St Lucia and Tobago neutral. Southey (1827) and Shephard (1831) add 'and to belong to the Caribs'. We read the printed treaty, and none of this is in it. It only returns conquests and restores the rest to what it was, or ought to be, before the war. The preliminary articles and the later talks between the crowns were not read.",
-  "Who wrote Chatoyer's declaration of 12 March 1795. It exists for us only in English, in a book written to justify the deportation. Young himself says the chief wrote 'under French nomination and authority'."
+  "Who wrote Chatoyer's declaration of 12 March 1795. It exists for us only in English, in a book written to justify the deportation. Young himself calls Chatoyer a chief 'under French nomination and authority'."
  ],
  "gaps": [
   "Annual returns for each island were not opened. British Colonial Office papers (CO 101 for Grenada and its neighbours, CO 285 for Tobago) and the French colonial census series (ANOM, G1) would settle most population disputes.",
@@ -3529,7 +3748,7 @@
   "Sugar by year was found only for Dominica (1767-1778). By weight the other three islands share one year, 1773. Grenada also has 1763 and 1776, and casks for 1770. St Vincent has casks for 1770 and Tobago for 1771. The returns laid before the Commons in 1806 may include more. At Kew, C.O. 101 (Grenada), C.O. 260 (St Vincent) and C.O. 285 (Tobago) should have the rest.",
   "Tobago between 1738 and 1762. No number of any kind was found, only that French turtle hunters and Native families were living there when the British took over. Counts for St Lucia, Dominica and St Vincent under the French are in the colonial censuses at Aix (ANOM, series G1) and in series C10. Tessa Murphy, The Creole Archipelago (2021), uses them; we could not open it.",
   "Bequia, Baliceaux and the other small islands north of Carriacou. No count before the British period was found.",
-  "Every account of the wars on Grenada, St Lucia and St Vincent used here is French. The fullest, the anonymous Histoire de l'isle de Grenade en Amérique (about 1659), was not found on archive.org. It may name the Kalinago leaders whom Du Tertre leaves out.",
+  "Every account used here of the wars of the 1650s on Grenada, St Lucia and St Vincent is French. The fullest, the anonymous Histoire de l'isle de Grenade en Amérique (about 1659), was not found on archive.org. It may name the Kalinago leaders whom Du Tertre leaves out.",
   "Byres's 1777 book on the land survey would give the size of each lot and the acres left to the Garifuna by the 1773 treaty. The only scan found gives the 550 acres sold to Etherington clearly, but the year of that sale is doubtful and most other totals are garbled. Its page images could not be opened.",
   "Orders to French and British settlers to leave St Vincent and Dominica after the peace of 1748 were not found. The orders of 1730 were. For 1749 Southey records only an agreement that the French would leave Tobago.",
   "Garifuna deaths in the wars of 1772-73 and 1795-96 are not counted in any source read. British losses are. Reported numbers of fighting men, 1,000 at most in 1769 and over 1,100 in 1779, come from governors asking for troops or excusing a defeat.",

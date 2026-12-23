@@ -1,7 +1,7 @@
 {
  "id": "guianas",
  "id_counter": {
-  "obs": 53,
+  "obs": 59,
   "eco": 7,
   "life": 15,
   "rel": 15,
@@ -209,13 +209,20 @@
    "year": 1775,
    "unit": "persons",
    "scope": "Berbice",
-   "note": "Printed by Raynal without a date; we place it in the 1770s. He gives 250 white men besides soldiers. The number is written in words.",
+   "note": "Written in words. Raynal gives 250 white men besides soldiers.",
    "value": 7000,
    "source_ids": [
-    "raynal5"
+    "raynal5",
+    "netscher"
    ],
    "verification": "read_in_source",
-   "evidence": "Their population confifts of feven thoufand flaves of every age and fex, and of two hundred and fifty white men, exclufive of the foldiers"
+   "evidence": "Their population confifts of feven thoufand flaves of every age and fex, and of two hundred and fifty white men, exclufive of the foldiers",
+   "more_evidence": [
+    {
+     "source_id": "netscher",
+     "evidence": "zoodat het getal particuliere slaven, in 1764 tot 1392 gedaald, reeds spoedig weder verdubbeld was, ja zelfs in 1777 tot 4463 en in 1780 tot 5112 steeg"
+    }
+   ]
   },
   {
    "id": "guianas/obs/014",
@@ -316,7 +323,7 @@
    "year": 1817,
    "unit": "persons",
    "scope": "Demerara and Essequibo together",
-   "note": "First full slave register, under British rule. After our period, but the first firm count.",
+   "note": "From the first census taken after the two colonies passed to Britain. After our period.",
    "value": 77163,
    "source_ids": [
     "netscher"
@@ -331,7 +338,7 @@
    "year": 1817,
    "unit": "persons",
    "scope": "Berbice",
-   "note": "First full slave register, under British rule. After our period, but the first firm count.",
+   "note": "From the first census taken after the colony passed to Britain. After our period.",
    "value": 24549,
    "source_ids": [
     "netscher"
@@ -343,10 +350,10 @@
    "id": "guianas/obs/022",
    "metric": "households",
    "group": "european",
-   "year": 1735,
+   "year": 1743,
    "unit": "households (habitants)",
    "scope": "Cayenne colony",
-   "note": "Barrère published in 1743; the count is 'some years' older, so the year is approximate. The number is written in words. These are landholding settlers, not all whites.",
+   "note": "Barrère, in a book of 1743, says there were hardly more than ninety settlers “today”. The number is written in words. These are landholding settlers, not all white people.",
    "value": 90,
    "source_ids": [
     "barrere"
@@ -427,12 +434,13 @@
    "year": 1776,
    "unit": "persons",
    "scope": "Cayenne colony",
-   "note": "Census of 1776 as quoted from a student thesis, which takes it from the historian Ciro Flamarion Cardoso. It also gives 200 free people of colour and a total of 9,676. We saw a search extract only.",
+   "note": "White settlers, from the historian Ciro Flamarion Cardoso, as the thesis quotes him. With 200 free people of colour and 8,499 enslaved people it makes 9,676; Native people are not among them.",
    "value": 977,
    "source_ids": [
     "jung"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Relativement peu peuplée en 1776, la colonie compte au total 9 676 personnes : 977 colons blancs, 200 libres de couleurs, et 8 499 esclaves noirs."
   },
   {
    "id": "guianas/obs/028",
@@ -441,12 +449,23 @@
    "year": 1776,
    "unit": "persons",
    "scope": "Cayenne colony",
-   "note": "Census of 1776 as quoted from a student thesis, which takes it from the historian Ciro Flamarion Cardoso. It also gives 200 free people of colour and a total of 9,676. We saw a search extract only.",
+   "note": "From the historian Ciro Flamarion Cardoso, as the thesis quotes him. With 977 white settlers and 200 free people of colour it makes 9,676; Native people are not among them. For 1770 the thesis prints both 8,499 and 8,675.",
    "value": 8499,
    "source_ids": [
     "jung"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Relativement peu peuplée en 1776, la colonie compte au total 9 676 personnes : 977 colons blancs, 200 libres de couleurs, et 8 499 esclaves noirs.",
+   "more_evidence": [
+    {
+     "source_id": "jung",
+     "evidence": "1770 | 1178 | 8499 | 167 | 9844"
+    },
+    {
+     "source_id": "jung",
+     "evidence": "1770 | 1178 | 8675 | 167 | 10020"
+    }
+   ]
   },
   {
    "id": "guianas/obs/029",
@@ -454,13 +473,14 @@
    "group": "african_enslaved",
    "year": 1789,
    "unit": "persons",
-   "scope": "Cayenne colony",
-   "note": "Rounded. The same passage gives 1,300 whites and 450 people of colour. We saw a search extract only, and it did not show which article of the journal it came from.",
-   "value": 11000,
+   "scope": "French Guiana (Cayenne), whole colony",
+   "note": "Census table. The same row has 1,307 white people and 494 free people of colour, and the three add up to the printed total.",
+   "value": 10748,
    "source_ids": [
-    "bshg"
+    "gapc_moreaujonnes"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "1,307 494 10,748 12,549"
   },
   {
    "id": "guianas/obs/030",
@@ -501,14 +521,13 @@
    "year": 1765,
    "unit": "persons",
    "scope": "Kourou settlement, January 1765",
-   "note": "A royal officer sent to count the settlers. Written in words. Some survivors had already scattered or sailed home.",
+   "note": "A royal officer sent to count the settlers. Written in words.",
    "value": 918,
    "source_ids": [
     "ternaux"
    ],
    "verification": "read_in_source",
    "evidence": "Âussi le chevalier de Balzac, qui y fut envoyé, en janvier ijGS, pour faire le recensement de la population, n'y trouva-t-il plus que neuf cent dix-huit survivants : tout le reste avait succombé; et cepeudaut M. Malouet en fait monter le nombre à quatorze mille",
-   "recalled_part": "That some had scattered or sailed home is general knowledge, not in the quoted line.",
    "derived": true,
    "formula": "\"neuf cent dix-huit\" written in words"
   },
@@ -519,14 +538,28 @@
    "year": 1764,
    "unit": "persons",
    "scope": "Kourou settlement, 1763-65",
-   "note": "Low is a modern estimate seen only in search extracts. High is Malouet's figure, repeated for generations.",
-   "low": 9000,
-   "high": 14000,
+   "note": "The historian Pierre Pluchon’s estimate, as the thesis quotes it; he names yellow fever and malaria. The thesis also says that disease took six settlers in ten; of the 10,446 it has settling there, that is about 6,300 (our sum). Malouet, whom we read in machine-read text, wrote that the scheme had cost the state 14,000 men, but no more than that sailed.",
    "source_ids": [
-    "bshg_kourou",
+    "jung",
     "malouet"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "value": 9000,
+   "evidence": "coûte la vie à environ « 9000 individus, emportés par la fièvre jaune et les complications palustres",
+   "more_evidence": [
+    {
+     "source_id": "jung",
+     "evidence": "l'épidémie qui fauche 6 colons sur 10. Au total, on estime que sur les 10 446 personnes implantées, environ 1 700 seulement choisissent de rester"
+    },
+    {
+     "source_id": "malouet",
+     "evidence": "cet exemple frappant, qui coûtoifc [...] à l'État quatorze mille hommes et trente mil- lions"
+    },
+    {
+     "source_id": "jung",
+     "evidence": "Sur les 10 000 à 14 000 personnes ayant fait voile vers Cayenne"
+    }
+   ]
   },
   {
    "id": "guianas/obs/034",
@@ -552,7 +585,7 @@
    "year": 1777,
    "unit": "persons, upper limit",
    "scope": "Interior of French Guiana, over 150 leagues",
-   "note": "Travellers told Malouet there were fewer than ten thousand people, in villages of 20 to 50 families. Hearsay, and an upper limit. Written in words.",
+   "note": "Travellers told Malouet there were fewer than ten thousand people, in villages of 20 to 50 families. Written in words.",
    "value": 10000,
    "source_ids": [
     "malouet"
@@ -833,6 +866,96 @@
    "verification": "read_in_source",
    "evidence": "1749... 456 21 5,471 5,948",
    "evidence_2": "Non compris 7 à 800 Indiens"
+  },
+  {
+   "id": "guianas/obs/054",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1765,
+   "value": 5728,
+   "unit": "persons",
+   "scope": "French Guiana (Cayenne), whole colony",
+   "note": "The same row has 2,401 white people; the printed total is 8,129.",
+   "source_ids": [
+    "gapc_moreaujonnes_b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1765. . . 2,401 » 5,728 8,129"
+  },
+  {
+   "id": "guianas/obs/055",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1780,
+   "value": 10539,
+   "unit": "persons",
+   "scope": "French Guiana (Cayenne), whole colony",
+   "note": "The same row has 1,358 white people, and the two columns make the printed total, 11,897.",
+   "source_ids": [
+    "gapc_moreaujonnes"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1780. . . 1,358 » 10,539 11,897"
+  },
+  {
+   "id": "guianas/obs/056",
+   "metric": "population",
+   "group": "european",
+   "year": 1769,
+   "value": 1291,
+   "unit": "persons",
+   "scope": "French Guiana (Cayenne), whole colony",
+   "note": "The same row has 8,047 enslaved people; the printed total is 9,338.",
+   "source_ids": [
+    "gapc_moreaujonnes_b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1769. • . 1,291 u 8,047 9,338"
+  },
+  {
+   "id": "guianas/obs/057",
+   "metric": "population",
+   "group": "european",
+   "year": 1780,
+   "value": 1358,
+   "unit": "persons",
+   "scope": "French Guiana (Cayenne), whole colony",
+   "note": "The same row has 10,539 enslaved people; the printed total is 11,897.",
+   "source_ids": [
+    "gapc_moreaujonnes_b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1780. . . 1,358 » 10,539 11,897"
+  },
+  {
+   "id": "guianas/obs/058",
+   "metric": "population",
+   "unit": "persons",
+   "scope": "French Guiana (Cayenne), whole colony",
+   "source_ids": [
+    "gapc_moreaujonnes_b"
+   ],
+   "verification": "read_in_source",
+   "group": "european",
+   "year": 1765,
+   "value": 2401,
+   "note": "The same row has 5,728 enslaved people; the printed total is 8,129. It does not say whether the survivors at Kourou are among them.",
+   "evidence": "1765. . . 2,401 » 5,728 8,129"
+  },
+  {
+   "id": "guianas/obs/059",
+   "metric": "population",
+   "unit": "persons",
+   "scope": "French Guiana (Cayenne), whole colony",
+   "source_ids": [
+    "gapc_moreaujonnes_b"
+   ],
+   "verification": "read_in_source",
+   "group": "african_enslaved",
+   "year": 1769,
+   "value": 8047,
+   "note": "The same row has 1,291 white people; the printed total is 9,338.",
+   "evidence": "1769. • . 1,291 u 8,047 9,338"
   }
  ],
  "economy": [
@@ -875,7 +998,7 @@
    "rank": 2,
    "labour": "Enslaved Africans",
    "destination": "Netherlands, then Britain; France from Cayenne",
-   "text": "Coffee overtook everything on the Dutch rivers after 1771. Essequibo and Demerara shipped 4,740 bags in 1772 and 40,023 in 1780.",
+   "text": "Coffee from the Dutch rivers shot up after 1771. Essequibo and Demerara shipped 4,740 bags in 1772 and 40,023 in 1780.",
    "source_ids": [
     "bolingbroke"
    ],
@@ -907,7 +1030,7 @@
    "rank": 1,
    "labour": "Enslaved Africans and some enslaved Native people",
    "destination": "France",
-   "text": "Annatto, not sugar, was Cayenne's main export. In 1752 the colony shipped 260,541 pounds of it and only 80,363 pounds of sugar.",
+   "text": "By weight, annatto and not sugar led Cayenne’s exports in 1752 and again in 1775. In 1752 the colony shipped 260,541 pounds of it and only 80,363 pounds of sugar.",
    "source_ids": [
     "raynal1779"
    ],
@@ -938,13 +1061,18 @@
    "rank": 4,
    "labour": "Enslaved Africans; paid but forced labourers after 1794",
    "destination": "France",
-   "text": "The crown planted cloves in Cayenne to break the Dutch hold on spices. The harvest was about 8,000 pounds in 1791 and 22,500 in 1794.",
+   "text": "The French government brought clove trees to Cayenne at great cost. The harvest was about 8,000 pounds in 1791 and 22,500 in 1794.",
    "source_ids": [
     "prudhomme"
    ],
    "verification": "read_in_source",
    "evidence": "Dès Tannée 1791 on récolta à Cayenne environ huit milliers pesant de girofle ; ( 273 ) 21 milliers en 1792; 22 milliers en 1793; Î22 milliers 5oo livres en 1794",
-   "recalled_part": "The motive is general knowledge."
+   "more_evidence": [
+    {
+     "source_id": "prudhomme",
+     "evidence": "le Gouvernement les y avait introduits à grand frais"
+    }
+   ]
   }
  ],
  "life": [
@@ -952,7 +1080,7 @@
    "id": "guianas/life/001",
    "aspect": "towns",
    "period": "1730s",
-   "text": "Cayenne was a town that filled only for church feasts and militia musters. Planters came by canoe and brought their own food: poultry, cassava bread, cane spirit.",
+   "text": "Barrère says that the town of Cayenne filled only for church feasts and militia musters. Planters came by canoe and brought their own food: poultry, cassava bread, cane spirit.",
    "source_ids": [
     "barrere"
    ],
@@ -973,8 +1101,8 @@
   {
    "id": "guianas/life/003",
    "aspect": "work",
-   "period": "1764-1803",
-   "text": "In Demerara and Essequibo Africans did almost all field work, and most of the skilled work too. White tradesmen mainly gave orders.",
+   "period": "1760s",
+   "text": "Bancroft, a doctor in Demerara, wrote in 1769 that Africans did almost all the farm work and other labour in these colonies. Even the white craftsmen, he says, did little more than oversee and direct.",
    "source_ids": [
     "bancroft"
    ],
@@ -1024,7 +1152,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "Zij noemden die plaats Pilgerhuth en daar ontstond onder hunne leiding eene Christelijke gemeente van Indianen, die uit het binnenland daarheen kwamen en die in 1757 tot ongeveer 300 zielen was toegenomen. Ten gevolge van de toen uitbrekende hevige epi- demiën stierven echter de meeste der zendelingen en vele Indi- anen, en het overschot vluchtte tijdens den grooten slavenop- stand van 1763 naar Demerary",
-   "recalled_part": "The founding year is general knowledge."
+   "recalled_part": "The first two missionaries came to Berbice in 1738, says the same book a page earlier."
   },
   {
    "id": "guianas/life/008",
@@ -1065,7 +1193,7 @@
    "id": "guianas/life/011",
    "aspect": "family",
    "period": "1796-1807",
-   "text": "New estates bought men first, to clear forest and dig drains, and women later 'to supply them with wives'. Old estates had families of three and four generations; the new ones did not.",
+   "text": "Bolingbroke, writing in 1807, says that new estates bought men first, to clear forest and dig drains, and women later “to supply them with wives”. Old estates could boast of families of three and four generations; the new ones could not.",
    "source_ids": [
     "bolingbroke"
    ],
@@ -1076,7 +1204,7 @@
    "id": "guianas/life/012",
    "aspect": "health",
    "period": "1800s",
-   "text": "A surgeon called at each estate three times a week for two dollars a head a year. Bolingbroke, who defended slavery, presents this as good care.",
+   "text": "Bolingbroke, who defended slavery, says that a surgeon generally called at every estate three times a week, mostly for two dollars a head a year. He presents this as good care.",
    "source_ids": [
     "bolingbroke"
    ],
@@ -1160,7 +1288,7 @@
     "France"
    ],
    "from": 1664,
-   "to": 1674,
+   "to": 1664,
    "nature": "treaty",
    "text": "After earlier wars the Galibi left Cayenne island by treaty. They agreed to keep no alliance with the English or Dutch and to return runaway slaves and servants.",
    "source_ids": [
@@ -1168,7 +1296,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "un traité par lequel ils s'engageaient à quitter rîle de Cayenne, qu'ils abandonnaient entière- ment, à permettre aux Français de s'établir sur tous les points du continent qui leur conviens, draient , à les aider dans toutes les expédi- tions qu'ils voudraient faire dans l'intérieur di\\ (To) pays, à ne contracter aucune alliance avec les Angbis et les Hollandais, et enfin a ramener au lort les esclaves et tes engagés qui s^enfuiraienr",
-   "recalled_part": "Dates are general knowledge."
+   "recalled_part": "The year is told a page earlier in the same book."
   },
   {
    "id": "guianas/rel/004",
@@ -1263,16 +1391,15 @@
     "Caribs",
     "Dutch"
    ],
-   "from": 1723,
+   "from": 1762,
    "to": 1763,
    "nature": "war",
-   "text": "The Manao of the Rio Negro set out to make a trade treaty with the Dutch. Caribs, guarding their place as middlemen, ambushed them. Both sides lost heavily and the Caribs were beaten, but the Manao had to put off their journey.",
+   "text": "About 1762 the Manao of the Rio Negro set out to make a trade treaty with the Dutch. Caribs, guarding their place as middlemen, ambushed them. Both sides lost heavily and the Caribs were beaten, but the Manao had to put off their journey.",
    "source_ids": [
     "storm2"
    ],
    "verification": "read_in_source",
-   "evidence": "had resolved to come to this Colony to make a Treaty of Commerce with us, and that a strong body had set out with that object. Also that the Carib nation, jealous of its trade [...] had lain in ambush for the Manoas in order to prevent their progress. This caused a sharp fight, in which both sides lost heavily ; but the Caribs were totally defeated and put to flight. The Manoas, feeling themselves too weak after their losses, postponed their journey till this year",
-   "recalled_part": "The start date is a guess from Storm's mention of an earlier embassy."
+   "evidence": "had resolved to come to this Colony to make a Treaty of Commerce with us, and that a strong body had set out with that object. Also that the Carib nation, jealous of its trade [...] had lain in ambush for the Manoas in order to prevent their progress. This caused a sharp fight, in which both sides lost heavily ; but the Caribs were totally defeated and put to flight. The Manoas, feeling themselves too weak after their losses, postponed their journey till this year"
   },
   {
    "id": "guianas/rel/010",
@@ -1393,12 +1520,18 @@
    "id": "guianas/moc/002",
    "from": 1745,
    "to": 1771,
-   "text": "Zeeland kept the trade of Essequibo and Demerara to itself until 1770. Holland's ports, Amsterdam above all, were let in from 1771, and coffee and cotton exports jumped.",
+   "text": "Zeeland kept the trade of Essequibo and Demerara to itself until 1770. From 1771 all Dutch ports could take part, and Zeeland kept only a right of preference. Exports of coffee and cotton then rose steeply.",
    "source_ids": [
     "rodway1"
    ],
    "verification": "read_in_source",
-   "evidence": "first year that the two rivers were open to the whole Netherlands"
+   "evidence": "first year that the two rivers were open to the whole Netherlands",
+   "more_evidence": [
+    {
+     "source_id": "rodway1",
+     "evidence": "thus the monopoly now became a right of preference"
+    }
+   ]
   },
   {
    "id": "guianas/moc/003",
@@ -1620,11 +1753,11 @@
    "commodity": "enslaved people",
    "from_place": "barbados",
    "to_place": "guianas",
-   "from": 1743,
-   "to": 1746,
+   "from": 1744,
+   "to": 1744,
    "value": 50,
    "unit": "people brought by their owners",
-   "text": "Three leading Barbados planters moved to Essequibo with fifty slaves, carpenters and masons. Written in words. Many more followed; no total is known. The letter falls between April 1743 and July 1746.",
+   "text": "Three leading Barbados planters moved to Essequibo, bringing fifty enslaved people, six carpenters and six masons. More planters were expected; no total is known. The letter is dated 1 April 1744 and was written over some time.",
    "source_ids": [
     "storm1"
    ],
@@ -1732,8 +1865,8 @@
   {
    "id": "guianas/evt/002",
    "year": 1652,
-   "title": "First Africans at Cayenne",
-   "text": "A French company seized 14 African captives from a pirate who had stolen them in Portuguese Brazil, and kept them as slaves.",
+   "title": "Fourteen Africans held at Cayenne",
+   "text": "The French company at Cayenne seized a pirate’s boat with 14 Africans, stolen from Portuguese plantations in Brazil, and kept them as slaves. They seem to have been the first Africans brought to Cayenne, says the historian Ternaux.",
    "source_ids": [
     "ternaux"
    ],
@@ -1790,7 +1923,7 @@
    "id": "guianas/evt/007",
    "year": 1763,
    "title": "Kourou expedition sails",
-   "text": "After losing Canada, France sent thousands of Europeans to found a white colony at Kourou. The main convoy sailed on 14 November with 1,429 people. Little had been prepared.",
+   "text": "After losing Canada, France sent thousands of Europeans to found a white colony at Kourou. The convoy of its intendant, Chanvalon, sailed on 14 November with 1,429 people. Little had been prepared.",
    "source_ids": [
     "ternaux"
    ],
@@ -1814,25 +1947,40 @@
    "id": "guianas/evt/009",
    "year": 1765,
    "title": "Kourou collapses",
-   "text": "A royal officer counted 918 survivors. About 2,000 were later shipped home. Most of the rest had died of fever, dysentery and hunger within two years.",
+   "text": "In January 1765 a royal officer found 918 survivors at Kourou. Raynal says that 2,000 people were later brought back to Europe. Most of the others had died, of contagious disease and want.",
    "source_ids": [
-    "ternaux"
+    "ternaux",
+    "raynal6"
    ],
    "verification": "read_in_source",
    "evidence": "Âussi le chevalier de Balzac, qui y fut envoyé, en janvier ijGS, pour faire le recensement de la population, n'y trouva-t-il plus que neuf cent dix-huit survivants : tout le reste avait succombé",
-   "recalled_part": "The 2,000 is Raynal's number."
+   "more_evidence": [
+    {
+     "source_id": "raynal6",
+     "evidence": "thought proper to bring back into Europe two thoufand men"
+    },
+    {
+     "source_id": "raynal6",
+     "evidence": "in want of all neceffaries, expofed to contagious diftcmpers"
+    }
+   ]
   },
   {
    "id": "guianas/evt/010",
    "year": 1771,
    "title": "Trade opened to all Dutch ports",
-   "text": "Zeeland lost its hold on Essequibo and Demerara. Amsterdam credit and ships came in, and with them many more slaves.",
+   "text": "Zeeland lost its sole right to the trade of Essequibo and Demerara, but could still send sixteen ships a year before any others.",
    "source_ids": [
     "rodway1"
    ],
    "verification": "read_in_source",
    "evidence": "first year that the two rivers were open to the whole Netherlands",
-   "recalled_part": "The effects are our summary of the trade tables."
+   "more_evidence": [
+    {
+     "source_id": "rodway1",
+     "evidence": "Zeeland should be entitled to send sixteen vessels annually before any others would be allowed to trade there"
+    }
+   ]
   },
   {
    "id": "guianas/evt/011",
@@ -1844,7 +1992,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "In 1782 and 1783, the colonies were possessed by the French",
-   "recalled_part": "The town and the return are general knowledge and Netscher."
+   "recalled_part": "The town and the return of 1784 are told by Netscher."
   },
   {
    "id": "guianas/evt/012",
@@ -1890,7 +2038,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "het volgende jaar ten derde male door de Engel- schen in bezit genomen, 1803",
-   "recalled_part": "The 1814 cession is general knowledge."
+   "recalled_part": "The treaty of 1814 is told later in the same book."
   }
  ],
  "primary_quotes": [
@@ -1900,14 +2048,20 @@
    "author": "Coffy and Accara, leaders of the Berbice rising",
    "work": "Letter to Governor van Hoogenheim, printed in Hartsinck, Beschryving van Guiana",
    "year": 1763,
-   "context": "The rebels' second letter, April 1763. It was written down for them, in the broken Dutch of the colony. The governor here is Coffy. The letter adds that people still held on the Dutch ships could stay slaves. Scanning errors corrected; the raw scan is kept as evidence.",
+   "context": "The rebels' second letter, April 1763, in the broken Dutch of the colony. Coffy had spared a young prisoner, Jan Abraham Charbon, to write for him. The governor here is Coffy. The letter adds that people still held on the Dutch ships could stay slaves. Scanning errors corrected; the raw scan is kept as evidence.",
    "source_ids": [
-    "hartsinck"
+    "hartsinck",
+    "netscher"
    ],
    "verification": "read_in_source",
    "evidence": "de Gouverneur > fal U Ed. geefe de half. Berbice en zy luye zal almaat na boven gaan, maar moet niet: denke dat de Negers weer Slaven wil zyn, maar de Neger die UEd. heb op de Scheepe die kan zyn UEd. Slaven.",
    "translation": "The Governor [Coffy] will give Your Honour half of Berbice, and they will all go up-river, but you must not think that the Negroes want to be slaves again.",
-   "recalled_part": "That someone else wrote it down for them is general knowledge."
+   "more_evidence": [
+    {
+     "source_id": "netscher",
+     "evidence": "omdat Coffy hem wilde gebruiken om voor hem te schrijven"
+    }
+   ]
   },
   {
    "id": "guianas/quo/002",
@@ -2108,9 +2262,10 @@
   },
   {
    "id": "jung",
-   "citation": "Benoît Jung, Malouet, administrateur en Guyane (1776-1778), student thesis online, citing Ciro Flamarion Cardoso. Search extract only",
+   "citation": "Benoît Jung, Malouet, administrateur en Guyane (1776-1778), master’s thesis (Paris Ouest Nanterre, 2014), pp. 11, 14, 102 and 153",
    "type": "secondary",
-   "url": "https://www.memoireonline.com/07/15/9191/Malouet-administrateur-en-guyane-1776-1778-mise-en-place-dun-projet-administratif-et-technique.html"
+   "url": "https://www.memoireonline.com/07/15/9191/Malouet-administrateur-en-guyane-1776-1778-mise-en-place-dun-projet-administratif-et-technique.html",
+   "ref": "local:jung_malouet_2014"
   },
   {
    "id": "bshg",
@@ -2137,14 +2292,21 @@
    "type": "secondary",
    "ref": "ia:recherchesstatis00more",
    "url": "https://archive.org/details/recherchesstatis00more"
+  },
+  {
+   "id": "gapc_moreaujonnes_b",
+   "citation": "Alexandre Moreau de Jonnès, Recherches statistiques sur l'esclavage colonial et sur les moyens de le supprimer (Paris, 1842), in a second scan that keeps the years in the table",
+   "type": "secondary",
+   "ref": "ia:recherchesstati00jonngoog",
+   "url": "https://archive.org/details/recherchesstati00jonngoog"
   }
  ],
  "disputes": [
-  "Kourou deaths. Malouet and others say 14,000. Raynal has 12,000 landed and 2,000 brought home. Modern studies, seen only in search extracts, put migrants at 11,000 to 12,000 and deaths at about 9,000, some lower. The January 1765 count found 918 alive on the spot.",
+  "Kourou deaths. Malouet wrote that the scheme cost the state 14,000 men, and Ternaux-Compans took that for the dead. Raynal has 12,000 landed and 2,000 brought home. Pierre Pluchon's estimate, as Benoît Jung's thesis quotes it, is about 9,000 dead. The same thesis has 10,446 people settling there and disease taking six in ten, which would be about 6,300 (our sum). Other modern studies, seen only in search extracts, put migrants at 11,000 to 12,000. The January 1765 count found 918 alive on the spot.",
   "Slave imports. Bolingbroke prints 75,000 people brought to Essequibo and Demerara in the 42 years to 1786. His own list has 51 ships averaging 120 people, about 6,100. The larger number cannot come from that list; smuggling and arrivals from the islands may explain part of the gap.",
   "Population in 1782. Head tax was paid on 29,309 enslaved people in the three rivers. The French report raised this to 34,685 for hidden people. Planters claimed 20,000 on the Demerara alone.",
   "Demerara plantations in 1769. Storm's register has 206. Raynal has 130. Granted land and working estates may have been counted differently.",
-  "Cayenne in 1752 and 1753. Raynal credits the exports of 1752 to 90 French families, 125 Native people and 1,500 Black people. These are the numbers Barrère had printed in 1743 from an older census. Barrère's 125 were Native people held as slaves, and his 1,500 were working Africans on whom head tax was paid. Southey (1827) gives 500 whites, 1,500 Black people and 1,200 Native people for 1753. His line is a rounded copy of Raynal's for 1752: the exports of dye, sugar, cotton, coffee and cocoa match one by one. So his 1,200 looks like a slip for 125, and none of these numbers describes the 1750s. We use the census of 1749. A footnote to that census table says it leaves out 700 to 800 Native people, but gives no year, so we do not chart it.",
+  "Cayenne in 1752 and 1753. Raynal credits the exports of 1752 to 90 French families, 125 Native people and 1,500 Black people. These are the numbers Barrère had printed in 1743, the last two from an older census. Barrère's 125 were Native people held as slaves, and his 1,500 were working Africans on whom head tax was paid. Southey (1827) gives 500 whites, 1,500 Black people and 1,200 Native people for 1753. His line is a rounded copy of Raynal's for 1752: the exports of dye, sugar, cotton, coffee and cocoa match one by one. So his 1,200 looks like a slip for 125, and none of these numbers describes the 1750s. We use the census of 1749. A footnote to that census table says it leaves out 700 to 800 Native people, but gives no year, so we do not chart it.",
   "Berbice deaths. Netscher's archive figures show about 1,700 to 1,800 fewer enslaved people after the rising, from disease, hunger, battle, flight and execution.",
   "First Dutch fort on the Essequibo. Hartsinck dates Kijkoveral before 1613, and an English manuscript by John Scott says 1616. Netscher rejected Scott; Edmundson later defended him from the archives.",
   "The export table. We added up the printed yearly rows. Coffee bags and cotton agree with the printed totals. The sugar rows for 1771-1785 come to 1,000 hogsheads less than the printed 55,909, because 1771 reads 3,127. Rodway has 4,127 for that year, which closes the gap.",
@@ -2153,7 +2315,7 @@
  "gaps": [
   "No count of the free Native nations exists for any date. Storm's Carib muster and Malouet's hearsay are the only numbers we found. Mission registers and Dutch postholders' journals in The Hague and London would help.",
   "The slave trade to the Dutch rivers before 1796 is not separated here. SlaveVoyages groups Suriname, Berbice, Demerara and Essequibo as 'Dutch Guianas', and we did not use that line, to avoid counting people twice. Suriname alone is known, about 185,000 people from 1668 to about 1800 (see the Suriname dossier). Taking that from the SlaveVoyages total leaves some 84,000, but the two estimates were made in different ways, so this is not a count. The voyage-level database, by port, would settle it.",
-  "Between the 1730s and 1775 we have only two censuses of Cayenne, those of 1740 and 1749, from a table printed in 1842. The yearly censuses in the French overseas archives at Aix (series G1) would fill the rest.",
+  "Between the 1730s and 1775 we have only four censuses of Cayenne, those of 1740, 1749, 1765 and 1769, from a table printed in 1842. The yearly censuses in the French overseas archives at Aix (series G1) would fill the rest.",
   "We found no yearly export figures for Berbice before 1799. Raynal says only that four or five ships a year carried all the colony's sugar, coffee and cotton in the 1770s. The papers of the Society of Berbice in the National Archives, The Hague, should hold them.",
   "Marjoleine Kars's book on the Berbice rising and the testimony of about 900 enslaved people she used were not open to us. They are the best route to women's experience and to those who avoided both sides.",
   "Smuggling with Barbados, New England and the Orinoco is mentioned everywhere and measured nowhere. All export numbers here are legal trade only.",

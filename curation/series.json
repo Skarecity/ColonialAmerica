@@ -14,7 +14,7 @@
     {
       "table": "flow_sugar/british_sugar_customs_1699_1775", "columns": ["raw_reexported_cwt"], "suffix": "reexported", "unit": "cwt", "verification": "read_in_source", "years": [1699, 1754],
       "why_read": "As for the sugar brought in. The source names no country it went to, so there is no line on the map.",
-      "fact": { "kind": "counted", "model": null, "rule": "warn", "why": "Raw sugar only, by the customs figures. The source does not say where it went.", "place": "england", "scope": "only raw sugar from England", "basis": "not_people", "series": "sugar_reexported" },
+      "fact": { "kind": "counted", "model": null, "rule": "warn", "why": "Raw sugar only, by customs figures. The source does not say where it went.", "place": "england", "scope": "only raw sugar from England", "basis": "not_people", "series": "sugar_reexported" },
       "text": { "1699": "Sugar from the British islands sent out of England again in {year}." },
       "sources_from": { "macpherson3": 1760 },
       "doubt_years": [1701],
@@ -23,7 +23,7 @@
     {
       "table": "flow_sugar/british_sugar_customs_1699_1775", "columns": ["raw_reexported_cwt"], "suffix": "reexported", "unit": "cwt", "verification": "read_in_source", "years": [1755, 1775],
       "why_read": "As for the sugar brought in. From 1755 the customs of Scotland are in the figures too, so these years have a scope of their own, and no line joins them to the years before.",
-      "fact": { "kind": "counted", "model": null, "rule": "warn", "why": "Raw sugar only, by the customs figures. The source does not say where it went.", "place": "england", "scope": "only raw sugar from Great Britain", "basis": "not_people", "series": "sugar_reexported" },
+      "fact": { "kind": "counted", "model": null, "rule": "warn", "why": "Raw sugar only, by customs figures. The source does not say where it went.", "place": "england", "scope": "only raw sugar from Great Britain", "basis": "not_people", "series": "sugar_reexported" },
       "text": { "1755": "Sugar from the British islands sent out of Great Britain again in {year}." },
       "sources_from": { "macpherson3": 1760 },
       "doubt_years": [1774]
@@ -67,7 +67,7 @@
     },
     {
       "table": "flow_sugar/dominica_sugar_into_great_britain_1767_1778", "columns": ["foreign"], "suffix": "foreign", "map": "year", "unit": "cwt", "blank_years": [1774, 1775],
-      "flow": { "good": "sugar", "per": "year", "leg": "resale", "legal": "recorded", "kind": "counted", "rule": "warn", "why": "Sugar grown on other islands and sent on through Dominica's free port, so it is no part of Dominica's own crop.", "overlap": "sugar-dominica-england-foreign" },
+      "flow": { "good": "sugar", "per": "year", "leg": "resale", "legal": "recorded", "kind": "counted", "rule": "warn", "why": "Sugar grown on other islands and sent on through Dominica's free port, not Dominica's own crop.", "overlap": "sugar-dominica-england-foreign" },
       "text": { "1767": "Foreign sugar, by one account the crop of Martinique and Guadeloupe, sent on from Dominica to Britain in {year}." },
       "note": "From a customs return laid before the House of Commons in 1806. It enters nothing for 1774 and 1775."
     },
@@ -94,7 +94,7 @@
       "table": "flow_slave_trade/jamaica_customs", "columns": ["brought in"], "suffix": "in", "unit": "people", "group": "african_enslaved", "verification": "read_in_source",
       "why_read": "The quarter-century totals of the same list were read in the source.",
       "fact": { "kind": "counted", "model": null, "rule": "warn", "why": "The customs list misses some ships.", "place": "jamaica", "scope": "only people on the customs list", "basis": "people", "series": "captives_landed" },
-      "text": { "1702": "Enslaved people brought in, by the island's own yearly list." },
+      "text": { "1702": "Enslaved people brought in, by the island's yearly list." },
       "cautions": { "1702": "The list starts in September 1702.", "1715": "Copies of the list disagree by 1,000 people for this year." },
       "within": { "flow_slave_trade/obs/046": [1702, 1725], "flow_slave_trade/obs/049": [1726, 1750], "flow_slave_trade/obs/052": [1751, 1775], "captives-african_origins-jamaica": [1702, 1775] }
     },
@@ -102,7 +102,7 @@
       "table": "flow_slave_trade/jamaica_customs", "columns": ["sent out"], "suffix": "out", "unit": "people", "group": "african_enslaved", "verification": "read_in_source",
       "why_read": "The quarter-century totals of the same list were read in the source.",
       "fact": { "kind": "counted", "model": null, "rule": "warn", "why": "Too low: others were taken away in secret, untaxed.", "place": "jamaica", "scope": "only people on the customs list", "basis": "people", "series": "captives_shipped_on" },
-      "text": { "1702": "Enslaved people sent out again, by the island's own yearly list. It does not say where." },
+      "text": { "1702": "Enslaved people sent out again, by the island's yearly list. It does not say where." },
       "cautions": { "1702": "The list starts in September 1702." },
       "within": { "flow_slave_trade/obs/047": [1702, 1725], "flow_slave_trade/obs/050": [1726, 1750], "flow_slave_trade/obs/053": [1751, 1775], "captives-african_origins-jamaica": [1702, 1775] }
     },

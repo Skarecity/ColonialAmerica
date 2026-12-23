@@ -37,7 +37,8 @@ const TWICE: Record<string, string[]> = {
   barbados: ['barbados/obs/008 > barbados/obs/007 barbados/obs/011 barbados/obs/012', '*barbados/obs/009 barbados/obs/010 barbados/obs/015 > barbados/obs/060'],
   bahamas: ['bermuda_bahamas/obs/025 bermuda_bahamas/obs/027 bermuda_bahamas/obs/029 bermuda_bahamas/obs/059 > bermuda_bahamas/obs/031', 'bermuda_bahamas/obs/022 > bermuda_bahamas/obs/023'],
   berbice: ['*guianas/obs/009 > guianas/obs/008'],
-  cayenne: ['guianas/obs/025 > guianas/obs/027'],
+  // All free people of 1775, and the white people of other years.
+  cayenne: ['guianas/obs/025 > guianas/obs/027 guianas/obs/056 guianas/obs/057 guianas/obs/058'],
   cuba: ['cuba/obs/006 > cuba/obs/002'],
   curacao: ['dutch_antilles/obs/003 > dutch_antilles/obs/014'],
   dominica: ['ceded_islands/obs/069 > ceded_islands/obs/002 ceded_islands/obs/003 ceded_islands/obs/004 ceded_islands/obs/006'],
@@ -50,10 +51,12 @@ const TWICE: Record<string, string[]> = {
     // The three groups of 1802 add up to everyone counted that year, so the Native people of 1787 or their families are in them.
     '*puerto_rico_trinidad/obs/022 puerto_rico_trinidad/obs/023 puerto_rico_trinidad/obs/024 > puerto_rico_trinidad/obs/053'],
   saint_domingue: ['saint_domingue/obs/007 > saint_domingue/obs/003', 'saint_domingue/obs/001 > saint_domingue/obs/002 saint_domingue/obs/003 saint_domingue/obs/005'],
-  santo_domingo: ['santo_domingo/obs/056 > santo_domingo/obs/052'],
+  // All the Black people of the island in 1574 were counted by another writer than the 20,000 enslaved of 1568.
+  santo_domingo: ['santo_domingo/obs/056 > santo_domingo/obs/052', 'santo_domingo/obs/015 > santo_domingo/obs/014'],
   st_eustatius: ['dutch_antilles/obs/026 dutch_antilles/obs/029 dutch_antilles/obs/032 > dutch_antilles/obs/027 dutch_antilles/obs/028 dutch_antilles/obs/030 dutch_antilles/obs/031 '
     + 'dutch_antilles/obs/033 dutch_antilles/obs/034 dutch_antilles/obs/055 dutch_antilles/obs/056 dutch_antilles/obs/057'],
-  st_lucia: ['ceded_islands/obs/042 > ceded_islands/obs/073'],
+  // Breen's column 'Blacks' of 1789 is not split into free and enslaved, and his 'Coloured' of both years is one group.
+  st_lucia: ['ceded_islands/obs/042 > ceded_islands/obs/073', 'ceded_islands/obs/045 > ceded_islands/obs/041 ceded_islands/obs/042', 'ceded_islands/obs/041 > ceded_islands/obs/044'],
   st_thomas: ['*danish_west_indies/obs/011 danish_west_indies/obs/012 > danish_west_indies/obs/025'],
   suriname: [
     'suriname/obs/091 > suriname/obs/089 suriname/obs/090', 'suriname/obs/002 > suriname/obs/004 suriname/obs/005 suriname/obs/051',
@@ -113,12 +116,13 @@ describe('people: one place in one year', () => {
   test('fighting men stand in their own basis and unit', () => {
     const m = mark('barbados', 1645);
     expect(part(m, 'european', 'fighting_men')).toMatchObject({ unit: 'men', low: 18300, high: 18600 });
-    expect(part(m, 'european')?.year).toBe(1636);
-    expect(m.label).toBe('estimated for 1636 and 1645; fighting men estimated for 1645');
+    // The 6,000 white people of 1636 give way: they cannot stand beside three times as many white men of the year itself.
+    expect(part(m, 'european')).toBeUndefined();
+    expect(m.label).toBe('estimated for 1645; fighting men estimated for 1645');
   });
 
   test('a total stands apart from the groups', () => {
-    const m = mark('barbados', 1636);
+    const m = mark('barbados', 1630);
     expect(m.total).toMatchObject({ group: 'total', value: 1850, year: 1629, when: 'near' });
     expect(part(m, 'total')).toBeUndefined();
   });
@@ -155,10 +159,15 @@ describe('people: nobody stands twice', () => {
     expect(groupsOf(mark('puerto_rico', 1771))).toEqual(['african_enslaved 1776', 'african_free 1776', 'european 1776', 'indigenous 1777']);
   });
 
-  test('Puerto Rico from 1795: the three groups of 1802 are everyone, so no group of 1787 stands beside them', () => {
+  test('Puerto Rico from 1798: the three groups of 1802 are everyone, so no group of 1787 stands beside them', () => {
     expect(groupsOf(mark('puerto_rico', 1794))).toEqual(['african_enslaved 1787', 'african_free 1787', 'european 1787', 'indigenous 1787']);
-    for (const year of [1795, 1797, 1799]) {
+    for (const year of [1798, 1799]) {
       expect(groupsOf(mark('puerto_rico', year))).toEqual(['african_enslaved 1802', 'african_free 1802', 'european 1802']);
+    }
+    // Until 1797 everyone counted in 1792 is nearer, and those groups come to 47,000 more people than that.
+    for (const year of [1795, 1797]) {
+      expect(mark('puerto_rico', year).total).toMatchObject({ value: 115557, year: 1792 });
+      expect(groupsOf(mark('puerto_rico', year)).filter((group) => group.endsWith('1802'))).toEqual([]);
     }
   });
 
@@ -176,11 +185,15 @@ describe('people: nobody stands twice', () => {
 
   test('as near on both sides, the divided groups stay', () => {
     expect(groupsOf(mark('cuba', 1541))).toEqual(['african_enslaved 1532', 'european 1532', 'indigenous 1532']);
-    expect(groupsOf(mark('cuba', 1542))).toEqual(['european 1532', 'indigenous 1550', 'other 1550']);
+    // From 1542 the records of 1550 are nearer. The Spaniards of that year were counted in households.
+    expect(groupsOf(mark('cuba', 1542))).toEqual(['indigenous 1550', 'other 1550']);
+    expect(part(mark('cuba', 1542), 'european', 'households')).toMatchObject({ value: 322, year: 1550 });
   });
 
   test('Maroons and the nations of the interior are not among the free people of a colony', () => {
-    expect(groupsOf(mark('suriname', 1751))).toEqual(['african_enslaved 1752', 'african_free 1760', 'other 1752']);
+    // The Maroons of Suriname were free by the treaties from 1760 on, so their number of that year is not carried back to 1751.
+    expect(groupsOf(mark('suriname', 1751))).toEqual(['african_enslaved 1752', 'other 1752']);
+    expect(groupsOf(mark('suriname', 1760))).toEqual(['african_enslaved 1752', 'african_free 1760', 'european 1754']);
     expect(groupsOf(mark('cayenne', 1775))).toEqual(['african_enslaved 1775', 'indigenous 1777', 'other 1775']);
   });
 
@@ -211,15 +224,21 @@ describe('people: nobody stands twice', () => {
 
 describe('people: a figure for some of the people never passes for all', () => {
   test('one town or district is no total of the place, and the label names it', () => {
-    for (const [id, year, value, label] of [
-      ['cuba', 1735, 12403, 'counted in 1745, only Puerto Príncipe'],
-      ['santo_domingo', 1799, 27000, 'estimated for 1789, only Santiago and its district'],
-    ] as const) {
-      const m = mark(id, year);
-      expect(m.total).toBeUndefined();
-      expect(part(m, 'total')).toMatchObject({ value });
-      expect(part(m, 'total')?.warn).toMatch(/^Not everyone: only /);
-      expect(m.label).toBe(label);
+    const m = markOf(atlasOf([place()], [fact({ group: 'total', scope: 'only the port', value: 300 })]), 'isle', 1700);
+    expect(m.total).toBeUndefined();
+    expect(part(m, 'total')).toMatchObject({ value: 300 });
+    expect(part(m, 'total')?.warn).toMatch(/^Not everyone: only the port\./);
+    expect(m.label).toBe('counted in 1700, only the port');
+  });
+
+  test('a count of one district never takes the mark of the whole place, not even in its own year', () => {
+    // The 12,403 people of 1745 are of Puerto Príncipe alone, the 27,000 of 1789 of Santiago and its district.
+    expect(mark('cuba', 1745)).toMatchObject({ label: 'estimated for 1755', total: { value: 150000 } });
+    expect(mark('santo_domingo', 1789).total).toMatchObject({ value: 60962, year: 1782 });
+    for (const [id, item] of [['cuba', 'cuba/obs/050'], ['santo_domingo', 'santo_domingo/obs/031']] as const) {
+      expect(all.flatMap(({ marks }) => marks.filter((m) => m.place === id).flatMap(figures)).some((p) => p.item === item), item).toBe(false);
+      const page = JSON.parse(readFileSync(new URL(`place/${id}.json`, DATA), 'utf8')) as PlaceFile;
+      expect(page.facts.some((f) => f.id === item), `${item} on the page`).toBe(true);
     }
   });
 
@@ -237,7 +256,9 @@ describe('people: a figure for some of the people never passes for all', () => {
   });
 
   test('each way of counting names its own part', () => {
-    expect(mark('saint_domingue', 1730).label).toBe('estimated for 1730 (seen only in a search result); counted in 1730, only the South province');
+    expect(mark('suriname', 1754).label).toBe('estimated for 1752; counted in 1754, only people on the head-tax lists');
+    // The enslaved of the whole colony. A count of the South province alone does not stand beside them.
+    expect(mark('saint_domingue', 1730).label).toBe('estimated for 1730');
   });
 
   test('a figure that takes in other islands names them, once', () => {
@@ -256,13 +277,16 @@ describe('people: a figure for some of the people never passes for all', () => {
 
 describe('people: how near a mark is', () => {
   test('fighting men or households of the year do not make old figures for people this year\'s', () => {
-    for (const [id, year] of [['jamaica', 1733], ['suriname', 1672], ['st_vincent', 1779], ['berbice', 1782], ['dominica', 1791], ['panama_maroons', 1573]] as const) {
+    for (const [id, year] of [['jamaica', 1733], ['suriname', 1672], ['st_vincent', 1779], ['dominica', 1791]] as const) {
       const m = mark(id, year);
       expect(m.parts.some((p) => p.basis !== 'people' && p.when === 'exact')).toBe(true);
       expect([id, m.state]).toEqual([id, 'near']);
     }
-    // Where there is nothing but households, theirs is the year that counts.
+    // Where there is nothing but households, or people on a tax list, theirs is the year that counts.
     expect(mark('san_juan', 1644).state).toBe('exact');
+    expect(mark('berbice', 1782)).toMatchObject({ state: 'exact', parts: [{ basis: 'tributaries', year: 1782 }] });
+    // The 2,000 Maroons of 1571 cannot stand beside 1,700 fighting men, counted in one of their towns alone, of the year itself.
+    expect(mark('panama_maroons', 1573)).toMatchObject({ state: 'exact', parts: [{ basis: 'fighting_men', value: 1700, year: 1573 }, { basis: 'households', year: 1573 }] });
   });
 });
 
@@ -286,7 +310,9 @@ describe('people: places counted only with others', () => {
     expect(mark('carriacou', 1700).state).toBe('none');
     expect(mark('bequia', 1804).state).toBe('none');
     expect(mark('marie_galante', 1685).state).toBe('none');
-    expect(mark('marie_galante', 1671).with).toBe('guadeloupe');
+    // The census of 1671 is of Guadeloupe, and no source says that it took in the small islands. The one of 1699 did.
+    expect(mark('marie_galante', 1671).state).toBe('none');
+    expect(mark('marie_galante', 1700).with).toBe('guadeloupe');
   });
 
   test('a town is counted with its island, or with the group its island was counted in', () => {
@@ -302,8 +328,8 @@ describe('people: places counted only with others', () => {
 
   test('a town was in no count made before it existed', () => {
     expect(mark('santo_domingo_city', 1498)).toEqual({ place: 'santo_domingo_city', state: 'none', parts: [], label: 'no record found' });
-    // The records of 1627 and 1745 were nearer, but they are older than the towns.
-    expect(mark('bridgetown', 1628).label).toBe('estimated with Barbados for 1636');
+    // The records of 1627 and 1745 are as near or nearer, but they are older than the towns.
+    expect(mark('bridgetown', 1628).label).toBe('estimated with Barbados for 1629');
     expect(mark('port_au_prince', 1749).label).toBe('estimated with Saint-Domingue for 1754');
     const founded = new Map(data.places.filter((p) => p.kind === 'town').map((p) => [p.id, p.active[0]]));
     for (const { marks } of all) {

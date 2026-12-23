@@ -254,7 +254,7 @@
    "unit": "hundredweight a year",
    "scope": "England to foreign and other markets",
    "place": "england",
-   "note": "Only 5 per cent of the 1,114,084 cwt that came in. The English now ate nearly all of it.",
+   "note": "Only 5 per cent of the 1,114,084 cwt that came in. So nearly all of it stayed in the country.",
    "source_ids": [
     "edwards3"
    ],
@@ -422,7 +422,7 @@
    "unit": "hundredweight a year",
    "scope": "Grenada",
    "place": "ceded_islands",
-   "note": "Well ahead of Barbados. Britain took the island from France in 1763.",
+   "note": "Well ahead of Barbados. France gave the island up to Britain in 1763.",
    "source_ids": [
     "report1789"
    ],
@@ -463,7 +463,7 @@
    "value": 200000,
    "unit": "arrobas a year",
    "scope": "Pernambuco",
-   "note": "Written in words. The arroba was about 32 pounds.",
+   "note": "The arroba was about 32 pounds.",
    "source_ids": [
     "oliveiralima"
    ],
@@ -509,7 +509,7 @@
    "value": 500000,
    "unit": "arrobas a year",
    "scope": "Pernambuco, Itamaracá and Paraíba together",
-   "note": "Written in words. A later historian's reading of the Diálogos of 1618.",
+   "note": "A later historian's reading of the Diálogos of 1618.",
    "source_ids": [
     "oliveiralima"
    ],
@@ -572,7 +572,7 @@
    "unit": "chests of forty arrobas a year",
    "scope": "Brazil",
    "place": "brazil",
-   "note": "\"Conjectured\", from British informants, for an ordinary year in the 1780s. Bahia 13,000, Pernambuco 12,000, Rio 5,000. Probably too low; see disputes.",
+   "note": "\"Conjectured\", from British informants, for an ordinary year; none is named. Bahia 13,000, Pernambuco 12,000, Rio 5,000. Probably too low; see disputes.",
    "source_ids": [
     "report1789"
    ],
@@ -681,8 +681,8 @@
    "year": 1788,
    "value": 31184000,
    "unit": "French pounds (livres)",
-   "scope": "Guadeloupe and its dependent islands",
-   "note": "Raw and clayed sugar, year 1787-88.",
+   "scope": "Guadeloupe",
+   "note": "Raw and clayed sugar, year 1787-88. The source names only Guadeloupe.",
    "source_ids": [
     "satineau"
    ],
@@ -729,7 +729,7 @@
    "unit": "quintals of 100 French pounds a year",
    "scope": "Saint-Domingue to France, in 353 ships",
    "place": "saint_domingue",
-   "note": "Written in words in the source.",
+   "note": "",
    "source_ids": [
     "raynal6"
    ],
@@ -845,9 +845,9 @@
    "year": 1788,
    "value": 133069000,
    "unit": "French pounds a year",
-   "scope": "France to the rest of Europe",
+   "scope": "France, sent out again; the buyers are not named",
    "place": "france",
-   "note": "71 per cent of what came in. France lived by reselling sugar; Britain ate its own.",
+   "note": "71 per cent of what came in. The source does not name the buyers.",
    "source_ids": [
     "moreau_jonnes"
    ],
@@ -1164,12 +1164,18 @@
    "unit": "hogsheads a year",
    "scope": "Boston, from Suriname, Cayenne, St Domingo and St Thomas",
    "place": "massachusetts",
-   "note": "A customs searcher's report. Trade with foreign colonies was not yet taxed.",
+   "note": "A customs searcher's report of August 1716. In a later report the same officer put 1716 at about 2,300. Trade with foreign colonies was not yet taxed.",
    "source_ids": [
     "pitman"
    ],
    "verification": "read_in_source",
-   "evidence": "there is annually imported here 2000 hh<is of Molasses and 2 or 300 hh^s of Suger and rume from Suriname Cayan St. Domingo & St Thomas being dutch french danish ports"
+   "evidence": "there is annually imported here 2000 hh<is of Molasses and 2 or 300 hh^s of Suger and rume from Suriname Cayan St. Domingo & St Thomas being dutch french danish ports",
+   "more_evidence": [
+    {
+     "source_id": "pitman",
+     "evidence": "last year there was about 2300 hh<i8 of Molosses imported here from foreign plantations"
+    }
+   ]
   },
   {
    "id": "flow_sugar/obs/055",
@@ -1198,7 +1204,7 @@
    "unit": "gallons a year",
    "scope": "Barbados, year to Lady Day 1730",
    "place": "barbados",
-   "note": "Barbados sent 2,721,077 gallons in the four years from 1726.",
+   "note": "Barbados sent 2,721,077 gallons in the four years from 1726: 686,214, then 607,150, 838,643 and 589,070.",
    "source_ids": [
     "pitman"
    ],
@@ -1219,7 +1225,7 @@
    "unit": "gallons a year",
    "scope": "British North America, customs records",
    "place": "british_north_america",
-   "note": "92 per cent of recorded molasses. The duty had been cut to a penny a gallon in 1766, so more of the trade was declared.",
+   "note": "92 per cent of recorded molasses. The duty had been cut to a penny a gallon in 1766. We think that more of the trade was declared after that.",
    "source_ids": [
     "sheffield_a"
    ],
@@ -1240,7 +1246,7 @@
    "unit": "gallons a year",
    "scope": "British North America, customs records",
    "place": "british_north_america",
-   "note": "British planters distilled their own molasses.",
+   "note": "About one twelfth of the foreign amount in the same year.",
    "source_ids": [
     "sheffield_a"
    ],
@@ -1254,14 +1260,14 @@
   },
   {
    "id": "flow_sugar/obs/059",
-   "metric": "rum imported from the British West Indies",
+   "metric": "rum imported from the West Indies",
    "group": "n/a",
    "year": 1770,
    "value": 3888370,
    "unit": "gallons a year",
    "scope": "North American provinces, Newfoundland, Bahamas and Bermuda",
    "place": "british_north_america",
-   "note": "Year to 5 January 1771. Edwards gives a lower pre-war average, 2,800,000.",
+   "note": "Year to 5 January 1771. Edwards gives a lower pre-war average, 2,800,000. A little of this rum came from Demerara and St Croix.",
    "source_ids": [
     "sheffield_b"
    ],
@@ -1336,9 +1342,11 @@
    "metric": "sugar exported",
    "group": "n/a",
    "year": 1676,
+   "from": 1660,
+   "to": 1685,
    "unit": "hogsheads of about 12 hundredweight",
    "scope": "exports a year at the height of the trade",
-   "note": "A backward glance by Tryon, repeated by Oldmixon in 1708; no year is given and it is no customs record. Placed at 1676, the year Oldmixon calls the island's peak.",
+   "note": "A backward glance by Tryon, repeated by Oldmixon in 1708, who puts it in the reign of Charles II and names no year.",
    "value": 30000,
    "source_ids": [
     "schomburgk"
@@ -1378,13 +1386,12 @@
    "unit": "shillings per hundredweight",
    "scope": "average of 1730-36",
    "place": "england",
-   "note": "The low point, blamed on cheaper French sugar. The scan prints \"24s\" as \"248\".",
+   "note": "Down from 35s in 1709-15. The scan prints \"24s\" as \"248\".",
    "source_ids": [
     "report1789"
    ],
    "verification": "read_in_source",
-   "evidence": "For 7 Years, from 1709 to 1715, the medium Price was 35 8. per Cwi. 1716 to 1722, it was — 31s. 1723 to 172, it was — 278. 9 d. 1730 to 1736, it was ſunk to 248",
-   "recalled_part": "The blame on French sugar is from other testimony of the time."
+   "evidence": "For 7 Years, from 1709 to 1715, the medium Price was 35 8. per Cwi. 1716 to 1722, it was — 31s. 1723 to 172, it was — 278. 9 d. 1730 to 1736, it was ſunk to 248"
   },
   {
    "id": "flow_sugar/obs/066",
@@ -1687,7 +1694,7 @@
    "unit": "French pounds (livres poids)",
    "scope": "all French colonies, kind of sugar not stated, port of Bordeaux only",
    "place": "france",
-   "note": "The first year in the table. In the scan the years and the amounts stand in separate columns. We matched them by order: this part of the table has 36 years, 1721 to 1760, and 36 amounts.",
+   "note": "The first year in the table. This part of the table has 36 years, 1721 to 1760, and 36 amounts.",
    "source_ids": [
     "gapb_malvezin3"
    ],
@@ -1703,7 +1710,7 @@
    "unit": "French pounds (livres poids)",
    "scope": "all French colonies, kind of sugar not stated, port of Bordeaux only",
    "place": "france",
-   "note": "Nearly five times the amount of 1721. In the scan the years and the amounts stand in separate columns. We matched them by order: this part of the table has 36 years, 1721 to 1760, and 36 amounts.",
+   "note": "Nearly five times the amount of 1721. This part of the table has 36 years, 1721 to 1760, and 36 amounts.",
    "source_ids": [
     "gapb_malvezin3"
    ],
@@ -1720,7 +1727,7 @@
    "unit": "French pounds (livres poids)",
    "scope": "all French colonies, kind of sugar not stated, port of Bordeaux only",
    "place": "france",
-   "note": "Landings fell from 39.7 million pounds in 1755 to 0.6 million. In the scan the years and the amounts stand in separate columns. We matched them by order: this part of the table has 36 years, 1721 to 1760, and 36 amounts.",
+   "note": "Landings fell from 39.7 million pounds in 1755 to 0.6 million. This part of the table has 36 years, 1721 to 1760, and 36 amounts.",
    "source_ids": [
     "gapb_malvezin3"
    ],
@@ -1816,7 +1823,7 @@
    "rank": 1,
    "labour": "Enslaved Africans; Spanish overseers and a few sugar masters",
    "destination": "Spain (Seville and Cádiz)",
-   "text": "The first lasting sugar industry in the Americas. Before sugar, says Oviedo, ships went home to Spain empty; now they left loaded, at better freight rates than on the way out.",
+   "text": "Before sugar, says Oviedo, ships went home to Spain empty; now they left loaded, at better freight rates than on the way out.",
    "from": 1516,
    "to": 1600,
    "source_ids": [
@@ -1824,7 +1831,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "hasta que ovo acúcares en ella, las naos 419 tornaban vacias á España, é agora yan cargadas della é con mayores fletes de los que para acá traen, é con mas ganancia",
-   "recalled_part": "\"First in the Americas\", and the end date, are general knowledge.",
+   "recalled_part": "The end date is general knowledge.",
    "from_dossier": "santo_domingo"
   },
   {
@@ -1852,7 +1859,7 @@
    "rank": 1,
    "labour": "Enslaved Africans and their descendants; indentured servants in the first decades",
    "destination": "England; also the mainland colonies",
-   "text": "Dutchmen from Brazil brought working knowledge of sugar in the late 1630s, and Dutch and Sephardic Jewish credit helped pay for it. Barbados became the first English colony in the Caribbean to grow sugar on a large scale, and in the 1640s its economy turned to plantations and slave labour.",
+   "text": "Handler and Lange, two modern historians, say that Dutchmen from Brazil brought working knowledge of sugar in the late 1630s, and that Dutch and Sephardic Jewish credit helped pay for it. Barbados became the first English colony in the Caribbean to grow sugar on a large scale, and in the 1640s its economy turned to plantations and slave labour.",
    "source_ids": [
     "handler"
    ],
@@ -1868,7 +1875,7 @@
    "to": 1807,
    "labour": "Bought in by planters and merchants",
    "destination": "From the mainland colonies to Barbados",
-   "text": "Already in 1647 a visitor wrote that men would \"rather buy foode at very deare rates than produce it\", so great was the profit of sugar. The mainland colonies sent corn, flour, salt fish, beef, pork, most of the livestock, and timber, staves and shingles.",
+   "text": "Already in 1647 a colonist with fifty acres wrote that men would \"rather buy foode at very deare rates than produce it\", so great was the profit of sugar. The mainland colonies sent corn, flour, salt fish, beef, pork, most of the livestock, and timber, staves and shingles.",
    "source_ids": [
     "handler"
    ],
@@ -1884,7 +1891,7 @@
    "rank": 1,
    "labour": "Not applicable",
    "destination": "A few dozen large owners, more and more of them absent",
-   "text": "Sugar swallowed the small farms. Governor Hart said in 1724 that rich men had \"Ingross'd such vast Tracts of Land\" that poor settlers had no room.",
+   "text": "Governor Hart told the people of Antigua in 1724 that rich men had \"Ingross'd such vast Tracts of Land\" that poor settlers had no room.",
    "recalled_part": "The dates and the destination line are general knowledge.",
    "source_ids": [
     "pitman"
@@ -1917,13 +1924,12 @@
    "rank": 5,
    "labour": "Enslaved Africans in the mills",
    "destination": "British mainland colonies, later the United States",
-   "text": "France did not want molasses, which competed with its brandy. North American ships took it for flour, rice, butter, salt fish and boards.",
+   "text": "North American ships took syrup from Saint-Domingue in part payment for flour, rice, butter, salt fish and boards. Hilliard put these goods at four million livres a year, almost two million of it paid in syrup.",
    "source_ids": [
     "hilliard1"
    ],
    "verification": "read_in_source",
    "evidence": "nous payons aux Colonies Anglaifes pour de la farine , du ris , du beurre , des viandes & poiifons falés , des planches & des ftrremens , quatre millions , dont près de deux millions en fyrop",
-   "recalled_part": "General knowledge, not in the cited passage: why France did not want molasses.",
    "from_dossier": "saint_domingue"
   },
   {
@@ -1951,7 +1957,7 @@
    "rank": 3,
    "labour": "ship crews; the cargo was captive people",
    "destination": "Barbados and other islands, South Carolina, Virginia",
-   "text": "For more than thirty years before 1764, the petition says, about eighteen vessels a year took rum to the coast. The people bought with it were sold in the English islands, Carolina and Virginia.",
+   "text": "Rhode Island's Assembly said in 1764 that for more than thirty years about eighteen vessels a year had taken rum to the coast. The people bought with it were sold in the English islands, Carolina and Virginia.",
    "source_ids": [
     "ricr6"
    ],
@@ -1962,12 +1968,12 @@
   {
    "id": "flow_sugar/eco/011",
    "commodity": "smuggled molasses",
-   "from": 1733,
-   "to": 1764,
+   "from": 1752,
+   "to": 1754,
    "rank": 2,
    "labour": "Seamen and merchants; the molasses was made by enslaved people",
    "destination": "Philadelphia",
-   "text": "Molasses bought at Léogane for three and a half pence a gallon sold for eighteen pence in Philadelphia. Buyers saved little; the smuggler took the gain.",
+   "text": "By one report, molasses bought at Léogane for about three and a half pence a gallon sold for eighteen pence in Philadelphia. Buyers saved little; the smuggler took the gain.",
    "source_ids": [
     "pitman"
    ],
@@ -1982,7 +1988,7 @@
    "rank": 1,
    "labour": "Grown by enslaved people on other powers' islands; handled by St Eustatius merchants",
    "destination": "Netherlands",
-   "text": "St Eustatius shipped far more sugar than it could grow. In 1779 about 90 percent of the sugar brought in came from the French islands.",
+   "text": "St Eustatius shipped far more sugar than it could grow. In 1779 at least 90 percent of the sugar brought in came from the French islands.",
    "source_ids": [
     "menkman"
    ],
@@ -2028,7 +2034,7 @@
    "id": "flow_sugar/life/001",
    "aspect": "work",
    "period": "c. 1650s",
-   "text": "A sugar mill never stopped in crop time. Du Tertre describes two gangs of enslaved workers, each working twelve hours without a break, changing at noon and midnight.",
+   "text": "Du Tertre, who lived in the French islands, wrote that the enslaved people who boiled the sugar were usually divided into two gangs. Each worked twelve hours without a break, changing at noon and midnight.",
    "source_ids": [
     "dutertre2"
    ],
@@ -2040,7 +2046,7 @@
    "id": "flow_sugar/life/002",
    "aspect": "work",
    "period": "about 1700-1750",
-   "text": "Sugar mills were dangerous. An axe was kept beside the rollers, to cut off the arm of anyone whose hand was caught.",
+   "text": "Westergaard, a historian of the Danish islands, says that an axe always lay near the rollers of a sugar mill, to cut off the arm of anyone whose hand was caught.",
    "source_ids": [
     "westergaard"
    ],
@@ -2052,7 +2058,7 @@
    "id": "flow_sugar/life/003",
    "aspect": "work",
    "period": "18th century",
-   "text": "Field workers were sorted by strength into gangs. The first dug cane holes, cut cane, ran the mill and carried dung to the fields, the task people hated most. Adolescents weeded in the second gang, and children worked from the age of five or six.",
+   "text": "On Barbados, field workers were sorted by strength into gangs. The first dug cane holes, cut cane, ran the mill and carried dung to the fields, the task people hated most. Adolescents weeded in the second gang, and children worked from the age of five or six.",
    "source_ids": [
     "handler"
    ],
@@ -2065,7 +2071,7 @@
    "id": "flow_sugar/life/004",
    "aspect": "work",
    "period": "about 1710",
-   "text": "Women cut and hoed cane with sickle and hoe, the same as men.",
+   "text": "Antonil, writing of Brazil in 1711, says that women cut and hoed cane with sickle and hoe, the same as men.",
    "source_ids": [
     "antonil"
    ],
@@ -2077,7 +2083,7 @@
    "id": "flow_sugar/life/005",
    "aspect": "work",
    "period": "c. 1568",
-   "text": "Enslaved Africans did nearly all the work of the sugar mills, skilled and unskilled, including smithing and carpentry. Only the steward, the overseer and some sugar masters were Spanish.",
+   "text": "Judge Echagoian, writing of Santo Domingo about 1568, says that enslaved Africans did nearly all the work of the sugar mills, skilled and unskilled, including smithing and carpentry. Only the steward, the overseer and some sugar masters were Spanish.",
    "source_ids": [
     "cdi1"
    ],
@@ -2100,7 +2106,7 @@
    "id": "flow_sugar/life/007",
    "aspect": "food",
    "period": "1640s-1650s Barbados",
-   "text": "Skimmings from the smaller boiling pans were run down to a still house and made into a strong spirit. People called it kill-devil.",
+   "text": "On Barbados, says Ligon, skimmings from the smaller boiling pans were run down to a still house and made into a strong spirit. People called it kill-devil.",
    "source_ids": [
     "ligon"
    ],
@@ -2112,7 +2118,7 @@
    "id": "flow_sugar/life/008",
    "aspect": "food",
    "period": "1772-75 Britain",
-   "text": "Britons used about 1.6 million hundredweight of sugar a year, more than five times what they sent abroad.",
+   "text": "Britons used about 1.6 million hundredweight of sugar a year in 1772-75, more than five times what they sent abroad.",
    "source_ids": [
     "edwards2"
    ],
@@ -2128,7 +2134,7 @@
     "Governor Diego Colón and planters"
    ],
    "nature": "resistance",
-   "text": "The rising began on the governor's own sugar estate the day after Christmas 1521. About twenty men, most of them Wolof speakers, joined as many others and marched toward Azua, killing nine Spaniards. They planned to raise 120 more people at the next mill. They were defeated, and captives were hanged along the road.",
+   "text": "The rising began on the governor's own sugar estate the day after Christmas 1521 (1522 in Oviedo, whose year began at Christmas). About twenty men, most of them Wolof speakers, joined as many others and marched toward Azua, killing nine Spaniards. They meant to attack the next mill, where more than 120 Africans worked, and then take the town. They were defeated, and captives were hanged along the road.",
    "recalled_part": "It is the first large recorded rising of enslaved Africans in the Americas.",
    "from": 1521,
    "to": 1522,
@@ -2166,14 +2172,23 @@
    "from": 1791,
    "to": 1793,
    "nature": "war",
-   "text": "The rising of August 1791 was the largest and most successful by enslaved people in the Americas. Within two months, Edwards reckoned, 100,000 were in arms, 180 sugar estates and about 900 coffee and other plantations were destroyed, 2,000 whites and over 10,000 insurgents were dead.",
+   "text": "The rising of August 1791 began in the north of Saint-Domingue. Within two months, by the accounts that Edwards printed, 100,000 people were in rebellion, 180 sugar estates and about 900 coffee and other plantations were destroyed, and upwards of 2,000 whites had been killed. He put the dead among the insurgents at upwards of 10,000.",
    "source_ids": [
     "edwards1797"
    ],
    "verification": "read_in_source",
    "evidence": "Of the infurgents, it was reckoned that upwards of ten thoufand had perifhed by the {word or by famine",
-   "recalled_part": "General knowledge, not in the cited passage: the comparison with other risings.",
-   "from_dossier": "saint_domingue"
+   "from_dossier": "saint_domingue",
+   "more_evidence": [
+    {
+     "source_id": "edwards1797",
+     "evidence": "within two months after the re- volt firft began, upwards of two thoufand white perfons"
+    },
+    {
+     "source_id": "edwards1797",
+     "evidence": "one hundred thoufand flaves, as far as can be computed, were in rebellion"
+    }
+   ]
   },
   {
    "id": "flow_sugar/rel/004",
@@ -2216,17 +2231,17 @@
    "parties": [
     "French planters of Hispaniola",
     "Rhode Island merchants",
-    "Jamaica planters"
+    "Governor, council and assembly of Jamaica"
    ],
    "from": 1749,
    "to": 1749,
    "nature": "trade",
-   "text": "Jamaica planters told the king that French sugar, rum and molasses poured into the northern colonies through Rhode Island, \"in fraud of the Acts of Trade\".",
+   "text": "The governor, council and assembly of Jamaica told the king that French sugar, rum and molasses poured into the northern colonies through Rhode Island, \"in fraud of the Acts of Trade\".",
    "source_ids": [
     "pitman"
    ],
    "verification": "read_in_source",
-   "evidence": "by means whereof very great Quantitys of Sugar, Rum and Molasses of the French produce hath been and still con- tinues to be Introduced into Your Majesty's Northern Colonys in America, in fraud of the Acts of Trade and Navigation"
+   "evidence": "the Governour Councill and Assembly of this Your Majesty's Island of Jamaica ... between the French of Hispaniola and your Majesty's Colony of Rhode Island ; by means whereof very great Quantitys of Sugar, Rum and Molasses of the French produce hath been and still con- tinues to be Introduced into Your Majesty's Northern Colonys in America, in fraud of the Acts of Trade and Navigation"
   },
   {
    "id": "flow_sugar/rel/007",
@@ -2311,7 +2326,7 @@
    "id": "flow_sugar/moc/006",
    "from": 1733,
    "to": 1764,
-   "text": "The Molasses Act of 1733 put sixpence a gallon on foreign molasses. The northern colonies could not do without it, so the law was not enforced.",
+   "text": "The Molasses Act of 1733 put sixpence a gallon on foreign molasses. The northern colonies could not do without it, and the law could not be enforced.",
    "source_ids": [
     "beer"
    ],
@@ -2352,7 +2367,7 @@
    "to": 1788,
    "value": 1124017,
    "unit": "hundredweight a year",
-   "text": "The biggest British sugar flow, over half of all British West India sugar.",
+   "text": "Sugar that Great Britain took in from Jamaica: over half of all its sugar from the British West Indies.",
    "source_ids": [
     "report1789"
    ],
@@ -2397,7 +2412,7 @@
    "to": 1788,
    "value": 193783,
    "unit": "hundredweight a year",
-   "text": "Grenada only.",
+   "text": "To Great Britain, from Grenada only.",
    "source_ids": [
     "report1789"
    ],
@@ -2418,7 +2433,7 @@
    "to": 1788,
    "value": 110965,
    "unit": "hundredweight a year",
-   "text": "Down from about 250,000 in 1730.",
+   "text": "To Great Britain. In 1730 England took in about 250,000 from the island.",
    "source_ids": [
     "report1789"
    ],
@@ -2511,7 +2526,7 @@
    "to": 1788,
    "value": 30000,
    "unit": "chests of forty arrobas a year",
-   "text": "An outsider's guess for an ordinary year: Bahia 13,000, Pernambuco 12,000, Rio 5,000.",
+   "text": "Bahia 13,000 chests, Pernambuco 12,000 and Rio 5,000.",
    "source_ids": [
     "report1789"
    ],
@@ -2521,7 +2536,13 @@
     "value": 17628,
     "unit": "tonnes a year",
     "formula": "30,000 chests x 40 arrobas x 14.69 kg"
-   }
+   },
+   "more_evidence": [
+    {
+     "source_id": "antonil",
+     "evidence": "todas estas caixas de assucar, que se fazem hum anno por outro no Brazil, vem a ser trinta e sete mil e vinte caixas"
+    }
+   ]
   },
   {
    "id": "flow_sugar/flw/009",
@@ -2532,7 +2553,7 @@
    "to": 1587,
    "value": 898,
    "unit": "chests in one fleet",
-   "text": "The first American sugar trade, small by later measure.",
+   "text": "The chests of Santo Domingo sugar that José de Acosta saw shipped at Puerto Rico, in the fleet he sailed in.",
    "source_ids": [
     "acosta"
    ],
@@ -2617,7 +2638,7 @@
    "to": 1779,
    "value": 24270000,
    "unit": "lb",
-   "text": "Sugar passing through St Eustatius, about nine tenths of it French. It is resold sugar, so do not add it to the French flows. It was 7,526,315 lb in 1768.",
+   "text": "Sugar passing through St Eustatius, at least nine tenths of it French. It is resold sugar, so do not add it to the French flows. It was 7,526,315 lb in 1768.",
    "source_ids": [
     "menkman"
    ],
@@ -2640,7 +2661,7 @@
    "to": 1769,
    "value": 3580144,
    "unit": "gallons a year",
-   "text": "Foreign molasses entered at the custom houses, mostly French, some from Suriname and the Danish islands. Smuggled molasses would add more.",
+   "text": "All foreign molasses entered at the custom houses of North America. Sheffield says that it came in great quantities from the French islands and from Suriname, and gives no shares.",
    "source_ids": [
     "sheffield_a"
    ],
@@ -2682,7 +2703,7 @@
    "to": 1770,
    "value": 3888370,
    "unit": "gallons a year",
-   "text": "Customs figure for all the northern provinces.",
+   "text": "Customs figure for all the northern provinces, a little rum from Demerara and St Croix among it.",
    "source_ids": [
     "sheffield_b"
    ],
@@ -2725,7 +2746,7 @@
    "to": 1764,
    "value": 1800,
    "unit": "hogsheads per year",
-   "text": "The Assembly's own claim, made in 1764 for more than thirty years past, with about eighteen vessels a year. Number in words. The historian Jay Coughtry calls it \"a substantially inflated estimate\" and thinks that clearances from Newport for Africa probably averaged nearer nine a year.",
+   "text": "The Assembly's own claim, made in 1764 for more than thirty years past, with about eighteen vessels a year. Coughtry thinks that clearances from Newport for Africa probably averaged nearer nine a year.",
    "source_ids": [
     "ricr6",
     "coughtry"
@@ -2784,7 +2805,7 @@
    "high": 60000,
    "unit": "hogsheads a year",
    "text": "British merchants wrote from Hamburg that the French now brought in 50,000 to 60,000 hogsheads a year, and the English for many years next to nothing. Early in the century Hamburg had bought raw sugar from England alone.",
-   "note": "The source gives the numbers in words. The destination is the port of Hamburg. The merchants were asking for bounties on British sugar, so they had reason to stress the French lead. Not everyone agreed: in 1766 the English Company’s broker told the British consul that Britain still led the French in the sugar trade.",
+   "note": "The destination is the port of Hamburg. Not everyone agreed: in 1766 the English Company’s broker told the British consul that Britain still led the French in the sugar trade.",
    "source_ids": [
     "pitman"
    ],
@@ -2814,8 +2835,8 @@
   {
    "id": "flow_sugar/evt/001",
    "year": 1516,
-   "title": "Sugar begins",
-   "text": "The surgeon Velosa makes the first good sugar in Santo Domingo with a horse mill. The governing friars then lend 500 gold pesos to anyone who will build a mill.",
+   "title": "Good sugar made in Santo Domingo",
+   "text": "About 1516, by Las Casas’s account, the surgeon Vellosa was the first to make sugar in the city of Santo Domingo, better and whiter than the first made at La Vega. He built a mill turned by horses. The governing friars then had 500 gold pesos lent to anyone who would build a mill.",
    "source_ids": [
     "lascasas5"
    ],
@@ -2846,7 +2867,7 @@
    "id": "flow_sugar/evt/003",
    "year": 1645,
    "title": "Planters rise against the Dutch",
-   "text": "João Fernandes Vieira said his strongest promise was to cancel debts to the Dutch. He also promised freedom to enslaved men who took up arms.",
+   "text": "João Fernandes Vieira said that a promise to cancel their debts to the Dutch was one of the things that did most to bring the settlers to arms. He said that the king had ordered enslaved men who took up arms to be held free.",
    "source_ids": [
     "varnhagen"
    ],
@@ -2868,20 +2889,27 @@
   {
    "id": "flow_sugar/evt/005",
    "year": 1723,
-   "title": "Rum enters the African trade",
-   "text": "The Assembly later dated from this year the use of Rhode Island rum on the coast in place of French brandy.",
+   "title": "Rhode Island rum goes to Africa",
+   "text": "The Rhode Island Assembly later said that its merchants first took rum to the African coast in 1723, in place of French brandy. Others had traded rum there since at least 1693.",
    "source_ids": [
-    "ricr6"
+    "ricr6",
+    "donnan1"
    ],
    "verification": "read_in_source",
    "evidence": "in the year 1723, some merchants in this colony first intro' duced the use of rum there",
-   "from_dossier": "rhode_island"
+   "from_dossier": "rhode_island",
+   "more_evidence": [
+    {
+     "source_id": "donnan1",
+     "evidence": "one Gubbins an in- terloper come from Barbadoes, chiefly laden with rum, to trade for gold and slaves"
+    }
+   ]
   },
   {
    "id": "flow_sugar/evt/006",
    "year": 1733,
    "title": "Molasses Act",
-   "text": "Parliament taxes foreign molasses at sixpence a gallon. It is hardly ever paid.",
+   "text": "Parliament taxes foreign molasses at sixpence a gallon. Beer, a modern historian, says that the law could not be enforced.",
    "source_ids": [
     "beer"
    ],
@@ -3072,7 +3100,7 @@
   },
   {
    "id": "pitman",
-   "citation": "Frank Wesley Pitman, The Development of the British West Indies, 1700-1763 (New Haven: Yale University Press, 1917), with appendices from the customs accounts.",
+   "citation": "Frank Wesley Pitman, The Development of the British West Indies, 1700-1763 (New Haven, 1917)",
    "type": "secondary",
    "ref": "ia:developmentofbri00pitmuoft",
    "url": "https://archive.org/details/developmentofbri00pitmuoft"
@@ -3244,7 +3272,7 @@
   },
   {
    "id": "tapia",
-   "citation": "Alejandro Tapia y Rivera (ed.), Biblioteca histórica de Puerto-Rico (Puerto Rico, 1854). Prints Oviedo, Herrera, crown letters, treasury notes, López de Haro 1644, Torres Vargas 1647, O'Reilly 1765, royal decrees and the 1797 siege diary",
+   "citation": "Alejandro Tapia y Rivera (ed.), Biblioteca histórica de Puerto-Rico (Puerto Rico, 1854), a collection of old reports and letters",
    "type": "primary",
    "ref": "ia:bibliotecahistor00tapi",
    "url": "https://archive.org/details/bibliotecahistor00tapi"
@@ -3356,7 +3384,7 @@
   },
   {
    "id": "westergaard",
-   "citation": "Waldemar Westergaard, The Danish West Indies under Company Rule (1671-1754), with a supplementary chapter, 1755-1917 (New York: Macmillan, 1917). Built on the archives of the Danish West India and Guinea Company.",
+   "citation": "Waldemar Westergaard, The Danish West Indies under Company Rule (1671-1754) (New York, 1917), built on the Company's archives",
    "type": "secondary",
    "ref": "ia:danishwestindies00west",
    "url": "https://archive.org/details/danishwestindies00west"
@@ -3545,7 +3573,7 @@
   },
   {
    "id": "gapa_csp1730",
-   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1730, no. 176: \"Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728\", signed by John Oxenford, Assistant Inspector General of Customs [C.O. 152/17]; no. 326 ix: \"Account of Exports from Antigua, 25th Dec., 1720-1729\"",
+   "citation": "Calendar of State Papers, America and West Indies, 1730, no. 176 (sugar brought to England from the Leeward Islands, 1721-1728) and no. 326 ix (exports of Antigua, 1720-1729)",
    "type": "primary",
    "ref": "ia:calendarofstatep1730grea",
    "url": "https://archive.org/details/calendarofstatep1730grea"
@@ -3577,11 +3605,18 @@
    "type": "primary",
    "ref": "ia:westindiacommonp00youn",
    "url": "https://archive.org/details/westindiacommonp00youn"
+  },
+  {
+   "id": "donnan1",
+   "citation": "Elizabeth Donnan, ed., Documents Illustrative of the History of the Slave Trade to America, vol. 1: 1441-1700 (Washington, 1930)",
+   "type": "primary",
+   "ref": "ia:documentsillustr01donn",
+   "url": "https://archive.org/details/documentsillustr01donn"
   }
  ],
  "disputes": [
   "Saint-Domingue's best year, 1788 or 1791. Edwards prints 163.4 million French pounds of sugar, about 80,000 tonnes, as the exports of 1791. The saint_domingue dossier now uses 1788 as well. The colony's own accounts, printed in Paris in 1790, give the same totals, district by district, for 1 January to 31 December 1788. A book of 1790 cannot report 1791, so we date the table to 1788. Humboldt agrees: he has 82,000,000 kg for 1788. Edwards's 145.2 million, about 71,000 tonnes, is the average of 1787-89. No figure for 1791 itself was found.",
-  "Brazil in the 1780s. British informants guessed 30,000 chests a year, with 5,000 from Rio. Antonil had already counted 37,020 chests in 1711, with 10,220 from Rio. Local tables for 1798 give 1.46 million arrobas for Bahia and Rio alone. The British guess looks too low.",
+  "Brazil in the 1780s. British informants guessed 30,000 chests a year, with 5,000 from Rio. Antonil's book of 1711 gives 37,020 chests for an ordinary year, with 10,220 from Rio. Local tables for 1798 give 1.46 million arrobas for Bahia and Rio alone. The British guess looks too low.",
   "How much molasses was smuggled. Customs show about 3.9 million gallons in 1769. McCusker puts the 1770 total at 6.6 million. Rhode Island's petition said that 11,500 of its 14,000 hogsheads a year were foreign, while almost no duty was paid.",
   "Rum from the British islands to North America before the war: Edwards gives an average of 2,800,000 gallons, Sheffield 3,888,370 for 1770. The customs table covers Newfoundland, the Bahamas and Bermuda too.",
   "A hogshead was not a fixed weight. Sources state 12, 13, 14, 15 and 16 hundredweight. Hogshead counts from different years or islands, such as Barbados in 1676 and 1785, should not be drawn on one line without a weight.",

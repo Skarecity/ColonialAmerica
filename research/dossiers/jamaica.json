@@ -1,7 +1,7 @@
 {
  "id": "jamaica",
  "id_counter": {
-  "obs": 70,
+  "obs": 73,
   "eco": 9,
   "life": 15,
   "rel": 18,
@@ -118,6 +118,21 @@
    ],
    "verification": "read_in_source",
    "evidence": "there were, in 1655, prior to the English occupation, about 1,500 Spaniards and 1,500 slaves. But Ramirez, the then Governor, talks of more than eight thousand souls"
+  },
+  {
+   "id": "jamaica/obs/071",
+   "metric": "population",
+   "group": "european",
+   "year": 1655,
+   "unit": "persons",
+   "scope": "Spanish Jamaica on the eve of the English conquest",
+   "note": "A round estimate.",
+   "value": 1500,
+   "source_ids": [
+    "hb"
+   ],
+   "verification": "read_in_source",
+   "evidence": "there were, in 1655, prior to the English occupation, about 1,500 Spaniards and 1,500 slaves"
   },
   {
    "id": "jamaica/obs/008",
@@ -599,15 +614,22 @@
    "year": 1768,
    "unit": "hogsheads",
    "scope": "whole island",
-   "note": "Low: 55,761 (Stewart, following Edwards). High: 68,160 (Long, vol. 1). The gap is unexplained; hogsheads varied in size.",
+   "note": "Low: 55,761 (Stewart, following Edwards). High: 68,160 (Long, vol. 1). The report of 1789 calls the higher number sugar made, so the two may count different things. Hogsheads varied in size.",
    "low": 55761,
    "high": 68160,
    "source_ids": [
     "stew",
-    "longg"
+    "longg",
+    "report1789b"
    ],
    "verification": "read_in_source",
-   "evidence": "In 1768, there were 17,000 whites, 166,914 slaves^ and 135,773 head of cattle ; and 55,761 hogsheads of sugar, and 15,551 puncheons of rum were produced"
+   "evidence": "In 1768, there were 17,000 whites, 166,914 slaves^ and 135,773 head of cattle ; and 55,761 hogsheads of sugar, and 15,551 puncheons of rum were produced",
+   "more_evidence": [
+    {
+     "source_id": "report1789b",
+     "evidence": "the Quantity of Sugar made 68,160 Hogſheads, or thereabouts"
+    }
+   ]
   },
   {
    "id": "jamaica/obs/040",
@@ -1123,6 +1145,54 @@
    ],
    "verification": "read_in_source",
    "evidence": "In 1763, Lyttelton reported 4000 free negroes and mulattoes"
+  },
+  {
+   "id": "jamaica/obs/072",
+   "metric": "coffee exports",
+   "group": "n/a",
+   "year": 1788,
+   "unit": "pounds",
+   "scope": "whole island",
+   "note": "For the twelve months to 1 August 1788: 808,528 lb to Great Britain and 393,273 lb to America. Edwards calls the table an authentic return from the naval officer, who kept the lists of ships and their loads.",
+   "value": 1201801,
+   "source_ids": [
+    "ed1_scan2",
+    "ed1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of Coffee exported from the Ifland of Jamaica for lo Years, viz. 1787, to 1797 : lbs. to Great-Britain. lbs. to America, [...] 1788 808,528 393,273 1789 1,204,649 382,489",
+   "more_evidence": [
+    {
+     "source_id": "ed1",
+     "evidence": "808,528 393>273 CO VO 1,204,649 382,489"
+    }
+   ],
+   "derived": true,
+   "formula": "808,528 to Great Britain + 393,273 to America"
+  },
+  {
+   "id": "jamaica/obs/073",
+   "metric": "coffee exports",
+   "group": "n/a",
+   "year": 1789,
+   "unit": "pounds",
+   "scope": "whole island",
+   "note": "For the twelve months to 1 August 1789: 1,204,649 lb to Great Britain and 382,489 lb to America. Edwards calls the table an authentic return from the naval officer, who kept the lists of ships and their loads.",
+   "value": 1587138,
+   "source_ids": [
+    "ed1_scan2",
+    "ed1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of Coffee exported from the Ifland of Jamaica for lo Years, viz. 1787, to 1797 : lbs. to Great-Britain. lbs. to America, [...] 1788 808,528 393,273 1789 1,204,649 382,489",
+   "more_evidence": [
+    {
+     "source_id": "ed1",
+     "evidence": "808,528 393>273 CO VO 1,204,649 382,489"
+    }
+   ],
+   "derived": true,
+   "formula": "1,204,649 to Great Britain + 382,489 to America"
   }
  ],
  "economy": [
@@ -1134,7 +1204,7 @@
    "rank": 1,
    "labour": "Enslaved Africans and, earlier, forced Taino labour",
    "destination": "Few passing ships",
-   "text": "Spanish Jamaica lived mainly off cattle run wild. The few ships that called took hides, tallow, pimento (\"Jamaica pepper\") and cacao, \"but not to any considerable account\".",
+   "text": "Spanish Jamaica made only a little sugar, tobacco and cacao. The few ships that called took hides, tallow, pimento (\"Jamaica pepper\") and cacao, \"but not to any considerable account\".",
    "recalled_part": "General knowledge, not in the cited passage: the start date and the labour.",
    "source_ids": [
     "blome"
@@ -1150,7 +1220,7 @@
    "rank": 1,
    "labour": "Buccaneers: English, Dutch and French crews under Jamaican commissions",
    "destination": "Sold at Port Royal, then to England and the colonies",
-   "text": "Before sugar, Port Royal grew on stolen goods. Haring says its market drew English, Dutch and French buccaneers alike.",
+   "text": "Early Port Royal was a market for stolen goods. Haring says that it drew English, Dutch and French buccaneers alike.",
    "recalled_part": "General knowledge, not in the cited passage: the dates, and the onward trade.",
    "source_ids": [
     "haring"
@@ -1262,7 +1332,7 @@
    "rank": 5,
    "labour": "Enslaved people, on their own account",
    "destination": "Town and country markets on the island",
-   "text": "Enslaved people grew much of the island's food on plots of their own and sold the surplus. Long says they held most of the small silver in circulation.",
+   "text": "Enslaved people sold hogs, poultry, fish, corn and fruit at the markets in town and country. Long says they held most of the small silver in circulation.",
    "recalled_part": "General knowledge, not in the cited passage: the dates.",
    "source_ids": [
     "long2"
@@ -1354,7 +1424,7 @@
    "id": "jamaica/life/008",
    "aspect": "religion",
    "period": "from 1783",
-   "text": "The first black Baptist churches in Jamaica were founded by George Lisle, a freedman from Virginia by Gardner's account, who began by preaching on the Kingston racecourse.",
+   "text": "George Lisle laid the foundation of Jamaica's Black Baptist churches. Gardner says that he came from Virginia, where his master had freed him, and began by preaching on the Kingston racecourse.",
    "recalled_part": "Other accounts, not checked here, bring him from Georgia.",
    "source_ids": [
     "gard"
@@ -1378,7 +1448,7 @@
    "id": "jamaica/life/010",
    "aspect": "health",
    "period": "1765-71",
-   "text": "Kingston killed newcomers. Long counts 988 births and 2,085 deaths there in seven years, though he warns that many of the dead were seamen and strangers.",
+   "text": "More people died in Kingston than were born there. Long counts 988 births and 2,085 deaths in seven years, though he warns that many of the dead were seamen and strangers.",
    "source_ids": [
     "long2"
    ],
@@ -1435,7 +1505,7 @@
    "id": "jamaica/life/014",
    "aspect": "learning",
    "period": "1730s",
-   "text": "There was no public school on the whole island. \"Learning is here at the lowest ebb\", Leslie wrote, and no gentleman kept company with a teacher. The rich sent sons to Britain.",
+   "text": "Leslie found no public school on the whole island. \"Learning is here at the lowest ebb\", he wrote, and no gentleman kept company with a teacher. The rich sent sons to Britain.",
    "recalled_part": "General knowledge, not in the cited passage: schooling in Britain.",
    "source_ids": [
     "leslie"
@@ -1447,7 +1517,7 @@
    "id": "jamaica/life/015",
    "aspect": "learning",
    "period": "1687-89",
-   "text": "At night and on feast days people danced and sang to lutes made of small gourds with necks, strung with horsehair or plant stems, among the earliest descriptions of an instrument like the banjo.",
+   "text": "At night and on feast days people danced and sang to lutes made of small gourds with necks, strung with horsehair or plant stems, much like a banjo.",
    "recalled_part": "The link to the banjo is general knowledge.",
    "source_ids": [
     "sloane"
@@ -1603,7 +1673,7 @@
    "from": 1760,
    "to": 1761,
    "nature": "resistance",
-   "text": "In 1760 enslaved people led by Tacky, said to have been a chief on the Gold Coast, seized a fort and arms in St Mary; the war spread across the island. Long counts about sixty whites dead, three to four hundred rebels killed in fighting or by suicide, and a thousand killed, executed or shipped away in all.",
+   "text": "In 1760 enslaved people led by Tacky, said to have been a chief on the Gold Coast, seized a fort and arms in St Mary; the war spread across the island. Long counts about sixty whites dead, three to four hundred rebels killed in fighting or by suicide, and no fewer than a thousand killed, executed or shipped away in all.",
    "recalled_part": "Tacky's origin and the fort are from Edwards, vol. 2.",
    "source_ids": [
     "long2"
@@ -1775,7 +1845,7 @@
    "id": "jamaica/moc/001",
    "from": 1509,
    "to": 1655,
-   "text": "Spain neglected Jamaica. The island was held as private property by the heirs of Columbus, dukes of Veragua, who took its revenue and named its governors. Blome gives this as one reason it was so thinly settled.",
+   "text": "The heirs of Columbus, dukes of Veragua, held Jamaica as private property, took its revenue and named its governors. Blome gives this as the chief reason it was so thinly settled.",
    "recalled_part": "The dates are general knowledge.",
    "source_ids": [
     "blome"
@@ -1822,7 +1892,7 @@
    "id": "jamaica/moc/005",
    "from": 1774,
    "to": 1775,
-   "text": "The Assembly petitioned the king to protect the free colonies from slavish dependence on Britain. But the island, with its enslaved majority and exposed coasts, did not join the American rebellion.",
+   "text": "The Assembly petitioned the king to protect the free colonies from slavish dependence on Britain. But Jamaica did not join the American rebellion: Gardner says that only its isolation and its enslaved majority held it back.",
    "source_ids": [
     "gard"
    ],
@@ -1833,7 +1903,7 @@
    "id": "jamaica/moc/006",
    "from": 1775,
    "to": 1775,
-   "text": "Frightened by the number of captives landed, the Assembly passed two bills to restrict the slave trade. Britain disallowed them. Lord Dartmouth said it could not let colonies \"check or discourage in any degree a traffic so beneficial to the nation\".",
+   "text": "Many colonists feared the great number of captives landed, and the Assembly passed two bills to restrict the slave trade. Britain disallowed them. Lord Dartmouth said it could not let colonies \"check or discourage in any degree a traffic so beneficial to the nation\".",
    "source_ids": [
     "gard"
    ],
@@ -2038,7 +2108,7 @@
    "to": 1787,
    "value": 190000,
    "unit": "pounds sterling",
-   "text": "North America fed the sugar islands. After independence the goods had to come in British ships.",
+   "text": "Food and timber from the United States to Jamaica in 1787. After independence the goods had to come in British ships.",
    "source_ids": [
     "ed1"
    ],
@@ -2103,32 +2173,41 @@
    "to_place": "england",
    "from": 1802,
    "to": 1802,
-   "value": 17961923,
+   "value": 16711591,
    "unit": "pounds weight, all destinations",
-   "text": "Total coffee exports of 1802, to all destinations. The source names none, so the arrow to England is an assumption.",
-   "recalled_part": "Most is thought to have gone to Britain, much of it for resale in Europe.",
+   "text": "Coffee sent to Great Britain in 1802. Another 1,128,766 lb went to the United States, and a little to Ireland and the British colonies.",
    "source_ids": [
     "renny"
    ],
    "verification": "read_in_source",
-   "evidence": "648] 14,08 4 13,401,468 591| 7,793 17,961,923"
+   "evidence": "65,921 bags of coffee. ... 41,381 bags of coffee. ... 1,083,821 bags of coffee. ... 12,799,595 lbs. of coffee. From the Out-Ports. To Great. Britain ... 5,103,119 Ibs of coffee",
+   "derived": true,
+   "formula": "5,103,119 from the smaller ports + (12,799,595 - 65,921 - 41,381 - 1,083,821) from Kingston = 16,711,591"
   },
   {
    "id": "jamaica/flw/014",
    "commodity": "sugar",
    "from_place": "jamaica",
    "to_place": "england",
-   "from": 1801,
-   "to": 1807,
-   "value": 133755,
-   "unit": "hogsheads a year, average, all destinations",
-   "text": "Average yearly sugar shipments, to all destinations. The source names none, so the arrow to England is an assumption.",
-   "recalled_part": "General knowledge, not in the cited passage: nearly all went to Great Britain and Ireland.",
+   "from": 1802,
+   "to": 1802,
+   "value": 125881,
+   "unit": "hogsheads",
+   "text": "Sugar sent to Great Britain in 1802. Another historian puts the average yearly yield of 1801 to 1807 at 133,755 hogsheads.",
+   "derived": true,
+   "formula": "58,155 from Kingston + 67,726 from the smaller ports = 125,881",
    "source_ids": [
+    "renny",
     "gard"
    ],
    "verification": "read_in_source",
-   "evidence": "From 1794 to 1800 92,306 hogsheads , „ 1801 „ 1807 133,755 Bourbon cane introduced"
+   "evidence": "To Great Britain—58, 155 bhds. 5,722 tierces, 726 barrels of sugar ... From the Out-Ports. To Great. Britain—67,726 hhds. 8,893 tierces, 120 barrels of sugar",
+   "more_evidence": [
+    {
+     "source_id": "gard",
+     "evidence": "From 1794 to 1800 92,306 hogsheads , „ 1801 „ 1807 133,755 Bourbon cane introduced"
+    }
+   ]
   },
   {
    "id": "jamaica/flw/016",
@@ -2226,7 +2305,13 @@
     "hb"
    ],
    "verification": "read_in_source",
-   "evidence": "Esquivel arrived in Jamaica in November, 1509, accoinipanied by a number of the Viceroy’s friends"
+   "evidence": "Esquivel arrived in Jamaica in November, 1509, accoinipanied by a number of the Viceroy’s friends",
+   "more_evidence": [
+    {
+     "source_id": "hb",
+     "evidence": "This town was founded by Juan de Esquivel, the first Spanish Governor of Jamaica"
+    }
+   ]
   },
   {
    "id": "jamaica/evt/003",
@@ -2244,9 +2329,19 @@
    "id": "jamaica/evt/004",
    "year": 1660,
    "title": "Spanish resistance ends",
-   "text": "Cristobal de Ysassi, the last Spanish governor, fought on in the north of the island with black allies until 1660, when Juan de Bolas changed sides and Ysassi left for Cuba.",
-   "source_ids": [],
-   "verification": "recalled"
+   "text": "Cristóbal de Ysassi, the last Spanish governor, held out in the north until early in 1660, when the English surprised his camp and he escaped to Cuba in a canoe. One of his Black allies, Juan de Bolas, surrendered with his men for pardon and freedom.",
+   "source_ids": [
+    "gard",
+    "long2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Don Sasi was with them, but ... embarked in a canoe and reached Cuba",
+   "more_evidence": [
+    {
+     "source_id": "long2",
+     "evidence": "Juan de Bolas ... furrendered to the Englifli on terms of pardon and freedom"
+    }
+   ]
   },
   {
    "id": "jamaica/evt/005",
@@ -2282,9 +2377,18 @@
    "id": "jamaica/evt/007",
    "year": 1694,
    "title": "French invasion",
-   "text": "A French force from Saint-Domingue landed in the east, burned estates and carried off many enslaved people before the militia drove it out.",
-   "source_ids": [],
-   "verification": "recalled"
+   "text": "A French force from Saint-Domingue plundered the east and north coasts for nearly a month, burned plantations and carried off some 1,300 enslaved people. Militia then drove back the 1,500 men it landed at Carlisle Bay.",
+   "source_ids": [
+    "gard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "plantations fired, and in all some thirteen hundred negroes taken",
+   "more_evidence": [
+    {
+     "source_id": "gard",
+     "evidence": "on the 19th of July, a body of 1500 French landed"
+    }
+   ]
   },
   {
    "id": "jamaica/evt/008",
@@ -2313,8 +2417,7 @@
    "id": "jamaica/evt/010",
    "year": 1760,
    "title": "Tacky's Revolt",
-   "text": "The largest rising of enslaved people in the eighteenth-century British Caribbean began in St Mary and spread west. Long put the cost, with losses and new barracks, close to that of the whole first Maroon war.",
-   "recalled_part": "The first sentence is general knowledge.",
+   "text": "A great rising of enslaved people began in St Mary and spread west. Long put the cost, with losses and new barracks, close to that of the whole first Maroon war.",
    "source_ids": [
     "long2"
    ],
@@ -2758,6 +2861,13 @@
    "type": "primary",
    "ref": "ia:bim_eighteenth-century_the-laws-of-jamaica-com_jamaica_1792_2",
    "url": "https://archive.org/details/bim_eighteenth-century_the-laws-of-jamaica-com_jamaica_1792_2"
+  },
+  {
+   "id": "ed1_scan2",
+   "citation": "Bryan Edwards, The History, Civil and Commercial, of the British Colonies in the West Indies, vol. 1 (3rd edition, London, 1801), in a second scan that keeps the coffee table of the appendix",
+   "type": "primary",
+   "ref": "ia:historyciviland02unkngoog",
+   "url": "https://archive.org/details/historyciviland02unkngoog"
   }
  ],
  "disputes": [
