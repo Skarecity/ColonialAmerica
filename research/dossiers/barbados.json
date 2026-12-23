@@ -1,10 +1,21 @@
 {
  "id": "barbados",
+ "id_counter": {
+  "obs": 51,
+  "eco": 7,
+  "life": 13,
+  "rel": 12,
+  "moc": 7,
+  "flw": 11,
+  "evt": 11,
+  "quo": 6
+ },
  "name": "Barbados",
  "kind": "colony",
  "summary": "Barbados was where English America learned to run on sugar and slavery. Settled in 1627 as an island of small tobacco farms worked mostly by English and Irish servants, it turned to sugar in the 1640s with Dutch help and credit. Within a generation a few planters had bought out thousands of smallholders, and Africans outnumbered Europeans two to one. Its Assembly wrote the slave code of 1661, a pattern for other colonies, and its emigrants carried the system to Carolina and Jamaica. SlaveVoyages estimates that about 493,000 Africans were landed there in all; in 1786 the tax lists counted 62,115 enslaved people. That gap, part death and part resale, is the island's central fact. In the eighteenth century larger rivals overtook it, but Barbados also changed from within. By the 1780s most enslaved people were island-born, and by 1807 planters no longer relied on the slave ships. The enslaved built villages, markets and faiths of their own, and planned risings in 1675 and 1692. It remained a crowded, English-ruled island throughout.",
  "observations": [
   {
+   "id": "barbados/obs/001",
    "metric": "population",
    "group": "total",
    "year": 1627,
@@ -21,6 +32,7 @@
    "formula": "3 x 20 + 40"
   },
   {
+   "id": "barbados/obs/002",
    "metric": "population",
    "group": "total",
    "year": 1629,
@@ -35,6 +47,7 @@
    "evidence": "to about 1,850 “English, Indians, and others [blacks] ... men, women and children” in 1629"
   },
   {
+   "id": "barbados/obs/003",
    "metric": "population",
    "group": "european",
    "year": 1636,
@@ -49,6 +62,7 @@
    "evidence": "Around mid-1636, Barbados was “inhabited with about 6,000 English"
   },
   {
+   "id": "barbados/obs/004",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1645,
@@ -64,6 +78,7 @@
    "evidence": "By 1643-45, an estimated 5,680 to 6,400 slaves and 18,300 to 18,600 European males or “effective men” lived on the island"
   },
   {
+   "id": "barbados/obs/005",
    "metric": "men fit to bear arms",
    "group": "european",
    "year": 1645,
@@ -79,6 +94,7 @@
    "evidence": "By 1643-45, an estimated 5,680 to 6,400 slaves and 18,300 to 18,600 European males or “effective men” lived on the island"
   },
   {
+   "id": "barbados/obs/006",
    "metric": "population",
    "group": "european",
    "year": 1655,
@@ -93,6 +109,7 @@
    "evidence": "1655 23,000 20,000 Add. MSS. (Brit. Mus.) 11411, f. gb."
   },
   {
+   "id": "barbados/obs/007",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1655,
@@ -107,6 +124,7 @@
    "evidence": "1655 23,000 20,000 Add. MSS. (Brit. Mus.) 11411, f. gb."
   },
   {
+   "id": "barbados/obs/008",
    "metric": "population",
    "group": "african_all",
    "year": 1668,
@@ -121,6 +139,7 @@
    "evidence": "not less then 60,000 souls, of which 40,000 blacks"
   },
   {
+   "id": "barbados/obs/009",
    "metric": "population",
    "group": "european",
    "year": 1668,
@@ -137,6 +156,7 @@
    "formula": "60,000 - 40,000"
   },
   {
+   "id": "barbados/obs/010",
    "metric": "population",
    "group": "european",
    "year": 1673,
@@ -151,6 +171,7 @@
    "evidence": "the population of Barbadoes in 1673 was 21,309 whites and 33,184 negroes, but as a report was current that these lists were taken in order to a tax on negroes, Sir Peter Colleton was of opinion that one-third of the negroes was not given"
   },
   {
+   "id": "barbados/obs/011",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1673,
@@ -165,6 +186,7 @@
    "evidence": "the population of Barbadoes in 1673 was 21,309 whites and 33,184 negroes, but as a report was current that these lists were taken in order to a tax on negroes, Sir Peter Colleton was of opinion that one-third of the negroes was not given"
   },
   {
+   "id": "barbados/obs/012",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1680,
@@ -179,6 +201,7 @@
    "evidence": "Total fgr the eleven parishes 84,233 acres, 2,193 white COLONIAL PAPERS. 1680. servants, 37,315 negroes, 3,311 \"housekeepers,\" 630 baptisms, 1,058 burials"
   },
   {
+   "id": "barbados/obs/013",
    "metric": "indentured white servants",
    "group": "european",
    "year": 1680,
@@ -193,6 +216,7 @@
    "evidence": "Total fgr the eleven parishes 84,233 acres, 2,193 white COLONIAL PAPERS. 1680. servants, 37,315 negroes, 3,311 \"housekeepers,\" 630 baptisms, 1,058 burials"
   },
   {
+   "id": "barbados/obs/014",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1684,
@@ -207,6 +231,7 @@
    "evidence": "Total 4156 17,187 2381 46602 6761"
   },
   {
+   "id": "barbados/obs/015",
    "metric": "population",
    "group": "european",
    "year": 1684,
@@ -223,6 +248,7 @@
    "formula": "17,187 + 2,381"
   },
   {
+   "id": "barbados/obs/016",
    "metric": "population",
    "group": "european",
    "year": 1712,
@@ -237,6 +263,7 @@
    "evidence": "171214 3537 3529 5462 3438 12528 41970"
   },
   {
+   "id": "barbados/obs/017",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1712,
@@ -251,6 +278,7 @@
    "evidence": "171013 52337 171214 3537 3529 5462 3438 12528 41970"
   },
   {
+   "id": "barbados/obs/018",
    "metric": "population",
    "group": "european",
    "year": 1724,
@@ -265,6 +293,7 @@
    "evidence": "172415 4812 18295 55206"
   },
   {
+   "id": "barbados/obs/019",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1724,
@@ -279,6 +308,7 @@
    "evidence": "172415 4812 18295 55206"
   },
   {
+   "id": "barbados/obs/020",
    "metric": "population",
    "group": "european",
    "year": 1734,
@@ -296,6 +326,7 @@
    "formula": "low as printed; high = 4,917 + 5,822 + 7,374"
   },
   {
+   "id": "barbados/obs/021",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1734,
@@ -310,6 +341,7 @@
    "evidence": "173416 4917 5822 7374 4708 16113 46362"
   },
   {
+   "id": "barbados/obs/022",
    "metric": "population",
    "group": "european",
    "year": 1748,
@@ -324,6 +356,7 @@
    "evidence": "174817 3840 5209 6203 3716 15252 107 47025"
   },
   {
+   "id": "barbados/obs/023",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1748,
@@ -338,6 +371,7 @@
    "evidence": "Grenville thought these figures too small and states that the number of whites could not be less than 25,000 and the blacks 68,000 ... 174817 3840 5209 6203 3716 15252 107 47025"
   },
   {
+   "id": "barbados/obs/024",
    "metric": "population",
    "group": "european",
    "year": 1757,
@@ -352,6 +386,7 @@
    "evidence": "175719 4608 5549 6615 4176 16772 63645"
   },
   {
+   "id": "barbados/obs/025",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1757,
@@ -366,6 +401,7 @@
    "evidence": "175719 4608 5549 6615 4176 16772 63645"
   },
   {
+   "id": "barbados/obs/026",
    "metric": "population",
    "group": "european",
    "year": 1773,
@@ -380,6 +416,7 @@
    "evidence": "177322 18532 68548"
   },
   {
+   "id": "barbados/obs/027",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1773,
@@ -394,6 +431,7 @@
    "evidence": "177322 18532 68548"
   },
   {
+   "id": "barbados/obs/028",
    "metric": "population",
    "group": "european",
    "year": 1786,
@@ -408,6 +446,7 @@
    "evidence": "178624 16167 62115"
   },
   {
+   "id": "barbados/obs/029",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1786,
@@ -422,6 +461,7 @@
    "evidence": "178624 16167 62115"
   },
   {
+   "id": "barbados/obs/030",
    "metric": "population",
    "group": "african_free",
    "year": 1748,
@@ -436,6 +476,7 @@
    "evidence": "Free Colored Population for Selected Years 9 1748 107 1768 448 1773 534 1786 838 1801 2,209 1810 2,526 1816 3,007"
   },
   {
+   "id": "barbados/obs/031",
    "metric": "population",
    "group": "african_free",
    "year": 1786,
@@ -450,6 +491,7 @@
    "evidence": "Free Colored Population for Selected Years 9 1748 107 1768 448 1773 534 1786 838 1801 2,209 1810 2,526 1816 3,007"
   },
   {
+   "id": "barbados/obs/032",
    "metric": "population",
    "group": "african_free",
    "year": 1801,
@@ -464,6 +506,7 @@
    "evidence": "Free Colored Population for Selected Years 9 1748 107 1768 448 1773 534 1786 838 1801 2,209 1810 2,526 1816 3,007"
   },
   {
+   "id": "barbados/obs/033",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1802,
@@ -478,6 +521,7 @@
    "evidence": "around 1802-03, there were approximately 67,812 slaves (82 percent)"
   },
   {
+   "id": "barbados/obs/034",
    "metric": "share of the enslaved born in Barbados",
    "group": "african_enslaved",
    "year": 1788,
@@ -492,6 +536,7 @@
    "evidence": "Of the total 3,112 slaves on these plantations, 86 percent were Barbadian-born; the remainder had been born in Africa"
   },
   {
+   "id": "barbados/obs/035",
    "metric": "enslaved people born in Barbados",
    "group": "african_enslaved",
    "year": 1708,
@@ -506,6 +551,7 @@
    "evidence": "or 70000 Negroes, which are fuppos'd to be in Barbadoes, 40000 of them are Natives of the Ifland"
   },
   {
+   "id": "barbados/obs/036",
    "metric": "burials recorded by the parishes",
    "group": "n/a",
    "year": 1683,
@@ -520,6 +566,7 @@
    "evidence": "Total 285 . 407 1026"
   },
   {
+   "id": "barbados/obs/037",
    "metric": "landowners",
    "group": "european",
    "year": 1645,
@@ -535,6 +582,7 @@
    "evidence": "the number of landowners declined from between approximately 8,300 to 11,200 in the mid-1640s to 2,639 in 1679"
   },
   {
+   "id": "barbados/obs/038",
    "metric": "landowners",
    "group": "european",
    "year": 1679,
@@ -549,6 +597,7 @@
    "evidence": "the number of landowners declined from between approximately 8,300 to 11,200 in the mid-1640s to 2,639 in 1679"
   },
   {
+   "id": "barbados/obs/039",
    "metric": "sugar works",
    "group": "n/a",
    "year": 1684,
@@ -563,6 +612,7 @@
    "evidence": "Total 4156 17,187 2381 46602 6761 905171 358"
   },
   {
+   "id": "barbados/obs/040",
    "metric": "raw sugar exported",
    "group": "n/a",
    "year": 1676,
@@ -577,6 +627,7 @@
    "evidence": "Oldmixon, quoting from Tryon, says, that during its greatest prosperity the island exported 30,000 hogsheads of sugar, and the trade employed at that time 400 ships of 60,000 tons burthen manned by about 2000 seamen. The hogsheads of sugar were of only twelve hundred-weight at that time, which would give 36,000,000 pounds of sugar"
   },
   {
+   "id": "barbados/obs/041",
    "metric": "raw sugar exported",
    "group": "n/a",
    "year": 1730,
@@ -591,6 +642,7 @@
    "evidence": "that Barbados exported 22,769 hogsheads of sugar to Great Britain, and that they were valued at £340,396"
   },
   {
+   "id": "barbados/obs/042",
    "metric": "raw sugar exported",
    "group": "n/a",
    "year": 1744,
@@ -605,6 +657,7 @@
    "evidence": "On an average of eight years (from 1740 to 1748) the exports were 13,948 liogflieads of fugar, of 15 cwt. 12,884 puncheons of rum of 100 gallons, 60 hogflieads of melaffes, 4,667 bags of ginger, 600 bags of cotton, and 327 gourds of aloes. The exports, on an average of 1784, 1785 and 1786, had fallen to 9,554 hoglheads of fugar, 5,448 pun- cheons of rum, 6,320 bags of ginger, 8,331 bags of cotton"
   },
   {
+   "id": "barbados/obs/043",
    "metric": "raw sugar exported",
    "group": "n/a",
    "year": 1763,
@@ -619,6 +672,7 @@
    "evidence": "amounted to 22,320 hogs- heads of sugar (of twelve to sixteen hundred- weight), 14,430 hogsheads of rum, 102 hogsheads of molasses, 4670 packages of ginger, and 600 bales of cotton"
   },
   {
+   "id": "barbados/obs/044",
    "metric": "raw sugar exported",
    "group": "n/a",
    "year": 1785,
@@ -633,6 +687,7 @@
    "evidence": "On an average of eight years (from 1740 to 1748) the exports were 13,948 liogflieads of fugar, of 15 cwt. 12,884 puncheons of rum of 100 gallons, 60 hogflieads of melaffes, 4,667 bags of ginger, 600 bags of cotton, and 327 gourds of aloes. The exports, on an average of 1784, 1785 and 1786, had fallen to 9,554 hoglheads of fugar, 5,448 pun- cheons of rum, 6,320 bags of ginger, 8,331 bags of cotton"
   },
   {
+   "id": "barbados/obs/045",
    "metric": "exports to England",
    "group": "n/a",
    "year": 1698,
@@ -647,6 +702,7 @@
    "evidence": "Barbadoes, ——— 308,090[1c| 9 146,851]|—| 4 161,239"
   },
   {
+   "id": "barbados/obs/046",
    "metric": "exports to England",
    "group": "n/a",
    "year": 1715,
@@ -661,6 +717,7 @@
    "evidence": "386,787 7] 30 144,649"
   },
   {
+   "id": "barbados/obs/047",
    "metric": "exports to England",
    "group": "n/a",
    "year": 1734,
@@ -675,6 +732,7 @@
    "evidence": "Barbadoes, ——— 121,049 211 43,586[13] 1 77,462"
   },
   {
+   "id": "barbados/obs/048",
    "metric": "exports to England",
    "group": "n/a",
    "year": 1753,
@@ -689,6 +747,7 @@
    "evidence": "Barbadoes, —— 279,014| 166] 190, 487141 88,526"
   },
   {
+   "id": "barbados/obs/049",
    "metric": "exports to England",
    "group": "n/a",
    "year": 1773,
@@ -703,6 +762,7 @@
    "evidence": "168,682] 6 1[ 148,817"
   },
   {
+   "id": "barbados/obs/050",
    "metric": "price of an enslaved African",
    "group": "african_enslaved",
    "year": 1650,
@@ -718,6 +778,7 @@
    "evidence": "the price for best male negroes was £30, and {25-{27 for women"
   },
   {
+   "id": "barbados/obs/051",
    "metric": "price of an enslaved African",
    "group": "african_enslaved",
    "year": 1689,
@@ -734,6 +795,7 @@
  ],
  "economy": [
   {
+   "id": "barbados/eco/001",
    "commodity": "tobacco, cotton, ginger and indigo",
    "from": 1627,
    "to": 1645,
@@ -749,6 +811,7 @@
    "recalled_part": "The destinations are general knowledge."
   },
   {
+   "id": "barbados/eco/002",
    "commodity": "raw sugar",
    "from": 1640,
    "to": 1807,
@@ -764,6 +827,7 @@
    "recalled_part": "Small farms were bought up into estates with their own mills (see landowners and sugar works)."
   },
   {
+   "id": "barbados/eco/003",
    "commodity": "rum and molasses",
    "from": 1650,
    "to": 1807,
@@ -779,6 +843,7 @@
    "recalled_part": "Where the rum went is general knowledge."
   },
   {
+   "id": "barbados/eco/004",
    "commodity": "cotton",
    "from": 1780,
    "to": 1807,
@@ -794,6 +859,7 @@
    "recalled_part": "Which estates grew it is general knowledge."
   },
   {
+   "id": "barbados/eco/005",
    "commodity": "African captives resold",
    "from": 1660,
    "to": 1807,
@@ -809,6 +875,7 @@
    "recalled_part": "The Spanish market in the 1660s is described by Harlow and Handler."
   },
   {
+   "id": "barbados/eco/006",
    "commodity": "imported food, timber and livestock",
    "from": 1640,
    "to": 1807,
@@ -822,6 +889,7 @@
    "evidence": "men are so intent upon planting sugar that they had rather buy foode at very deare rates than produce it by labour, soe infinite is the profitt of sugar workes after once accomplished ... The continental colonies supplied the island with considerable quantities of foodstuffs (such as corn, flour, salt, dried and salt fish, salt beef and pork), and most of its livestock, timber, and timber products (including casks and cask heads, barrel staves and hoops, and wood shingles)"
   },
   {
+   "id": "barbados/eco/007",
    "commodity": "food and small goods sold by enslaved people",
    "from": 1650,
    "to": 1807,
@@ -838,6 +906,7 @@
  ],
  "life": [
   {
+   "id": "barbados/life/001",
    "aspect": "work",
    "period": "1640s-1650s",
    "text": "Indentured servants were worked hard and beaten. Ligon, who lived on a sugar estate, saw an overseer cane a servant about the head until blood ran, for a small fault. Those who resisted had their time doubled.",
@@ -848,6 +917,7 @@
    "evidence": "if they |complain, they are beaten by the Overfeer 5 if they refift, their timeis doubled, I have feen an Overfeer beat a Servant with a cane about the head, till the blood hasfollowed"
   },
   {
+   "id": "barbados/life/002",
    "aspect": "food",
    "period": "c. 1650",
    "text": "Enslaved people were fed a corn mush called loblolly, \"bonavist\" beans and toasted ears of maize. The enslaved disliked the mush, and lived on it until enough plantains were planted. Servants had meat only when an ox died.",
@@ -858,6 +928,7 @@
    "evidence": "the fervants no bone meat at ali -unleflean Oxedyed : and then they were feafted, as long as that lafted, And till they had planted good ftore of Plan - tines,the A/V^w* were fed with this kind of food 5 but moft of it Bo- navift, and Loblolly, with fomeeares of Mayes toafted, which food (efpectally Loblolly, ) gave them much difcontent"
   },
   {
+   "id": "barbados/life/003",
    "aspect": "family",
    "period": "1655",
    "text": "English visitors saw enslaved children priced at birth. Whistler wrote that a child was thought worth £5 on its first day, and that owners sold children to one another \"as we doue shepe\".",
@@ -868,6 +939,7 @@
    "evidence": "our English heare doth think a negor child the first day it is born to be worth 05\", they cost them noething the bringing vp, they goe all ways naked : some planters will haue 30 more or les about 4 or 5 years ould : they sele them from one to the other as we doue shepe"
   },
   {
+   "id": "barbados/life/004",
    "aspect": "dress",
    "period": "1688",
    "text": "The slave act required owners to give each enslaved person clothes once a year: drawers and caps for men, petticoats and caps for women. The fine for failing was five shillings.",
@@ -879,6 +951,7 @@
    "recalled_part": "The scan drops \"petticoats\" out of order; the reading of that word follows the marginal text."
   },
   {
+   "id": "barbados/life/005",
    "aspect": "law",
    "period": "1688-1805",
    "text": "An owner who killed his own slave out of \"wantonness\" or \"bloody-mindedness\" paid £15. If the death came during punishment, nobody was liable. Enslaved people accused of serious crimes had no jury.",
@@ -889,6 +962,7 @@
    "evidence": "if any Negro or other Slave under Puniſhment by his Maſter, or his Order, for running away, or any other Crimes or Miſdemeanors towards his faid - & Maſter, unfortunately ſhall ſuffer in Life or Member, which ſeldom” happens, no Perſon whatſoever ſhall be liable to any Fine therefore: But if any Man mall of Wantonneſs, or only of Bloody-mindedneſs, or. Cruel Intention, wil- fully kill a Negro-or other Slave of his own, he ſhall pay into the Publick Treaſury Fifteen Pounds Sterling ... being brutiſh Slaves, deſerve not, for the Baſeneſs ts be tried by the legal Tryal of Twelve Men"
   },
   {
+   "id": "barbados/life/006",
    "aspect": "work",
    "period": "18th century",
    "text": "Field workers were sorted by strength into gangs. The first dug cane holes, cut cane, ran the mill and carried dung to the fields, the task people hated most. Adolescents weeded in the second gang, and children worked from the age of five or six.",
@@ -900,6 +974,7 @@
    "recalled_part": "Sorting by strength is described earlier on the same page."
   },
   {
+   "id": "barbados/life/007",
    "aspect": "food",
    "period": "1770s-1780s",
    "text": "A field worker's weekly ration was six to nine pints of Guinea corn, or nine to twelve of maize, with three or four herrings or some salt cod, \"often of a bad quality\". Dickson had lived on the island as the governor's secretary.",
@@ -911,6 +986,7 @@
    "recalled_part": "Dickson's post is general knowledge."
   },
   {
+   "id": "barbados/life/008",
    "aspect": "housing",
    "period": "17th-18th centuries",
    "text": "Enslaved families lived in a compact village near the mill yard. Around the houses were plots for food, small stock and poultry, with ponds for water and a burial ground close by. People travelled between villages at night and on Sundays despite the pass laws.",
@@ -922,6 +998,7 @@
    "recalled_part": "Night and Sunday travel is described later in the same chapter."
   },
   {
+   "id": "barbados/life/009",
    "aspect": "religion",
    "period": "1796",
    "text": "A funeral in Bridgetown: forty-eight women, twelve men and six boys walked in pairs, mostly in white, and danced to the grave. Pinckard, an army doctor, took it for mirth. Many held that the dead went home to Africa.",
@@ -933,6 +1010,7 @@
    "recalled_part": "The belief in return to Africa is in Ligon and in Pinckard's chapter heading."
   },
   {
+   "id": "barbados/life/010",
    "aspect": "health",
    "period": "18th century",
    "text": "Healers known as Obeah men and women dealt in cures and in spiritual power, and were among the most important people in a village. A resident wrote in 1712 that only the African-born had this skill; by the 1780s island-born people practised it as often.",
@@ -943,6 +1021,7 @@
    "evidence": "Obeah negroes, who were among the most important members of the slave community, were “physicians and conjurers who can ... not only fascinate [the slaves] ... but cure them when they are bewitched by others ... No Negro that was born in Barbados can do anything of this, only those 32 Barbados: Geography, Economy, Demography, and History that are brought from the coast of Africa” (Walduck 1710-12), but by the late eighteenth century “the professors [of Obeah] are as often natives as Africans"
   },
   {
+   "id": "barbados/life/011",
    "aspect": "towns",
    "period": "1766",
    "text": "Bridgetown burned twice in one year. The fire of 13 May destroyed 440 houses and the custom house; another in December took most of what was left.",
@@ -953,6 +1032,7 @@
    "evidence": "In the night of the 13th of May 1766, at half-past eleven o'clock, a fire broke out, which burnt till nine the next morning : four hundred and forty houses, including the custom-house and other public buildings, were de- stroyed, the annual rents of which amounted to £16,421, besides a great number of warehouses. The damage was estimated at£300,000 sterling. The greater number of the houses which were spared in this conflagra- tion fell a prey to the flames on the 27th of December following, when a fire took place which nearly completed the ruin of the town"
   },
   {
+   "id": "barbados/life/012",
    "aspect": "learning",
    "period": "1765-1789",
    "text": "Moravian missionaries began work in 1765 and Methodists in 1789, both against stiff opposition from the island-born white population.",
@@ -964,6 +1044,7 @@
    "recalled_part": "Planters had long resisted teaching or baptising the enslaved. A law of 1676 stopped Quakers from bringing Black people to their meetings (Handler and Lange)."
   },
   {
+   "id": "barbados/life/013",
    "aspect": "work",
    "period": "1689",
    "text": "Keeping up a workforce was reckoned as a running cost. Littleton, a planter, advised that a man with a hundred enslaved people \"should buy half a dozen every year\".",
@@ -976,6 +1057,7 @@
  ],
  "relations": [
   {
+   "id": "barbados/rel/001",
    "parties": [
     "Indigenous people of Barbados",
     "Spanish slavers"
@@ -991,6 +1073,7 @@
    "evidence": "By 1541, however, the island appears to have been depopulated largely, it seems, because of Spanish raids in the Lesser Antilles for Indians to work the mines of Hispaniola (Sauer 1966:192-195). 3 Indians from neighboring islands may have visited Barbados during the late six¬ teenth and early seventeenth centuries, but the island was apparently uninhabited when its first non-Amerindian settlement was established (Handler 1969a: 39-40). In February 1627 a small group of Englishmen arrived"
   },
   {
+   "id": "barbados/rel/002",
    "parties": [
     "Arawak (Lokono) people of the Essequibo",
     "English settlers"
@@ -1007,6 +1090,7 @@
    "recalled_part": "The petition says only \"Indians\"; Harlow calls them Arawaks. Lokono is the modern name."
   },
   {
+   "id": "barbados/rel/003",
    "parties": [
     "Barbados planters",
     "indentured English, Irish and Scottish servants"
@@ -1023,6 +1107,7 @@
    "recalled_part": "Others were volunteers bound for about five years, convicts, or people kidnapped. Their bondage ended; that of Africans did not, and it passed to their children (Ligon says the same). Most of the Drogheda garrison was massacred outright; the men shipped were a small remnant."
   },
   {
+   "id": "barbados/rel/004",
    "parties": [
     "Barbados planters",
     "Dutch merchants"
@@ -1039,6 +1124,7 @@
    "recalled_part": "They also gave credit and bought crops. In 1651 the island declared it would never shut them out; English law then did so."
   },
   {
+   "id": "barbados/rel/005",
    "parties": [
     "English slave traders",
     "Akan, Ga, Ewe and Fon peoples among others"
@@ -1055,6 +1141,7 @@
    "recalled_part": "The peoples named are among those Handler and Lange list as likely."
   },
   {
+   "id": "barbados/rel/006",
    "parties": [
     "Barbados Assembly",
     "enslaved Africans"
@@ -1070,6 +1157,7 @@
    "recalled_part": "Jamaica copied it closely in 1664, and South Carolina drew on it later."
   },
   {
+   "id": "barbados/rel/007",
    "parties": [
     "Barbados Assembly",
     "enslaved Africans"
@@ -1086,6 +1174,7 @@
    "recalled_part": "The act replaced that of 1661 and stood, with changes, for more than a century."
   },
   {
+   "id": "barbados/rel/008",
    "parties": [
     "Coromantee (Akan) and other enslaved Africans",
     "Barbados planters"
@@ -1102,6 +1191,7 @@
    "recalled_part": "The leaders' Gold Coast origin comes from the 1676 pamphlet Great Newes from the Barbadoes, not opened here."
   },
   {
+   "id": "barbados/rel/009",
    "parties": [
     "Island-born skilled slaves",
     "Barbados planters"
@@ -1118,6 +1208,7 @@
    "recalled_part": "That most leaders were island-born is general knowledge."
   },
   {
+   "id": "barbados/rel/010",
    "parties": [
     "Wampanoag, Narragansett and other New England captives",
     "Barbados Assembly"
@@ -1133,6 +1224,7 @@
    "recalled_part": "The nations are named from general knowledge of the war."
   },
   {
+   "id": "barbados/rel/011",
    "parties": [
     "Barbados emigrants",
     "Carolina proprietors"
@@ -1149,6 +1241,7 @@
    "recalled_part": "Barbadians were prominent after the founding of 1670 and carried the island's kind of slavery to the mainland. In December 1670 the Council heard that nearly 2,000 people had left Barbados in a year (Calendar of State Papers, 1669-1674, no. 357)."
   },
   {
+   "id": "barbados/rel/012",
    "parties": [
     "Free people of colour",
     "Barbados Assembly"
@@ -1167,6 +1260,7 @@
  ],
  "mother_country": [
   {
+   "id": "barbados/moc/001",
    "from": 1627,
    "to": 1650,
    "text": "Two courtiers, the Earls of Pembroke and Carlisle, both claimed the island, and Charles I settled the right on Carlisle. The quarrel held it back for seven years. A writer of 1667 said the early colony grew by \"the great encouragement of the Dutch\".",
@@ -1178,6 +1272,7 @@
    "recalled_part": "Pembroke stood for the merchant Sir William Courteen, whose settlers had come first."
   },
   {
+   "id": "barbados/moc/002",
    "from": 1650,
    "to": 1652,
    "text": "Parliament sent a fleet under Sir George Ayscue to bring the royalist island to heel. The terms of January 1652 promised trade with all friendly nations, and no duties without the consent of the Assembly.",
@@ -1189,6 +1284,7 @@
    "recalled_part": "The Navigation Acts soon broke the promise of free trade."
   },
   {
+   "id": "barbados/moc/003",
    "from": 1660,
    "to": 1807,
    "text": "The Navigation Acts of 1650, 1651 and 1660 cut the island's trade with the Dutch and other foreigners severely.",
@@ -1200,6 +1296,7 @@
    "recalled_part": "Sugar had to go to England or its colonies in English ships. Planters complained that Dutch goods had been much cheaper."
   },
   {
+   "id": "barbados/moc/004",
    "from": 1663,
    "to": 1807,
    "text": "In 1663 the Assembly gave the Crown a duty of 4½ per cent on all exports of island produce for ever. The act said it was for forts, courts and the other public charges of the island.",
@@ -1211,6 +1308,7 @@
    "recalled_part": "In return planters received secure land titles. The Crown spent much of the money elsewhere, a grievance until the duty ended in 1838."
   },
   {
+   "id": "barbados/moc/005",
    "from": 1672,
    "to": 1698,
    "text": "Planters hated the Royal African Company's monopoly. Littleton complained of paying about £20 a person, the price of \"an engrossed commodity\", and of having to scramble for them.",
@@ -1222,6 +1320,7 @@
    "recalled_part": "The Company was chartered in 1672 and lost its monopoly in 1698. Many planters bought from illegal traders."
   },
   {
+   "id": "barbados/moc/006",
    "from": 1685,
    "to": 1700,
    "text": "A new sugar duty passed in 1685. Littleton wrote that planters were told it would be lifted if it proved \"grievous\", but it stayed, and \"the Plantations are ruin'd\".",
@@ -1232,6 +1331,7 @@
    "evidence": "if the Duty pro- ved grievous to the Plantation:, ir ſhould be taken off, and be no longer colleCted. So the Att paſſed, and the Plantations are ruin"
   },
   {
+   "id": "barbados/moc/007",
    "from": 1775,
    "to": 1783,
    "text": "Food ran short in Barbados when the American war broke out. The island sent an address to the king and was relieved by a grant from the British government.",
@@ -1245,6 +1345,7 @@
  ],
  "flows": [
   {
+   "id": "barbados/flw/001",
    "commodity": "enslaved people",
    "from_place": "african_origins",
    "to_place": "barbados",
@@ -1260,6 +1361,7 @@
    "evidence": "1626-1650: 25,875 people landed in Barbados (region group: British Caribbean)."
   },
   {
+   "id": "barbados/flw/002",
    "commodity": "enslaved people",
    "from_place": "african_origins",
    "to_place": "barbados",
@@ -1275,6 +1377,7 @@
    "evidence": "1651-1675: 62,641 people landed in Barbados (region group: British Caribbean)."
   },
   {
+   "id": "barbados/flw/003",
    "commodity": "enslaved people",
    "from_place": "african_origins",
    "to_place": "barbados",
@@ -1290,6 +1393,7 @@
    "evidence": "1676-1700: 93,074 people landed in Barbados (region group: British Caribbean)."
   },
   {
+   "id": "barbados/flw/004",
    "commodity": "enslaved people",
    "from_place": "african_origins",
    "to_place": "barbados",
@@ -1305,6 +1409,7 @@
    "evidence": "1701-1725: 95,605 people landed in Barbados (region group: British Caribbean)."
   },
   {
+   "id": "barbados/flw/005",
    "commodity": "enslaved people",
    "from_place": "african_origins",
    "to_place": "barbados",
@@ -1320,6 +1425,7 @@
    "evidence": "1726-1750: 73,522 people landed in Barbados (region group: British Caribbean)."
   },
   {
+   "id": "barbados/flw/006",
    "commodity": "enslaved people",
    "from_place": "african_origins",
    "to_place": "barbados",
@@ -1335,6 +1441,7 @@
    "evidence": "1751-1775: 106,895 people landed in Barbados (region group: British Caribbean)."
   },
   {
+   "id": "barbados/flw/007",
    "commodity": "enslaved people",
    "from_place": "african_origins",
    "to_place": "barbados",
@@ -1350,6 +1457,7 @@
    "evidence": "1776-1800: 28,307 people landed in Barbados (region group: British Caribbean)."
   },
   {
+   "id": "barbados/flw/008",
    "commodity": "enslaved people",
    "from_place": "african_origins",
    "to_place": "barbados",
@@ -1365,6 +1473,7 @@
    "evidence": "1801-1825: 6,815 people landed in Barbados (region group: British Caribbean)."
   },
   {
+   "id": "barbados/flw/009",
    "commodity": "raw sugar",
    "from_place": "barbados",
    "to_place": "england",
@@ -1380,6 +1489,7 @@
    "evidence": "that Barbados exported 22,769 hogsheads of sugar to Great Britain, and that they were valued at £340,396"
   },
   {
+   "id": "barbados/flw/010",
    "commodity": "settlers leaving",
    "from_place": "barbados",
    "to_place": "british_north_america",
@@ -1395,6 +1505,7 @@
    "evidence": "Between 1643 and 1647, to New England, 1,200"
   },
   {
+   "id": "barbados/flw/011",
    "commodity": "settlers and soldiers leaving",
    "from_place": "barbados",
    "to_place": "jamaica",
@@ -1413,6 +1524,7 @@
  ],
  "events": [
   {
+   "id": "barbados/evt/001",
    "year": 1627,
    "title": "English settlement",
    "text": "In February a small party of English settlers landed with a few Africans taken at sea. Slavery was there from the first day.",
@@ -1423,6 +1535,7 @@
    "evidence": "In February 1627 a small group of Englishmen arrived directly from England, bringing with them a handful of Africans captured during the sea voyage"
   },
   {
+   "id": "barbados/evt/002",
    "year": 1647,
    "title": "Epidemic",
    "text": "A disease, thought to have been yellow fever, killed 5,000 to 6,000 people in Barbados and St Christopher. Ligon said the living were hardly able to bury the dead.",
@@ -1433,6 +1546,7 @@
    "evidence": "in Barbados and St. Christopher's, between 5000 and 6000 persons died of it • and Ligon observes in his history, that on his arrival in Barbados, the living were hardly able to bury the dead ... it appears to have been the yellow fever which raged through- out the West India Islands in 1647-49"
   },
   {
+   "id": "barbados/evt/003",
    "year": 1652,
    "title": "Surrender to Parliament",
    "text": "The royalist government gave up the island to Ayscue's fleet on terms that included free trade.",
@@ -1443,6 +1557,7 @@
    "evidence": "no imposts might be levied without consent of the General Assembly ... All port-towns and cities under the Parliament’s power shall be open unto the inhabitants of this Island in as great a freedom of trade as ever and that all trade be free with all nations that do trade and are in amity with England.’ In their turn the Cavaliers agreed to hand over the fortifications to Ayscue by twelve noon on 12th 1 Cal. Col. 1574-1660, p. 372 (gth January). 2 Thid. 3 Add. MSS. (Brit. Mus.) 11411, f. 95. 80 KING OR PARLIAMENT? January ;"
   },
   {
+   "id": "barbados/evt/004",
    "year": 1661,
    "title": "Slave code",
    "text": "The minutes of 27 September list the acts passed. Two stood side by side: one \"for the better ordering and governing of negroes\", one for servants. The split put race into law.",
@@ -1454,6 +1569,7 @@
    "recalled_part": "The judgment about race is ours."
   },
   {
+   "id": "barbados/evt/005",
    "year": 1663,
    "title": "The 4½ per cent duty",
    "text": "The Assembly granted the Crown a permanent export duty of 4½ per cent, to be paid in kind.",
@@ -1464,6 +1580,7 @@
    "evidence": "upon all dead commodities of the growth and produce of this island, that shall be shipped off the same, shall be paid to our Sovereign Lord King his heirs and successors for ever, four and a half in specie for every five score"
   },
   {
+   "id": "barbados/evt/006",
    "year": 1675,
    "title": "Rising planned and betrayed",
    "text": "A plan to seize the island was discovered. At least 42 people were put to death.",
@@ -1475,6 +1592,7 @@
    "recalled_part": "42 is our sum, 17 + 25."
   },
   {
+   "id": "barbados/evt/007",
    "year": 1692,
    "title": "Second great plot",
    "text": "An inquiry named the most trusted skilled workers as the leaders.",
@@ -1485,6 +1603,7 @@
    "evidence": "an investigation of a par¬ ticularly threatening plot in 1692 yielded the information that the leaders and the “greatest villains"
   },
   {
+   "id": "barbados/evt/008",
    "year": 1766,
    "title": "Bridgetown burns",
    "text": "Fires in May and December destroyed most of the capital.",
@@ -1495,6 +1614,7 @@
    "evidence": "In the night of the 13th of May 1766, at half-past eleven o'clock, a fire broke out, which burnt till nine the next morning : four hundred and forty houses, including the custom-house and other public buildings, were de- stroyed, the annual rents of which amounted to £16,421, besides a great number of warehouses. The damage was estimated at£300,000 sterling. The greater number of the houses which were spared in this conflagra- tion fell a prey to the flames on the 27th of December following, when a fire took place which nearly completed the ruin of the town"
   },
   {
+   "id": "barbados/evt/009",
    "year": 1780,
    "title": "The great hurricane",
    "text": "The storm of 10 October killed 4,326 people, Black and white, and did damage put at £1,320,564.",
@@ -1505,6 +1625,7 @@
    "evidence": "by the ftorm of the loth of Oftober 1780, in which no lefs than fourthoufand three hundred and twenty-fix of the inhabitants (blacks and whites) miferably periftied ; and the damage to the country was computed at^.1,320,564"
   },
   {
+   "id": "barbados/evt/010",
    "year": 1805,
    "title": "Killing a slave becomes a capital crime",
    "text": "Only in 1805 did wilful murder of an enslaved person carry death. Enslaved witnesses could not testify against white people, so convictions were unlikely.",
@@ -1515,6 +1636,7 @@
    "evidence": "This clause was not repealed until 1805, when the willful murder of a slave was made a capital offense. The new act however was ambiguously worded and, as slave evidence against whites was inadmissible, a conviction was difficult to secure"
   },
   {
+   "id": "barbados/evt/011",
    "year": 1807,
    "title": "End of the British slave trade",
    "text": "Barbados planters did not oppose abolition. They no longer needed to buy captives to keep up their workforce, and expected rival islands to suffer more.",
@@ -1527,6 +1649,7 @@
  ],
  "primary_quotes": [
   {
+   "id": "barbados/quo/001",
    "text": "The Iland is divided into three sorts of men, viz. Masters, Servants, and slaves. The slaves and their posterity, being subject to their Masters for ever, are kept and preserv'd with greater care then the servants, who are theirs but for five yeers.",
    "author": "Richard Ligon",
    "work": "A True & Exact History of the Island of Barbados",
@@ -1539,6 +1662,7 @@
    "evidence": "Thellandis divided into three forts of men, <&&£. Mafters,Servants, and flaves.The flaves and their pofterity, being fubjed to their Ma. fters for even are kept and preferv'd with greater care then the fer- vants„ who are theirs but for fiveyeers"
   },
   {
+   "id": "barbados/quo/002",
    "text": "And so poor Yarico for her love, lost her liberty.",
    "author": "Richard Ligon",
    "work": "A True & Exact History of the Island of Barbados",
@@ -1551,6 +1675,7 @@
    "evidence": "And fo poor Tatuo for her love, loft her liberty"
   },
   {
+   "id": "barbados/quo/003",
    "text": "This Illand is the Dunghill wharone England doth cast forth its rubidg.",
    "author": "Henry Whistler",
    "work": "Journal, 1655, in The Narrative of General Venables",
@@ -1563,6 +1688,7 @@
    "evidence": "Dunghill wharone England doth cast forth its rubidg"
   },
   {
+   "id": "barbados/quo/004",
    "text": "set these poore people ffree that haue been kept thus long in bondage whereas I lefte them heere ffree people",
    "author": "Henry Powell",
    "work": "Petition to the Governor and Assembly of Barbados",
@@ -1575,6 +1701,7 @@
    "evidence": "set these poore people ffree that haue been kept thus long in bondage whereas I lefte them heere ffree people"
   },
   {
+   "id": "barbados/quo/005",
    "text": "fears the Creolian generation now growing up and increasing may hereafter \"mancipate\" their masters",
    "author": "William, Lord Willoughby",
    "work": "Report to the Privy Council, as summarised in the Calendar of State Papers",
@@ -1587,6 +1714,7 @@
    "evidence": "whose different tongues and animosities have kept them from insurrection, but fears the Creolian generation now growing up and increasing may hereafter \" mancipate \" their masters"
   },
   {
+   "id": "barbados/quo/006",
    "text": "we will never be so unthankful to the Netherlands for their former help and assistance, as to deny or forbid them, or any other Nation, the freedom of our harbours",
    "author": "Governor, Council and Assembly of Barbados",
    "work": "Declaration against the Act of Trade",

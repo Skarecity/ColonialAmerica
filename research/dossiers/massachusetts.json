@@ -1,10 +1,21 @@
 {
  "id": "massachusetts",
+ "id_counter": {
+  "obs": 50,
+  "eco": 10,
+  "life": 15,
+  "rel": 15,
+  "moc": 6,
+  "flw": 11,
+  "evt": 15,
+  "quo": 6
+ },
  "name": "Massachusetts Bay, Plymouth and Maine",
  "kind": "colony",
  "summary": "Massachusetts began on land that disease had already emptied. An epidemic of about 1616-19 killed most coastal Wampanoag and Massachusett people before Plymouth was founded in 1620. Some 21,000 English migrants came to New England by 1643, mostly in families, and natural increase did the rest: about 46,000 colonists in 1680 and over 220,000 in 1760. The soil gave no rich export crop. The colony lived by cod, ships, timber, whale oil and rum, and by carrying other people's goods. The Caribbean was a key market, where low-grade fish fed enslaved people. Slavery was lawful in Massachusetts from 1641, and Native captives were sold abroad after 1637 and 1675. King Philip's War of 1675-78 broke Native independence in the south, but Wampanoag towns such as Mashpee and Abenaki nations in Maine endured. Long used to governing itself, the province fought London's new taxes and controls after 1763. By 1790 its census listed no slaves.",
  "observations": [
   {
+   "id": "massachusetts/obs/001",
    "metric": "population",
    "group": "total",
    "year": 1620,
@@ -20,6 +31,7 @@
    "series": "Z 5"
   },
   {
+   "id": "massachusetts/obs/002",
    "metric": "population",
    "group": "total",
    "year": 1640,
@@ -36,6 +48,7 @@
    "formula": "Z 6 + Z 5 + Z 2"
   },
   {
+   "id": "massachusetts/obs/003",
    "metric": "population",
    "group": "total",
    "year": 1660,
@@ -52,6 +65,7 @@
    "formula": "Z 6 + Z 5"
   },
   {
+   "id": "massachusetts/obs/004",
    "metric": "population",
    "group": "total",
    "year": 1680,
@@ -68,6 +82,7 @@
    "formula": "Z 6 + Z 5"
   },
   {
+   "id": "massachusetts/obs/005",
    "metric": "population",
    "group": "total",
    "year": 1700,
@@ -84,6 +99,7 @@
    "ocr": "clean in both OCR copies"
   },
   {
+   "id": "massachusetts/obs/006",
    "metric": "population",
    "group": "total",
    "year": 1720,
@@ -100,6 +116,7 @@
    "ocr": "clean in both OCR copies"
   },
   {
+   "id": "massachusetts/obs/007",
    "metric": "population",
    "group": "total",
    "year": 1740,
@@ -116,6 +133,7 @@
    "ocr": "clean in both OCR copies"
   },
   {
+   "id": "massachusetts/obs/008",
    "metric": "population",
    "group": "total",
    "year": 1760,
@@ -132,6 +150,7 @@
    "formula": "Z 6 + Z 2"
   },
   {
+   "id": "massachusetts/obs/009",
    "metric": "population",
    "group": "total",
    "year": 1780,
@@ -148,6 +167,7 @@
    "formula": "Z 6 + Z 2"
   },
   {
+   "id": "massachusetts/obs/010",
    "metric": "population",
    "group": "african_all",
    "year": 1640,
@@ -164,6 +184,7 @@
    "formula": "Z 6"
   },
   {
+   "id": "massachusetts/obs/011",
    "metric": "population",
    "group": "african_all",
    "year": 1680,
@@ -180,6 +201,7 @@
    "formula": "Z 6"
   },
   {
+   "id": "massachusetts/obs/012",
    "metric": "population",
    "group": "african_all",
    "year": 1700,
@@ -196,6 +218,7 @@
    "ocr": "clean in both OCR copies"
   },
   {
+   "id": "massachusetts/obs/013",
    "metric": "population",
    "group": "african_all",
    "year": 1720,
@@ -212,6 +235,7 @@
    "ocr": "clean in both OCR copies"
   },
   {
+   "id": "massachusetts/obs/014",
    "metric": "population",
    "group": "african_all",
    "year": 1740,
@@ -228,6 +252,7 @@
    "ocr": "clean in both OCR copies"
   },
   {
+   "id": "massachusetts/obs/015",
    "metric": "population",
    "group": "african_all",
    "year": 1760,
@@ -244,6 +269,7 @@
    "formula": "Z 6 + Z 2"
   },
   {
+   "id": "massachusetts/obs/016",
    "metric": "population",
    "group": "african_all",
    "year": 1780,
@@ -260,6 +286,7 @@
    "formula": "Z 6 + Z 2"
   },
   {
+   "id": "massachusetts/obs/017",
    "metric": "population_census",
    "group": "african_enslaved",
    "year": 1790,
@@ -275,6 +302,7 @@
    "derived": true
   },
   {
+   "id": "massachusetts/obs/018",
    "metric": "population_census",
    "group": "african_free",
    "year": 1790,
@@ -290,6 +318,7 @@
    "derived": true
   },
   {
+   "id": "massachusetts/obs/019",
    "metric": "population_census",
    "group": "total",
    "year": 1765,
@@ -304,6 +333,7 @@
    "evidence": "1764-65 Under 16 years 16 years and over.. 31,707 43,483 307,018 290,900 223,841 286,139 216,700"
   },
   {
+   "id": "massachusetts/obs/020",
    "metric": "population_census",
    "group": "african_all",
    "year": 1765,
@@ -318,6 +348,7 @@
    "evidence": "4,761 4,891 2,824 2,067 1,681 728 953 569 261 308"
   },
   {
+   "id": "massachusetts/obs/021",
    "metric": "population_census",
    "group": "indigenous",
    "year": 1765,
@@ -332,6 +363,7 @@
    "evidence": "4,761 4,891 2,824 2,067 1,681 728 953 569 261 308"
   },
   {
+   "id": "massachusetts/obs/022",
    "metric": "population_census",
    "group": "other",
    "year": 1765,
@@ -346,6 +378,7 @@
    "evidence": "4,761 4,891 2,824 2,067 1,681 728 953 569 261 308"
   },
   {
+   "id": "massachusetts/obs/023",
    "metric": "enslaved_aged_16_and_over",
    "group": "african_enslaved",
    "year": 1754,
@@ -360,6 +393,7 @@
    "evidence": "This enumeration, as corre6led by Mr. Felt, gives an aggregate of 4,489."
   },
   {
+   "id": "massachusetts/obs/024",
    "metric": "population_contemporary_estimate",
    "group": "african_all",
    "year": 1708,
@@ -374,6 +408,7 @@
    "evidence": "there are in Boston Negro Ser¬ vants to the Numb'r of 400 above halfe of them born here _ 400 In One hundred Towns and Villages in this Province _ 150 Total _ 5 50"
   },
   {
+   "id": "massachusetts/obs/025",
    "metric": "warriors_remembered",
    "group": "indigenous",
    "year": 1610,
@@ -390,6 +425,7 @@
    "formula": "'three thousand' is written in words"
   },
   {
+   "id": "massachusetts/obs/026",
    "metric": "warriors_remembered",
    "group": "indigenous",
    "year": 1610,
@@ -406,6 +442,7 @@
    "evidence": "This people could, in former times, arm for war, about three thousand men, as the old Indians declare"
   },
   {
+   "id": "massachusetts/obs/027",
    "metric": "warriors",
    "group": "indigenous",
    "year": 1674,
@@ -422,6 +459,7 @@
    "evidence": "There are not of this people left at this day above three hundred men, besides women and children"
   },
   {
+   "id": "massachusetts/obs/028",
    "metric": "population_contemporary_estimate",
    "group": "indigenous",
    "year": 1674,
@@ -436,6 +474,7 @@
    "evidence": "'Waeuntug [supposed 50 Total -1100"
   },
   {
+   "id": "massachusetts/obs/029",
    "metric": "population_contemporary_estimate",
    "group": "indigenous",
    "year": 1731,
@@ -450,6 +489,7 @@
    "evidence": "Their number is about 3000 men. Women and Children"
   },
   {
+   "id": "massachusetts/obs/030",
    "metric": "town_population",
    "group": "total",
    "year": 1690,
@@ -464,6 +504,7 @@
    "evidence": "1690 7,000 1 1698 4,937 1 1700 '4,400 6,700"
   },
   {
+   "id": "massachusetts/obs/031",
    "metric": "town_population",
    "group": "total",
    "year": 1720,
@@ -478,6 +519,7 @@
    "evidence": "1710 9,000 1712 6,840 1 ' 1720 11,000 10,567 1722"
   },
   {
+   "id": "massachusetts/obs/032",
    "metric": "town_population",
    "group": "total",
    "year": 1742,
@@ -492,6 +534,7 @@
    "evidence": "1740 17,000 16,382 1 1 1742"
   },
   {
+   "id": "massachusetts/obs/033",
    "metric": "town_population",
    "group": "total",
    "year": 1765,
@@ -506,6 +549,7 @@
    "evidence": "1760 18,756 15,631 15,520 1 1765"
   },
   {
+   "id": "massachusetts/obs/034",
    "metric": "town_population",
    "group": "total",
    "year": 1780,
@@ -520,6 +564,7 @@
    "evidence": "1780 10,000"
   },
   {
+   "id": "massachusetts/obs/035",
    "metric": "town_population",
    "group": "total",
    "year": 1790,
@@ -534,6 +579,7 @@
    "evidence": "42,444 33,131 1 18,038 13,503 1 7,921"
   },
   {
+   "id": "massachusetts/obs/036",
    "metric": "cod_fishing_vessels",
    "group": "n/a",
    "year": 1770,
@@ -548,6 +594,7 @@
    "evidence": "Total 665 25,630 4,405 178,800 172,500"
   },
   {
+   "id": "massachusetts/obs/037",
    "metric": "cod_fishermen",
    "group": "n/a",
    "year": 1770,
@@ -562,6 +609,7 @@
    "evidence": "Total 665 25,630 4,405 178,800 172,500"
   },
   {
+   "id": "massachusetts/obs/038",
    "metric": "whale_oil",
    "group": "n/a",
    "year": 1715,
@@ -576,6 +624,7 @@
    "evidence": "6 sloops, 38 tons burthen, obtained about 600 barrels of oil, and 11,000 pounds of bone. Value £1,100 1730. 25 sail, from 38 to 50 tons, obtained annually about 3,700 barrels"
   },
   {
+   "id": "massachusetts/obs/039",
    "metric": "whale_oil",
    "group": "n/a",
    "year": 1730,
@@ -590,6 +639,7 @@
    "evidence": "6 sloops, 38 tons burthen, obtained about 600 barrels of oil, and 11,000 pounds of bone. Value £1,100 1730. 25 sail, from 38 to 50 tons, obtained annually about 3,700 barrels"
   },
   {
+   "id": "massachusetts/obs/040",
    "metric": "whale_oil",
    "group": "n/a",
    "year": 1756,
@@ -604,6 +654,7 @@
    "evidence": "1748. 60 sail, from 50 to 75 tons, obtained 11,250 barrels, at £14. 19,648 1756. 80 sail, 75 tons, obtained 12,000 barrels at £18. 27,600"
   },
   {
+   "id": "massachusetts/obs/041",
    "metric": "whale_oil",
    "group": "n/a",
    "year": 1774,
@@ -618,6 +669,7 @@
    "evidence": "150 sail, from 90 to 180 tons, upon the coast of Guinea, Brazil, and the West Indies, obtained annually 30,- 000 barrels, which sold in the Lon- don market, at £44 to £45 sterling. 167,000 N. B. 2,200 seamen employed in the fishery"
   },
   {
+   "id": "massachusetts/obs/042",
    "metric": "ship_tonnage_built",
    "group": "n/a",
    "year": 1771,
@@ -632,6 +684,7 @@
    "evidence": "Sloops and schooners — 128 293 24,092 15 40 4,991 42 83 7,704 15 60 2,148"
   },
   {
+   "id": "massachusetts/obs/043",
    "metric": "tonnage_cleared",
    "group": "n/a",
    "year": 1716,
@@ -646,6 +699,7 @@
    "evidence": "20,927 3,985 124 124 10,897 3,583 891"
   },
   {
+   "id": "massachusetts/obs/044",
    "metric": "tonnage_cleared",
    "group": "n/a",
    "year": 1754,
@@ -660,6 +714,7 @@
    "evidence": "26,669 2,510 165 2,465 75 260 10,521 7,052 3,621"
   },
   {
+   "id": "massachusetts/obs/045",
    "metric": "tonnage_cleared",
    "group": "n/a",
    "year": 1772,
@@ -674,6 +729,7 @@
    "evidence": "42,506 6,178 170 555 420 215 70 10,703 17,528 6,667 43,633"
   },
   {
+   "id": "massachusetts/obs/046",
    "metric": "war_deaths",
    "group": "european",
    "year": 1676,
@@ -688,6 +744,7 @@
    "evidence": "for about 600 men have been flaine and 12 captains"
   },
   {
+   "id": "massachusetts/obs/047",
    "metric": "war_deaths",
    "group": "indigenous",
    "year": 1676,
@@ -702,6 +759,7 @@
    "evidence": "upward of 3000 Indians men, women and children deflroyed"
   },
   {
+   "id": "massachusetts/obs/048",
    "metric": "smallpox_deaths",
    "group": "total",
    "year": 1721,
@@ -716,6 +774,7 @@
    "evidence": "575-9 Perlons who had the SmallPox in the natural Way, out of which Number died 844"
   },
   {
+   "id": "massachusetts/obs/049",
    "metric": "silver_price_per_ounce",
    "group": "n/a",
    "year": 1705,
@@ -730,6 +789,7 @@
    "evidence": "8.00 1705 8.00 7.00 7.00 7.00"
   },
   {
+   "id": "massachusetts/obs/050",
    "metric": "silver_price_per_ounce",
    "group": "n/a",
    "year": 1749,
@@ -746,6 +806,7 @@
  ],
  "economy": [
   {
+   "id": "massachusetts/eco/001",
    "commodity": "cod",
    "from": 1623,
    "to": 1783,
@@ -764,6 +825,7 @@
    ]
   },
   {
+   "id": "massachusetts/eco/002",
    "commodity": "refuse fish",
    "from": 1640,
    "to": 1675,
@@ -778,6 +840,7 @@
    "evidence": "&c. who feed their Negroes with it. To every Shallop belong four fifliermen, a Mafter or Steerfman, a Midfliip-man, and a Foremaft-man, and a fliore man who waflies it out of the fait, and dries it upon hurdles"
   },
   {
+   "id": "massachusetts/eco/003",
    "commodity": "ships",
    "from": 1631,
    "to": 1775,
@@ -793,6 +856,7 @@
    "evidence": "Sloops and schooners — 128 293 24,092 15 40 4,991 42 83 7,704 15 60 2,148"
   },
   {
+   "id": "massachusetts/eco/004",
    "commodity": "carrying trade",
    "from": 1640,
    "to": 1775,
@@ -808,6 +872,7 @@
    "evidence": "Voyages was fix hundred and fixty feven, their Tunnage thirty five thoufand four hundred & twenty nine Tuns, the number of Men belonging ,to them four thoufand four hundred and thirty three"
   },
   {
+   "id": "massachusetts/eco/005",
    "commodity": "whale oil and bone",
    "from": 1690,
    "to": 1775,
@@ -823,6 +888,7 @@
    "evidence": "Nearly every boat was manned in part, many almost entirely, by natives : some of the most active of them were made steersmen, and some were allowed even to head the boats"
   },
   {
+   "id": "massachusetts/eco/006",
    "commodity": "rum",
    "from": 1690,
    "to": 1775,
@@ -838,6 +904,7 @@
    "evidence": "in 1750 it was estimated that Massachusetts alone consumed more than 15,000 hhds. molasses for this purpose"
   },
   {
+   "id": "massachusetts/eco/007",
    "commodity": "timber, horses and provisions",
    "from": 1640,
    "to": 1775,
@@ -852,6 +919,7 @@
    "evidence": "together with horfes, dealboards, pipeHaves, and houfes ready framed. To Spain, Portugall and the Straights, Maderas and Canary iflands, fifh and timber"
   },
   {
+   "id": "massachusetts/eco/008",
    "commodity": "beaver and wampum",
    "from": 1621,
    "to": 1675,
@@ -867,6 +935,7 @@
    "evidence": "they now bought aboute 50li. worth of it of them; and they tould them how vendable it was at their forte Orania;' and did perswade them they would find it so at Kenebeck"
   },
   {
+   "id": "massachusetts/eco/009",
    "commodity": "slave trade",
    "from": 1644,
    "to": 1783,
@@ -882,6 +951,7 @@
    "evidence": "Some of the slaves purchased in Guinea, and I suppose the greatest part of them, were sold in the West Indies."
   },
   {
+   "id": "massachusetts/eco/010",
    "commodity": "iron and household manufactures",
    "from": 1646,
    "to": 1775,
@@ -898,6 +968,7 @@
  ],
  "life": [
   {
+   "id": "massachusetts/life/001",
    "aspect": "housing",
    "period": "1630s",
    "text": "Some first shelters were burrows in a hillside, roofed with earth on timber, with a smoky fire at the high side.",
@@ -908,6 +979,7 @@
    "evidence": "they burrow themfelves in the Earth for their firfi: fhelter under fome Hill-fide, cafting the Earth aloft upon Timber; they make a fmoaky fire againfi: the Earth at the higheft fide"
   },
   {
+   "id": "massachusetts/life/002",
    "aspect": "housing",
    "period": "about 1674",
    "text": "Native houses had bent poles tied with bark. Gookin says the best were covered with sheets of bark and were neat, tight and warm.",
@@ -919,6 +991,7 @@
    "evidence": "Their houses, or wigwams, arc built with small poles fixed in the ground, bent and fastened together with barks of trees"
   },
   {
+   "id": "massachusetts/life/003",
    "aspect": "food",
    "period": "about 1674",
    "text": "The daily dish in Native homes was boiled corn, often with kidney beans, and fish or meat such as shad, eels and alewives.",
@@ -929,6 +1002,7 @@
    "evidence": "Their food is generally boiled maize, or Indian corn, mixed with kidney-beans, or sometimes without. Also they frequently boil in this pottage fish and flesh of all sorts, either new taken or dried, as shads, eels, alewives"
   },
   {
+   "id": "massachusetts/life/004",
    "aspect": "food",
    "period": "1630s-1650",
    "text": "Early English settlers ate pumpkins and squashes in place of apples and pears.",
@@ -940,6 +1014,7 @@
    "evidence": "inftead of Apples and Peares, they had Pomkins and Squafhes of divers kinds"
   },
   {
+   "id": "massachusetts/life/005",
    "aspect": "work",
    "period": "1630s",
    "text": "Native women walked to the shore each summer day and dived for lobsters, which the men used as bait for bass and cod.",
@@ -950,6 +1025,7 @@
    "evidence": "An other of their employments is their Summer proceffions to get Lobfters for their husbands, wherewith they baite their hookes when they goe a fifhing for Baffe or Codfifh. This is an every dayes walke"
   },
   {
+   "id": "massachusetts/life/006",
    "aspect": "work",
    "period": "1623",
    "text": "When Plymouth gave each family its own corn land in 1623, women took their small children and joined the planting.",
@@ -963,6 +1039,7 @@
    ]
   },
   {
+   "id": "massachusetts/life/007",
    "aspect": "health",
    "period": "1620-21",
    "text": "About half of the Plymouth settlers died in the first winter. At the worst, six or seven people were well enough to nurse the rest.",
@@ -973,6 +1050,7 @@
    "evidence": "that of 100. and odd persons, scarce 50. remained.' And of these in the time of most distres, ther was but 6. or 7. sound persons"
   },
   {
+   "id": "massachusetts/life/008",
    "aspect": "health",
    "period": "1721",
    "text": "Zabdiel Boylston said only six of the roughly 280 people inoculated died, against 844 of 5,759 who caught smallpox naturally.",
@@ -987,6 +1065,7 @@
    ]
   },
   {
+   "id": "massachusetts/life/009",
    "aspect": "religion",
    "period": "1674",
    "text": "In praying towns such as Magunkaquog, Christian Native families kept the Sabbath and chose their own constable and officers.",
@@ -998,6 +1077,7 @@
    "evidence": "These people worship God, and t.he sabbath, and observe civil order, as do the other toxvris. They a constable and other officers"
   },
   {
+   "id": "massachusetts/life/010",
    "aspect": "learning",
    "period": "1651 onward",
    "text": "A school for Wampanoag children opened on Martha's Vineyard in 1651. One pupil learned to read English and Wampanoag and wrote a clear hand.",
@@ -1009,6 +1089,7 @@
    "evidence": "when there was a School fet up for the Indians on the Ifland in the Year 1651, his Father fent him to it, and he then learned to read both in the Englijjj and Indian Tongue, and alfo to write a very legible Hand"
   },
   {
+   "id": "massachusetts/life/011",
    "aspect": "dress",
    "period": "1676",
    "text": "Mary Rowlandson described Weetamoo, leader of the Pocasset Wampanoag, dressing with powdered hair, face paint, necklaces, earrings and bracelets. Weetamoo's work was making wampum girdles.",
@@ -1019,6 +1100,7 @@
    "evidence": "bestowing every day in dressing her self neat as much time as any of the Gentry of the land: powdering her hair, and painting her face, going with Neck-laces, with Jewels in her ears, and Bracelets upon her hands"
   },
   {
+   "id": "massachusetts/life/012",
    "aspect": "law",
    "period": "1641 onward",
    "text": "The colony's 1641 law banned bondage, then excepted captives of just wars and people who sold themselves or were sold to the colonists. In practice it made slavery lawful.",
@@ -1029,6 +1111,7 @@
    "evidence": "there fhall never be any bond-flavery villenage or captivity amongft us, unles it be Lawfull captives, taken in juft warrs"
   },
   {
+   "id": "massachusetts/life/013",
    "aspect": "law",
    "period": "1703-05",
    "text": "A 1703 law barred Native, Black and mixed-race servants and slaves from being out after nine at night. Under a 1705 law, Black and mixed-race people who had relations with white people were sold out of the province.",
@@ -1039,6 +1122,7 @@
    "evidence": "prohibited Indian, Negro and Molatto fervants or flaves, to be abroad after nine o'clock, etc. The Law of 1705, Chapter 6, \"for the better preventing of a Spurious and Mixt IfTue, &c. ;\" punifhes Negroes and Molattoes for improper intercourfe with whites, by felling them out of the Province"
   },
   {
+   "id": "massachusetts/life/014",
    "aspect": "towns",
    "period": "1742",
    "text": "Boston in 1742 had 16,382 people, 1,719 houses and 1,514 Black residents. It also had 1,200 widows, of whom 1,000 were poor.",
@@ -1053,6 +1137,7 @@
    ]
   },
   {
+   "id": "massachusetts/life/015",
    "aspect": "family",
    "period": "17th century",
    "text": "English families came as households, married young by English standards and had many children who lived. Natural increase, not later immigration, drove growth after 1640. Enslaved families had no such security, since owners could sell any member.",
@@ -1062,6 +1147,7 @@
  ],
  "relations": [
   {
+   "id": "massachusetts/rel/001",
    "parties": [
     "Pokanoket (Wampanoag)",
     "Plymouth"
@@ -1082,6 +1168,7 @@
    ]
   },
   {
+   "id": "massachusetts/rel/002",
    "parties": [
     "Massachusett",
     "Massachusetts Bay"
@@ -1101,6 +1188,7 @@
    ]
   },
   {
+   "id": "massachusetts/rel/003",
    "parties": [
     "Pequot",
     "Connecticut",
@@ -1120,6 +1208,7 @@
    "evidence": "It was conceived they thus destroyed about 400. at this time. It was a fearfull sight to see them thus frying in the fyer"
   },
   {
+   "id": "massachusetts/rel/004",
    "parties": [
     "Pequot",
     "Massachusetts Bay"
@@ -1135,6 +1224,7 @@
    "evidence": "We fent fifteen of the boys and two women to Bermuda, by Mr. Peirce ; but he, miffing it, carried them to Providence Ifle"
   },
   {
+   "id": "massachusetts/rel/005",
    "parties": [
     "Africans",
     "Massachusetts Bay"
@@ -1151,6 +1241,7 @@
    "evidence": "He had been at Providence,^ and brought some cotton, and tobacco, and negroes, etc., from thence, and salt from Tertugos"
   },
   {
+   "id": "massachusetts/rel/006",
    "parties": [
     "Massachusett, Nipmuc and Pawtucket Christians",
     "Massachusetts Bay"
@@ -1166,6 +1257,7 @@
    "evidence": "It hath twenty nine families, which, computing Jive per •.saris to a family, amount to one hundred and forty jive persons^ The town contains about six thousand acres"
   },
   {
+   "id": "massachusetts/rel/007",
    "parties": [
     "Pokanoket (Wampanoag)",
     "Plymouth"
@@ -1184,6 +1276,7 @@
    ]
   },
   {
+   "id": "massachusetts/rel/008",
    "parties": [
     "Wampanoag, Nipmuc, Narragansett and Abenaki",
     "New England colonies",
@@ -1205,6 +1298,7 @@
    ]
   },
   {
+   "id": "massachusetts/rel/009",
    "parties": [
     "Wampanoag",
     "Plymouth"
@@ -1224,6 +1318,7 @@
    ]
   },
   {
+   "id": "massachusetts/rel/010",
    "parties": [
     "Christian Native people",
     "Massachusetts Bay"
@@ -1244,6 +1339,7 @@
    ]
   },
   {
+   "id": "massachusetts/rel/011",
    "parties": [
     "Norridgewock Abenaki",
     "Massachusetts"
@@ -1263,6 +1359,7 @@
    ]
   },
   {
+   "id": "massachusetts/rel/012",
    "parties": [
     "Penobscot, Norridgewock, Pigwacket and Androscoggin Abenaki",
     "Massachusetts"
@@ -1283,6 +1380,7 @@
    ]
   },
   {
+   "id": "massachusetts/rel/013",
    "parties": [
     "Penobscot",
     "Massachusetts"
@@ -1298,6 +1396,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "massachusetts/rel/014",
    "parties": [
     "Enslaved Africans",
     "Massachusetts legislature"
@@ -1318,6 +1417,7 @@
    ]
   },
   {
+   "id": "massachusetts/rel/015",
    "parties": [
     "Mashpee Wampanoag",
     "Massachusetts"
@@ -1335,6 +1435,7 @@
  ],
  "mother_country": [
   {
+   "id": "massachusetts/moc/001",
    "from": 1629,
    "to": 1684,
    "text": "The Bay company brought its charter to New England and ran itself. In 1676 Edward Randolph reported that English trade laws were ignored and that the government acted as if it were a free state.",
@@ -1349,6 +1450,7 @@
    ]
   },
   {
+   "id": "massachusetts/moc/002",
    "from": 1686,
    "to": 1689,
    "text": "The Crown put New England under one royal governor, Sir Edmund Andros, with no elected assembly. When John Wise resisted a tax voted without one, Joseph Dudley told Wise the colonists had no privileges left except not to be sold as slaves.",
@@ -1360,6 +1462,7 @@
    "evidence": "You have no more priviledges left you than not to be fold for Slaves"
   },
   {
+   "id": "massachusetts/moc/003",
    "from": 1691,
    "to": 1774,
    "text": "The 1691 charter joined Plymouth and Maine to Massachusetts. The King named the governor and could disallow laws, while voters chose the house and the house helped choose the council.",
@@ -1374,6 +1477,7 @@
    ]
   },
   {
+   "id": "massachusetts/moc/004",
    "from": 1731,
    "to": 1763,
    "text": "Belcher told London that Massachusetts traded lumber, poor fish and horses for rum, molasses, sugar and indigo at Dutch and French islands. He put yearly imports from Great Britain at over £250,000.",
@@ -1388,6 +1492,7 @@
    ]
   },
   {
+   "id": "massachusetts/moc/005",
    "from": 1763,
    "to": 1773,
    "text": "New taxes and customs enforcement after 1763 hit the province's trade and brought riots, boycotts and troops. On 16 December 1773 Bostonians dumped 342 chests of East India Company tea in the harbour.",
@@ -1399,6 +1504,7 @@
    "evidence": "they hoisted out of* the holds of the ships^ three hundred and forty-two chests of tea, and emptied them into the sea"
   },
   {
+   "id": "massachusetts/moc/006",
    "from": 1774,
    "to": 1776,
    "text": "Parliament closed the port of Boston in 1774 and cut back the 1691 charter and the town meetings.",
@@ -1412,6 +1518,7 @@
  ],
  "flows": [
   {
+   "id": "massachusetts/flw/001",
    "commodity": "dried cod",
    "from_place": "massachusetts",
    "to_place": "europe",
@@ -1428,6 +1535,7 @@
    "evidence": "Total 665 25,630 4,405 178,800 172,500"
   },
   {
+   "id": "massachusetts/flw/002",
    "commodity": "dried cod (West India grade)",
    "from_place": "massachusetts",
    "to_place": "british_west_indies",
@@ -1443,6 +1551,7 @@
    "evidence": "Total 665 25,630 4,405 178,800 172,500"
   },
   {
+   "id": "massachusetts/flw/003",
    "commodity": "whale oil and bone",
    "from_place": "massachusetts",
    "to_place": "england",
@@ -1458,6 +1567,7 @@
    "evidence": "180 sail of whale fishing vessels, the exportations to Great Britain amounting, in oil and bone, to 75,000.00"
   },
   {
+   "id": "massachusetts/flw/004",
    "commodity": "shipping (tonnage cleared from Boston)",
    "from_place": "massachusetts",
    "to_place": "british_west_indies",
@@ -1473,6 +1583,7 @@
    "evidence": "42,506 6,178 170 555 420 215 70 10,703 17,528 6,667 43,633"
   },
   {
+   "id": "massachusetts/flw/005",
    "commodity": "shipping (tonnage cleared from Boston)",
    "from_place": "massachusetts",
    "to_place": "england",
@@ -1488,6 +1599,7 @@
    "evidence": "42,506 6,178 170 555 420 215 70 10,703 17,528 6,667 43,633"
   },
   {
+   "id": "massachusetts/flw/006",
    "commodity": "shipping (tonnage cleared from Boston)",
    "from_place": "massachusetts",
    "to_place": "west_africa",
@@ -1504,6 +1616,7 @@
    "evidence": "42,506 6,178 170 555 420 215 70 10,703 17,528 6,667 43,633"
   },
   {
+   "id": "massachusetts/flw/007",
    "commodity": "English migrants",
    "from_place": "england",
    "to_place": "british_north_america",
@@ -1519,6 +1632,7 @@
    "evidence": "Men, Women and Children palling over this wide Ocean, as near as at prefent can be gathered, is alfo fuppofed to be 21200. or thereabout"
   },
   {
+   "id": "massachusetts/flw/008",
    "commodity": "enslaved Africans",
    "from_place": "british_west_indies",
    "to_place": "massachusetts",
@@ -1536,6 +1650,7 @@
    "evidence": "That in the sd Nine years and halfe last past of the above said Number Arrived Two hundred. That none of these were brought in by any Ships of the Affrican Company"
   },
   {
+   "id": "massachusetts/flw/009",
    "commodity": "enslaved Africans",
    "from_place": "west_africa",
    "to_place": "massachusetts",
@@ -1553,6 +1668,7 @@
    "evidence": "brought Slaves, the last was Thomas Windsor in the year 1700, who brought in Twenty five negroes"
   },
   {
+   "id": "massachusetts/flw/010",
    "commodity": "enslaved Malagasy people",
    "from_place": "southeast_africa",
    "to_place": "massachusetts",
@@ -1571,6 +1687,7 @@
    "evidence": "onely one small Vessell about two yeares since after twenty months' voyage to Madagasca[r] brought hither betwixt Forty and fifty Negro's most women and Children"
   },
   {
+   "id": "massachusetts/flw/011",
    "commodity": "Native captives sold as slaves",
    "from_place": "massachusetts",
    "to_place": "spain",
@@ -1590,6 +1707,7 @@
  ],
  "events": [
   {
+   "id": "massachusetts/evt/001",
    "year": 1616,
    "title": "Epidemic on the Native coast",
    "text": "A disease from European contact killed thousands of Wampanoag, Massachusett and other coastal people in about 1616-19. Plymouth was built on the empty fields of Patuxet.",
@@ -1601,6 +1719,7 @@
    "evidence": "wherin thousands of them dyed, they not being able to burie one another; ther sculs and bones were foimd in many places lying still above ground"
   },
   {
+   "id": "massachusetts/evt/002",
    "year": 1620,
    "title": "Plymouth founded",
    "text": "The Mayflower settlers landed at Plymouth in December. The standard table counts 102 people.",
@@ -1612,6 +1731,7 @@
    "evidence": "WHITE AND NEGRO Virginia 102 8 2,200 350"
   },
   {
+   "id": "massachusetts/evt/003",
    "year": 1630,
    "title": "The Winthrop fleet",
    "text": "The Massachusetts Bay settlers founded Boston and nearby towns. At least 200 died between April and December.",
@@ -1622,6 +1742,7 @@
    "evidence": "from the time of their setting sail from England in April, 1630, until December following, there died by estimation about two hundred at the least"
   },
   {
+   "id": "massachusetts/evt/004",
    "year": 1641,
    "title": "Migration stops and prices collapse",
    "text": "When migration from England stopped, a £20 cow fell to £4 or £5. Winthrop says these straits pushed people into fish, planks and a West Indies trade in cotton.",
@@ -1635,6 +1756,7 @@
    ]
   },
   {
+   "id": "massachusetts/evt/005",
    "year": 1675,
    "title": "King Philip's War begins",
    "text": "War broke out in Plymouth colony in June. A week or so earlier Philip had told John Easton that his people had no hope left of keeping any land.",
@@ -1646,6 +1768,7 @@
    "evidence": "that now thay had no hopes left to kepe ani land"
   },
   {
+   "id": "massachusetts/evt/006",
    "year": 1689,
    "title": "Boston overthrows Andros",
    "text": "On 18 April armed townspeople and militia jailed Governor Andros and the Dominion's officers.",
@@ -1656,6 +1779,7 @@
    "evidence": "The mean while the People in Arms did take up and put into GoaP Justice Bullivant"
   },
   {
+   "id": "massachusetts/evt/007",
    "year": 1692,
    "title": "Salem witch trials",
    "text": "Nineteen people were executed, and all of them said they were innocent. The jail at Salem was full when the special court last sat.",
@@ -1670,6 +1794,7 @@
    ]
   },
   {
+   "id": "massachusetts/evt/008",
    "year": 1704,
    "title": "Raid on Deerfield",
    "text": "About 300 French and Native fighters from Canada attacked Deerfield on the night after 28 February.",
@@ -1684,6 +1809,7 @@
    ]
   },
   {
+   "id": "massachusetts/evt/009",
    "year": 1721,
    "title": "Smallpox and inoculation in Boston",
    "text": "More than half of Boston caught smallpox and 844 died. Zabdiel Boylston began inoculating on 26 June.",
@@ -1694,6 +1820,7 @@
    "evidence": "575-9 Perlons who had the SmallPox in the natural Way, out of which Number died 844"
   },
   {
+   "id": "massachusetts/evt/010",
    "year": 1755,
    "title": "Acadian exiles arrive",
    "text": "About a thousand Acadians, deported from Nova Scotia by British and New England forces, reached Boston. Some families had been split between ships.",
@@ -1707,6 +1834,7 @@
    ]
   },
   {
+   "id": "massachusetts/evt/011",
    "year": 1763,
    "title": "Epidemic on Nantucket",
    "text": "A fever killed 222 of the 358 Wampanoag people of Nantucket between August 1763 and February 1764.",
@@ -1721,6 +1849,7 @@
    ]
   },
   {
+   "id": "massachusetts/evt/012",
    "year": 1770,
    "title": "Boston Massacre",
    "text": "British soldiers fired on a crowd on 5 March. Three men died at once and two later. Hutchinson names Crispus Attucks, a man of African and probably Native descent.",
@@ -1735,6 +1864,7 @@
    ]
   },
   {
+   "id": "massachusetts/evt/013",
    "year": 1773,
    "title": "Destruction of the tea",
    "text": "In two or three hours men threw 342 chests of East India Company tea into Boston harbour.",
@@ -1745,6 +1875,7 @@
    "evidence": "three hundred and forty-two chests of tea, and emptied them into the sea"
   },
   {
+   "id": "massachusetts/evt/014",
    "year": 1775,
    "title": "War begins",
    "text": "Fighting at Lexington and Concord on 19 April was followed by Bunker Hill in June and the siege of Boston. British troops left in March 1776.",
@@ -1752,6 +1883,7 @@
    "verification": "recalled"
   },
   {
+   "id": "massachusetts/evt/015",
    "year": 1781,
    "title": "Courts turn against slavery",
    "text": "A jury found Quock Walker a free man and gave Walker fifty pounds in damages. In 1783 the high court read the 1780 constitution's \"all men are born free and equal\" against slavery.",
@@ -1768,6 +1900,7 @@
  ],
  "primary_quotes": [
   {
+   "id": "massachusetts/quo/001",
    "text": "what could they see but a hidious and desolate wildernes, full of wild beasts and willd men?",
    "author": "William Bradford",
    "work": "Of Plymouth Plantation",
@@ -1780,6 +1913,7 @@
    "evidence": "what could they see but a hidious and desolate wildernes, full of wild beasts and willd men?"
   },
   {
+   "id": "massachusetts/quo/002",
    "text": "thay saied thay had bine the first in doing good to the English, and the English the first in doing rong",
    "author": "Philip (Metacom) and his men, as reported by John Easton",
    "work": "A Relacion of the Indyan Warre",
@@ -1792,6 +1926,7 @@
    "evidence": "thay saied thay had bine the first in doing good to the English, and the English the first in doing rong"
   },
   {
+   "id": "massachusetts/quo/003",
    "text": "I have sometime seen Bear baked very handsomly among the English, and some like it, but the thoughts that it was Bear, made me tremble",
    "author": "Mary Rowlandson",
    "work": "The Sovereignty and Goodness of God",
@@ -1804,6 +1939,7 @@
    "evidence": "I have sometime seen Bear baked very handsomly among the English, and some like it, but the thoughts that it was Bear, made me tremble"
   },
   {
+   "id": "massachusetts/quo/004",
    "text": "So that Originally, and Naturally, there is no such thing as Slavery.",
    "author": "Samuel Sewall",
    "work": "The Selling of Joseph",
@@ -1816,6 +1952,7 @@
    "evidence": "So that Originally, and Naturally, there is no such thing as Slavery."
   },
   {
+   "id": "massachusetts/quo/005",
    "text": "I, young in life, by seeming cruel fate / Was snatch'd from Afric's fancy'd happy seat",
    "author": "Phillis Wheatley",
    "work": "Poems on Various Subjects, Religious and Moral: To the Earl of Dartmouth",
@@ -1828,6 +1965,7 @@
    "evidence": "I, young in life, by feeming cruel fate Was match\" d from Afric's fancy'd happy feat"
   },
   {
+   "id": "massachusetts/quo/006",
    "text": "restored to the enjoyment of that freedom which is the natural right of all men",
    "author": "Lancaster Hill and other Black petitioners",
    "work": "Petition to the Massachusetts legislature, as summarised in its Journal",

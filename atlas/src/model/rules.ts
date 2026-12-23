@@ -1,0 +1,74 @@
+import type { Fact, Near } from './types.ts';
+
+/** Two figures further apart than this are never joined by a line. */
+const JOIN_YEARS = 30;
+
+/** History rule: a year without a record shows the closest one within 12 years, under its own year, or "no record found". */
+export function nearest<T extends { year: number }>(items: T[], year: number, maxGap = 12): Near<T> {
+  let best: T | undefined;
+  let gap = Infinity;
+  for (const item of items) {
+    const away = Math.abs(item.year - year);
+    const closer = away < gap || (away === gap && best !== undefined && item.year < best.year);
+    if (away <= maxGap && closer) {
+      best = item;
+      gap = away;
+    }
+  }
+  if (best === undefined) return { state: 'none' };
+  return { state: gap === 0 ? 'exact' : 'near', item: best, gap };
+}
+
+/** History rule: evidence that is a range stays a range, and a missing number is null, never zero or a guess. */
+export function range(f: { value: number | null; low?: number; high?: number }): [number, number] | null {
+  const low = f.low ?? f.value;
+  const high = f.high ?? f.value;
+  // An open bound ("at least 5,000"), a reversed range and NaN all fail here: none can be drawn as a band.
+  if (low === null || high === null || !(low <= high)) return null;
+  return [low, high];
+}
+
+/** History rule: a line joins two figures only if they counted the same thing over the same area, at most 30 years apart. */
+export function segments(facts: Fact[]): { from: Fact; to: Fact; style: 'solid' | 'dashed' }[] {
+  const series = new Map<string, Fact[]>();
+  for (const fact of facts) {
+    if (range(fact) === null) continue;
+    const { place, group, basis, scope, metric, unit } = fact;
+    addTo(series, JSON.stringify([place, group, basis, scope, metric, unit]), fact);
+  }
+
+  const lines: { from: Fact; to: Fact; style: 'solid' | 'dashed' }[] = [];
+  for (const members of series.values()) {
+    let from: Fact | null = null;
+    for (const to of onePerYear(members)) {
+      if (from && to && to.year - from.year <= JOIN_YEARS && !rivalModels(from, to)) {
+        const counted = from.kind === 'counted' && to.kind === 'counted';
+        lines.push({ from, to, style: counted ? 'solid' : 'dashed' });
+      }
+      from = to;
+    }
+  }
+  return lines;
+}
+
+/** The figure to use for each year, in time order, or null for a year whose figures disagree: that breaks the line. */
+function onePerYear(series: Fact[]): (Fact | null)[] {
+  const years = new Map<number, Fact[]>();
+  for (const fact of series) addTo(years, fact.year, fact);
+  return [...years].sort(([a], [b]) => a - b).map(([, figures]) => {
+    const counts = figures.filter((f) => f.kind === 'counted');
+    const [first, ...others] = counts.length > 0 ? counts : figures;
+    return first && others.every((other) => String(range(other)) === String(range(first))) ? first : null;
+  });
+}
+
+/** Two models are two ways of reckoning, so the step between them is not a change in history. */
+function rivalModels(a: Fact, b: Fact): boolean {
+  return a.kind === 'modelled' && b.kind === 'modelled' && a.model !== b.model;
+}
+
+function addTo<K, V>(groups: Map<K, V[]>, key: K, item: V): void {
+  const group = groups.get(key);
+  if (group) group.push(item);
+  else groups.set(key, [item]);
+}

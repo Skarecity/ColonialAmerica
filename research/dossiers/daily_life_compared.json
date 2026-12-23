@@ -1,5 +1,15 @@
 {
  "id": "daily_life_compared",
+ "id_counter": {
+  "obs": 35,
+  "eco": 4,
+  "life": 43,
+  "rel": 8,
+  "moc": 0,
+  "flw": 0,
+  "evt": 5,
+  "quo": 11
+ },
  "name": "A working day in eight places",
  "kind": "theme",
  "summary": "Eight people, eight ordinary days, from the silver mines of Potosí to a farmhouse in Maine, then part of Massachusetts. Enslaved cane workers in the British Caribbean worked ten or eleven hours outside harvest, by the planters' own account, and up to eighteen during it. Where owners issued food, it was often about a pint of grain a day. An Andean man drafted to Potosí carried ore up ladders by candlelight for a wage that could not feed a family. Charleston porters worked from sunrise to twilight and could be whipped for refusing a job. Martha Ballard, a farm wife and midwife, was still picking wool at eleven at night, but in her own house. Seneca women planted corn together with 'no master to oversee or drive us', and women of their nations chose the chiefs. Canadian farmers, Lima merchants and Paulista slave raiders fill in the rest. Long days were common. What set them apart was who gave the orders, who owned the harvest, and who could stop.",
@@ -275,6 +285,7 @@
  ],
  "observations": [
   {
+   "id": "daily_life_compared/obs/001",
    "metric": "working hours a day",
    "group": "african_enslaved",
    "year": 1790,
@@ -291,6 +302,7 @@
    "evidence": "How many hours of the twenty-four do the negroes \" labour; the time of crop excepted?\" Answer. \" About eleven \" hours.\""
   },
   {
+   "id": "daily_life_compared/obs/002",
    "metric": "working hours a day",
    "group": "african_enslaved",
    "year": 1790,
@@ -307,6 +319,7 @@
    "evidence": "Mr. Cook ftates, on the fame fubje&t, that in crop-time hey work in general about eighteen hours out of the twenty- ‘our, and are often hurt through mere fatigue and want of Weep."
   },
   {
+   "id": "daily_life_compared/obs/003",
    "metric": "working hours a day",
    "group": "african_enslaved",
    "year": 1788,
@@ -323,6 +336,7 @@
    "evidence": "They are not, on an Ave- ‘age, employed above Ten Hours in the Twenty-four"
   },
   {
+   "id": "daily_life_compared/obs/004",
    "metric": "working hours a day",
    "group": "indigenous",
    "year": 1574,
@@ -342,6 +356,7 @@
    "estimate": true
   },
   {
+   "id": "daily_life_compared/obs/005",
    "metric": "hours a day allowed for washing ore in the cold months",
    "group": "indigenous",
    "year": 1574,
@@ -360,6 +375,7 @@
    "formula": "16:00 - 10:00 = 6"
   },
   {
+   "id": "daily_life_compared/obs/006",
    "metric": "hours on the march a day",
    "group": "n/a",
    "year": 1700,
@@ -380,6 +396,7 @@
    "estimate": true
   },
   {
+   "id": "daily_life_compared/obs/007",
    "metric": "working hours a day",
    "group": "african_enslaved",
    "year": 1740,
@@ -397,6 +414,7 @@
    "repeats": "law_of_slavery_race.observations.26"
   },
   {
+   "id": "daily_life_compared/obs/008",
    "metric": "working hours a day",
    "group": "african_all",
    "year": 1818,
@@ -417,6 +435,7 @@
    "estimate": true
   },
   {
+   "id": "daily_life_compared/obs/009",
    "metric": "grain ration",
    "group": "african_enslaved",
    "year": 1788,
@@ -434,6 +453,7 @@
    "evidence": "In the Crop Time, the Quantity allowed them varies from Four or Six Pints of the abovementioned Prov- fions, and Six Britifh Herrings"
   },
   {
+   "id": "daily_life_compared/obs/010",
    "metric": "grain ration",
    "group": "african_enslaved",
    "year": 1788,
@@ -451,6 +471,7 @@
    "evidence": "Out of the Crop Time, the Quantity allowed them varies from Eight to Nine Pints of the above Provifions"
   },
   {
+   "id": "daily_life_compared/obs/011",
    "metric": "grain ration",
    "group": "african_enslaved",
    "year": 1790,
@@ -467,6 +488,7 @@
    "evidence": "Mr. Davis fays, that on thofe eftates in Bare, badoes where he has‘feen the flaves allowance dealt out, a, grown negro had nine pints of corn, and about one pound of, falt filh a week"
   },
   {
+   "id": "daily_life_compared/obs/012",
    "metric": "grain ration",
    "group": "african_enslaved",
    "year": 1790,
@@ -485,6 +507,7 @@
    "formula": "1 pint a day x 7 days = 7"
   },
   {
+   "id": "daily_life_compared/obs/013",
    "metric": "people per cabin",
    "group": "african_enslaved",
    "year": 1782,
@@ -503,6 +526,7 @@
    "formula": "300 people / 60 cabins = 5"
   },
   {
+   "id": "daily_life_compared/obs/014",
    "metric": "floor area of a house",
    "group": "african_enslaved",
    "year": 1782,
@@ -521,6 +545,7 @@
    "formula": "24 x 12 = 288; 288 / 5 people = 57.6"
   },
   {
+   "id": "daily_life_compared/obs/015",
    "metric": "floor area of a house",
    "group": "indigenous",
    "year": 1743,
@@ -539,6 +564,7 @@
    "formula": "80 x 17 = 1,360"
   },
   {
+   "id": "daily_life_compared/obs/016",
    "metric": "rooms in a farmhouse",
    "group": "european",
    "year": 1749,
@@ -556,6 +582,7 @@
    "evidence": "THE farm-houfes are generally buik of ftone, but fometimes of timber, and have three or four rooms."
   },
   {
+   "id": "daily_life_compared/obs/017",
    "metric": "maize stored in one house",
    "group": "indigenous",
    "year": 1634,
@@ -573,6 +600,7 @@
    "recalled_part": "The month."
   },
   {
+   "id": "daily_life_compared/obs/018",
    "metric": "daily wage",
    "group": "indigenous",
    "year": 1585,
@@ -590,6 +618,7 @@
    "repeats": "andean_peoples.observations.49"
   },
   {
+   "id": "daily_life_compared/obs/019",
    "metric": "daily wage",
    "group": "indigenous",
    "year": 1585,
@@ -607,6 +636,7 @@
    "recalled_part": "That the ore was often worth more than the wage."
   },
   {
+   "id": "daily_life_compared/obs/020",
    "metric": "weekly fee taken from each drafted man",
    "group": "indigenous",
    "year": 1585,
@@ -623,6 +653,7 @@
    "evidence": "de cada uno por sí, medio real cada semana, que es la im- posición que llaman de los granos"
   },
   {
+   "id": "daily_life_compared/obs/021",
    "metric": "ore carried on one climb",
    "group": "indigenous",
    "year": 1585,
@@ -640,6 +671,7 @@
    "recalled_part": "The pound weight."
   },
   {
+   "id": "daily_life_compared/obs/022",
    "metric": "money owed to the owner each day",
    "group": "african_enslaved",
    "year": 1783,
@@ -656,6 +688,7 @@
    "evidence": "he turns in at the least a shilling sterling a day, and besides he must feed and clothe himself"
   },
   {
+   "id": "daily_life_compared/obs/023",
    "metric": "daily wage",
    "group": "african_all",
    "year": 1818,
@@ -673,6 +706,7 @@
    "recalled_part": "Who normally kept the wage."
   },
   {
+   "id": "daily_life_compared/obs/024",
    "metric": "yearly badge tax on hired-out workers",
    "group": "african_all",
    "year": 1783,
@@ -690,6 +724,7 @@
    "evidence": "a licence-badge showing the negro's occupation must be paid for by every master for his slaves or by every free negro for himself. But this concerned only those negroes who hired themselves out or were hired out by their masters. For a butcher 40 shillings a year was paid. ... For every other hired negro, not specifically described, — 5 shillings."
   },
   {
+   "id": "daily_life_compared/obs/025",
    "metric": "food money left to a hired-out worker each day",
    "group": "african_enslaved",
    "year": 1764,
@@ -707,6 +742,7 @@
    "evidence": "those poor souls had never more than nine pence per day, and seldom more than six pence, from their masters or owners, though they earned them three or four pisterines"
   },
   {
+   "id": "daily_life_compared/obs/026",
    "metric": "coaches (carrozas)",
    "group": "n/a",
    "year": 1599,
@@ -724,6 +760,7 @@
    "evidence": "cuando entré en esta ciudad el año de mil quinientos y noventa y nueve, no habia en ella mas de cuatro ó cinco"
   },
   {
+   "id": "daily_life_compared/obs/027",
    "metric": "coaches (carrozas)",
    "group": "n/a",
    "year": 1639,
@@ -740,6 +777,7 @@
    "evidence": "al presente pasan de doscientas y todas ellas son costosísimas, guarnecidas de seda y oro con gran primor: viene á costar cada carroza, con dos mulas que la tiran, tres mil pesos y mas"
   },
   {
+   "id": "daily_life_compared/obs/028",
    "metric": "mule-drawn calashes",
    "group": "n/a",
    "year": 1713,
@@ -756,6 +794,7 @@
    "evidence": "at Lima they reckon 4000 Calafhes, the common Carriage for Gentry"
   },
   {
+   "id": "daily_life_compared/obs/029",
    "metric": "mule-drawn calashes",
    "group": "n/a",
    "year": 1742,
@@ -774,6 +813,7 @@
    "recalled_part": "The year is the middle of the authors' stay."
   },
   {
+   "id": "daily_life_compared/obs/030",
    "metric": "food prices compared with Quito",
    "group": "n/a",
    "year": 1742,
@@ -791,6 +831,7 @@
    "evidence": "every thing is very dear, the price being four or five times as much as at Quite, bread only excepted"
   },
   {
+   "id": "daily_life_compared/obs/031",
    "metric": "births attended",
    "group": "n/a",
    "year": 1797,
@@ -808,6 +849,7 @@
    "recalled_part": "The month is read from the page order."
   },
   {
+   "id": "daily_life_compared/obs/032",
    "metric": "births attended a year",
    "group": "n/a",
    "year": 1797,
@@ -826,6 +868,7 @@
    "formula": "700 births / 19.1 years (June 1778 to July 1797) = 36.6"
   },
   {
+   "id": "daily_life_compared/obs/033",
    "metric": "expedition size",
    "group": "european",
    "year": 1628,
@@ -843,6 +886,7 @@
    "recalled_part": "The parentage of the Paulistas."
   },
   {
+   "id": "daily_life_compared/obs/034",
    "metric": "expedition size",
    "group": "indigenous",
    "year": 1628,
@@ -859,6 +903,7 @@
    "evidence": "Acompanhavam-nos 2.200 indios «en otros tiempos injustamente cautivados»"
   },
   {
+   "id": "daily_life_compared/obs/035",
    "metric": "length of the captives' march",
    "group": "indigenous",
    "year": 1629,
@@ -877,6 +922,7 @@
  ],
  "economy": [
   {
+   "id": "daily_life_compared/eco/001",
    "commodity": "sugar",
    "from": 1782,
    "to": 1782,
@@ -893,6 +939,7 @@
    "verification": "read_in_source"
   },
   {
+   "id": "daily_life_compared/eco/002",
    "commodity": "silver",
    "from": 1585,
    "to": 1585,
@@ -909,6 +956,7 @@
    "verification": "read_in_source"
   },
   {
+   "id": "daily_life_compared/eco/003",
    "commodity": "home-made cloth, candles and soap",
    "from": 1785,
    "to": 1812,
@@ -925,6 +973,7 @@
    "verification": "read_in_source"
   },
   {
+   "id": "daily_life_compared/eco/004",
    "commodity": "hired-out labour",
    "from": 1783,
    "to": 1784,
@@ -943,6 +992,7 @@
  ],
  "life": [
   {
+   "id": "daily_life_compared/life/001",
    "aspect": "work",
    "period": "1782",
    "text": "About a hundred women and men dug cane holes in heavy ground, most of them naked or in rags. Drivers with long whips struck anyone who slowed down. No one spoke.",
@@ -956,6 +1006,7 @@
    "recalled_part": "Cane holes: square pits dug by hand for planting, usually called the hardest field task."
   },
   {
+   "id": "daily_life_compared/life/002",
    "aspect": "work",
    "period": "1780s",
    "text": "At harvest most estates split their workers into two shifts that changed at noon and midnight. People let off at noon went back out to cut cane from about half past one until dark.",
@@ -969,6 +1020,7 @@
    "recalled_part": "Fitzmaurice had been an overseer in Jamaica."
   },
   {
+   "id": "daily_life_compared/life/003",
    "aspect": "food",
    "period": "1788",
    "text": "Officials in Nevis said a worker got four to six pints of grain or beans and six herrings a week at harvest, the hardest season. The rest of the year it was eight or nine pints.",
@@ -982,6 +1034,7 @@
    "recalled_part": "Owners said cane juice made up the difference."
   },
   {
+   "id": "daily_life_compared/life/004",
    "aspect": "housing",
    "period": "1782",
    "text": "About sixty cabins housed 300 people on one estate. Each was 24 feet by 12, wattle walls, cane-top roof, dirt floor, cut into three rooms. Families slept together on maize straw.",
@@ -994,6 +1047,7 @@
    "evidence": "L'on en compte ici une Toixan- taine pour trois cents nègres ou négrefles de tout âge. Chacune de ces cafés a environ vingt- quatre pieds de long, fur douze de large , & feize de haut fous le faite. Conftruites en clayonnage pour la plupart, & couvertes avec des têtes de cannes à lucre, elles laiifent un palTage libre à l'air du dehors. Toutes ont des portes , quelques - unes des fenêtres. La terre battue leur fert de plancher, & l'on y voit pour tout meuble quelque mauvaife poterie pour cuire leurs alimens. Le lit eftfait avec de la paille de maïs, fur laquelle tout couche pèle-mèle , père , mère & enfans. Chaque café eft divifée par deux cloifons qui partagent fa longueur en trois parties égales & forment trois chambres."
   },
   {
+   "id": "daily_life_compared/life/005",
    "aspect": "family",
    "period": "1780s",
    "text": "A British officer told Parliament he had seen a woman sitting to nurse her baby driven up again by a hard blow from the cart whip.",
@@ -1007,6 +1061,7 @@
    "place_note": "The passage does not name the island; filed under Jamaica with the other testimony in this section."
   },
   {
+   "id": "daily_life_compared/life/006",
    "aspect": "health",
    "period": "1780s",
    "text": "Tired people fed the mill rollers through the night. A witness named Cook knew a girl who fell asleep at the work and lost her hand.",
@@ -1020,6 +1075,7 @@
    "recalled_part": "Mark Cook came to Jamaica in 1774."
   },
   {
+   "id": "daily_life_compared/life/007",
    "aspect": "work",
    "period": "1570s",
    "text": "Viceroy Toledo's rule for Andean workers hired in the town and the mills: start an hour and a half after sunrise, stop an hour at noon to eat, finish at sunset. Every day but feast days.",
@@ -1033,6 +1089,7 @@
    "recalled_part": "The ordinances are usually dated 1574. They did not set hours underground in this passage."
   },
   {
+   "id": "daily_life_compared/life/008",
    "aspect": "work",
    "period": "about 1580",
    "text": "Inside the mine day and night were the same. Men worked by candlelight, one shift by day and another by night.",
@@ -1045,6 +1102,7 @@
    "evidence": "Those that labour 208 MINES OP POTOSI. LIB. iv. therein vse candles to light them, dividing their work in such sort, as they that worke in the day rest by the night, ; and so they change."
   },
   {
+   "id": "daily_life_compared/life/009",
    "aspect": "work",
    "period": "1585",
    "text": "Men climbed out in threes, each with about 50 pounds of ore tied on his back in his own blanket. The first held a candle to light the way.",
@@ -1058,6 +1116,7 @@
    "recalled_part": "Two arrobas is about 50 pounds, or 23 kg. See the primary quote for how they were met at the top."
   },
   {
+   "id": "daily_life_compared/life/010",
    "aspect": "food",
    "period": "1585",
    "text": "A mine owner admitted that three and a half reales a day could not feed a man, his wife and children and pay his tribute in so dear a town.",
@@ -1070,6 +1129,7 @@
    "evidence": "no se podría sustentar un indio, e hijos, y mujer, con tres reales y medio en tierra tan cara y sin tener soco- rro de ehácaras, y pagar su tasa"
   },
   {
+   "id": "daily_life_compared/life/011",
    "aspect": "housing",
    "period": "1603",
    "text": "Andean houses at Potosí were 'small and little more than huts', set down in no order.",
@@ -1083,6 +1143,7 @@
    "repeats": "charcas.life.0"
   },
   {
+   "id": "daily_life_compared/life/012",
    "aspect": "health",
    "period": "1585",
    "text": "A doctor was meant to send badly sick workers to the hospital, 'which they hate like death'.",
@@ -1095,6 +1156,7 @@
    "evidence": "cuando las enfermedades son graves, hacerlos lle- var al hospital, que ellos aborrecen como la muerte"
   },
   {
+   "id": "daily_life_compared/life/013",
    "aspect": "work",
    "period": "12 December 1786",
    "text": "At eleven at night Martha Ballard wrote up her day: leggings knitted, stockings and trousers mended. Hannah did the housework while the other girls turned sheets.",
@@ -1108,6 +1170,7 @@
    "recalled_part": "Ballard lived at Hallowell on the Kennebec, in the Maine counties of Massachusetts. Hannah was a daughter."
   },
   {
+   "id": "daily_life_compared/life/014",
    "aspect": "work",
    "period": "1 May 1797",
    "text": "Called out at six in the morning to a woman in labour; the baby came at ten. Then she made visits. Next day Sally had to spin because no fire would stay lit in the loom room.",
@@ -1120,6 +1183,7 @@
    "evidence": "I was caUed at 6h. morn to see the wife of Mr. Phelps. She was delivered at 10 of a fine daughter. I called In to see Mrs. Guild — find her and family well. I was at Mr. Lord's. 2. Sally spun as we could not keep flre in our loome roome."
   },
   {
+   "id": "daily_life_compared/life/015",
    "aspect": "food",
    "period": "April 1786",
    "text": "Food and cloth came from the house and the neighbours: a leg of pork for guests, a barrel and a half of beer brewed at home, 13 yards of cloth woven by Susanna Cowln.",
@@ -1132,6 +1196,7 @@
    "evidence": "Fast day. Mrs. Weston here. Doc't Coney also, and dined. We had a leg of pork. 8. Susanna Cowln brought home 13 yards of cloth which she wove for me. 15. We finished brewing a barrel and half of beer."
   },
   {
+   "id": "daily_life_compared/life/016",
    "aspect": "housing",
    "period": "7 April 1789",
    "text": "Spring flood: the river broke open, the bridge went, and the stonework under the north side of the house fell in. 'We are yet alive and well'.",
@@ -1144,6 +1209,7 @@
    "evidence": "A heavy rain. The river opened and the bridge over this crick went away. The underpining of the north side our house fell in, but we are yet alive and well, for which we ought to be thankfull."
   },
   {
+   "id": "daily_life_compared/life/017",
    "aspect": "family",
    "period": "4 May 1804",
    "text": "Old, and very tired, Ballard still dug her own garden and planted beans. 'The children helpt me some'.",
@@ -1157,6 +1223,7 @@
    "recalled_part": "Born in 1735, Ballard was sixty-nine."
   },
   {
+   "id": "daily_life_compared/life/018",
    "aspect": "work",
    "period": "early 1800s",
    "text": "Each spring Seneca women chose an older woman to direct the farm work for the year. They planted field after field together, a row each, until the whole town's corn was in.",
@@ -1170,6 +1237,7 @@
    "wording_note": "The evidence uses 'squaw', Seaver's word and an insult today. Do not show it without a note."
   },
   {
+   "id": "daily_life_compared/life/019",
    "aspect": "law",
    "period": "in the Great Law, written down about 1900",
    "text": "Chiefs' titles belonged to certain women and their families. If a chief ignored three warnings, those women had him removed and named another son in his place.",
@@ -1182,6 +1250,7 @@
    "evidence": "if no attention is given a third complaint and warning shall be given. If the Lord is still contumacious the matter shall go to the council of War Chiefs. (66-LXVI, TLL). The War Chiefs shall then divest the erring Lord of his title by order of the women in whom the titleship is vested. When the Lord is de- posed the women shall notify the Confederate Lords through their War Chief, and the Confederate Lords shall sanction the act. The women will then select another of their sons as a candidate and the Lords shall elect him."
   },
   {
+   "id": "daily_life_compared/life/020",
    "aspect": "food",
    "period": "1750s-1820s",
    "text": "Women pounded corn and boiled it, now and then baked a cake in the ashes, and boiled or roasted venison.",
@@ -1194,6 +1263,7 @@
    "evidence": "Our cooking consisted in pounding our corn into samp or hommany, boiling the hommany, making now and then a cake and baking it in the ashes, and in boiling or roasting our venison."
   },
   {
+   "id": "daily_life_compared/life/021",
    "aspect": "food",
    "period": "older custom, recorded 1916",
    "text": "One set meal a day was usual. A big bowl of soup was cooked in the morning, and people ate after they had worked a while.",
@@ -1206,6 +1276,7 @@
    "evidence": "One regular meal per day seems to have been the rule, although early writers record the preparation of two meals among the Huron.!. An Onondaga informant remembers when some of the older people had no regular meal-time. Members of the family ate whenever they felt like it. A big bowl of soup, however, was cooked in the morning. They usually wor"
   },
   {
+   "id": "daily_life_compared/life/022",
    "aspect": "housing",
    "period": "1743",
    "text": "The council house at Onondaga was a bark longhouse about 80 feet by 17. Raised apartments lined a central passage, and a hole over each fire let out the smoke. Most homes there were built the same way.",
@@ -1218,6 +1289,7 @@
    "evidence": "this cabin is about 80 feet long, and 17 broad, the common paffage 6 feet wide; and the apartments on each fide 5 feet, raifed a foot above the paffage by a long fapling hewed fquare ... over each fire place they leave a hole to let out the fmoak ... after this model are moft of their cabins built"
   },
   {
+   "id": "daily_life_compared/life/023",
    "aspect": "work",
    "period": "1740s",
    "text": "Lima's great wholesale merchants also ran shops and sold by the piece. Nobody thought less of them for it, and they kept the shopkeeper's profit too.",
@@ -1230,6 +1302,7 @@
    "evidence": "Tue wholesale traders, who have large warehouses, are not above keeping shops where they sell by retail, which is reckoned no disgrace; and thus they gain that profit which they must otherwise allow to others."
   },
   {
+   "id": "daily_life_compared/life/024",
    "aspect": "work",
    "period": "1740s",
    "text": "Household work in the city was done by Black and mixed-race servants. Most were enslaved.",
@@ -1242,6 +1315,7 @@
    "evidence": "domestick services being per- formed hy Negroes and Mulattocs, either slaves or free, though generally by the former"
   },
   {
+   "id": "daily_life_compared/life/025",
    "aspect": "food",
    "period": "1740s",
    "text": "Mate, the Paraguayan tea, was served twice a day in place of chocolate.",
@@ -1255,6 +1329,7 @@
    "recalled_part": "Mate leaf was gathered by Guaraní workers in Paraguay (see the paraguay dossier)."
   },
   {
+   "id": "daily_life_compared/life/026",
    "aspect": "housing",
    "period": "1740s",
    "text": "Houses were built to bend in earthquakes: a timber frame faced with cane, plastered with clay, whitewashed, and painted in front to look like stone.",
@@ -1267,6 +1342,7 @@
    "evidence": "that they may the better support themselves under the «shocks of earíhquakes, of which this - city has had so many dreadful instances, the principal parts are of wood, mortised into the rafters of the roof, and those which serve for walls are lined both within and without with wild canes, and chaglias or osiers ; .so that the timber- work is totally inclosed.. These osiers YOL. Il. D p are $e A VOYAGE TO Boox VII” are plaistered over with clay, and whitewashed, but. the fronts painted in imitation of free-stone."
   },
   {
+   "id": "daily_life_compared/life/027",
    "aspect": "towns",
    "period": "1639",
    "text": "The Street of the Merchants was lined end to end with rich shops. In summer it was hung with awnings and caught the south wind.",
@@ -1279,6 +1355,7 @@
    "evidence": "es la que llamamos de los Mercaderes, porque toda ella está ocupada de tiendas ricas de mercaderes caudalosos; es muy hermosa y fresca, porque la baña á lo largo el viento sur, y entol- dada de verano"
   },
   {
+   "id": "daily_life_compared/life/028",
    "aspect": "work",
    "period": "1752",
    "text": "A farmer of modest comfort kept several horses to work the land and haul wood. Each son old enough to marry had one of his own.",
@@ -1291,6 +1368,7 @@
    "evidence": "Pour le peu qu’un habitant soit à son aise il en nourrit un nombre pour la culture des terres et le transport des bois ; d’ailleurs chacun des garçons en âge d’être marié a le sien"
   },
   {
+   "id": "daily_life_compared/life/029",
    "aspect": "food",
    "period": "1749",
    "text": "People rose very early and ate three meals a day, with breakfast between seven and eight. Some men had bread dipped in brandy. Kalm saw this in Quebec town.",
@@ -1303,6 +1381,7 @@
    "evidence": "They eat three meal§ a day, viz. breakfaft, dinner, and (upper. They breakfaft commonly be- tween feven and eight. For the French liere rife very early ... Some of the men dip a piece of bread in brandy, and eat it"
   },
   {
+   "id": "daily_life_compared/life/030",
    "aspect": "food",
    "period": "1806-1808",
    "text": "Farm families ate pea soup with a little pork for breakfast, dinner and supper, day after day.",
@@ -1316,6 +1395,7 @@
    "period_note": "Two generations after the French period, in a book by a British visitor."
   },
   {
+   "id": "daily_life_compared/life/031",
    "aspect": "housing",
    "period": "1749",
    "text": "Farmhouses near Montreal were mostly stone, some timber, with three or four rooms. Windows were usually paper, not glass. One room had an iron stove.",
@@ -1328,6 +1408,7 @@
    "evidence": "THE farm-houfes are generally buik of ftone, but fometimes of timber, and have three or four rooms. The windows are feldom 80 Augiift 1749. feldom of glafs, but moft frequently of pa** per. They' have iron ftoves in one of the rooms, and chimnies in the reft. The roofs are covered with boards."
   },
   {
+   "id": "daily_life_compared/life/032",
    "aspect": "family",
    "period": "1806-1808",
    "text": "On winter nights men lay down by the hearth or stove in a buffalo robe. They got up in the middle of the night to stir the fire, smoke a pipe and lie down again.",
@@ -1340,6 +1421,7 @@
    "evidence": "In winter, the men frequently lay them- selves along the hearth, or by ^the stove, wr;i}>ped up in a buifalo robe. In the middle ofihe oi^;ht, they will get up, stir the lire, smoke their pipe^ nnd lie down again till morning."
   },
   {
+   "id": "daily_life_compared/life/033",
    "aspect": "work",
    "period": "about 1700",
    "text": "Paulistas marched from sunrise only to noon, at most one or two o'clock. The afternoon went on making camp, resting, and looking for game, fish and honey.",
@@ -1353,6 +1435,7 @@
    "period_note": "This is the road to the Minas gold fields, not a slave raid."
   },
   {
+   "id": "daily_life_compared/life/034",
    "aspect": "work",
    "period": "17th century",
    "text": "Native men, most of them held in bondage, did the work that kept an expedition alive. They were its guides, porters, cooks and fighters.",
@@ -1366,6 +1449,7 @@
    "recalled_part": "The men are listed among the property in settlers' wills, which is why 'held in bondage' is said here."
   },
   {
+   "id": "daily_life_compared/life/035",
    "aspect": "food",
    "period": "17th century",
    "text": "On long journeys Native people were sometimes sent ahead to plant crops. The harvest fed the main party, and the captives on the way back.",
@@ -1378,6 +1462,7 @@
    "evidence": "Às vezes, alguns índios eram despacha¬ dos com antecedência para plantar os alimentos que serviriam para sustentar o corpo principal da expedição e os cativos na viagem de regresso."
   },
   {
+   "id": "daily_life_compared/life/036",
    "aspect": "food",
    "period": "1629",
    "text": "Marched toward São Paulo, Guaraní captives reached camp worn out, then searched the forest for pine nuts, palm hearts, fruit and herbs. They fed the two Jesuits who walked with them.",
@@ -1390,6 +1475,7 @@
    "evidence": "Chegavam exhaustos ao pouso e ainda iam pela matta procurar pinhões, palmi- tos, íructas e hervas com que se sustentavam e aos seus missionários."
   },
   {
+   "id": "daily_life_compared/life/037",
    "aspect": "housing",
    "period": "1628-1629",
    "text": "The Paulistas stayed four months in one camp, seizing Native people of the region who had not joined a mission.",
@@ -1402,6 +1488,7 @@
    "evidence": "Durante quatro mezes estiveram' os paulistas acam- pados no mesmo local, tratando de prender os indios bravos da região."
   },
   {
+   "id": "daily_life_compared/life/038",
    "aspect": "health",
    "period": "1628-1629",
    "text": "Smallpox killed great numbers of the Native people in the camp. Jesuits went in to baptise the sick.",
@@ -1414,6 +1501,7 @@
    "evidence": "Chegaram mesmo os mis- sionários a acudir-lhes ao acampamento para baptizar variolosos, pois entre os indios causavam as bexigas enorme mortalidade."
   },
   {
+   "id": "daily_life_compared/life/039",
    "aspect": "work",
    "period": "1783",
    "text": "An enslaved labourer sent out to find work by the day in Charleston had to hand the owner at least a shilling sterling every day, and still feed and clothe himself.",
@@ -1426,6 +1514,7 @@
    "evidence": "The meanest negro, if he has no regular trade and can carry on no fixed occupation, must earn his keep in some heavy work or as day laborer, and must give in to his owner a certain part of his wages. He may have earned little or much, but he turns in at the least a shilling sterling a day, and besides he must feed and clothe himself."
   },
   {
+   "id": "daily_life_compared/life/040",
    "aspect": "law",
    "period": "city rules printed 1818",
    "text": "A porter's day ran from sunrise to twilight, with an hour each for breakfast and dinner, two for dinner in summer. The city fixed the pay at 81 1/4 cents.",
@@ -1439,6 +1528,7 @@
    "period_note": "Probably from the city's 1806 ordinance on Black residents. Later than the colonial period."
   },
   {
+   "id": "daily_life_compared/life/041",
    "aspect": "food",
    "period": "1783",
    "text": "In the Carolina low country rice was 'almost the only food' of the enslaved people who grew it.",
@@ -1452,6 +1542,7 @@
    "text_note": "Countryside, not the docks. No source read here lists what porters ate."
   },
   {
+   "id": "daily_life_compared/life/042",
    "aspect": "housing",
    "period": "1740",
    "text": "The law barred enslaved people from renting a house, room or store for themselves.",
@@ -1465,6 +1556,7 @@
    "recalled_part": "In practice many in Charleston did live out, which is why the ban was repeated."
   },
   {
+   "id": "daily_life_compared/life/043",
    "aspect": "towns",
    "period": "1773",
    "text": "On Sundays some enslaved people hired themselves out for all kinds of work and kept the pay. Others played pitch-penny by the church doors.",
@@ -1479,6 +1571,7 @@
  ],
  "relations": [
   {
+   "id": "daily_life_compared/rel/001",
    "parties": [
     "Andean mitayos",
     "Potosí mine owners"
@@ -1496,6 +1589,7 @@
    "place": "charcas"
   },
   {
+   "id": "daily_life_compared/rel/002",
    "parties": [
     "Andean communities",
     "Spanish Crown"
@@ -1513,6 +1607,7 @@
    "place": "charcas"
   },
   {
+   "id": "daily_life_compared/rel/003",
    "parties": [
     "Tataúrana and his kin",
     "Simão Álvares of São Paulo",
@@ -1532,6 +1627,7 @@
    "recalled_part": "The raiders then attacked the mission of San Antonio."
   },
   {
+   "id": "daily_life_compared/rel/004",
    "parties": [
     "Guaraní captives",
     "Paulista slave raiders"
@@ -1549,6 +1645,7 @@
    "place": "rio_sao_paulo_south"
   },
   {
+   "id": "daily_life_compared/rel/005",
    "parties": [
     "Enslaved and free Black porters",
     "Charleston city council"
@@ -1567,6 +1664,7 @@
    "date_note": "Printed 1818; probably the ordinance of 28 October 1806."
   },
   {
+   "id": "daily_life_compared/rel/006",
    "parties": [
     "Boston King",
     "his enslaver",
@@ -1586,6 +1684,7 @@
    "recalled_part": "That King's trade was carpentry."
   },
   {
+   "id": "daily_life_compared/rel/007",
    "parties": [
     "Haudenosaunee women",
     "Haudenosaunee chiefs"
@@ -1604,6 +1703,7 @@
    "recalled_part": "Lafitau lived at Kahnawake from 1712 to 1717."
   },
   {
+   "id": "daily_life_compared/rel/008",
    "parties": [
     "Enslaved field workers",
     "Bahia mill owners"
@@ -1625,6 +1725,7 @@
  "flows": [],
  "events": [
   {
+   "id": "daily_life_compared/evt/001",
    "year": 1628,
    "title": "Raposo Tavares's army leaves São Paulo",
    "text": "So many went that only about 25 men able to carry arms were left in the town, apart from the old.",
@@ -1637,6 +1738,7 @@
    "place": "rio_sao_paulo_south"
   },
   {
+   "id": "daily_life_compared/evt/002",
    "year": 1740,
    "title": "South Carolina limits the working day",
    "text": "After the Stono rising the colony capped enslaved labour at fifteen hours in the warm half of the year and fourteen in the cold half. The fine was five to twenty pounds in the colony’s own money.",
@@ -1650,6 +1752,7 @@
    "recalled_part": "The link to the Stono rising of 1739. South Carolina currency was worth about a seventh of sterling, so even twenty pounds came to less than three pounds sterling."
   },
   {
+   "id": "daily_life_compared/evt/003",
    "year": 1782,
    "title": "A Swiss visitor describes a cane field",
    "text": "Newly arrived in Saint-Domingue, Girod-Chantrans set out to describe a gang of enslaved workers just as they looked that day.",
@@ -1662,6 +1765,7 @@
    "place": "saint_domingue"
   },
   {
+   "id": "daily_life_compared/evt/004",
    "year": 1795,
    "title": "'A woman's work is never done'",
    "text": "Martha Ballard picked wool until eleven at night, was called to a sick neighbour near midnight, and sat up until day.",
@@ -1674,6 +1778,7 @@
    "place": "massachusetts"
   },
   {
+   "id": "daily_life_compared/evt/005",
    "year": 1797,
    "title": "Martha Ballard's 700th birth",
    "text": "The baby was a boy of twelve pounds. The next day Ballard walked to another birth and broke a shoe heel on the way.",
@@ -1688,6 +1793,7 @@
  ],
  "primary_quotes": [
   {
+   "id": "daily_life_compared/quo/001",
    "text": "Un morne silence régnoit parmi eux; la douleur étoit peinte sur toutes les physionomies: mais l'heure du repos n'étoit pas venue.",
    "author": "Justin Girod-Chantrans",
    "work": "Voyage d'un Suisse dans différentes colonies d'Amérique",
@@ -1705,6 +1811,7 @@
    "language": "French"
   },
   {
+   "id": "daily_life_compared/quo/002",
    "text": "those poor souls had never more than nine pence per day, and seldom more than six pence, from their masters or owners, though they earned them three or four pisterines",
    "author": "Olaudah Equiano",
    "work": "The Interesting Narrative",
@@ -1719,6 +1826,7 @@
    "place": "leeward_islands"
   },
   {
+   "id": "daily_life_compared/quo/003",
    "text": "No Brazil costumão dizer, que para o escravo são necessários tres P. P. P. a saber, pão, páo, e panno.",
    "author": "André João Antonil",
    "work": "Cultura e opulencia do Brasil",
@@ -1736,6 +1844,7 @@
    "language": "Portuguese"
   },
   {
+   "id": "daily_life_compared/quo/004",
    "text": "allegan los indios sudando y sin aliento, y robada la calor, y el refrigerio que suelen hallar para consuelo de su fatiga es decirle que es un perro",
    "author": "Luis Capoche",
    "work": "Relación general de la villa imperial de Potosí",
@@ -1753,6 +1862,7 @@
    "language": "Spanish"
   },
   {
+   "id": "daily_life_compared/quo/005",
    "text": "A woman's work is never done, as the song says, and happy she whos strength holds out to the end of the rals.",
    "author": "Martha Ballard",
    "work": "Diary, Hallowell, Maine district of Massachusetts",
@@ -1767,6 +1877,7 @@
    "place": "massachusetts"
   },
   {
+   "id": "daily_life_compared/quo/006",
    "text": "I carded two pounds of whole wool and felt Nationly,--Spun harness twine,--Scoured the pewter.",
    "author": "Abigail Foote",
    "work": "Diary, Colchester, Connecticut",
@@ -1782,6 +1893,7 @@
    "recalled_part": "The meaning of 'Nationly' and the boycott."
   },
   {
+   "id": "daily_life_compared/quo/007",
    "text": "we planted, tended and harvested our corn, and generally had all our children with us; but had no master to oversee or drive us, so that we could work as leisurely as we pleased.",
    "author": "Mary Jemison (Dehgewanus), as written down by James Seaver",
    "work": "A Narrative of the Life of Mrs. Mary Jemison",
@@ -1797,6 +1909,7 @@
    "recalled_part": "Her Seneca name and life story."
   },
   {
+   "id": "daily_life_compared/quo/008",
    "text": "C'est en elles que réside toute l'autorité réelle: le païs, les champs et toute leur récolte leur appartiennent: elles sont l'ame des conseils, les arbitres de la paix et de la guerre",
    "author": "Joseph-François Lafitau",
    "work": "Moeurs des sauvages ameriquains",
@@ -1814,6 +1927,7 @@
    "language": "French"
   },
   {
+   "id": "daily_life_compared/quo/009",
    "text": "A la india, que por traher el hijo á cuestas no pueden con la carga que le reparten, se le quitan, y matan.",
    "author": "A Spanish royal council's charge against the Paulistas",
    "work": "Opinion of the Junta, quoted by Taunay",
@@ -1831,6 +1945,7 @@
    "language": "Spanish"
   },
   {
+   "id": "daily_life_compared/quo/010",
    "text": "he worked in the field till about three in the afternoon, and then went into the woods and read till sun-set",
    "author": "Boston King",
    "work": "Memoirs of the Life of Boston King",
@@ -1845,6 +1960,7 @@
    "place": "south_carolina"
   },
   {
+   "id": "daily_life_compared/quo/011",
    "text": "For this offence I was beat and tortured most cruelly, and was laid up three weeks before I was able to do any work.",
    "author": "Boston King",
    "work": "Memoirs of the Life of Boston King",

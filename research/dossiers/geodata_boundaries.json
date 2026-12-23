@@ -1,10 +1,21 @@
 {
  "id": "geodata_boundaries",
+ "id_counter": {
+  "obs": 20,
+  "eco": 0,
+  "life": 0,
+  "rel": 7,
+  "moc": 2,
+  "flw": 0,
+  "evt": 11,
+  "quo": 4
+ },
  "name": "Boundary and place data for the atlas",
  "kind": "theme",
  "summary": "No single map file covers the colonial Americas. The best one, HGIS de las Indias, gives dated borders and some 13,000 places for Spanish America, but only from 1701 to 1808. Newberry's county atlas is dated to the day from 1629, but only inside today's United States. DECM reaches back to 1577 for New Spain. No open borders were found for Brazil, New France or the Caribbean. Natural Earth supplies a free modern base of coast and rivers. The deeper problem is not missing files. Paullin's 1932 atlas refused to map colonial claims, because before 1763 governments kept them vague on purpose. Treaties divided land that neither side held. Native nations, who controlled most of it, appear in these sets as a blank, a single date or an undated outline. Files with the clearest edges can therefore mislead most. Several licences conflict, and no dataset could be opened here, so each needs checking before release.",
  "observations": [
   {
+   "id": "geodata_boundaries/obs/001",
    "metric": "dataset_years_covered",
    "group": "n/a",
    "year": 1701,
@@ -20,6 +31,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/002",
    "metric": "share_of_1500_1800_covered",
    "group": "n/a",
    "year": 1701,
@@ -35,6 +47,7 @@
    "formula": "(1800-1700)/300 = 0.33"
   },
   {
+   "id": "geodata_boundaries/obs/003",
    "metric": "territorial_levels",
    "group": "n/a",
    "year": 1701,
@@ -49,6 +62,7 @@
    "high": 12
   },
   {
+   "id": "geodata_boundaries/obs/004",
    "metric": "records",
    "group": "n/a",
    "year": 1701,
@@ -64,6 +78,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/005",
    "metric": "records",
    "group": "n/a",
    "year": 1701,
@@ -79,6 +94,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/006",
    "metric": "dataset_years_covered",
    "group": "n/a",
    "year": 1629,
@@ -93,6 +109,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/007",
    "metric": "records",
    "group": "n/a",
    "year": 1629,
@@ -106,6 +123,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/008",
    "metric": "dataset_years_covered",
    "group": "n/a",
    "year": 1783,
@@ -120,6 +138,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/009",
    "metric": "dataset_years_covered",
    "group": "n/a",
    "year": 1577,
@@ -134,6 +153,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/010",
    "metric": "dataset_years_covered",
    "group": "n/a",
    "year": 1500,
@@ -148,6 +168,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/011",
    "metric": "records",
    "group": "n/a",
    "year": 1797,
@@ -161,6 +182,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/012",
    "metric": "minimum_size_for_inclusion",
    "group": "n/a",
    "year": 2025,
@@ -174,6 +196,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/013",
    "metric": "records",
    "group": "n/a",
    "year": 1784,
@@ -187,6 +210,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/014",
    "metric": "precision_classes",
    "group": "n/a",
    "year": 2026,
@@ -200,6 +224,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/015",
    "metric": "map_scales",
    "group": "n/a",
    "year": 2026,
@@ -213,6 +238,7 @@
    "verification": "search_snippet"
   },
   {
+   "id": "geodata_boundaries/obs/016",
    "metric": "land_grants_mapped",
    "group": "n/a",
    "year": 1603,
@@ -229,6 +255,7 @@
    "formula": "'twenty-seven' in words"
   },
   {
+   "id": "geodata_boundaries/obs/017",
    "metric": "land_cessions_mapped",
    "group": "n/a",
    "year": 1750,
@@ -245,6 +272,7 @@
    "formula": "'about twenty' in words"
   },
   {
+   "id": "geodata_boundaries/obs/018",
    "metric": "battles_mapped",
    "group": "n/a",
    "year": 1521,
@@ -265,6 +293,7 @@
    ]
   },
   {
+   "id": "geodata_boundaries/obs/019",
    "metric": "line_longitude",
    "group": "n/a",
    "year": 1494,
@@ -279,6 +308,7 @@
    "evidence": "A meridian 370 leagues west of San Antonio, the most westerly of the Cape Verde Islands, is in about 46° W. longitude"
   },
   {
+   "id": "geodata_boundaries/obs/020",
    "metric": "line_surveyed",
    "group": "n/a",
    "year": 1767,
@@ -297,6 +327,7 @@
  "life": [],
  "relations": [
   {
+   "id": "geodata_boundaries/rel/001",
    "parties": [
     "england",
     "france",
@@ -314,6 +345,7 @@
    "evidence": "Previous to 1763 there were no settled limits between the American possessions of Euro¬ pean states nor between the territorial claims of those states. Govern¬ ments were not disposed to set specific limits to their claims when leaving the limits indefinite better served their purpose."
   },
   {
+   "id": "geodata_boundaries/rel/002",
    "parties": [
     "england",
     "british_north_america"
@@ -329,6 +361,7 @@
    "evidence": "Many of the early colonial grants ignored the Indians and by implication denied that they possessed any rights of ownership or occupancy."
   },
   {
+   "id": "geodata_boundaries/rel/003",
    "parties": [
     "england",
     "haudenosaunee",
@@ -347,6 +380,7 @@
    "evidence": "pass Patents for any Lands beyond the Heads or Sources of any of the Rivera which fall into the Atlantic Ocean from the West and North West, or upon any Lands what- ever, which, not having been ceded to or purchased by Us as aforesaid, are reserved to the said Indians, or any of them. And We do further declare it to be Our Royal Will and Pleasure, for the present as aforesaid, to reserve under our Sovereignty, Protection, and Dominion, for the use of the said Indians, all the Lands and Territories not included within the Limits of Our said Three new Governments"
   },
   {
+   "id": "geodata_boundaries/rel/004",
    "parties": [
     "england",
     "british_north_america"
@@ -362,6 +396,7 @@
    "evidence": "The colonies that were affected never accepted this limita¬ tion of their territorial rights."
   },
   {
+   "id": "geodata_boundaries/rel/005",
    "parties": [
     "pennsylvania",
     "maryland",
@@ -379,6 +414,7 @@
    "recalled_part": "The source says only 'Indians'. The survey had a Haudenosaunee escort, which would not go past a war path in the west."
   },
   {
+   "id": "geodata_boundaries/rel/006",
    "parties": [
     "spain",
     "portugal",
@@ -397,6 +433,7 @@
    "evidence": "both powers agreed that within ten months they would despatch caravels with pilots and astrologers to determine the location of the line. In the fol- 2 Introduction lowing year further provisions were made for determining the demarcation (Doc. 10), but these, like the earlier arrangements, failed to be executed."
   },
   {
+   "id": "geodata_boundaries/rel/007",
    "parties": [
     "spain",
     "england"
@@ -414,6 +451,7 @@
  ],
  "mother_country": [
   {
+   "id": "geodata_boundaries/moc/001",
    "from": 1764,
    "to": 1764,
    "text": "The King in Council, not either colony, fixed the line between New York and New Hampshire. Maps drawn in one colony before that date may show the other as its own land.",
@@ -425,6 +463,7 @@
    "recalled_part": "The second sentence is general knowledge of the New Hampshire Grants dispute."
   },
   {
+   "id": "geodata_boundaries/moc/002",
    "from": 1701,
    "to": 1808,
    "text": "Spanish officials did not share one clear scheme of territory. Different branches of government drew overlapping units, and words such as province, partido and reino had no fixed meaning.",
@@ -437,6 +476,7 @@
  "flows": [],
  "events": [
   {
+   "id": "geodata_boundaries/evt/001",
    "year": 1494,
    "title": "Treaty of Tordesillas",
    "text": "Spain and Portugal split the ocean by a line 370 leagues west of the Cape Verde Islands. Show it as a claim, dashed, never as a border.",
@@ -447,6 +487,7 @@
    "evidence": "all lands lying east of a meridian located 370 leagues west of the Cape Verde Islands, and discovered by Portugal, were to pertain to that country and all lands west of the line, discovered by Spain, were to pertain to Spain"
   },
   {
+   "id": "geodata_boundaries/evt/002",
    "year": 1670,
    "title": "Treaty of Madrid with England",
    "text": "Spain accepted English rule over whatever England then held in America. No line was drawn and no colony was named in this article.",
@@ -457,6 +498,7 @@
    "evidence": "all the lands, regions, islands, colonies, and dominions, situated in the West Indies or in any part of America, that the said King of Great Britain and his subjects at present hold and possess"
   },
   {
+   "id": "geodata_boundaries/evt/003",
    "year": 1697,
    "title": "Peace of Ryswick",
    "text": "France and England left their rival claims in Hudson Bay to commissioners.",
@@ -467,6 +509,7 @@
    "evidence": "On est convenu qu'il sera nomme de part et d'autre des commissaires pour l'examen et jugement des droits et pretentions reciproques que chacun desdits seigneurs roys peut avoir, sur les places et lieux de la Baye d'Hudson"
   },
   {
+   "id": "geodata_boundaries/evt/004",
    "year": 1713,
    "title": "Treaty of Utrecht",
    "text": "France agreed to 'restore' Hudson Bay to Britain, with all lands and rivers on it.",
@@ -478,6 +521,7 @@
    "recalled_part": "The treaty left the inland limit to be settled by commissioners, and they never agreed."
   },
   {
+   "id": "geodata_boundaries/evt/005",
    "year": 1750,
    "title": "Treaty of Madrid with Portugal",
    "text": "Spain and Portugal cancelled the Tordesillas line and agreed a new frontier for all of America. The treaty was itself repealed by another, signed at the Pardo on 12 February 1761. Its line should not be drawn as a settled border.",
@@ -495,6 +539,7 @@
    "recalled_part": "Guaraní towns that the treaty handed to Portugal fought removal in the 1750s."
   },
   {
+   "id": "geodata_boundaries/evt/006",
    "year": 1763,
    "title": "Treaty of Paris",
    "text": "The Mississippi became the line between British and French claims, from its source down to the Iberville River. From there the line turned east through the lakes to the sea, so New Orleans stayed outside British territory. The clause names no Native nation.",
@@ -512,6 +557,7 @@
    ]
   },
   {
+   "id": "geodata_boundaries/evt/007",
    "year": 1763,
    "title": "Royal Proclamation",
    "text": "The Crown reserved the lands beyond the Atlantic rivers' headwaters for Native nations and barred land patents there.",
@@ -522,6 +568,7 @@
    "evidence": "pass Patents for any Lands beyond the Heads or Sources of any of the Rivera which fall into the Atlantic Ocean from the West and North West, or upon any Lands what- ever, which, not having been ceded to or purchased by Us as aforesaid, are reserved to the said Indians"
   },
   {
+   "id": "geodata_boundaries/evt/008",
    "year": 1774,
    "title": "Quebec Act",
    "text": "Quebec was enlarged to the Ohio and the Mississippi, taking in what later became the Old Northwest.",
@@ -533,6 +580,7 @@
    "recalled_part": "Much of this was land the Proclamation had reserved for Native nations."
   },
   {
+   "id": "geodata_boundaries/evt/009",
    "year": 1777,
    "title": "Hispaniola divided by treaty",
    "text": "France and Spain settled the line across the island on 3 June.",
@@ -543,6 +591,7 @@
    "evidence": "The limits of the two colonies were at laft fettled by the definitive treaty of the third of June, 1777"
   },
   {
+   "id": "geodata_boundaries/evt/010",
    "year": 1777,
    "title": "First Treaty of San Ildefonso",
    "text": "Spain and Portugal signed a new preliminary treaty of limits on 1 October. Portugal also gave up any claim to the Philippines based on Tordesillas.",
@@ -559,6 +608,7 @@
    ]
   },
   {
+   "id": "geodata_boundaries/evt/011",
    "year": 1783,
    "title": "Peace between Britain and the United States",
    "text": "The new border ran along the middle of the upper St Lawrence and through the Great Lakes.",
@@ -572,6 +622,7 @@
  ],
  "primary_quotes": [
   {
+   "id": "geodata_boundaries/quo/001",
    "text": "a boundary or straight line be determined and drawn north and south, from pole to pole, on the said ocean sea, from the Arctic to the Antarctic pole.",
    "author": "Envoys of Castile and Portugal",
    "work": "Treaty of Tordesillas, 7 June 1494, trans. Frances G. Davenport (1917)",
@@ -584,6 +635,7 @@
    "evidence": "a bound- ary or straight line be determined and drawn north and south, froril pole to pole, on the said ocean sea, from the Arctic to the Antarctic pole."
   },
   {
+   "id": "geodata_boundaries/quo/002",
    "text": "The Great King might send you over to conquer the Indians, but it looks to us that God did not approve of it; if he had, he would not have placed the Sea where it is, as the Limits between us and you.",
    "author": "Gachradodow, speaker for the Six Nations",
    "work": "Treaty at Lancaster, 30 June 1744, interpreted by Conrad Weiser, printed in Colden's History (1747)",
@@ -596,6 +648,7 @@
    "evidence": "The Great King might fend you over to conquer the Indians, but it looks to us that God did not approve of it , if he had, he would not have placed the Sea where it is, as the Limits between us and you."
   },
   {
+   "id": "geodata_boundaries/quo/003",
    "text": "O prezente tratado sera o unico fundamento e regra que aodiante se devera seguir para a divizao e limites dos dous dominios em toda a America",
    "translation": "The present treaty shall be the only basis and rule to be followed from now on for the division and limits of the two dominions in all America",
    "author": "Crowns of Portugal and Spain",
@@ -609,6 +662,7 @@
    "evidence": "O prezente tratado sera o unico fundamento e regra que aodiante se devera seguir para a divizao e limites dos dous dominios em toda a America"
   },
   {
+   "id": "geodata_boundaries/quo/004",
    "text": "should not be molested or disturbed in the Possession of such Parts of our Dominions and Territories as, not having been ceded to or purchased by Us, are reserved to them, or any of them, as their Hunting Grounds.",
    "author": "George III",
    "work": "Royal Proclamation, 7 October 1763",
