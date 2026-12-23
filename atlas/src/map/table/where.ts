@@ -16,7 +16,7 @@ export const SHORT: Record<string, string> = {
  * what it costs a block, in the view of all the islands, to stand above the point: north of Saint-Domingue it would be read as one of the Bahamas.
  */
 export const SHORES: Record<string, [lon: number, lat: number, way: number, above?: number][]> = {
-  saint_domingue: [[-74.3, 18.32, 180, 900], [-72.72, 19.05, 270, 900], [-73.2, 19.93, 0, 900]],
+  saint_domingue: [[-74.3, 18.32, 180, 1800], [-72.72, 19.05, 270, 1800], [-73.2, 19.93, 0, 1800]],
   jamaica: [[-77.4, 17.74, 190], [-78.3, 18.2, 250], [-77.0, 18.42, 0]],
   cuba: [[-79.6, 21.62, 195], [-82.0, 22.45, 180], [-76.9, 19.88, 190], [-77.2, 21.65, 20], [-75.0, 20.7, 20]],
   santo_domingo: [[-70.55, 18.2, 180], [-69.9, 18.42, 180], [-68.6, 18.2, 160], [-70.0, 19.7, 0], [-71.4, 17.65, 200]],
@@ -31,6 +31,8 @@ export const SHORES: Record<string, [lon: number, lat: number, way: number, abov
 };
 /** The way a name likes to stand from its block or its mark, where that is not the way its block stands. */
 export const SIDE: Record<string, number> = { cuba: 270, jamaica: 180, saint_domingue: 90, santo_domingo: 180, kalinago: 75, garifuna: 90, bahoruco: 225, accompong: 280, trelawny_town: 0, charles_town_maroons: 0, moore_town: 90, barbuda: 90, antigua: 60, tortola: 20 };
+/** Two lands on one island. */
+export const BESIDE: Record<string, string> = { saint_domingue: 'santo_domingo', santo_domingo: 'saint_domingue' };
 /** Names that are never left out for want of room: they are tied to their mark and stand on clear water. */
 export const MUST = new Set(['kalinago', 'garifuna', 'antigua']);
 

@@ -1,4 +1,4 @@
-import type { Kind } from '../../model/types.ts';
+import type { Look } from '../../model/rules.ts';
 import type { PeopleMark, PeoplePart } from '../marks.ts';
 import { el, svg } from './dom.ts';
 
@@ -14,9 +14,9 @@ const TIER: Record<Part, number> = { enslaved: 0, undivided: 1, freeOfColour: 2,
 const GROUP: Record<string, Part> = { african_enslaved: 'enslaved', african_free: 'freeOfColour', european: 'white', indigenous: 'native' };
 export const partOf = (group: string): Part => GROUP[group] ?? 'undivided';
 /** `away`: from another year than the map's, so drawn fainter. */
-export interface Piece { part: Part; low: number; high: number; kind: Kind; year: number; away?: boolean }
+export interface Piece { part: Part; low: number; high: number; kind: Look; year: number; away?: boolean }
 
-const piece = ({ group, low, high, kind, year, when }: PeoplePart): Piece => ({ part: partOf(group), low, high, kind, year, away: when === 'near' });
+const piece = ({ group, low, high, kind, unread, year, when }: PeoplePart): Piece => ({ part: partOf(group), low, high, kind: unread ? 'unread' : kind, year, away: when === 'near' });
 
 /** What stands on the map for a place. Its groups where the record gives them, else its total, never both: a total is not another group.
  *  Households, fighting men and people counted for a tax are not people counted one by one, so they give no squares: `asides` tells them. */
@@ -46,14 +46,16 @@ export const yearOf = (list: Piece[]): number | undefined => list.length ? list.
 const n = (v: number) => String(Math.round(v * 100) / 100);
 /** A square cut in two, for a modelled number: the block reads as dashes. */
 const halves = (x: number, y: number) => `M${n(x + 0.1)} ${n(y + 0.1)}h.28v.8h-.28zM${n(x + 0.62)} ${n(y + 0.1)}h.28v.8h-.28z`;
+/** Only the rim of a square, for a number that we have not read in its source, whoever the people are. */
+const rim = (x: number, y: number) => `M${n(x + 0.1)} ${n(y + 0.1)}h.8v.8h-.8zM${n(x + 0.24)} ${n(y + 0.24)}v.52h.52v-.52z`;
 /** One square: solid when counted, a slanted stroke when estimated, so that a block of them reads as hatching. */
-const full = (x: number, y: number, kind: Kind) => kind === 'modelled' ? halves(x, y) : kind === 'counted' ? `M${n(x + 0.1)} ${n(y + 0.1)}h.8v.8h-.8z` : `M${x} ${n(y + 1)}v-.42l.58-.58h.42v.42l-.58.58z`;
+const full = (x: number, y: number, kind: Look) => kind === 'unread' ? rim(x, y) : kind === 'modelled' ? halves(x, y) : kind === 'counted' ? `M${n(x + 0.1)} ${n(y + 0.1)}h.8v.8h-.8z` : `M${x} ${n(y + 1)}v-.42l.58-.58h.42v.42l-.58.58z`;
 /** Not divided in the record: the outline of a square, or of a slanted stroke. */
-const outline = (x: number, y: number, kind: Kind) => kind === 'modelled' ? halves(x, y) : kind === 'counted' ? `M${n(x + 0.1)} ${n(y + 0.1)}h.8v.8h-.8zM${n(x + 0.32)} ${n(y + 0.32)}v.36h.36v-.36z` : `M${x} ${n(y + 1)}v-.42l.58-.58h.42v.42l-.58.58zM${n(x + 0.24)} ${n(y + 0.76)}h.08l.44-.44v-.08h-.08l-.44.44z`;
+const outline = (x: number, y: number, kind: Look) => kind === 'unread' ? rim(x, y) : kind === 'modelled' ? halves(x, y) : kind === 'counted' ? `M${n(x + 0.1)} ${n(y + 0.1)}h.8v.8h-.8zM${n(x + 0.32)} ${n(y + 0.32)}v.36h.36v-.36z` : `M${x} ${n(y + 1)}v-.42l.58-.58h.42v.42l-.58.58zM${n(x + 0.24)} ${n(y + 0.76)}h.08l.44-.44v-.08h-.08l-.44.44z`;
 /** Native people: a square on its corner. */
-const corner = (x: number, y: number, kind: Kind) => kind === 'modelled' ? `M${n(x + 0.42)} ${n(y + 0.08)}v.84l-.42-.42zM${n(x + 0.58)} ${n(y + 0.08)}l.42.42l-.42.42z` : kind === 'counted' ? `M${n(x + 0.5)} ${n(y)}l.5.5l-.5.5l-.5-.5z` : `M${n(x + 0.5)} ${n(y)}l.5.5l-.18.18l-.5-.5zM${n(x + 0.18)} ${n(y + 0.32)}l.5.5l-.18.18l-.5-.5z`;
+const corner = (x: number, y: number, kind: Look) => kind === 'unread' ? `M${n(x + 0.5)} ${n(y)}l.5.5l-.5.5l-.5-.5zM${n(x + 0.5)} ${n(y + 0.2)}l-.3.3l.3.3l.3-.3z` : kind === 'modelled' ? `M${n(x + 0.42)} ${n(y + 0.08)}v.84l-.42-.42zM${n(x + 0.58)} ${n(y + 0.08)}l.42.42l-.42.42z` : kind === 'counted' ? `M${n(x + 0.5)} ${n(y)}l.5.5l-.5.5l-.5-.5z` : `M${n(x + 0.5)} ${n(y)}l.5.5l-.18.18l-.5-.5zM${n(x + 0.18)} ${n(y + 0.32)}l.5.5l-.18.18l-.5-.5z`;
 const speck = (x: number, y: number) => `M${n(x + 0.27)} ${n(y + 0.27)}h.46v.46h-.46z`;
-const SHAPE: Record<Part, (x: number, y: number, kind: Kind) => string> = { enslaved: full, freeOfColour: full, white: full, undivided: outline, native: corner };
+const SHAPE: Record<Part, (x: number, y: number, kind: Look) => string> = { enslaved: full, freeOfColour: full, white: full, undivided: outline, native: corner };
 
 /** A block of squares. Its size on the page is `--tile` for each square. Of a range, the squares above its lower end are only just there. */
 export function block(list: Piece[], columns?: number, gap = 0.7): SVGElement | null {
@@ -80,8 +82,9 @@ export function block(list: Piece[], columns?: number, gap = 0.7): SVGElement | 
 
 /** The block of a place, on its tray. */
 export function plateOf(mark: PeopleMark | undefined): HTMLElement | undefined {
-  const drawn = block(pieces(mark));
-  return drawn ? el('div', { class: 'tbl-plate' }, drawn) : undefined;
+  const list = pieces(mark), drawn = block(list);
+  // On the map the squares are too small to be seen as open, so a question mark stands on the corner. The label says it in words.
+  return drawn ? el('div', { class: `tbl-plate${list.some(({ kind }) => kind === 'unread') ? ' tbl-unread' : ''}` }, drawn) : undefined;
 }
 
 /** Cuts in the table, one for each hundred people landed in an average year, in tens. The same marks as on the map. */

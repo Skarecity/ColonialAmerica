@@ -14,10 +14,10 @@ interface Locator {
 interface Page {
   goto(url: string): Promise<unknown>; locator(css: string, how?: { hasText?: string | RegExp }): Locator; url(): string; setViewportSize(size: { width: number; height: number }): Promise<void>;
   on(event: 'pageerror', listen: (error: Error) => void): void; on(event: 'console', listen: (message: { type(): string; text(): string; location(): { url: string } }) => void): void; on(event: 'request', listen: (request: { url(): string }) => void): void;
-  evaluate<T>(run: () => T): Promise<T>; addInitScript(run: () => void): Promise<void>; waitForTimeout(ms: number): Promise<void>;
-  keyboard: { press(key: string): Promise<void> }; mouse: { move(x: number, y: number, how?: { steps: number }): Promise<void>; down(): Promise<void>; up(): Promise<void>; click(x: number, y: number): Promise<void> };
+  evaluate<T>(run: () => T): Promise<T>; addInitScript(run: () => void): Promise<void>; waitForTimeout(ms: number): Promise<void>; emulateMedia(media: { reducedMotion: 'no-preference' }): Promise<void>;
+  keyboard: { press(key: string): Promise<void>; type(text: string): Promise<void> }; mouse: { move(x: number, y: number, how?: { steps: number }): Promise<void>; down(): Promise<void>; up(): Promise<void>; click(x: number, y: number): Promise<void> };
 }
-interface Expect { toBe(value: unknown): Promise<void>; toEqual(value: unknown): Promise<void>; toContain(value: unknown): Promise<void>; toHaveText(value: string | RegExp): Promise<void>; toHaveCount(n: number): Promise<void>; toHaveURL(value: RegExp): Promise<void>; toBeVisible(how?: { timeout: number }): Promise<void>; toBeFocused(): Promise<void>; toBeGreaterThan(n: number): Promise<void> }
+interface Expect { toBe(value: unknown): Promise<void>; toEqual(value: unknown): Promise<void>; toContain(value: unknown): Promise<void>; toHaveText(value: string | RegExp): Promise<void>; toHaveCount(n: number): Promise<void>; toHaveURL(value: RegExp): Promise<void>; toBeVisible(how?: { timeout: number }): Promise<void>; toBeFocused(): Promise<void>; toBeGreaterThan(n: number): Promise<void>; toBeLessThan(n: number): Promise<void> }
 interface Test {
   (name: string, run: (given: { page: Page }) => Promise<void>): void;
   beforeAll(run: () => Promise<void>): void; afterAll(run: () => void): void; beforeEach(run: (given: { page: Page }) => Promise<void>): void; afterEach(run: () => void): void;
@@ -73,6 +73,55 @@ test('the map draws, and a click on Barbados opens it', async ({ page }) => {
   await page.locator('.tbl-close', { hasText: 'Close' }).click();
   await expect(page.locator('.tbl-page')).toHaveCount(0);
   await expect(page).toHaveURL(/#map-1788$/);
+});
+
+for (const [name, width, height] of [['desk', 1440, 900], ['phone', 390, 844]] as const) test(`at 1788, on a ${name}, Saint-Domingue has its block and its name, west of the block of Santo Domingo`, async ({ page }) => {
+  await page.setViewportSize({ width, height });
+  await page.goto(home);
+  await ready(page);
+  const middle = async (css: string, hasText?: string) => { const { x, width } = (await page.locator(css, { hasText }).boundingBox())!; return x + width / 2; };
+  await expect(page.locator('.tbl-plate[data-id="saint_domingue"]:not([data-off])')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('.tbl-name[data-id="saint_domingue"]:not([data-off])')).toHaveText(/^Saint-Domingue/);
+  await page.waitForTimeout(500);
+  const own = await middle('.tbl-plate[data-id="saint_domingue"]'), next = await middle('.tbl-plate[data-id="santo_domingo"]');
+  if (own < 0 || own > width) throw new Error(`the block stands outside the screen, at ${own}`);
+  await expect(own).toBeLessThan(next);
+});
+
+test('with motion allowed, blocks and names come in within a second of the map', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => {
+    let since = 0;
+    const seen = (part: string) => { const element = document.querySelector(`.tbl-${part}[data-id="jamaica"]:not([data-off])`); return !!element && Number(getComputedStyle(element).opacity) > 0.9; };
+    const look = () => {
+      if (!since && document.querySelector('.map-kit[data-state="ready"]')) since = performance.now();
+      if (since && seen('plate') && seen('name')) document.documentElement.dataset.waited = String(performance.now() - since); else requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  });
+  await page.goto(home);
+  await ready(page);
+  await expect(page.locator('html[data-waited]')).toHaveCount(1);
+  await expect(Number(await page.locator('html').getAttribute('data-waited'))).toBeLessThan(1000);
+});
+
+test('a page opened from the search closes with Escape, and a wide page leaves the years within reach', async ({ page }) => {
+  await page.goto(home);
+  await ready(page);
+  await page.keyboard.press('/');
+  await page.keyboard.type('jamaica');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.tbl-page h2').first()).toHaveText('Jamaica');
+  await page.locator('.tbl-close', { hasText: 'Wider' }).click();
+  const { x, y, width, height } = (await page.locator('.tbl-years').boundingBox())!;
+  await page.mouse.click(x + 12, y + height / 2);
+  await expect(page.locator('h1')).toHaveText('The Caribbean, 1492');
+  await page.mouse.click(x + width - 12, y + height / 2);
+  await expect(page.locator('h1')).toHaveText('The Caribbean, 1804');
+  await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.tbl-page')).toHaveCount(0);
 });
 
 test('Barbados opens from the keyboard, and Escape goes back to where the reader was', async ({ page }) => {

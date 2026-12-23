@@ -38,6 +38,8 @@ export interface Item {
   ground?: string;
   /** An island, and the place it is counted with: a block beside an island that has none of its own would be read as that island's. */
   island?: boolean; partner?: string;
+  /** The other land on the same island: their blocks never change sides. */
+  beside?: string;
   /** Keep off the land as well as can be. */
   wary?: boolean;
   /** A sign or a sea's name: nothing to choose. */
@@ -267,14 +269,15 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
 
     /** The greatest places, and where every place with a block truly lies. */
     const greatest = (pin: Pin) => pin.rank < 12.5 && !pin.mute && !!pin.plate;
-    const homes = new Map(order.filter(({ plate }) => plate).map((pin) => [pin.id, { x: seen(pin.true)[0], great: greatest(pin) }]));
-    /** Two neighbours whose blocks have changed sides, west for east, would each be read as the other. */
+    const homes = new Map(order.filter(({ plate }) => plate).map((pin) => [pin.id, { x: seen(pin.true)[0], great: greatest(pin), beside: pin.beside }]));
+    /** Two neighbours whose blocks have changed sides, west for east, would each be read as the other, and worst of all where they share one island. */
     const swapped = (rect: Rect, id: string) => {
       const home = homes.get(id)!, middle = (r: Rect) => (r[0] + r[2]) / 2;
       let cost = 0;
       for (const t of taken) {
         const other = t.as === 'block' && t.id !== id ? homes.get(t.id) : undefined;
-        if (other && (home.great || other.great) && apart(rect, t.rect) < 140 && Math.abs(home.x - other.x) > 12 && (home.x - other.x) * (middle(rect) - middle(t.rect)) < 0) cost += 700;
+        if (!other || Math.abs(home.x - other.x) < 12 || (home.x - other.x) * (middle(rect) - middle(t.rect)) > 0) continue;
+        if (home.beside === t.id) cost += 3000; else if ((home.great || other.great) && apart(rect, t.rect) < 140) cost += 700;
       }
       return cost;
     };
@@ -464,8 +467,8 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
       cancelAnimationFrame(gliding);
       glide();
     };
-    /** How many blocks and names that ought to be there are not. */
-    const missing = () => kept.reduce((sum, { seat, spot }, i) => sum + (vital(order[i]!) ? Number(!!order[i]!.plate && !seat) + Number(!!order[i]!.name && !spot) : 0), 0);
+    /** How many blocks and names that ought to be there are not, or stand where one of the greatest places would be misread. */
+    const missing = () => kept.reduce((sum, { seat, spot }, i) => sum + (vital(order[i]!) ? Number(!!order[i]!.plate && !seat) + Number(!!order[i]!.name && !spot) + Number(!!seat && seat.cost > 900 && greatest(order[i]!)) : 0), 0);
     settled = { ...eye.view };
     stale = false;
     const again = JSON.stringify([eye.view, eye.frame, open, blocked, chosen, drawn, order.map(({ id, size }) => [id, size])], (_, v: unknown) => typeof v === 'number' ? Math.round(v * 1e3) / 1e3 : v);

@@ -51,7 +51,7 @@ function contents({ subject, scene, data, openPlace, about }: Omit<Props, 'close
     if (!subject.mark) return { name: 'Taken from Africa', body: <>{withoutLine(scene, data) && <p>{withoutLine(scene, data)}</p>}<CrossingsPanel data={data} year={year} destination={null} openSource={openSource} /></> };
     const { leg, from, to, places, who } = subject.mark as CrossingMark & Partial<Crossing>;
     const name = who === 'native_captives' ? 'Native people taken captive' : leg === 'ocean' ? 'People taken from Africa' : 'People sold on';
-    return { name, body: <><CrossingsPanel data={data} year={year} destination={leg === 'ocean' ? to : from} openSource={openSource} /><p className="tbl-links">{(leg === 'ocean' ? places : [from, to]).map(link)}<button type="button" className="tbl-link" onClick={() => about({ type: 'people', mark: null })}>Everyone brought from Africa</button></p></> };
+    return { name, body: <><CrossingsPanel data={data} year={year} destination={leg === 'ocean' ? to : from} native={who === 'native_captives'} openSource={openSource} /><p className="tbl-links">{(leg === 'ocean' ? places : [from, to]).map(link)}<button type="button" className="tbl-link" onClick={() => about({ type: 'people', mark: null })}>Everyone brought from Africa</button></p></> };
   }
   if (subject.type === 'goods') {
     const now = scene.routes.find(({ id }) => id === subject.mark.id), mark = now ?? subject.mark;

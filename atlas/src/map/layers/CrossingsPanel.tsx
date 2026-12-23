@@ -10,11 +10,14 @@ export interface CrossingsPanelProps {
   year: number;
   /** A destination of the table (`CrossingMark.to`), a place, or null for everyone brought from Africa. */
   destination: string | null;
+  /** The reader chose a line of Native people taken captive: nothing here is then about people from Africa. */
+  native?: boolean;
   /** Gets the id of a flow. Its passage is in the file of the place that the flow starts from: `loadPlace(flow.from)`, by flows.json. */
   openSource: OpenSource;
 }
 
-export function CrossingsPanel({ data, year, destination, openSource }: CrossingsPanelProps) {
+export function CrossingsPanel({ data, year, destination, native = false, openSource }: CrossingsPanelProps) {
+  if (native) return <SourceContext value={openSource}><section className="crossings" aria-label="Native people taken captive"><SoldOn data={data} year={year} destination={destination} only="native" /></section></SourceContext>;
   const { crossings } = data.flows;
   const landings = landingsAt(data, year, destination);
   const within = destination === null ? [] : inside(data, year, destination);
@@ -154,7 +157,7 @@ function Destinations({ data, year }: { data: AtlasData; year: number }) {
 const AGAIN = 'These people were sold again after they were landed, and taken to another colony. Never add them to the numbers of people landed, which may already hold them.';
 
 /** Records of people sold on, and of Native people taken captive: all of the year's, or those of the chosen place, sold from it and brought to it. */
-function SoldOn({ data, year, destination }: { data: AtlasData; year: number; destination: string | null }) {
+function SoldOn({ data, year, destination, only }: { data: AtlasData; year: number; destination: string | null; only?: 'native' }) {
   const all = onward(data, year);
   const captives = all.filter((record) => record.who === 'captives');
   const native = all.filter((record) => record.who === 'native_captives');
@@ -172,6 +175,7 @@ function SoldOn({ data, year, destination }: { data: AtlasData; year: number; de
   const note = (record: Onward) => ofTheGroup(data, year, record, chosen, nameOf(data, year, destination));
   const [from, to] = [at(captives, 'from'), at(captives, 'to')];
   const nativeHere = native.filter((record) => at([record], 'from').length + at([record], 'to').length > 0);
+  if (only) return <Records title="From where, to where" lead={nativeLead} records={nativeHere} note={note} />;
   return (
     <>
       {from.length + to.length === 0 ? <Records title="Sold on from here, or brought from another colony" lead="" records={[]} /> : (

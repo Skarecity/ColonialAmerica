@@ -48,6 +48,10 @@
 /* A block of people lies in a tray sunk into the table: its wall towards the lamp is dark, the far one is lit. */
 .tbl-plate { padding: 3px; background: var(--cut); border: 1px solid; border-color: #0f080c #80626e #80626e #0f080c; }
 .tbl-pins :is(.tbl-sign, .tbl-lineyear) { transition: opacity .8s; }
+:where(.tbl-unread) { position: relative; }
+.tbl-unread::after { content: '?'; position: absolute; top: -8px; right: -6px; padding: 0 3px; border-radius: 7px; background: var(--ink); color: var(--cut); font: 700 11px/13px var(--face); }
+.tbl-sample .tbl-unread { display: inline-block; margin-right: 12px; }
+.tbl-sample .tbl-unread::after { top: -3px; right: -15px; }
 .tbl-block { display: block; width: calc(var(--across) * var(--tile)); height: calc(var(--rows) * var(--tile)); shape-rendering: geometricPrecision; }
 .tbl-away, .tbl-faint .tbl-block { fill-opacity: .62; }
 /* Of a range, the squares above its lower end are only just there. */

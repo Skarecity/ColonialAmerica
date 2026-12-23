@@ -15,7 +15,7 @@ import { type Line, linesOf, ribbonGlsl, tonnesOf } from './table/lines.ts';
 import { WHOLE } from './table/ways.ts';
 import { asides, pieces, plateOf, yearOf } from './table/marks.ts';
 import { type Item, pinsOver } from './table/pins.ts';
-import { MUST, ORDER, SHORES, SHORT, SIDE, endsOf } from './table/where.ts';
+import { BESIDE, MUST, ORDER, SHORES, SHORT, SIDE, endsOf } from './table/where.ts';
 import { groupOf, livedOf, upper } from './table/words.ts';
 
 /** What the reader can ask about that is not a place. */
@@ -243,7 +243,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     return {
       id, at: spot, shores: shoresOf(id), dot, spare: !nation && !!plate, plate, name: nation && !plate && !wanted && told.has(id) ? undefined : name,
       rank: 10 + (great ? rank < 0 ? 2 : rank / 20 : rank < 0 ? town ? 75 : 60 : native && !plate ? Math.min(rank, 9) : rank), side: SIDE[id], ground: GROUND[id],
-      island: outlines.has(id) && !nation && spot[1] > 9, partner, must: MUST.has(id) || (!plate && ((rank >= 0 && rank < 8) || native)), town, within: town ? TOWNS : small && !(plate && !narrow()) ? 14.5 : undefined,
+      island: outlines.has(id) && !nation && spot[1] > 9, partner, beside: BESIDE[id], must: MUST.has(id) || (!plate && ((rank >= 0 && rank < 8) || native)), town, within: town ? TOWNS : small && !(plate && !narrow()) ? 14.5 : undefined,
     };
   }
 

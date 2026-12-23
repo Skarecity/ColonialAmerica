@@ -50,8 +50,8 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
       list(row(one('enslaved'), 'Enslaved people'), row(one('freeOfColour'), 'Free people of colour'), row(one('white'), 'White people'), row(one('native'), 'Native people'), row(one('undivided'), 'Not divided, or mixed descent'), row(el('span', { class: 'tbl-ring' }), 'Native nation or Maroons')),
     ] },
     { layer: 'people', about: 'Key to People: how they are drawn', marks: [
-      list(pair([one('enslaved'), '1,000 people'], [one('enslaved', 400), 'under 500']), pair([one('enslaved', 3000), 'counted'], [one('enslaved', 3000, 'estimated'), 'estimated'], [one('enslaved', 3000, 'modelled'), 'worked out']),
-        pair([el('span', { class: 'tbl-faint' }, one('enslaved', 3000)), 'from another year'], [span(), 'a range']), row(el('span', { class: 'tbl-none' }), 'No record found'), row(el('span', { class: 'tbl-peg' }), 'Counted with a neighbour'), row(el('span', { class: 'tbl-cross' }), 'Come closer for its count')),
+      list(pair([one('enslaved'), '1,000 people'], [one('enslaved', 400), 'under 500'], [span(), 'a range']), pair([one('enslaved', 3000), 'counted'], [one('enslaved', 3000, 'estimated'), 'estimated'], [one('enslaved', 3000, 'modelled'), 'worked out']),
+        pair([el('span', { class: 'tbl-faint' }, one('enslaved', 3000)), 'from another year'], [el('span', { class: 'tbl-unread' }, one('enslaved', 3000, 'unread')), 'seen only in a search result']), row(el('span', { class: 'tbl-none' }), 'No record found'), row(el('span', { class: 'tbl-peg' }), 'Counted with a neighbour'), row(el('span', { class: 'tbl-cross' }), 'Come closer for its count')),
     ] },
     { layer: 'trade', about: 'Key to Trade', marks: [
       line(people(), 'People brought from Africa.', ...either('A stroke is 100 landed in an average year, by SlaveVoyages’ model.', 'Wider: more landed in an average year, by SlaveVoyages’ model.'), el('span', { class: 'tbl-native-taken' }, native(), ' Native people taken captive')),

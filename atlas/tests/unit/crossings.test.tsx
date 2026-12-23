@@ -45,6 +45,13 @@ describe('peoplePerStroke', () => {
 });
 
 describe('CrossingsPanel', () => {
+  it('says nothing of people from Africa where the reader chose a line of Native people taken captive', () => {
+    const native = renderToStaticMarkup(<CrossingsPanel data={data} year={1511} destination="bahamas" native openSource={() => {}} />);
+    expect(native).toContain('taken captive in the Americas');
+    expect(native).toMatch(/Bahamas to Santo Domingo/);
+    expect(native).not.toMatch(/brought from Africa|SlaveVoyages|Sold on/);
+  });
+
   it('tells of one destination in words before any bar', () => {
     const period = periods.find((p) => p.years[0] === 1701)!;
     const barbados = period.destinations.find((d) => d.id === 'barbados')!;
