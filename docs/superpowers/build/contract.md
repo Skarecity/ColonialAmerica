@@ -105,3 +105,18 @@ The same answer holds for two more files: `layers-people.test.ts` line 189 (Berb
 
 ### For the map's mender, 16:58
 - The lines of all the British and all the French islands carry their islands' name in the line itself (`tbl-lineyear`, `over` in `pins.ts`), at every size. Whatever you change in `pins.ts` or `TableMap.ts`: look at 1730 and 1770 at both sizes, and 'British West Indies' must stand on the broad line, with 'French Caribbean 1740' beside it in 1730 and never alone.
+
+### For the map's mender: what is done since 63af73a, and rulings (17:02). This goes before the reviewer's list.
+Done and committed; do not mend a second time, only keep:
+- Source buttons (points 9 and 10): `fileOf()` in AboutPage.tsx, with `tests/unit/about-page.test.ts` over every line and event.
+- Heading of a goods line in AboutPage.tsx (point 14) uses `titleOf(mark)`. Still yours: the name in `lines.ts`, and point 11 (Native captives).
+- The British sugar line, its sign, and the islands' names written on such lines.
+- The 404s for stories: PlacePage asks only for the three that are written.
+- Point 15, the first half: the shore rule of a21cae5 is back in `pins.ts`, and Saint-Domingue has its block and name in every year on a desk screen, raised and flat.
+Rulings:
+- Point 15, the second half, is FIRST for you: at 1788 on a desk screen the block of Saint-Domingue now stands off the coast of Santo Domingo, east of it, and the name of Santo Domingo stands to the west. The two colonies read as if they had changed places. Saint-Domingue's block belongs beside or under its own part of the island (as at 1754, 1760 and 1770), never east of Santo Domingo's block. The free sea south of it is taken by the sign 'People brought from Africa': move the sign, not the block. Look at 1754, 1760, 1770, 1788 and 1800 at both sizes.
+- Point 1: names and blocks come in with the map, within about one second, and at once with reduced motion. The camera and the lines may keep their staged opening; the person likes it.
+- Point 7: where a total for the whole place stands for the SAME year as the parts drawn and is larger than their sum, the rest is drawn as 'Not divided', with the total's own range and kind (counted, estimated, worked out). Never fill up from the total of another year. The card and the words read aloud say the same.
+- Crossings with no island (1650: 52,804 people landed on the Spanish mainland) get one true sentence in the panel 'People brought from Africa', with the number and the years. People must not vanish without a word.
+- The goods menu that offers goods without a line waits until after release 1, unless it takes a few lines of code.
+- Sign at 1788 'Sugar to England' while Land says Britain: use the name in the data's own row; change nothing if that is England (the customs of England counted England alone until 1754).
