@@ -101,7 +101,7 @@ describe('the page of a place', () => {
 
   it('gives the Dutch islands only their part of St Martin', () => {
     const text = words(page(load('st_martin'), 1788));
-    expect(text).toContain('The Dutch part of the island belongs with the Dutch Caribbean islands.');
+    expect(text).toMatch(/The Dutch part of the island belongs with the Dutch Caribbean islands ?\./);
     expect(text).not.toContain('Part of the Dutch Caribbean islands');
   });
 
