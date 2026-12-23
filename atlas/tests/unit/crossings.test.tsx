@@ -196,6 +196,15 @@ describe('CrossingsPanel', () => {
     for (const id of ['bermuda', 'st_george_bermuda']) expect(words(html(1511, id))).not.toContain('Native people');
   });
 
+  it('lays a record of St Kitts alone on St Kitts alone', () => {
+    const text = words(html(1722, 'st_kitts'));
+    expect(text).toContain('St Eustatius to St Kitts: about 1,000 captive people sold on');
+    expect(text).not.toContain('for all of the Leeward Islands');
+    expect(words(html(1722, 'antigua'))).not.toContain('1,000 captive people');
+    expect(words(html(1722, 'leeward_islands'))).toContain('St Eustatius to St Kitts');
+    expect(words(html(1722, 'curacao'))).not.toContain('1,000 captive people');
+  });
+
   it('never speaks of people as goods, in any record of people sold on', () => {
     const seen = new Set<string>();
     for (const year of data.flows.flows.filter((flow) => /captives/.test(flow.good)).flatMap((flow) => flow.drawn.map(([first]) => first))) {

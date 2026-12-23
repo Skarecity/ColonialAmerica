@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadAtlas } from '../../src/data/load.ts';
 import { landingsAt, moved, routesTo, view } from '../../src/map/layers/crossings.ts';
+import type { PlaceFile } from '../../src/model/data.ts';
+import { itemsOf } from '../../src/pages/SourceDrawer.tsx';
 
 const folder = join(import.meta.dirname, '../../public/data');
 const data = await loadAtlas(async (address) => new Response(readFileSync(join(folder, address.replace('./data/', '')))));
@@ -14,7 +16,20 @@ const ocean = (year: number) => view(data, year).filter((mark) => mark.leg === '
 const onward = (year: number) => view(data, year).filter((mark) => mark.leg === 'onward');
 const nameOf = (id: string) => data.places.find((place) => place.id === id)!.name;
 
+const partsOfAfrica = (period: (typeof periods)[number], id: string) => period.routes.filter((route) => route.to === id).length;
+
 describe('people taken across the ocean', () => {
+  it('gives no number of dead that rests on one part of Africa alone', () => {
+    const single = periods.flatMap((period) => period.destinations.filter((d) => d.landed > 0 && partsOfAfrica(period, d.id) === 1).map((d) => ({ year: period.years[0], id: d.id })));
+    expect(single.length).toBeGreaterThan(40);
+    for (const { year, id } of single) {
+      const mark = ocean(year).find((m) => m.to === id)!;
+      expect('died' in mark).toBe(false);
+      expect(mark.label).toContain('too unsure here to say how many died');
+      expect(landingsAt(data, year, id)[0]!.died).toBeUndefined();
+    }
+  });
+
   it('lands 457,612 people in Barbados from 1626 to 1775', () => {
     const marks = [1626, 1675, 1690, 1725, 1740, 1775].flatMap((year) => ocean(year).filter((mark) => mark.places.includes('barbados')));
     expect(marks).toHaveLength(6);
@@ -26,7 +41,7 @@ describe('people taken across the ocean', () => {
       for (const year of period.years) {
         const marks = ocean(year);
         expect(sum(marks.map((mark) => mark.landed))).toBe(period.landed);
-        expect(marks.map((mark) => mark.died)).toEqual(period.destinations.filter((d) => d.landed > 0).map((d) => d.died));
+        expect(marks.map((mark) => mark.died)).toEqual(period.destinations.filter((d) => d.landed > 0).map((d) => (partsOfAfrica(period, d.id) > 1 ? d.died : undefined)));
         for (const mark of marks) {
           expect(mark.years).toEqual(period.years);
           expect(mark.perYear! * (period.years[1] - period.years[0] + 1)).toBeCloseTo(mark.landed!, 6);
@@ -115,9 +130,17 @@ describe('people sold on', () => {
     expect(YEARS.flatMap(ocean).filter((mark) => items.has(mark.item))).toEqual([]);
   });
 
+  it('has its passage in the file of the place that the record starts from', () => {
+    for (const flow of flows.filter((f) => f.good === 'captives' || f.good === 'native_captives')) {
+      const file = JSON.parse(readFileSync(join(folder, `place/${flow.from}.json`), 'utf8')) as PlaceFile;
+      expect(itemsOf(file, null).get(flow.id)?.cite.sourceIds.length).toBeGreaterThan(0);
+    }
+  });
+
   it('gives a yearly record no invented total, and a total its average', () => {
     const yearly = onward(1772).find((mark) => mark.item === 'saint_domingue/flw/008')!;
     expect([yearly.landed, yearly.perYear]).toEqual([null, 5000]);
+    expect(yearly.label).toContain('about 5,000 captive people a year sold on');
     const total = onward(1665).find((mark) => mark.item === 'dutch_antilles/flw/007')!;
     expect([total.landed, total.perYear]).toEqual([3600, 720]);
   });
@@ -136,6 +159,14 @@ describe('people who moved, and people sent away', () => {
     expect(others.filter((mark) => captives.has(mark.item))).toEqual([]);
     expect(new Set(others.map((mark) => mark.item))).toEqual(new Set(data.flows.flows.filter((f) => f.good === 'migrants' || f.good === 'deported').map((f) => f.id)));
     expect(new Set(others.map((mark) => mark.who))).toEqual(new Set(['migrants', 'deported']));
+  });
+
+  it('says who escaped, who was moved by force, and who moved', () => {
+    const labels = new Map(YEARS.flatMap((year) => moved(data, year)).map((mark) => [mark.item, mark.label]));
+    for (const item of ['danish_west_indies/flw/007', 'maroons/flw/002']) expect(labels.get(item)).toContain(' people who escaped from slavery, ');
+    expect(labels.get('maroons/flw/001')).toContain('about 300 people a year who escaped from slavery');
+    expect(labels.get('guianas/flw/012')).toContain('about 50 people moved by force');
+    expect(labels.get('bermuda_bahamas/flw/011')).toContain('1,458 people who moved');
   });
 
   it('writes no id, empty number or missing word in any label', () => {

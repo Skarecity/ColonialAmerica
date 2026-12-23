@@ -61,7 +61,7 @@ function Narrower({ name, years, within, partly, alone }: { name: string; years:
     <p>
       {alone && `The SlaveVoyages table gives no one number for ${inSentence(name)}. `}
       {within.length > 0 && (alone ? `It lists the people landed ${yearsInWords(years)} by place: ${list(within)}. ` : `Others were landed at places that the table lists apart: ${list(within)}. `)}
-      {partly.length > 0 && `The table also has one number for ${list(partly)}, and does not say how many of those people were landed here.`}
+      {partly.length > 0 && `The table ${alone && within.length === 0 ? '' : 'also '}has one number for ${list(partly)}, and does not say how many of those people were landed here.`}
     </p>
   );
 }
