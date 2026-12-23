@@ -56,8 +56,8 @@ export function placeCounts({ places, facts }: Pick<AtlasData, 'places' | 'facts
  * The sentence for a year. The short one, for a narrow screen, must be true by itself, so it still says that the record is of people:
  * the same year may have records of other things. It never begins with "people", because it stands after the year.
  */
-export function sentence({ counted, outOf }: PlaceCount, short = false): string {
-  if (counted === 0) return short ? 'no record of how many lived' : `no record found of how many people lived in any of ${outOf} places`;
+export function sentence({ counted, together, outOf }: PlaceCount, short = false): string {
+  if (counted === 0) return short ? (together > 0 ? 'only groups record people' : 'no record of how many lived') : `no record found of how many people lived in any of ${outOf} places`;
   const places = `${counted} of ${outOf} places`;
   if (short) return `${places} ${counted === 1 ? 'records' : 'record'} people`;
   return `${places} ${counted === 1 ? 'has' : 'have'} a record of how many people lived there`;
@@ -88,7 +88,7 @@ export function tally(records: Records, short = false): string {
   const { facts, flows, events, people, goods } = records;
   const some = (n: number, one: string, many: string) => (n > 0 ? [`${n} ${n === 1 ? one : many}`] : []);
   const parts = [...some(facts, 'figure', 'figures'), ...some(events, 'event', 'events')];
-  if (flows > 0 && short) parts.push('movements');
+  if (flows > 0 && short) parts.push(parts.length > 0 ? 'movements' : 'movements of people or of goods');
   else if (people !== undefined && goods !== undefined) parts.push(...some(people, 'record of people carried or moved', 'records of people carried or moved'), ...some(goods, 'record of goods moved', 'records of goods moved'));
   else if (flows > 0) parts.push('movements of people or of goods');
   return parts.join(', ') || 'no record of any kind found';
@@ -261,7 +261,7 @@ function WhatCounts({ year, count, records }: { year: number; count: PlaceCount;
     <div>
       <p><strong>{year}: {tally(records)}.</strong> The bar over a year stands for all of these together. A year without a bar has no record.</p>
       <p>A figure is any number in the atlas for that year: people, crops, prices. A record of people or of goods being moved counts in every year that its source covers.{records.flows > 0 && records.people === undefined && ' Their number is left out, because the records of people, many of them captives, are not yet counted apart from the records of goods.'}</p>
-      <p>A place has a record of its people if someone counted or estimated them that year: all of them, one group, or one part, such as a town.{count.together > 0 && ` In ${year}, ${count.together} more ${count.together === 1 ? 'place was' : 'places were'} counted only together with other islands, and ${count.together === 1 ? 'is' : 'are'} not included.`}</p>
+      <p>A place has a record of its people if someone counted or estimated them that year: all of them, one group, or one part, such as a town.{count.together > 0 && ` In ${year}, some places were counted only together with their neighbours, and are not included.`}</p>
       <p>The {count.outOf} places are those on the map in {year} that this atlas has researched so far. A town is part of its colony. A few figures are only on the page of a place, not on the map, and those places are not included.</p>
     </div>
   );

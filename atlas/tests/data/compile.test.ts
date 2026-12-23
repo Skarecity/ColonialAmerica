@@ -125,10 +125,12 @@ describe('what may be shown', () => {
     const slips = [...files].filter(([path]) => path.endsWith('.json')).flatMap(([path, text]) => words(JSON.parse(text)).filter((w) => /\b(obs|flw|evt|rel|eco|life|quo|moc)\/\d|\b[a-z]+_[a-z]+\b/.test(w)).map((w) => `${path}: ${w}`));
     expect(slips).toEqual([]);
     // Words about how the atlas was made. Mend them in curation, or, in a dossier's text, by a line in REWORDED in pipeline/compile.ts.
-    const WORKING = /\bdossiers?\b|\bchecker\b|\b(search )?snippets?\b|\bitems?\b|\bseries field\b|\bunder series\b|\bflows?\b|(pounds|quintals|totals) already held|\((recalled|see the (flows|observations)|the \w+ dossier)\b|\bobs\b|\.(json|csv|txt|ts)\b|research\/data/i;
+    const WORKING = /\bdossiers?\b|\bchecker\b|\b(search )?snippets?\b|\bitems?\b|\bseries field\b|\bunder series\b|\bflows?\b|(pounds|quintals|totals) already held|\((recalled|see the (flows|observations)|the \w+ dossier)\b|\bobs\b|\.(json|csv|txt|ts)\b|research\/data|\bfor this project\b|\bsearch digests?\b|\bas an observation\b|\bsee (the )?observations\b|\bin observations\b|\bth(e|is) row (is worked|rests|stops)\b/i;
+    // Orders to whoever draws the atlas, which are no use to whoever reads it.
+    const ORDERS = /(^|[.?!:;]['’”"]? )(Show|Draw)\b|\bdo not draw\b|\bchart should\b|\bbe charted\b|\bshould (not )?be (shown|drawn)\b|\bas a claim, dashed\b/;
     const said = [...files].filter(([path]) => path.endsWith('.json')).flatMap(([path, text]) => {
       const sources = path === 'holdings.json' || !text.includes('"sources"') ? [] : (JSON.parse(text) as { sources: { citation: string }[] }).sources.map(({ citation }) => citation.replace(/\(castinstone[^)]*\), item \d+|archive\.org item \d+/, ''));
-      return [...words(JSON.parse(text)), ...sources].filter((w) => WORKING.test(w)).map((w) => `${path}: ${w}`);
+      return [...words(JSON.parse(text)), ...sources].filter((w) => WORKING.test(w) || ORDERS.test(w)).map((w) => `${path}: ${w}`);
     });
     expect([...new Set(said)]).toEqual([]);
     expect([...files].filter(([path, text]) => path.endsWith('.json') && text.includes('coord_note')).map(([path]) => path)).toEqual([]);
@@ -168,13 +170,17 @@ describe('what the map draws', () => {
     expect(clashes).toEqual([]);
   });
 
+  /** Nobody says whether Carriacou, counted in 1750, was also in Grenada's count of 1753, so the two may stand side by side. */
+  const maybeApart = (a: { place: string; year: number }, b: { place: string; year: number }) =>
+    [[a, b], [b, a]].some(([large, small]) => large!.place === 'grenada' && large!.year === 1753 && small!.place === 'carriacou');
+
   it('never shows a region beside one of its islands, or two figures for one group at one place', () => {
     const clashes = new Set<string>();
     for (const year of YEARS) {
       const drawn = out.factsMap.filter((f) => inside(year, f.drawn));
       for (const a of drawn) {
         for (const b of drawn) {
-          if (a.id >= b.id || a.metric !== b.metric || a.group !== b.group) continue;
+          if (a.id >= b.id || a.metric !== b.metric || a.group !== b.group || maybeApart(a, b)) continue;
           if (a.place === b.place || above(a.place).has(b.place) || above(b.place).has(a.place)) clashes.add(`${a.id} and ${b.id}`);
         }
       }
@@ -187,9 +193,9 @@ describe('what the map draws', () => {
     const holdsAll = (all: string, some: string) => all === 'total' || (all === 'african_all' && ['african_enslaved', 'african_free'].includes(some));
     const isTown = (id: string) => inputs.places.find((p) => p.id === id)?.kind === 'town';
     const twice = people.flatMap((region) => people.filter((f) => above(f.place).has(region.place) && f.metric === region.metric && f.basis === region.basis && f.group !== region.group
-      // A town's whole people were not all among the enslaved of the colony. And nobody says whether Carriacou was in Grenada's count of 1753.
+      // A town's whole people were not all among the enslaved of the colony.
       && (holdsAll(region.group, f.group) || (holdsAll(f.group, region.group) && !isTown(f.place)))
-      && !(region.place === 'grenada' && region.year === 1753 && f.place === 'carriacou')
+      && !maybeApart(region, f)
       && YEARS.some((year) => inside(year, region.drawn) && inside(year, f.drawn))).map((f) => `${f.id} within ${region.id}`));
     expect(twice).toEqual([]);
   });
@@ -202,7 +208,10 @@ describe('what the map draws', () => {
 
   it('does not let the few people of a small island push out those of the large one it belongs to', () => {
     const drawn = (place: string, group: string, year: number) => out.factsMap.find((f) => f.place === place && f.group === group && f.metric === 'population' && inside(year, f.drawn))?.value;
-    expect([drawn('grenada', 'european', 1750), drawn('carriacou', 'african_all', 1750)]).toEqual([1263, 107]);
+    // Everyone counted on Carriacou in 1750 is there, white and Black.
+    expect([drawn('grenada', 'european', 1750), drawn('carriacou', 'european', 1750), drawn('carriacou', 'african_all', 1750)]).toEqual([1263, 92, 107]);
+    // The count of 1777 was of Grenada with the Grenadines, so Carriacou has no figure beside it.
+    expect([drawn('grenada', 'european', 1770), drawn('carriacou', 'european', 1770)]).toEqual([1324, undefined]);
   });
 
   it('shows a record in its own years, or as the nearest one within 12 years, and one voyage only in its own', () => {
@@ -355,6 +364,8 @@ describe('places', () => {
     // The source of 1753 does not say whether Carriacou was counted. The census of 1777 took it in.
     expect(years('carriacou', 'population', 'grenada')).not.toContain(1753);
     expect(years('carriacou', 'population', 'grenada')).toContain(1777);
+    // "La Guadeloupe à elle seule": the sugar works of 1715 were Guadeloupe's own.
+    for (const small of ['les_saintes', 'marie_galante']) expect((page(small).countedWith ?? []).map((c) => c.item)).not.toContain('martinique_guadeloupe/obs/051');
     expect(years('demerara', 'captives', 'dutch_guianas')).toEqual([1726, 1751, 1776]);
     // Antigua's own sugar of 1770 is told as a flow.
     expect(page('antigua').flows.some((f) => f.good === 'sugar' && f.yearFrom === 1770)).toBe(true);
@@ -404,6 +415,17 @@ describe('events', () => {
     expect(places('barbados/evt/002')).toEqual(expect.arrayContaining(['barbados', 'st_kitts']));
     expect(places('taino_kalinago/evt/014')).toEqual(expect.arrayContaining(['garifuna', 'st_vincent']));
     expect(places('barbados/evt/008')).toEqual(expect.arrayContaining(['barbados', 'bridgetown']));
+  });
+
+  it('tells the Maroons\' wars on their page, though their point in the open sea carries no pin for them', () => {
+    const theirs = ['saint_domingue/evt/005', 'suriname/evt/008', 'suriname/evt/011', 'suriname/evt/013', 'jamaica/evt/014'];
+    expect(page('maroons').events.map((e) => e.id)).toEqual(expect.arrayContaining(theirs));
+    expect(out.events.filter((e) => e.places.includes('maroons')).map((e) => e.id)).toEqual([]);
+  });
+
+  it('tells Toussaint\'s entry into Santo Domingo once on its page', () => {
+    expect(page('santo_domingo').events.filter((e) => e.year === 1801).map((e) => e.id)).toEqual(['santo_domingo/evt/015']);
+    expect(page('saint_domingue').events.map((e) => e.id)).toContain('saint_domingue/evt/013');
   });
 
   it('does not take a namesake for the place', () => {

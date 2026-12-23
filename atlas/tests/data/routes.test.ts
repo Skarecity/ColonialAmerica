@@ -72,7 +72,7 @@ describe('goods', () => {
     for (const file of readdirSync(join(folder, 'place')).map((name) => `place/${name}`).concat('trade/flow_sugar.json')) {
       for (const { id, cite, warn } of (JSON.parse(read(file)) as PageData).flows) passages.set(id, `${cite.text} ${cite.evidence ?? ''} ${warn ?? ''}`);
     }
-    const said = { 'Puerto Rico alone': /Puerto Rico|San Juan/, 'Bermuda alone': /Bermuda/, Rum: /\brum\b/i, Molasses: /molasses/i, Syrup: /syrup/i };
+    const said = { 'Puerto Rico alone': /Puerto Rico|San Juan|O.Reilly/, 'Bermuda alone': /Bermuda/, Rum: /\brum\b/i, Molasses: /molasses/i, Syrup: /syrup/i };
     let checked = 0;
     const sorted = /-(puerto_rico|bermuda|rum|molasses)$/;
     for (const flow of rows.filter(({ overlap }) => !sorted.test(overlap))) {
@@ -83,7 +83,7 @@ describe('goods', () => {
         checked += 1;
       }
     }
-    expect(checked).toBe(11);
+    expect(checked).toBe(12);
   });
 
   it('no two lines are of one overlap group, and none already holds another', () => {

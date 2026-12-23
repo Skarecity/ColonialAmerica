@@ -25,9 +25,10 @@ const REACH = 12;
 
 /**
  * Where the names in an event's words do not give its places. `drop`: a namesake, a comparison, or someone's later life. `add`: where
- * it happened or whom it touched, though the words name a town, a river or a leader that places.json does not have.
+ * it happened or whom it touched, though the words name a town, a river or a leader that places.json does not have. `page`: a page that
+ * tells it too, though the event is not pinned there: the point of the Maroons as a whole lies in the open sea.
  */
-const EVENT_PLACES: Record<string, { drop?: string[]; add?: string[] }> = {
+const EVENT_PLACES: Record<string, { drop?: string[]; add?: string[]; page?: string }> = {
   'bermuda_bahamas/evt/001': { add: ['bahamas'] },
   'bermuda_bahamas/evt/004': { drop: ['west_indies'], add: ['bermuda'] },
   'bermuda_bahamas/evt/005': { drop: ['grenada', 'st_georges_grenada'], add: ['st_george_bermuda'] },
@@ -55,6 +56,7 @@ const EVENT_PLACES: Record<string, { drop?: string[]; add?: string[] }> = {
   'jamaica/evt/004': { drop: ['cuba'] },
   'jamaica/evt/005': { add: ['panama_cartagena', 'panama_city'] },
   'jamaica/evt/010': { drop: ['british_west_indies'] },
+  'jamaica/evt/014': { page: 'maroons' },
   'leeward_islands/evt/015': { drop: ['guadeloupe'] },
   'maroons/evt/002': { add: ['panama_cartagena', 'panama_maroons'] },
   'maroons/evt/007': { add: ['palmares'] },
@@ -72,12 +74,15 @@ const EVENT_PLACES: Record<string, { drop?: string[]; add?: string[] }> = {
   'puerto_rico_trinidad/evt/005': { add: ['puerto_rico', 'taino'] },
   'puerto_rico_trinidad/evt/013': { drop: ['spanish_america'] },
   'saint_domingue/evt/002': { add: ['guadeloupe', 'martinique'] },
+  'saint_domingue/evt/005': { page: 'maroons' },
+  // Santo Domingo tells of the same days itself, with the end of slavery.
+  'saint_domingue/evt/013': { drop: ['santo_domingo'] },
   'santo_domingo/evt/002': { add: ['taino'] },
   'santo_domingo/evt/003': { add: ['taino'] },
   'santo_domingo/evt/005': { add: ['taino'] },
-  'suriname/evt/008': { drop: ['maroons'] },
-  'suriname/evt/011': { drop: ['maroons'] },
-  'suriname/evt/013': { drop: ['maroons'] },
+  'suriname/evt/008': { drop: ['maroons'], page: 'maroons' },
+  'suriname/evt/011': { drop: ['maroons'], page: 'maroons' },
+  'suriname/evt/013': { drop: ['maroons'], page: 'maroons' },
   'taino_kalinago/evt/001': { add: ['santo_domingo'] },
   'taino_kalinago/evt/002': { add: ['santo_domingo', 'taino'] },
   'taino_kalinago/evt/003': { add: ['santo_domingo'] },
@@ -225,6 +230,12 @@ const HAS_ITEM = new RegExp(String.raw`${ITEM_ID}|\btables\.\w|"tables"`);
 
 /** Some notes speak of how the atlas was made: of its files, its sorting and its checks. Each wording is replaced by one with the same meaning. */
 const REWORDED: [from: string, to: string][] = [
+  ['This is Oldendorp\'s German version, with the long s modernised.', 'This is Oldendorp\'s German version, with its old letter forms modernised.'],
+  ['Long s and scan errors corrected', 'Old letter forms and scanning errors corrected'],
+  ['Long s and scanning errors modernised', 'Old letter forms and scanning errors corrected'],
+  ['long s and scanning errors modernised', 'old letter forms and scanning errors corrected'],
+  ['Long s made modern', 'Old letter forms made modern'],
+  ['Long s modernised', 'Old letter forms modernised'],
   ['The Martinique and Guadeloupe dossier has the treaty', 'The page for Martinique and Guadeloupe has the treaty'],
   ['The Martinique and Guadeloupe dossier has more on Baba', 'The page for Martinique has more on Baba'],
   ['The Santo Domingo dossier tells the story', 'The page for Santo Domingo tells the story'],
@@ -294,6 +305,54 @@ const REWORDED: [from: string, to: string][] = [
   ['The flows here are onward shipments', 'The figures here are onward shipments'],
   ['; archive.org scan ashorthistoryba00frergoog', ''],
   ['Both are marked as recalled.', 'Both come from general knowledge.'],
+  // Orders to those who draw the atlas, turned into what they mean for a reader.
+  [' Show it as a claim, dashed, never as a border.', ' It was a claim on paper, not a border.'],
+  ['so do not draw a rise from it to 1757', 'so it does not show a rise to 1757'],
+  ['Show 7,055 to 12,000 as a range.', 'The true number may lie anywhere from 7,055 to 12,000.'],
+  ['Show a range, not a single number.', 'So only a range can be given, not a single number.'],
+  ['Show a range or none.', 'So only a range can be given, or no number at all.'],
+  ['Show one or the other.', 'Only one of the two can be used at a time.'],
+  ['Draw one figure only.', 'Only one of these figures can be used at a time.'],
+  ['A chart should show census counts and estimates differently.', 'So the census counts and the estimates are two different kinds of number.'],
+  ['Use the Spanish or French text for anything on slavery.', 'For anything on slavery, only the Spanish or French text will do.'],
+  ['Use the customs list for size and the database for direction.', 'The customs list is the better guide to how many people were sold on, and the database to where they were taken.'],
+  ['Do not subtract one from the other to get St Eustatius.', 'So taking one from the other does not give St Eustatius.'],
+  ['Do not use it for 1762.', 'It does not hold for 1762.'],
+  ['Do not use these figures for the time around 1750.', 'So these figures do not hold for the time around 1750.'],
+  ['Do not mix the two series on one line.', 'So the two series cannot be joined.'],
+  ['Do not mix the two series.', 'So the two series cannot be joined.'],
+  ['should not be drawn on one line without a weight', 'cannot be compared without a weight'],
+  ['and the 1,200 should not be charted', 'and the 1,200 cannot be relied on'],
+  ['with a population of a few thousand, and should not be charted', 'with a population of a few thousand, and cannot be relied on'],
+  ['Births and deaths among the enslaved could not be charted.', 'We cannot say how births and deaths among the enslaved changed over the years.'],
+  ['so European totals cannot be charted for 1725-1754', 'so there is no total for Europeans for 1725-1754'],
+  ['The first edition of 1831 should be used before any of his reported speeches is shown as a quotation.', 'So the speeches he reports cannot be quoted word for word without the first edition of 1831.'],
+  ['Neither could be opened here, and any atlas should use them.', 'We could open neither, so what they hold is missing here.'],
+  ['Both facts should be shown together.', 'Both facts belong together.'],
+  ['; check it against the page image before showing it.', '. We could not check it against an image of the page.'],
+  ['Accents still need a check against the page.', 'We have not checked the accents against the printed page.'],
+  ['Those are men on a list and must not be turned into people.', 'Those are men on a list, not a count of the people.'],
+  ['The book itself, Slave Society in the Danish West Indies (1992), should be checked.', 'We have not opened the book itself, Slave Society in the Danish West Indies (1992).'],
+  ['parish returns at Kew (CO 1) should be tried.', 'parish returns at Kew (CO 1) are the places to look.'],
+  ['The SlaveVoyages table saved for this project', 'The SlaveVoyages table we use'],
+  ['The saved SlaveVoyages table', 'The SlaveVoyages table we use'],
+  ['summary prepared for this project', 'summary prepared for this atlas'],
+  [' The map point stands for the Canary Islands.', ''],
+  // What we call our own lists.
+  [' See the entry for 1657.', ''],
+  ['is quoted under the observation for that year', 'is quoted with the figure for that year'],
+  ['the 500 in observations for 1495; count once.', 'the 500 given for 1495, so never add the two.'],
+  ['; see observations.', '; see the figures.'],
+  ['; see the observations.', '; see the figures.'],
+  ['It is not entered as an observation.', 'It is not among our figures.'],
+  ['Seen only in a search digest of the article; the page was not opened.', 'Seen only in a search result for the article; the page was not opened.'],
+  ['from a search digest of the transcription', 'from a search result for the transcription'],
+  ['From a search digest of a blog post', 'From a search result for a blog post'],
+  ["rest on a search digest of Popkin's book", "rest on a search result for Popkin's book"],
+  ['seen only through a search digest', 'seen only in a search result'],
+  ['seen only in a search digest', 'seen only in a search result'],
+  ['seen only in search digests', 'seen only in search results'],
+  ['the search digest did not name', 'the search result did not name'],
   ['(recalled)', '(from general knowledge)'],
   ['(recalled, not checked)', '(from general knowledge, not checked)'],
   ['(recalled; none was opened)', '(from general knowledge; none was opened)'],
@@ -646,7 +705,7 @@ class Compiler {
     if (one && other) {
       if (one.place === other.place && one.group !== other.group) return false;
       if (holds(a, b) || holds(b, a)) return true;
-      if (!this.atlas.meets(one.place, other.place)) return false;
+      if (!this.atlas.meets(one.place, other.place) || this.mayLeaveOut(one, other) || this.mayLeaveOut(other, one)) return false;
       if (one.group !== other.group) return this.sharesPeople(one, other) || this.sharesPeople(other, one);
       return one.metric === other.metric || (a.step === 'first' && b.step === 'first' && a.goods.some((good) => b.goods.includes(good)));
     }
@@ -669,11 +728,15 @@ class Compiler {
     return this.atlas.meets(a, b) || (ONE_COAST.includes(a) && ONE_COAST.includes(b));
   }
 
+  /** True when a main island's record of people does not say that it took in this small island. Whether Carriacou was in Grenada's count of 1753 is not known. */
+  private mayLeaveOut(main: PageFact, small: PageFact): boolean {
+    const takesIn = WITH_ALL.test(main.scope) || (main.scope.startsWith('with ') && this.atlas.named(main.scope).includes(small.place));
+    return MAIN_ISLANDS.has(main.place) && this.atlas.regionsOf(small.place).has(main.place) && main.basis !== 'not_people' && !takesIn;
+  }
+
   /** True when a figure for a region and one for a place in it count some of the same people under two names: everyone, and the enslaved. */
   private sharesPeople(region: PageFact, inside: PageFact): boolean {
     if (region.metric !== inside.metric || region.basis !== inside.basis || !this.atlas.regionsOf(inside.place).has(region.place)) return false;
-    // Whether Carriacou was in Grenada's count of 1753 is not known.
-    if (MAIN_ISLANDS.has(region.place) && !WITH_ALL.test(region.scope)) return false;
     const takesIn = (all: PageFact, some: PageFact): boolean => all.group === 'total' || (all.group === 'african_all' && ['african_enslaved', 'african_free'].includes(some.group));
     // Everyone in a town is more than the colony's count of the enslaved alone can hold.
     return takesIn(region, inside) || (this.atlas.get(inside.place).kind !== 'town' && takesIn(inside, region));
@@ -961,7 +1024,7 @@ class Compiler {
         // From other dossiers come only the relations in which this place's people are a party, not each one that mentions it.
         ties: [...(parts?.ties ?? []), ...(tied ?? []).flatMap((dossier) => this.ties(dossier, ({ parties }) => names(parties.join('. '))))].sort((a, b) => a.yearFrom - b.yearFrom || byId(a, b)),
         life: parts?.life ?? [], economy: parts?.economy ?? [], motherCountry: parts?.motherCountry ?? [],
-        events: events.filter(({ dossier, event }) => event.places.includes(place.id) || (dossier === home && told(event.places))).map(({ event }) => event),
+        events: events.filter(({ dossier, event }) => event.places.includes(place.id) || EVENT_PLACES[event.id]?.page === place.id || (dossier === home && told(event.places))).map(({ event }) => event),
         quotes: parts?.quotes ?? [], disputes: parts?.disputes ?? [], gaps: parts?.gaps ?? [],
       };
       const rows = land.get(place.id);
@@ -995,6 +1058,8 @@ class Compiler {
       const named = members(shown.place, item.scope);
       if (isLeftOut(words)) return false;
       if (named.length > 0) return named.includes(place.id);
+      // The sorter's words on what a main island's record took in go before the dossier's own.
+      if (MAIN_ISLANDS.has(shown.place) && !WITH_ALL.test(shown.scope)) return false;
       // The card of a group stands for all its islands. Of any other place the source must say that it means more than the island itself.
       const isGroup = this.atlas.get(shown.place).page === 'card' && !this.isWide(shown.place);
       return isGroup || WITH_ALL.test(item.scope) || members(shown.place, `${words}. ${item.evidence ?? ''}`).includes(place.id);

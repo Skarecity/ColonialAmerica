@@ -92,6 +92,8 @@ describe('the words', () => {
     expect(tally({ facts: 0, flows: 0, events: 0 }, true)).toBe('no record of any kind found');
   });
   it('never gives people and goods one number: without a number for each it gives none', () => {
+    expect(tally({ facts: 0, flows: 1, events: 0 }, true)).toBe('movements of people or of goods');
+    expect(sentence({ counted: 0, together: 5, outOf: 55 }, true)).toBe('only groups record people');
     expect(tally({ facts: 41, flows: 30, events: 3 })).toBe('41 figures, 3 events, movements of people or of goods');
     expect(recordsOf(small, 1601)).toEqual({ facts: 2, events: 0, flows: 1 });
     expect(recordsOf(apart, 1601)).toEqual({ facts: 2, events: 0, people: 3, goods: 2, flows: 5 });
