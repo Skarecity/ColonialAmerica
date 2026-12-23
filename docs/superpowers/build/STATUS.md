@@ -19,6 +19,7 @@ Release 1 is M1 and M2 with the place pages. It goes out when the map's review h
 ## Open
 - All six browser tests have passed at their limit of 90 seconds, but not in one run: five on a21cae5 with other work on the machine; the sixth, which drags the slider through every year on the flat map with all four layers, ran out of time there and passed alone on 63af73a in 51 seconds (load 3.3 on four cores, no other browser). A run of all six together on the release commit is still owed.
 - Speed of the flat map (no WebGL) with all four layers: a year takes 44 ms (1700 to 1740) or 98 ms (1760 to 1800) in the middle case, but 3 and 6 of 40 steps took from 0.16 to 1.1 seconds. Cause not traced.
+- 63af73a drops the block and name of Saint-Domingue from the opening view of 1788 (a21cae5 had them). First point for the map's mender.
 - On the map: a widened page covers part of the slider; the plain mainland has no line in the key of Land; Dominica has no name in Land at 1700; the phone opens on more than half South America.
 - Three small wordings in the data (`REWORDED` in `atlas/pipeline/compile.ts`), after the sugar job.
 - `curation/facts-unjudged/`: California and New France, sorted but not yet read by a second judge. The other 68 mainland files are not started (`jobs/sort_hemisphere.js`). Not needed for milestones 1 to 6.
