@@ -25,7 +25,7 @@ interface Test {
 const { test, expect } = createRequire(import.meta.url)('playwright/test') as { test: Test; expect: ((value: unknown) => Expect) & { poll(read: () => Promise<unknown>, how?: { timeout: number }): Expect } };
 
 const DIST = join(import.meta.dirname, '../../dist'), FOLDER = '/some/folder/';
-const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
+const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary' };
 let server: Server, home = '';
 test.beforeAll(async () => {
   if (!existsSync(join(DIST, 'index.html'))) throw new Error('Build the atlas first: npm run build');
@@ -195,4 +195,19 @@ test('the raised map takes a new year and a new layer without an error', async (
   await page.locator('.tbl-years').focus();
   for (const key of ['Home', 'PageUp', 'PageUp', 'End', 'PageDown', 'ArrowLeft']) { await page.keyboard.press(key); await page.waitForTimeout(150); }
   await expect(page.locator('h1')).toHaveText('The Caribbean, 1793');
+});
+
+test('the sugar works on the page of Barbados opens, names what is chosen with its sources, and closes again', async ({ page }) => {
+  await page.goto(`${home}#barbados-1680`);
+  await expect(page.locator('.tbl-page h2').first()).toHaveText('Barbados');
+  await page.locator('.scene-open').click();
+  await expect(page.locator('.scene[data-at="open"] .scene-stage canvas')).toBeVisible({ timeout: 60_000 });
+  await page.locator('.scene-steps button[aria-label="Next"]').click();
+  await expect(page.locator('.scene-steps p')).toHaveText(/, 1 of \d+$/);
+  await page.locator('.scene-card button').first().click();
+  await expect(page.locator('dialog[open]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await page.locator('.scene-close').click();
+  await expect(page.locator('.scene-open')).toBeVisible();
 });

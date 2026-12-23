@@ -10,14 +10,15 @@ Every script is in `jobs/`; `@WORK@` in them stands for a working folder outside
 | M2 Slider 1492 to 1804 and the layers | `b_layers.js`, `j_mend.js` | reviewed and mended |
 | M3 Sugar and slave-trade routes over time | `c_trade.js`, `i_sugar.js` | reviewed; yearly British sugar 1699 to 1775 passed its second look |
 | M4 Full pages: Barbados, Saint-Domingue, Kalinago | `d_page.js`, `f_stories.js` | reviewed; wars of 1799 to 1803 added to Saint-Domingue and passed |
-| M5 The Barbados sugar works in 3D | `e_scene.js` | model made; failed its first review (clothes, furnace mouths, a roof, a stair); being mended; not offered in release 1 |
+| M5 The Barbados sugar works in 3D | `e_scene.js` | sheet, viewer and model passed their reviews; on the page of Barbados. The .blend file is not kept here: `blender/scenes/barbados_sugar_works.py` makes it again |
 | Data: second reader, fact check | `g_data.js`, `m_facts.js`, `n_facts_mend.js` | 120 claims drawn by a fixed seed: 89 supported, 25 worded too strongly, 2 not supported, 4 not opened; all 31 mended, second look running |
 | M6 Audit; then the owner decides about the rest of the hemisphere | `h_audit.js` | waits for M1 to M5; checks every sentence of the three pages and every flow |
 
-Release 1 is M1 and M2 with the place pages. It is built from a commit, never from the working folder, after the map's second look and the fact check's second look.
+Release 1 is M1 and M2 with the place pages and the sugar works. It is built from a commit, never from the working folder, after the map's second look and the fact check's second look.
 
 ## Open
-- All six browser tests, and four new ones, in one run on the release commit: owed.
+- All nine browser tests in one run on the release commit: owed.
+- The sugar works: a small open box at the south-east corner of the boiling house wall, a front leg that comes through one skirt, and a blurred side of the ripe cane from near. For the next build of the model.
 - With Land switched on as well, dragging through the years is jerky (300 to 580 ms of script a year in the middle case, 1.1 s at worst; 58 ms with the layers the app opens with). The ground is painted again for every year. First job for the slider after release 1.
 - Beside a widened page the strip of map can show another island than the page's.
 - 82 figures and 3 movements (1 of them on the map) were seen only in a search result. They carry a question mark and say so. Ten library sites would have to be opened to read them (`jobs/p_read_unread.js`).

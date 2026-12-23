@@ -8,6 +8,7 @@ import type { Economy, PageFact, PlaceFile, PlaceRow } from '../model/data.ts';
 import { isUnread, lookOf } from '../model/rules.ts';
 import { atlas } from '../ui/state.ts';
 import { Cited, SourceContext } from './cite.tsx';
+import { SceneView } from './SceneView.tsx';
 import { Day } from './sections/Day.tsx';
 import { Disputes } from './sections/Disputes.tsx';
 import { MotherCountry } from './sections/MotherCountry.tsx';
@@ -156,6 +157,9 @@ const PICTURES: Record<string, string> = {
 };
 const THERE: Record<string, string> = { yes: 'The maker had been there.', no: 'The maker was never there.', unknown: 'We do not know whether the maker was ever there.' };
 
+/** The places with a model that a reader can walk around. */
+const SCENES: Record<string, string> = { barbados: 'barbados_sugar_works' };
+
 function Picture({ id }: { id: string }) {
   const picture = licences.pictures.find((p) => p.id === PICTURES[id]);
   if (!picture?.usable || !picture.file || picture.sensitive) return null;
@@ -219,6 +223,7 @@ export function PlaceView({ file, story, data, year, openPlace, folded = false }
         </nav>}
         <Family {...shared} place={file.place} data={data} />
         {!story && <Card {...shared} file={file} data={data} />}
+        {SCENES[file.place.id] && <SceneView scene={SCENES[file.place.id]!} />}
         <Picture id={file.place.id} />
         {SECTIONS.map(({ id, Part }) => <div key={id} id={`pg-${id}`} className="pg-part" tabIndex={-1}><Part {...props} /></div>)}
       </div>

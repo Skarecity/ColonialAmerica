@@ -2,14 +2,15 @@
 
 Run with a Python that has the bpy module (Blender 5):
     python blender/scenes/barbados_sugar_works.py build     geometry and paint, writes the .blend
-    python blender/scenes/barbados_sugar_works.py bake      works out the light, writes it into the .blend
+    python blender/scenes/barbados_sugar_works.py bake      measures the light in 3 rounds, writes it into the .blend
+    python blender/scenes/barbados_sugar_works.py bake ground 1       or one part and one round at a time: ground, works, paint
     python blender/scenes/barbados_sugar_works.py glb       writes atlas/public/scenes/barbados_sugar_works.glb
     python blender/scenes/barbados_sugar_works.py poster    writes atlas/public/scenes/barbados_sugar_works.webp
     python blender/scenes/barbados_sugar_works.py look DIR  test pictures from several sides, into DIR
 Every step begins from the file the step before it wrote. The same script always makes the same scene.
 
-Units are metres. x runs east, y north, z up; the slab is centred on 0, 0. Every mesh is named after an `object`
-of the sheet; a second thing of the same kind ends in _2, _3 and so on and shares the mesh of the first.
+Units are metres. x runs east, y north, z up; the origin is the middle of the cattle mill's floor. Every mesh is named
+after an `object` of the sheet; a second thing of the same kind ends in _2, _3 and so on and shares the mesh of the first.
 There are two kinds of surface: "painted" (one colour at each corner) and "printed" (a place in a picture).
 """
 import json
@@ -17,11 +18,14 @@ import math
 import struct
 import sys
 import zlib
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 
 import bpy
 import numpy as np
+from mathutils import Matrix, Vector
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,9 +34,8 @@ BLEND = ROOT / "blender/scenes/barbados_sugar_works.blend"
 OUT = ROOT / "atlas/public/scenes"
 THREADS = 3
 
-W, D = 260.0, 200.0          # the slab, east to west and north to south
 FLOOR = -9.0                 # the underside of the slab
-SUN = (-0.80, -0.34, 0.50)   # where the lamp stands: low, to the left, a little towards the viewer
+SUN = (-0.84, -0.20, 0.50)   # where the lamp stands: low, on the left of the first view, which is from the south-west
 
 
 # ---------------------------------------------------------------- small helpers
@@ -73,7 +76,9 @@ def noise(x, y, size, r, octaves=3):
     amp = 1.0
     for _ in range(octaves):
         g = r.uniform(-1, 1, (64, 64))
-        u, v = np.asarray(x) / size + r.uniform(0, 64), np.asarray(y) / size + r.uniform(0, 64)
+        t = r.uniform(0.4, 1.2)                              # turned, so that the lattice does not show
+        u = (np.asarray(x) * math.cos(t) - np.asarray(y) * math.sin(t)) / size + r.uniform(0, 64)
+        v = (np.asarray(x) * math.sin(t) + np.asarray(y) * math.cos(t)) / size + r.uniform(0, 64)
         i, j = np.floor(u).astype(int), np.floor(v).astype(int)
         fu, fv = u - i, v - j
         fu, fv = fu * fu * (3 - 2 * fu), fv * fv * (3 - 2 * fv)
@@ -117,6 +122,7 @@ class Paint:
     def __init__(self, rng=None):
         self.v, self.f, self.c, self.soft, self.leaf = [], [], [], [], []
         self.r = rng
+        self.least = DARK                                    # what it shines with by itself
 
     def tone(self, c, by=0.08):
         """The colour, a little lighter or darker each time, as no two boards are alike."""
@@ -245,12 +251,14 @@ THINGS = []   # (object name, mesh key, shape, matrix)
 
 
 def thing(name, shape, m=None, share=None):
-    """Put a shape in the scene under a name from the sheet. Things with the same `share` use one mesh."""
-    THINGS.append((name, share or f"{name}#{len(THINGS)}", shape, np.eye(4) if m is None else m))
+    """Put a shape, or the parts of one, in the scene under a name from the sheet. Things with the same `share` use one mesh."""
+    for k, part in enumerate(shape if isinstance(shape, tuple) else (shape,)):
+        THINGS.append((name, f"{share}/{k}" if share else f"{name}#{len(THINGS)}", part, np.eye(4) if m is None else m))
 
 
-def wall(P, J, a, b, h, thick, holes, out, inside, gable=0.0, stone="#b9ac95", z=0.0, dense=1.0):
-    """A wall from a to b, seen from outside with a on the left. holes: (left, bottom, right, top)."""
+def wall(P, J, a, b, h, thick, holes, out, inside, gable=0.0, stone="#b9ac95", z=0.0, dense=1.0, ends="cc"):
+    """A wall from a to b, seen from outside with a on the left. holes: (left, bottom, right, top).
+    ends: c where it meets another wall at a corner, j where it runs on in the same line, f where it stops free."""
     a, b = np.array([*a, z], float), np.array([*b, z], float)
     length = np.linalg.norm(b - a)
     u = (b - a) / length
@@ -271,7 +279,8 @@ def wall(P, J, a, b, h, thick, holes, out, inside, gable=0.0, stone="#b9ac95", z
         cells.append(tuple(range(top, top + k)) + (len(pts2) - 1,))
     up = np.array([0, 0, 1.0])
     P.sheet([a + u * x + up * y for x, y in pts2], cells, pts2, out, dense)
-    P.sheet([a - n * thick + u * x + up * y for x, y in pts2], [c[::-1] for c in cells], [(length - x, y) for x, y in pts2], inside, dense * 0.8)
+    lo, hi = (thick if e == "c" else 0 for e in ends)
+    P.sheet([a - n * thick + u * np.clip(x, lo, length - hi) + up * y for x, y in pts2], [c[::-1] for c in cells], [(length - x, y) for x, y in pts2], inside, dense * 0.8)
     for x0, z0, x1, z1 in holes:
         q = [a + u * x + up * y for x, y in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))]
         for i in range(4):
@@ -279,22 +288,27 @@ def wall(P, J, a, b, h, thick, holes, out, inside, gable=0.0, stone="#b9ac95", z
                 continue
             p0, p1 = q[i], q[(i + 1) % 4]
             J.add([p0, p1, p1 - n * thick, p0 - n * thick], [(3, 2, 1, 0)], J.tone(stone, 0.05))
-    if not gable:
+    if not gable and out == "daub":
         J.add([a + up * h, b + up * h, b - n * thick + up * h, a - n * thick + up * h], [(0, 1, 2, 3)], J.tone(stone, 0.05))
+    elif not gable:                                          # the top shows its stones too; a corner belongs to the wall that ends there
+        P.panel(a + up * h, u, -n, [(lo, 0), (length, 0), (length, thick), (lo, thick)], out, dense)
     else:
         t = a + u * length / 2 + up * (h + gable)
         for p, q in ((a + up * h, t), (t, b + up * h)):
             J.add([p, q, q - n * thick, p - n * thick], [(0, 1, 2, 3)], J.tone(stone, 0.05))
-    for e, s in ((a, 1), (b, -1)):
-        J.add([e, e - n * thick, e - n * thick + up * h, e + up * h], [(0, 1, 2, 3)[::s]], J.tone(stone, 0.05))
+    for e, way, kind in ((a, -1, ends[0]), (b, 1, ends[1])):
+        if kind == "f":
+            J.add([e, e - n * thick, e - n * thick + up * h, e + up * h], [(0, 1, 2, 3)[::way]], J.tone(stone, 0.05))
 
 
 def gable_roof(P, J, x0, x1, half, eave, ridge, kind, over=0.5, thick=0.16, bare=(), step=1.2, timber="#6b5442", end_over=0.35, lath=0.42):
     """A roof with its ridge along x. `bare` lists (from, to, side): stretches left open so the rooms show,
-    side being -1 for the south slope, 1 for the north, 0 for both. The rafters run on across them."""
+    side being -1 for the south slope, 1 for the north, 0 for both. The rafters run on across them.
+    `over` is how far the slopes reach past the eave: one length, or one for the south and one for the north."""
     slope = unit([half, eave - ridge])                    # down the slope
     run = math.hypot(half, ridge - eave)
-    for side in (-1, 1):
+    overs = over if isinstance(over, tuple) else (over, over)
+    for side, over in zip((-1, 1), overs):
         d = np.array([0, side * slope[0], slope[1]])
         n = np.array([0, -side * slope[1], slope[0]])
         full = run + over
@@ -351,16 +365,16 @@ def shaggy(J, x0, x1, half, eave, ridge, over=0.5, c="#a98d58", end_over=0.35, n
 EAST, WEST, SOUTH, NORTH = 75.0, -95.0, -75.0, 55.0
 MILL = (30.0, 24.0)                     # the windmill
 POND = (-52.0, -8.0)
-ROAD = [(-95, 20), (-78, 18.5), (-60, 16.5), (-42, 15), (-30, 14.5), (-20, 13.8), (-10, 12.5), (0, 11), (10, 10), (14, 4), (13.5, -4), (11, -12), (10, -22), (14, -31), (18, -42), (18, -56)]
+ROAD = [(-95, 10), (-78, 9.6), (-60, 10.2), (-44, 12.2), (-32, 13.9), (-20, 14), (-9, 13), (0, 12.2), (8, 12), (13, 8.5), (14, 1), (12.6, -7), (11, -14), (10, -22), (13, -31), (17.5, -42), (17, -51)]
 PATHS = [
-    [(-8, 11.8), (-9.8, 7.2)], [(13, -8), (4, -11.2), (-6, -11.3), (-10, -8)], [(-10, -8), (-10.5, -14)],
-    [(-22, 13.5), (-23, 6), (-23.5, -8), (-32, -12), (-41, -10)], [(-41, -10), (-42, 2), (-48, 15)],
-    [(13, 2), (20, 11), (27, 18)], [(13, 0), (19, -3), (22, -5)], [(11, 9.5), (24, 13), (40, 26), (52, 40)],
-    [(10, -22), (18, -19)], [(-23.5, -8), (-32, -22), (-34, -37)], [(-32, -22), (-31, -33), (-18, -38)], [(20, 9), (32, 8), (39, 4)],
-    [(-60, 16.5), (-59, 26), (-62, 38), (-58, 47)], [(-59, 26), (-50, 30), (-47, 42)], [(-62, 32), (-73, 36)],
-    [(-48, 15), (-45, 24), (-38, 36)], [(-72, 18), (-74, 8)],
+    [(-8, 12.4), (-9.8, 7.2)], [(12.6, -8), (4, -11.4), (-5, -11.6), (-9.5, -9.5), (-10, -7.4)],
+    [(-22.5, 13.5), (-23.4, 9), (-20.8, 2), (-21.2, -8), (-32, -10.5), (-41, -9)], [(-41, -9), (-42, 2), (-47, 11)],
+    [(13, 8), (20, 13), (28, 18.5)], [(13.8, -2), (18, -5), (22, -5.5)], [(20, 13), (32, 16), (44, 28), (53, 40.5)],
+    [(10.4, -19), (17.5, -18.5)], [(-21.2, -8), (-32, -20), (-33, -36)], [(20, 13), (30, 7), (39.5, 6)],
+    [(-60, 10.2), (-59, 26), (-62, 38), (-58, 47)], [(-59, 26), (-50, 30), (-45, 42)], [(-62, 32), (-73, 36)],
+    [(-46, 12), (-42, 24), (-31, 38)], [(-72, 10), (-74, 7)], [(-10, -13), (-9.5, -9.5)],
 ]
-GULLY = [(-97, -34), (-84, -42), (-74, -53), (-62, -61), (-50, -69), (-40, -77)]
+GULLY = [(-97, -31), (-89.5, -42), (-83, -53), (-76, -65), (-70, -77)]
 
 
 def far(x, y, line):
@@ -405,7 +419,27 @@ def pond_edge(x, y):
 
 
 def height(x, y):
+    """The height of the ground. A field of ripe cane lies on one even slope, so that its squares meet."""
     x, y = np.asarray(x, float), np.asarray(y, float)
+    h = land(x, y)
+    for name in ("cane_ripe", "cane_ripe_2"):
+        x0, x1, y0, y1 = FIELDS[name]
+        z, gx, gy = even(name)
+        h = pad(h, x, y, x0, x1, y0, y1, z + gx * (x - (x0 + x1) / 2) + gy * (y - (y0 + y1) / 2), 6)
+    return h
+
+
+@lru_cache(None)
+def even(name):
+    """The middle height and the two slopes of a field, taken from the land as it was."""
+    x0, x1, y0, y1 = FIELDS[name]
+    x, y = np.meshgrid(np.linspace(x0, x1, 9), np.linspace(y0, y1, 9))
+    h = land(x, y)
+    dx, dy = x - x.mean(), y - y.mean()
+    return h.mean(), (h * dx).sum() / (dx * dx).sum(), (h * dy).sum() / (dy * dy).sum()
+
+
+def land(x, y):
     r = seed("land")
     near = np.exp(-((y - 1) / 13) ** 2)
     span = 15 * near + 34 * (1 - near)
@@ -415,15 +449,16 @@ def height(x, y):
     h = h + 1.6 * np.exp(-((x - 64) ** 2 + (y - 44) ** 2) / 18 ** 2)
     h = h + 1.5 * np.exp(-(((x + 60) / 26) ** 2 + ((y - 36) / 17) ** 2))
     h = h - 2.4 * np.exp(-(far(x, y, GULLY) / 5.5) ** 2)
-    h = pad(h, x, y, -30.5, 2.5, -28.5, -13.5, -1.5, 9)          # curing house
-    h = pad(h, x, y, -24, -15.0, -9.5, 13, -3.74, 5)             # fire room yard
+    h = pad(h, x, y, -30.5, 2.5, -28.8, -12.6, -2.45, 6)         # curing house
+    h = pad(h, x, y, -28, -15.0, -8.5, 12, -3.74, 5)             # fire room yard
     h = pad(h, x, y, -14.4, -6.6, -11, 11.5, -1.47, 2.5)         # doors of the boiling house
     h = pad(h, x, y, -6.2, 9.5, -11.0, 9.5, -0.02, 3.0)          # mill and cane platform
-    h = np.where((x < -14.8) & (x > -19) & (np.abs(y) < 6.9), np.minimum(h, -3.74), h)
-    h = pad(h, x, y, -21.8, -16.4, 6.2, 10.2, -4.02, 1.6)        # still house
+    h = np.where((x < -14.3) & (x > -19) & (np.abs(y) < 6.9), np.minimum(h, -3.74), h)
+    h = np.where((x >= -14.3) & (x < -6.7) & (np.abs(y) < 6.7), -1.47, h)      # under the floor of the boiling house
+    h = pad(h, x, y, -21.8, -16.4, 6.6, 10.4, -4.02, 1.6)        # still house
     d = np.hypot(x - MILL[0], y - MILL[1])
     h = mix1(h, 3.0, smooth(9, 4.5, d))
-    h = pad(h, x, y, 56, 69, 36, 48, 2.5, 6)                     # planter's house
+    h = pad(h, x, y, 53, 68, 34, 50, 2.5, 6)                     # planter's house
     e = pond_edge(x, y)
     h = mix1(h, -6.1, smooth(1.55, 1.05, e))
     h = np.where(e < 1.12, -6.1 - 1.0 * smooth(1.12, 0.6, e), h)
@@ -450,17 +485,18 @@ def slope_at(x, y, m):
 
 
 FIELDS = {   # name: x0, x1, y0, y1
-    "cane_ripe": (25, 65, -55, -25), "cane_ripe_2": (-17, 9.5, -69, -41), "cane_half_grown": (-51, -19, -65, -39),
+    "cane_ripe": (25, 65, -55, -25), "cane_ripe_2": (-27, 3, -67, -39), "cane_half_grown": (-66, -34, -63, -37),
     "cane_young": (40, 70, -7, 17), "cane_cut": (11, 25, -55, -25), "provision": (-87.5, -62.5, -7.5, 7.5),
 }
 PEN = (22, 38, -12, 0)
 HOUSES = [  # x, y, turn, build
-    (-71, 24.5, 8, 0), (-66.0, 29.5, 78, 1), (-72.5, 31.5, -14, 2), (-79, 28, 62, 3), (-78.5, 37, 18, 0), (-71.5, 40.5, 96, 1),
-    (-65.5, 43.5, -9, 2), (-73, 47, 12, 3), (-55.0, 23.5, -6, 1), (-49, 21.5, 14, 0), (-53.5, 34.5, 70, 2), (-48.5, 36.0, -18, 3),
-    (-54, 41.5, 4, 0), (-51, 48, -10, 1), (-63, 49.8, 7, 3), (-66.0, 22.0, -4, 2),
+    (-70, 19.5, 8, 0), (-66.0, 27.5, 78, 1), (-72.5, 28.5, -14, 2), (-78.5, 23, 62, 3), (-78.5, 34, 18, 0), (-71.5, 39.5, 96, 1),
+    (-65.5, 43.5, -9, 2), (-73, 47, 12, 3), (-54.5, 20.0, -6, 1), (-47.5, 18.0, 14, 0), (-53.5, 33.5, 70, 2), (-45.5, 34.5, -18, 3),
+    (-52, 41.5, 4, 0), (-46, 47.6, -10, 1), (-60, 49.8, 7, 3), (-36.5, 28.5, 76, 2),
 ]
-BEDS = [(-60.5, 31.5, 4.5, 3.6), (-84.5, 33, 5, 5.5), (-84, 41.5, 5, 5), (-78.3, 43.6, 4.2, 4.6), (-59.0, 44.5, 4.2, 5), (-46.5, 47.6, 4.6, 4.2),
-        (-43.6, 29.0, 4.2, 5), (-55.0, 28.7, 5.5, 3.6), (-43.2, 20.6, 4.6, 4.2), (-80.5, 22.6, 4.6, 4.4)]
+BEDS = [(-60.5, 31.5, 4.5, 3.6), (-84.5, 29, 5, 5.5), (-85, 39.5, 5, 5), (-78.6, 41.6, 4.2, 4.6), (-59.0, 43.5, 4.2, 5), (-39.5, 44.0, 4.6, 4.2),
+        (-40.6, 21.5, 4.2, 5), (-54.5, 26.4, 5.5, 3.6), (-37.0, 34.8, 4.6, 4.2), (-79.0, 16.2, 4.6, 4.4)]
+DRYING = (28, 38, -21, -15)              # pressed cane spread in the sun
 
 
 def within(x, y, box, soft=0.6, r=None):
@@ -474,30 +510,39 @@ def within(x, y, box, soft=0.6, r=None):
 
 # ---------------------------------------------------------------- the ground picture
 
-GROUND_PX = 2400
+GROUND_PX = 3072
 
 
 def paint_ground():
     w = GROUND_PX
     h = round(w * (NORTH - SOUTH) / (EAST - WEST))
-    x, y = np.meshgrid(np.linspace(WEST, EAST, w), np.linspace(NORTH, SOUTH, h))
+    strips = np.array_split(np.linspace(NORTH, SOUTH, h, dtype=np.float32), THREADS * 2)
+    with ThreadPoolExecutor(THREADS) as pool:
+        return np.concatenate(list(pool.map(lambda ys: paint_land(*np.meshgrid(np.linspace(WEST, EAST, w, dtype=np.float32), ys)), strips)))
+
+
+def paint_land(x, y):
+    """The colour of the land at every point. Each strip begins from the same seed, so the strips fit together."""
     r = seed("ground")
     big, mid, fine = noise(x, y, 22, r, 3), noise(x, y, 5, r, 3), noise(x, y, 0.7, r, 3)
-    grain = r.normal(0, 1, x.shape)
-    dry, lush = lin("#98895a"), lin("#66703c")
-    c = mix(lush, dry, np.clip(0.42 + 0.34 * big + 0.24 * mid, 0, 1))
-    c = mix(c, lin("#a8976a"), np.clip(0.30 * fine + 0.05, 0, 0.5))
+    grain = np.random.default_rng(int(1000 + y[0, 0])).normal(0, 1, x.shape)
+    dry, lush = lin("#9c8c5c"), lin("#626d3a")
+    c = mix(lush, dry, np.clip(0.46 + 0.42 * big + 0.26 * mid + 0.10 * fine, 0, 1))
+    tall = noise(x, y, 2.4, r, 4)
+    c = mix(c, lin("#4f5c30"), smooth(0.20, 1.05, tall + 0.4 * big) * 0.55)          # ranker clumps
+    c = mix(c, lin("#b3a272"), smooth(0.35, 1.15, noise(x, y, 3.5, r, 4) - 0.3 * big) * 0.55)      # straw
+    c = mix(c, lin("#8d6f4e"), smooth(0.75, 1.10, noise(x, y, 6.5, r, 4)) * 0.55)    # bare patches
+    blades = noise(x, y, 0.20, r, 1) + 0.7 * noise(x, y, 0.45, r, 2)
+    c = c * (1 + 0.20 * blades)[..., None]
     wet = smooth(9, 2, far(x, y, GULLY)) * 0.7 + smooth(2.4, 1.1, pond_edge(x, y)) * 0.6
     c = mix(c, lin("#4d5a30"), np.clip(wet + 0.15 * mid, 0, 0.85))
 
     earth, pale = lin("#8a6a4a"), lin("#b89f78")
+    rag = 1.5 * mid + 0.4 * fine + 1.2 * big
+    box = lambda x0, x1, y0, y1: np.hypot(np.maximum(np.maximum(x0 - x, x - x1), 0), np.maximum(np.maximum(y0 - y, y - y1), 0)) + rag
     yard = np.maximum.reduce([
-        smooth(9, 2, np.hypot(np.maximum(np.abs(x + 1) - 9, 0), np.maximum(np.abs(y + 1.5) - 9, 0))),
-        smooth(6, 1, np.hypot(np.maximum(np.abs(x + 19.5) - 5, 0), np.maximum(np.abs(y - 1.5) - 9, 0))),
-        smooth(4, 0.5, np.hypot(np.maximum(np.abs(x + 14) - 16, 0), np.maximum(np.abs(y + 21) - 7, 0))),
-        smooth(7, 3.6, np.hypot(x - MILL[0], y - MILL[1])),
-        smooth(5, 1, np.hypot(np.maximum(np.abs(x - 61) - 7, 0), np.maximum(np.abs(y - 42) - 5, 0))) * 0.8,
-        smooth(7, 2, np.hypot(x - 22, y + 18)) * 0.8,
+        smooth(6, 1, box(-6, 11, -9, 9)), smooth(5, 1, box(-25, -15, -7, 9)), smooth(4.5, 0.5, box(-28, 0, -27, -13)), smooth(4, 1, box(-12, -8, -13, 12)),
+        smooth(6.5, 3.6, np.hypot(x - MILL[0], y - MILL[1]) + 0.6 * rag), smooth(4, 0.5, box(54, 60, 37, 47)) * 0.85, smooth(4, 1, box(19, 26, -21, -15)) * 0.8,
     ])
     yard = np.clip(yard + 0.22 * mid * (yard > 0.02) + 0.10 * fine * (yard > 0.02), 0, 1)
     c = mix(c, mix(pale, earth, np.clip(0.45 + 0.35 * mid + 0.2 * fine, 0, 1)), yard * 0.92)
@@ -523,11 +568,16 @@ def paint_ground():
     soil = mix(lin("#6e4d33"), lin("#8a6545"), np.clip(0.5 + 0.35 * mid + 0.25 * fine, 0, 1))
     for name, across in (("cane_ripe", False), ("cane_ripe_2", False), ("cane_half_grown", False), ("cane_young", False), ("cane_cut", False)):
         m = within(x, y, FIELDS[name], 0.5, r)
-        t = np.cos(2 * math.pi * (x - FIELDS[name][0]) / 0.6)
+        x0, x1 = FIELDS[name][:2]
+        t = -np.cos(2 * math.pi * (x - x0) / ((x1 - x0) / round((x1 - x0) / 5) / 8))      # 1 on a row, -1 between two
         s = soil * (1 + (0.24 if name == "cane_young" else 0.12) * t)[..., None]
         if name == "cane_cut":
             s = mix(s, lin("#c0a868"), np.clip(0.42 + 0.35 * mid + 0.45 * fine, 0, 0.85))
-        elif name != "cane_young":
+        elif name == "cane_half_grown":                      # the lower leaves
+            s = mix(s, mix(lin("#4f6a24"), lin("#8ba342"), np.clip(0.5 + 0.6 * blades, 0, 1)), smooth(-0.55, 0.35, t + 0.5 * blades) * 0.88)
+        elif name == "cane_young":
+            s = mix(s, lin("#7d9440"), smooth(0.55, 1.0, t + 0.35 * blades) * 0.55)
+        else:
             s = mix(s * 0.8, lin("#9a8450"), np.clip(0.18 + 0.3 * fine, 0, 0.5))
         c = mix(c, s, m)
     m = within(x, y, FIELDS["provision"], 0.6, r)
@@ -536,6 +586,8 @@ def paint_ground():
     for bx, by, bw, bh in BEDS:
         m = within(x, y, (bx - bw / 2, bx + bw / 2, by - bh / 2, by + bh / 2), 0.4, r)
         c = mix(c, soil * (0.9 + 0.25 * np.cos(2 * math.pi * x / 0.8))[..., None], m * 0.95)
+    m = within(x, y, DRYING, 0.9, r)
+    c = mix(c, mix(lin("#a89058"), lin("#d3bf86"), np.clip(0.5 + 0.7 * fine, 0, 1)), m * np.clip(0.75 + 0.5 * fine, 0, 1))
     m = within(x, y, PEN, 0.5, r)
     c = mix(c, mix(lin("#5f4833"), lin("#806446"), np.clip(0.5 + 0.5 * mid, 0, 1)), m * 0.95)
     e = pond_edge(x, y) + 0.05 * mid
@@ -549,13 +601,14 @@ def paint_ground():
     return np.clip(c, 0.004, 0.9)
 
 
-FIRES = [(-68.6, 27.2), (-51.7, 24.8), (-56.6, 38.3)]
+FIRES = [(-67.2, 21.6), (-51.2, 17.0), (-56.4, 38.0)]
 
 
 # ---------------------------------------------------------------- the works picture: walls, roofs, floors
 
 SHEET_W = 2048
-PER_M = {"rock": 11, "shingle": 27, "thatch": 32, "daub": 30, "floor": 16, "flags": 18, "brick": 34, "limewash": 22, "coral": 28, "smoke": 24}
+PER_M = {"rock": 11, "shingle": 27, "thatch": 32, "daub": 30, "floor": 16, "flags": 18, "brick": 34, "limewash": 22, "coral": 28, "smoke": 24,
+         "cane": 26, "hedge": 30, "crown": 13, "straw": 26, "stalks": 34, "ends": 34, "standing": 34}
 PAD = 4
 
 
@@ -581,9 +634,9 @@ def paint_panel(kind, x, y, r):
     fine, mid = noise(x, y, 0.16, r, 3), noise(x, y, 1.3, r, 3)
     top, w = y.max(), x.max()
     if kind in ("coral", "smoke", "limewash"):
-        t, side, lo, hi = laid(x, y, r, 0.27, 0.46)
-        c = mix(lin("#b5a78d"), lin("#d3c7ae"), np.clip(0.5 + 0.42 * t + 0.2 * fine, 0, 1))
-        c = mix(c, lin("#8d7f6a"), smooth(0.035, 0.008, np.minimum(np.minimum(side, lo), hi)) * 0.75)
+        t, side, lo, hi = laid(x, y, r, 0.33, 0.60, 0.5)
+        c = mix(lin("#ada087"), lin("#d0c4aa"), np.clip(0.5 + 0.34 * t + 0.24 * fine, 0, 1))
+        c = mix(c, lin("#94866f"), smooth(0.045, 0.012, np.minimum(np.minimum(side, lo), hi) + 0.012 * fine) * 0.62)
         c = mix(c, lin("#9b8a70"), np.clip(0.35 * mid + 0.1, 0, 0.5))
         if kind == "limewash":
             worn = smooth(0.15, 0.55, mid + 0.4 * fine + 0.55 * smooth(0.9, 0.0, y) - 0.2)
@@ -594,20 +647,20 @@ def paint_panel(kind, x, y, r):
         if kind == "smoke":
             c = mix(c * 0.55, lin("#2b2320"), np.clip(0.35 + 0.42 * smooth(0.2, 3.0, y) + 0.25 * mid + 0.1 * fine, 0, 0.92))
     elif kind == "shingle":
-        t, side, lo, hi = laid(x, y, r, 0.17, 0.14, 0.12)
-        c = mix(lin("#6a5f52"), lin("#a29582"), np.clip(0.45 + 0.42 * t + 0.12 * fine, 0, 1))
+        t, side, lo, hi = laid(x, y, r, 0.22, 0.17, 0.12)
+        c = mix(lin("#746859"), lin("#9f917d"), np.clip(0.45 + 0.42 * t + 0.12 * fine, 0, 1))
         c = mix(c, lin("#7e6248"), np.clip(0.25 * (r.normal(0, 1, x.shape) * 0.2 + t) + 0.22 * mid, 0, 0.5))
-        c = c * (1 - 0.55 * smooth(0.035, 0.0, hi) - 0.35 * smooth(0.018, 0.0, side))[..., None]
-        c = c * (1 + 0.20 * smooth(0.05, 0.0, lo))[..., None]
+        c = c * (1 - 0.62 * smooth(0.055, 0.0, hi) - 0.30 * smooth(0.018, 0.0, side))[..., None]
+        c = c * (1 + 0.30 * smooth(0.07, 0.0, lo))[..., None]
         c = mix(c, lin("#4d4a3c"), np.clip(0.5 * noise(x, y * 0.25, 1.1, r, 2) - 0.1, 0, 0.5))
     elif kind == "thatch":
         reed = noise(x, y * 0.05, 0.035, r, 2)
         band = (y + 0.05 * noise(x, y, 0.3, r, 2)) % 0.42
-        c = mix(lin("#7d683f"), lin("#b89c62"), np.clip(0.5 + 0.55 * reed + 0.2 * mid, 0, 1))
+        c = mix(lin("#7a694a"), lin("#b59f73"), np.clip(0.5 + 0.55 * reed + 0.2 * mid, 0, 1))
         c = c * (1 - 0.45 * smooth(0.10, 0.0, band) + 0.12 * smooth(0.25, 0.42, band))[..., None]
         c = mix(c, lin("#6c6348"), np.clip(0.4 * mid + 0.15, 0, 0.6))
     elif kind == "daub":
-        c = mix(lin("#8c6a4b"), lin("#ab8a66"), np.clip(0.5 + 0.35 * mid + 0.35 * fine, 0, 1))
+        c = mix(lin("#8b6f55"), lin("#ad9374"), np.clip(0.5 + 0.35 * mid + 0.35 * fine, 0, 1))
         rods = smooth(0.03, 0.0, np.abs((x + 0.02 * mid) % 0.42 - 0.21)) * smooth(0.05, 0.5, mid + 0.3 * fine)
         c = mix(c, lin("#54402e"), rods * 0.8)
         crack = smooth(0.05, 0.0, np.abs(noise(x, y, 0.5, r, 2)))
@@ -623,6 +676,31 @@ def paint_panel(kind, x, y, r):
         c = mix(lin("#7f715c"), lin("#a59679"), np.clip(0.5 + 0.4 * t + 0.25 * fine, 0, 1))
         c = mix(c, lin("#4c4032"), smooth(0.04, 0.01, np.minimum(np.minimum(side, lo), hi)) * 0.8)
         c = mix(c, lin("#4f4334"), np.clip(0.35 * mid + 0.2, 0, 0.6))
+    elif kind in ("cane", "hedge", "hedge:dark", "straw", "crown"):                 # leaves or stalks lying every way
+        deep, body, light, long, wide = {"cane": ("#36451c", "#647a30", "#adb85a", 0.55, 0.07), "hedge": ("#33441f", "#566a2f", "#8da04a", 0.16, 0.09), "hedge:dark": ("#1f2d16", "#3a5024", "#667d3b", 0.16, 0.09), "crown": ("#26361a", "#4b6129", "#8c9c48", 0.42, 0.24),
+                                         "straw": ("#8d7848", "#a89158", "#d6c48c", 0.50, 0.045)}[kind]
+        c = np.broadcast_to(lin(deep), x.shape + (3,)) * (1 + 0.2 * mid)[..., None]
+        for k in range(7):
+            t = r.uniform(0, math.pi)
+            leaf = noise((x * math.cos(t) + y * math.sin(t)) / long, (y * math.cos(t) - x * math.sin(t)) / wide, 1.0, r, 2)
+            c = mix(c, mix(lin(body), lin(light), np.clip(0.10 + 0.11 * k + 0.35 * fine, 0, 1)), smooth(0.30, 0.62, leaf) * 0.9)
+            c = c * (1 - 0.35 * smooth(0.12, 0.28, leaf) * smooth(0.36, 0.28, leaf))[..., None]
+    elif kind.startswith("stalks"):                          # cut cane laid one way, along x
+        dark, light = {"green": ("#66752f", "#b3b45c"), "dry": ("#8a744a", "#d0be8c")}[kind.split(":")[1]]
+        t, side, lo, hi = laid(x, y + 0.03 * mid, r, 0.055, 1.5, 0.3)
+        c = mix(lin(dark), lin(light), np.clip(0.5 + 0.5 * t + 0.15 * fine, 0, 1))
+        c = c * (1 - 0.55 * smooth(0.016, 0.0, np.minimum(lo, hi)) - 0.4 * smooth(0.02, 0.0, side))[..., None]
+        c = mix(c, lin("#3d3a20"), np.clip(0.4 * mid - 0.05, 0, 0.4))
+    elif kind == "standing":                                 # cane in the row, seen from the side: stalks below, leaves above
+        t, side, lo, hi = (q.T for q in laid(y.T, x.T, r, 0.06, 2.5, 0.3))
+        c = mix(lin("#6d6a34"), lin("#bdb163"), np.clip(0.45 + 0.5 * t + 0.15 * fine, 0, 1))
+        c = c * (1 - 0.75 * smooth(0.022, 0.004, np.minimum(lo, hi)))[..., None]
+        leaf = noise(x / 0.07, y / 0.45, 1.0, r, 2) + 0.5 * mid
+        c = mix(c, mix(lin("#4a6124"), lin("#a5b253"), np.clip(0.5 + 0.6 * leaf, 0, 1)), smooth(-0.5, 0.3, leaf + 1.6 * (y / top - 0.62)))
+        c = mix(c, lin("#33321a"), smooth(0.8, 0.0, y) * 0.6)
+    elif kind.startswith("ends"):                            # and their cut ends
+        t, side, lo, hi = laid(x, y, r, 0.07, 0.07, 0.25)
+        c = mix(lin("#5d4c2e"), mix(lin("#a89360"), lin("#dccb98"), np.clip(0.5 + 0.5 * t, 0, 1)), smooth(0.004, 0.02, np.minimum(np.minimum(side, lo), hi)))
     elif kind == "floor":
         c = mix(lin("#79603f"), lin("#a08762"), np.clip(0.5 + 0.35 * mid + 0.3 * fine, 0, 1))
     elif kind.startswith("rock"):
@@ -632,8 +710,8 @@ def paint_panel(kind, x, y, r):
         wave = 0.35 * noise(x, y * 0, 9, r, 3) + 0.10 * noise(x, y, 0.8, r, 2)
         layer = noise(x * 0.08, y * 1.6 + 0.1 * mid, 0.9, r, 3)
         c = mix(lin("#a89673"), lin("#d6c8a6"), np.clip(0.55 + 0.45 * layer + 0.15 * fine, 0, 1))
-        hole = np.clip(noise(x, y * 1.5, 0.75, r, 3) - 0.55, 0, 1)
-        c = mix(c, lin("#6f5d44"), np.clip(hole * 3.0, 0, 0.8))
+        hole = np.clip(noise(x, y * 1.7, 1.1, r, 4) - 0.62, 0, 1)
+        c = mix(c, lin("#8a7858"), np.clip(hole * 2.2, 0, 0.7))
         c = mix(lin("#8d6a48") * (1 + 0.2 * fine)[..., None], c, smooth(0.9, 1.5, deep + wave))
         c = mix(lin("#54392a") * (1 + 0.25 * fine)[..., None], c, smooth(0.45, 0.75, deep + wave))
         c = mix(lin("#5a5a30"), c, smooth(0.05, 0.14, deep + 0.05 * fine))
@@ -667,38 +745,45 @@ def scale_of(b):
 
 def paint_works(high):
     im = np.full((high, SHEET_W, 3), 0.2)
-    for k, b in enumerate(BOOKED):
+
+    def one(k):
+        b = BOOKED[k]
         w, h = b["pw"], b["ph"]
         x, y = np.meshgrid((np.arange(-2, w + 2) + 0.5) / w * b["w"], (h - np.arange(-2, h + 2) - 0.5) / h * b["h"])
         im[b["y"] - 2:b["y"] + h + 2, b["x"] - 2:b["x"] + w + 2] = paint_panel(b["kind"], x, y, seed(f"panel{k}{b['kind']}"))
+
+    with ThreadPoolExecutor(THREADS) as pool:
+        list(pool.map(one, range(len(BOOKED))))
     return im
 
 
 # ---------------------------------------------------------------- trees, beasts, people, tools: the shared pieces
 
-def canopy(J, at, size, c0, c1, n, leaf=0.55, core=True):
+def canopy(P, J, at, size, c0, c1, n, leaf=0.55):
     """A clump of leaves: many small faces on a lumpy ball, dark inside."""
     r = J.r
     at, size = np.asarray(at, float), np.asarray(size, float)
     c0, c1 = lin(c0), lin(c1)
-    if core:
-        J.lathe([(0.01, at[2] - size[2] * 0.72), (0.70 * size[0], at[2] - size[2] * 0.36), (0.78 * size[0], at[2] + 0.1 * size[2]), (0.5 * size[0], at[2] + 0.6 * size[2]), (0.01, at[2] + 0.80 * size[2])], 7,
-                (at[0], at[1], 0), [(c0 * 0.8)] * 5)
+    m, rings = 9, [(0.05, -0.80), (0.68, -0.52), (0.90, 0.0), (0.68, 0.58), (0.05, 0.90)]
+    lump = r.uniform(0.78, 1.06, (len(rings), m))
+    pts = [at + size * [q * math.cos(2 * math.pi * k / m), q * math.sin(2 * math.pi * k / m), z] * lump[i, k % m] for i, (q, z) in enumerate(rings) for k in range(m + 1)]
+    uv = [(5.0 * size[0] * k / m, 0.55 * size[0] * i) for i in range(5) for k in range(m + 1)]
+    P.sheet(pts, [(i * (m + 1) + k, i * (m + 1) + k + 1, (i + 1) * (m + 1) + k + 1, (i + 1) * (m + 1) + k) for i in range(4) for k in range(m)], uv, "crown", 1.0)
     for i in range(n):
         z = 1 - 2 * (i + 0.5) / n
         a = i * 2.39996 + r.uniform(-0.3, 0.3)
         d = np.array([math.sqrt(max(0, 1 - z * z)) * math.cos(a), math.sqrt(max(0, 1 - z * z)) * math.sin(a), z])
-        p = at + d * size * r.uniform(0.80, 1.05)
+        p = at + d * size * r.uniform(0.84, 1.17)
         out = unit(d + r.normal(0, 0.35, 3) + [0, 0, 0.25])
         s = unit(np.cross(out, r.normal(0, 1, 3)))
         t = np.cross(out, s)
         l = leaf * r.uniform(0.7, 1.35)
         c = mix(c0, c1, np.clip(0.45 + 0.4 * d[2] + r.uniform(-0.25, 0.25), 0, 1))
-        J.add([p - s * l, p - t * l * 0.55 + out * 0.10 * l, p + s * l, p + t * l * 0.55 - out * 0.05 * l], [(0, 1, 2, 3)], c, leaf=True)
+        J.add([p - s * l, p + s * l * 0.8 - t * l * 0.75, p + s * l * 0.7 + t * l * 0.8 + out * 0.1 * l], [(0, 1, 2)], c, leaf=True)
 
 
 def tree(r, high, spread, stem, c0, c1, clumps=6, leaves=70, bare=0.45):
-    J = Paint(r)
+    P, J = Print(), Paint(r)
     lean = r.uniform(-0.04, 0.04, 2) * high
     fork = high * bare
     J.tube([(0, 0, -0.3), (0, 0, 0.5), (lean[0] * 0.5, lean[1] * 0.5, fork * 0.6), (lean[0], lean[1], fork)], [stem * 0.75, stem * 0.52, stem * 0.42, stem * 0.36], 7, "#7a6a55")
@@ -708,8 +793,8 @@ def tree(r, high, spread, stem, c0, c1, clumps=6, leaves=70, bare=0.45):
         at = np.array([lean[0] + math.cos(a) * spread * k, lean[1] + math.sin(a) * spread * k, high * (0.86 if i == 0 else r.uniform(0.60, 0.76))])
         J.tube([(lean[0], lean[1], fork * 0.92), (np.array([lean[0], lean[1], fork]) + at) / 2 + [0, 0, -0.2], at], [stem * 0.3, stem * 0.2, stem * 0.08], 5, "#75654f", caps=(False, False))
         q = spread * r.uniform(0.42, 0.55)
-        canopy(J, at, (q, q, q * 0.66), c0, c1, leaves, leaf=spread * 0.145)
-    return J
+        canopy(P, J, at, (q, q, q * 0.66), c0, c1, leaves, leaf=spread * 0.050)
+    return P, J
 
 
 def plantain(r, high):
@@ -717,23 +802,22 @@ def plantain(r, high):
     J = Paint(r)
     J.tube([(0, 0, -0.2), (0, 0, high * 0.3), (0.05, 0, high * 0.62)], [0.17, 0.14, 0.08], 6, ["#6f6a3a", "#8b8a4a", "#8fa050"])
     top = np.array([0.05, 0, high * 0.60])
-    n = 8
-    for i in range(n):
+    for i in range(8):
         a = i * 2.4 + r.uniform(-0.3, 0.3)
-        rise = r.uniform(0.25, 0.95)
+        rise = r.uniform(0.2, 0.95)
         d = np.array([math.cos(a), math.sin(a), 0])
-        l = high * r.uniform(0.50, 0.66)
+        l = high * r.uniform(0.50, 0.68)
         side = np.cross(d, (0, 0, 1))
-        w = l * 0.15
-        pts = [top + d * l * t + np.array([0, 0, l * (rise * 1.25 * t - (0.75 + rise * 0.6) * t * t)]) for t in (0.0, 0.3, 0.62, 1.0)]
-        wide = [0.03, 1.0, 1.0, 0.12]
+        w = l * 0.105
+        at = lambda t: top + d * l * t + np.array([0, 0, l * (rise * 1.25 * t - (0.75 + rise * 0.6) * t * t)])
         c = mix(lin("#59742f"), lin("#93a64a"), r.uniform(0, 1))
-        for k in range(3):
-            fold = np.array([0, 0, 0.35 * w])
-            a0, b0, a1, b1 = pts[k] - side * w * wide[k] - fold * wide[k], pts[k] + side * w * wide[k] - fold * wide[k], pts[k + 1] - side * w * wide[k + 1] - fold * wide[k + 1], pts[k + 1] + side * w * wide[k + 1] - fold * wide[k + 1]
-            cc = c * r.uniform(0.85, 1.12)
-            J.add([a0, pts[k], pts[k + 1], a1], [(0, 1, 2, 3)], cc, leaf=True)
-            J.add([pts[k], b0, b1, pts[k + 1]], [(0, 1, 2, 3)], cc * 0.92, leaf=True)
+        for q in (-1, 1):                                    # the rib is whole; each half is torn into pieces that droop by themselves
+            for t0, t1, wide in ((0.10, 0.36, 0.95), (0.36, 0.62, 1.1), (0.62, 0.84, 0.85)):
+                cut, sag = r.uniform(0.02, 0.07), r.uniform(0.25, 0.75) * w
+                edge = lambda t: at(t) + side * q * w * wide - [0, 0, sag]
+                p = [at(t0), edge(t0 + cut + 0.05), edge(t1 - 0.01), at(t1)]
+                J.add(p, [(0, 1, 2, 3)], c * r.uniform(0.82, 1.14) * (1.0 if q < 0 else 0.92), leaf=True)
+            J.add([at(0.84), at(0.86) + side * q * w * 0.6 - [0, 0, 0.2 * w], at(1.0)], [(0, 1, 2)], c * 0.9, leaf=True)
     if r.uniform() < 0.6:
         J.tube([top + [0.1, 0, 0.1], top + [0.45, 0, -0.1], top + [0.5, 0, -0.6]], [0.04, 0.12, 0.05], 5, "#8c9a48")
     return J
@@ -787,15 +871,16 @@ def beast(r, kind="ox", colour="#8a5a3a", step=0.0, graze=False):
     return J
 
 
-PEOPLE = "#6e4434"      # one matt colour, like carved wood, for every person
+PEOPLE = "#66493a"      # one matt colour, like carved wood, for every person
+LINEN = "#cbbd9f"       # and one pale colour, undyed cloth, for what they wear, so that it shows from far off too
 
 
-def person(r, tall=1.65, hands=((0.35, 0.2, 1.0), (0.35, -0.2, 1.0)), feet=(0.0, 0.0), stoop=0.0, skirt=False, hat=False):
+def person(r, tall=1.65, hands=((0.35, 0.2, 1.0), (0.35, -0.2, 1.0)), feet=(0.0, 0.0), stoop=0.0, skirt=False):
     """A plain standing figure without a face, looking along x. hands: left and right, in metres for a 1.65 m figure."""
     J = Paint(r)
-    c = lin(PEOPLE)
+    c, cloth = lin(PEOPLE), J.tone(LINEN, 0.08)
     k = tall / 1.65
-    J.c0 = c
+    J.skin, J.cloth = c, cloth
     hip = np.array([0, 0, 0.86])
     lean = np.array([math.sin(stoop), 0, math.cos(stoop)])
     if stoop > 0.5:
@@ -803,41 +888,69 @@ def person(r, tall=1.65, hands=((0.35, 0.2, 1.0), (0.35, -0.2, 1.0)), feet=(0.0,
     neck = hip + lean * 0.56
     head = neck + unit(lean + [0.12 * (stoop > 0.3), 0, 0.15]) * 0.21
     s = lambda q: np.asarray(q, float) * k
-    J.tube([s(hip + [0, 0, -0.06]), s(hip + lean * 0.18), s(hip + lean * 0.42), s(neck)], [0.155 * k, 0.135 * k, 0.175 * k, 0.07 * k], 8, (c), flat=0.72, by=0)
+    trunk, wide = [s(hip - lean * 0.10), s(hip + lean * 0.16), s(hip + lean * 0.40), s(hip + lean * 0.51), s(neck)], [0.135 * k, 0.130 * k, 0.172 * k, 0.150 * k, 0.055 * k]
+    if skirt:                                                # a bodice, with the neck left free
+        J.tube(trunk[:4], wide[:4], 9, cloth, caps=(False, False), flat=0.72, by=0)
+        J.tube(trunk[3:], wide[3:], 9, c, caps=(False, False), flat=0.72, by=0)
+    else:                                                    # the drawers close round the hips
+        J.tube(trunk[1:], wide[1:], 9, c, caps=(False, False), flat=0.72, by=0)
+        J.tube([s(hip - lean * 0.05), s(hip + lean * 0.04), s(hip + lean * 0.17)], [0.095 * k, 0.146 * k, 0.140 * k], 9, cloth * 0.96, flat=0.84, by=0)
+    J.tube([s(neck - lean * 0.05), s(head - unit(head - neck) * 0.04)], [0.056 * k, 0.050 * k], 7, (c * 0.95), by=0)
     for i, q in enumerate((1, -1)):
         foot = np.array([feet[i], q * 0.10, 0.0])
         knee = (hip + foot) / 2 + [0.05 + 0.05 * abs(feet[i]) + 0.08 * (stoop > 0.5), q * 0.02, 0.0]
-        J.tube([s(hip + [0, q * 0.085, -0.02]), s(knee), s(foot + [0, 0, 0.06])], [0.092 * k, 0.068 * k, 0.045 * k], 6, (c * (0.9 if not skirt else 0.8)), by=0)
+        J.tube([s(hip + [0, q * 0.066, 0.02]), s(knee), s(foot + [0, 0, 0.06])], [0.092 * k, 0.068 * k, 0.045 * k], 6, (c * (0.9 if not skirt else 0.8)), by=0)
         J.tube([s(foot + [-0.06, 0, 0.035]), s(foot + [0.17, 0, 0.03])], [0.045 * k, 0.035 * k], 5, (c * 0.8), by=0)
+        if not skirt:                                        # loose drawers to the knee
+            down = knee - hip
+            J.tube([s(hip + lean * 0.13 + [0, q * 0.050, 0]), s(hip + [0, q * 0.062, 0]), s(hip + down * 0.86 + [0, q * 0.012, 0])], [0.098 * k, 0.118 * k, 0.112 * k], 8, cloth * 0.96, by=0)
         sh = neck + np.array([0, q * 0.185, 0]) - lean * 0.05
         hand = np.array(hands[i], float)
         el = (sh + hand) / 2 + np.array([-0.06, q * 0.07, -0.08])
-        J.tube([s(sh), s(el), s(hand)], [0.058 * k, 0.046 * k, 0.034 * k], 6, (c), by=0)
+        J.tube([s(neck - lean * 0.07 + [0, q * 0.08, 0]), s(sh), s(el), s(hand)], [0.050 * k, 0.062 * k, 0.046 * k, 0.034 * k], 6, (c), by=0)
+        if skirt:                                            # short sleeves
+            J.tube([s(neck - lean * 0.06 + [0, q * 0.10, 0]), s(sh), s(sh + (el - sh) * 0.62)], [0.052 * k, 0.074 * k, 0.066 * k], 6, cloth, caps=(False, False), by=0)
         J.tube([s(hand), s(hand + unit(hand - el) * 0.09)], [0.042 * k, 0.03 * k], 5, (c * 0.95), by=0)
     if skirt:
-        J.lathe([(0.27, 0.24), (0.235, 0.5), (0.175, 0.84), (0.14, 0.98)], 10, (hip[0] * k, 0, 0), [(c * 0.88)] * 4)
+        mid = (feet[0] + feet[1]) / 2 + 0.03
+        J.tube([s(hip + lean * 0.15), s(hip), s([hip[0] * 0.45 + mid * 0.6, 0, 0.46]), s([hip[0] * 0.3 + mid * 0.7, 0, 0.22])], [0.136 * k, 0.166 * k, 0.232 * k, 0.268 * k], 11, cloth * 0.94, by=0)
     prof = [(0.012, -0.115), (0.062, -0.09), (0.088, -0.02), (0.090, 0.04), (0.062, 0.095), (0.01, 0.12)]
     J.lathe([(a * k, b * k) for a, b in prof], 8, s(head), [(c * 1.05)] * 6)
-    if hat:
-        J.lathe([(0.20 * k, 0.03 * k), (0.10 * k, 0.055 * k), (0.085 * k, 0.13 * k), (0.01, 0.15 * k)], 9, s(head), [(c * 0.75)] * 4)
-    else:
-        J.lathe([(0.094 * k, 0.015 * k), (0.098 * k, 0.05 * k), (0.068 * k, 0.11 * k), (0.01, 0.135 * k)], 8, s(head), [(c * 0.8)] * 4)
+    J.lathe([(0.094 * k, 0.015 * k), (0.100 * k, 0.05 * k), (0.072 * k, 0.11 * k), (0.01, 0.135 * k)], 8, s(head), [cloth] * 4)      # a cap
     return J
 
 
-def bundle(J, a, b, thick, c="#93a04b", ends="#cdbd7e", n=6, ties=True):
-    """Cut stalks tied together."""
-    a, b = np.asarray(a, float), np.asarray(b, float)
-    J.tube([a, (a + b) / 2, b], [thick * 0.95, thick, thick * 0.9], n, [ends, c, c], by=0.12)
+def stalk(J, a, b, wide, c, end):
+    """One cane, four-sided, with its pale cut ends."""
     d, s, u = along(a, b)
-    for i in range(5):
-        t = J.r.uniform(0, 2 * math.pi)
-        o = (s * math.cos(t) + u * math.sin(t)) * thick * 0.92
-        J.beam(a + o - d * 0.05, b + o + d * J.r.uniform(0.0, 0.18), 0.035, 0.035, J.r.choice(["#a9ad55", "#7f9141", "#c2b066"]), by=0.15)
-    if ties:
-        for t in (0.25, 0.75):
-            p = a + (b - a) * t
-            J.tube([p - d * 0.03, p + d * 0.03], [thick * 1.1] * 2, n, "#7d6a3e", caps=(False, False))
+    t = J.r.uniform(0, math.pi / 2)
+    s, u = (s * math.cos(t) + u * math.sin(t)) * wide / 2, (u * math.cos(t) - s * math.sin(t)) * wide / 2
+    p = [e + q for e in (np.asarray(a, float), np.asarray(b, float)) for q in (-s - u, s - u, s + u, u - s)]
+    J.add(p, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (3, 2, 1, 0), (4, 5, 6, 7)], [J.tone(c, 0.15)] * 4 + [lin(end)] * 2)
+
+
+def bundle(J, a, b, thick, colours=("#93a04b", "#a9ad55", "#7f9141", "#c2b066"), end="#cdbd7e"):
+    """Cut canes of uneven length, tied together."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    d, s, u = along(a, b)
+    for i in range(11):
+        t = 2 * math.pi * (i / 8 if i < 8 else (i - 8) / 3 + 0.1) + J.r.uniform(-0.12, 0.12)
+        o = (s * math.cos(t) + u * math.sin(t)) * thick * (0.76 if i < 8 else 0.27)
+        lo, hi = J.r.uniform(-0.09, 0.07), J.r.uniform(-0.10, 0.16)
+        stalk(J, a + o * J.r.uniform(0.9, 1.15) + d * lo, b + o * J.r.uniform(0.9, 1.15) + d * hi, thick * J.r.uniform(0.42, 0.52), J.r.choice(colours), end)
+    for t in (0.25, 0.75):
+        p = a + (b - a) * t
+        J.tube([p - d * 0.025, p + d * 0.025], [thick * 1.06] * 2, 7, "#7d6a3e", caps=(False, False))
+
+
+def armful(J, at, wide, n):
+    """Loose dried stalks carried across both arms, each lying a little its own way."""
+    at = np.asarray(at, float)
+    for _ in range(n):
+        a, e = J.r.uniform(0, 2 * math.pi), math.sqrt(J.r.uniform(0, 1))
+        o = at + [0.075 * e * math.cos(a), J.r.uniform(-0.10, 0.10), 0.095 * e * math.sin(a)]
+        l = np.array([J.r.normal(0, 0.09), 1, J.r.normal(-0.02, 0.07)]) * wide * J.r.uniform(0.38, 0.54)
+        stalk(J, o - l, o + l, J.r.uniform(0.028, 0.042), J.r.choice(["#c9b27a", "#d8c78f", "#b89d62", "#a98f58"]), "#e0d2a4")
 
 
 def wheel(J, at, radius, axis=(0, 1, 0), spokes=8, c="#7c6248"):
@@ -884,7 +997,7 @@ def rails(J, line, z, posts=2.0, high=1.15, bars=(0.35, 0.72, 1.05), c="#8b7559"
 # ---------------------------------------------------------------- the works
 
 TIMBER, OLD, PALE = "#6f5843", "#5b4838", "#a58a66"
-LOW, FIRE, STILL, CURE = -1.37, -3.66, -3.95, -1.40      # floors
+LOW, FIRE, STILL, CURE = -1.37, -3.66, -3.95, -2.40      # floors
 PANS = [(-2.1, 0.90), (-0.6, 1.10), (0.9, 1.30), (2.9, 1.40), (4.8, 1.60)]
 
 
@@ -905,18 +1018,22 @@ def cattle_mill():
             J.beam((x, y, 0.25), (x, y, 6.5), 0.36, 0.36, TIMBER)
     for y in at[1:-1]:
         J.beam((e, y, 0.25), (e, y, 6.5), 0.36, 0.36, TIMBER)
-        J.beam((-6.35, y, 3.2), (-6.35, y, 6.5), 0.30, 0.30, TIMBER)
+        J.beam((-6.72, y, 3.05), (-6.72, y, 6.5), 0.30, 0.30, TIMBER)      # on the wall shared with the boiling house
     J.beam((e, -e, 6.6), (e, e, 6.6), 0.30, 0.30, TIMBER)
-    J.beam((-6.35, -e, 6.6), (-6.35, e, 6.6), 0.30, 0.30, TIMBER)
+    J.beam((-6.72, -e, 6.6), (-6.72, e, 6.6), 0.30, 0.30, TIMBER)
     for x in at:                                            # the frames, as in Ligon's section
         deep = 0.60 if x == 0 else 0.34
         J.beam((x, -e - 0.2, 6.45), (x, e + 0.2, 6.45), 0.40 if x == 0 else 0.26, deep, TIMBER)
+        full = abs(x) != 3.05
         for s in (-1, 1):
-            J.beam((x, s * 3.1, 6.7), (x, s * 3.1, 9.55), 0.18, 0.20, TIMBER)
-            J.beam((x, s * 2.6, 6.7), (x, s * 1.1, 9.45), 0.14, 0.16, TIMBER)
-            J.beam((x, s * 0.5, 9.5), (x, s * 1.5, 11.0), 0.13, 0.15, TIMBER)
-            J.beam((x, s * (e - 0.1), 3.2), (x, s * 3.1, 6.3), 0.18, 0.22, TIMBER)
-        J.beam((x, -3.3, 9.5), (x, 3.3, 9.5), 0.18, 0.20, TIMBER)
+            if full:
+                J.beam((x, s * 3.1, 6.7), (x, s * 3.1, 9.55), 0.18, 0.20, TIMBER)
+                J.beam((x, s * 2.6, 6.7), (x, s * 1.1, 9.45), 0.14, 0.16, TIMBER)
+                J.beam((x, s * 0.5, 9.5), (x, s * 1.5, 11.0), 0.13, 0.15, TIMBER)
+            if full or s > 0:
+                J.beam((x, s * (e - 0.1), 3.2), (x, s * 3.1, 6.3), 0.18, 0.22, TIMBER)
+        if full or x < 0:
+            J.beam((x, -3.3, 9.5), (x, 3.3, 9.5), 0.18, 0.20, TIMBER)
     for x in at:                                            # outside props
         for s in (-1, 1):
             if s < 0 and abs(x) < 5:
@@ -924,7 +1041,7 @@ def cattle_mill():
             J.beam((x, s * (e + 2.1), 0.0), (x, s * (e + 0.1), 2.5), 0.17, 0.20, TIMBER)
     for y in at[1:-1]:
         J.beam((e + 2.1, y, 0.0), (e + 0.1, y, 2.5), 0.17, 0.20, TIMBER)
-    gable_roof(P, J, -6.55, 6.55, 6.35, 6.82, 12.45, "shingle", over=1.12, bare=[(-5.6, 5.6, -1)], step=1.64, timber=TIMBER, lath=99)
+    gable_roof(P, J, -6.55, 6.55, 6.35, 6.82, 12.45, "shingle", over=1.12, bare=[(-5.4, 5.4, -1)], step=3.1, timber=TIMBER, lath=99)
     for z, y in ((8.6, -4.35), (10.5, -2.2)):               # purlins across the open side
         J.beam((-6.8, y, z - 0.05), (6.8, y, z - 0.05), 0.14, 0.16, TIMBER)
     thing("cattle_mill", P)
@@ -982,16 +1099,16 @@ def boiling_house():
     lift = LOW - b
     top = LOW + 3.5 - b
     sill = LOW + 0.95 - b
-    # south and north ends, each with a door and a window
+    # south and north ends, each with two wide openings, as on the plan
     ridge = 7.0 - 1.37 - 0.12 + 1.37 - 1.37
     g = ridge - (LOW + 3.5)
-    wall(P, J, (x0, y0), (x1, y0), top, t, [(3.4, lift, 4.8, lift + 2.2), (6.1, lift + 1.2, 7.0, lift + 2.3)], "coral", "smoke", gable=g, z=b)
-    wall(P, J, (x1, y1), (x0, y1), top, t, [(3.6, lift, 5.0, lift + 2.2), (1.4, lift + 1.2, 2.3, lift + 2.3)], "coral", "smoke", gable=g, z=b)
+    wall(P, J, (x0, y0), (x1, y0), top, t, [(2.6, lift, 4.4, lift + 2.3), (5.8, lift + 0.9, 7.2, lift + 2.2)], "coral", "smoke", gable=g, z=b)
+    wall(P, J, (x1, y1), (x0, y1), top, t, [(4.2, lift, 6.2, lift + 2.3), (7.0, lift + 1.0, 8.0, lift + 2.2)], "coral", "smoke", gable=g, z=b)
     # the west wall is cut down to a sill so that the coppers can be seen; both corners stand full height
-    wall(P, J, (x0, y0 + 2.7), (x0, y0), top, t, [(0.9, lift + 1.2, 1.8, lift + 2.4)], "coral", "smoke", z=b)
-    wall(P, J, (x0, y1), (x0, y1 - 0.9), top, t, [], "coral", "smoke", z=b)
-    mouths = [(y1 - 0.9 - y - 0.35, 0.35, y1 - 0.9 - y + 0.35, 1.05) for y, _ in reversed(PANS)]
-    wall(P, J, (x0, y1 - 0.9), (x0, y0 + 2.7), sill, t, mouths, "coral", "smoke", z=b)
+    wall(P, J, (x0, y0 + 2.7), (x0, y0), top, t, [(1.2, lift, 2.05, lift + 2.1)], "coral", "smoke", z=b, ends="fc")    # with the door to the stair
+    wall(P, J, (x0, y1), (x0, y1 - 0.9), top, t, [], "coral", "smoke", z=b, ends="cf")
+    mouths = [(y1 - 0.9 - y - 0.35, 0.24, y1 - 0.9 - y + 0.35, 1.05) for y, _ in reversed(PANS)]
+    wall(P, J, (x0, y1 - 0.9), (x0, y0 + 2.7), sill, t, mouths, "coral", "smoke", z=b, ends="jj")
     # the wall shared with the mill
     wall(P, J, (x1, y0), (x1, y1), 3.05 - b, t, [(6.9 + 3.55, 3.9, 6.9 + 4.75, 3.9 + 2.0)], "coral", "smoke", z=b)
     P.panel((x0 + t, y0 + t, LOW), (1, 0, 0), (0, 1, 0), [(0, 0), (x1 - x0 - 2 * t, 0), (x1 - x0 - 2 * t, y1 - y0 - 2 * t), (0, y1 - y0 - 2 * t)], "flags")
@@ -1001,11 +1118,15 @@ def boiling_house():
         x = x1 - t - 0.29 * i
         J.box((x - 0.29, 3.6, LOW), (x, 4.7, min(-0.02, z + 0.13)), "#a4967e")
     J.box((x1 - t, 3.6, LOW), (x1, 4.7, -0.01), "#a4967e")
+    q, up = t * g / ((x1 - x0) / 2), 3.05 - LOW - 3.5        # its two ends stand higher than the end walls that meet it there
+    P.panel((x1 - t, y0, LOW + 3.5), (1, 0, 0), (0, 0, 1), [(0, q), (t, 0), (t, up), (0, up)], "coral")
+    P.panel((x1, y1, LOW + 3.5), (-1, 0, 0), (0, 0, 1), [(0, 0), (t, q), (t, up), (0, up)], "coral")
     # posts and plate that carry the open side of the roof
     M = place((x0 + x1) / 2, 0, LOW + 3.5, 90)
     R, Q = Paint(r), Print()
     half = (x1 - x0) / 2
-    gable_roof(Q, R, y0 + 0.05, y1 - 0.05, half, 0.0, g, "shingle", over=0.35, bare=[(y0 + 1.5, y1 - 1.0, 1)], step=1.7, timber=OLD, lath=99, end_over=0.30)
+    down = math.hypot(half, g) / half                        # along the slope for each metre across; the east side stops at the wall
+    gable_roof(Q, R, y0 + 0.05, y1 - 0.05, half, 0.0, g, "shingle", over=(-t * down, 0.35), bare=[(y0 + 1.5, y1 - 1.0, 1)], step=1.7, timber=OLD, lath=99, end_over=0.30)
     move(P, Q, M)
     J.put(R, M)
     J.beam((x0 + 0.3, y0, LOW + 3.42), (x0 + 0.3, y1, LOW + 3.42), 0.22, 0.24, OLD)
@@ -1026,9 +1147,6 @@ def boiling_house():
     for s in (-1, 1):
         for q in (0.12, 0.32, 0.52):
             J.beam((xm + s * 0.62, -3.6, z + q), (xm + s * 0.62, 4.6, z + q), 0.03, 0.13, "#4c3c30", up=(s * 0.8, 0, 0.6))
-    # doors standing open
-    J.box((-11.55, -7.75, LOW + 0.02), (-11.47, -6.95, LOW + 2.1), "#6b4f39")
-    J.box((-11.55, 6.95, LOW + 0.02), (-11.47, 7.75, LOW + 2.1), "#6b4f39")
     thing("boiling_house", P)
     thing("boiling_house", J)
 
@@ -1082,49 +1200,51 @@ def cisterns():
     J = Paint(seed("cistern"))
     tub(J, (-8.6, 4.85), (-7.15, 6.25), LOW, 0.76, "#8b8a86", "#8d9358", 0.60)
     J.tube([(-7.12, 5.5, LOW + 1.2), (-7.35, 5.5, LOW + 1.18), (-7.45, 5.5, LOW + 0.85)], [0.06, 0.06, 0.06], 7, "#77767a")
+    tub(J, (-9.62, 4.85), (-8.95, 6.0), LOW, 0.55, "#7d654c", "#c9c4b4", 0.42)          # lime water or lye
     thing("juice_pipe", J)
     J = Paint(seed("cooling"))
-    tub(J, (-14.25, -5.32), (-12.2, -4.05), LOW, 0.60, "#86725a", "#4a2712", 0.42)
+    tub(J, (-14.25, -4.95), (-12.2, -3.65), LOW, 0.60, "#86725a", "#4a2712", 0.42)
     thing("cooling_cistern", J)
 
 
-def pot(J, x, y, z, fill, by=0.06, wide=0.41, deep=0.76, inner=True):
-    """A pot of board: square at the top, pointed below. z is the level of its top."""
-    a, b = wide / 2, 0.035
-    c = J.tone("#c3a273", by)
-    p = [(x - a, y - a, z), (x + a, y - a, z), (x + a, y + a, z), (x - a, y + a, z), (x - b, y - b, z - deep), (x + b, y - b, z - deep), (x + b, y + b, z - deep), (x - b, y + b, z - deep)]
-    J.add(p, [(4, 5, 1, 0), (5, 6, 2, 1), (6, 7, 3, 2), (7, 4, 0, 3)], [[c * 0.75, c * 0.75, c, c]] * 4)
-    e = a - 0.03
-    J.add([(x - a, y - a, z), (x + a, y - a, z), (x + a, y + a, z), (x - a, y + a, z), (x - e, y - e, z), (x + e, y - e, z), (x + e, y + e, z), (x - e, y + e, z)],
-          [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], c * 1.05)
-    if inner:
-        J.add([(x - e, y - e, z - 0.05), (x + e, y - e, z - 0.05), (x + e, y + e, z - 0.05), (x - e, y + e, z - 0.05)], [(0, 1, 2, 3)], lin(fill) * J.r.uniform(0.85, 1.15))
+def pot(J, x, y, z, fill, pan=None):
+    """A cone of fired clay, point down, brown sugar at its top. z is the level of its rim."""
+    n, turn = 7, J.r.uniform(0, 1)
+    c = J.tone(J.r.choice(["#a85f3f", "#b56d49", "#9c5638"]), 0.10)
+    ring = lambda q, h: [(x + q * math.cos(2 * math.pi * (i + turn) / n), y + q * math.sin(2 * math.pi * (i + turn) / n), z + h) for i in range(n)]
+    out, rim, tip = ring(0.20, 0.0), ring(0.172, 0.0), (x, y, z - 0.70)
+    J.add(out + [tip], [(i, n, (i + 1) % n) for i in range(n)], [[c, c * 0.7, c]] * n, soft=True)
+    J.add(out + rim, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], c * 1.15)
+    J.add(ring(0.174, -0.035), [tuple(range(n))], lin(fill) * J.r.uniform(0.85, 1.15))
+    if pan is not None:
+        J.lathe([(0.10, 0.0), (0.17, 0.11), (0.14, 0.10), (0.01, 0.06)], 7, (x, y, pan), ["#8f5236", "#a9623f", "#4a2515", "#3a1c10"])
 
 
 def filling_room():
     r = seed("filling")
     J = Paint(r)
-    x0, x1, y0, y1, z = -10.0, -7.12, -6.2, 2.5, LOW + 1.2
-    spots = [(x1 - 0.25, y) for y in np.arange(y0 + 0.25, y1 - 0.1, 0.44)] + [(x0 + 0.25, y) for y in np.arange(y0 + 0.25, y1 - 0.8, 0.44)]
-    spots += [(x, y0 + 0.25) for x in np.arange(x0 + 0.69, x1 - 0.6, 0.44)] + [(x, y1 - 0.25) for x in np.arange(x0 + 1.2, x1 - 0.6, 0.44)]
+    x0, x1, y0, y1, z = -9.95, -7.12, -6.2, 3.3, LOW + 1.2
+    a = 0.27
+    spots = [(x1 - a, y) for y in np.arange(y0 + a, y1 - 0.1, 0.50)] + [(x0 + a, y) for y in np.arange(y0 + a, y1 - 0.9, 0.50)]
+    spots += [(x, y0 + a) for x in np.arange(x0 + a + 0.50, x1 - 0.6, 0.50)] + [(x, y1 - a) for x in np.arange(x0 + 1.4, x1 - 0.6, 0.50)]
     for x, y in spots:
-        pot(J, x, y, z, r.choice(["#8a5a2c", "#a87a42", "#6f4420"]))
-    for a, b in ((x0 + 0.02, x0 + 0.48), (x1 - 0.48, x1 - 0.02)):
-        for x in (a, b):
-            J.beam((x, y0, z - 0.16), (x, y1, z - 0.16), 0.05, 0.10, PALE)
-        for y in np.arange(y0 + 0.05, y1, 1.7):
-            for x in (a, b):
+        pot(J, x, y, z, r.choice(["#7a4a24", "#94642f", "#5f3a1c"]))
+    for p, q in ((x0 + 0.02, x0 + 0.52), (x1 - 0.52, x1 - 0.02)):
+        for x in (p, q):
+            J.beam((x, y0, z - 0.10), (x, y1, z - 0.10), 0.05, 0.10, PALE)
+        for y in np.arange(y0 + 0.05, y1, 1.85):
+            for x in (p, q):
                 J.beam((x, y, LOW), (x, y, z - 0.1), 0.08, 0.08, PALE)
-    for a, b in ((y0 + 0.02, y0 + 0.48), (y1 - 0.48, y1 - 0.02)):
-        for y in (a, b):
-            J.beam((x0, y, z - 0.16), (x1, y, z - 0.16), 0.05, 0.10, PALE)
-    J.beam((x0 - 0.1, y0, LOW + 0.45), (x0 - 0.1, y1, LOW + 0.45), 0.05, 0.9, "#7a634b")
+    for p, q in ((y0 + 0.02, y0 + 0.52), (y1 - 0.52, y1 - 0.02)):
+        for y in (p, q):
+            J.beam((x0, y, z - 0.10), (x1, y, z - 0.10), 0.05, 0.10, PALE)
     thing("filling_room", J)
 
 
 def fire_room():
     r = seed("fire")
-    P, J = Print(), Paint(r)
+    P, J, E = Print(), Paint(r), Paint(r)
+    E.least = 0.10                                           # embers
     x0, x1, y0, y1 = -18.1, -14.9, -6.9, 6.9
     P.panel((x0 - 0.5, y0, FIRE), (1, 0, 0), (0, 1, 0), [(0, 0), (x1 - x0 + 0.5, 0), (x1 - x0 + 0.5, y1 - y0), (0, y1 - y0)], "floor")
     for y, _ in PANS:                                       # five arched mouths in worked stone
@@ -1139,23 +1259,23 @@ def fire_room():
             J.add([p[i], p[i + 1], p[k + i + 1], p[k + i]], [(3, 2, 1, 0)], c)
             J.add([p[k + i], p[k + i + 1], p[3 * k + i + 1], p[3 * k + i]], [(3, 2, 1, 0)], c * 0.9)
             J.add([p[i], p[i + 1], p[2 * k + i + 1], p[2 * k + i]], [(0, 1, 2, 3)], [[lin("#4a3a30"), lin("#4a3a30"), lin("#1c1310"), lin("#1c1310")]])
-        J.add(p[2 * k:3 * k], [tuple(range(k))[::-1]], [[lin("#d8622a") if 0 < i < k - 1 and (i < 3 or i > k - 4) else lin("#4a1d10") for i in range(k)][::-1]])
-        J.add([(x1 + 0.45, y - 0.33, FIRE + 0.05), (X, y - 0.33, FIRE + 0.05), (X, y + 0.33, FIRE + 0.05), (x1 + 0.45, y + 0.33, FIRE + 0.05)], [(0, 1, 2, 3)], [[lin("#e8803a"), lin("#6d4a38"), lin("#6d4a38"), lin("#e8803a")]])
+        E.add(p[2 * k:3 * k], [tuple(range(k))[::-1]], [[lin("#d8622a") if 0 < i < k - 1 and (i < 3 or i > k - 4) else lin("#2c120b") for i in range(k)][::-1]])
+        E.add([(x1 + 0.45, y - 0.33, FIRE + 0.05), (X, y - 0.33, FIRE + 0.05), (X, y + 0.33, FIRE + 0.05), (x1 + 0.45, y + 0.33, FIRE + 0.05)], [(0, 1, 2, 3)], [[lin("#e8803a"), lin("#6d4a38"), lin("#6d4a38"), lin("#e8803a")]])
         J.add([(x1 + 0.2, y - 0.33, FIRE + 0.055), (X - 0.5, y - 0.4, FIRE + 0.012), (X - 0.5, y + 0.4, FIRE + 0.012), (x1 + 0.2, y + 0.33, FIRE + 0.055)], [(0, 1, 2, 3)], lin("#5c5049"))
     # a lean-to of shingles on posts, open to the west, left open over the two southern mouths
     hi, lo = np.array([x1 - 0.02, 0, -0.62]), np.array([x0 - 0.35, 0, -1.42])
     d, n = unit(lo - hi), unit(np.cross(lo - hi, (0, -1, 0)))
     n = n if n[2] > 0 else -n
     long = np.linalg.norm(lo - hi)
-    ya, yb = 1.95, y1 + 0.1
+    ya, yb = 1.95, y1 - 0.45
     P.panel(lo + n * 0.10 + [0, yb, 0], (0, -1, 0), -d, [(0, 0), (yb - ya, 0), (yb - ya, long), (0, long)], "shingle")
     J.add([hi + [0, ya, 0], hi + [0, yb, 0], lo + [0, yb, 0], lo + [0, ya, 0]], [(3, 2, 1, 0) if n[2] < 0 else (0, 1, 2, 3)][::1], lin("#4a3a2e"))
     J.add([lo + [0, ya, 0], lo + [0, yb, 0], lo + n * 0.1 + [0, yb, 0], lo + n * 0.1 + [0, ya, 0]], [(3, 2, 1, 0)], lin("#6d6458"))
     J.add([lo + [0, ya, 0], hi + [0, ya, 0], hi + n * 0.1 + [0, ya, 0], lo + n * 0.1 + [0, ya, 0]], [(0, 1, 2, 3)], lin("#6d6458"))
     for y in np.arange(-3.3, yb, 1.05):
         J.beam(hi + [0, y, -0.05], lo + [0, y, -0.05], 0.09, 0.12, TIMBER)
-    J.beam((x0 - 0.05, -3.5, -1.50), (x0 - 0.05, y1, -1.50), 0.16, 0.18, TIMBER)
-    for y in (-3.4, 0.0, 3.4, 6.8):
+    J.beam((x0 - 0.05, -3.5, -1.50), (x0 - 0.05, y1 - 0.45, -1.50), 0.16, 0.18, TIMBER)
+    for y in (-3.4, 0.0, 3.2, 6.3):
         J.beam((x0 - 0.05, y, FIRE - 0.1), (x0 - 0.05, y, -1.55), 0.18, 0.18, TIMBER)
     # the stair down at the south-west corner
     for i in range(12):
@@ -1173,29 +1293,49 @@ def fire_room():
     J.add([(-15.7, 7.3, FIRE + 7.01), (-15.15, 7.3, FIRE + 7.01), (-15.15, 7.9, FIRE + 7.01), (-15.7, 7.9, FIRE + 7.01)], [(0, 1, 2, 3)], lin("#1a1513"))
     thing("fire_room", P)
     thing("fire_room", J)
+    thing("fire_room", E)
 
 
 def wood_pile():
     r = seed("wood")
+    J = Paint(r)                                             # dried cane, long and low
+    n = 7
+    prof = [(-1.02, 0.0), (-1.04, 0.95), (-0.78, 1.28), (0.0, 1.45), (0.78, 1.28), (1.04, 0.95), (1.02, 0.0)]
+    pts = [(x * (1 + r.uniform(-0.05, 0.05)), y, z * (1 + r.uniform(-0.05, 0.05))) for y in np.linspace(-2.9, 2.9, n) for x, z in prof]
+    f = [(i * 7 + j, i * 7 + j + 1, (i + 1) * 7 + j + 1, (i + 1) * 7 + j) for i in range(n - 1) for j in range(6)]
+    P = Print()
+    P.sheet(pts, f, [(y, q) for y in np.linspace(0, 5.8, n) for q in (0, 0.95, 1.35, 2.15, 2.95, 3.35, 4.3)], "stalks:dry")
+    P.sheet(pts[:7], [tuple(range(7))[::-1]], prof, "ends")
+    P.sheet(pts[-7:], [tuple(range(7))], prof, "ends")
+    for _ in range(280):
+        k = r.uniform(0, 5.999)
+        i = int(k)
+        a, b = np.array(prof[i]), np.array(prof[i + 1])
+        x, z = (a + (b - a) * (k - i)) * r.uniform(0.98, 1.05)
+        y = r.uniform(-2.5, 2.5)
+        l, t = r.uniform(0.35, 0.75), r.normal(0, 0.10)
+        w = unit(np.append(b - a, 0)[[0, 2, 1]]) * 0.035
+        c = J.tone(r.choice(["#b9a474", "#a18a5c", "#cbbb8c", "#8d7850"]), 0.1)
+        p = np.array([x, y, z])
+        d = np.array([t * w[0] * 8, l, t * w[2] * 8])
+        J.add([p - d - w, p - d + w, p + d + w, p + d - w], [(0, 1, 2, 3)], c, leaf=True)
+    for y in (-1.5, 0.2, 1.7):                               # weighted with poles
+        for (x0, z0), (x1, z1) in zip(prof[1:-1], prof[2:-1]):
+            J.beam((x0 * 1.04, y, z0 * 1.03), (x1 * 1.04, y, z1 * 1.03), 0.07, 0.05, OLD)
+    for y in (-5, 1.6):
+        thing("wood_pile", P, place(-24.6, y, ground(-24.6, y) - 0.02), share="dried_cane")
+        thing("wood_pile", J, place(-24.6, y, ground(-24.6, y) - 0.02), share="dried_cane_loose")
     J = Paint(r)
-    for x in np.arange(-0.52, 0.6, 0.35):
-        J.beam((x, -2.5, 0.05), (x, 2.5, 0.05), 0.12, 0.1, OLD)
-    row = 0
-    z = 0.2
-    while z < 1.45:
-        for y in np.arange(-2.45 + 0.12 * (row % 2) + 0.10 * row * 0.4, 2.5 - 0.04 * row, 0.24):
-            a = r.uniform(0.10, 0.135)
-            c = r.choice(["#8a6a4c", "#7b5d44", "#9b7b58"])
-            e = r.uniform(-0.09, 0.09)
-            n = int(r.choice([3, 4, 5]))
-            p, q = np.array([-0.6 + e, y, z]), np.array([0.6 + e, y, z])
-            J.tube([p, q], [a, a * r.uniform(0.9, 1.05)], n, c, by=0.15, soft=False)
-            for s, w in ((p, -1), (q, 1)):
-                pass
+    z, row = 0.12, 0
+    while z < 1.15:
+        for y in np.arange(-1.4 + 0.12 * (row % 2) + 0.03 * row, 1.5 - 0.03 * row, 0.24):
+            a, e = r.uniform(0.10, 0.135), r.uniform(-0.08, 0.08)
+            J.tube([(-0.6 + e, y, z), (0.6 + e, y, z)], [a, a * r.uniform(0.9, 1.05)], 6, r.choice(["#8a6a4c", "#7b5d44", "#9b7b58"]), by=0.15, soft=False)
+            for q in (-0.605, 0.605):
+                J.add([(q + e, y + a * 0.86 * math.cos(w), z + a * 0.86 * math.sin(w)) for w in np.linspace(0, 2 * math.pi, 6, endpoint=False)], [tuple(range(6))], J.tone("#c9a878", 0.1))
         z += 0.205
         row += 1
-    for k, y in enumerate((-3, 3)):
-        thing("wood_pile", J, place(-23, y, ground(-23, y) - 0.02), share="wood_pile")
+    thing("wood_pile", J, place(-23.6, 7.4, ground(-23.6, 7.4) - 0.02))
 
 
 def still_house():
@@ -1205,21 +1345,21 @@ def still_house():
     # built about its own middle; long side east to west
     a, b = lx / 2, ly / 2
     d = 0.5
-    wall(P, J, (-a, -b), (a, -b), 2.6 + d, t, [(0.55, d, 3.7, d + 2.15)], "coral", "smoke", z=-d)
+    wall(P, J, (-a, -b), (a, -b), 2.6 + d, t, [(1.0, d, 4.35, d + 2.2)], "coral", "smoke", z=-d)
     wall(P, J, (a, -b), (a, b), 2.6 + d, t, [], "coral", "smoke", gable=1.65, z=-d)
     wall(P, J, (a, b), (-a, b), 2.6 + d, t, [(1.2, d + 1.0, 2.0, d + 1.9)], "coral", "smoke", z=-d)
     wall(P, J, (-a, b), (-a, -b), 2.6 + d, t, [(1.1, d + 1.0, 2.2, d + 1.9)], "coral", "smoke", gable=1.65, z=-d)
-    gable_roof(P, J, -a + 0.05, a - 0.05, b, 2.6, 4.25, "shingle", over=0.35, bare=[(-2.2, 0.9, -1)], step=1.2, timber=OLD, lath=99, end_over=0.25)
+    gable_roof(P, J, -a + 0.05, a - 0.05, b, 2.6, 4.25, "shingle", over=0.35, bare=[(-1.5, 2.3, -1)], step=1.2, timber=OLD, lath=99, end_over=0.25)
     P.panel((-a + t, -b + t, 0.02), (1, 0, 0), (0, 1, 0), [(0, 0), (lx - 2 * t, 0), (lx - 2 * t, ly - 2 * t), (0, ly - 2 * t)], "flags")
-    for x, wide in ((-1.05, 1.4), (0.42, 1.1)):             # two stills on their hearths, with bent necks
+    for x, wide, y in ((-0.72, 1.4, 0.18), (1.22, 1.1, 0.46)):             # two stills on their hearths, with bent necks
         q = wide / 2
-        J.lathe([(q + 0.12, 0.0), (q + 0.12, 0.55), (q - 0.05, 0.60)], 12, (x, 0.28, 0), ["#8a6f55", "#7c624b", "#6b5440"], soft=False)
-        J.lathe([(q * 0.98, 0.55), (q, 0.85), (q * 0.80, 1.12), (q * 0.36, 1.28), (q * 0.30, 1.50), (q * 0.36, 1.62), (0.02, 1.72)], 14, (x, 0.28, 0), ["#8a4a2c", "#c97a48", "#d98a55", "#b0683c", "#c97a48", "#d98a55", "#c97a48"])
-        J.tube([(x, 0.28, 1.6), (x + 0.28, 0.24, 1.68), (x + 0.62, 0.12, 1.35), (x + 0.75, 0.0, 0.85)], [0.10, 0.085, 0.065, 0.045], 8, "#c97a48")
-    tub(J, (1.15, -1.0), (1.98, 1.0), 0, 0.7, "#86725a", "#5a3a1e", 0.55)
-    J.box((1.3, 1.3, 2.4), (1.95, 1.95, 5.1), "#b3a68e")
-    J.box((1.24, 1.24, 5.1), (2.01, 2.01, 5.28), "#a0937c")
-    m = place(-19.0, 8.6, STILL)
+        J.lathe([(q + 0.12, 0.0), (q + 0.12, 0.55), (q - 0.05, 0.60)], 12, (x, y, 0), ["#8a6f55", "#7c624b", "#6b5440"], soft=False)
+        J.lathe([(q * 0.98, 0.55), (q, 0.85), (q * 0.80, 1.12), (q * 0.36, 1.28), (q * 0.30, 1.50), (q * 0.36, 1.62), (0.02, 1.72)], 14, (x, y, 0), ["#8a4a2c", "#c97a48", "#d98a55", "#b0683c", "#c97a48", "#d98a55", "#c97a48"])
+        J.tube([(x, y, 1.6), (x - 0.10, y - 0.32, 1.70), (x - 0.12, y - 0.72, 1.40), (x - 0.12, y - 0.92, 0.80)], [0.10, 0.085, 0.065, 0.045], 8, "#c97a48")
+    tub(J, (-0.10, -1.18), (1.98, -0.42), 0, 0.55, "#86725a", "#5a3a1e", 0.42)
+    J.box((-2.2, 0.62, 0.0), (-1.5, 1.25, 5.1), "#b3a68e")
+    J.box((-2.26, 0.56, 5.1), (-1.44, 1.31, 5.28), "#a0937c")
+    m = place(-19.1, 8.5, STILL)
     Q, K = Print(), Paint(r)
     move(Q, P, m)
     K.put(J, m)
@@ -1227,74 +1367,82 @@ def still_house():
     thing("still_house", K)
 
 
-CUT = (-29.25 + 0.9, -18.2)                                # where the curing house is opened
+CUT = (-9.6, 0.65)                                          # the end of the curing house that is opened
+POTS = CURE + 2.54                                          # its pot floor
 
 
 def curing_house():
     r = seed("cure")
     P, J = Print(), Paint(r)
     x0, x1, y0, y1, t = -29.25, 1.25, -27.1, -14.9, 0.6
-    b = CURE - 1.6
-    lift, top, g = 1.6, 6.6, 4.5
-    south = [(x - x0, lift + 2.0, x - x0 + 0.75, lift + 3.1) for x in (-15.0, -10.6, -6.2, -1.8)]
+    d = 0.6
+    b = CURE - d
+    top, g = 5.6 + d, 4.3
     # the south wall is cut down over the open end
-    wall(P, J, (x0, y0), (CUT[0], y0), top, t, [], "coral", "coral", z=b)
-    wall(P, J, (CUT[0], y0), (CUT[1], y0), lift + 0.35, t, [], "coral", "coral", z=b)
-    wall(P, J, (CUT[1], y0), (x1, y0), top, t, [(a - (CUT[1] - x0), z0, c - (CUT[1] - x0), z1) for a, z0, c, z1 in south], "coral", "coral", z=b)
-    wall(P, J, (x1, y0), (x1, y1), top, t, [(5.2, lift, 6.9, lift + 2.5), (5.7, lift + 5.6, 6.4, lift + 6.5)], "coral", "coral", gable=g, z=b)
-    wall(P, J, (x1, y1), (x0, y1), top, t, [(15.6, lift, 17.2, lift + 2.4)] + [(x, lift + 2.0, x + 0.75, lift + 3.1) for x in (3.6, 8.0, 12.4, 21.0, 25.4)], "coral", "coral", z=b)
-    wall(P, J, (x0, y1), (x0, y0), top, t, [(5.6, lift + 1.8, 6.4, lift + 2.9), (5.7, lift + 5.6, 6.4, lift + 6.5)], "coral", "coral", gable=g, z=b)
-    M = place(0, (y0 + y1) / 2, CURE + 5.0)
+    wall(P, J, (x0, y0), (CUT[0], y0), top, t, [(x, d + 3.3, x + 0.55, d + 4.3) for x in (5.0, 14.0)], "coral", "coral", z=b, ends="cf")
+    wall(P, J, (CUT[0], y0), (CUT[1], y0), d + 0.55, t, [], "coral", "coral", z=b, ends="jj")
+    wall(P, J, (CUT[1], y0), (x1, y0), top, t, [], "coral", "coral", z=b, ends="fc")
+    wall(P, J, (x1, y0), (x1, y1), top, t, [], "coral", "coral", gable=g, z=b)
+    wall(P, J, (x1, y1), (x0, y1), top, t, [(12.0, d + 2.54, 13.4, d + 4.8), (17.0, d, 18.4, d + 2.1)], "coral", "coral", z=b)
+    wall(P, J, (x0, y1), (x0, y0), top, t, [(5.7, d + 6.3, 6.4, d + 7.3)], "coral", "coral", gable=g, z=b)
+    M = place(0, (y0 + y1) / 2, CURE + 5.6)
     R, Q = Paint(r), Print()
-    gable_roof(Q, R, x0 + 0.05, x1 - 0.05, 6.1, 0.0, 4.45, "shingle", over=0.45, bare=[(CUT[0] - 0.35, CUT[1] + 0.35, -1)], step=1.53, timber=TIMBER, lath=99, end_over=0.30)
+    gable_roof(Q, R, x0 + 0.05, x1 - 0.05, 6.1, 0.0, 4.35, "shingle", over=0.45, bare=[(CUT[0] - 0.2, CUT[1] + 0.2, -1)], step=1.7, timber=TIMBER, lath=99, end_over=0.30)
     move(P, Q, M)
     J.put(R, M)
     for z in (1.5, 3.0):
-        y = y0 + 6.1 * z / 4.45 + 0.1
-        J.beam((x0 + 0.2, y, CURE + 5.0 + z), (CUT[1] + 0.8, y, CURE + 5.0 + z), 0.14, 0.16, TIMBER)
-    P.panel((x0 + t, y0 + t, CURE), (1, 0, 0), (0, 1, 0), [(0, 0), (x1 - x0 - 2 * t, 0), (x1 - x0 - 2 * t, y1 - y0 - 2 * t), (0, y1 - y0 - 2 * t)], "flags")
-    # tie beams, and the wall plate over the open end
-    for x in np.arange(x0 + 1.6, CUT[1] + 1, 3.06):
-        J.beam((x, y0 + 0.2, CURE + 5.0), (x, y1 - 0.2, CURE + 5.0), 0.20, 0.24, TIMBER)
-        J.beam((x, (y0 + y1) / 2, CURE + 5.0), (x, (y0 + y1) / 2, CURE + 9.3), 0.16, 0.16, TIMBER)
-    J.beam((CUT[0] - 0.2, y0 + 0.3, CURE + 4.9), (CUT[1] + 0.2, y0 + 0.3, CURE + 4.9), 0.24, 0.22, TIMBER)
-    for x in (CUT[0] + 3.4, CUT[0] + 6.8):
-        J.beam((x, y0 + 0.3, CURE + 0.3), (x, y0 + 0.3, CURE + 4.8), 0.24, 0.24, TIMBER)
+        y = y0 + 6.1 * z / 4.35 + 0.1
+        J.beam((CUT[0] - 0.8, y, CURE + 5.6 + z), (x1 + 0.1, y, CURE + 5.6 + z), 0.14, 0.16, TIMBER)
+    inner = [(x0 + t, y0 + t), (x1 - t, y1 - t)]
+    P.panel((x0 + t, y0 + t, CURE), (1, 0, 0), (0, 1, 0), [(0, 0), (x1 - x0 - 2 * t, 0), (x1 - x0 - 2 * t, y1 - y0 - 2 * t), (0, y1 - y0 - 2 * t)], "flags", 0.8)
+    # tie beams, and the plate over the open end
+    for x in (-8.6, -5.2, -1.8):
+        J.beam((x, y0 + 0.2, CURE + 5.6), (x, y1 - 0.2, CURE + 5.6), 0.20, 0.24, TIMBER)
+        J.beam((x, (y0 + y1) / 2, CURE + 5.6), (x, (y0 + y1) / 2, CURE + 9.8), 0.16, 0.16, TIMBER)
+        J.beam((x, y0 + 0.32, b + d + 0.5), (x, y0 + 0.32, CURE + 5.5), 0.22, 0.22, TIMBER)
+    J.beam((CUT[0] - 0.2, y0 + 0.3, CURE + 5.55), (CUT[1] + 0.2, y0 + 0.3, CURE + 5.55), 0.24, 0.22, TIMBER)
+    # the raised floor on its posts, left open under the pots so that they drip into gutters
+    for x in np.arange(CUT[0] + 0.3, CUT[1] + 0.2, 1.62):
+        J.beam((x, y0 + t - 0.3, POTS - 0.16), (x, y1 - t, POTS - 0.16), 0.16, 0.24, OLD)
+        for y in (-26.2, -22.6, -19.3, -15.9):
+            J.beam((x, y, CURE), (x, y, POTS - 0.28), 0.16, 0.16, OLD)
+    for y in np.arange(-22.15, -19.7, 0.30):                 # the passage down the middle
+        J.beam((CUT[0] - 0.2, y, POTS - 0.01), (x1 - t, y, POTS - 0.01), 0.28, 0.05, "#967a59", by=0.14)
     # a partition closes off the part that is not shown
-    P.panel((CUT[1] + 0.3, y1 - t, CURE), (0, -1, 0), (0, 0, 1), [(0, 0), (y1 - y0 - 2 * t, 0), (y1 - y0 - 2 * t, 5.0), ((y1 - y0) / 2 - t, 9.2), (0, 5.0)], "daub", 0.7)
-    # gutters and a cistern in the corner
-    tub(J, (x0 + 0.65, y0 + 0.75), (x0 + 2.0, y0 + 2.5), CURE, 0.35, "#8b7a63", "#24130b", 0.24)
-    for y in np.arange(y0 + 1.6, y1 - 1.2, 2.2):
-        J.box((x0 + 2.2, y - 0.09, CURE + 0.02), (CUT[1], y + 0.09, CURE + 0.09), "#4a3424")
+    w, h = y1 - y0 - 2 * t, 5.6
+    P.panel((CUT[0] - 0.3, y0 + t, CURE), (0, 1, 0), (0, 0, 1), [(0, 0), (w, 0), (w, h), (w / 2, h + 4.2), (0, h)], "daub", 0.7)
+    # gutters below, and the cisterns that take the molasses at the corners
+    for lo, hi in (((-1.15, -26.4), (0.55, -24.6)), ((-1.15, -17.4), (0.55, -15.6))):
+        tub(J, lo, hi, CURE, 0.45, "#8b7a63", "#24130b", 0.32)
+    for y in (-25.5, -23.6, -18.4, -16.5):
+        J.beam((CUT[0], y, CURE + 0.62), (-1.0, y, CURE + 0.48), 0.24, 0.08, "#5c4431")
+    # an outside stair on the north side, up to the pot floor
+    door = x1 - 12.7
+    n = 11
+    for i in range(n):
+        z = CURE + 2.54 * (n - i) / n
+        x = door - 0.9 - 0.30 * i
+        J.box((x - 0.30, y1, b), (x, y1 + 1.25, z), "#a4967e", skip=("b",))
+    J.box((door - 0.9, y1, b), (door + 0.9, y1 + 1.25, CURE + 2.54), "#a4967e", skip=("b",))
     thing("curing_house", P)
     thing("curing_house", J)
 
 
 def sugar_pots():
-    """Two storeys of pots in rails, at the open end only."""
+    """Rows of clay cones in rails, at the open end only, on both sides of the passage."""
     r = seed("pots")
     J = Paint(r)
-    x0, y0, y1 = CUT[0] + 0.9, -26.1, -16.0
-    lanes = [y0 + 0.35 + 2.2 * i for i in range(5)]
-    xs = np.arange(x0 + 0.2, CUT[1] - 0.25, 0.47)
-    for story, z in enumerate((CURE + 1.35, CURE + 3.65)):
-        for i, y in enumerate(lanes):
-            for dy in (0.0, 0.47):
-                if dy and (i > 2 or story == 0 and i > 0):
-                    continue
-                for x in xs[4 if i == 0 and story == 0 else 0:]:
-                    pot(J, x, y + dy, z, r.choice(["#b98d55", "#caa26a", "#9b6d3a", "#d6b684"]))
-            w = 0.94 if not (i > 2 or story == 0 and i > 0) else 0.47
-            for q in (-0.235, w - 0.235):
-                J.beam((x0 - 0.15, y + q, z - 0.14), (CUT[1] + 0.1, y + q, z - 0.14), 0.06, 0.12, PALE)
-            for x in np.arange(x0 - 0.1, CUT[1], 3.2):
-                for q in (-0.235, w - 0.235):
-                    J.beam((x, y + q, CURE if story == 0 else z - 1.15), (x, y + q, z - 0.1), 0.09, 0.09, PALE)
-            if story:
-                for x in np.arange(x0 - 0.1, CUT[1], 1.6):
-                    J.beam((x, y - 0.4, z - 1.2), (x, y + w, z - 1.2), 0.10, 0.12, PALE)
-    for q in (0.55, 0.75, 0.95, 1.15):                       # a walk of planks on the upper floor
-        J.beam((x0 - 0.2, lanes[0] + q + 0.45, CURE + 2.52), (CUT[1] + 0.1, lanes[0] + q + 0.45, CURE + 2.52), 0.18, 0.04, "#9a7e5c")
+    z = POTS + 0.95
+    xs = np.arange(CUT[0] + 0.25, CUT[1] - 0.30, 0.485)
+    rows = [-26.15 + 0.83 * i for i in range(5)] + [-19.25 + 0.83 * i for i in range(5)]
+    for k, y in enumerate(rows):
+        for x in xs:
+            pot(J, x, y, z, r.choice(["#8a5a2c", "#a87a42", "#6f4420", "#b98d55"]), pan=POTS - 0.03 if k < 2 else None)
+        for q in (-0.21, 0.21):
+            J.beam((CUT[0] - 0.1, y + q, z - 0.12), (CUT[1] + 0.1, y + q, z - 0.12), 0.06, 0.11, PALE)
+            for x in np.arange(CUT[0] + 0.05, CUT[1] + 0.1, 3.3):
+                J.beam((x, y + q, POTS - 0.05), (x, y + q, z - 0.1), 0.08, 0.08, PALE)
+        J.beam((CUT[0] - 0.1, y, POTS - 0.03), (CUT[1] + 0.1, y, POTS - 0.03), 0.50, 0.05, "#8d7253", by=0.12)
     thing("sugar_pots", J)
 
 
@@ -1320,13 +1468,20 @@ def cane_platform():
         x = r.uniform(-3.6, 3.6)
         layer = r.uniform(0, 1) ** 1.3
         y = (y0 + y1) / 2 + 0.2 + r.normal(0, 0.62 * (1.15 - layer))
-        zz = z + 0.16 + layer * 1.0
+        zz = z + 0.40 + layer * 0.72
         a, t = r.normal(0, 0.16), r.normal(0, 0.05)
         l = r.uniform(0.7, 0.95)
         d = np.array([math.cos(a), math.sin(a), t]) * l
         x = np.clip(x, x0 + 1.05, x1 - 1.05)
         J.beam(np.array([x, y, zz]) - d, np.array([x, y, zz]) + d, 0.055, 0.055, r.choice(["#8f9a45", "#a6a852", "#7a8a3c", "#b9ab62"]), by=0.15)
-    J.box((-3.5, y0 + 0.75, z + 0.1), (3.5, y1 - 0.55, z + 0.62), "#5f6a30", skip=("b",))
+    P = Print()
+    ym = (y0 + y1) / 2 + 0.15
+    prof = [(-1.05, 0.10), (-0.92, 0.45), (-0.50, 0.80), (0.0, 0.92), (0.50, 0.80), (0.92, 0.45), (1.05, 0.10)]
+    P.sheet([(x, ym + a, z + b * r.uniform(0.93, 1.04)) for a, b in prof for x in (-3.7, 0, 3.7)], [(3 * i + j, 3 * i + j + 1, 3 * i + j + 4, 3 * i + j + 3) for i in range(6) for j in (0, 1)],
+            [(x, 0.45 * i) for i in range(7) for x in (0, 3.7, 7.4)], "stalks:green")
+    P.sheet([(-3.7, ym + a, z + b) for a, b in prof], [tuple(range(7))], [(a, b) for a, b in prof], "ends")
+    P.sheet([(3.7, ym + a, z + b) for a, b in prof], [tuple(range(7))[::-1]], [(a, b) for a, b in prof], "ends")
+    thing("cane_platform", P)
     thing("cane_platform", J)
 
 
@@ -1343,7 +1498,9 @@ def trash_heap():
             x, y = rr * math.cos(a), rr * math.sin(a)
             pts.append((x, y, ground(22 + x, -18 + y) - 0.05 + 2.5 * (0.5 + 0.5 * math.cos(math.pi * q)) * r.uniform(0.94, 1.05)))
     f = [(i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n) for i in range(rings) for j in range(n)]
-    J.add(pts, f, [J.tone("#a08a57", 0.12) for _ in f], soft=True)
+    P = Print()
+    P.sheet(pts, f, [q[:2] for q in pts], "straw")
+    thing("trash_heap", P, place(22, -18, 0))
     for _ in range(900):                                     # crushed stalks, every way
         a, q = r.uniform(0, 2 * math.pi), math.sqrt(r.uniform(0, 1.08))
         x, y = 4.1 * q * math.cos(a), 4.1 * q * math.sin(a)
@@ -1352,6 +1509,12 @@ def trash_heap():
         s = unit(np.cross(d, (0, 0, 1))) * r.uniform(0.03, 0.06)
         p = np.array([x, y, z])
         J.add([p - d - s, p - d + s, p + d + [0, 0, 0.1]], [(0, 1, 2)], J.tone(r.choice(["#c9b479", "#b8a064", "#ddcb93", "#98834f"]), 0.1), leaf=True)
+    for _ in range(420):                                     # and a thin layer spread to dry beside it
+        x, y = r.uniform(DRYING[0] - 0.3, DRYING[1] + 0.3), r.uniform(DRYING[2] - 0.3, DRYING[3] + 0.3)
+        a = r.uniform(0, math.pi)
+        d, w = np.array([math.cos(a), math.sin(a), 0.03]) * r.uniform(0.3, 0.6), np.array([-math.sin(a), math.cos(a), 0]) * 0.04
+        p = np.array([x - 22, y + 18, ground(x, y) + r.uniform(0.03, 0.12)])
+        J.add([p - d - w, p - d + w, p + d], [(0, 1, 2)], J.tone(r.choice(["#c9b479", "#b8a064", "#ddcb93", "#98834f"]), 0.1), leaf=True)
     thing("trash_heap", J, place(22, -18, 0))
 
 
@@ -1404,8 +1567,12 @@ def windmill():
     uv = [(i * 0.75, j * 0.62) for i in range(9) for j in range(7)]
     f = [(i * 7 + j, i * 7 + j + 1, (i + 1) * 7 + j + 1, (i + 1) * 7 + j)[::-1] for i in range(8) for j in range(6)]
     P.sheet(pts, [q[::-1] for q in f], uv, "shingle", 1.0)
-    J.add(ribs[0], [tuple(range(7))], lin("#6f5c49"))
-    J.add(ribs[8], [tuple(range(7))[::-1]], lin("#6f5c49"))
+    for rib, way in ((ribs[0], -1), (ribs[8], 1)):           # the two ends are closed with upright boards
+        low = [(p[0], p[1], rib[0][2]) for p in rib]
+        for k in range(6):
+            q = [rib[k], rib[k + 1], low[k + 1], low[k]]
+            q = [p for i, p in enumerate(q) if i < 2 or p[2] < q[3 - i][2] - 0.01]
+            J.add(q, [tuple(range(len(q)))[::way]], J.tone("#86705a", 0.12))
     # the shaft and four lattice sails, facing east into the trade wind
     hub = np.array([3.75, 0, high + 1.35])
     ax = unit([1, 0, 0.10])
@@ -1432,7 +1599,8 @@ def windmill():
     foot = np.array([-9.2, 0, 0.62])
     J.beam((-1.6, 0, high + 0.75), foot + [-0.4, 0, -0.05], 0.22, 0.24, "#6b5545")
     for s in (-1, 1):
-        J.beam((0.2, s * 2.45, high + 0.25), foot + [0.9, s * 0.1, 0.45], 0.13, 0.14, "#75604c")
+        J.beam((-0.4, s * 2.95, high + 0.36), foot + [0.9, s * 0.1, 0.45], 0.13, 0.14, "#75604c")
+    J.beam((-0.4, -3.1, high + 0.36), (-0.4, 3.1, high + 0.36), 0.18, 0.2, "#6b5545")
     wheel(J, foot + [0.05, 0.32, 0], 0.62, spokes=6)
     J.beam(foot + [0.05, -0.15, 0], foot + [0.05, 0.45, 0], 0.10, 0.10, "#5b4838")
     m = place(MILL[0], MILL[1], 3.0)
@@ -1446,16 +1614,18 @@ def windmill():
 # ---------------------------------------------------------------- the fields
 
 def cane_tile(r, size, high, blades, body, c_low, c_high, dry=0.1):
-    """A square of tall cane: a dark mass with many small arching blades above it."""
-    J = Paint(r)
+    """A square of tall cane: a mass of leaves with many small arching blades above it."""
+    P, J = Print(), Paint(r)
     n = 5
     g = np.linspace(-size / 2, size / 2, n + 1)
-    z = {(i, j): body * r.uniform(0.84, 1.12) for i in range(n + 1) for j in range(n + 1)}
+    rim = seed("rim")                                        # all squares share one rim, so that no gap opens between them
+    z = {(i, j): body * rim.uniform(0.92, 1.08) for i in range(n) for j in range(n) if i * j == 0}
+    z |= {(i, j): body * r.uniform(0.84, 1.14) for i in range(1, n) for j in range(1, n)}
     pts = [(g[i], g[j], z[i % n, j % n]) for i in range(n + 1) for j in range(n + 1)]
     f = [(i * (n + 1) + j, (i + 1) * (n + 1) + j, (i + 1) * (n + 1) + j + 1, i * (n + 1) + j + 1) for i in range(n) for j in range(n)]
-    J.add(pts, f, [J.tone("#4b5524", 0.12) for _ in f])
+    P.sheet(pts, f, [q[:2] for q in pts], "cane")
     c0, c1 = lin(c_low), lin(c_high)
-    rows = np.arange(-size / 2 + 0.3, size / 2, 0.6)
+    rows = across(size)
     for i in range(blades):
         x = rows[i % len(rows)] + r.normal(0, 0.10)
         y = r.uniform(-size / 2, size / 2)
@@ -1466,81 +1636,102 @@ def cane_tile(r, size, high, blades, body, c_low, c_high, dry=0.1):
         lo, hi = c0 * r.uniform(0.8, 1.15), mix(c0, c1, 0.4 + 0.6 * k)
         if r.uniform() < dry:
             lo, hi = lin("#8d7a45"), lin("#c2ad6c")
-        J.blade((x, y, body * r.uniform(0.85, 1.05)), d, r.uniform(0.9, 1.45) * high / 2.4, r.uniform(0.09, 0.16), r.uniform(0.4, 1.1), lo, hi)
-    return J
+        J.blade((x, y, body * r.uniform(0.85, 1.05)), d, r.uniform(1.0, 1.6) * high / 2.4, r.uniform(0.11, 0.19), r.uniform(0.4, 1.1), lo, hi)
+    return P, J
+
+
+def across(size):
+    """Where the eight rows of a square of field stand."""
+    return (np.arange(8) + 0.5) * size / 8 - size / 2
 
 
 def cane_edge(r, size, high, body):
     """The side of a field of ripe cane, facing south: the stalks can be seen."""
-    J = Paint(r)
-    J.add([(-size / 2, 0.42, 0), (size / 2, 0.42, 0), (size / 2, 0.30, body), (-size / 2, 0.30, body)], [(0, 1, 2, 3)], [[lin("#241c10"), lin("#241c10"), lin("#414a20"), lin("#414a20")]])
-    for i in range(int(size * 7)):
+    P, J = Print(), Paint(r)
+    P.panel((-size / 2, 0.40, -0.1), (1, 0, 0), (0, -0.05, 1), [(0, 0), (size, 0), (size, body + 0.1), (0, body + 0.1)], "standing")
+    for i in range(int(size * 6)):
         x, y = r.uniform(-size / 2, size / 2), r.uniform(-0.12, 0.34)
         lean = r.normal(0, 0.10, 2)
         h = r.uniform(1.4, 1.85) * high / 2.4
         c = lin(r.choice(["#a5a24a", "#b7ad58", "#8f9a45", "#a8894a"]))
         w = 0.035
         J.add([(x - w, y, 0), (x + w, y, 0), (x + lean[0] + w * 0.8, y + lean[1], h), (x + lean[0] - w * 0.8, y + lean[1], h)], [(0, 1, 2, 3)], [[c * 0.7, c * 0.7, c, c]], leaf=True)
-    for i in range(int(size * 9)):
+    for i in range(int(size * 7)):
         x, y, z = r.uniform(-size / 2, size / 2), r.uniform(-0.2, 0.3), r.uniform(0.5, 1.0) * body
         a = r.uniform(math.pi * 1.05, math.pi * 1.95)
         old = r.uniform() < 0.45 * (1.35 - z / body)
         c0, c1 = (lin("#8a7440"), lin("#bfa566")) if old else (lin("#66782f"), lin("#a9b554"))
         J.blade((x, y, z), (math.cos(a) * 0.8, math.sin(a) * 0.8, r.uniform(0.1, 1.4)), r.uniform(0.7, 1.25) * high / 2.4, r.uniform(0.08, 0.14), r.uniform(0.7, 1.4), c0 * r.uniform(0.8, 1.1), c1)
-    return J
+    return P, J
 
 
-def lay(name, box, size, make, kinds, high, sides=True):
-    """Cover a field with squares of the same few meshes, and stand edges round it."""
-    x0, x1, y0, y1 = box
+def lay(field, size, make, kinds):
+    """Cover a field with squares of the same few meshes."""
+    x0, x1, y0, y1 = FIELDS[field]
+    name = field.removesuffix("_2")
     nx, ny = round((x1 - x0) / size), round((y1 - y0) / size)
     sx, sy = (x1 - x0) / nx, (y1 - y0) / ny
-    r = seed(name + "lay" + str(box))
-    obj = name
+    r = seed(field + "lay")
     shapes = {}
     for i in range(nx):
         for j in range(ny):
-            edge = ("w" if i == 0 else "e" if i == nx - 1 else "") + ("s" if j == 0 else "n" if j == ny - 1 else "")
-            k = int(r.integers(kinds)) if not edge else 0
-            key = f"{name}_{k}_{edge}"
-            if key not in shapes:
-                shapes[key] = make(seed(key))
+            k = f"{field}{int(r.integers(kinds))}"
+            if k not in shapes:
+                shapes[k] = make(seed(k))
             x, y = x0 + (i + 0.5) * sx, y0 + (j + 0.5) * sy
-            m = slope_at(x, y, place(scale=1) @ np.diag([sx / size, sy / size, 1, 1]))
-            thing(obj, shapes[key], m, share=key)
-    if not sides:
-        return
+            thing(name, shapes[k], slope_at(x, y, np.diag([sx / size, sy / size, 1, 1])), share=k)
+
+
+def lay_ripe(field, size=5.0, high=2.4, kinds=4):
+    """Ripe cane: squares cut to the even slope of the field so that they meet, those at the rim with their own light, and
+    the standing canes all round."""
+    x0, x1, y0, y1 = FIELDS[field]
+    nx, ny = round((x1 - x0) / size), round((y1 - y0) / size)
+    sx, sy = (x1 - x0) / nx, (y1 - y0) / ny
+    _, gx, gy = even(field)
+    r = seed(field + "lay")
+    shapes = {}
+
+    def put(key, make, x, y, turn, wide, deep):
+        a = math.radians(turn)
+        along_x, along_y = gx * math.cos(a) + gy * math.sin(a), gy * math.cos(a) - gx * math.sin(a)
+        if key not in shapes:
+            shapes[key] = make(seed(key))
+            for part in shapes[key]:
+                part.v = [p * [wide, deep, 1] + [0, 0, along_x * p[0] * wide + along_y * p[1] * deep] for p in part.v]
+        thing("cane_ripe", shapes[key], place(x, y, ground(x, y), turn), share=key)
+
+    for i in range(nx):
+        for j in range(ny):
+            rim = ("w" if i == 0 else "e" if i == nx - 1 else "") + ("s" if j == 0 else "n" if j == ny - 1 else "")
+            put(f"{field}_{rim or int(r.integers(kinds))}", lambda q: cane_tile(q, size, high, 165 if rim else 95, 1.75, "#667b2e", "#c3c862", 0.10), x0 + (i + 0.5) * sx, y0 + (j + 0.5) * sy, 0, sx / size, sy / size)
     for side, turn in (("s", 0), ("e", 90), ("n", 180), ("w", 270)):
-        n, s = (nx, sx) if side in "sn" else (ny, sy)
+        n, w = (nx, sx) if side in "sn" else (ny, sy)
         for i in range(n):
-            key = f"{name}_edge{i % 2}_{side}"
-            if key not in shapes:
-                shapes[key] = cane_edge(seed(key), size, high, high * 0.70)
-            t = (i + 0.5) * s
+            t = (i + 0.5) * w
             x, y = {"s": (x0 + t, y0), "e": (x1, y0 + t), "n": (x0 + t, y1), "w": (x0, y0 + t)}[side]
-            thing(obj, shapes[key], slope_at(x, y, place(turn=turn) @ np.diag([s / size, 1, 1, 1])), share=key)
+            put(f"{field}_side{i % 2}{side}", lambda q: cane_edge(q, size, high, high * 0.77), x, y, turn, w / size, 1)
 
 
 def fields():
-    ripe = lambda r: cane_tile(r, 5.0, 2.4, 300, 1.68, "#5c7029", "#b2b957", 0.10)
-    lay("cane_ripe", FIELDS["cane_ripe"], 5.0, ripe, 4, 2.4)
-    lay("cane_ripe", FIELDS["cane_ripe_2"], 5.0, ripe, 4, 2.4)
+    lay_ripe("cane_ripe")
+    lay_ripe("cane_ripe_2")
 
     def half(r):
         J = Paint(r)
-        for x in np.arange(-2.4, 2.5, 0.6):
-            for y in np.arange(-2.5, 2.5, 0.72):
+        for x in across(5.0):
+            for y in np.arange(-2.5, 2.5, 0.80):
                 p = np.array([x + r.normal(0, 0.04), y + r.normal(0, 0.08), 0])
                 for i in range(4):
                     a = r.uniform(0, 2 * math.pi)
                     c = lin("#6b8a30") * r.uniform(0.8, 1.15)
                     J.blade(p, (math.cos(a) * 0.75, math.sin(a) * 0.45, r.uniform(1.1, 2.6)), r.uniform(0.85, 1.3), r.uniform(0.08, 0.13), r.uniform(0.3, 0.9), c * 0.6, mix(c, lin("#c0cc62"), 0.6))
         return J
-    lay("cane_half_grown", FIELDS["cane_half_grown"], 5.0, half, 3, 1.2, sides=False)
+    lay("cane_half_grown", 5.0, half, 3)
 
     def young(r):
         J = Paint(r)
-        for x in np.arange(-2.4, 2.5, 0.6):
+        for x in across(5.0):
             for y in np.arange(-2.5, 2.5, 0.46):
                 if r.uniform() < 0.07:
                     continue
@@ -1551,25 +1742,26 @@ def fields():
                     s = np.array([-math.sin(a), math.cos(a), 0]) * 0.035
                     J.add([p - s, p + s, p + d], [(0, 1, 2)], [[lin("#5f7a2c"), lin("#5f7a2c"), lin("#a9bf55")]], leaf=True)
         return J
-    lay("cane_young", FIELDS["cane_young"], 5.0, young, 3, 0.3, sides=False)
+    lay("cane_young", 5.0, young, 3)
 
     def cut(r):
         J = Paint(r)
-        for x in np.arange(-2.4, 2.5, 0.6):
-            for y in np.arange(-2.5, 2.5, 0.42):
+        for x in across(5.0):
+            for y in np.arange(-2.5, 2.5, 0.50):
                 p = np.array([x + r.normal(0, 0.03), y + r.normal(0, 0.07), 0])
-                c = J.tone("#c9bd82", 0.15)
+                c = J.tone("#d9cc92", 0.12)
                 for q in ((0.05, 0), (-0.03, 0.05)):
-                    b = p + [q[0], q[1], 0]
-                    J.add([b + [-0.035, -0.02, -0.02], b + [0.035, -0.02, -0.02], b + [0.0, 0.0, 0.16]], [(0, 1, 2)], c, leaf=True)
-        for _ in range(110):                                 # stripped leaves on the ground
+                    b, t = p + [q[0], q[1], 0], r.uniform(-0.6, 0.6)
+                    w = np.array([math.sin(t), math.cos(t), 0]) * 0.038
+                    J.add([b - w - [0, 0, 0.02], b + w - [0, 0, 0.02], b + [0.0, 0.0, 0.16]], [(0, 1, 2)], c, leaf=True)
+        for _ in range(90):                                  # stripped leaves on the ground
             a = r.uniform(0, 2 * math.pi)
             p = np.array([r.uniform(-2.5, 2.5), r.uniform(-2.5, 2.5), 0.03])
             d = np.array([math.cos(a), math.sin(a), 0.08]) * r.uniform(0.35, 0.7)
             s = np.array([-math.sin(a), math.cos(a), 0]) * 0.045
             J.add([p - s, p + s, p + d], [(0, 1, 2)], J.tone(r.choice(["#c8b270", "#b09a5a", "#9aa050"]), 0.12), leaf=True)
         return J
-    lay("cane_cut", FIELDS["cane_cut"], 5.0, cut, 3, 0.15, sides=False)
+    lay("cane_cut", 5.0, cut, 3)
     r = seed("bundles")
     for k in range(3):
         J = Paint(r)
@@ -1623,14 +1815,30 @@ def provision():
         mounds(J, 4.5, 4.4, crop)
         for x, y, w, h in BEDS[k::3]:
             thing("provision_ground", J, slope_at(x, y, np.diag([w / 4.5, h / 4.4, 1, 1])), share=f"bed{k}")
-    crops = {}
+    corn = []
+    for k in range(2):                                       # Guinea corn, tall, with heavy heads
+        J = Paint(r)
+        for x in np.arange(-2.2, 2.4, 0.9):
+            for y in np.arange(-2.3, 2.4, 0.76):
+                q = np.array([x + r.normal(0, 0.08), y + r.normal(0, 0.08), 0])
+                t = r.uniform(1.65, 2.0)
+                J.beam(q, q + [0, 0, t], 0.045, 0.045, "#98a04e", ends=False)
+                for i in range(4):
+                    a = i * 2.6 + r.uniform(-0.4, 0.4)
+                    J.blade(q + [0, 0, t * (0.28 + 0.17 * i)], (math.cos(a), math.sin(a), 0.9), 0.72, 0.13, 1.0, lin("#5f7a2e"), lin("#a6b456"))
+                J.add([q + [-0.07, 0, t], q + [0.06, 0.05, t], q + [0.03, -0.05, t + 0.32]], [(0, 1, 2)], J.tone("#b98a52"), leaf=True)
+        corn.append(J)
     for i in range(5):
         for j in range(3):
-            crop = ("vine", "maize", "cassava", "yam", "vine", "cassava", "maize", "vine")[(i * 2 + j * 3) % 8]
-            if crop not in crops:
-                crops[crop] = Paint(r)
-                mounds(crops[crop], 5, 5, crop)
-            thing("provision_ground", crops[crop], slope_at(-85 + 5 * i, -5 + 5 * j, np.eye(4)), share=f"plot_{crop}")
+            thing("provision_ground", corn[(i + j) % 2], slope_at(-85 + 5 * i, -5 + 5 * j, np.eye(4)), share=f"corn{(i + j) % 2}")
+    J = Paint(r)                                             # a fowl
+    c = "#8a5a38"
+    J.tube([(-0.20, 0, 0.30), (-0.10, 0, 0.20), (0.04, 0, 0.19), (0.12, 0, 0.27), (0.15, 0, 0.36)], [0.02, 0.09, 0.09, 0.045, 0.03], 5, c)
+    J.add([(0.16, 0.0, 0.41), (0.16, 0.0, 0.34), (0.23, 0, 0.36)], [(0, 1, 2)], lin("#b5452f"), leaf=True)
+    for w in (-0.04, 0.04):
+        J.beam((0, w, 0), (0, w, 0.14), 0.015, 0.015, "#c9a050", ends=False)
+    for x, y, turn in ((-66.2, 22.7, 30), (-65.4, 21.0, 160), (-50.2, 18.5, 250), (-57.8, 36.6, 80), (-57.2, 35.9, 200), (-69.0, 31.6, 300)):
+        thing("provision_ground", J, place(x, y, ground(x, y), turn), share=f"fowl{turn}")
 
 
 # ---------------------------------------------------------------- where people lived
@@ -1641,12 +1849,10 @@ def small_house(r, k):
     lx, ly = (3.6, 2.4) if k != 3 else (3.9, 2.5)
     a, b, h, d, t = lx / 2, ly / 2, 1.6, 0.35, 0.14
     door = 1.25 if k % 2 == 0 else 1.75
-    holes = [(door, d, door + 0.75, d + 1.45)]
-    if k != 1:
-        holes.append((lx - 0.95 if k % 2 == 0 else 0.45, d + 0.75, lx - 0.5 if k % 2 == 0 else 0.9, d + 1.15))
+    holes = [(door, d, door + 0.75, d + 1.35)]
     wall(P, J, (-a, -b), (a, -b), h + d, t, holes, "daub", "daub", stone="#7d6046", z=-d)
     wall(P, J, (a, -b), (a, b), h + d, t, [], "daub", "daub", gable=1.05, stone="#7d6046", z=-d)
-    wall(P, J, (a, b), (-a, b), h + d, t, [(1.3, d + 0.75, 1.75, d + 1.15)], "daub", "daub", stone="#7d6046", z=-d)
+    wall(P, J, (a, b), (-a, b), h + d, t, [], "daub", "daub", stone="#7d6046", z=-d)
     wall(P, J, (-a, b), (-a, -b), h + d, t, [], "daub", "daub", gable=1.05, stone="#7d6046", z=-d)
     gable_roof(P, J, -a + 0.05, a - 0.05, b, h, 2.72, "thatch", over=0.5, thick=0.15, step=1.2, timber=OLD, lath=99, end_over=0.38)
     shaggy(J, -a + 0.05, a - 0.05, b, h, 2.72, over=0.5, end_over=0.38, n=5)
@@ -1654,18 +1860,9 @@ def small_house(r, k):
         for y in (-b, b):
             J.beam((x, y, -d), (x * 1.0, y, h + 0.05), 0.12, 0.12, "#6b543f")
     x = -a + door
-    J.box((x - 0.05, -b - 0.03, 0), (x + 0.02, -b + 0.1, 1.5), "#5f4a37")
-    J.box((x + 0.73, -b - 0.03, 0), (x + 0.80, -b + 0.1, 1.5), "#5f4a37")
-    J.beam((x + 0.02, -b - 0.02, 0.72), (x - 0.42, -b - 0.55, 0.72), 0.04, 1.36, "#8a6f52")
-    if k == 0:                                               # a bench by the door
-        J.box((x + 1.0, -b - 0.42, 0.34), (x + 1.95, -b - 0.12, 0.40), "#92755a")
-        for q in (1.1, 1.85):
-            J.box((x + q, -b - 0.36, 0), (x + q + 0.07, -b - 0.18, 0.34), "#7d6249")
-    if k == 1:                                               # a water jar
-        J.lathe([(0.08, 0), (0.19, 0.16), (0.20, 0.30), (0.10, 0.42), (0.13, 0.47)], 9, (x + 1.15, -b - 0.35, 0), ["#8a4e33", "#9c5a3a", "#a86644", "#9c5a3a", "#b0704c"])
-    if k == 2:                                               # poles leaning on the wall
-        for q in range(4):
-            J.beam((a + 0.45, -0.7 + 0.16 * q, 0), (a + 0.05, -0.5 + 0.17 * q, 1.5), 0.04, 0.04, "#8f7a58")
+    J.box((x - 0.05, -b - 0.03, 0), (x + 0.02, -b + 0.1, 1.42), "#5f4a37")
+    J.box((x + 0.73, -b - 0.03, 0), (x + 0.80, -b + 0.1, 1.42), "#5f4a37")
+    J.beam((x + 0.02, -b - 0.02, 0.72), (x - 0.42, -b - 0.55, 0.70), 0.04, 1.28, "#8a6f52")
     return P, J
 
 
@@ -1697,9 +1894,17 @@ def quarters():
 def plantains():
     r = seed("grove")
     kinds = [plantain(seed(f"plantain{k}"), 3.5) for k in range(4)]
+    for i, (hx, hy, turn, _) in enumerate(HOUSES):           # two to four set round each house, never before its door
+        t = math.radians(turn)
+        for a in r.permutation([35, 80, 130, 175, 325])[:2 + i % 3]:
+            q = r.uniform(2.9, 3.5)
+            x, y = hx + q * math.cos(t + math.radians(a)), hy + q * math.sin(t + math.radians(a))
+            if y < NORTH - 2.3 and all(abs(x - bx) > bw / 2 or abs(y - by) > bh / 2 for bx, by, bw, bh in BEDS) and all(math.hypot(x - q0, y - q1) > 2.5 for q0, q1, _, _ in HOUSES):
+                k = int(r.integers(4))
+                thing("quarters", kinds[k], place(x, y, ground(x, y), 0, r.uniform(0.78, 1.0)), share=f"plantain{k}")
     spots = []
     while len(spots) < 40:
-        x, y = r.uniform(-41.5, -18.5), r.uniform(33.5, 46.5)
+        x, y = r.uniform(-29.5, -6.5), r.uniform(33.5, 46.5)
         if all(math.hypot(x - a, y - b) > 2.2 for a, b in spots) or r.uniform() < 0.02:
             spots.append((x, y))
     for i, (x, y) in enumerate(spots):
@@ -1707,31 +1912,60 @@ def plantains():
 
 
 def trees():
-    kinds = [tree(seed("treeA"), 15.5, 5.6, 1.05, "#3f5526", "#8a9a48", 7, 46, 0.55), tree(seed("treeB"), 11.5, 5.2, 0.8, "#48602a", "#9aa650", 7, 42, 0.42),
-             tree(seed("treeC"), 9.5, 4.0, 0.6, "#4b5c2c", "#a0a056", 6, 40, 0.40)]
-    spots = [(-90.5, -44, 0, 1), (-84, -50, 1, 1.05), (-88, -56.5, 0, 0.93), (-79, -57.5, 2, 1.1), (-73, -63.5, 0, 1.03), (-81, -65, 1, 1), (-66, -57, 1, 0.92), (-64, -67.5, 0, 0.9), (-73, -47.5, 2, 1),
-             (-90, -67, 2, 1.12), (-57, -70, 2, 1.05), (-76, -71, 0, 0.85), (-90.5, -33, 2, 0.95), (-68, -72, 1, 0.8), (-55, -62.5, 2, 0.85), (-83, -38.5, 2, 0.8),
-             (70.5, 50.5, 1, 1), (53.0, 50.0, 2, 1.05), (70.6, 34.5, 2, 1.0), (-59.0, 30.8 + 9.4, 1, 0.88), (-46.5, 26.0, 2, 1.0)]
+    kinds = [tree(seed("treeA"), 15.5, 5.6, 1.1, "#4b6229", "#97a64c", 7, 150, 0.55), tree(seed("treeB"), 11.5, 5.2, 0.8, "#536b2d", "#a5b055", 7, 136, 0.42),
+             tree(seed("treeC"), 9.5, 4.0, 0.6, "#56682f", "#aaaa5a", 6, 130, 0.40)]
+    spots = [(-88.5, -34.5, 2, 1.05), (-85.5, -42, 0, 1.0), (-88.2, -49, 1, 1.05), (-79.5, -47.5, 1, 0.95), (-85.5, -58, 0, 0.92), (-77.5, -56.5, 2, 1.1), (-73.5, -68.5, 0, 1.02),
+             (-81.5, -66.5, 1, 1.05), (-88.8, -67.0, 2, 1.1), (-64, -71.5, 2, 1.0), (-76, -36.5, 2, 0.95), (-58.0, 33.8 + 3.2, 1, 0.9), (-42.0, 28.0, 2, 1.02)]
     for x, y, k, s in spots:
         thing("trees", kinds[k], place(x, y, ground(x, y), 0, s), share=f"tree{k}")
+    J = palm(seed("palm"), 18.0)
+    for x, y, s in ((49.4, 47.8, 1.0), (70.5, 35.5, 0.94)):
+        thing("trees", J, place(x, y, ground(x, y), 0, s), share="palm")
+
+
+def palm(r, high):
+    """A royal palm: a pale smooth stem, a green shaft, a crown of long feathered leaves."""
+    J = Paint(r)
+    stem = high * 0.76
+    J.tube([(0, 0, -0.3), (0, 0, 0.6), (0.05, 0, stem * 0.35), (0.12, 0, stem * 0.7), (0.15, 0, stem)], [0.42, 0.34, 0.26, 0.29, 0.20], 9, ["#8d8474", "#a39a88", "#b0a794", "#aaa18e", "#a0977f"])
+    J.tube([(0.15, 0, stem), (0.17, 0, stem + 0.8), (0.18, 0, stem + 1.7)], [0.21, 0.20, 0.09], 8, "#7f9446")
+    top = np.array([0.18, 0, stem + 1.6])
+    for i in range(15):
+        a = i * 2.4
+        rise = 1.15 - 0.11 * i
+        d, side = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
+        l = r.uniform(3.4, 4.1)
+        spine = [top + d * l * t * (1 - 0.10 * t) + np.array([0, 0, l * (rise * t - (0.55 + 0.45 * rise) * t * t)]) for t in np.linspace(0, 1, 6)]
+        c = mix(lin("#4c6529"), lin("#8b9d48"), np.clip(0.75 - 0.05 * i + r.uniform(-0.15, 0.15), 0, 1))
+        for k in range(5):
+            p, q = spine[k], spine[k + 1]
+            for s in (-1, 1):                                # leaflets: three narrow blades on each side of each length
+                for e in range(3):
+                    b = p + (q - p) * (e + 0.5) / 3
+                    w = (0.95 if k < 4 else 0.6) * (0.55 + 0.45 * min(1, k * 0.6 + 0.3))
+                    tip = b + side * s * w * r.uniform(0.85, 1.1) + (q - p) * 0.45 + [0, 0, -0.30 * w]
+                    m = unit(q - p) * 0.09
+                    J.add([b - m, b + m, tip], [(0, 1, 2)], [[c * 0.75, c * 0.75, c * 1.1]], leaf=True)
+    return J
 
 
 def planter_house():
     r = seed("planter")
     P, J = Print(), Paint(r)
     # drawn with its front to -y, then turned to face west
-    lx, ly, h, d = 12.0, 8.0, 5.5, 0.8
+    lx, ly, h, d = 13.0, 8.0, 3.8, 0.8
     a, b, t = lx / 2, ly / 2, 0.55
-    front = [(x, d + z, x + 1.0, d + z + 1.35) for x in (1.3, 3.5, 7.5, 9.7) for z in (0.95, 3.6)] + [(5.4, d, 6.6, d + 2.25), (5.5, d + 3.6, 6.5, d + 4.95)]
-    side = [(x, d + z, x + 0.95, d + z + 1.3) for x in (1.8, 5.2) for z in (0.95, 3.6)]
-    back = [(x, d + z, x + 1.0, d + z + 1.35) for x in (1.5, 5.5, 9.5) for z in (0.95, 3.6)]
+    front = [(x, d + 0.95, x + 1.05, d + 2.45) for x in (1.2, 3.6, 8.35, 10.75)] + [(5.85, d, 7.15, d + 2.35)]
+    side = [(x, d + 0.95, x + 1.0, d + 2.45) for x in (1.6, 5.4)]
+    loft = [(3.6, d + 4.6, 4.4, d + 5.6)]
+    back = [(x, d + 0.95, x + 1.05, d + 2.45) for x in (1.6, 5.9, 10.2)]
     wall(P, J, (-a, -b), (a, -b), h + d, t, front, "limewash", "smoke", z=-d)
-    wall(P, J, (a, -b), (a, b), h + d, t, side, "limewash", "smoke", gable=4.3, z=-d)
+    wall(P, J, (a, -b), (a, b), h + d, t, side, "limewash", "smoke", gable=4.2, z=-d)
     wall(P, J, (a, b), (-a, b), h + d, t, back, "limewash", "smoke", z=-d)
-    wall(P, J, (-a, b), (-a, -b), h + d, t, side, "limewash", "smoke", gable=4.3, z=-d)
-    P.panel((-a + 0.5, -b + 0.5, 0.05), (1, 0, 0), (0, 1, 0), [(0, 0), (lx - 1, 0), (lx - 1, ly - 1), (0, ly - 1)], "flags", 0.5)
-    J.box((-a + 0.5, -b + 0.5, 2.95), (a - 0.5, b - 0.5, 3.1), "#5f4a38")
-    gable_roof(P, J, -a - 0.0, a + 0.0, b, h, 9.75, "shingle", over=0.45, step=1.5, timber=OLD, lath=99, end_over=0.2)
+    wall(P, J, (-a, b), (-a, -b), h + d, t, side, "limewash", "smoke", gable=4.2, z=-d)
+    J.box((-a + 0.5, -b + 0.5, 0.0), (a - 0.5, b - 0.5, 0.06), "#6f5a45", skip=("b",))
+    J.box((-a + 0.5, -b + 0.5, 3.3), (a - 0.5, b - 0.5, 3.45), "#5f4a38")
+    gable_roof(P, J, -a, a, b, h, 8.0, "shingle", over=0.45, step=1.6, timber=OLD, lath=99, end_over=0.2)
     for n, at, u, holes in (((0, -1), (-a, -b), (1, 0), front), ((1, 0), (a, -b), (0, 1), side), ((0, 1), (a, b), (-1, 0), back), ((-1, 0), (-a, b), (0, -1), side)):
         for x0, z0, x1, z1 in holes:
             if z0 <= d:
@@ -1743,33 +1977,24 @@ def planter_house():
             p = np.array([at[0] + u[0] * (x0 + x1) / 2 + n[0] * 0.05, at[1] + u[1] * (x0 + x1) / 2 + n[1] * 0.05, z0 - d - 0.07])
             q = np.array([u[0], u[1], 0]) * ((x1 - x0) / 2 + 0.1)
             J.beam(p - q, p + q, 0.2, 0.13, "#b5a88f")
-    for x in (-0.6, 0.6):
-        J.box((x - 0.12, -b - 0.07, 0), (x + 0.12, -b + 0.05, 2.4), "#b5a88f")
-    J.box((-0.72, -b - 0.10, 2.28), (0.72, -b + 0.05, 2.5), "#b5a88f")
-    J.box((-0.58, -b + 0.38, 0.0), (0.58, -b + 0.44, 2.25), "#5c4433")
+    for x in (-0.65, 0.65):
+        J.box((x - 0.12, -b - 0.07, 0), (x + 0.12, -b + 0.05, 2.45), "#b5a88f")
+    J.box((-0.77, -b - 0.10, 2.33), (0.77, -b + 0.05, 2.55), "#b5a88f")
+    J.box((-0.63, -b + 0.38, 0.0), (0.63, -b + 0.44, 2.35), "#5c4433")
     J.box((-1.1, -b - 0.9, -d), (1.1, -b, -0.02), "#a99c86")
     J.box((-1.1, -b - 1.3, -d), (1.1, -b - 0.9, -0.2), "#a99c86")
-    J.box((a - 1.7, -0.6, 7.0), (a - 0.5, 0.6, 11.2), "#b3a68e")
-    J.box((a - 1.8, -0.7, 11.2), (a - 0.4, 0.7, 11.45), "#a0937c")
-    for s in (-1,):                                          # the gutter that catches rain, and its butt
-        y = s * (b + 0.52)
-        J.beam((-a - 0.2, y, h - 0.35), (a + 0.2, y, h - 0.45), 0.16, 0.12, "#6d5846")
-        J.beam((a - 0.2, y, h - 0.45), (a - 0.2, -b - 0.12, 1.2), 0.09, 0.09, "#6d5846")
-        J.lathe([(0.36, -0.3), (0.45, 0.45), (0.38, 1.05), (0.33, 1.05), (0.33, 0.95), (0.01, 0.95)], 12, (a - 0.2, -b - 0.55, 0), ["#7b6048", "#8b6e53", "#7b6048", "#5b4838", "#3f4a42", "#46534a"])
-    # a low walled yard in front
-    y0 = -b - 4.0
-    for p, q in (((-a - 0.5, -b), (-a - 0.5, y0)), ((a + 0.5, y0), (a + 0.5, -b)), ((-a - 0.5, y0), (-1.1, y0)), ((1.1, y0), (a + 0.5, y0))):
-        p, q = np.array([*p, 0.0]), np.array([*q, 0.0])
-        n = max(1, round(np.linalg.norm(q - p) / 1.6))
-        for i in range(n):
-            u, v = p + (q - p) * i / n, p + (q - p) * (i + 1) / n
-            J.beam(u + [0, 0, 0.0], v + [0, 0, 0.0], 0.38, 1.9, "#b5a88f", by=0.06, up=(0, 0, 1))
-    for x in (-1.1, 1.1):
-        J.box((x - 0.25, y0 - 0.25, -0.9), (x + 0.25, y0 + 0.25, 1.35), "#b9ac95")
+    J.box((a - 1.7, -0.6, 5.0), (a - 0.5, 0.6, 9.2), "#b3a68e")
+    J.box((a - 1.8, -0.7, 9.2), (a - 0.4, 0.7, 9.45), "#a0937c")
+    y = -b - 0.52                                            # the gutter that leads rain to a cistern in the yard
+    J.beam((-a - 0.2, y, h - 0.35), (a + 0.2, y, h - 0.45), 0.16, 0.12, "#6d5846")
+    J.beam((a - 0.2, y, h - 0.45), (a - 0.2, y, 0.75), 0.09, 0.09, "#6d5846")
+    tub(J, (a - 2.4, -b - 2.0), (a + 0.1, -b - 0.25), -0.5, 1.15, "#b5a88f", "#46534a", 0.95)
     m = place(62, 42, 2.55, -90)
     Q, K = Print(), Paint(r)
     move(Q, P, m)
     K.put(J, m)
+    for line in ([(58, 34.8), (51.5, 34.8)], [(51.5, 34.8), (51.5, 40.6)], [(51.5, 43.4), (51.5, 49.2)], [(51.5, 49.2), (58, 49.2)]):
+        hedge(Q, K, line, 2.2, 0.9, "#364a22", "#6c8240", step=0.8, kind="hedge:dark")
     thing("planter_house", Q)
     thing("planter_house", K)
 
@@ -1807,14 +2032,55 @@ def pond():
     thing("pond", J)
 
 
+def hedge(P, J, line, high, thick, c0, c1, step=0.62, kind="hedge"):
+    """Clipped bushes in a row: a leafy mass with small leaves standing out all over it."""
+    r = J.r
+    for (ax, ay), (bx, by) in zip(line, line[1:]):
+        l = math.hypot(bx - ax, by - ay)
+        n = max(2, round(l / 1.1))
+        pts = np.array([[ax + (bx - ax) * i / n, ay + (by - ay) * i / n] for i in range(n + 1)])
+        side = np.array([-(by - ay), bx - ax]) / l * thick / 2
+        prof = [(-0.90, -0.1), (-0.95, 0.88), (-0.55, 0.97), (0.55, 0.97), (0.95, 0.88), (0.90, -0.1)]
+        p = [(*(q + side * a), ground(*q) + high * b * (1 + r.uniform(-0.03, 0.03))) for q in pts for a, b in prof]
+        f = [(i * 6 + j, i * 6 + j + 1, (i + 1) * 6 + j + 1, (i + 1) * 6 + j) for i in range(n) for j in range(5)]
+        round_ = np.cumsum([0, high, thick * 0.25, thick * 0.55, thick * 0.25, high])
+        P.sheet(p, [q[::-1] for q in f], [(l * i / n, round_[j]) for i in range(n + 1) for j in range(6)], kind)
+        for q in ((0, 1, 2, 3, 4, 5), tuple(range(n * 6, n * 6 + 6))[::-1]):
+            P.sheet([p[j] for j in q], [tuple(range(6))], [(prof[j % 6][0] * thick / 2, prof[j % 6][1] * high) for j in q], kind)
+        for i in range(int(l * (2 * high + thick) / step ** 2 * 1.5)):
+            t, u = r.uniform(0, 1), r.uniform(0, 2 * high + thick)
+            q = np.array([ax + (bx - ax) * t, ay + (by - ay) * t])
+            if u < high:
+                a, z, out = -1.0, u, -side
+            elif u > high + thick:
+                a, z, out = 1.0, u - high - thick, side
+            else:
+                a, z, out = (u - high) / thick * 2 - 1, high, side * 0
+            o = unit([*(out * 2), 0.6 if z < high else 1.0] + r.normal(0, 0.3, 3))
+            s1 = unit(np.cross(o, r.normal(0, 1, 3)))
+            s2 = np.cross(o, s1)
+            k = r.uniform(0.16, 0.30)
+            m = np.array([*(q + side * a), ground(*q) + z])
+            J.add([m - s1 * k, m - s2 * k * 0.6 + o * 0.03, m + s1 * k, m + s2 * k * 0.6 + o * 0.03], [(0, 1, 2, 3)], mix(lin(c0), lin(c1), np.clip(0.25 + 0.5 * z / high + r.uniform(-0.25, 0.25), 0, 1)), leaf=True)
+
+
+def hedges():
+    x0, x1, y0, y1 = PEN
+    for line in ([(x0 + 0.2, y0 + 0.2), (x1, y0 + 0.2)], [(x1, y0 + 0.2), (x1, y1)], [(x1, y1), (x0 + 0.2, y1)], [(-61, -20.5), (-52, -22.5), (-42, -20.5), (-35.5, -15.5)]):
+        P, J = Print(), Paint(seed(f"hedge{line}"))
+        hedge(P, J, line, 1.5, 0.8, "#566a2f", "#a3ae55")
+        thing("hedges", P)
+        thing("hedges", J)
+
+
 def cattle_pen():
     r = seed("pen")
     J = Paint(r)
     x0, x1, y0, y1 = PEN
-    rails(J, [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0 + 7.0)], ground, posts=2.0, high=1.35, bars=(0.40, 0.80, 1.20))
-    rails(J, [(x0, y0), (x0, y0 + 4.0)], ground, posts=2.0, high=1.35, bars=(0.40, 0.80, 1.20))
+    rails(J, [(x0, y0 + 0.6), (x0, y0 + 4.2)], ground, posts=1.8, high=1.4, bars=(0.40, 0.80, 1.20))        # the open side and its gate
+    rails(J, [(x0, y0 + 7.4), (x0, y1 - 0.4)], ground, posts=1.8, high=1.4, bars=(0.40, 0.80, 1.20))
     n = 12                                                   # the dung heap
-    at = (x1 - 2.6, y0 + 2.4)
+    at = (x1 - 3.0, y0 + 2.8)
     pts = []
     for q, z in ((1.0, 0.0), (0.8, 0.5), (0.45, 0.95), (0.05, 1.1)):
         for j in range(n):
@@ -1824,7 +2090,6 @@ def cattle_pen():
             pts.append((x, y, ground(x, y) - 0.03 + z * r.uniform(0.9, 1.1)))
     f = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(3) for j in range(n)]
     J.add(pts, f, [J.tone("#5a432f", 0.15) for _ in f], soft=True)
-    J.lathe([(0.3, 0), (0.32, 0.45), (0.27, 0.45), (0.27, 0.3), (0.01, 0.3)], 4, (24.0, -1.2, ground(24, -1.2)), ["#7b6048"] * 5, soft=False)
     thing("cattle_pen", J)
 
 
@@ -1864,19 +2129,26 @@ def cart():
     J.beam((-0.05, -0.95, 0.65), (-0.05, 0.95, 0.65), 0.12, 0.12, OLD)
     J.beam((1.2, 0, z - 0.02), (3.9, 0, 1.12), 0.10, 0.12, OLD)
     J.beam((3.62, -0.95, 1.30), (3.62, 0.95, 1.30), 0.12, 0.12, "#7d654c")
-    canopy(J, (0, 0, z + 0.55), (1.15, 0.66, 0.55), "#5c6f2c", "#a3ad54", 40, leaf=0.25)
-    for i in range(190):                                     # cane tops, heaped loose
-        x, y = r.uniform(-1.2, 1.2), r.uniform(-0.62, 0.62)
-        zz = z + 0.55 + 0.55 * (1 - (x / 1.4) ** 2) * (1 - (y / 0.95) ** 2) * r.uniform(0.5, 1.1)
-        a = r.uniform(0, 2 * math.pi)
-        J.blade((x, y, zz), (math.cos(a), math.sin(a), r.uniform(-0.1, 0.5)), r.uniform(0.6, 1.0), 0.09, 0.8, lin("#5f7630"), lin("#b0b85c") * r.uniform(0.8, 1.1))
+    P = Print()
+    prof = [(-0.56, 0.07), (-0.60, 0.62), (-0.35, 0.84), (0.0, 0.94), (0.35, 0.84), (0.60, 0.62), (0.56, 0.07)]
+    P.sheet([(x, a, z + b) for a, b in prof for x in (-1.12, 1.12)], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(6)], [(x, 0.33 * i) for i in range(7) for x in (0, 2.24)], "stalks:green")
+    P.sheet([(-1.12, a, z + b) for a, b in prof], [tuple(range(7))], prof, "ends")
+    P.sheet([(1.12, a, z + b) for a, b in prof], [tuple(range(7))[::-1]], prof, "ends")
+    for i in range(80):                                      # canes laid along the bed
+        y = r.uniform(-0.62, 0.62)
+        zz = z + 0.55 + 0.52 * (1 - (y / 0.75) ** 2) * r.uniform(0.45, 1.05)
+        l, x = r.uniform(0.85, 1.15), r.uniform(-0.25, 0.25)
+        t = r.normal(0, 0.05, 2)
+        J.beam((x - l, y - t[0] * l, zz - t[1] * l), (x + l, y + t[0] * l, zz + t[1] * l), 0.055, 0.055, r.choice(["#8f9a45", "#a6a852", "#7a8a3c", "#b9ab62"]), by=0.15)
+    for i in range(50):
+        J.blade((r.uniform(-1.2, -0.8), r.uniform(-0.6, 0.6), z + r.uniform(0.6, 1.0)), (-1, r.uniform(-0.6, 0.6), r.uniform(-0.1, 0.5)), r.uniform(0.5, 0.8), 0.08, 0.8, lin("#5f7630"), lin("#b0b85c"))
     for s, h in ((-1, 1), (1, 4)):
         J.put(beast(seed(f"draught{s}"), "ox", HIDES[h], step=0.12 * s), place(3.0, s * 0.58, 0))
-    thing("cane_cart", J, slope_at(10.1, -20.5, place(turn=97)))
+    thing("cane_cart", (P, J), slope_at(10.1, -20.5, place(turn=97)))
 
 
 def asses():
-    spots = [(15.6, -33.2, 118), (13.0, -28.2, 114), (10.6, -16.2, 100), (6.2, -11.9, 158)]
+    spots = [(15.6, -33.2, 118), (13.0, -28.2, 114), (12.6, -12.4, 128), (6.2, -11.9, 158)]
     for i, (x, y, turn) in enumerate(spots):
         r = seed(f"ass{i}")
         J = beast(r, "ass", ["#8b8078", "#7a6f66", "#968a7c", "#6f635b"][i], step=(0.12, -0.10, 0.11, 0.0)[i])
@@ -1896,28 +2168,28 @@ def people():
     r = seed("people")
     # at the mill: one puts the cane in, one passes it back, one brings a bundle, a girl carries the pressed cane out
     J = person(r, hands=((0.44, 0.10, 1.12), (0.46, -0.08, 1.05)), feet=(0.12, -0.10), skirt=True)
-    J.beam((0.48, 0.02, 1.10), (1.05, 0.05, 1.22), 0.05, 0.05, "#a3ab52")
+    J.beam((0.48, 0.02, 1.08), (0.95, 0.05, 1.20), 0.05, 0.05, "#a3ab52")
     stand("people_mill", J, 1.95, -0.35, 0.0, 178)
-    stand("people_mill", person(r, hands=((0.42, 0.14, 1.08), (0.42, -0.16, 1.12)), feet=(-0.10, 0.12)), -1.80, 0.32, 0.0, -4)
-    J = person(r, hands=((0.36, 0.22, 1.02), (0.36, -0.22, 1.02)), feet=(0.22, -0.18), skirt=False, hat=True)
+    stand("people_mill", person(r, hands=((0.42, 0.14, 1.08), (0.42, -0.16, 1.12)), feet=(-0.10, 0.12), skirt=True), -1.80, 0.32, 0.0, -4)
+    J = person(r, hands=((0.36, 0.22, 1.02), (0.36, -0.22, 1.02)), feet=(0.22, -0.18), skirt=True)
     bundle(J, (0.38, -0.78, 1.10), (0.38, 0.78, 1.10), 0.13)
     stand("people_mill", J, 2.3, -4.2, 0.0, 105)
     J = person(r, tall=1.35, hands=((0.30, 0.20, 1.12), (0.30, -0.20, 1.12)), feet=(0.18, -0.16), skirt=True)
     k = 1.35 / 1.65
-    J.tube([(0.36 * k, -0.45, 1.10 * k), (0.40 * k, 0, 1.16 * k), (0.36 * k, 0.45, 1.10 * k)], [0.10, 0.19, 0.10], 7, "#cbb67c")
+    armful(J, (0.36 * k, 0, 1.17 * k), 0.95, 15)
     stand("people_mill", J, 14.6, -14.2, None, -28)
 
     # at the coppers, on the open side of the bench
     for y, lean, lift in ((-0.45, 0.20, 0.05), (2.75, 0.10, 0.20), (4.65, 0.22, 0.05)):
-        J = person(r, hands=((0.48, 0.10, 1.05 + lift), (0.28, -0.16, 0.92 + lift)), feet=(0.10, -0.10), stoop=lean, hat=y > 4)
-        a, b = np.array([0.10, -0.26, 0.82 + lift]), np.array([1.55, 0.42, 0.62])
+        J = person(r, hands=((0.48, 0.10, 1.05 + lift), (0.28, -0.16, 0.92 + lift)), feet=(0.10, -0.10), stoop=lean)
+        a, b = np.array([0.10, -0.26, 0.82 + lift]), np.array([1.50, 0.40, 0.62])
         J.tube([a, b], [0.022, 0.018], 5, "#9a8262")
         J.lathe([(0.05, -0.04), (0.13, 0.0), (0.12, 0.05), (0.03, 0.01)], 9, b + [0.05, 0.02, 0], ["#b0683c"] * 4)
         stand("people_coppers", J, -11.75, y, LOW, 180)
-    # at the fires below: one with a log, one standing by with a rake
-    J = person(r, hands=((0.38, 0.20, 0.98), (0.38, -0.20, 0.98)), feet=(0.18, -0.16), hat=True)
-    J.tube([(0.42, -0.62, 1.05), (0.42, 0.62, 1.05)], [0.11, 0.10], 7, ["#c9a878", "#7b5d44"])
-    stand("people_coppers", J, -20.6, -0.9, None, 12)
+    # at the fires below: one with an armful of dried cane, one standing by with a rake
+    J = person(r, hands=((0.38, 0.20, 0.98), (0.38, -0.20, 0.98)), feet=(0.18, -0.16))
+    armful(J, (0.40, 0, 1.07), 1.45, 18)
+    stand("people_coppers", J, -20.4, -0.9, None, 12)
     J = person(r, hands=((0.40, 0.12, 1.10), (0.24, -0.16, 0.95)), feet=(0.10, -0.12))
     J.tube([(0.05, -0.26, 0.80), (1.60, 0.40, 1.45)], [0.022, 0.018], 5, "#8a7354")
     stand("people_coppers", J, -17.3, -0.9, FIRE, 58)
@@ -1927,13 +2199,16 @@ def people():
     for i, (y, tying) in enumerate(rows):
         x = 24.1 + r.normal(0, 0.18) - (1.7 if tying else 0)
         if not tying:
-            J = person(r, hands=((0.62, 0.14, 0.82), (0.55, -0.18, 0.52)), feet=(0.24, -0.16), stoop=0.95, skirt=i % 4 == 2, hat=i % 3 == 0)
+            J = person(r, hands=((0.62, 0.14, 0.82), (0.55, -0.18, 0.52)), feet=(0.24, -0.16), stoop=0.95, skirt=i % 4 == 2)
             J.beam((0.58, -0.18, 0.50), (0.80, -0.10, 0.32), 0.05, 0.012, "#8f8d88")
             J.beam((0.66, 0.14, 0.05), (0.70, 0.18, 1.75), 0.035, 0.035, "#a8a24c")
             stand("people_field", J, x, y, None, r.normal(0, 14))
         else:
             J = person(r, hands=((0.46, 0.16, 0.50), (0.46, -0.16, 0.50)), feet=(0.14, -0.10), stoop=0.85, skirt=i % 2 == 0)
             bundle(J, (0.50, -0.78, 0.30), (0.50, 0.78, 0.30), 0.15)
+            if i == 4:                                       # she has a baby on her back, held by a cloth
+                J.tube([(-0.02, 0, 0.98), (0.08, 0, 1.14), (0.20, 0, 1.27)], [0.09, 0.125, 0.08], 7, J.cloth * 1.06, by=0)
+                J.lathe([(0.01, -0.07), (0.066, 0.0), (0.05, 0.05), (0.01, 0.07)], 7, (0.27, 0, 1.37), [J.skin * 1.05] * 4)
             stand("people_field", J, x, y, None, 90 + r.normal(0, 25))
     for x, y, turn, skirt in ((20.6, -31.0, 128, True), (18.9, -28.3, 122, False)):
         J = person(r, hands=((0.10, 0.34, 1.72), (0.10, -0.24, 0.80)), feet=(0.24, -0.22), skirt=skirt)
@@ -1942,7 +2217,7 @@ def people():
 
     # with the cattle
     a = math.radians(-22)
-    J = person(r, hands=((0.36, 0.22, 1.02), (0.30, -0.24, 0.78)), feet=(0.22, -0.20), hat=True)
+    J = person(r, hands=((0.36, 0.22, 1.02), (0.30, -0.24, 0.78)), feet=(0.22, -0.20))
     J.tube([(0.24, -0.25, 0.86), (0.95, -0.30, 0.42)], [0.016, 0.010], 4, "#9a8262")
     stand("people_cattle", J, 5.77 * math.cos(a), 5.77 * math.sin(a), 0.0, math.degrees(a) + 90)
     J = person(r, hands=((0.30, 0.20, 0.95), (-0.18, -0.26, 0.92)), feet=(0.22, -0.20))
@@ -1962,10 +2237,11 @@ def ground_lines(lo, hi, a, b, fine, coarse, extra=()):
 
 
 def slab():
-    xs = ground_lines(WEST, EAST, -34, 12, 1.1, 2.7, (-14.98, -14.35, -6.8, -6.2, -29.0, 1.0))
-    ys = ground_lines(SOUTH, NORTH, -31, 15, 1.1, 2.7, (-6.6, 6.6, -26.8, -15.2))
+    xs = ground_lines(WEST, EAST, -34, 12, 1.15, 3.3, (-14.76, -14.32, -14.22, -6.8, -6.55, -29.0, 1.0))
+    ys = ground_lines(SOUTH, NORTH, -31, 15, 1.15, 3.3, (-6.95, -6.6, 6.6, 6.95, -26.8, -15.2))
     X, Y = np.meshgrid(xs, ys)
     Z = height(X, Y)
+    GRID.update(x=xs, y=ys, z=Z)
     n = len(xs)
     G = Print()
     G.v = [np.array(p) for p in zip(X.ravel(), Y.ravel(), Z.ravel())]
@@ -1985,26 +2261,79 @@ def slab():
     thing("land_slope", P)
 
 
+def roads():
+    """The road and the paths: a skin over the ground that shows the same picture, so that they can be pointed at."""
+    xs, ys = GRID["x"], GRID["y"]
+    Z = GRID["z"]
+
+    def on_mesh(x, y):
+        i, j = min(max(int(np.searchsorted(xs, x)) - 1, 0), len(xs) - 2), min(max(int(np.searchsorted(ys, y)) - 1, 0), len(ys) - 2)
+        u, v = (x - xs[i]) / (xs[i + 1] - xs[i]), (y - ys[j]) / (ys[j + 1] - ys[j])
+        a, b, c, d = Z[j, i], Z[j, i + 1], Z[j + 1, i + 1], Z[j + 1, i]
+        one = a + u * (b - a) + v * (c - b) if u > v else a + u * (c - d) + v * (d - a)
+        two = a + u * (b - a) + v * (d - a) if u + v < 1 else c + (1 - u) * (d - c) + (1 - v) * (b - c)
+        return max(one, two)
+
+    G = Print()
+    for n, (line, half) in enumerate([(ROAD, 1.45)] + [(q, 0.55) for q in PATHS]):
+        p = np.array(line)
+        l = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+        t = np.linspace(0, l[-1], max(2, round(l[-1] / 1.1)) + 1)
+        p = np.stack([np.interp(t, l, p[:, k]) for k in (0, 1)], 1)
+        d = np.gradient(p, axis=0)
+        s = np.stack([-d[:, 1], d[:, 0]], 1) / (np.hypot(*d.T)[:, None] + 1e-9)
+        at = len(G.v)
+        wide = (-1, 0, 1)
+        for q, w in zip(p, s):
+            for k in wide:
+                x, y = np.clip(q[0] + w[0] * k * half, WEST, EAST), np.clip(q[1] + w[1] * k * half, SOUTH, NORTH)
+                G.v.append(np.array([x, y, on_mesh(x, y) + 0.035 + 0.004 * (n > 0)]))
+        for i in range(len(p) - 1):
+            for k in range(2):
+                f = [at + 3 * i + k + 1, at + 3 * i + k, at + 3 * i + k + 3, at + 3 * i + k + 4]
+                G.f.append(f)
+                G.uv.append(("ground", [((G.v[j][0] - WEST) / (EAST - WEST), (G.v[j][1] - SOUTH) / (NORTH - SOUTH)) for j in f]))
+    thing("estate_road", G)
+
+
+def gully_wall():
+    """A low rough wall across the gully, which held back the soil that washed off the fields."""
+    r = seed("gully")
+    J = Paint(r)
+    a, b = np.array([-91.5, -55.5]), np.array([-76.0, -48.0])
+    n = 34
+    for i in range(n):
+        for k in range(3):
+            q = a + (b - a) * (i + 0.5 * (k % 2) + r.uniform(-0.1, 0.1)) / n
+            z = ground(*q) - 0.1 + 0.30 * k
+            w = r.uniform(0.20, 0.30)
+            J.lathe([(w * 0.8, 0), (w * 1.1, 0.13), (w * 0.8, 0.30), (0.02, 0.33)], 5, (q[0] + r.normal(0, 0.05), q[1] + r.normal(0, 0.05), z), [mix(lin("#8c8069"), lin("#b9ac92"), r.uniform())] * 4, soft=False)
+    thing("land_slope", J)
+
+
+GRID = {}
+
+
 def grass():
     """Tufts and stones on the open land."""
     r = seed("grass")
     kinds = []
     for k in range(4):
         J = Paint(r)
-        for i in range(16):
+        for i in range(13):
             a, q = r.uniform(0, 2 * math.pi), 1.7 * math.sqrt(r.uniform())
             p = np.array([q * math.cos(a), q * math.sin(a), -0.03])
-            c = mix(lin("#6b743a"), lin("#a99a5e"), r.uniform())
+            c = mix(lin("#7d8844"), lin("#b9aa6c"), r.uniform())
             for _ in range(3):
                 b = r.uniform(0, 2 * math.pi)
                 d = np.array([math.cos(b) * 0.5, math.sin(b) * 0.5, 1]) * r.uniform(0.22, 0.52)
                 s = np.array([-math.sin(b), math.cos(b), 0]) * 0.05
                 J.add([p - s, p + s, p + d], [(0, 1, 2)], [[c * 0.7, c * 0.7, mix(c, lin("#c9bd80"), 0.4)]], leaf=True)
         kinds.append(J)
-    boxes = [FIELDS[k] for k in FIELDS] + [PEN, (-31, 14, -29, 12), (-41, -18, 33, 47), (54, 70, 34, 50), (17, 27, -23, -13)]
+    boxes = [FIELDS[k] for k in FIELDS] + [PEN, DRYING, (-31, 14, -29, 12), (-31, -5, 33, 47), (51, 70, 34, 50), (17, 27, -23, -13)]
     boxes += [(x - w / 2 - 1, x + w / 2 + 1, y - h / 2 - 1, y + h / 2 + 1) for x, y, w, h in BEDS] + [(x - 3, x + 3, y - 3, y + 3) for x, y, _, _ in HOUSES]
     n = tries = 0
-    while n < 150 and tries < 6000:
+    while n < 165 and tries < 9000:
         tries += 1
         x, y = r.uniform(WEST + 2, EAST - 2), r.uniform(SOUTH + 2, NORTH - 2)
         p, q = np.array([x]), np.array([y])
@@ -2016,8 +2345,8 @@ def grass():
 
 def make_all():
     slab()
-    for f in (cattle_mill, sweeps, rollers, boiling_house, coppers, cisterns, filling_room, fire_room, wood_pile, still_house, curing_house, sugar_pots,
-              cane_platform, trash_heap, windmill, fields, provision, quarters, plantains, trees, planter_house, pond, cattle_pen, cattle, cart, asses, people, grass):
+    for f in (roads, gully_wall, cattle_mill, sweeps, rollers, boiling_house, coppers, cisterns, filling_room, fire_room, wood_pile, still_house, curing_house, sugar_pots,
+              cane_platform, trash_heap, windmill, fields, provision, quarters, plantains, trees, planter_house, pond, hedges, cattle_pen, cattle, cart, asses, people, grass):
         f()
 
 
@@ -2031,11 +2360,13 @@ def picture(name, a, colour=True):
     im = bpy.data.images.new(name, w, h, alpha=False, float_buffer=not colour)
     if not colour:
         im.colorspace_settings.name = "Non-Color"
+        a = a.astype(np.float16)                            # three figures are enough for light, and pack much smaller
     px = np.ones((h, w, 4), np.float32)
     px[..., :3] = a[::-1]
     im.pixels.foreach_set(px.ravel())
     im.update()
     im.pack()
+    im.use_fake_user = True                                  # kept in the file even when nothing shows it yet
     return im
 
 
@@ -2089,6 +2420,7 @@ def to_mesh(key, shape, high):
         me.materials.append(bpy.data.materials["paint"])
         me.materials.append(bpy.data.materials["leaf"])
         me.polygons.foreach_set("material_index", [int(q) for q in shape.leaf])
+        me["least"] = shape.least
     else:
         uv = me.uv_layers.new(name="UVMap")
         co = []
@@ -2130,7 +2462,7 @@ def build():
             meshes[key] = to_mesh(key, shape, high)
         count[name] = count.get(name, 0) + 1
         o = bpy.data.objects.new(name if count[name] == 1 else f"{name}_{count[name]}", meshes[key])
-        o.matrix_world = [list(q) for q in m]
+        o.matrix_world = Matrix(m.tolist())                  # a bare list would be read column by column
         o["object"] = name
         scene.collection.objects.link(o)
         meshes[key].calc_loop_triangles()
@@ -2145,9 +2477,8 @@ def build():
 def lights():
     scene = bpy.context.scene
     d = bpy.data.lights.new("lamp", "SUN")
-    d.energy, d.angle, d.color = 3.9, math.radians(2.6), (1.0, 0.79, 0.55)
+    d.energy, d.angle, d.color = 4.3, math.radians(2.6), (1.0, 0.79, 0.55)
     o = bpy.data.objects.new("lamp", d)
-    from mathutils import Vector
     o.rotation_euler = Vector(SUN).to_track_quat("Z", "Y").to_euler()
     scene.collection.objects.link(o)
     w = bpy.data.worlds.new("room")
@@ -2155,13 +2486,13 @@ def lights():
     w.use_nodes = True
     b = w.node_tree.nodes["Background"]
     b.inputs[0].default_value = (0.80, 0.86, 1.0, 1)
-    b.inputs[1].default_value = 0.50
+    b.inputs[1].default_value = 0.42
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.render.threads_mode = "FIXED"
     scene.render.threads = THREADS
-    scene.cycles.max_bounces = 4
-    scene.cycles.diffuse_bounces = 3
+    scene.cycles.max_bounces = 3
+    scene.cycles.diffuse_bounces = 2
     scene.cycles.seed = 1680
     scene.view_settings.view_transform = "Standard"
 
@@ -2173,12 +2504,13 @@ def save():
 
 # ---------------------------------------------------------------- light
 
-def stand_in(name, objects, inset, side, mat):
-    """A copy of many meshes laid a hair above them, unseen by the light itself, on which the light is measured.
+def stand_in(objects, side):
+    """One mesh in the place of many, so that their light is measured in one go. The many are hidden meanwhile.
     side is 1 for the front of each face and -1 for its back."""
-    V, F, N, UV, smooth_uv = [], [], [], [], None
+    V, F, N, UV, C, M = [], [], [], [], [], []
     n = 0
     for o in objects:
+        o.hide_render = True
         me = o.data
         m = np.array(o.matrix_world)
         co = np.empty(len(me.vertices) * 3, np.float32)
@@ -2190,65 +2522,82 @@ def stand_in(name, objects, inset, side, mat):
         me.corner_normals.foreach_get("vector", cn)
         cn = cn.reshape(-1, 3) @ np.linalg.inv(m[:3, :3])
         cn /= np.linalg.norm(cn, axis=1, keepdims=True) + 1e-12
-        start, total = np.empty(len(me.polygons), np.int32), np.empty(len(me.polygons), np.int32)
+        start, total, mat = (np.empty(len(me.polygons), np.int32) for _ in range(3))
         me.polygons.foreach_get("loop_start", start)
         me.polygons.foreach_get("loop_total", total)
-        p = co[lv]
+        me.polygons.foreach_get("material_index", mat)
         face = np.repeat(np.arange(len(total)), total)
-        mid = np.stack([np.bincount(face, p[:, k], len(total)) / total for k in range(3)], 1)[face]
-        if inset:
-            d = mid - p
-            l = np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
-            p = p + d / l * np.minimum(l * 0.16, inset)
-        p = p + cn * side * 0.004
         ring = np.arange(len(lv))
         if side < 0:                                         # turn each face over, keeping its first corner first
             ring = start[face] + (total[face] - (ring - start[face])) % total[face]
-        V.append(p[ring])
+        V.append(co[lv][ring])
         N.append(cn[ring] * side)
+        M.append(mat)
         F += [tuple(range(n + s, n + s + t)) for s, t in zip(start, total)]
         if me.uv_layers:
             uv = np.empty(len(lv) * 2, np.float32)
             me.uv_layers[0].uv.foreach_get("vector", uv)
             UV.append(uv.reshape(-1, 2)[ring])
+        else:
+            c = np.empty(len(lv) * 4, np.float32)
+            me.color_attributes["paint"].data.foreach_get("color", c)
+            C.append(c.reshape(-1, 4)[ring])
         n += len(lv)
-    me = bpy.data.meshes.new(name)
+    me = bpy.data.meshes.new("stand_in")
     me.from_pydata(np.concatenate(V).tolist(), [], F)
     if UV:
         me.uv_layers.new(name="UVMap").uv.foreach_set("vector", np.concatenate(UV).ravel())
-    me.materials.append(mat)
+    else:
+        me.color_attributes.new("paint", "FLOAT_COLOR", "CORNER").data.foreach_set("color", np.concatenate(C).ravel())
+    for q in objects[0].data.materials:
+        me.materials.append(q)
+    me.polygons.foreach_set("material_index", np.concatenate(M))
     me.polygons.foreach_set("use_smooth", [True] * len(F))
     me.normals_split_custom_set(np.concatenate(N).tolist())
-    o = bpy.data.objects.new(name, me)
+    o = bpy.data.objects.new("stand_in", me)
     bpy.context.scene.collection.objects.link(o)
-    for k in ("camera", "diffuse", "glossy", "transmission", "shadow", "volume_scatter"):
-        setattr(o, "visible_" + k, False)
     return o
 
 
-def measure(o, samples, image=None):
+def reopen():
+    bpy.ops.wm.open_mainfile(filepath=str(BLEND))
+    bpy.context.view_layer.update()                          # a file just opened does not yet know where its things stand
+
+
+def measure(objects, side, samples, size, margin, places=None):
+    """The light that falls on these objects, as a picture; `places` gives every face its own spot in it."""
     scene = bpy.context.scene
+    im = bpy.data.images.new("measured", *size, float_buffer=True, alpha=False)
+    im.colorspace_settings.name = "Non-Color"
+    o = stand_in(objects, side)
+    if places is not None:
+        o.data.uv_layers.new(name="UVMap").uv.foreach_set("vector", places.astype(np.float32).ravel())
+    spots = []
+    for m in o.data.materials:
+        q = m.node_tree.nodes.new("ShaderNodeTexImage")
+        q.image = im
+        m.node_tree.nodes.active = q
+        spots.append((m, q))
     scene.cycles.samples = samples
     scene.cycles.use_denoising = False
+    scene.render.bake.target = "IMAGE_TEXTURES"
     scene.render.bake.use_pass_color = False
-    scene.render.bake.target = "IMAGE_TEXTURES" if image else "VERTEX_COLORS"
-    scene.render.bake.margin = 6
+    scene.render.bake.margin = margin
     scene.render.bake.use_clear = True
     bpy.ops.object.select_all(action="DESELECT")
     o.select_set(True)
     bpy.context.view_layer.objects.active = o
     bpy.ops.object.bake(type="DIFFUSE", pass_filter={"DIRECT", "INDIRECT"})
-
-
-def white(image=None):
-    m = bpy.data.materials.new("measure")
-    m.use_nodes = True
-    t = m.node_tree
-    if image:
-        n = t.nodes.new("ShaderNodeTexImage")
-        n.image = image
-        t.nodes.active = n
-    return m
+    a = read(im.name).copy()
+    for m, q in spots:
+        m.node_tree.nodes.remove(q)
+    for q in objects:
+        q.hide_render = False
+    me = o.data
+    bpy.data.objects.remove(o)
+    bpy.data.meshes.remove(me)
+    bpy.data.images.remove(im)
+    return a
 
 
 def firsts():
@@ -2260,76 +2609,119 @@ def firsts():
     return [v[len(v) // 2] for _, v in sorted(by.items())]
 
 
-def bake(which):
+GRAINS = {"ground": 24, "works": 20, "paint": 32}            # rays from each point in one round
+ROUNDS = 3                                                   # and never more, so that the file is always the same
+
+
+def bake(parts, rounds):
+    """Measures the light in rounds, each added to the ones before; the first round begins afresh after a build."""
     import time
-    bpy.ops.wm.open_mainfile(filepath=str(BLEND))
-    bpy.context.scene.render.threads = THREADS
+    reopen()
+    scene = bpy.context.scene
+    scene.render.threads = THREADS
     reps = firsts()
-    kind = lambda o: o.data.materials[0].name
-    t = time.time()
-    for name, paint, samples, sides in (("ground", "ground_paint", 160, (1,)), ("works", "works_paint", 110, (1, -1))):
-        if which not in ("all", name):
+    for part in [p for _ in range(rounds) for p in parts]:
+        t = time.time()
+        done = scene.get("rounds_" + part, 0)
+        if done >= ROUNDS:
+            print(part, "has its", ROUNDS, "rounds")
             continue
-        w, h = (q // 2 for q in bpy.data.images[paint].size)
-        best = None
-        for side in sides:
-            im = bpy.data.images.new("measured", w, h, float_buffer=True, alpha=False)
-            im.colorspace_settings.name = "Non-Color"
-            o = stand_in("stand_in", [q for q in reps if kind(q) == name], 0, side, white(im))
-            measure(o, samples, im)
-            a = read(im.name)
-            best = a if best is None else np.maximum(best, a)
-            bpy.data.objects.remove(o)
-            bpy.data.images.remove(im)
-        picture(name + "_light", best, colour=False)
-        print(name, "light", round(time.time() - t), "s; middle", np.median(best, (0, 1)).round(3), flush=True)
-    if which in ("all", "paint"):
-        group = [q for q in reps if kind(q) == "paint"]
-        got = []
-        for side in (1, -1):
-            o = stand_in("stand_in", group, 0.10, side, white())
-            a = o.data.color_attributes.new("light", "FLOAT_COLOR", "CORNER")
-            o.data.color_attributes.active_color = a
-            measure(o, 256)
-            c = np.empty(len(o.data.loops) * 4, np.float32)
-            o.data.color_attributes["light"].data.foreach_get("color", c)
-            got.append(c.reshape(-1, 4)[:, :3])
-            bpy.data.objects.remove(o)
-        at = 0
-        for q in group:
-            me = q.data
-            n = len(me.loops)
-            start, total, m = (np.empty(len(me.polygons), np.int32) for _ in range(3))
-            me.polygons.foreach_get("loop_start", start)
-            me.polygons.foreach_get("loop_total", total)
-            me.polygons.foreach_get("material_index", m)
-            face = np.repeat(np.arange(len(total)), total)
-            ring = np.arange(n)
-            back = start[face] + (total[face] - (ring - start[face])) % total[face]
-            f, b = got[0][at:at + n], got[1][at:at + n][back]
-            hi, lo = np.maximum(f, b), np.minimum(f, b)
-            light = np.where((m[face] == 1)[:, None], 0.72 * hi + 0.28 * lo, hi)
-            most = np.zeros((len(total), 3))                 # a corner buried in a wall must not blacken the whole face
-            np.maximum.at(most, face, light)
-            light = np.maximum(light, most[face] * 0.35)
-            if "light" in me.color_attributes:
-                me.color_attributes.remove(me.color_attributes["light"])
-            a = me.color_attributes.new("light", "FLOAT_COLOR", "CORNER")
-            a.data.foreach_set("color", np.column_stack([light, np.ones(n)]).astype(np.float32).ravel())
-            at += n
-        print("paint light", round(time.time() - t), "s; middle", np.median(got[0], 0).round(3), flush=True)
-    for q in list(bpy.data.materials):
-        if q.name.startswith("measure"):
-            bpy.data.materials.remove(q)
-    for q in list(bpy.data.meshes):
-        if q.name.startswith("stand_in"):
-            bpy.data.meshes.remove(q)
-    save()
+        scene.cycles.seed = 1680 + done
+        group = [q for q in reps if q.data.materials[0].name == part and q["object"] != "estate_road"]
+        for q in scene.objects:                              # the road is a skin on the land and shares its light
+            if q.get("object") == "estate_road":
+                q.hide_render = True
+        (measure_paint if part == "paint" else measure_picture)(part, group, done)
+        scene["rounds_" + part] = done + 1
+        for q in scene.objects:
+            q.hide_render = False
+        save()
+        print(part, "round", done + 1, round(time.time() - t), "s", flush=True)
+
+
+def measure_picture(name, group, done):
+    a = measure(group, 1, GRAINS[name], [q // 2 for q in bpy.data.images[name + "_paint"].size], 6)
+    if done:
+        a = (read(name + "_light") * done + a) / (done + 1)
+    picture(name + "_light", a, colour=False)
+
+
+def measure_paint(name, group, done):
+    """A leaf, or a face of many sides, gets one point in a small picture; other faces get two by two, one for each corner."""
+    total = np.concatenate([[len(p.vertices) for p in q.data.polygons] for q in group])
+    leafy = np.concatenate([[p.material_index == 1 for p in q.data.polygons] for q in group])
+    flat = leafy | (total > 4)
+    cell = np.where(flat, (np.cumsum(flat) - 1) // 4, 0)
+    cell[~flat] = (flat.sum() + 3) // 4 + np.arange((~flat).sum())
+    across = math.ceil(math.sqrt(cell.max() + 1))
+    at = np.stack([cell % across, cell // across], 1) * 2
+    k = (np.cumsum(flat) - 1) % 4
+    at[flat] += np.stack([k % 2, k // 2], 1)[flat]
+    face = np.repeat(np.arange(len(total)), total)
+    nth = np.arange(len(face)) - np.repeat(np.cumsum(total) - total, total)
+    n = np.where(flat, 0, total)[face]
+    turn = 2 * np.pi * nth / total[face]
+    uv = 0.5 + 0.9 * np.stack([np.cos(turn), np.sin(turn)], 1)
+    uv[n == 4] = np.array([(0, 0), (2, 0), (2, 2), (0, 2)], float)[nth[n == 4]]
+    uv[n == 3] = np.array([(0, 0), (2.2, 0), (0, 2.2)])[nth[n == 3]]
+    near = np.zeros((len(n), 2), int)
+    near[n == 4] = np.array([(0, 0), (1, 0), (1, 1), (0, 1)])[nth[n == 4]]
+    near[n == 3] = np.array([(0, 0), (1, 0), (0, 1)])[nth[n == 3]]
+    near += at[face]
+    places = (at[face] + uv) / (across * 2)
+
+    def light_on(side, places):
+        a = measure(group, side, GRAINS[name], [across * 2] * 2, 0, places)[::-1]
+        return a[near[:, 1], near[:, 0]]
+
+    front = light_on(1, places)
+    most = np.zeros(len(total))
+    np.maximum.at(most, face, front.mean(1))
+    ask = leafy | (most < 0.03)                              # leaves are lit from both sides; a dark face may be drawn inside out
+    back = light_on(-1, np.where(ask[face][:, None], places, -1.0))
+    start = (np.cumsum(total) - total)[face]
+    back = back[start + (total[face] - (np.arange(len(face)) - start)) % total[face]]
+    back[~ask[face]] = 0
+    hi, lo = np.maximum(front, back), np.minimum(front, back)
+    light = np.where(leafy[face][:, None], 0.72 * hi + 0.28 * lo, hi)
+    most = np.zeros((len(total), 3))                         # a corner buried in a wall must not blacken the whole face
+    np.maximum.at(most, face, light)
+    light = np.maximum(light, most[face] * 0.5)
+    first = 0
+    for q in group:
+        me = q.data
+        n = len(me.loops)
+        mine = light[first:first + n]
+        first += n
+        if q["object"] == "trees":
+            mine = blend(me, mine)
+        if done:
+            old = np.empty(n * 4, np.float32)
+            me.color_attributes["light"].data.foreach_get("color", old)
+            mine = (old.reshape(-1, 4)[:, :3] * done + mine) / (done + 1)
+            me.color_attributes.remove(me.color_attributes["light"])
+        a = me.color_attributes.new("light", "FLOAT_COLOR", "CORNER")
+        a.data.foreach_set("color", np.column_stack([mine, np.ones(n)]).astype(np.float32).ravel())
+
+
+DARK = 0.045     # the least light anywhere, so that no corner goes quite black
+
+
+def blend(me, light):
+    """The leaves of a tree lean on the light of the leaves round them, so that a crown looks round and soft."""
+    at = np.array([p.center[:] for p in me.polygons])
+    first = np.array([p.loop_start for p in me.polygons])
+    leaf = np.array([p.material_index == 1 for p in me.polygons])
+    own, at = light[first[leaf]], at[leaf]
+    near = np.exp(-((at[:, None] - at[None]) ** 2).sum(-1) / 0.9 ** 2)
+    out = light.copy()
+    out[np.repeat(leaf, [p.loop_total for p in me.polygons])] = np.repeat(0.4 * own + 0.6 * near @ own / near.sum(1, keepdims=True), 3, 0)
+    return out
 
 
 def develop(c):
     """From light to what the screen shows: brightness, then a soft shoulder so that nothing burns out."""
-    c = np.maximum(c * 1.02, 0)
+    c = np.maximum(c * 1.22, 0)
     grey = c.mean(-1, keepdims=True)
     c = np.maximum(grey + (c - grey) * 1.06, 0)
     return np.clip(c / (1 + (c / 1.15) ** 2.2) ** (1 / 2.2), 0, 1)
@@ -2343,17 +2735,52 @@ def webp(a, quality):
     return b.getvalue()
 
 
+def calm(a):
+    """Takes the grain out of measured light: a lone speck goes, then each point leans on neighbours of nearly the same brightness."""
+    a = np.median([np.roll(a, (dy, dx), (0, 1)) for dy in (-1, 0, 1) for dx in (-1, 0, 1)], axis=0)
+    out, weight = a.copy(), np.ones(a.shape[:2] + (1,))
+    grey = a.mean(-1, keepdims=True)
+    for dy in range(-2, 3):
+        for dx in range(-2, 3):
+            if dx or dy:
+                b, g = np.roll(a, (dy, dx), (0, 1)), np.roll(grey, (dy, dx), (0, 1))
+                w = np.exp(-(dx * dx + dy * dy) / 3.0 - ((g - grey) / (0.05 + 0.12 * grey)) ** 2)
+                out, weight = out + b * w, weight + w
+    return out / weight
+
+
 def lit_picture(name):
     paint, light = read(name + "_paint"), read(name + "_light")
     h, w = paint.shape[:2]
+    light = calm(light)
     big = np.stack([np.asarray(Image.fromarray(light[..., k].astype(np.float32)).resize((w, h), Image.BICUBIC)) for k in range(3)], -1)
-    return screen(develop(lin(paint) * np.maximum(big, 0)))
+    return screen(develop(lin(paint) * np.hypot(big, DARK)))
+
+
+SPREAD = ("land_slope", "cane_ripe", "cane_half_grown", "cane_young", "cane_cut", "plantain_grove")    # many copies, which the browser draws in one go
+
+
+def apart(ms):
+    """Where the copies of a mesh stand, seen from the one in their middle: its own place and size, then a move, a turn and a size for each."""
+    at = np.array([m[:3, 3] for m in ms])
+    size = np.array([np.linalg.norm(m[:3, :3], axis=0) for m in ms])
+    mid = np.argmin(np.linalg.norm(at - at.mean(0), axis=1))
+    base = np.eye(4)
+    base[:3, :3] *= size[mid].max()
+    base[:3, 3] = at[mid]
+    turns = []
+    for m, k in zip(ms, size):
+        t = m[:3, :3] / k
+        assert np.allclose(t.T @ t, np.eye(3), atol=1e-5) and np.linalg.det(t) > 0
+        q = Matrix(t.tolist()).to_quaternion()
+        turns.append((q.x, q.y, q.z, q.w))
+    return base, {"TRANSLATION": (at - at[mid]) / base[0, 0], "ROTATION": np.array(turns), "SCALE": size / base[0, 0]}
 
 
 def glb():
     """Writes the scene with its light already in the colours, so that the browser needs no lamps.
     Positions are kept as 16-bit numbers (KHR_mesh_quantization), which three.js reads without a decoder."""
-    bpy.ops.wm.open_mainfile(filepath=str(BLEND))
+    reopen()
     blob = bytearray()
     views, access, meshes, nodes = [], [], [], []
 
@@ -2375,7 +2802,7 @@ def glb():
 
     pictures = [webp(lit_picture("ground"), 80), webp(lit_picture("works"), 82)]
     print("pictures", [len(p) // 1000 for p in pictures], "KB")
-    made, total, once = {}, 0, 0
+    made, copies, total, once = {}, {}, 0, 0
     turn = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float)           # z up to y up
     for o in sorted((q for q in bpy.context.scene.objects if q.type == "MESH"), key=lambda q: q.name):
         me = o.data
@@ -2397,7 +2824,7 @@ def glb():
                     a = np.empty(len(lv) * 4, np.float32)
                     me.color_attributes[k].data.foreach_get("color", a)
                     c.append(a.reshape(-1, 4)[:, :3])
-                c = develop(c[0] * c[1])
+                c = develop(c[0] * np.hypot(c[1], me["least"]))
                 start = np.empty(len(me.polygons), np.int32)
                 tot = np.empty(len(me.polygons), np.int32)
                 soft = np.empty(len(me.polygons), bool)
@@ -2424,7 +2851,7 @@ def glb():
             q, extra = q[first], extra[first]
             n = len(q)
             attr = {"POSITION": accessor(bufferView=view(np.column_stack([q, np.zeros(n, np.int16)]).astype("<i2").tobytes(), 34962, 8), componentType=5122, normalized=True, count=n, type="VEC3",
-                                         min=(np.maximum(q.min(0) / 32767, -1)).tolist(), max=(q.max(0) / 32767).tolist())}
+                                         min=q.min(0).tolist(), max=q.max(0).tolist())}
             if kind == "paint":
                 attr["COLOR_0"] = accessor(bufferView=view(np.column_stack([extra, np.zeros(n, np.uint16)]).astype("<u2").tobytes(), 34962, 8), componentType=5123, normalized=True, count=n, type="VEC3")
             else:
@@ -2441,12 +2868,20 @@ def glb():
         m[:3, 3] = turn @ m[:3, 3]
         m[:3, 3] += m[:3, :3] @ mid
         m[:3, :3] *= half
-        nodes.append({"name": o.name, "mesh": k, "matrix": np.round(m.T.ravel(), 6).tolist()})
+        copies.setdefault((k, o["object"]), []).append((o.name, m))
+    for (k, row), some in copies.items():
+        if row in SPREAD and len(some) > 1:
+            base, shifts = apart([m for _, m in some])
+            attributes = {name: accessor(bufferView=view(a.astype("<f4").tobytes()), componentType=5126, count=len(a), type=f"VEC{a.shape[1]}") for name, a in shifts.items()}
+            nodes.append({"name": some[0][0], "mesh": k, "matrix": np.round(base.T.ravel(), 6).tolist(), "extensions": {"EXT_mesh_gpu_instancing": {"attributes": attributes}}})
+        else:
+            nodes += [{"name": name, "mesh": k, "matrix": np.round(m.T.ravel(), 6).tolist()} for name, m in some]
     images = [{"bufferView": view(p), "mimeType": "image/webp", "name": n} for p, n in zip(pictures, ("ground", "works"))]
     paint = lambda name, extra: {"name": name, "doubleSided": True, "pbrMetallicRoughness": {"metallicFactor": 0, "roughnessFactor": 1, **extra}, "extensions": {"KHR_materials_unlit": {}}}
     doc = {
         "asset": {"version": "2.0", "generator": "blender/scenes/barbados_sugar_works.py"},
-        "extensionsUsed": ["KHR_mesh_quantization", "KHR_materials_unlit", "EXT_texture_webp"], "extensionsRequired": ["KHR_mesh_quantization", "EXT_texture_webp"],
+        "extensionsUsed": ["KHR_mesh_quantization", "KHR_materials_unlit", "EXT_texture_webp", "EXT_mesh_gpu_instancing"],
+        "extensionsRequired": ["KHR_mesh_quantization", "EXT_texture_webp", "EXT_mesh_gpu_instancing"],
         "scene": 0, "scenes": [{"name": "barbados_sugar_works", "nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": meshes,
         "materials": [paint("ground", {"baseColorTexture": {"index": 0}}), paint("works", {"baseColorTexture": {"index": 1}}), paint("paint", {})],
         "textures": [{"sampler": 0, "extensions": {"EXT_texture_webp": {"source": i}}} for i in range(2)],
@@ -2461,13 +2896,13 @@ def glb():
     OUT.mkdir(parents=True, exist_ok=True)
     data = struct.pack("<III", 0x46546C67, 2, 28 + len(head) + len(blob)) + struct.pack("<II", len(head), 0x4E4F534A) + head + struct.pack("<II", len(blob), 0x004E4942) + bytes(blob)
     (OUT / "barbados_sugar_works.glb").write_bytes(data)
-    print(f"glb {len(data) / 1e6:.2f} MB, {len(nodes)} things, {len(meshes)} meshes, {total} triangles drawn, {once} stored")
+    print(f"glb {len(data) / 1e6:.2f} MB, {len(nodes)} things to draw, {len(meshes)} meshes, {total} triangles drawn, {once} stored")
 
 
 # ---------------------------------------------------------------- pictures
 
 VIEWS = {   # what is looked at, where from (degrees: 0 is east, 90 north), how high, how far, lens
-    "poster": ((-12, -8, -2), 240, 33, 205, 50),
+    "poster": ((-15, -4, 0), 240, 31, 238, 50),
     "south": ((-10, -10, -2), 270, 36, 230, 50),
     "east": ((-10, -10, -2), 350, 34, 230, 50),
     "north": ((-10, -10, -2), 80, 34, 230, 50),
@@ -2475,7 +2910,7 @@ VIEWS = {   # what is looked at, where from (degrees: 0 is east, 90 north), how 
     "works": ((-10, -4, 0), 232, 34, 68, 50),
     "boiling": ((-12, 0, -1), 218, 40, 30, 50),
     "mill": ((0, 0, 3), 262, 22, 34, 50),
-    "curing": ((-20, -21, 1), 238, 32, 40, 50),
+    "curing": ((-5, -21, 1.5), 285, 30, 32, 50),
     "quarters": ((-58, 33, -3), 232, 26, 62, 50),
     "windmill": ((30, 24, 7), 215, 14, 48, 50),
     "field": ((20, -40, 0), 200, 24, 42, 50),
@@ -2484,7 +2919,6 @@ VIEWS = {   # what is looked at, where from (degrees: 0 is east, 90 north), how 
 
 def camera(view):
     at, az, el, away, lens = VIEWS[view]
-    from mathutils import Vector
     a, e = math.radians(az), math.radians(el)
     d = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
     c = bpy.data.cameras.new("camera")
@@ -2497,7 +2931,7 @@ def camera(view):
 
 
 def table():
-    """The dark table the slab stands on; it is only in the pictures, not in the file for the browser."""
+    """Ready for a picture: the dark table the slab stands on, which is not in the file for the browser."""
     me = bpy.data.meshes.new("table")
     s, z = 1500, FLOOR - 0.01
     me.from_pydata([(-s, -s, z), (s, -s, z), (s, s, z), (-s, s, z)], [], [(0, 1, 2, 3)])
@@ -2520,6 +2954,8 @@ def table():
     t.links.new(sh.outputs[0], out.inputs[0])
     me.materials.append(m)
     bpy.context.scene.collection.objects.link(bpy.data.objects.new("table", me))
+    for o in bpy.data.objects:                               # the ground shows the roads too; their skin would cast a thin shadow
+        o.hide_render = o.hide_render or o.name.startswith("estate_road")
 
 
 def render(view, size, samples):
@@ -2544,7 +2980,7 @@ def render(view, size, samples):
 
 
 def poster():
-    bpy.ops.wm.open_mainfile(filepath=str(BLEND))
+    reopen()
     table()
     a = render("poster", (1600, 900), 220)
     for q in (88, 84, 80, 76, 70, 64, 58):
@@ -2556,7 +2992,7 @@ def poster():
 
 
 def look(folder, views, size=(960, 540), samples=24):
-    bpy.ops.wm.open_mainfile(filepath=str(BLEND))
+    reopen()
     table()
     for v in views or VIEWS:
         Image.fromarray((render(v, size, samples) * 255).astype(np.uint8)).save(Path(folder) / f"{v}.png")
@@ -2564,7 +3000,7 @@ def look(folder, views, size=(960, 540), samples=24):
 
 if __name__ == "__main__":
     step, rest = (sys.argv[1] if len(sys.argv) > 1 else ""), sys.argv[2:]
-    steps = {"build": build, "bake": lambda: bake(rest[0] if rest else "all"), "glb": glb, "poster": poster, "look": lambda: look(rest[0], rest[1:])}
+    steps = {"build": build, "bake": lambda: bake([rest[0]] if rest else list(GRAINS), int(rest[1]) if len(rest) > 1 else ROUNDS), "glb": glb, "poster": poster, "look": lambda: look(rest[0], rest[1:])}
     if step not in steps:
         raise SystemExit(__doc__)
     steps[step]()
