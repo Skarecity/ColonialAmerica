@@ -280,8 +280,9 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
       if (cost >= limit) return null;
       cost += crowd(rect, pin.id) + tied(rect, pin.id) + hides(rect, pin.id);
       for (const other of taken) if (other.as === 'name' && other.id !== pin.id && apart(rect, other.rect) < OTHERS) cost += 1200;
-      // Nearer to a neighbour's shore than to its own, it would be read as the neighbour's.
-      if (far > 17) for (const other of shoresSeen) if (other.id !== pin.id && Math.hypot(Math.max(rect[0] - other.at[0], 0, other.at[0] - rect[2]), Math.max(rect[1] - other.at[1], 0, other.at[1] - rect[3])) < Math.min(far, 30) - 8) cost += 60;
+      // Nearer to a neighbour's shore than to its own, it would be read as the neighbour's. The greatest blocks would mislead most.
+      const great = pin.rank < 12.5;
+      if (far > 17) for (const other of shoresSeen) if (other.id !== pin.id && Math.hypot(Math.max(rect[0] - other.at[0], 0, other.at[0] - rect[2]), Math.max(rect[1] - other.at[1], 0, other.at[1] - rect[3])) < Math.min(far, great ? 60 : 30) - 8) cost += great ? 700 : 60;
       const edge: Point = [at[0] + u[0] * far, at[1] + u[1] * far];
       if (cost < limit && far > 9) cost += crossing(at, edge, pin.id, own);
       return cost >= limit ? null : { moor, way, far, off, rect, cost, tie: far > 9 ? [at, edge] : null };

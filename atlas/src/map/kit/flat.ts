@@ -104,7 +104,7 @@ export function stageFlat(options: StageOptions): Stage {
   }
   function ink() { inks = grid?.list.map(({ paint }) => [...rgb(paint.color), paint.alpha ?? 1]) ?? []; }
   /** Painting takes a moment, so while the year is being dragged only the last one asked for is painted. */
-  function later() { clearTimeout(waiting); waiting = window.setTimeout(repaint, 90); }
+  function later() { clearTimeout(waiting); waiting = window.setTimeout(repaint, 240); }
   const load = async (name: 'wide' | 'near') => { const sheet = await loadSheet(name, options.height ?? standardHeight); if (!gone) sheets.push(sheet); };
   const ready = load('wide').then(() => { placeAreas(); repaint(); });
   const full = ready.then(() => load('near')).then(() => { stale = true; options.redraw(); });
