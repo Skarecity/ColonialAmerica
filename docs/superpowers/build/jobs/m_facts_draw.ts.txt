@@ -1,0 +1,38 @@
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'; import { it } from 'vitest';
+import * as people from '../../src/map/layers/people.ts'; import * as trade from '../../src/map/layers/trade.ts'; import * as crossings from '../../src/map/layers/crossings.ts'; import * as land from '../../src/map/layers/land.ts'; import * as events from '../../src/map/layers/events.ts';
+const out = '@WORK@/facts/'; const json = (f: string) => JSON.parse(readFileSync(new URL('../../public/data/' + f, import.meta.url), 'utf8'));
+const data: any = { places: json('places.json'), facts: json('facts-map.json'), flows: json('flows.json'), holdings: json('holdings.json'), events: json('events.json'), coverage: json('coverage.json'), areas: json('areas/caribbean.geojson') };
+const random = (a: number) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+type Claim = { kind: string; seen: string; words: string; items: string[] };
+const draw = (r: () => number, pool: Claim[], n: number) => { const left = [...new Map(pool.map((c) => [c.words + c.seen, c])).values()], got: Claim[] = []; while (got.length < n && left.length) got.push(left.splice(Math.floor(r() * left.length), 1)[0]!); return got; };
+const name = new Map<string, string>(data.places.map((p: any) => [p.id, p.name]));
+const fact = (f: any, page: string): Claim => ({ kind: 'people or figure', seen: `page #${page}`, items: [f.cite?.item ?? f.id], words: [`${f.metric ?? ''} ${f.group ?? ''} ${f.scope ?? ''}`.trim(), `${f.years ? f.years.join(' to ') : f.year}`, `${f.value ?? `${f.low} to ${f.high}`} ${f.unit}`, `shown as ${f.kind}${f.model ? ` by ${f.model}` : ''}`, f.warn && `caution: ${f.warn}`, f.cite?.text && `passage note: ${f.cite.text}`].filter(Boolean).join(' | ') });
+const quote = (q: any, page: string): Claim => ({ kind: 'quotation', seen: `page #${page}, Voices or Sources`, items: [q.cite?.item ?? q.id], words: `"${q.text}"${q.translation ? ` / in English: "${q.translation}"` : ''} — ${q.author}, ${q.work}, ${q.year}. ${q.context ?? ''}` });
+it('draws', () => {
+  mkdirSync(out, { recursive: true });
+  const said: Record<string, any> = {};
+  { const r = random(1788), all: Claim[] = [];
+    for (const id of ['barbados', 'saint_domingue', 'kalinago']) { const s = json(`story/${id}.json`), p = json(`place/${id}.json`), at = `page #${id}`;
+      const line = (l: any, where: string): Claim => ({ kind: where, seen: at, words: l.text, items: l.cites });
+      const pools: [Claim[], number][] = [[[...s.lede.map((l: any) => line(l, 'opening lines')), ...s.periods.flatMap((x: any) => x.lines.map((l: any) => line(l, `period ${x.from} to ${x.to}, ${x.title}`)))], 4], [s.day.flatMap((x: any) => x.lines.map((l: any) => line(l, `daily life, ${x.aspect}`))), 3],
+        [s.quotes.map((q: any) => { const v = s.voices.find((o: any) => o.item === q.id); return { ...quote(q, id), words: quote(q, id).words + (v?.mediation ? ` Said beside it: ${v.mediation}` : '') }; }), 2], [p.ties.filter((t: any) => s.ties.some((x: any) => x.item === t.id)).map((t: any) => ({ kind: 'relation', seen: at, words: `${t.parties.join(' and ')}: ${t.nature}, ${t.yearFrom} to ${t.yearTo}. ${t.cite.text}`, items: [t.cite.item] })), 2], [p.facts.map((f: any) => fact(f, id)), 2]];
+      for (const [pool, n] of pools) all.push(...draw(r, pool, n)); }
+    said.pages = [...all, ...draw(r, json('story/barbados.json').unknown.map((l: any) => ({ kind: 'what is not known', seen: 'page #barbados', words: l.text, items: l.cites })), 1)]; }
+  { const r = random(1680), year = (from: number, to: number) => from + Math.floor(r() * (to - from + 1)); const all: Claim[] = [];
+    const some = (n: number, kind: string, from: number, to: number, view: (y: number) => { words: string; items: string[] }[]) => { let tries = 0; const had = new Set<string>(); while (had.size < n && tries++ < 4000) { const y = year(from, to), marks = view(y); if (!marks.length) continue; const m = marks[Math.floor(r() * marks.length)]!; if (had.has(m.items.join())) continue; had.add(m.items.join()); all.push({ kind, seen: `map #map-${y}`, ...m }); } };
+    some(12, 'people on the map', 1500, 1804, (y) => people.view(data, y).flatMap((m) => [...m.parts, ...(m.total ? [m.total] : [])].map((p) => ({ words: `${name.get(m.place)}: ${p.group}, ${p.value ?? `${p.low} to ${p.high}`} ${p.unit}, year of the figure ${p.year}, shown as ${p.kind}${p.model ? ` by ${p.model}` : ''}${p.warn ? `. Caution: ${p.warn}` : ''}. Label: ${m.label}`, items: [p.item] }))));
+    some(10, 'goods', 1600, 1804, (y) => trade.view(data, y, null).map((m: any) => ({ words: m.label, items: [m.item] })));
+    some(7, 'captives carried', 1500, 1804, (y) => crossings.view(data, y).map((m: any) => ({ words: m.label, items: [m.item ?? 'slavevoyages/estimates', m.id] })));
+    some(8, 'who held the land', 1500, 1804, (y) => land.view(data, y).filter((m) => m.cites.length).map((m) => ({ words: `${m.label} (${m.level})${m.note ? ` ${m.note}` : ''}`, items: m.cites })));
+    some(3, 'event', 1500, 1804, (y) => events.view(data, y).map((m: any) => ({ words: `${m.year}: ${m.title} (${m.places.map((p: string) => name.get(p)).join(', ')})${m.warn ? `. ${m.warn}` : ''}`, items: [m.item] })));
+    said.map = all; }
+  { const r = random(1700), full = new Set(['barbados', 'saint_domingue', 'kalinago']); const pools: Record<string, Claim[]> = { a: [], b: [], c: [], d: [], e: [], f: [] };
+    for (const file of readdirSync(new URL('../../public/data/place/', import.meta.url))) { const id = file.replace('.json', ''); if (full.has(id)) continue; const place = data.places.find((p: any) => p.id === id); if (!place || !(place.built || place.partial)) continue; const p = json(`place/${file}`), at = `page #${id}`;
+      pools.a!.push(...p.facts.filter((f: any) => f.basis !== 'not_people').map((f: any) => fact(f, id))); pools.b!.push(...p.facts.filter((f: any) => f.basis === 'not_people').map((f: any) => fact(f, id)));
+      pools.c!.push(...p.flows.map((f: any) => ({ kind: 'trade', seen: at, words: `${f.good} from ${name.get(f.from) ?? f.from} to ${name.get(f.to) ?? f.to}, ${f.yearFrom} to ${f.yearTo}: ${f.value ?? `${f.low} to ${f.high}`} ${f.unit}, per ${f.per}, shown as ${f.kind}, ${f.legal}. ${f.warn ?? ''} | ${f.cite.text}`, items: [f.cite.item] })));
+      pools.d!.push(...[...p.life, ...p.economy, ...p.motherCountry, ...p.ties].map((x: any) => ({ kind: 'life, work, rule or relations', seen: at, words: [x.aspect ?? x.commodity ?? (x.parties ? `${x.parties.join(' and ')}: ${x.nature}` : ''), x.period ?? `${x.yearFrom} to ${x.yearTo}`, x.labour, x.destination, x.cite.text].filter(Boolean).join(' | '), items: [x.cite.item] })));
+      pools.e!.push(...p.events.map((x: any) => ({ kind: 'event', seen: at, words: `${x.year}: ${x.title}. ${x.cite.text}`, items: [x.cite.item] }))); pools.f!.push(...p.quotes.map((q: any) => quote(q, id))); }
+    said.cards = [...draw(r, pools.a!, 10), ...draw(r, pools.b!, 4), ...draw(r, pools.c!, 8), ...draw(r, pools.d!, 10), ...draw(r, pools.e!, 4), ...draw(r, pools.f!, 4)]; }
+  for (const [k, list] of Object.entries(said)) writeFileSync(`${out}${k}.json`, JSON.stringify(list.map((c: Claim, i: number) => ({ n: i + 1, ...c })), null, 1));
+  console.log(Object.entries(said).map(([k, l]) => `${k} ${l.length}`).join(', '));
+}, 120000);

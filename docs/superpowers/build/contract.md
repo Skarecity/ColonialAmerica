@@ -120,3 +120,7 @@ Rulings:
 - Crossings with no island (1650: 52,804 people landed on the Spanish mainland) get one true sentence in the panel 'People brought from Africa', with the number and the years. People must not vanish without a word.
 - The goods menu that offers goods without a line waits until after release 1, unless it takes a few lines of code.
 - Sign at 1788 'Sugar to England' while Land says Britain: use the name in the data's own row; change nothing if that is England (the customs of England counted England alone until 1754).
+
+### For the data job 'gaps', 17:06
+- Add to your list: `maroons/obs/026` (Jamaica's Maroons, counted 1749: 664) is missing from `facts-map.json`, so the map at 1750 draws about 940 (1739, estimated) while the card says 664. The map gets the nearer count, by the same rule as every other place.
+- `public/data` stands at 5.98 MB without stories, with 6 MB as the limit of the test. Do not raise the limit. If your records do not fit, say so and name what could go.
