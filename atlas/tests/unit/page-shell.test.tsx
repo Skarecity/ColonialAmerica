@@ -99,6 +99,25 @@ describe('the page of a place', () => {
     expect(words(page(load('kalinago'), 1650))).toMatch(/1650: held land, all or in part, on .*Dominica , .* and [^,.]+ \. \d+ sources/);
   });
 
+  it('says that no goods are on record only where the file has none for the year', () => {
+    const goods = /^(?!captives|native_captives|migrants|deported)\w+_(exported|imported|reexported|made)$|^exports_value$|^ships$/;
+    const step = Number(process.env.PAGE_YEARS ?? 7);
+    const said = { none: 0, under: 0 };
+    for (const { id, built: whole } of data.places) {
+      if (!whole) continue;
+      const file = load(id);
+      for (let year = 1492; year <= 1804; year += step) {
+        const known = file.flows.some(({ good, yearFrom, yearTo }) => !['captives', 'native_captives', 'migrants', 'deported'].includes(good) && yearFrom <= year && year <= yearTo)
+          || file.facts.some((fact) => fact.basis === 'not_people' && fact.show === 'line' && goods.test(fact.metric) && (fact.years?.[0] ?? fact.year) <= year && year <= (fact.years?.[1] ?? fact.year));
+        const text = card(file, year);
+        if (text.includes('Main goods: no record found')) { said.none += 1; expect(known, `${id} ${year}`).toBe(false); }
+        if (text.includes('What is on record is under Trade')) { said.under += 1; expect(known, `${id} ${year}`).toBe(true); }
+      }
+    }
+    expect(Math.min(said.none, said.under)).toBeGreaterThan(10);
+    expect(card(load('st_kitts'), 1730)).toContain('We have no summary of the main goods for 1730. What is on record is under Trade.');
+  }, 60_000);
+
   it('gives the Dutch islands only their part of St Martin', () => {
     const text = words(page(load('st_martin'), 1788));
     expect(text).toMatch(/The Dutch part of the island belongs with the Dutch Caribbean islands ?\./);

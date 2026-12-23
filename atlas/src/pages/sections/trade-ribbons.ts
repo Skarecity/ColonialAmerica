@@ -171,6 +171,10 @@ export function ownRecord(file: PlaceFile, { of, way, years }: CountedWith): boo
     || file.flows.some((flow) => metrics.includes(metricOf(flow, here)) && same(flow));
 }
 
+/** Whether the Trade section holds a figure or a shipment of goods for this very year. */
+export const hasGoodsIn = (file: PlaceFile, year: number): boolean => file.flows.some((flow) => isGoods(flow.good) && away(flow, year) === 0)
+  || file.facts.some((fact) => fact.basis === 'not_people' && fact.show === 'line' && measureName(fact.metric) !== null && away(fact, year) === 0);
+
 /** The figures to print for a year: the nearest within reach, and any others of the same year. An average stands for every year that it covers. */
 export function nearestFigures(facts: PageFact[], year: number): PageFact[] {
   const middleFirst = [...facts].sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year) || a.year - b.year);

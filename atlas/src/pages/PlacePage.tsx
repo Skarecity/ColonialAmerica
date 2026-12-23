@@ -16,6 +16,7 @@ import { Relations } from './sections/Relations.tsx';
 import { Sources } from './sections/Sources.tsx';
 import { Timeline } from './sections/Timeline.tsx';
 import { Trade } from './sections/Trade.tsx';
+import { hasGoodsIn } from './sections/trade-ribbons.ts';
 import { Unknown } from './sections/Unknown.tsx';
 import { Voices } from './sections/Voices.tsx';
 import { Work } from './sections/Work.tsx';
@@ -137,6 +138,7 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
         : <p>People: no record found of how many {nation ? 'they were' : 'lived here'} within twelve years of {year}.</p>}
       {goods.length > 0
         ? <p>Main goods in {year}: {goods.map((row, i) => <span key={row.id}>{i > 0 && ' '}<Cited items={[row.id]} about={row.commodity}>{row.commodity}{i < goods.length - 1 ? ',' : '.'}</Cited></span>)}</p>
+        : hasGoodsIn(file, year) ? <p>We have no summary of the main goods for {year}. What is on record is under Trade.</p>
         : <p>Main goods: no record found for {year}.</p>}
     </>}
     <p className="pg-status">{!place.built
