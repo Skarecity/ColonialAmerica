@@ -4,20 +4,22 @@ The look is settled: **Table** (`atlas/style-frames/table`). Two other looks wer
 
 ## Milestones
 Every script is in `jobs/`; `@WORK@` in them stands for a working folder outside the repository. `contract.md` says which file belongs to which job.
-| Milestone | Job | State |
+| Milestone | Job | State at 16:20 UTC |
 |---|---|---|
-| M1 The real app in the Table look, 1788 | `a_map.js` | being made |
-| M2 Slider 1492 to 1804 and the layers | `b_layers.js` | being made |
-| M3 Sugar and slave-trade routes over time | `c_trade.js` | being made |
-| M4 Full pages: Barbados, Saint-Domingue, Kalinago | `d_page.js` (parts), `f_stories.js` (texts) | being made |
-| M5 The Barbados sugar works in 3D | `e_scene.js` | being made |
-| Data: second reader | `g_data.js` | being made |
-| M6 Audit; then the owner decides about the rest of the hemisphere | to be written | waits for M1 to M5 |
+| M1 The real app in the Table look, 1788 | `a_map.js`, `k_mapreview.js` | made and committed; first review running |
+| M2 Slider 1492 to 1804 and the layers | `b_layers.js`, `j_mend.js` | made; layers, search and slider reviewed and mended |
+| M3 Sugar and slave-trade routes over time | `c_trade.js`, `i_sugar.js` | trade and crossings reviewed; sea lanes passed; yearly British sugar before 1776 being made |
+| M4 Full pages: Barbados, Saint-Domingue, Kalinago | `d_page.js` (parts), `f_stories.js` (texts) | texts reviewed and copy-edited; page parts mended, second review running |
+| M5 The Barbados sugar works in 3D | `e_scene.js` | fact sheet reviewed; viewer being mended after review; model being made |
+| Data: second reader | `g_data.js` | passed at 720c672 |
+| M6 Audit; then the owner decides about the rest of the hemisphere | `h_audit.js` | waits for M1 to M5 |
 
-## Open before the Caribbean data is called finished
-- The compiled data (`atlas/public/data`, `npm run data`) passes its tests but has had no second reader.
-- The last review of `curation/overlaps.json` left two important points: which Antigua figure to draw for 1724, and the wording of the "already in this total" reasons for people shipped on between ports. See `jobs/data_open_points.json`.
-- The Table look has two important points open: missing island names close up, and a key that runs off the edge with Land or Events on. A fix was cut off part way. See `jobs/table_open_points.json`.
+Release 1 is M1 and M2 with the place pages. It goes out when the map's review has passed and is built from a commit, never from the working folder.
+
+## Open
+- All six browser tests have passed at their limit of 90 seconds, but not in one run: five on a21cae5 with other work on the machine; the sixth, which drags the slider through every year on the flat map with all four layers, ran out of time there and passed alone on 63af73a in 51 seconds (load 3.3 on four cores, no other browser). A run of all six together on the release commit is still owed.
+- On the map: a widened page covers part of the slider; the plain mainland has no line in the key of Land; Dominica has no name in Land at 1700; the phone opens on more than half South America.
+- Three small wordings in the data (`REWORDED` in `atlas/pipeline/compile.ts`), after the sugar job.
 - `curation/facts-unjudged/`: California and New France, sorted but not yet read by a second judge. The other 68 mainland files are not started (`jobs/sort_hemisphere.js`). Not needed for milestones 1 to 6.
 
 ## Rulings so far
