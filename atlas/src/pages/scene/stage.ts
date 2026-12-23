@@ -1,7 +1,7 @@
 // Draws the model with three. It is a file of its own that loads only when the reader asks for the model.
 import {
   AmbientLight, Box3, Camera, DirectionalLight, type Material, Mesh, MeshBasicMaterial, type Object3D, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, Texture,
-  Vector2, Vector3, WebGLRenderer,
+  TextureLoader, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { SceneError } from './fetch.ts';
@@ -105,8 +105,11 @@ export function clearest(view: View, shapes: Mesh[], others: Mesh[], people: boo
   return best.view;
 }
 
+/** The pictures inside the model are read as images, not fetched: a page may be allowed to fetch nothing but its own files, and a blob is not one of them. */
+const reader = () => new GLTFLoader().register((parser) => { parser.textureLoader = new TextureLoader(parser.options.manager); return { name: 'pictures as images' }; });
+
 export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears): Promise<Stage> {
-  const model = await new GLTFLoader().parseAsync(bytes, '').then((file) => file.scene, () => { throw new SceneError('broken'); });
+  const model = await reader().parseAsync(bytes, '').then((file) => file.scene, () => { throw new SceneError('broken'); });
   model.updateMatrixWorld(true);
   const { meshes, rows } = partsOf(model, hears.objects);
   const baked = meshes.some(({ geometry }) => geometry.hasAttribute('color'));

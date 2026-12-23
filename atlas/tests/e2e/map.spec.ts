@@ -26,6 +26,8 @@ const { test, expect } = createRequire(import.meta.url)('playwright/test') as { 
 
 const DIST = join(import.meta.dirname, '../../dist'), FOLDER = '/some/folder/';
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary' };
+/** As strict as a page that hosts the atlas may be: nothing from elsewhere, and nothing fetched but the atlas's own files. */
+const POLICY = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'";
 let server: Server, home = '';
 test.beforeAll(async () => {
   if (!existsSync(join(DIST, 'index.html'))) throw new Error('Build the atlas first: npm run build');
@@ -33,7 +35,7 @@ test.beforeAll(async () => {
     const { pathname } = new URL(request.url ?? '/', 'http://localhost');
     const file = join(DIST, pathname === FOLDER ? 'index.html' : pathname.startsWith(FOLDER) ? decodeURIComponent(pathname.slice(FOLDER.length)) : '..');
     if (!file.startsWith(join(DIST, '/')) || !existsSync(file) || statSync(file).isDirectory()) { response.writeHead(404).end(); return; }
-    response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
+    response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'content-security-policy': POLICY });
     createReadStream(file).pipe(response);
   });
   await new Promise<void>((done) => server.listen(0, done));
