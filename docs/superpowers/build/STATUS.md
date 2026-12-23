@@ -4,7 +4,7 @@ The look is settled: **Table** (`atlas/style-frames/table`). Two other looks wer
 
 ## Milestones
 Every script is in `jobs/`; `@WORK@` in them stands for a working folder outside the repository. `contract.md` says which file belongs to which job.
-| Milestone | Job | State at 19:05 UTC |
+| Milestone | Job | State at 19:35 UTC |
 |---|---|---|
 | M1 The real app in the Table look, 1788 | `a_map.js`, `k_mapreview.js`, `q_secondlook.js` | second look: 15 of 15 points closed or measured, its three last points mended |
 | M2 Slider 1492 to 1804 and the layers | `b_layers.js`, `j_mend.js` | reviewed and mended |
@@ -12,16 +12,17 @@ Every script is in `jobs/`; `@WORK@` in them stands for a working folder outside
 | M4 Full pages: Barbados, Saint-Domingue, Kalinago | `d_page.js`, `f_stories.js` | reviewed; wars of 1799 to 1803 added to Saint-Domingue and passed |
 | M5 The Barbados sugar works in 3D | `e_scene.js` | sheet, viewer and model passed their reviews; on the page of Barbados. The .blend file is not kept here: `blender/scenes/barbados_sugar_works.py` makes it again |
 | Data: second reader, fact check | `g_data.js`, `m_facts.js`, `n_facts_mend.js` | 120 claims drawn by a fixed seed: 89 supported, 25 worded too strongly, 2 not supported, 4 not opened; all 31 mended and looked at twice |
-| M6 Audit; then the owner decides about the rest of the hemisphere | `h_audit_facts.js`, `h_audit_use.js` | reading part: every sentence of the three pages, and every figure, movement and event on the map, beside the slider job; the part of use after it |
+| M6 Audit; then the owner decides about the rest of the hemisphere | `h_audit_facts.js`, `u_mend.js`, `s_years.js`, `v_chapter.js`, `x_mapsmall.js`, `h_audit_use.js` | reading done: 2,224 statements held against their sources by eleven readers, 1,787 hold as they stand; 175 important and 176 minor points, most of them figures drawn over years they cannot speak for, and wordings stronger than the source. Being mended: the words by dossier, the years by rule, the page so that the chapter of the chosen year comes first. After the slider: small mends of the map, then the audit of use |
 
 Release 1 is M1 and M2 with the place pages and the sugar works. It is built from a commit, never from the working folder, after the map's second look and the fact check's second look.
 
 ## Open
+- Release 1.1 follows when the years, the mended words and the new rows are in and checked, with the chapter first and the slider if they are ready.
 - Release 1 is ad85dc5. All 13 browser tests passed there in one run alone on the machine, at the unchanged limit of 90 s (23 December, 18:48 to 18:53 UTC, 4.8 minutes); 1,389 unit and data tests; check.py on 94 of 94 dossiers.
 - The sugar works: a small open box at the south-east corner of the boiling house wall, a front leg that comes through one skirt, and a blurred side of the ripe cane from near. For the next build of the model.
 - Dragging through the years with all four layers on: the flat map keeps up (57 ms between two pictures in the middle case) but stops now and then: for up to 0.66 s in a pull by hand, and up to 1.06 s of script for one step of five years with the profiler on; the raised map lags behind the hand on a machine without a graphics card. A real card was not tested. First job after release 1 (`jobs/r_slider.js`).
 - Beside a widened page the strip of map can show another island than the page's.
-- 82 figures and 3 movements (1 of them on the map) were seen only in a search result. They carry a question mark and say so. Ten library sites would have to be opened to read them (`jobs/p_read_unread.js`).
+- 82 figures and 3 movements (1 of them on the map) were seen only in a search result. They carry a question mark and say so. The owner has opened fourteen sites for them; they are being read now (`jobs/p_read_unread.js`). Two sites were left out, and their figures stay marked.
 - "Places have a record of how many people lived there" at 1492, where nobody counted: "an estimate or a count" (M6).
 - `curation/facts-unjudged/`: California and New France, sorted but not yet read by a second judge. The other 68 mainland files are not started (`jobs/sort_hemisphere.js`). Not needed for milestones 1 to 6.
 
