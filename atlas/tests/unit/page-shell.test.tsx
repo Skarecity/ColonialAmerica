@@ -14,7 +14,7 @@ import type { StoryFile } from '../../src/pages/types.ts';
 // The other sections have tests of their own.
 vi.mock('../../src/pages/sections/People.tsx', () => ({ People: () => null }));
 vi.mock('../../src/pages/sections/Work.tsx', () => ({ Work: () => null }));
-vi.mock('../../src/pages/sections/Day.tsx', () => ({ Day: () => null }));
+vi.mock('../../src/pages/sections/Day.tsx', async (original) => ({ ...(await original<typeof import('../../src/pages/sections/Day.tsx')>()), Day: () => null }));
 vi.mock('../../src/pages/sections/Relations.tsx', () => ({ Relations: () => null }));
 vi.mock('../../src/pages/sections/Trade.tsx', () => ({ Trade: () => null }));
 vi.mock('../../src/pages/sections/MotherCountry.tsx', () => ({ MotherCountry: () => null }));
@@ -51,8 +51,9 @@ describe('the page of a place', () => {
   }
 
   it('says who held the place in the year', () => {
-    expect(words(page(load('barbados'), 1650))).toContain('1650: held by England.');
-    expect(words(page(load('barbados'), 1788))).toContain('1788: held by Britain.');
+    // The holder is a link to its own page, so the full stop stands after the mark of the button.
+    expect(words(page(load('barbados'), 1650))).toContain('1650: held by England .');
+    expect(words(page(load('barbados'), 1788))).toContain('1788: held by Britain .');
     expect(words(page(load('cuba'), 1762))).toMatch(/1762: held partly by (Spain and partly by Britain|Britain and partly by Spain)/);
     expect(words(page(load('kalinago'), 1700))).toMatch(/1700: held land, all or in part, on .*Dominica/);
   });
@@ -261,7 +262,7 @@ describe('the source drawer', () => {
 describe('the list of sources', () => {
   it('holds every source of the page once, the writings of the time first', () => {
     for (const file of files) {
-      const html = renderToStaticMarkup(createElement(Sources, { file, story: null, year: 1788, nameOf: (id) => id, placeOf: () => undefined, openPlace: nothing }));
+      const html = renderToStaticMarkup(createElement(Sources, { file, story: null, year: 1788, nameOf: (id) => id, placeOf: () => undefined, openPlace: nothing, held: { own: [], on: file.place, within: [] } }));
       const text = words(html);
       for (const { citation } of file.sources) expect(text).toContain(citation.replace(/\s+/g, ' ').trim());
       const [first, second] = [text.indexOf('Written or printed at the time'), text.indexOf('Historians')];

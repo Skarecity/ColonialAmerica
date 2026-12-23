@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { PageTie, PlaceFile, PlaceRow } from '../../src/model/data.ts';
-import { activeIn, byRecord, draw, frame, gather, nearestYears, others } from '../../src/pages/sections/relations.ts';
+import { activeIn, byRecord, draw, frame, gather, headed, nearestYears, NOT_IN_FORCE, others } from '../../src/pages/sections/relations.ts';
 import { Relations } from '../../src/pages/sections/Relations.tsx';
 import type { StoryFile } from '../../src/pages/types.ts';
 
@@ -18,7 +18,8 @@ const everyPage: (readonly [PlaceFile, StoryFile | null])[] = [...files.map((fil
 const YEARS = Array.from({ length: 1804 - 1492 + 1 }, (_, i) => 1492 + i);
 
 const html = (file: PlaceFile, year: number, story: StoryFile | null = null) => renderToStaticMarkup(
-  <Relations file={file} story={story} year={year} nameOf={nameOf} placeOf={() => undefined} openPlace={() => {}} />);
+  <Relations file={file} story={story} year={year} nameOf={nameOf} placeOf={() => undefined} openPlace={() => {}}
+    held={{ own: [], on: file.place, within: [] }} />);
 const text = (markup: string) => markup.replace(/<[^>]*>/g, ' ').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 /** The ids of the records in the diagram (button), in its list (li), or told beside it (aside). A record may have several buttons. */
 const tiesIn = (markup: string, tag: 'button' | 'li') => [...markup.matchAll(new RegExp(`<${tag}[^>]*data-tie="([^"]*)"`, 'g'))].map((m) => m[1]!).sort();
@@ -116,6 +117,33 @@ describe('the relations of a place', () => {
     expect(text(html(tortuga, 1788))).toContain('Records that name several parties (3)');
     expect(html({ ...nevis, ties: [] }, 1700)).toBe('');
   });
+
+  it('heads the records of several parties truly: of the year, still in force, or by the year in which they began', () => {
+    const dominica = read<PlaceFile>('place/dominica.json');
+    expect(text(html(dominica, 1700))).toMatch(/Agreements still in force in 1700 Treaty , 1660 to 1763/);
+    expect(text(html(dominica, 1700))).not.toContain('Records of 1700');
+    expect(text(html(dominica, 1660))).toMatch(/Records of 1660 that name several parties Treaty , 1660 .* Treaty , 1660 to 1763/);
+    // In the last of its years an agreement may have ended already, so it is named by the year in which it was made.
+    expect(text(html(dominica, 1763))).toContain('Records from 1660 that name several parties');
+    const seen = new Map<string, string>();
+    for (const place of read<PlaceRow[]>('places.json').filter((row) => row.built || row.partial)) {
+      const { aside } = gather(read<PlaceFile>(`place/${place.id}.json`), null, nameOf);
+      for (const year of YEARS) {
+        const active = activeIn(aside, year);
+        const groups = headed(active, year);
+        expect(groups.flatMap(({ list }) => list.map(({ tie }) => tie)).sort(), `${place.id} ${year}`).toEqual(active.map(({ tie }) => tie).sort());
+        for (const { title, list } of groups) for (const b of list) {
+          if (title.startsWith('Agreements')) { expect(b.nature).toBe('treaty'); expect([b.from < year, year < b.to!], `${b.tie} ${year}`).toEqual([true, true]); seen.set(b.tie, `${b.from} to ${b.to}`); }
+          else expect(title, b.tie).toBe(`Records ${b.from === year ? 'of' : 'from'} ${b.from} that name several parties`);
+        }
+      }
+    }
+    // Each was read: its text tells of an agreement that was kept over these years. One that is new here has to be read too.
+    expect(Object.fromEntries([...seen].sort())).toEqual({
+      'ceded_islands/rel/004': '1660 to 1763', 'maroons/rel/018': '1668 to 1670', 'martinique_guadeloupe/rel/005': '1660 to 1763', 'saint_domingue/rel/006': '1785 to 1791', 'suriname/rel/005': '1686 to 1800',
+    });
+    for (const tie of NOT_IN_FORCE) expect(seen.has(tie)).toBe(false);
+  }, 60_000);
 
   it('shows the words of a source as words, never as markup', () => {
     const tie: PageTie = { ...barbados.ties.find((t) => t.a)!, a: '<i>One</i>', b: 'Two', warn: '<u>w</u>' };

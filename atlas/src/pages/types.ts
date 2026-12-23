@@ -1,5 +1,6 @@
 // What the parts of a place page are given. Every section is a component with these props and nothing else.
 import type { FullCite, PageTie, PlaceFile, PlaceRow, Quote, Source } from '../model/data.ts';
+import type { Held } from './held.ts';
 
 /** One sentence or short paragraph written for the page, and the items that bear it out. */
 export interface Line { text: string; cites: string[] }
@@ -36,6 +37,8 @@ export interface SectionProps {
   /** Null for a place whose page is not written yet: the section must still stand, from the compiled facts alone. */
   story: StoryFile | null;
   year: number;
+  /** Who held the ground of the place in the year, worked out from holdings.json. */
+  held: Held;
   /** The printed name of a place id. Words that are no id come back as they are. */
   nameOf: (id: string) => string;
   placeOf: (id: string) => PlaceRow | undefined;

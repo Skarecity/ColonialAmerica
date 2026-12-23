@@ -2,11 +2,10 @@ import { Fragment, useState } from 'react';
 import type { AtlasEvent } from '../../model/data.ts';
 import { atlas, FIRST, LAST } from '../../ui/state.ts';
 import { Cited } from '../cite.tsx';
-import type { SectionProps, Story, StoryFile } from '../types.ts';
-import { Caution, Told, useFew } from './Day.tsx';
+import type { SectionProps, StoryFile } from '../types.ts';
+import { chapterOf, Lines, type Period, toChapter, yearsOf } from './Chapter.tsx';
+import { Caution, useFew } from './Day.tsx';
 import './Timeline.css';
-
-type Period = Story['periods'][number];
 
 const FEW = 7;
 
@@ -41,13 +40,14 @@ function Window({ place, events, year }: { place: string; events: AtlasEvent[]; 
   );
 }
 
-/** With a story: its periods as chapters, the chapter of the chosen year open, and each event in the chapter of its year. */
+/** With a story: its periods as chapters, and each event in the chapter of its year. That of the chosen year stands at the head of the page, so here is one line that leads up to it. */
 function Chapters({ story, periods, events, year }: { story: StoryFile; periods: Period[]; events: AtlasEvent[]; year: number }) {
   const [touched, setTouched] = useState<Record<number, boolean>>({});
   const holds = (period: Period, when: number) => period.from <= when && when <= period.to;
-  const current = periods.find((period) => holds(period, year));
-  const isOpen = (period: Period) => touched[period.from] ?? period === (current ?? periods[0]);
-  const all = periods.every(isOpen);
+  const current = chapterOf(story, year);
+  const others = periods.filter((period) => period !== current);
+  const isOpen = (period: Period) => touched[period.from] ?? (!current && period === periods[0]);
+  const all = others.every(isOpen);
   const loose = events.filter((event) => !periods.some((period) => holds(period, event.year)));
   const between = (after: number, before: number) => {
     const these = loose.filter((event) => event.year > after && event.year < before);
@@ -59,26 +59,28 @@ function Chapters({ story, periods, events, year }: { story: StoryFile; periods:
       {between(-Infinity, periods[0]!.from)}
       {periods.map((period, i) => {
         const inside = events.filter((event) => period === periods.find((each) => holds(each, event.year)));
-        const open = isOpen(period);
+        const here = period === current;
+        const open = here || isOpen(period);
         return (
           <Fragment key={period.from}>
-            <div className="pg-chapter" data-now={period === current || undefined}>
+            <div className="pg-chapter" data-now={here || undefined}>
               <h4>
-                <button type="button" aria-expanded={open} onClick={() => setTouched({ ...touched, [period.from]: !open })}>
-                  <span>{period.title}</span> <small>{period.from === period.to ? period.from : `${period.from} to ${period.to}`}</small>
-                </button>
+                {here ? <button type="button" onClick={toChapter}><span>{period.title}</span> <small>{yearsOf(period)}, above</small></button>
+                  : <button type="button" aria-expanded={open} onClick={() => setTouched({ ...touched, [period.from]: !open })}>
+                    <span>{period.title}</span> <small>{yearsOf(period)}</small>
+                  </button>}
               </h4>
-              {open && period.lines.map((line, k) => <p key={k}><Told line={line} story={story} about={`${period.title}, ${period.from} to ${period.to}`} /></p>)}
-              {open && (inside.length > 0 || period === current) && <Events events={inside} year={year} mark={period === current} />}
+              {open && !here && <Lines period={period} story={story} />}
+              {open && (inside.length > 0 || here) && <Events events={inside} year={year} mark={here} />}
               {!open && inside.length > 0 && <p className="pg-note">{inside.length === 1 ? 'One event' : `${inside.length} events`}</p>}
             </div>
             {between(period.to, periods[i + 1]?.from ?? Infinity)}
           </Fragment>
         );
       })}
-      {periods.length > 1 && (
-        <button type="button" className="pg-more" aria-expanded={all} onClick={() => setTouched(Object.fromEntries(periods.map((period) => [period.from, !all])))}>
-          {all ? 'Close the chapters' : `Open all ${periods.length} chapters`}
+      {others.length > 1 && (
+        <button type="button" className="pg-more" aria-expanded={all} onClick={() => setTouched(Object.fromEntries(others.map((period) => [period.from, !all])))}>
+          {all ? 'Close the chapters' : current ? `Open the other ${others.length} chapters` : `Open all ${others.length} chapters`}
         </button>
       )}
     </>

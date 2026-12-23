@@ -12,19 +12,7 @@
 .pg-thisyear b { padding-left: 8px; font-weight: 650; font-variant-numeric: lining-nums tabular-nums; }
 .pg-thisyear span { padding: 0 8px 0 14px; font-size: 15px; }
 
-.pg-chapter { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid var(--lit); }
-.pg-chapter > * { min-width: 0; }
-.pg-chapter > p { max-width: 68ch; }
-.pg-timeline .pg-chapter h4 { margin: 0; font-size: 17px; }
-.pg-chapter h4 button { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: baseline; width: 100%; min-height: 36px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.pg-chapter h4 button span { position: relative; padding-left: 18px; }
-.pg-chapter h4 button span::before { content: "+"; position: absolute; left: 0; font-weight: 400; color: var(--soft); }
-.pg-chapter h4 button[aria-expanded="true"] span::before { content: "−"; }
-.pg-chapter h4 button:hover span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--lit); }
-.pg-chapter h4 small { font-weight: 400; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
-.pg-chapter[data-now] h4 small { color: var(--ink); }
 .pg-chapter ol { margin-top: 4px; }
-.pg-chapter > .pg-note { margin-top: -12px; padding-left: 18px; }
 /* Events that belong to no chapter stand between the chapters, under a rule of their own. */
 .pg-chapter + ol { padding-top: 14px; border-top: 1px solid var(--lit); }
 .pg-chapter + ol::before { top: 18px; }

@@ -27,6 +27,9 @@
 
 .pg-twin { border-top: 1px solid color-mix(in srgb, var(--lit) 45%, var(--board)); }
 .pg-twin summary { padding: 8px 0; font-size: 15px; cursor: pointer; }
+.pg-trade .pg-twin summary h4 { display: inline; margin: 0; }
+.pg-twin .pg-series { margin: 0 0 8px; }
+.pg-twin table + .pg-trade-note { margin-top: 10px; }
 .pg-twin table { width: 100%; }
 .tbl .pg-twin :is(td b, td small, .pg-kind) { white-space: normal; }
 .pg-twin td { width: 38%; }

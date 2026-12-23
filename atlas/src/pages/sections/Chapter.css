@@ -1,0 +1,17 @@
+/* A chapter, at the head of the page and in the Timeline alike. In the Timeline its title is a button. */
+.pg-chapter { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid var(--lit); }
+.pg-chapter > * { min-width: 0; }
+.pg-chapter > p { max-width: 68ch; }
+.pg-page .pg-chapter > :is(h3, h4) { margin: 0; font-size: 17px; }
+.pg-chapter > h3, .pg-chapter h4 button { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: baseline; }
+.pg-chapter > h3:focus { outline: none; }
+.pg-page .pg-chapter > h3:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.pg-chapter h4 button { width: 100%; min-height: 36px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pg-chapter h4 button span { position: relative; padding-left: 18px; }
+.pg-chapter h4 button span::before { content: "+"; position: absolute; left: 0; font-weight: 400; color: var(--soft); }
+.pg-chapter h4 button[aria-expanded="true"] span::before { content: "−"; }
+.pg-chapter h4 button:not([aria-expanded]) span::before { content: "↑"; }
+.pg-chapter h4 button:hover span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--lit); }
+.pg-chapter > :is(h3, h4) small { font-weight: 400; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.pg-chapter[data-now] > :is(h3, h4) small { color: var(--ink); }
+.pg-chapter > .pg-note { margin-top: -12px; padding-left: 18px; }

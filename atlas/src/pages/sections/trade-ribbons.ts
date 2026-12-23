@@ -2,6 +2,7 @@
 import { drawable } from '../../model/flows.ts';
 import type { CountedWith, Line, PageFact, PageFlow, PlaceFile, Span } from '../../model/data.ts';
 import { nearest, range } from '../../model/rules.ts';
+import { listed, span } from './people-chart.ts';
 
 /** People are not goods: whatever moved them, they are never in this section. */
 const PEOPLE = new Set(['captives', 'native_captives', 'migrants', 'deported']);
@@ -22,9 +23,10 @@ const PARTS: Record<string, string> = {
   guadeloupe: 'from Guadeloupe alone', puerto_rico: 'Puerto Rico alone', essequibo_demerara: 'from Essequibo and Demerara only',
 };
 export function partOf(flow: PageFlow): string | null {
-  const whole = `${flow.good}-${flow.from}-${flow.to}`;
-  if (flow.overlap === whole) return null;
-  return PARTS[flow.overlap.slice(whole.length + 1)] ?? 'a part of this trade only';
+  // Read from the name itself: a line may end at an island that is finer than the place in its name.
+  const part = flow.overlap.split('-')[3];
+  if (part === undefined || part === flow.from || part === flow.to) return null;
+  return PARTS[part] ?? 'a part of this trade only';
 }
 
 export type Way = 'out' | 'in' | 'on';
@@ -152,7 +154,28 @@ export function shipped(all: Measure[]): Shipped[] {
 
 const MOVED = /^(.+)_(exported|imported|reexported)$/;
 /** What a shipment is called among the figures over the years: `sugar_exported` for sugar that this place sent out. */
-const metricOf = (flow: PageFlow, here: string) => `${flow.good}_${flow.to === here ? 'imported' : flow.leg === 'first' ? 'exported' : 'reexported'}`;
+export const metricOf = (flow: PageFlow, here: string) => `${flow.good}_${flow.to === here ? 'imported' : flow.leg === 'first' ? 'exported' : 'reexported'}`;
+
+/** Whether a record of one measure tells of another too: of itself, and what was sent out of a good tells of what was made of it. */
+export const tellsOf = (metric: string, other: string): boolean => metric === other || (other.endsWith('_made') && metric.replace(MOVED, '$1_made') === other);
+
+/** What only the figure says and its shipment does not, read one by one where their cautions differ. It is printed with the shipment. */
+export const FIGURE_SAYS: Record<string, string> = {
+  'danish_west_indies/obs/045': 'Some three million pounds more went to other countries.',
+  'flow_sugar/obs/057': 'This is molasses only, and the true amount was higher.',
+};
+
+/**
+ * Whether a figure over the years is a shipment of the list once more, and so need not be printed again: the same number of the same goods, from
+ * the same source, for the same years or, where the shipment itself names the figure as one that it holds, for a year of them.
+ */
+export function isShipment(fact: PageFact, flow: PageFlow, here: string): boolean {
+  const [[from, to], [first, last]] = [yearsOf(fact), yearsOf(flow)];
+  const way = (metric: string) => MOVED.exec(metric)?.[2];
+  return (flow.holds?.includes(fact.id) ? way(fact.metric) === way(metricOf(flow, here)) && first <= from && to <= last : fact.metric === metricOf(flow, here) && from === first && to === last)
+    && fact.unit === flow.unit && fact.value === flow.value && fact.low === flow.low && fact.high === flow.high
+    && fact.cite.sourceIds.every((id) => flow.cite.sourceIds.includes(id)) && (!fact.warn || fact.warn === flow.warn || fact.id in FIGURE_SAYS);
+}
 
 /** Whether the section has another record of the goods of a chart, moved the same way, within reach of the year: in another unit, in the table of
  *  other figures or as a shipment. A chart without a figure near the year may not say then that no record is found. */
@@ -208,4 +231,59 @@ function notTwice(facts: PageFact[]): PageFact[] {
     else for (const fact of inside) out.add(fact.id);
   }
   return facts.filter((fact) => !out.has(fact.id));
+}
+
+/** The years of some records in words: `1716 to 1724, 1774 and 1785`. Years that follow one another are said together. */
+export function yearsIn(records: (PageFact | PageFlow)[]): string {
+  const runs: Span[] = [];
+  for (const [from, to] of records.map(yearsOf).sort((a, b) => a[0] - b[0])) {
+    const last = runs.at(-1);
+    if (last && from <= last[1] + 1) last[1] = Math.max(last[1], to);
+    else runs.push([from, to]);
+  }
+  return listed(runs.map(span));
+}
+
+// ---- Cautions that several records share ----
+
+/** One caution, but for the name of the goods. */
+const SMUGGLED = /smuggled ([a-z ]+) is missing and the true amount was higher/;
+const alike = (warn: string) => warn.replace(SMUGGLED, 'smuggled goods');
+
+/** The cautions that at least two records share, each once and in words that hold for all of its records. */
+export function shared<T>(records: T[], warnOf: (record: T) => string | undefined): { warn: string; records: T[] }[] {
+  const all = groupBy(records.filter((record) => warnOf(record)), (record) => alike(warnOf(record)!));
+  return [...all.values()].filter((some) => some.length > 1).map((some) => {
+    const goods = [...new Set(some.map((record) => SMUGGLED.exec(warnOf(record)!)?.[1] ?? ''))];
+    const warn = warnOf(some[0]!)!;
+    return { warn: goods.length > 1 ? warn.replace(SMUGGLED, `smuggled ${listed(goods)} are missing and the true amounts were higher`) : warn, records: some };
+  });
+}
+
+/** The records in their order, but those that share a caution stand together under it, where the first of them stood. `id` is the same from year to year, so that the rows stay the same rows. */
+export function underCautions<T>(records: T[], warnOf: (record: T) => string | undefined): { id: string; warn?: string; records: T[] }[] {
+  const groups = shared(records, warnOf);
+  const blocks: { id: string; warn?: string; records: T[] }[] = [];
+  for (const record of records) {
+    const group = groups.find((one) => one.records.includes(record));
+    const last = blocks.at(-1);
+    if (group) { if (group.records[0] === record) blocks.push({ id: alike(warnOf(record)!), ...group }); }
+    else if (last && last.warn === undefined) last.records.push(record);
+    else blocks.push({ id: `no caution ${blocks.filter((block) => block.warn === undefined).length}`, records: [record] });
+  }
+  return blocks;
+}
+
+/** For a table in order of time, whose rows must stay where they are: each shared caution with the years that it is for. */
+export function cautionsByYear(facts: PageFact[]): { when: string; warn: string; records: PageFact[] }[] {
+  return shared(facts, ({ warn }) => warn).map(({ warn, records }) => {
+    const runs: PageFact[][] = [];
+    for (const fact of records) {
+      const run = runs.at(-1);
+      if (run && facts.indexOf(fact) === facts.indexOf(run.at(-1)!) + 1) run.push(fact);
+      else runs.push([fact]);
+    }
+    const when = runs.map((run) => span([yearsOf(run[0]!)[0], yearsOf(run.at(-1)!)[1]]));
+    return { when: records.length === facts.length ? 'every year here' : listed(when), warn, records };
+  });
 }

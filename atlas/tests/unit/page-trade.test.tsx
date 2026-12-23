@@ -3,26 +3,35 @@ import { readFileSync } from 'node:fs';
 import { createElement, type FunctionComponent } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import type { HoldingsFile, PageFlow, PlaceFile, PlaceRow } from '../../src/model/data.ts';
-import { HELD, holders, MotherCountry } from '../../src/pages/sections/MotherCountry.tsx';
+import type { AtlasData } from '../../src/data/load.ts';
+import { nameOf as nameOfHolder, view } from '../../src/map/layers/land.ts';
+import type { PageFlow, PlaceFile, PlaceRow } from '../../src/model/data.ts';
+import { FOR_EUROPE, heldIn, RULE, ruledBy } from '../../src/pages/held.ts';
+import { FOR_SEVERAL, MotherCountry } from '../../src/pages/sections/MotherCountry.tsx';
 import { Trade } from '../../src/pages/sections/Trade.tsx';
-import { goodName, isGoods, measures, ribbons, shipped } from '../../src/pages/sections/trade-ribbons.ts';
+import { FIGURE_SAYS, goodName, isGoods, isShipment, measures, ribbons, shipped, yearsIn } from '../../src/pages/sections/trade-ribbons.ts';
 import { Work } from '../../src/pages/sections/Work.tsx';
 import type { SectionProps } from '../../src/pages/types.ts';
 
 const read = <T,>(file: string) => JSON.parse(readFileSync(new URL(`../../public/data/${file}`, import.meta.url), 'utf8')) as T;
 const places = read<PlaceRow[]>('places.json');
+const data = { places, facts: read('facts-map.json'), flows: read('flows.json'), holdings: read('holdings.json'), events: read('events.json'), coverage: read('coverage.json'), areas: read('areas/caribbean.geojson') } as AtlasData;
+const placeOf = (id: string) => places.find((row) => row.id === id);
 const nameOf = (id: string) => places.find((row) => row.id === id)?.name ?? id;
 const load = (id: string) => read<PlaceFile>(`place/${id}.json`);
 /** Every seventh year keeps the sweep short. PAGE_YEARS=1 walks through every year. */
 const STEP = Number(process.env.PAGE_YEARS ?? 7);
 const YEARS = [1500, 1650, 1700, 1770, 1788, 1804];
+const YEARS_ALL = Array.from({ length: 313 }, (_, i) => 1492 + i);
 const FIVE = ['barbados', 'saint_domingue', 'kalinago', 'nevis', 'cuba'];
 const MORE = ['jamaica', 'dominica', 'st_eustatius', 'puerto_rico_trinidad', 'santo_domingo', 'st_croix', 'guianas', 'suriname', 'antigua', 'france'];
 
 const html = (Section: FunctionComponent<SectionProps>, file: PlaceFile, year: number) =>
-  renderToStaticMarkup(createElement(Section, { file, story: null, year, nameOf, placeOf: (id) => places.find((row) => row.id === id), openPlace: () => {} }));
+  renderToStaticMarkup(createElement(Section, { file, story: null, year, nameOf, placeOf, openPlace: () => {}, held: heldIn(data, file.place, year, placeOf) }));
 const words = (markup: string) => markup.replace(/<[^>]+>/g, ' ');
+const plainTitle = (title: string) => title.replaceAll('&#x27;', "'").replaceAll('&amp;', '&');
+/** What stands between the title of a folded chart and its first words: its years. */
+const FOLD = '(?: <small>[^<]*</small></summary><div class="pg-series">)?';
 
 describe('the text of the three sections', () => {
   for (const id of [...FIVE, ...MORE]) {
@@ -103,9 +112,10 @@ describe('trade', () => {
     expect(text('st_kitts', 1730)).toContain('What was sent out near 1730 is in the figures below.');
     // The hogsheads of 1700 have a unit of their own, so they are in the table, which then stands open, and no chart denies them.
     expect(html(Trade, load('barbados'), 1700)).toMatch(/<details class="pg-twin" open=""><summary>Other figures for goods/);
-    expect(text('barbados', 1700)).toMatch(/Sugar sent out, in hogsheads\s+This chart has no figure within 12 years of 1700\. Other records of these goods near that year are in this section\./);
+    // The chart of hogsheads has 1716 to 1724, so near 1720 it is drawn and near 1700 folded, and there too it denies nothing.
+    expect(text('barbados', 1700)).toMatch(/Sugar sent out, in hogsheads\s+1716 to 1724, 1774 and 1785\s+This chart has no figure within 12 years of 1700\. Other records of these goods near that year are in this section\./);
     // With nothing within reach, the nearest of all records is named, whether a shipment or a yearly figure.
-    expect(text('barbados', 1600)).toMatch(/No record of a shipment found within 12 years of 1600\. The nearest is for 1676:\s+sugar sent out/);
+    expect(text('barbados', 1600)).toMatch(/No record of a shipment found within 12 years of 1600\. The nearest is for 1660 to 1685:\s+sugar sent out/);
     for (const id of ['barbados', 'nevis', 'st_kitts', 'montserrat', 'england', 'france', 'suriname', 'jamaica', 'st_croix', 'leeward_islands']) {
       const file = load(id);
       const figures = shipped(measures(file));
@@ -114,7 +124,7 @@ describe('trade', () => {
         for (const { name, charts, others } of measures(file)) {
           const every = [...charts.flatMap(({ facts }) => facts), ...others.map(({ fact }) => fact)];
           if (!every.some((fact) => (fact.years?.[0] ?? fact.year) - 12 <= year && year <= (fact.years?.[1] ?? fact.year) + 12)) continue;
-          expect(drawn, `${id} ${year}`).not.toMatch(new RegExp(`<h4>${name}[^<]*</h4><p>No record found within`));
+          expect(drawn, `${id} ${year}`).not.toMatch(new RegExp(`<h4>${name}[^<]*</h4>${FOLD}<p>No record found within`));
         }
         const near = figures.filter(({ fact }) => (fact.years?.[0] ?? fact.year) - 12 <= year && year <= (fact.years?.[1] ?? fact.year) + 12);
         if (near.length === 0) continue;
@@ -142,7 +152,7 @@ describe('trade', () => {
           const known = file.facts.some((fact) => fact.basis === 'not_people' && fact.show === 'line' && fact.metric === metric && near(fact.years?.[0] ?? fact.year, fact.years?.[1] ?? fact.year, year))
             || file.flows.some((flow) => flow.good === good && near(flow.yearFrom, flow.yearTo, year)
               && (moved === 'imported' ? flow.to === id : flow.from === id && (flow.leg === 'first') === (moved === 'exported')));
-          for (const [, caption = ''] of drawn.matchAll(new RegExp(`<h4>${name}(?:, in [^<]*)?</h4><p>(No record found|This chart has no figure)`, 'g'))) {
+          for (const [, caption = ''] of drawn.matchAll(new RegExp(`<h4>${name}(?:, in [^<]*)?</h4>${FOLD}<p>(No record found|This chart has no figure)`, 'g'))) {
             denied += 1;
             expect(`${id} ${year} ${name}: ${caption}`).toBe(`${id} ${year} ${name}: ${known ? 'This chart has no figure' : 'No record found'}`);
           }
@@ -227,6 +237,152 @@ describe('trade', () => {
     }
   });
 
+  // ---- A shipment is told once, a caution once, and what is far from the year is folded
+  const STEPS = YEARS_ALL.filter((_, i) => i % STEP === 0);
+  const traded = places.filter(({ built, partial }) => built || partial).map(({ id }) => load(id)).filter((file) => measures(file).length + ribbons(file, 1788).length > 0);
+  /** The section as printed, kept for the three sweeps that read all of it. */
+  const kept = new Map<string, string>();
+  const printed = (file: PlaceFile, year: number) => {
+    const key = `${file.place.id} ${year}`;
+    const markup = kept.get(key) ?? html(Trade, file, year);
+    kept.set(key, markup);
+    return markup;
+  };
+  /** The lists of the section: the ribbons of each way, the table of other figures, and the table of each chart. */
+  const partsOf = (markup: string) => {
+    const [above = '', below = ''] = [markup.split(/<div class="pg-series">|<details class="pg-twin"/)[0]!, markup];
+    return { ribbons: above.split('<div class="pg-way">').slice(1), others: /<summary>(?:Other figures|Figures) for goods \(\d+\)<\/summary>(.*?)<\/details>/s.exec(below)?.[1] ?? '', charts: below.split('<summary>The same figures as a table</summary>').slice(1).map((part) => part.split('</details>')[0]!) };
+  };
+  const itemsIn = (markup: string) => [...markup.matchAll(/<tr data-item="([^"]+)"/g)].map((found) => found[1]!);
+
+  it('does not repeat a shipment of the list among the other figures, and leaves nothing else out', () => {
+    const out = new Set<string>();
+    for (const file of traded) for (const year of STEPS) {
+      const markup = printed(file, year);
+      const rows = ribbons(file, year);
+      const { others, charts } = partsOf(markup);
+      const tabled = new Set([others, ...charts].flatMap(itemsIn));
+      for (const measure of measures(file)) for (const fact of [...measure.charts.flatMap(({ facts }) => facts), ...measure.others.map((other) => other.fact)]) {
+        const same = rows.find(({ flow }) => isShipment(fact, flow, file.place.id))?.flow;
+        if (tabled.has(fact.id)) { if (itemsIn(others).includes(fact.id)) expect(same, `${file.place.id} ${year} ${fact.id}`).toBeUndefined(); continue; }
+        // Left out: the same number, in the same unit, of the same source, stands in the list above for the same year, or for years that hold it
+        // where the shipment itself names the figure.
+        out.add(fact.id);
+        expect(same, `${file.place.id} ${year} ${fact.id}`).toBeDefined();
+        const [from, to] = [fact.years?.[0] ?? fact.year, fact.years?.[1] ?? fact.year];
+        expect([same!.value, same!.low, same!.high, same!.unit]).toEqual([fact.value, fact.low, fact.high, fact.unit]);
+        if (same!.yearFrom !== from || same!.yearTo !== to) expect([same!.holds?.includes(fact.id), same!.yearFrom <= from, to <= same!.yearTo], fact.id).toEqual([true, true, true]);
+        for (const id of fact.cite.sourceIds) expect(same!.cite.sourceIds).toContain(id);
+      }
+      const said = /(?:Other figures|Figures) for goods \((\d+)\)/.exec(markup)?.[1];
+      expect(Number(said ?? 0), `${file.place.id} ${year}`).toBe(itemsIn(others).length);
+    }
+    expect(out.size).toBeGreaterThan(8);
+  }, 60_000);
+
+  it('never prints the number of a shipment a second time for the same source and year, whatever the figure is called', () => {
+    // Read from the files alone, without the rule that leaves a figure out. Every year, because each of these stands near few years.
+    const twice: string[] = [];
+    for (const file of traded) for (const year of YEARS_ALL) {
+      const rows = ribbons(file, year);
+      const same = [...file.facts].filter((fact) => fact.basis === 'not_people' && fact.show === 'line' && /_(exported|imported|reexported)$/.test(fact.metric)).flatMap((fact) => rows.filter(({ flow }) =>
+        fact.value !== null && fact.value === flow.value && fact.unit === flow.unit && flow.yearFrom <= (fact.years?.[1] ?? fact.year) && (fact.years?.[0] ?? fact.year) <= flow.yearTo && fact.cite.sourceIds.some((id) => flow.cite.sourceIds.includes(id))).map(({ flow }) => ({ fact, flow })));
+      if (same.length === 0) continue;
+      const markup = printed(file, year);
+      const { others } = partsOf(markup);
+      const spoken = [...markup.matchAll(/<div class="pg-series">(?:<h4>.*?<\/h4>)?<p>(.*?)<\/p>/gs)].map((found) => words(found[1]!));
+      for (const { fact, flow } of same) {
+        const number = fact.value!.toLocaleString('en-GB');
+        if (itemsIn(others).includes(fact.id) || spoken.some((text) => text.includes(number))) twice.push(`${file.place.id} ${year} ${fact.id}`);
+        // What only the figure says is not lost: its own caution is the shipment's, stands beside it in our words, or is told with the chart.
+        const row = [...markup.matchAll(/<li class="pg-ribbon".*?<\/li>/gs)].map(([one]) => words(one)).find((text) => text.includes(flow.value!.toLocaleString('en-GB')))!;
+        if (fact.warn && fact.warn !== flow.warn) expect(row, fact.id).toContain(FIGURE_SAYS[fact.id] ?? 'a caution that nobody read');
+        // And the row names the good that the figure is of.
+        const good = fact.metric.replace(/_(exported|imported|reexported)$/, '').replaceAll('_', ' ');
+        expect(row.toLowerCase(), fact.id).toMatch(new RegExp(good === 'molasses rum' ? 'rum' : good));
+      }
+    }
+    expect(twice).toEqual([]);
+  }, 60_000);
+
+  it('opens the passage of a figure that it leaves out with the shipment, and takes the words that only the figure has from its own caution', () => {
+    const file = load('british_west_indies');
+    // The one ribbon of 1787 that says the same as a figure.
+    const { flow } = ribbons(file, 1787).find((row) => row.flow.id === 'flow_sugar/flw/017')!;
+    expect(isShipment(file.facts.find(({ id }) => id === 'flow_sugar/obs/062')!, flow, file.place.id)).toBe(true);
+    const row = [...html(Trade, file, 1787).matchAll(/<li class="pg-ribbon".*?<\/li>/gs)].map(([one]) => words(one)).find((text) => text.includes('1,620,205'))!;
+    expect(row).toMatch(/2 sources/);
+    const said = Object.fromEntries(traded.flatMap(({ facts }) => facts).filter(({ id }) => id in FIGURE_SAYS).map(({ id, warn }) => [id, warn]));
+    expect(said).toEqual({
+      'danish_west_indies/obs/045': 'Given as “over eleven million pounds”, or 11,000 casks of 1,000 pounds each, by a former schoolmaster of the island, in a year of half crops; some three million pounds more went to other countries.',
+      'flow_sugar/obs/057': 'Only what was entered at the custom houses: smuggled molasses is missing, so the true amount was higher.',
+    });
+    expect(Object.keys(FIGURE_SAYS).sort()).toEqual(Object.keys(said).sort());
+  });
+
+  it('says a caution that several rows share once, above them, and loses none', () => {
+    const plain = (text: string) => words(text).replaceAll('&#x27;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');
+    const merged = new Set<string>();
+    // Saint-Domingue, whose cautions are put together, is read in every year.
+    for (const file of traded) for (const year of file.place.id === 'saint_domingue' ? YEARS_ALL : STEPS) {
+      const { ribbons: ways, others, charts } = partsOf(printed(file, year));
+      const record = new Map([...file.facts, ...file.flows].map((one) => [one.id, one]));
+      for (const list of [...ways, others, ...charts]) {
+        const single = [...list.matchAll(/<small>([^<]*)<\/small>/g)].map((found) => plain(found[1]!));
+        const above = [...list.matchAll(/<p class="pg-trade-note">((?:The next \d+ figures share this caution\.|For [^:]*:) [^<]*)<\/p>/g)].map((found) => plain(found[1]!));
+        const warns = single.filter((text) => [...record.values()].some(({ warn }) => warn === text));
+        expect(new Set(warns).size, `${file.place.id} ${year}`).toBe(warns.length);
+        for (const text of above) if (/ are missing/.test(text)) merged.add(text.replace(/^The next \d+ figures share this caution\. /, ''));
+        for (const text of above) for (const warn of warns) expect(text, `${file.place.id} ${year}`).not.toContain(warn);
+        // Every row of a table that has a caution shows it, by itself or in the words above.
+        for (const id of itemsIn(list)) {
+          const warn = record.get(id)?.warn;
+          if (warn) expect([...warns, ...above].some((text) => text.includes(warn) || (/^The next/.test(text) && / are missing/.test(text) && / is missing/.test(warn))), `${file.place.id} ${year} ${id}`).toBe(true);
+        }
+      }
+      const shown = ways.map(plain).join(' ');
+      for (const { flow } of ribbons(file, year)) if (flow.warn && !/smuggled [a-z ]+ is missing/.test(flow.warn)) expect(shown, `${file.place.id} ${year}`).toContain(flow.warn);
+    }
+    // These are the only cautions that we put together from more than one. Each was read against those that it stands for.
+    expect([...merged].sort()).toEqual([
+      'Only what paid the colony’s export tax, so smuggled coffee, cotton and indigo are missing and the true amounts were higher.',
+      'Only what paid the colony’s export tax, so smuggled coffee, cotton, indigo and sugar are missing and the true amounts were higher.',
+    ]);
+  }, 60_000);
+
+  it('on Saint-Domingue in 1788 warns of smuggling once in what stands open, and keeps the other figures folded', () => {
+    const markup = html(Trade, load('saint_domingue'), 1788);
+    const open = markup.replace(/<details class="pg-twin">.*?<\/details>/gs, '');
+    expect(words(open).match(/smuggled coffee/g)).toHaveLength(1);
+    expect(words(open)).toContain('The next 4 figures share this caution. Only what paid the colony’s export tax, so smuggled coffee, cotton, indigo and sugar are missing');
+    expect(open).not.toContain('pg-twin');
+    expect(markup).toContain('<details class="pg-twin"><summary>Other figures for goods (11)</summary>');
+    for (const figure of ['68,151,180', '6,286,126', '930,016', '163,405,220']) expect(words(partsOf(markup).others)).not.toContain(figure);
+    // The figures of 1801 open it only from the year in which they are nearer than the shipments of 1788.
+    const opens = (year: number) => html(Trade, load('saint_domingue'), year).includes('<details class="pg-twin" open=""><summary>Other figures');
+    expect([1789, 1794, 1795, 1801].map(opens)).toEqual([false, false, true, true]);
+  });
+
+  it('folds the charts that have no figure within twelve years under a line with the good and its years, after all that has one', () => {
+    const near = (fact: { year: number; years?: readonly number[] }, year: number) => (fact.years?.[0] ?? fact.year) - 12 <= year && year <= (fact.years?.[1] ?? fact.year) + 12;
+    const seen = { open: 0, folded: 0 };
+    for (const file of traded) for (const year of STEPS) {
+      const markup = printed(file, year);
+      const lines = [...markup.matchAll(/<details class="pg-twin"><summary><h4>(.*?)<\/h4> <small>(.*?)<\/small><\/summary>/g)].map((found) => [plainTitle(found[1]!), found[2]]);
+      const standing = [...markup.matchAll(/<div class="pg-series"><h4>(.*?)<\/h4>/g)].map((found) => plainTitle(found[1]!));
+      const all = measures(file).flatMap(({ name, charts }) => charts.map(({ unit, facts }) => ({ title: `${name}${unit === 'vessels' ? '' : `, in ${unit.replace(/\bcwt\b/, 'hundredweight (cwt)')}`}`, facts })));
+      expect(standing, `${file.place.id} ${year}`).toEqual(all.filter(({ facts }) => facts.some((fact) => near(fact, year))).map(({ title }) => title));
+      const far = all.filter(({ facts }) => !facts.some((fact) => near(fact, year)));
+      expect(lines, `${file.place.id} ${year}`).toEqual(far.map(({ title, facts }) => [title, yearsIn(facts)]));
+      if (lines.length > 0) for (const other of ['<div class="pg-series"><h4>', 'for goods (']) expect(markup.lastIndexOf(other), `${file.place.id} ${year}`).toBeLessThan(markup.indexOf('<details class="pg-twin"><summary><h4>'));
+      seen.open += standing.length; seen.folded += lines.length;
+    }
+    expect(Math.min(seen.open, seen.folded)).toBeGreaterThan(50);
+    const barbados = html(Trade, load('barbados'), 1680);
+    expect(barbados).not.toContain('<div class="pg-series"><h4>');
+    expect(words(barbados)).toMatch(/Sugar sent out, in hogsheads\s+1716 to 1724, 1774 and 1785/);
+  }, 60_000);
+
   it('keeps a second journey apart from the first', () => {
     const rows = ribbons(load('st_eustatius'), 1779);
     expect(rows.length).toBeGreaterThan(0);
@@ -257,26 +413,77 @@ describe('work', () => {
   });
 });
 
-describe('the mother country', () => {
-  it('agrees with holdings.json on who held each place', () => {
-    const { rows } = read<HoldingsFile>('holdings.json');
-    const crowns = ['denmark', 'england', 'france', 'netherlands', 'spain', 'sweden'];
-    for (const id of Object.keys(HELD)) {
-      const here = rows.filter((row) => row.area === id && row.level !== 'claimed' && crowns.includes(row.holder));
-      expect(here.length, id).toBeGreaterThan(0);
-      for (let year = 1492; year <= 1804; year++) {
-        const held = [...new Set(here.filter((row) => row.from <= year && year <= row.to).map((row) => row.holder))].sort();
-        expect(holders({ id }, year), `${id} in ${year}`).toEqual(held);
+describe('rule from Europe', () => {
+  const said = (id: string, year: number) => words(/<p class="pg-mother-note">.*?<\/p>(<p>.*?<\/p>)?/.exec(html(MotherCountry, load(id), year))?.[1] ?? '').trim();
+  const files = new Map<string, PlaceFile>();
+  const fileOf = (id: string) => { const file = files.get(id) ?? load(id); files.set(id, file); return file; };
+  const ruled = places.filter(({ kind, built, partial }) => kind !== 'nation' && (built || partial)).filter(({ id }) => load(id).motherCountry.length > 0);
+
+  it('agrees with holdings.json on who held each place, in every year', () => {
+    const { rows, pages } = data.holdings;
+    const crowns: Record<string, string> = { denmark: 'Denmark', england: '(England|Britain)', france: 'France', netherlands: 'the Netherlands', spain: 'Spain', sweden: 'Sweden' };
+    let checked = 0;
+    for (const place of ruled) {
+      const area = rows.some((row) => row.area === place.id) ? place.id : place.kind === 'town' ? place.partOf! : null;
+      if (!area) continue;
+      for (const year of YEARS_ALL) {
+        const here = rows.filter((row) => (row.area === area || (pages[row.area] === area && row.area.startsWith(area))) && row.level !== 'claimed' && row.from <= year && year <= row.to);
+        const text = ruledBy(heldIn(data, place, year, placeOf), year)!.text;
+        checked += 1;
+        const held = here.filter((row) => row.holder in crowns);
+        // Every crown that held it is named, and none that did not; a claim is no rule.
+        for (const [crown, name] of Object.entries(crowns)) expect(new RegExp(`\\b${name}\\b`).test(text.replace(/\(Hispaniola\)/, '')), `${place.id} ${year}: ${text}`).toBe(held.some(({ holder }) => holder === crown));
+        // Of some ground that nobody seems to have held, the map says only that no record tells. The section says no more than the map.
+        const unknown = here.some(({ holder }) => holder === 'unknown' || holder === 'none') && view(data, year).some(({ area: on, label }) => on === area && label.includes('no record says who held it'));
+        const forEurope = held.length > 0 || here.some(({ holder }) => FOR_EUROPE.has(holder));
+        expect(text.startsWith('No European country ruled '), `${place.id} ${year}: ${text}`).toBe(!forEurope && !unknown);
+        if (!forEurope && unknown) expect(text, `${place.id} ${year}`).toMatch(/^No record says who held /);
       }
     }
+    expect(checked).toBeGreaterThan(313 * 28);
+  }, 60_000);
+
+  it('says in one sentence who ruled, or that no European country did', () => {
+    expect(said('barbados', 1650)).toBe('In 1650 Barbados was held by England.');
+    expect(said('barbados', 1788)).toBe('In 1788 Barbados was held by Britain.');
+    expect(said('le_cap', 1788)).toBe('In 1788 Saint-Domingue was held by France.');
+    expect(said('dominica', 1700)).toBe('No European country ruled Dominica in 1700.');
+    expect(said('dominica', 1788)).toBe('In 1788 Dominica was held partly by Britain and probably partly by the Kalinago.');
+    expect(said('saint_domingue', 1804)).toBe('No European country ruled Saint-Domingue in 1804.');
+    expect(said('barbados', 1600)).toBe('No record says who held Barbados in 1600.');
+    expect(said('guianas', 1500)).toBe('No European country ruled the Guianas in 1500.');
+    // The parts of a group had different countries over them, so the group itself says nothing of who ruled.
+    expect(ruledBy(heldIn(data, placeOf('leeward_islands')!, 1700, placeOf), 1700)).toBeNull();
+    // Where no European country ruled, a missing record of rule from Europe is no gap.
+    expect(words(html(MotherCountry, load('dominica'), 1700))).not.toContain('No record found');
+    expect(words(html(MotherCountry, load('saint_domingue'), 1600))).toMatch(/held by Spain/);
   });
 
-  it('is headed by the country of that year, and left out for a nation', () => {
-    const title = (id: string, year: number) => /<h3>(.*?)<\/h3>/.exec(html(MotherCountry, load(id), year))?.[1];
-    expect(title('barbados', 1650)).toBe('England');
-    expect(title('barbados', 1788)).toBe('Great Britain');
-    expect(title('saint_domingue', 1788)).toBe('France');
-    expect(title('le_cap', 1788)).toBe('France');
+  it('does not let a record for several colonies speak against that sentence', () => {
+    expect(words(html(MotherCountry, load('demerara'), 1700))).toMatch(/No European country ruled Demerara in 1700\. The record below tells of several colonies together, and its years are not those of Demerara alone\.\s+1621 to 1791/);
+    expect(words(html(MotherCountry, load('demerara'), 1745))).toContain('The records below tell of several colonies together, and their years are not those of Demerara alone.');
+    expect(said('demerara', 1746)).toBe('In 1746 Demerara was held by the Netherlands.');
+    // Every record that stands under the sentence was read: the others tell of a treaty that left the islands alone, and of a war that was lost.
+    const under = new Set<string>();
+    for (const place of ruled) for (const year of YEARS_ALL) {
+      if (ruledBy(heldIn(data, place, year, placeOf), year)?.by !== 'others') continue;
+      for (const row of fileOf(place.id).motherCountry) if (row.yearFrom <= year && year <= row.yearTo) under.add(row.id);
+    }
+    expect([...under].sort()).toEqual(['ceded_islands/moc/002', ...FOR_SEVERAL, 'saint_domingue/moc/007']);
+  }, 60_000);
+
+  it('has read, one by one, every holder that is neither a crown nor a nation', () => {
+    const others = [...new Set(data.holdings.rows.filter(({ level, holder }) => level !== 'claimed' && !['none', 'unknown'].includes(holder) && nameOfHolder(data, holder, 1700).kind === 'other').map(({ holder }) => holder))];
+    expect(others.filter((holder) => !FOR_EUROPE.has(holder)).sort()).toEqual([
+      'Amina rebels', 'Armies of the revolution of 1791', 'Armies of the war of independence', 'Berbice rebels', 'Castaways from the Sea Venture', 'Dessalines’s government in Haiti', 'French and English freebooters',
+      'French settlers', 'Hunters and freebooters', 'Insurgents led by Julien Fédon', 'Pirates of New Providence', 'The army in the woods',
+    ]);
+    for (const holder of FOR_EUROPE) expect(others).toContain(holder);
+  });
+
+  it('is called the same in the link and in the heading of every page, and left out for a nation', () => {
+    for (const { id } of ruled) for (const year of [1500, 1700, 1788]) expect(/<h3>(.*?)<\/h3>/.exec(html(MotherCountry, load(id), year))?.[1], id).toBe(RULE);
+    expect(RULE).toBe('Rule from Europe');
     for (const nation of ['kalinago', 'taino', 'garifuna']) expect(html(MotherCountry, load(nation), 1770)).toBe('');
   });
 

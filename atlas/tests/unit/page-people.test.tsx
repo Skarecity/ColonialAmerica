@@ -9,7 +9,8 @@ const read = (path: string) => JSON.parse(readFileSync(new URL(`../../public/dat
 const places = new Map((read('places.json') as PlaceRow[]).map((place) => [place.id, place]));
 const load = (id: string) => read(`place/${id}.json`) as PlaceFile;
 const nameOf = (id: string) => places.get(id)?.name ?? id;
-const html = (file: PlaceFile, year: number) => renderToStaticMarkup(<People file={file} story={null} year={year} nameOf={nameOf} placeOf={(id) => places.get(id)} openPlace={() => {}} />);
+const html = (file: PlaceFile, year: number) => renderToStaticMarkup(<People file={file} story={null} year={year} nameOf={nameOf} placeOf={(id) => places.get(id)} openPlace={() => {}}
+  held={{ own: [], on: file.place, within: [] }} />);
 const entities: Record<string, string> = { '&lt;': '<', '&gt;': '>', '&amp;': '&', '&quot;': '"', '&#x27;': "'" };
 const textOf = (markup: string) => markup.replace(/<[^>]*>/g, ' ').replace(/&[^;]+;/g, (entity) => entities[entity] ?? entity).replace(/\s+/g, ' ');
 const itemsIn = (markup: string, tag: string) => [...markup.matchAll(new RegExp(`<${tag} [^>]*data-item="([^"]+)"`, 'g'))].map(([, id]) => id!).sort();
@@ -74,7 +75,7 @@ describe('people brought from, or sent to, other places', () => {
     expect(list('jamaica')).toMatch(/1770 to 1776 Enslaved people sent or sold on to Saint-Domingue smuggled .* 5,000 each year estimated/);
     expect(list('saint_domingue')).toMatch(/Enslaved people sent or sold on from Jamaica smuggled .* 5,000 each year/);
     expect(list('barbados')).toMatch(/1655 People who left for Jamaica .* 3,300 estimated/);
-    expect(list('barbados')).toMatch(/1743 to 1746 People taken by force to Essequibo .* 50 estimated/);
+    expect(list('barbados')).toMatch(/1744 People taken by force to Essequibo .* 50 .*estimated/);
     expect(list('barbados')).toContain('42,091');
     expect(list('maroons')).toMatch(/1571 People who came from Panama and Cartagena .* 300 in the year estimated/);
   });
@@ -206,7 +207,7 @@ describe('the mark that is read out', () => {
 describe('around the chart', () => {
   test('Barbados: fighting men stay men', () => {
     const text = textOf(html(load('barbados'), 1645));
-    expect(text).toMatch(/Men able to fight White people 18,300 to 18,600 men/);
+    expect(text).toMatch(/Men able to fight White people .*18,300 to 18,600 men/);
   });
 
   test('Nevis is counted with the Leeward Islands, and the words lead there', () => {

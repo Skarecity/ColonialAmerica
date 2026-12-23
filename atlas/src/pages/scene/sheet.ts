@@ -13,7 +13,7 @@ export interface Row {
   note: string;
 }
 /** A source named by the sheet itself, or a picture of the time that the atlas holds. */
-export interface Work { id: string; citation: string; url?: string; picture?: string; title?: string }
+export interface Work { id: string; citation: string; url?: string; picture?: string; /** The year of the picture, as licences.json has it. */ made?: string; title?: string }
 export interface Sheet { id: string; place: string; year: number; title: string; lede: Line[]; rows: Row[]; sources: Work[]; scale_note: string }
 
 const FOLDER = '../../../../curation/scenes/';
@@ -45,7 +45,7 @@ export function objectOf(name: string, objects: ReadonlySet<string>): string | n
   }
 }
 
-const pictures = new Map<string, Work>(licences.pictures.map(({ id, title, credit, page_url, file }) => [id, { id, title, citation: credit, url: page_url, picture: `./${file}` }]));
+const pictures = new Map<string, Work>(licences.pictures.map(({ id, title, credit, page_url, file, year }) => [id, { id, title, citation: credit, url: page_url, picture: `./${file}`, made: year }]));
 
 /** What a list of ids stands for: `items` open in the drawer of the page, `works` are shown by the scene, `lost` lead nowhere. */
 export function sourcesOf(ids: string[], sheet: Sheet): { items: string[]; works: Work[]; lost: string[] } {

@@ -77,6 +77,24 @@ export function byRecord(bonds: Bond[]): Bond[][] {
 const end = (b: Rec) => b.to ?? b.from;
 export const activeIn = <T extends Rec>(list: T[], year: number): T[] => list.filter((b) => b.from <= year && year <= end(b));
 
+/**
+ * Treaties whose years do not say how long an agreement was in force, read one by one: a demand for justice after a killing, and a free
+ * community that made none before 1764.
+ */
+export const NOT_IN_FORCE = new Set(['taino_kalinago/rel/016', 'santo_domingo/rel/012']);
+/** Whether a record's own years say that it was an agreement made before the year and still in force after it. */
+const inForce = (b: Rec, year: number) => b.nature === 'treaty' && b.from < year && year < end(b) && !NOT_IN_FORCE.has(b.tie);
+
+/** Records of a year under true headings: those of the year itself, agreements still in force, and the others by the year they began. `id` stays the same from year to year. */
+export function headed(list: Rec[], year: number): { id: string; title: string; list: Rec[] }[] {
+  const older = list.filter((b) => b.from !== year && !inForce(b, year));
+  return [
+    { id: 'of the year', title: `Records of ${year} that name several parties`, list: list.filter((b) => b.from === year) },
+    { id: 'in force', title: `Agreements still in force in ${year}`, list: list.filter((b) => inForce(b, year)) },
+    ...[...new Set(older.map((b) => b.from))].map((from) => ({ id: `from ${from}`, title: `Records from ${from} that name several parties`, list: older.filter((b) => b.from === from) })),
+  ].filter((group) => group.list.length > 0);
+}
+
 export function yearsOf(b: Rec): string {
   if (b.to === null) return `${b.from}, no end recorded`;
   return b.from === b.to ? String(b.from) : `${b.from} to ${b.to}`;

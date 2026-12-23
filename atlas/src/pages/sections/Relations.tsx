@@ -1,9 +1,9 @@
 // The relations diagram: the parties of a place, joined by the ties recorded for the chosen year.
-import { useCallback, useId, useMemo, useState } from 'react';
+import { Fragment, useCallback, useId, useMemo, useState } from 'react';
 import { atlas, FIRST, LAST } from '../../ui/state.ts';
 import { Cited } from '../cite.tsx';
 import type { SectionProps } from '../types.ts';
-import { activeIn, type Bond, byRecord, draw, frame, gather, nearestYears, others, type Rec, SIDES, upper, yearsOf } from './relations.ts';
+import { activeIn, type Bond, byRecord, draw, frame, gather, headed, nearestYears, others, type Rec, SIDES, upper, yearsOf } from './relations.ts';
 import './Relations.css';
 
 /** The room in Table's panel, until the page has measured its own. */
@@ -27,12 +27,7 @@ export function Relations({ file, story, year, nameOf }: SectionProps) {
       <h3>{`Who dealt with whom in ${year}`}</h3>
       {now.length > 0 ? <Diagram relations={relations} now={now} year={year} />
         : <NoTie what={nothing ? 'a tie' : `a tie${among}`} near={nothing ? [...bonds, ...aside] : bonds} year={year} />}
-      {beside.length > 0 && (
-        <>
-          <h4>{`Records of ${year} that name several parties`}</h4>
-          <Records list={beside} />
-        </>
-      )}
+      {headed(beside, year).map(({ id, title, list }) => <Fragment key={id}><h4>{title}</h4><Records list={list} /></Fragment>)}
       {rest && <p className="pg-rel-note">{rest}</p>}
       {more.length > 0 && (
         <details>

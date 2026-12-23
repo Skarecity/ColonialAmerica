@@ -1,12 +1,15 @@
 // What a place sent out and took in, near the chosen year, and its goods over the years. People are never among the goods.
-import { useId } from 'react';
+import { Fragment, useId } from 'react';
 import { scaleLinear } from 'd3-scale';
 import type { PageFact, PageFlow, PlaceFile } from '../../model/data.ts';
 import { isUnread, lookOf, range } from '../../model/rules.ts';
 import { Cited } from '../cite.tsx';
 import { amount, KindMark, span } from '../SourceDrawer.tsx';
 import type { SectionProps } from '../types.ts';
-import { away, beside, closest, goodName, groupBy, isGoods, type Measure, measureName, measures, nearerFigure, nearestFigures, ownRecord, partOf, REACH, type Ribbon, ribbons, type Series, shipped, type Way, weight, whenOf } from './trade-ribbons.ts';
+import {
+  away, beside, cautionsByYear, closest, FIGURE_SAYS, goodName, groupBy, isGoods, isShipment, type Measure, measureName, measures, metricOf, nearerFigure, nearestFigures, ownRecord, partOf, REACH, type Ribbon, ribbons, type Series, shipped,
+  tellsOf, underCautions, type Way, weight, whenOf, yearsIn,
+} from './trade-ribbons.ts';
 import './Trade.css';
 
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
@@ -37,13 +40,22 @@ export function Trade({ file, year, nameOf, openPlace }: SectionProps) {
   const here = file.place.name;
   // Where the record has a figure for a group only, we say that none is found for this place alone.
   const alone = (...moved: string[]) => ([...joint.values()].some((some) => [...some].some((what) => moved.some((word) => what.includes(word)))) ? ` for ${the(here)} alone` : '');
-  const charted = all.flatMap(({ charts }) => charts);
-  const lone = all.flatMap(({ others }) => others.map(({ fact }) => fact));
-  // The table of other figures stands open where it alone holds what is known near the year.
   const inReach = (fact: PageFact) => away(fact, year) <= REACH;
-  const onlyInTable = all.some(({ charts, others }) => others.some(({ fact }) => inReach(fact)) && !charts.some(({ facts }) => facts.some(inReach)));
+  // A chart that has nothing near the year is folded, and stands after all that has.
+  const drawn = all.flatMap((measure) => measure.charts.map((series) => ({ measure, series })));
+  const [charted, folded] = [drawn.filter(({ series }) => series.facts.some(inReach)), drawn.filter(({ series }) => !series.facts.some(inReach))];
+  // What stands among the shipments is not printed again among the figures.
+  const above = (fact: PageFact) => rows.find(({ flow }) => isShipment(fact, flow, file.place.id))?.flow;
+  const below = figures.filter(({ fact }) => !above(fact));
+  const left = all.map((measure) => ({ ...measure, others: measure.others.filter(({ fact }) => !above(fact)) }));
+  // What such a figure says besides stands with the shipment, and its passage opens there.
+  const twins = (flow: PageFlow) => figures.map(({ fact }) => fact).filter((fact) => above(fact) === flow);
+  const lone = left.flatMap(({ others }) => others.map(({ fact }) => fact));
+  // The table of other figures stands open where it holds what is nearest to the year, and what stands open above has nothing as near.
+  const standing = [...rows.map(({ flow }) => ({ metric: metricOf(flow, file.place.id), gap: away(flow, year) })), ...charted.flatMap(({ measure: { metric }, series }) => series.facts.map((fact) => ({ metric, gap: away(fact, year) })))];
+  const nearestInTable = lone.some((fact) => inReach(fact) && !standing.some(({ metric, gap }) => gap <= away(fact, year) && tellsOf(metric, fact.metric)));
   // The first amount in hundredweight, in the order of the page. The title of a chart explains the word by itself.
-  const first = [...WAYS.flatMap(([way]) => rows.filter((row) => row.way === way).map(({ flow }) => flow)), ...(charted.some(({ unit }) => inFull(unit) !== unit) ? [] : lone)]
+  const first = [...WAYS.flatMap(([way]) => rows.filter((row) => row.way === way).map(({ flow }) => flow)), ...(charted.some(({ series: { unit } }) => inFull(unit) !== unit) ? [] : lone)]
     .find(({ unit }) => inFull(unit) !== unit)?.id;
   const label = ({ flow, way, other }: Ribbon) => `${flow.unit === 'vessels' ? 'Ships' : goodName(flow.good)} ${flow.to === other ? 'to' : 'from'} ${the(nameOf(other))}${way === 'on' ? ', sold on' : ''}`;
   return (
@@ -56,9 +68,12 @@ export function Trade({ file, year, nameOf, openPlace }: SectionProps) {
         return <div key={way} className="pg-way">
           <h4>{title}</h4>
           {note && <p className="pg-trade-note">{note}</p>}
-          {[...groupBy(some, ({ flow }) => flow.good)].map(([good, list]) => <ul key={good} className="pg-good">
-            {list.map((row) => <RibbonRow key={row.flow.id} row={row} label={label(row)} year={year} first={first} nearer={nearerFigure(row, figures, year)} />)}
-          </ul>)}
+          {underCautions(some, ({ flow }) => flow.warn).map(({ id, warn, records }) => <Fragment key={id}>
+            {warn && <SharedCaution warn={warn} of={records.length} />}
+            {[...groupBy(records, ({ flow }) => flow.good)].map(([good, list]) => <ul key={good} className="pg-good">
+              {list.map((row) => <RibbonRow key={row.flow.id} row={row} label={label(row)} year={year} first={first} nearer={nearerFigure(row, below, year)} warned={warn !== undefined} twins={twins(row.flow)} />)}
+            </ul>)}
+          </Fragment>)}
         </div>;
       })}
       {rows.length > 0 && <Key rows={rows} here={the(here)} />}
@@ -71,12 +86,21 @@ export function Trade({ file, year, nameOf, openPlace }: SectionProps) {
       {rows.length + near.length + joint.size === 0 && !far && <p>No record found of goods sent out or brought in.</p>}
       {[...also].map(([place, what]) => <p key={place}>Also counted in one figure with others: {listed([...what])}. <button type="button" className="tbl-link" onClick={() => openPlace(place)}>See {the(nameOf(place))}</button></p>)}
       {[...joint].map(([place, what]) => <p key={place}>Counted only together with others, not for {the(here)} alone: {listed([...what])}. <button type="button" className="tbl-link" onClick={() => openPlace(place)}>See {the(nameOf(place))}</button></p>)}
-      {rows.length > 0 && <RibbonTable rows={rows} label={label} first={first} />}
-      {all.flatMap((measure) => measure.charts.map((series) => <Chart key={`${measure.metric} ${series.unit}`} name={measure.name} series={series} year={year} others={beside(file, measure, series, year)} />))}
-      <Others measures={all} year={year} first={first} open={charted.length === 0 || onlyInTable} />
+      {rows.length > 0 && <RibbonTable rows={rows} label={label} first={first} twins={twins} />}
+      {charted.map(({ measure, series }) => <div key={`${measure.metric} ${series.unit}`} className="pg-series"><h4>{titleOf(measure, series)}</h4><Chart name={measure.name} series={series} year={year} others={false} above={above} /></div>)}
+      <Others measures={left} year={year} first={first} open={drawn.length === 0 || nearestInTable} />
+      {folded.map(({ measure, series }) => <details key={`${measure.metric} ${series.unit}`} className="pg-twin">
+        <summary><h4>{titleOf(measure, series)}</h4> <small>{yearsIn(series.facts)}</small></summary>
+        <div className="pg-series"><Chart name={measure.name} series={series} year={year} others={beside(file, measure, series, year)} above={above} /></div>
+      </details>)}
     </section>
   );
 }
+
+const titleOf = ({ name }: Measure, { unit }: Series) => `${name}${unit !== 'vessels' ? `, in ${inFull(unit)}` : ''}`;
+
+/** A caution that the next few records share, said once over them. */
+const SharedCaution = ({ warn, of }: { warn: string; of: number }) => <p className="pg-trade-note">The next {of} figures share this caution. {warn}</p>;
 
 const toPeople = () => {
   const part = document.getElementById('pg-people');
@@ -102,17 +126,19 @@ function countedTogether(file: PlaceFile, year: number): Record<'only' | 'also',
 
 const remarks = ({ flow }: Ribbon) => [partOf(flow), LAW[flow.legal]].filter(Boolean).join('; ');
 
-function RibbonRow({ row, label, year, first, nearer }: { row: Ribbon; label: string; year: number; first?: string; nearer: PageFact | null }) {
+/** `warned`: its caution stands over it, for it and others. `twins`: figures that say the same and are not printed again. */
+function RibbonRow({ row, label, year, first, nearer, warned, twins }: { row: Ribbon; label: string; year: number; first?: string; nearer: PageFact | null; warned: boolean; twins: PageFact[] }) {
   const { flow, gap, look, height } = row;
   const more = remarks(row);
   return (
     <li className="pg-ribbon" data-away={gap > 0 || undefined}>
       <span>{label}</span>
-      <Cited items={itemsOf(flow)} about={`${label}, ${span([flow.yearFrom, flow.yearTo])}`}><b>{amountOf(flow, first)}</b></Cited>
+      <Cited items={[flow, ...twins].flatMap(itemsOf)} about={`${label}, ${span([flow.yearFrom, flow.yearTo])}`}><b>{amountOf(flow, first)}</b></Cited>
       <i className="pg-band" data-kind={lookOf(flow)} data-look={look} data-way={flow.to === row.other ? 'out' : 'in'} style={height ? { height: `${height.toFixed(1)}px` } : undefined} aria-hidden="true" />
       <small><Kind of={flow} />, {whenOf(flow)}{gap > 0 && (nearer ? `, with a nearer figure below, of ${span(nearer.years ?? [nearer.year, nearer.year])}` : `, the nearest record ${row.whole ? 'of the whole trade ' : ''}to ${year}`)}{flow.tonnes && `, ${weight(flow.tonnes)}`}{more && `, ${more}`}.</small>
       {flow.good === 'other' || flow.good === 'manufactures' ? <small>{flow.cite.text}</small> : null}
-      {flow.warn && <small>{flow.warn}</small>}
+      {flow.warn && !warned && <small>{flow.warn}</small>}
+      {twins.map(({ id }) => FIGURE_SAYS[id] && <small key={id}>{FIGURE_SAYS[id]}</small>)}
     </li>
   );
 }
@@ -127,7 +153,7 @@ function Key({ rows, here }: { rows: Ribbon[]; here: string }) {
     {has('unknown') && ' A thin dashed line means that the amount is not known.'}</p>;
 }
 
-function RibbonTable({ rows, label, first }: { rows: Ribbon[]; label: (row: Ribbon) => string; first?: string }) {
+function RibbonTable({ rows, label, first, twins }: { rows: Ribbon[]; label: (row: Ribbon) => string; first?: string; twins: (flow: PageFlow) => PageFact[] }) {
   return (
     <details className="pg-twin">
       <summary>The same shipments as a table</summary>
@@ -136,7 +162,7 @@ function RibbonTable({ rows, label, first }: { rows: Ribbon[]; label: (row: Ribb
         const more = remarks(row);
         return <tr key={flow.id} data-away={row.gap > 0 || undefined}>
           <th scope="row">{label(row)}<small>{whenOf(flow)}{more && `; ${more}`}</small></th>
-          <td><Cited items={itemsOf(flow)} about={`${label(row)}, ${flow.yearFrom}`}><b>{amountOf(flow, first)}</b></Cited><small><Kind of={flow} /></small></td>
+          <td><Cited items={[flow, ...twins(flow)].flatMap(itemsOf)} about={`${label(row)}, ${flow.yearFrom}`}><b>{amountOf(flow, first)}</b></Cited><small><Kind of={flow} /></small></td>
         </tr>;
       })}</tbody></table>
     </details>
@@ -151,8 +177,8 @@ const short = (n: number) => (n >= 1e6 ? `${n / 1e6} million` : n.toLocaleString
 
 const [HEIGHT, TOP, FOOT] = [158, 12, 132];
 
-/** `others`: the section has another record of these goods near the year, so the chart speaks of itself alone. */
-function Chart({ name, series: { unit, facts, lines }, year, others }: { name: string; series: Series; year: number; others: boolean }) {
+/** `others`: the section has another record of these goods near the year, so the chart speaks of itself alone. `above`: the shipment that has the same figure. */
+function Chart({ name, series: { facts, lines }, year, others, above }: { name: string; series: Series; year: number; others: boolean; above: (fact: PageFact) => PageFlow | undefined }) {
   const hatch = useId();
   const spans = facts.flatMap((fact) => fact.years ?? [fact.year]);
   const [first, last] = [Math.min(...spans), Math.max(...spans)];
@@ -161,13 +187,17 @@ function Chart({ name, series: { unit, facts, lines }, year, others }: { name: s
   const at = (value: number) => `${x(value).toFixed(2)}%`;
   const mid = (fact: PageFact) => y(fact.value ?? (range(fact)![0] + range(fact)![1]) / 2);
   const byId = new Map(facts.map((fact) => [fact.id, fact]));
-  const now = nearestFigures(facts, year);
+  const near = nearestFigures(facts, year);
+  const [told, now] = [near.flatMap((fact) => above(fact) ?? []), near.filter((fact) => !above(fact))];
   const ticks = y.ticks(3);
+  const cautions = cautionsByYear(facts);
+  const warned = new Set(cautions.flatMap(({ records }) => records));
   return (
-    <div className="pg-series">
-      <h4>{name}{unit !== 'vessels' && `, in ${inFull(unit)}`}</h4>
-      <p>{now.length === 0 ? (others ? `This chart has no figure within ${REACH} years of ${year}. Other records of these goods near that year are in this section.` : `No record found within ${REACH} years of ${year}.`) : now.map((fact, i) => <span key={fact.id} data-away={away(fact, year) > 0 || undefined}>{i > 0 && ' '}
-        <Cited items={itemsOf(fact)} about={`${name}, ${fact.year}`}><b>{figure(fact, 'number not known')}</b>, {yearsOf(fact)}{scopeOf(fact) && `, ${scopeOf(fact)}`}, <Kind of={fact} /></Cited></span>)}</p>
+    <>
+      <p>{near.length === 0 && (others ? `This chart has no figure within ${REACH} years of ${year}. Other records of these goods near that year are in this section.` : `No record found within ${REACH} years of ${year}.`)}
+        {told.length > 0 && `The figure${told.length > 1 ? 's' : ''} for ${yearsIn(told)} ${told.length > 1 ? 'are' : 'is'} in the list above.`}
+        {now.map((fact, i) => <span key={fact.id} data-away={away(fact, year) > 0 || undefined}>{(i > 0 || told.length > 0) && ' '}
+          <Cited items={itemsOf(fact)} about={`${name}, ${fact.year}`}><b>{figure(fact, 'number not known')}</b>, {yearsOf(fact)}{scopeOf(fact) && `, ${scopeOf(fact)}`}, <Kind of={fact} /></Cited></span>)}</p>
       <div className="pg-line" aria-hidden="true">
         <div className="pg-line-y" style={{ width: `${Math.max(...ticks.map((tick) => short(tick).length))}ch`, height: HEIGHT }}>{ticks.map((tick) => <span key={tick} style={{ top: y(tick) }}>{short(tick)}</span>)}</div>
         <svg width="100%" height={HEIGHT}>
@@ -188,16 +218,17 @@ function Chart({ name, series: { unit, facts, lines }, year, others }: { name: s
       </div>
       <details className="pg-twin">
         <summary>The same figures as a table</summary>
-        <table><tbody>{facts.map((fact) => <FactRow key={fact.id} fact={fact} label={yearsOf(fact)} about={name} />)}</tbody></table>
+        {cautions.map(({ when, warn }) => <p key={warn} className="pg-trade-note">For {when}: {warn}</p>)}
+        <table><tbody>{facts.map((fact) => <FactRow key={fact.id} fact={fact} label={yearsOf(fact)} about={name} warned={warned.has(fact)} />)}</tbody></table>
       </details>
-    </div>
+    </>
   );
 }
 
-function FactRow({ fact, label, about, more, unit, faint }: { fact: PageFact; label: string; about: string; more?: string; unit?: string; faint?: boolean }) {
+function FactRow({ fact, label, about, more, unit, faint, warned }: { fact: PageFact; label: string; about: string; more?: string; unit?: string; faint?: boolean; warned: boolean }) {
   const small = [scopeOf(fact), more].filter(Boolean).join('; ');
   return <tr data-item={fact.id} data-away={faint || undefined}>
-    <th scope="row">{label}{small && <small>{small}</small>}{fact.warn && <small>{fact.warn}</small>}</th>
+    <th scope="row">{label}{small && <small>{small}</small>}{fact.warn && !warned && <small>{fact.warn}</small>}</th>
     <td><Cited items={itemsOf(fact)} about={`${about}, ${fact.year}`}><b>{figure(fact, 'number not known', unit)}</b></Cited><small><Kind of={fact} /></small></td>
   </tr>;
 }
@@ -211,8 +242,11 @@ function Others({ measures: all, year, first, open }: { measures: Measure[]; yea
     <details className="pg-twin" open={open}>
       <summary>{charts ? 'Other figures for goods' : 'Figures for goods'} ({rows.length})</summary>
       <p className="pg-trade-note">In the units of the sources, which differ, so these cannot be added or set side by side.</p>
-      <table><tbody>{rows.map(({ name, fact, within }) => <FactRow key={fact.id} fact={fact} about={name} label={`${name}, ${yearsOf(fact)}`} more={within && 'already counted in another figure here'}
-        unit={fact.id === first ? inFull(fact.unit) : undefined} faint={away(fact, year) > 0} />)}</tbody></table>
+      {underCautions(rows, ({ fact }) => fact.warn).map(({ id, warn, records }) => <Fragment key={id}>
+        {warn && <SharedCaution warn={warn} of={records.length} />}
+        <table><tbody>{records.map(({ name, fact, within }) => <FactRow key={fact.id} fact={fact} about={name} label={`${name}, ${yearsOf(fact)}`} more={within && 'already counted in another figure here'}
+          unit={fact.id === first ? inFull(fact.unit) : undefined} faint={away(fact, year) > 0} warned={warn !== undefined} />)}</tbody></table>
+      </Fragment>)}
     </details>
   );
 }

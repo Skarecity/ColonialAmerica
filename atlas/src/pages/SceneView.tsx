@@ -9,14 +9,14 @@ import './SceneView.css';
 const stillness = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const address = (scene: string, type: 'webp' | 'glb') => `./scenes/${scene}.${type}`;
 
-export function SceneView({ scene }: { scene: string }) {
+export function SceneView({ scene, year }: { scene: string; /** The year on the map. */ year?: number }) {
   const sheet = sheetOf(scene);
-  return sheet && <SceneBoard key={scene} sheet={sheet} />;
+  return sheet && <SceneBoard key={scene} sheet={sheet} year={year} />;
 }
 
 type Phase = { at: 'picture' } | { at: 'loading'; share: number | null } | { at: 'open' } | { at: 'failed'; why: Failure };
 
-export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet; /** For the tests, which draw a state without a browser. */ start?: Phase }) {
+export function SceneBoard({ sheet, year, start = { at: 'picture' } }: { sheet: Sheet; year?: number; /** For the tests, which draw a state without a browser. */ start?: Phase }) {
   const groups = groupsOf(sheet.rows);
   const rows = groups.flatMap((group) => group.rows);
   const [phase, setPhase] = useState<Phase>(start);
@@ -106,7 +106,7 @@ export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet;
   };
 
   return (
-    <Sources sheet={sheet}><section className="scene" aria-label={sheet.title} data-at={phase.at} onKeyDown={keys}>
+    <Sources sheet={sheet} year={year}><section className="scene" aria-label={sheet.title} data-at={phase.at} onKeyDown={keys}>
       <div className="scene-in">
         <div ref={side} className="scene-side">
           {(picture || running) && (

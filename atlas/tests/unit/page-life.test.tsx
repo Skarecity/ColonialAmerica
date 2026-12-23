@@ -20,7 +20,8 @@ const stories = readdirSync(new URL('story/', data)).map((name) => read<StoryFil
 const sections = { Day, Voices, Timeline, Unknown, Disputes };
 
 const html = (Section: ComponentType<SectionProps>, file: PlaceFile, year = 1788, story: StoryFile | null = null) => renderToStaticMarkup(
-  <Section file={file} story={story} year={year} nameOf={(id) => places.get(id)?.name ?? id} placeOf={(id) => places.get(id)} openPlace={() => {}} />);
+  <Section file={file} story={story} year={year} nameOf={(id) => places.get(id)?.name ?? id} placeOf={(id) => places.get(id)} openPlace={() => {}}
+    held={{ own: [], on: file.place, within: [] }} />);
 /** What a reader sees: the marks of HTML gone, its written signs read. */
 const textOf = (markup: string) => markup.replace(/<[^>]+>/g, ' ').replaceAll('&#x27;', "'").replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>')
   .replaceAll('&amp;', '&').replace(/\s+/g, ' ');
@@ -245,12 +246,27 @@ describe('the timeline', () => {
     expect(markup.match(/class="pg-off"/g)).toHaveLength(2);
   });
 
-  test('a story gives the chapters: the one of the year is open, the others say what they hold', () => {
-    const page = textOf(html(Timeline, barbados, 1700, story));
-    expect(page).toContain('Second line.');
+  test('a story gives the chapters: that of the year is one line that leads up to it, with its events, and the others say what they hold', () => {
+    const markup = html(Timeline, barbados, 1700, story);
+    const page = textOf(markup);
+    // The chapter itself stands at the head of the page: see page-order.test.tsx.
+    expect(page).toContain('Second chapter 1651 to 1750, above');
+    expect(page).not.toContain('Second line.');
+    // Its own events, with the chosen year among them, then those after the last chapter. Those of the first chapter are folded.
+    const later = barbados.events.map(({ year }) => year).filter((year) => year >= 1651);
+    expect(later.filter((year) => year <= 1750).length).toBeGreaterThan(1);
+    expect(yearsIn(markup)).toEqual([...later, 1700].sort((a, b) => a - b));
     expect(page).not.toContain('First line.');
     expect(page).toMatch(/First chapter 1627 to 1650 3 events/);
-    expect(page).toContain('Open all 2 chapters');
+    // One other chapter has its own button, and needs none for all.
+    expect(page).not.toMatch(/Open (all|the other)/);
+    const three = { ...story, periods: [...story.periods, { from: 1751, to: 1760, title: 'Third chapter', lines: [line('Third line.', 'a/obs/001')] }] };
+    expect(textOf(html(Timeline, barbados, 1700, three))).toContain('Open the other 2 chapters');
+    // In a year that no chapter covers, the first is open, as before.
+    const none = textOf(html(Timeline, barbados, 1600, story));
+    expect(none).toContain('First line.');
+    expect(none).toContain('Open all 2 chapters');
+    expect(none).not.toContain(', above');
     // Events after the last chapter are still there, and so is the chosen year.
     const after = html(Timeline, barbados, 1788, story);
     expect(yearsIn(after)).toEqual([1627, 1647, 1650, 1766, 1780, 1788, 1805, 1807]);

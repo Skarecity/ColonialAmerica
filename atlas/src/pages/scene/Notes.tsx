@@ -1,22 +1,23 @@
 // The words that go with a scene: one row at a time with what we know, and the list of them all.
 import { type KeyboardEvent, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
 import { Cited, SourceContext } from '../cite.tsx';
+import { otherTime } from '../pictures.ts';
 import { BASIS, groupsOf, type Row, type Sheet, sourcesOf } from './sheet.ts';
 
 /** Opens the sources of the scene. The page's own drawer knows only the page's records: those are handed on to it. */
-export function Sources({ sheet, children }: { sheet: Sheet; children: ReactNode }) {
+export function Sources({ sheet, year, children }: { sheet: Sheet; year?: number; children: ReactNode }) {
   const page = useContext(SourceContext);
   const [ids, setIds] = useState<string[] | null>(null);
   const open = (asked: string[]) => (sourcesOf(asked, sheet).works.length > 0 ? setIds(asked) : page(asked));
   return (
     <SourceContext value={open}>
       {children}
-      {ids && <Drawer sheet={sheet} ids={ids} close={() => setIds(null)} page={page} />}
+      {ids && <Drawer sheet={sheet} year={year} ids={ids} close={() => setIds(null)} page={page} />}
     </SourceContext>
   );
 }
 
-function Drawer({ sheet, ids, close, page }: { sheet: Sheet; ids: string[]; close: () => void; page: (items: string[]) => void }) {
+export function Drawer({ sheet, year, ids, close, page }: { sheet: Sheet; year?: number; ids: string[]; close: () => void; page: (items: string[]) => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { items, works } = sourcesOf(ids, sheet);
   useEffect(() => {
@@ -42,12 +43,15 @@ function Drawer({ sheet, ids, close, page }: { sheet: Sheet; ids: string[]; clos
           <button type="button" onClick={close}>Close</button>
         </div>
         <ul>
-          {works.map(({ id, citation, url, picture, title }) => (
-            <li key={id}>
-              {picture && <img src={picture} alt={title ?? ''} loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} />}
-              <p>{url ? <a href={url} target="_blank" rel="noreferrer">{citation}<span className="scene-hidden"> (opens a new page)</span></a> : citation}</p>
-            </li>
-          ))}
+          {works.map(({ id, citation, url, picture, made, title }) => {
+            const other = made !== undefined && year !== undefined && otherTime(made, year);
+            return (
+              <li key={id}>
+                {picture && <img src={picture} alt={title ?? ''} loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} />}
+                <p>{other && <><strong>{other}</strong> </>}{url ? <a href={url} target="_blank" rel="noreferrer">{citation}<span className="scene-hidden"> (opens a new page)</span></a> : citation}</p>
+              </li>
+            );
+          })}
           {items.length > 0 && <li><button type="button" onClick={handOn}>{items.length > 1 ? `${items.length} records on this page` : 'A record on this page'}</button></li>}
         </ul>
       </div>

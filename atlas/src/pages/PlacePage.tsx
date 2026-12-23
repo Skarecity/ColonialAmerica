@@ -1,14 +1,16 @@
 // The page of a place: it loads the files, says who held the place and who lived there, and shows the sections in their order.
-import { type ComponentType, type KeyboardEvent, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { type ComponentType, type KeyboardEvent, type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import licences from '../../../curation/licences.json';
 import { type AtlasData, loadAtlas, loadPlace } from '../data/load.ts';
-import * as land from '../map/layers/land.ts';
 import * as people from '../map/layers/people.ts';
 import type { Economy, PageFact, PlaceFile, PlaceRow } from '../model/data.ts';
 import { isUnread, lookOf } from '../model/rules.ts';
 import { atlas } from '../ui/state.ts';
 import { Cited, SourceContext } from './cite.tsx';
+import { type Ground, groundOf, hasPage, type Held, heldIn, RULE, whoseLand } from './held.ts';
+import { otherTime } from './pictures.ts';
 import { SceneView } from './SceneView.tsx';
+import { Chapter, chapterOf } from './sections/Chapter.tsx';
 import { Day } from './sections/Day.tsx';
 import { Disputes } from './sections/Disputes.tsx';
 import { MotherCountry } from './sections/MotherCountry.tsx';
@@ -23,6 +25,7 @@ import { Unknown } from './sections/Unknown.tsx';
 import { Voices } from './sections/Voices.tsx';
 import { Work } from './sections/Work.tsx';
 import { amount, itemsOf, KindMark, SourceDrawer, span } from './SourceDrawer.tsx';
+import { goBack, KeepPlace, type Spot, spotOf } from './Spot.tsx';
 import type { SectionProps, StoryFile } from './types.ts';
 import './PlacePage.css';
 
@@ -32,7 +35,7 @@ const SECTIONS: { id: string; link: string; Part: ComponentType<SectionProps> }[
   { id: 'day', link: 'A day here', Part: Day },
   { id: 'relations', link: 'Who dealt with whom', Part: Relations },
   { id: 'trade', link: 'Trade', Part: Trade },
-  { id: 'mother-country', link: 'Rule from Europe', Part: MotherCountry },
+  { id: 'mother-country', link: RULE, Part: MotherCountry },
   { id: 'voices', link: 'Voices', Part: Voices },
   { id: 'timeline', link: 'Timeline', Part: Timeline },
   { id: 'unknown', link: 'What we don’t know', Part: Unknown },
@@ -46,34 +49,43 @@ type Shared = Omit<SectionProps, 'file' | 'story'>;
 /** What stands before the name of a group inside a sentence: "the" for `French Caribbean`, nothing for `Bermuda and the Bahamas`. */
 const article = (name: string) => (/^(?!The |.* and ).*(islands|indies|caribbean)$/i.test(name) ? 'the ' : '');
 
-/** `mark`: the comma or full stop after the name, which would otherwise be free to begin the next line. */
-function PlaceLink({ row, open, mark }: { row: PlaceRow; open: (id: string) => void; mark?: string }) {
+/** `mark`: the comma or full stop after the name, which would otherwise be free to begin the next line. `name`: where the sentence calls the place something else. */
+function PlaceLink({ row, open, mark, name = row.name }: { row: PlaceRow; open: (id: string) => void; mark?: string; name?: string }) {
   // A long name may break over two lines, so its stop goes inside the link and cannot be left alone at the edge.
-  const long = Boolean(mark) && row.name.length > 28;
-  const link = <button type="button" className="tbl-link" onClick={() => open(row.id)}>{row.name}{long && mark}</button>;
+  const long = Boolean(mark) && name.length > 28;
+  const link = <button type="button" className="tbl-link" onClick={() => open(row.id)}>{name}{long && mark}</button>;
   return mark && !long ? <span className="pg-keep">{link}{mark}</span> : link;
 }
 
-/** Who held the place in the year, in the words of the map, with the sources that this page has. */
-function Holder({ place, data, year, known, placeOf, openPlace }: Shared & { place: PlaceRow; data: AtlasData; known: (item: string) => boolean }) {
-  const marks = useMemo(() => land.view(data, year), [data, year]);
-  // A place may be drawn as two areas (St Martin). A town lies on the ground of the island it is part of.
-  const marksOf = (id: string) => marks.filter(({ area }) => area === id || (data.holdings.pages[area] === id && area.startsWith(id)));
-  let here = marksOf(place.id);
-  for (let up = place; here.length === 0 && place.kind === 'town' && up.partOf;) {
-    const next = placeOf(up.partOf);
-    if (!next) break;
-    up = next;
-    here = marksOf(up.id);
+/** The words of the map on who held the ground, `held by the Kalinago.`, where each holder that has a page of its own leads to it. */
+function HeldBy({ ground: { mark, owners }, here, placeOf, openPlace }: Pick<Shared, 'placeOf' | 'openPlace'> & { ground: Ground; here: string }) {
+  const parts: ReactNode[] = [];
+  let rest = `${mark.label.slice(mark.name.length + 2)}.`;
+  for (const { id, name } of owners.filter((owner) => hasPage(owner.id, placeOf, here))) {
+    const bare = name.replace(/^the /, '');
+    const at = rest.indexOf(name) + name.length - bare.length;
+    const stop = /^[.,]/.exec(rest.slice(at + bare.length))?.[0];
+    parts.push(rest.slice(0, at), <PlaceLink key={id} row={placeOf(id)!} name={bare} open={openPlace} mark={stop} />);
+    rest = rest.slice(at + bare.length + (stop?.length ?? 0));
   }
-  if (here.length > 0) {
-    const named = place.kind === 'town' || here.some(({ area }) => area !== here[0]!.area);
-    return <>{here.map((mark) => (
-      <p key={`${mark.area} ${mark.level} ${mark.holder}`} className="pg-holder">
-        <Cited items={mark.cites.filter(known)} about={`who held ${mark.name} in ${year}`}><strong>{year}:</strong> {named && `${mark.name}, `}{mark.label.slice(mark.name.length + 2)}.</Cited>
-        {mark.level !== 'claimed' && place.kind !== 'town' && <small>{mark.note}</small>}
-      </p>
-    ))}</>;
+  return <>{parts}{rest}</>;
+}
+
+/** Who held the place in the year, in the words of the map, with the sources that this page has. */
+function Holder({ place, data, year, known, held: { own, on }, placeOf, openPlace }: Shared & { place: PlaceRow; data: AtlasData; known: (item: string) => boolean; held: Held }) {
+  if (own.length > 0) {
+    const named = place.kind === 'town' || own.some(({ mark }) => mark.area !== own[0]!.mark.area);
+    return <>{own.map((ground) => {
+      const { mark } = ground;
+      const whose = whoseLand(ground, year, named ? 'it' : groundOf(on), placeOf, place.id);
+      return (
+        <p key={`${mark.area} ${mark.level} ${mark.holder}`} className="pg-holder">
+          <Cited items={mark.cites.filter(known)} about={`who held ${mark.name} in ${year}`}><strong>{year}:</strong> {named && `${mark.name}, `}<HeldBy ground={ground} here={place.id} placeOf={placeOf} openPlace={openPlace} /></Cited>
+          {whose && <span className="pg-whose">{whose.text} {whose.pages}</span>}
+          {mark.level !== 'claimed' && place.kind !== 'town' && <small>{mark.note}</small>}
+        </p>
+      );
+    })}</>;
   }
   if (place.kind === 'nation') {
     const held = data.holdings.rows.filter((row) => row.holder === place.id && row.level !== 'claimed' && row.from <= year && year <= row.to);
@@ -160,13 +172,14 @@ const THERE: Record<string, string> = { yes: 'The maker had been there.', no: 'T
 /** The places with a model that a reader can walk around. */
 const SCENES: Record<string, string> = { barbados: 'barbados_sugar_works' };
 
-function Picture({ id }: { id: string }) {
+function Picture({ id, year }: { id: string; year: number }) {
   const picture = licences.pictures.find((p) => p.id === PICTURES[id]);
   if (!picture?.usable || !picture.file || picture.sensitive) return null;
+  const other = otherTime(picture.year, year);
   return <figure className="pg-picture">
     <img src={`./${picture.file}`} alt={picture.title} loading="lazy" />
     <figcaption>
-      <span>{picture.title}. {picture.maker}, {picture.year}. {THERE[picture.maker_present] ?? THERE.unknown}</span>
+      <span>{other && <><strong>{other}</strong> </>}{picture.title}. {picture.maker}, {picture.year}. {THERE[picture.maker_present] ?? THERE.unknown}</span>
       <details><summary>What it shows, and what it leaves out</summary><p>{picture.note}</p></details>
       <small><a href={picture.page_url} target="_blank" rel="noreferrer">{picture.credit}</a></small>
     </figcaption>
@@ -194,7 +207,10 @@ export function PlaceView({ file, story, data, year, openPlace, folded = false }
   const [items, setItems] = useState<string[] | null>(null);
   const places = useMemo(() => new Map(data.places.map((row) => [row.id, row])), [data]);
   const known = useMemo(() => itemsOf(file, story), [file, story]);
-  const shared: Shared = { year, nameOf: (id) => places.get(id)?.name ?? id, placeOf: (id) => places.get(id), openPlace };
+  const placeOf = useCallback((id: string) => places.get(id), [places]);
+  const held = useMemo(() => heldIn(data, file.place, year, placeOf), [data, file, year, placeOf]);
+  const chapter = chapterOf(story, year);
+  const shared: Shared = { year, held, nameOf: (id) => places.get(id)?.name ?? id, placeOf, openPlace };
   const props: SectionProps = { ...shared, file, story };
 
   // A section with nothing to show returns null, so which links there are is read off the page.
@@ -213,8 +229,11 @@ export function PlaceView({ file, story, data, year, openPlace, folded = false }
   };
   return (
     <SourceContext.Provider value={setItems}>
+      <KeepPlace body={body} />
       <div className="tbl-lead">
         <Holder {...shared} place={file.place} data={data} known={(item) => known.has(item)} />
+        {/* The chapter of the year comes first, on the low sheet of a phone too: the introduction may tell of another time. */}
+        {story && chapter && <Chapter chapter={chapter} story={story} />}
         <Lede file={file} story={story} />
       </div>
       <div className="tbl-body pg-body" ref={body} inert={folded}>
@@ -223,8 +242,8 @@ export function PlaceView({ file, story, data, year, openPlace, folded = false }
         </nav>}
         <Family {...shared} place={file.place} data={data} />
         {!story && <Card {...shared} file={file} data={data} />}
-        {SCENES[file.place.id] && <SceneView scene={SCENES[file.place.id]!} />}
-        <Picture id={file.place.id} />
+        {SCENES[file.place.id] && <SceneView scene={SCENES[file.place.id]!} year={year} />}
+        <Picture id={file.place.id} year={year} />
         {SECTIONS.map(({ id, Part }) => <div key={id} id={`pg-${id}`} className="pg-part" tabIndex={-1}><Part {...props} /></div>)}
       </div>
       {items && <SourceDrawer items={items} file={file} story={story} onClose={() => setItems(null)} />}
@@ -269,22 +288,6 @@ const NARROW = '(max-width: 1199px)';
 const useNarrow = () => useSyncExternalStore(
   (changed) => { const query = matchMedia(NARROW); query.addEventListener('change', changed); return () => query.removeEventListener('change', changed); },
   () => matchMedia(NARROW).matches, () => false);
-
-/** Where the reader is: the part of the page that stands just under what stays in view, and how far down in it, from 0 to 1. */
-interface Spot { part: Element; down: number }
-const lineOf = (page: HTMLElement) => page.getBoundingClientRect().top + parseFloat(getComputedStyle(page).scrollPaddingTop);
-function spotOf(page: HTMLElement): Spot | null {
-  if (page.scrollTop === 0) return null;
-  const line = lineOf(page);
-  const part = [...page.querySelectorAll('.tbl-lead, .pg-body > :not(.pg-links)')].find((each) => each.getBoundingClientRect().bottom > line);
-  if (!part) return null;
-  const { top, height } = part.getBoundingClientRect();
-  return { part, down: Math.max(0, (line - top) / height) };
-}
-function goBack(page: HTMLElement, { part, down }: Spot) {
-  const { top, height } = part.getBoundingClientRect();
-  page.scrollTop += top + down * height - lineOf(page);
-}
 
 /** `data`: the atlas's loaded files, if the caller has them. Without them the page loads its own copy. */
 export function PlacePage({ id, year, data }: { id: string; year: number; data?: AtlasData }) {
