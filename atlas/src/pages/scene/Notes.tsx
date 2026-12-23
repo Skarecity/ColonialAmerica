@@ -1,7 +1,7 @@
-// The words that go with a scene: one thing at a time with what we know of it, and the list of them all.
+// The words that go with a scene: one row at a time with what we know, and the list of them all.
 import { type KeyboardEvent, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
 import { Cited, SourceContext } from '../cite.tsx';
-import { BASIS, type Row, type Sheet, sourcesOf } from './sheet.ts';
+import { BASIS, groupsOf, type Row, type Sheet, sourcesOf } from './sheet.ts';
 
 /** Opens the sources of the scene. The page's own drawer knows only the page's records: those are handed on to it. */
 export function Sources({ sheet, children }: { sheet: Sheet; children: ReactNode }) {
@@ -55,20 +55,20 @@ function Drawer({ sheet, ids, close, page }: { sheet: Sheet; ids: string[]; clos
   );
 }
 
-export function Card({ row, missing }: { row: Row; /** The model is open and does not show this thing. */ missing: boolean }) {
+export function Card({ row, missing }: { row: Row; /** The model is open and has no mesh for this row. */ missing: boolean }) {
   const { word, says } = BASIS[row.basis];
   return (
     <>
       <h4>{row.label}</h4>
       <p className="scene-basis" data-basis={row.basis}><b>{word}.</b> {says}</p>
       <p><Cited items={row.seen_in} about={row.label}>{row.note} </Cited></p>
-      {missing && <p className="scene-small">The model does not show this.</p>}
+      {missing && <p className="scene-small">Not shown in the model.</p>}
       {row.seen_in.length === 0 && row.basis !== 'guessed' && <p className="scene-small">No source is recorded for this.</p>}
     </>
   );
 }
 
-/** How many of the things are known in which way, in words. */
+/** How many of the rows are known in which way, in words. */
 export function tally(rows: Row[]): string {
   const some = (Object.keys(BASIS) as (keyof typeof BASIS)[]).map((basis) => [basis, rows.filter((row) => row.basis === basis).length] as const).filter(([, n]) => n > 0);
   return some.map(([basis, n]) => `${n} ${BASIS[basis].word.toLowerCase()}`).join(', ');
@@ -77,15 +77,20 @@ export function tally(rows: Row[]): string {
 export function List({ sheet, chosen, choose, open }: { sheet: Sheet; chosen: string | null; choose: (object: string) => void; open: boolean }) {
   return (
     <details className="scene-list" open={open}>
-      <summary>All {sheet.rows.length} things in the scene</summary>
-      <p className="scene-small">{tally(sheet.rows)}.</p>
-      <ol>{sheet.rows.map(({ object, label, basis }) => (
-        <li key={object}>
-          <button type="button" aria-current={object === chosen || undefined} onClick={() => choose(object)}>
-            <span>{label}</span><small>{BASIS[basis].word.toLowerCase()}</small>
-          </button>
-        </li>
-      ))}</ol>
+      <summary>Who and what is in the scene</summary>
+      {groupsOf(sheet.rows).map(({ title, rows }) => (
+        <section key={title} aria-label={title}>
+          <h4>{title}</h4>
+          <p className="scene-small">{tally(rows)}</p>
+          <ol>{rows.map(({ object, label, basis }) => (
+            <li key={object}>
+              <button type="button" aria-current={object === chosen || undefined} onClick={() => choose(object)}>
+                <span>{label}</span><small>{BASIS[basis].word.toLowerCase()}</small>
+              </button>
+            </li>
+          ))}</ol>
+        </section>
+      ))}
     </details>
   );
 }

@@ -15,12 +15,14 @@ const NOUNS: Record<Basis, string> = { people: '', fighting_men: 'fighting men '
 /** Records of these islands say when they take in the small islands near them, or leave it open. For the rest, whole means every island. */
 const SMALL_ISLANDS_APART = new Set(['grenada', 'guadeloupe', 'st_vincent']);
 const WITH_SMALL_ISLANDS = /\b(dependent islands|Grenadines)\b/;
+const MAIN_ISLAND = /^only the main island\b/;
 
 /** One place, with the places it is part of, from the nearest to the widest. */
 interface Entry {
   row: PlaceRow;
   groups: PlaceRow[];
   facts: MapFact[];
+  overlaps: Overlap[];
 }
 const indexes = new WeakMap<AtlasData, Map<string, Entry>>();
 
@@ -38,29 +40,32 @@ export function view(data: AtlasData, year: number): PeopleMark[] {
 
 function markOf(entry: Entry, index: Map<string, Entry>, year: number): PeopleMark {
   const place = entry.row.id;
-  const facts = withoutWhole(drawnIn(entry, year));
-  if (facts.length === 0) return countedWith(entry, index, year) ?? { place, state: 'none', parts: [], label: 'no record found' };
+  const drawn = drawnIn(entry, year);
+  if (drawn.length === 0) return countedWith(entry, index, year) ?? { place, state: 'none', parts: [], label: 'no record found' };
+  // A record without a number is still a record, though nothing can be drawn from it.
+  const facts = withoutOverlap(drawn.filter((fact) => range(fact) !== null), entry.overlaps, year);
+  if (facts.length === 0) return { place, state: 'none', parts: [], label: 'a record without a usable number' };
 
-  const figures = facts.map((fact) => partOf(fact, facts, year)).filter((part) => part !== null);
-  const total = figures.find(isTotal);
+  const total = facts.find(isTotal);
+  // Fighting men counted this year do not make an old figure for people any younger.
+  const people = facts.filter(({ basis }) => basis === 'people');
   return {
     place,
-    // A record without a number is still a record, though nothing can be drawn from it.
-    state: figures.length === 0 ? 'none' : figures.some((part) => part.when === 'exact') ? 'exact' : 'near',
-    parts: figures.filter((part) => !isTotal(part)),
-    ...(total && { total }),
-    label: figures.length === 0 ? 'a record without a usable number' : labelOf(facts),
+    state: (people.length > 0 ? people : facts).some((fact) => fact.year === year) ? 'exact' : 'near',
+    parts: facts.filter((fact) => !isTotal(fact)).map((fact) => partOf(fact, year)),
+    ...(total && { total: partOf(total, year) }),
+    label: labelOf(facts),
   };
 }
 
-/** Only people can be a place's total: a total of households stays among the parts, in its own unit. */
-const isTotal = ({ group, basis }: PeoplePart): boolean => group === 'total' && basis === 'people';
+const isPartial = ({ scope }: MapFact): boolean => scope.startsWith('only ');
 
-function partOf(fact: MapFact, beside: MapFact[], year: number): PeoplePart | null {
-  const ends = range(fact);
-  if (ends === null) return null;
-  const [low, high] = ends;
-  const warn = warnOf(fact, beside);
+/** Only people of the whole place can be its total. A total of households, or of one town, stays among the parts. */
+const isTotal = (fact: MapFact): boolean => fact.group === 'total' && fact.basis === 'people' && !isPartial(fact);
+
+function partOf(fact: MapFact, year: number): PeoplePart {
+  const [low, high] = range(fact)!;
+  const warn = warnOf(fact);
   return {
     group: fact.group, basis: fact.basis, value: fact.value, low, high, blur: high > low ? (high - low) / (high + low) : 0,
     year: fact.year, when: fact.year === year ? 'exact' : 'near', kind: fact.kind, ...(fact.model && { model: fact.model }),
@@ -69,23 +74,72 @@ function partOf(fact: MapFact, beside: MapFact[], year: number): PeoplePart | nu
 }
 
 /** What a reader must know beside the number: who is not in it, or who else is, and then the record's own caution. */
-function warnOf(fact: MapFact, beside: MapFact[]): string {
+function warnOf(fact: MapFact): string {
   const notes: string[] = [];
-  if (fact.scope.startsWith('only ')) notes.push(`Not everyone: ${fact.scope}.`);
+  if (isPartial(fact)) notes.push(`Not everyone: ${fact.scope}.`);
   else if (fact.scope !== 'whole') notes.push(`Takes in more than the name says: ${fact.scope}.`);
-  if (isPeople(fact, 'african_all')) {
-    const parts = [beside.some((other) => isPeople(other, 'african_enslaved')) && 'enslaved', beside.some((other) => isPeople(other, 'african_free')) && 'free'].filter(Boolean);
-    if (parts.length > 0) notes.push(`This is for all Black people, enslaved and free, so it cannot be added to what is shown beside it for ${parts.join(' and ')} people.`);
-  }
   if (fact.warn) notes.push(fact.warn);
   return notes.join(' ');
 }
 
-const isPeople = (fact: MapFact, group: string): boolean => fact.group === group && fact.basis === 'people';
+// ---- The same people in two records
 
-/** Where the enslaved were counted in the same year, a figure for all Black people would show them a second time. */
-function withoutWhole(facts: MapFact[]): MapFact[] {
-  return facts.filter((fact) => !isPeople(fact, 'african_all') || !facts.some((other) => isPeople(other, 'african_enslaved') && other.year === fact.year));
+/** A record that takes in the people of others at the same place. `few`: those are only some of its people, and it says no more of the rest. */
+interface Overlap {
+  whole: MapFact;
+  parts: Set<MapFact>;
+  few: boolean;
+}
+
+const FREE = ['european', 'african_free', 'mixed', 'indigenous'];
+/** Which records take in which groups, by group and scope: the first row that fits a record counts. A total of the whole place is not here, for it stands apart. */
+const DIVIDED: [group: string, scope: RegExp, takesIn: string[]][] = [
+  ['african_all', /^/, ['african_enslaved', 'african_free']],
+  ['other', /^only free people\b/, FREE],
+  ['other', /^only enslaved people, Black and Native together$/, ['african_enslaved']],
+  ['total', /^only (white and enslaved people|French settlers and the people they enslaved)$/, ['african_enslaved', 'european']],
+  ['total', /^only .*(non-Native people|without .*Native people)$/, ['african_enslaved', 'african_free', 'african_all', 'mixed', 'european', 'other']],
+  ['total', /^only /, ['african_enslaved', 'african_all', 'other', ...FREE]],
+];
+/** Maroons and the nations of the interior lived outside the colony, so its counts leave them out. */
+const OUTSIDE = /^only (?!.*without).*(Maroon|of the interior)/;
+/** Records with a few people in them who also have a record of their own. */
+const FEW: [group: string, scope: RegExp, few: string, fewScope: RegExp][] = [
+  ['european', /^whole$/, 'other', /^only Jewish residents$/],
+  ['african_enslaved', /^with enslaved Native people$/, 'indigenous', /^only Native people held /],
+  ['african_enslaved', /^only people on the tax lists$/, 'indigenous', /^only enslaved Native people$/],
+  ['african_free', /^with Kalinago /, 'indigenous', /^only Kalinago inside /],
+];
+
+function overlapsOf(facts: MapFact[]): Overlap[] {
+  const people = facts.filter(({ basis }) => basis === 'people');
+  const overlaps: Overlap[] = [];
+  const add = (whole: MapFact, few: boolean, takesIn: (fact: MapFact) => boolean): void => {
+    const parts = new Set(people.filter(takesIn));
+    if (parts.size > 0) overlaps.push({ whole, parts, few });
+  };
+  for (const whole of people) {
+    for (const [group, scope, few, fewScope] of FEW) if (group === whole.group && scope.test(whole.scope)) add(whole, true, (fact) => fact.group === few && fewScope.test(fact.scope));
+    const row = DIVIDED.find(([group, scope]) => group === whole.group && scope.test(whole.scope));
+    if (row) add(whole, false, (fact) => row[2].includes(fact.group) && !OUTSIDE.test(fact.scope));
+  }
+  return overlaps;
+}
+
+/**
+ * Nobody stands on the map twice. Of a record and the groups it takes in, the nearer in time stays, and at the same distance the groups,
+ * which say more. A few people never stand for the many they were counted with, however near their record is.
+ */
+function withoutOverlap(facts: MapFact[], overlaps: Overlap[], year: number): MapFact[] {
+  const away = (fact: MapFact): number => Math.abs(fact.year - year);
+  let kept = facts;
+  for (const { whole, parts, few } of overlaps) {
+    const beside = kept.filter((fact) => parts.has(fact));
+    if (beside.length === 0 || !kept.includes(whole)) continue;
+    const wholeStays = few || away(whole) < Math.min(...beside.map(away));
+    kept = kept.filter((fact) => (wholeStays ? !parts.has(fact) : fact !== whole));
+  }
+  return kept;
 }
 
 // ---- Counted only with others
@@ -97,7 +151,8 @@ function countedWith({ row, groups }: Entry, index: Map<string, Entry>, year: nu
     if (!entry) continue;
     // A town is in the count wherever its island is named. A small island near a larger one is not.
     const names = (row.kind === 'town' ? [row, ...groups.slice(0, i)] : [row]).map(({ name }) => name);
-    const facts = drawnIn(entry, year).filter((fact) => takesIn(fact, row, names));
+    // Nobody was counted in a town before there was one.
+    const facts = drawnIn(entry, year).filter((fact) => takesIn(fact, row, names) && (row.kind !== 'town' || fact.year >= row.active[0]));
     const people = facts.filter(({ basis }) => basis === 'people');
     // `drawn` has already settled how far a record reaches.
     const near = nearest(people.length > 0 ? people : facts, year, Infinity);
@@ -110,8 +165,8 @@ function countedWith({ row, groups }: Entry, index: Map<string, Entry>, year: nu
 function takesIn({ place, scope }: MapFact, row: PlaceRow, names: string[]): boolean {
   if (names.some((name) => scope.includes(`without ${name}`))) return false;
   if (names.some((name) => scope.includes(name))) return true;
-  // "only the walled town", "only people on the tax lists": it does not say that this place was in it.
-  if (scope.startsWith('only ')) return false;
+  // "only the walled town", "only people on the tax lists": it does not say that this place was in it. The towns stood on the main island.
+  if (scope.startsWith('only ')) return row.kind === 'town' && MAIN_ISLAND.test(scope);
   return row.kind === 'town' || !SMALL_ISLANDS_APART.has(place) || WITH_SMALL_ISLANDS.test(scope);
 }
 
@@ -121,22 +176,37 @@ function withLabel(fact: MapFact, group: PlaceRow): string {
   const { basis, scope, year, model } = fact;
   const [how, when] = wordsFor({ ...fact, model: undefined });
   const by = model ? `, by ${nameOf(model)}` : '';
+  const withGroup = `${NOUNS[basis]}${how} with ${inSentence(group)} ${when} ${year}`;
+  if (MAIN_ISLAND.test(scope)) return `${withGroup}${by}, ${scope}`;
   // Such a record counted only the places it names, not the whole group.
-  if (scope.startsWith('only ')) return `${NOUNS[basis]}${how} ${when} ${year}, ${scope.slice('only '.length)} together${by}`;
-  return `${NOUNS[basis]}${how} with ${inSentence(group.name)} ${when} ${year}${by}`;
+  if (isPartial(fact)) return `${NOUNS[basis]}${how} ${when} ${year}, ${scope.slice('only '.length)} together${by}`;
+  return withGroup + by;
 }
 
-/** "counted in 1773 and 1786, estimated for 1768; fighting men estimated for 1645" */
+/** "counted in 1773 and 1786, estimated for 1768; fighting men estimated for 1645", and "estimated for 1789, only Santiago and its district" */
 function labelOf(facts: MapFact[]): string {
   return BASES.flatMap((basis) => {
-    const years = new Map<string, Set<number>>();
+    const phrases = new Map<string, MapFact[]>();
     for (const fact of facts) {
       if (fact.basis !== basis) continue;
       const words = wordsFor(fact).join(' ');
-      years.set(words, (years.get(words) ?? new Set()).add(fact.year));
+      phrases.set(words, [...(phrases.get(words) ?? []), fact]);
     }
-    return years.size === 0 ? [] : [NOUNS[basis] + [...years].map(([words, set]) => `${words} ${list([...set].sort((a, b) => a - b))}`).join(', ')];
+    if (phrases.size === 0) return [];
+    const said = [...phrases].map(([words, same]) => ({ when: `${words} ${list([...new Set(same.map(({ year }) => year))].sort((a, b) => a - b))}`, who: whoIsIn(same) }));
+    const who = said[0]!.who;
+    // Said once where it goes for every phrase, else after each phrase that it belongs to.
+    if (said.every((phrase) => phrase.who === who)) return [NOUNS[basis] + [...said.map(({ when }) => when), who].filter(Boolean).join(', ')];
+    return [NOUNS[basis] + said.map((phrase) => [phrase.when, phrase.who].filter(Boolean).join(', ')).join('; ')];
   }).join('; ');
+}
+
+/** Who the records of one phrase leave out, or take in besides, if anyone. */
+function whoIsIn(facts: MapFact[]): string {
+  const scopes = new Set(facts.map(({ scope }) => scope));
+  const [scope] = scopes;
+  if (scopes.size === 1 && scope !== 'whole') return scope!;
+  return facts.some(isPartial) && !facts.some(isTotal) ? 'not everyone' : '';
 }
 
 function wordsFor({ kind, model }: MapFact): [how: string, when: string] {
@@ -149,7 +219,10 @@ const nameOf = (model: string): string => (model === 'This atlas' ? 'this atlas'
 
 const list = (years: number[]): string => (years.length < 2 ? years.join() : `${years.slice(0, -1).join(', ')} and ${years.at(-1)}`);
 
-function inSentence(name: string): string {
+function inSentence({ name, kind }: PlaceRow): string {
+  // "Santo Domingo (Hispaniola)": the colony, which has a city of the same name.
+  const plain = name.replace(/ \(.*\)$/, '');
+  if (plain !== name) return kind === 'colony' ? `the colony of ${plain}` : plain;
   if (name.startsWith('The ')) return `the ${name.slice(4)}`;
   return /(islands|indies|bahamas)$/i.test(name) ? `the ${name}` : name;
 }
@@ -162,13 +235,16 @@ const drawnIn = ({ facts }: Entry, year: number): MapFact[] => facts.filter(({ d
 function indexOf(data: AtlasData): Map<string, Entry> {
   const known = indexes.get(data);
   if (known) return known;
-  const index = new Map<string, Entry>(data.places.map((row) => [row.id, { row, groups: [], facts: [] }]));
+  const index = new Map<string, Entry>(data.places.map((row) => [row.id, { row, groups: [], facts: [], overlaps: [] }]));
   for (const entry of index.values()) {
     for (let up = index.get(entry.row.partOf ?? ''); up && up !== entry && !entry.groups.includes(up.row); up = index.get(up.row.partOf ?? '')) entry.groups.push(up.row);
   }
   for (const fact of data.facts) if (fact.basis !== 'not_people') index.get(fact.place)?.facts.push(fact);
   const order = (fact: MapFact): number => BASES.indexOf(fact.basis) * GROUPS.length + GROUPS.indexOf(fact.group);
-  for (const { facts } of index.values()) facts.sort((a, b) => order(a) - order(b));
+  for (const entry of index.values()) {
+    entry.facts.sort((a, b) => order(a) - order(b));
+    entry.overlaps = overlapsOf(entry.facts);
+  }
   indexes.set(data, index);
   return index;
 }

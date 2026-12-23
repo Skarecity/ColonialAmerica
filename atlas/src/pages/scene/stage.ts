@@ -11,7 +11,7 @@ import { objectOf } from './sheet.ts';
 
 const LENS = 28; // degrees, from the top of the picture to its foot
 const LAG = 95; // milliseconds in which the view covers two thirds of the way it has to go
-const SPOT = 1; // the layer of things that are picked out while the rest is dimmed
+const SPOT = 1; // the layer of what is picked out while the rest is dimmed
 const DEGREE = Math.PI / 180;
 
 export interface Tag { object: string; x: number; y: number }
@@ -20,7 +20,7 @@ interface Hears {
   /** The reader asked the system for less motion. */
   still(): boolean;
   tag(tag: Tag | null): void;
-  /** The pointer rests on this thing. */
+  /** The pointer rests on this. */
   rest(object: string): void;
   tap(object: string | null): void;
   lost(): void;
@@ -48,10 +48,10 @@ function rowOf(mesh: Object3D, objects: ReadonlySet<string>): string | null {
 }
 
 function free(root: Object3D) {
-  root.traverse((thing) => {
-    if (!(thing instanceof Mesh)) return;
-    thing.geometry.dispose();
-    for (const material of [thing.material].flat() as Material[]) {
+  root.traverse((part) => {
+    if (!(part instanceof Mesh)) return;
+    part.geometry.dispose();
+    for (const material of [part.material].flat() as Material[]) {
       for (const value of Object.values(material)) if (value instanceof Texture) {
         value.dispose();
         if (typeof ImageBitmap !== 'undefined' && value.image instanceof ImageBitmap) value.image.close();
@@ -67,14 +67,14 @@ export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears)
   const meshes: Mesh[] = [];
   const rows = new Map<Object3D, string>();
   let baked = false;
-  model.traverse((thing) => {
-    if (!(thing instanceof Mesh)) return;
-    meshes.push(thing);
-    const row = rowOf(thing, hears.objects);
-    if (row) rows.set(thing, row);
-    baked ||= thing.geometry.hasAttribute('color');
+  model.traverse((part) => {
+    if (!(part instanceof Mesh)) return;
+    meshes.push(part);
+    const row = rowOf(part, hears.objects);
+    if (row) rows.set(part, row);
+    baked ||= part.geometry.hasAttribute('color');
     // Bare metal mirrors its surroundings, and there are none here: it would be black.
-    for (const material of [thing.material].flat()) if ('metalness' in material) material.metalness = Math.min(material.metalness as number, 0.3);
+    for (const material of [part.material].flat()) if ('metalness' in material) material.metalness = Math.min(material.metalness as number, 0.3);
   });
   const whole = new Box3().setFromObject(model);
   if (meshes.length === 0 || whole.isEmpty()) { free(model); throw new SceneError('broken'); }
@@ -135,7 +135,7 @@ export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears)
     eye.updateProjectionMatrix();
     eye.updateMatrixWorld();
   }
-  /** The place on the screen just over the thing: over the copy nearest to the middle of them all. */
+  /** The place on the screen just over what was chosen: over the copy nearest to the middle of them all. */
   function headOf(object: string): Tag | null {
     const at = new Vector3(...headOfRow(object)).project(camera);
     return Math.abs(at.x) > 1 || Math.abs(at.y) > 1 || at.z > 1 ? null : { object, x: (at.x + 1) / 2 * size.w, y: (1 - at.y) / 2 * size.h };
@@ -187,11 +187,11 @@ export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears)
   }
   const go = (view: View) => { goal = keep(view, bounds); looked = false; redraw(); };
 
-  /** From where most of the thing can be seen, turning as little as possible. */
+  /** From where most of it can be seen, turning as little as possible. */
   function clearest(object: string, view: View): View {
-    const things = own(object);
+    const shapes = own(object);
     const spots: Vector3[] = [];
-    for (const mesh of things.slice(0, 6)) {
+    for (const mesh of shapes.slice(0, 6)) {
       const place = mesh.geometry.getAttribute('position');
       for (let i = 0; i < 6; i += 1) spots.push(new Vector3().fromBufferAttribute(place, Math.floor((i + 0.5) / 6 * place.count)).applyMatrix4(mesh.matrixWorld));
     }

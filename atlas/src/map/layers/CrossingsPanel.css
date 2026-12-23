@@ -21,7 +21,8 @@
 .crossings-regions dl { display: grid; gap: 9px; font-size: 15px; line-height: 1.3; }
 .crossings-regions dl > div { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
 .crossings-regions dd, .crossings td { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
-.crossings-strokes { grid-column: 1 / -1; display: block; width: 100%; max-width: 330px; height: auto; overflow: visible; }
+.crossings-regions dd[aria-hidden] { grid-column: 1 / -1; }
+.crossings-strokes { display: block; width: 100%; max-width: 330px; height: auto; overflow: visible; }
 .crossings-strokes path { fill: none; stroke: var(--conch); stroke-width: 2; stroke-dasharray: 5 2; }
 
 .crossings summary { width: max-content; min-height: 24px; font-size: 15px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--lit); text-underline-offset: 3px; }

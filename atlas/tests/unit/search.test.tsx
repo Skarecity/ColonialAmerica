@@ -64,11 +64,36 @@ describe('what a place is', () => {
   test('its kind and what it is part of', () => {
     expect(said('barbados')).toBe('Colony · British West Indies');
     expect(said('bridgetown')).toBe('Town · Barbados');
-    expect(said('kalinago')).toBe('Native nation · Taino, Lucayan, Kalinago and Garifuna');
+    expect(said('kalinago')).toBe('Native nation');
     expect(said('haudenosaunee')).toBe('Native nations');
     expect(said('leeward_islands')).toBe('Colonies · British West Indies');
     expect(said('marie_galante')).toBe('Island · Guadeloupe');
     expect(said('england')).toBe('Country');
+  });
+
+  test('St Martin was divided, so it is not put under the Dutch islands', () => {
+    expect(said('st_martin')).toBe('Island, part French and part Dutch');
+  });
+
+  test('a group named after the place is passed over for what the group is part of', () => {
+    expect(said('dominica')).toBe('Colony');
+    expect(said('trinidad')).toBe('Colony · Spanish America');
+    expect(said('guadeloupe')).toBe('Colony · French Caribbean');
+    expect(said('rio_de_janeiro')).toBe('Town · Brazil');
+    expect(said('quechua')).toBe(said('aymara'));
+    for (const one of all) expect(whatItIs(one, all).split(' · ')[1] ?? '').not.toContain(one.name);
+  });
+
+  test('the thirteen colonies became states, and so did three regions behind them', () => {
+    expect(all.filter((one) => whatItIs(one, all).startsWith('Colony, later a state'))).toHaveLength(13);
+    expect(said('new_york')).toBe('Colony, later a state · British North America');
+    expect(said('new_england')).toBe('Colonies, later states · British North America');
+    expect(said('vermont')).toBe('Region, later a state · United States');
+  });
+
+  test('an island run from another one is not called a colony', () => {
+    expect(said('barbuda')).toBe('Island · British West Indies');
+    for (const id of ['aruba', 'bonaire']) expect(said(id)).toBe('Island · Dutch Caribbean islands');
   });
 
   test('Maroons and African peoples are never called Native nations', () => {
@@ -117,14 +142,24 @@ describe('the markup', () => {
     expect(cherokee).toContain('not built yet');
   });
 
+  test('each option is read out with a pause between its parts', () => {
+    expect(options(list('cherokee'))[0]).toContain('aria-label="Cherokee, Native nation, Southeastern nations, not built yet"');
+    expect(options(list('bridgetown'))[0]).toContain('aria-label="Bridgetown, Town, Barbados"');
+  });
+
   test('another name is never printed, only the name of the place', () => {
+    const printed = new Set(all.map((one) => one.name));
     for (const one of all) {
-      for (const other of one.also ?? []) {
-        const row = options(renderToStaticMarkup(<Results id="r" places={all} found={[one]} active={0} />))[0]!;
-        const shown = row.match(/<b>(.*?)<\/b>/)![1];
-        expect(shown).toBe(renderToStaticMarkup(<>{one.name}</>));
-        if (!`${one.name} ${whatItIs(one, all)}`.includes(other)) expect(row).not.toContain(renderToStaticMarkup(<>{other}</>));
-      }
+      const [what, whole] = whatItIs(one, all).split(' · ') as [string, string?];
+      if (whole !== undefined) expect(printed).toContain(whole);
+      for (const other of one.also ?? []) if (!one.name.includes(other)) expect(what).not.toContain(other);
+
+      // The row holds the name and that line, and no other words.
+      const row = options(renderToStaticMarkup(<Results id="r" places={all} found={[one]} active={0} />))[0]!;
+      const later = canOpen(one) ? [] : ['not built yet'];
+      const text = (words: string) => renderToStaticMarkup(<>{words}</>);
+      expect(row.replace(/<[^>]*>/g, '')).toBe(text([one.name, whatItIs(one, all), ...later].join(' ')));
+      expect(row.match(/aria-label="(.*?)"/)![1]).toBe(text([one.name, what, ...(whole === undefined ? [] : [whole]), ...later].join(', ')));
     }
   });
 });

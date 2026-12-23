@@ -53,8 +53,12 @@ div.tbl-rail { container: rail / inline-size; padding: 7px 28px 0 26px; }
 .tbl-rail .tbl-ticks span:last-child { transform: translateX(-100%); }
 .tbl-rail .tbl-spoken { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 
-/* Too narrow for every word: the second half of each line goes, and the panel still has it. */
-@container rail (max-width: 639px) {
+/* Too narrow for every word: some of each line goes, and the panel still has it. */
+@container rail (max-width: 860px) {
+  .tbl-rail [data-apart] .tbl-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tbl-rail [data-apart] .tbl-short-tally { display: inline; }
+}
+@container rail (max-width: 655px) {
   .tbl-rail :is(.tbl-rest, .tbl-long, .tbl-what) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tbl-rail .tbl-short-tally { display: inline; }
 }
@@ -72,7 +76,11 @@ div.tbl-rail { container: rail / inline-size; padding: 7px 28px 0 26px; }
   .tbl-rail .tbl-counts summary { white-space: normal; padding-top: 4px; }
   .tbl-rail .tbl-told { font-size: 13px; line-height: 17px; text-decoration: underline; text-decoration-color: var(--lit); text-underline-offset: 3px; }
   .tbl-rail .tbl-told strong { font-size: 14px; }
-  .tbl-rail .tbl-short-tally { display: none; }
+  .tbl-rail .tbl-tally .tbl-short-tally { display: none; }
+  /* The one line there is room for has to say that the year has nothing at all. */
+  .tbl-rail [data-none] :is(.tbl-told, .tbl-tally) { display: inline; font-size: 13px; line-height: 17px; }
+  .tbl-rail [data-none] .tbl-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tbl-rail [data-none] .tbl-tally .tbl-short-tally { display: inline; color: var(--ink); }
 }
 @container table (max-width: 1199px) { div.tbl-rail { padding: 5px 20px 0; } }
 @container table (max-width: 520px) { div.tbl-rail { padding-inline: 16px; } }

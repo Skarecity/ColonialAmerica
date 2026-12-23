@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { canRetry, type Failure, failureOf, fetchModel, sayFailure, SceneError, share } from '../../src/pages/scene/fetch.ts';
 import { Card, tally } from '../../src/pages/scene/Notes.tsx';
 import { type Box, boundsOf, eyeOf, frame, homeFrom, keep, nearer, step, TILTS, type View } from '../../src/pages/scene/orbit.ts';
-import { BASIS, objectOf, type Row, type Sheet, sourcesOf } from '../../src/pages/scene/sheet.ts';
+import { BASIS, groupsOf, objectOf, type Row, type Sheet, sourcesOf } from '../../src/pages/scene/sheet.ts';
 import { SceneBoard, SceneView } from '../../src/pages/SceneView.tsx';
 
 const row = (object: string, more: Partial<Row> = {}): Row => ({ object, label: `Label of ${object}`, seen_in: ['book'], basis: 'described', note: `Note on ${object}.`, ...more });
@@ -32,6 +32,24 @@ describe('the names of meshes', () => {
     expect(objectOf('Cube.001', objects)).toBeNull();
     expect(objectOf('', objects)).toBeNull();
     expect(objectOf('cane', objects)).toBeNull();
+  });
+});
+
+describe('people', () => {
+  it('stand first and by themselves, never in a list or a count with goods', () => {
+    const rows = [row('sugar_pots'), row('people_mill'), row('mill_cattle'), row('people_field')];
+    const [people, place] = groupsOf(rows);
+    expect(people!.rows.map(({ object }) => object)).toEqual(['people_mill', 'people_field']);
+    expect(place!.rows.map(({ object }) => object)).toEqual(['sugar_pots', 'mill_cattle']);
+    const html = renderToStaticMarkup(<SceneBoard sheet={{ ...sheet, rows }} start={{ at: 'failed', why: 'missing' }} />);
+    const [first, second] = html.split('<ol>').slice(1);
+    expect(first!.split('</ol>')[0]).toMatch(/people_mill.*people_field/);
+    expect(second!.split('</ol>')[0]).not.toContain('people_');
+    expect(html).toContain('<p class="scene-small">2 described</p>');
+    expect(html).not.toMatch(/\bthings?\b/);
+  });
+  it('leaves out a group that has no rows', () => {
+    expect(groupsOf(sheet.rows)).toHaveLength(1);
   });
 });
 
@@ -76,8 +94,8 @@ describe('when something fails', () => {
   });
   it('promises the picture only where the picture came, and a second try only where it can help', () => {
     for (const reason of ['webgl', 'missing', 'network', 'broken', 'lost'] as Failure[]) {
-      expect(sayFailure(reason, true)).toMatch(/\. The picture stays, and everything in the scene is described here\.$/);
-      expect(sayFailure(reason, false)).toMatch(/\. Everything in the scene is described here\.$/);
+      expect(sayFailure(reason, true)).toMatch(/\. The picture stays, and the scene is described here in words\.$/);
+      expect(sayFailure(reason, false)).toMatch(/\. The scene is described here in words\.$/);
       expect(canRetry(reason)).toBe(reason !== 'webgl');
     }
   });
@@ -161,7 +179,7 @@ describe('markup before the model', () => {
 });
 
 describe('markup when the model fails', () => {
-  it('lists every thing with how we know it, open to read', () => {
+  it('lists every row with how we know it, open to read', () => {
     const html = renderToStaticMarkup(<SceneBoard sheet={sheet} start={{ at: 'failed', why: 'missing' }} />);
     expect(html).toContain('The model is not here at the moment.');
     expect(html).toContain('Try again');
@@ -188,9 +206,9 @@ describe('the card of a thing', () => {
     expect(html).toContain('Note on mill.');
     expect(html).toContain('Described.');
     expect(html).toContain('aria-label="Source: Label of mill"');
-    expect(html).toContain('The model does not show this.');
+    expect(html).toContain('Not shown in the model.');
   });
-  it('counts how things are known', () => {
+  it('counts how the rows are known', () => {
     expect(tally(sheet.rows)).toBe('1 described, 1 pictured, 1 our guess');
     expect(Object.values(BASIS).map(({ word }) => word)).toEqual(['Described', 'Pictured', 'Typical of such works', 'Our guess']);
   });

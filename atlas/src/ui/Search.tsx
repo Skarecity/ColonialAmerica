@@ -45,18 +45,29 @@ const WORDS: Record<string, string> = {
   accompong: 'Maroon town', charles_town_maroons: 'Maroon town', moore_town: 'Maroon town', san_basilio: 'Maroon town',
   trelawny_town: 'Maroon town', yanga: 'Maroon town', maroons: 'Maroon communities',
   african_origins: 'African societies', ndongo_matamba: 'African states',
-  baliceaux: 'island', bequia: 'island', carriacou: 'island', cubagua: 'island', eleuthera: 'island', les_saintes: 'islands',
+  aruba: 'island', baliceaux: 'island', barbuda: 'island', bequia: 'island', bonaire: 'island', carriacou: 'island', cubagua: 'island', eleuthera: 'island', les_saintes: 'islands',
   margarita: 'island', marie_galante: 'island', new_providence: 'island', roatan: 'island', tortuga: 'island', turks_islands: 'islands',
   west_indies: 'islands', atlantic_islands: 'islands',
-  british_north_america_after_1783: 'colonies', carolinas_georgia: 'colonies', dutch_guianas: 'colonies', foreign_caribbean: 'colonies',
+  british_north_america_after_1783: 'colonies', dutch_guianas: 'colonies', foreign_caribbean: 'colonies',
+  new_england: 'colonies, later states', chesapeake: 'colonies, later states', carolinas_georgia: 'colonies, later states',
   carolina: 'colony', new_spain: 'colony', belize: 'settlement', mosquito_shore: 'settlements',
   choco: 'region', guarani_missions: 'mission towns', york_factory: 'trading post',
   europe: 'region', northern_europe: 'region', mediterranean: 'region', manila: 'town',
 };
 
+/** The colonies that declared independence in 1776. */
+const THIRTEEN = new Set([
+  'new_hampshire', 'massachusetts', 'rhode_island', 'connecticut', 'new_york', 'new_jersey', 'pennsylvania', 'delaware', 'maryland',
+  'virginia', 'north_carolina', 'south_carolina', 'georgia',
+]);
+
 /** What a place is, and what it is part of: `Town · Barbados`. */
 export function whatItIs(place: PlaceRow, places: readonly PlaceRow[]): string {
-  const parent = places.find((other) => other.id === place.partOf);
+  // The data files the whole island under the Dutch ones. France and the Netherlands divided it in 1648.
+  if (place.id === 'st_martin') return 'Island, part French and part Dutch';
+
+  const parentOf = (child: PlaceRow) => places.find((other) => other.id === child.partOf);
+  const parent = parentOf(place);
   const inAfrica = parent?.id === 'african_origins' || parent?.partOf === 'african_origins';
   const holds = (kind: PlaceRow['kind']) => places.some((other) => other.partOf === place.id && other.kind === kind);
 
@@ -67,13 +78,19 @@ export function whatItIs(place: PlaceRow, places: readonly PlaceRow[]): string {
     else what = holds('nation') || /(nations|peoples)$/.test(place.name) ? 'Native nations' : 'Native nation';
   } else if (place.kind === 'partner') what = inAfrica ? 'region of Africa' : 'country';
   else if (place.kind === 'colony') {
-    if (parent?.id === 'united_states') what = 'state';
+    if (parent?.id === 'united_states') what = 'region, later a state';
+    else if (THIRTEEN.has(place.id)) what = 'colony, later a state';
     else if (place.page === 'card' && holds('colony')) what = 'colonies';
   }
   what = WORDS[place.id] ?? what;
   what = what[0]!.toUpperCase() + what.slice(1);
+
+  // `Trinidad` is told nothing by `Puerto Rico and Trinidad`, so it says what that is part of.
+  const own = place.name.replace(/ communities$/, '');
+  let whole = parent;
+  while (whole?.name.includes(own)) whole = parentOf(whole);
   // These two only gather places of one sort, and the word before has said which.
-  return parent && parent.id !== 'maroons' && parent.id !== 'african_origins' ? `${what} · ${parent.name}` : what;
+  return whole && whole.id !== 'maroons' && whole.id !== 'african_origins' ? `${what} · ${whole.name}` : what;
 }
 
 interface ResultsProps {
@@ -97,6 +114,8 @@ export function Results({ id, places, found, active, onPoint, onChoose }: Result
           role="option"
           aria-selected={index === active}
           aria-disabled={canOpen(place) ? undefined : true}
+          // Read out with a pause between the parts, which otherwise run together.
+          aria-label={[place.name, whatItIs(place, places).replace(' · ', ', '), canOpen(place) ? '' : 'not built yet'].filter(Boolean).join(', ')}
           onMouseMove={() => onPoint?.(index)}
           onClick={() => onChoose?.(place)}
         >

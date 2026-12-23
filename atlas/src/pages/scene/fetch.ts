@@ -17,7 +17,7 @@ const SAID: Record<Failure, string> = {
 };
 /** What is left to the reader depends on whether the picture came. */
 export const sayFailure = (why: Failure, picture: boolean): string =>
-  `${SAID[why]} ${picture ? 'The picture stays, and everything' : 'Everything'} in the scene is described here.`;
+  `${SAID[why]} ${picture ? 'The picture stays, and the' : 'The'} scene is described here in words.`;
 export const canRetry = (why: Failure): boolean => why !== 'webgl';
 
 /** The share of the file that has come, or null where it cannot be told: a packed file counts its bytes otherwise. */

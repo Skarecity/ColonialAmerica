@@ -2,6 +2,7 @@
 import { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { AtlasData } from '../data/load.ts';
+import { isActive, placesOn, spotOf } from '../map/places.ts';
 import type { Coverage, PlaceRow } from '../model/data.ts';
 import { atlas, useAtlas } from './state.ts';
 import './TimeSlider.css';
@@ -39,50 +40,63 @@ export function placeCounts({ places, facts }: Pick<AtlasData, 'places' | 'facts
     counted.set(year, (counted.get(year) ?? new Set()).add(home));
   }
   const groups = new Set(places.filter((place) => isGroup(place, places)).map(({ id }) => id));
-  const own = places.filter(({ id, built, kind }) => built && !groups.has(id) && (kind === 'colony' || kind === 'nation'));
+  const own = placesOn({ places } as AtlasData).filter(({ id, built, kind }) => built && !groups.has(id) && (kind === 'colony' || kind === 'nation'));
 
   return Array.from({ length: last - first + 1 }, (_, i) => {
     const year = first + i;
     const found = counted.get(year);
-    const here = own.filter(({ active }) => active[0] <= year && year <= active[1]);
+    // The same test as the map's own: a people that had been moved off the map is no longer one of its places.
+    const here = own.filter((place) => isActive(place, year) && spotOf(place, year) !== null);
     const withGroup = ({ id, partOf }: PlaceRow) => partOf !== undefined && groups.has(partOf) && !found?.has(id) && found?.has(partOf);
     return { counted: here.filter(({ id }) => found?.has(id)).length, together: here.filter(withGroup).length, outOf: here.length };
   });
 }
 
-/** The sentence for a year, in pieces: those marked `spare` are left out on a narrow screen, and it still reads as a sentence. */
+/**
+ * The sentence for a year, in pieces. Those marked `spare` are left out on a narrow screen. What is left must be true by itself, so it
+ * always says that the record is of people: the same year may have records of other things.
+ */
 export interface Piece { text: string; spare?: true }
 export function sentence({ counted, outOf }: PlaceCount): Piece[] {
-  if (counted > 0) return [{ text: `${counted} of ${outOf} places ${counted === 1 ? 'has' : 'have'} a record` }, { text: ' of how many people lived there', spare: true }];
-  return [{ text: 'no record found' }, { text: ' of how many people lived', spare: true }, { text: ' in ' }, { text: 'any of ', spare: true }, { text: `${outOf} places` }];
+  if (counted > 0) return [{ text: `${counted} of ${outOf}` }, { text: ' places', spare: true }, { text: ` ${counted === 1 ? 'has' : 'have'} a record of` }, { text: ' how many', spare: true }, { text: ' people' }, { text: ' lived there', spare: true }];
+  return [{ text: 'no record' }, { text: ' found', spare: true }, { text: ' of how many ' }, { text: 'people ', spare: true }, { text: 'lived' }, { text: ` in any of ${outOf} places`, spare: true }];
 }
 
-export interface Records { facts: number; flows: number; events: number }
-export function recordsOf(coverage: Coverage, year: number): Records {
-  const at = (kind: 'facts' | 'flows' | 'events') => coverage[kind][year - coverage.first] ?? 0;
-  return { facts: at('facts'), flows: at('flows'), events: at('events') };
+/**
+ * How many records a year has. `flows` is every record of people or goods being moved. `people` and `goods` are the same records told
+ * apart, and are there only if coverage.json tells them apart.
+ */
+export interface Records { facts: number; flows: number; events: number; people?: number; goods?: number }
+/** coverage.json, with one number a year for everything moved, or with one for people and one for goods. */
+export type Counts = Pick<Coverage, 'first' | 'last' | 'facts' | 'events'> & { flows?: number[]; people?: number[]; goods?: number[] };
+export function recordsOf(coverage: Counts, year: number): Records {
+  const at = (years: number[]) => years[year - coverage.first] ?? 0;
+  const [facts, events] = [at(coverage.facts), at(coverage.events)];
+  if (!coverage.people || !coverage.goods) return { facts, events, flows: at(coverage.flows ?? []) };
+  const [people, goods] = [at(coverage.people), at(coverage.goods)];
+  return { facts, events, people, goods, flows: people + goods };
 }
 const total = ({ facts, flows, events }: Records) => facts + flows + events;
 
 /**
- * `41 figures, 12 movements of people or goods, 3 events`. A kind with no record is left out. The file has one number for people moved
- * and goods moved, and many of the people were captives, so the word must never be "shipments".
+ * `48 figures, 1 event, 19 records of people carried or moved, 18 records of goods moved`. A kind with no record is left out. Many of the people were captives, so
+ * they never share a number with goods: while the file has only one number for both, the words are there and the number is not.
  */
-export function tally({ facts, flows, events }: Records, short = false): string {
-  const some = (n: number, one: string, many: string, rest = '') => (n > 0 ? [`${n} ${n === 1 ? one : many}${rest}`] : []);
-  const parts = [
-    ...some(facts, 'figure', 'figures'),
-    ...some(flows, 'movement', 'movements', short ? '' : ' of people or goods'),
-    ...some(events, 'event', 'events'),
-  ];
-  return parts.join(', ') || 'no record found';
+export function tally(records: Records, short = false): string {
+  const { facts, flows, events, people, goods } = records;
+  const some = (n: number, one: string, many: string) => (n > 0 ? [`${n} ${n === 1 ? one : many}`] : []);
+  const parts = [...some(facts, 'figure', 'figures'), ...some(events, 'event', 'events')];
+  if (flows > 0 && short) parts.push('movements');
+  else if (people !== undefined && goods !== undefined) parts.push(...some(people, 'record of people carried or moved', 'records of people carried or moved'), ...some(goods, 'record of goods moved', 'records of goods moved'));
+  else if (flows > 0) parts.push('movements of people or of goods');
+  return parts.join(', ') || 'no record of any kind found';
 }
 
 /** What a screen reader says for a year. */
 export const spoken = (year: number, count: PlaceCount, records: Records) => `${year}: ${sentence(count).map(({ text }) => text).join('')}. ${tally(records)}.`;
 
 /** The nearest year before (-1) or after (1) this one with a record of any kind, or null. */
-export function nextRecord(coverage: Coverage, year: number, way: -1 | 1): number | null {
+export function nextRecord(coverage: Counts, year: number, way: -1 | 1): number | null {
   for (let y = year + way; y >= coverage.first && y <= coverage.last; y += way) if (total(recordsOf(coverage, y)) > 0) return y;
   return null;
 }
@@ -97,7 +111,7 @@ export const yearAfter = (year: number, last: number): number | null => (year < 
 
 // ---- What is drawn ------------------------------------------------------------------------------------------------------------------
 
-const Strip = memo(function Strip({ coverage, year }: { coverage: Coverage; year: number }) {
+const Strip = memo(function Strip({ coverage, year }: { coverage: Counts; year: number }) {
   const { most, bars } = useMemo(() => {
     const totals = Array.from({ length: coverage.last - coverage.first + 1 }, (_, i) => total(recordsOf(coverage, coverage.first + i)));
     const top = Math.max(1, ...totals);
@@ -208,9 +222,9 @@ export function TimeSlider({ coverage, data }: { coverage: Coverage; data: Atlas
     <div className="tbl-rail">
       <div className="tbl-railhead">
         <details className="tbl-counts">
-          <summary>
-            <span className="tbl-told"><strong>{year}</strong> {sentence(count).map(({ text, spare }) => (spare ? <span key={text} className="tbl-rest">{text}</span> : text))}</span>
-            <span className="tbl-tally">
+          <summary data-none={total(records) === 0 || undefined}>
+            <span className="tbl-told"><strong>{year}</strong> <span className="tbl-words">{sentence(count).map(({ text, spare }) => (spare ? <span key={text} className="tbl-rest">{text}</span> : text))}</span></span>
+            <span className="tbl-tally" data-apart={records.people !== undefined || undefined}>
               <span className="tbl-long">{tally(records)}</span>
               <span className="tbl-short-tally" aria-hidden="true">{tally(records, true)}</span>
               <span className="tbl-what">What counts</span>
@@ -242,9 +256,9 @@ function WhatCounts({ year, count, records }: { year: number; count: PlaceCount;
   return (
     <div>
       <p><strong>{year}: {tally(records)}.</strong> The bar over a year stands for all of these together. A year without a bar has no record.</p>
-      <p>A figure is any number in the atlas for that year: people, crops, prices. A movement of people or goods counts in every year that its source covers.</p>
+      <p>A figure is any number in the atlas for that year: people, crops, prices. A record of people or of goods being moved counts in every year that its source covers.{records.flows > 0 && records.people === undefined && ' How many of these there are is not said, because the ones about people, many of them captives, have not been counted apart from the ones about goods.'}</p>
       <p>A place has a record of its people if someone counted or estimated them that year: all of them, one group, or one part, such as a town.{count.together > 0 && ` In ${year}, ${count.together} more ${count.together === 1 ? 'place was' : 'places were'} counted only together with other islands, and ${count.together === 1 ? 'is' : 'are'} not included.`}</p>
-      <p>The {count.outOf} places are those on the map in {year} that this atlas has researched so far. A few figures are only on the page of a place, not on the map, and those places are not included.</p>
+      <p>The {count.outOf} places are the colonies and nations on the map in {year} that this atlas has researched so far. A few figures are only on the page of a place, not on the map, and those places are not included.</p>
     </div>
   );
 }

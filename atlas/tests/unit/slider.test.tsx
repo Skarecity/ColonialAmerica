@@ -2,17 +2,20 @@ import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { AtlasData } from '../../src/data/load.ts';
+import { isActive, placesOn, spotOf } from '../../src/map/places.ts';
 import type { Coverage, MapFact, PlaceRow } from '../../src/model/data.ts';
 import { atlas } from '../../src/ui/state.ts';
-import { TimeSlider, barHeight, nextRecord, placeCounts, recordsOf, sentence, spoken, tally, yearAfter } from '../../src/ui/TimeSlider.tsx';
+import { type Counts, TimeSlider, barHeight, nextRecord, placeCounts, recordsOf, sentence, spoken, tally, yearAfter } from '../../src/ui/TimeSlider.tsx';
 
 const read = <T,>(file: string) => JSON.parse(readFileSync(new URL(`../../public/data/${file}`, import.meta.url), 'utf8')) as T;
 const coverage = read<Coverage>('coverage.json');
 const real = { places: read<PlaceRow[]>('places.json'), facts: read<MapFact[]>('facts-map.json'), coverage } as AtlasData;
 
-const place = (id: string, more: Partial<PlaceRow> = {}): PlaceRow => ({ id, name: id, kind: 'colony', lon: 0, lat: 0, page: 'full', active: [1600, 1603], built: true, ...more });
+const place = (id: string, more: Partial<PlaceRow> = {}): PlaceRow => ({ id, name: id, kind: 'colony', lon: -61, lat: 13, page: 'full', active: [1600, 1603], built: true, ...more });
 const people = (id: string, year: number, metric = 'population') => ({ place: id, year, metric }) as MapFact;
-const small: Coverage = { first: 1600, last: 1605, facts: [0, 2, 0, 0, 1, 0], flows: [0, 1, 0, 0, 0, 0], events: [0, 0, 0, 1, 0, 0] };
+const small: Counts = { first: 1600, last: 1605, facts: [0, 2, 0, 0, 1, 0], flows: [0, 1, 0, 0, 0, 0], events: [0, 0, 0, 1, 0, 0] };
+/** The same years, with people and goods told apart. */
+const apart: Counts = { first: 1600, last: 1605, facts: small.facts, events: small.events, people: [0, 3, 0, 0, 0, 1], goods: [0, 2, 0, 0, 0, 0] };
 
 afterEach(() => atlas.setYear(1788));
 
@@ -36,6 +39,21 @@ describe('how many places have a record', () => {
   it('credits a town to its colony, and only once the colony is on the map', () => {
     expect(count(people('town', 1602))[2]).toEqual({ counted: 1, together: 0, outOf: 3 });
     expect(count(people('town', 1601))[1]?.counted).toBe(0);
+  });
+  it('leaves out a place that is not on the map, and a people once they had been moved off it', () => {
+    const far = place('far', { lon: -36, lat: -9 }), gone = place('gone', { moves: [{ year: 1602, lon: -63.6, lat: 44.7, note: '' }] });
+    const counts = placeCounts({ places: [far, gone], facts: [people('far', 1601), people('gone', 1601), people('gone', 1603)] }, 1600, 1603);
+    expect(counts.map(({ counted, outOf }) => [counted, outOf])).toEqual([[0, 1], [1, 1], [0, 0], [0, 0]]);
+  });
+  it('counts only places the map draws, in every year of the real data', () => {
+    expect(placeCounts(real, 1643, 1643)[0]).toMatchObject({ counted: 0, outOf: 49 });
+    const drawn = placesOn(real).filter(({ built, kind }) => built && kind !== 'town');
+    placeCounts(real, coverage.first, coverage.last).forEach(({ outOf }, i) => {
+      const year = coverage.first + i;
+      expect(outOf).toBeLessThanOrEqual(drawn.filter((row) => isActive(row, year) && spotOf(row, year)).length);
+    });
+    // Trelawny Town was taken to Nova Scotia in 1796.
+    expect(placeCounts(real, 1795, 1796).map(({ outOf }) => outOf)).toEqual([58, 57]);
   });
   it('never finds more places than there are, in any year of the real data', () => {
     const counts = placeCounts(real, coverage.first, coverage.last);
@@ -62,14 +80,22 @@ describe('the words', () => {
     expect(whole(0)).toBe('no record found of how many people lived in any of 55 places');
   });
   it('still reads as a sentence on a narrow screen', () => {
-    expect(narrow(15)).toBe('15 of 55 places have a record');
-    expect(narrow(0)).toBe('no record found in 55 places');
+    expect(narrow(15)).toBe('15 of 55 have a record of people');
+    expect(narrow(1)).toBe('1 of 55 has a record of people');
+    expect(narrow(0)).toBe('no record of how many lived');
   });
   it('keeps the kinds of record apart, and leaves out a kind that has none', () => {
-    expect(tally({ facts: 41, flows: 12, events: 3 })).toBe('41 figures, 12 movements of people or goods, 3 events');
-    expect(tally({ facts: 1, flows: 1, events: 1 }, true)).toBe('1 figure, 1 movement, 1 event');
-    expect(tally({ facts: 0, flows: 2, events: 0 }, true)).toBe('2 movements');
-    expect(tally({ facts: 0, flows: 0, events: 0 })).toBe('no record found');
+    expect(tally({ facts: 41, flows: 30, people: 12, goods: 18, events: 3 })).toBe('41 figures, 3 events, 12 records of people carried or moved, 18 records of goods moved');
+    expect(tally({ facts: 1, flows: 1, people: 1, goods: 0, events: 1 })).toBe('1 figure, 1 event, 1 record of people carried or moved');
+    expect(tally({ facts: 41, flows: 30, people: 12, goods: 18, events: 0 }, true)).toBe('41 figures, movements');
+    expect(tally({ facts: 0, flows: 0, events: 0 })).toBe('no record of any kind found');
+    expect(tally({ facts: 0, flows: 0, events: 0 }, true)).toBe('no record of any kind found');
+  });
+  it('never gives people and goods one number: without a number for each it gives none', () => {
+    expect(tally({ facts: 41, flows: 30, events: 3 })).toBe('41 figures, 3 events, movements of people or of goods');
+    expect(recordsOf(small, 1601)).toEqual({ facts: 2, events: 0, flows: 1 });
+    expect(recordsOf(apart, 1601)).toEqual({ facts: 2, events: 0, people: 3, goods: 2, flows: 5 });
+    expect(nextRecord(apart, 1604, 1)).toBe(1605);
   });
   it('never calls the movement of people a shipment, and never prints a zero or NaN', () => {
     const counts = placeCounts(real, coverage.first, coverage.last);
@@ -101,6 +127,7 @@ describe('moving through the years', () => {
 });
 
 describe('the markup', () => {
+  const all = (i: number) => { const { facts, flows, events } = recordsOf(coverage, coverage.first + i); return facts + flows + events; };
   const draw = (year: number) => { atlas.setYear(year); return renderToStaticMarkup(<TimeSlider coverage={coverage} data={real} />); };
 
   it('is a real range input that says its year in words', () => {
@@ -109,15 +136,27 @@ describe('the markup', () => {
     for (const part of ['type="range"', 'min="1492"', 'max="1804"', 'step="1"', 'value="1788"', 'aria-label="Year"']) expect(input).toContain(part);
     expect(input).toMatch(/aria-valuetext="1788: \d+ of \d+ places have a record of how many people lived there\. .+"/);
   });
+  it('says in the panel why the movements have no number, and only until they are counted apart', () => {
+    const why = 'have not been counted apart';
+    const told = { ...coverage, people: coverage.facts, goods: coverage.events };
+    atlas.setYear(1788);
+    const html = renderToStaticMarkup(<TimeSlider coverage={told} data={real} />);
+    expect(html).toContain('records of people carried or moved');
+    expect(html).not.toContain(why);
+    const { people: _people, goods: _goods, ...joined } = { ...told, flows: coverage.facts };
+    expect(renderToStaticMarkup(<TimeSlider coverage={joined} data={real} />)).toContain(why);
+  });
   it('draws one bar for each year with a record and none for the others', () => {
     const bars = /class="tbl-strip"[^>]*><path d="([^"]*)"/.exec(draw(1788))?.[1] ?? '';
-    const filled = coverage.facts.filter((n, i) => n + coverage.flows[i]! + coverage.events[i]! > 0).length;
+    const filled = coverage.facts.filter((_, i) => all(i) > 0).length;
     expect(filled).toBeLessThan(313);
     expect(bars.match(/M/g)).toHaveLength(filled);
   });
   it('says so where a year has no record at all', () => {
-    const empty = coverage.facts.findIndex((n, i) => n + coverage.flows[i]! + coverage.events[i]! === 0) + coverage.first;
-    expect(draw(empty)).toContain('no record found');
+    const empty = coverage.facts.findIndex((_, i) => all(i) === 0) + coverage.first;
+    expect(draw(empty)).toContain('no record of any kind found');
+    expect(draw(empty)).toContain('data-none');
+    expect(draw(1788)).not.toContain('data-none');
   });
   it('has the buttons, and turns one off at the end of the years', () => {
     expect(draw(1788)).toMatch(/Earlier year with a record: 1787.*Play.*Later year with a record: 1789/);

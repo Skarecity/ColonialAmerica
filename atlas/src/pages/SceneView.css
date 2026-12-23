@@ -50,10 +50,13 @@
 .scene-basis[data-basis="guessed"] { border-bottom-style: dashed; }
 .scene-list { border-top: 1px solid var(--lit); }
 .scene-list summary { padding: 10px 0; cursor: pointer; }
-.scene-list ol { margin-top: 8px; }
+.scene-list section { margin-top: 10px; }
+.scene-list ol { margin-top: 6px; }
 .scene-list li button { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; width: 100%; min-height: 40px; padding: 7px 8px; border: 0; border-top: 1px solid color-mix(in srgb, var(--lit) 50%, var(--board)); background: none; font-size: 15px; line-height: 1.35; text-align: left; }
 .scene-list small { font-size: 14px; color: var(--soft); }
-.scene-list li button:hover small, .scene-list [aria-current] small { color: inherit; }
+.scene-list li button:not([aria-current]):hover { background: none; color: inherit; }
+.scene-list li button:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.scene-list [aria-current] small { color: inherit; }
 .scene-list li [aria-current] { background: var(--ink); color: var(--cut); }
 
 /* The same place and look as the drawer of the page. */
@@ -75,5 +78,6 @@
 @container scene (max-width: 559px) { .scene:is([data-at="loading"], [data-at="open"]) .scene-view { aspect-ratio: 5 / 4; } }
 @container scene (min-width: 760px) {
   .scene-in { grid-template-columns: minmax(0, 1fr) minmax(270px, 340px); gap: 24px; align-items: start; }
+  .scene-side { position: sticky; top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .scene-view img, .scene-stage canvas { transition: none; } }

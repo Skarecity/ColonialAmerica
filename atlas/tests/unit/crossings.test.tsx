@@ -113,7 +113,7 @@ describe('CrossingsPanel', () => {
       [1630, 'british_west_indies', 'the British West Indies', 'Barbados (25,875)', 'St Kitts (762)'],
       [1722, 'leeward_islands', 'the Leeward Islands', 'Antigua (24,604)', 'St Kitts (7,118)'],
       [1770, 'guianas', 'the Guianas', 'Dutch Guianas (101,932)', 'Cayenne (3,535)'],
-      [1740, 'british_north_america', 'British North America', 'The Chesapeake (53,913)', 'United States, port not known (851)'],
+      [1790, 'british_north_america', 'British North America', 'The Carolinas and Georgia (26,728)', 'Northern United States (260)'],
     ] as const) {
       const text = words(html(year, id));
       expect(text).toContain(`The SlaveVoyages table gives no one number for ${name}. It lists the people landed`);
@@ -126,9 +126,10 @@ describe('CrossingsPanel', () => {
 
   it('says that others were landed elsewhere in a group that has a line of its own', () => {
     const text = words(html(1640, 'brazil'));
-    expect(text).toContain('1,404 people');
+    expect(text).toContain('Brazil Brazil, port not known 1,404 people');
     expect(text).toContain('Others were landed at places that the table lists apart: Bahia (69,239); ');
     expect(words(html(1790, 'united_states'))).toContain('The Carolinas and Georgia (26,728)');
+    expect(words(html(1740, 'british_north_america'))).toContain('The Chesapeake (53,913)');
   });
 
   it('does not share out a number for two places of which only one is in the group', () => {
@@ -141,9 +142,9 @@ describe('CrossingsPanel', () => {
   it('never says that nobody was brought to a place where the table lands someone', () => {
     for (const period of periods) {
       for (const { id } of data.places) {
-        const text = words(html(period.years[0], id));
         const within = inside(data, period.years[0], id);
         if (within.length === 0 && !period.destinations.some((d) => d.landed > 0 && d.places.includes(id))) continue;
+        const text = words(html(period.years[0], id));
         expect(text).not.toMatch(/shows nobody|No record found\. The|no line for this place/);
         for (const { name } of within) expect(text).toContain(name);
       }
@@ -179,6 +180,11 @@ describe('CrossingsPanel', () => {
     // The record itself has 155,500 people from Jamaica alone.
     expect(words(html(1750, 'jamaica'))).toContain('This number is for all of the British West Indies. From all the British islands, 155,500 people from Jamaica alone.');
     expect(words(html(1750, 'spanish_america'))).not.toContain('This number is for all of');
+  });
+
+  it('calls a line by the name it has in the chosen period', () => {
+    expect(html(1740, 'northern_u_s')).toContain('<h2>Northern colonies of North America</h2>');
+    expect(html(1790, 'northern_u_s')).toContain('<h2>Northern United States</h2>');
   });
 
   it('does not lay another island’s record on the islands that have no line of their own', () => {

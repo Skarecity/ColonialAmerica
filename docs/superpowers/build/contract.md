@@ -62,3 +62,5 @@ Each chart has a table twin with the same rows. Counted solid, estimated hatched
 - `PeopleMark.parts` never holds the same people twice (this goes before what data.ts allows): where one record covers another's people, keep the one nearer the chosen year, and on a tie the divided groups. A record of only part of a place says so in `label` and is never `total`.
 - The map draws `total` instead of the parts when the total is of the year itself and every part is from another year.
 - Yearly British sugar 1699 to 1775 is compiled from the dossier's run and is the one British sugar line on the map in those years.
+- Ruling: of two overlapping records of people the nearer stays, except where it holds only a few of the other's people; then the wider one stays (Barbados's 260 Jewish residents never replace about 20,000 Europeans).
+- Ruling: deaths on the crossing are not given for a destination whose people came from one African region only in that period; the text says the table is too unsure there.

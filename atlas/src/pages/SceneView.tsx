@@ -2,7 +2,7 @@
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 import { canDraw, canRetry, type Failure, failureOf, fetchModel, sayFailure, SceneError } from './scene/fetch.ts';
 import { Card, Lede, List, Sources } from './scene/Notes.tsx';
-import { type Sheet, sheetOf } from './scene/sheet.ts';
+import { groupsOf, type Sheet, sheetOf } from './scene/sheet.ts';
 import type { Stage, Tag } from './scene/stage.ts';
 import './SceneView.css';
 
@@ -17,18 +17,21 @@ export function SceneView({ scene }: { scene: string }) {
 type Phase = { at: 'picture' } | { at: 'loading'; share: number | null } | { at: 'open' } | { at: 'failed'; why: Failure };
 
 export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet; /** For the tests, which draw a state without a browser. */ start?: Phase }) {
-  const { rows } = sheet;
+  const groups = groupsOf(sheet.rows);
+  const rows = groups.flatMap((group) => group.rows);
   const [phase, setPhase] = useState<Phase>(start);
   const [picture, setPicture] = useState(true);
   const [chosen, setChosen] = useState<string | null>(null);
   const [rested, setRested] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage | null>(null);
   const host = useRef<HTMLDivElement>(null);
+  const card = useRef<HTMLDivElement>(null);
   const tag = useRef<HTMLParagraphElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const help = useId();
   const running = phase.at === 'loading' || phase.at === 'open';
   const shown = rows.find(({ object }) => object === (chosen ?? rested)) ?? null;
+  const group = shown && groups.find((one) => one.rows.includes(shown))!;
 
   useEffect(() => {
     if (!running) return;
@@ -70,13 +73,18 @@ export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet;
   useEffect(() => { stage?.choose(chosen, false); }, [stage, chosen]);
 
   const choose = (object: string) => { setChosen(object); stage?.choose(object, true); };
+  /** The list may be long: what was chosen from it must not be shown out of sight. */
+  const fromList = (object: string) => {
+    choose(object);
+    (stage ? host : card).current?.scrollIntoView({ block: 'nearest', behavior: stillness() ? 'auto' : 'smooth' });
+  };
   const next = (by: number) => {
     const at = rows.indexOf(shown!);
     choose(rows[at < 0 ? (by > 0 ? 0 : rows.length - 1) : (at + by + rows.length) % rows.length]!.object);
   };
   const letGo = () => { setChosen(null); setRested(null); };
   const close = () => { setPhase({ at: 'picture' }); letGo(); requestAnimationFrame(() => button.current?.focus()); };
-  // Escape lets go of the chosen thing first. Only the next press is for the page behind.
+  // Escape first lets go of what was chosen. Only the next press is for the page behind.
   const keys = (event: KeyboardEvent) => {
     if (event.key !== 'Escape' || !chosen) return;
     event.stopPropagation();
@@ -122,16 +130,16 @@ export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet;
           {phase.at === 'failed' && <p className="scene-failed" role="status">{sayFailure(phase.why, picture)}</p>}
           {(phase.at === 'picture' || phase.at === 'failed') && <Lede sheet={sheet} />}
           {phase.at !== 'picture' && rows.length > 0 && <>
-            <div className="scene-steps">
-              <button type="button" onClick={() => next(-1)} aria-label="The thing before"><span aria-hidden="true">‹</span></button>
-              <p>{shown ? `${rows.indexOf(shown) + 1} of ${rows.length}` : `${rows.length} things to look at`}</p>
-              <button type="button" onClick={() => next(1)} aria-label="The next thing"><span aria-hidden="true">›</span></button>
+            <div ref={card} className="scene-steps">
+              <button type="button" onClick={() => next(-1)} aria-label="Before"><span aria-hidden="true">‹</span></button>
+              <p>{shown && group ? `${group.title}, ${group.rows.indexOf(shown) + 1} of ${group.rows.length}` : 'Who and what is here'}</p>
+              <button type="button" onClick={() => next(1)} aria-label="Next"><span aria-hidden="true">›</span></button>
             </div>
             <div className="scene-card" aria-live="polite">
               {shown ? <Card row={shown} missing={stage !== null && !stage.objects.has(shown.object)} />
-                : <p>{phase.at === 'failed' ? 'Step through them, or choose one from the list.' : 'Point at a thing or press it to read what it is and how we know.'}</p>}
+                : <p>{phase.at === 'failed' ? 'Step through them, or choose one from the list.' : 'Point at the model, or press it, to read who or what is there and how we know.'}</p>}
             </div>
-            <List sheet={sheet} chosen={shown?.object ?? null} choose={choose} open={phase.at === 'failed'} />
+            <List sheet={sheet} chosen={shown?.object ?? null} choose={fromList} open={phase.at === 'failed'} />
           </>}
           <p className="scene-small">{sheet.scale_note}</p>
         </div>
