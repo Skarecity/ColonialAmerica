@@ -417,7 +417,8 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     const spot = here.get(id);
     if (!spot) return;
     const { x, y } = map.screen(...spot);
-    if (x > 10 && x < host.clientWidth - covered.right - 10 && y > covered.top + 6 && y < host.clientHeight - covered.bottom - 6) return;
+    const edge = narrow() ? 60 : 10;
+    if (x > edge && x < host.clientWidth - covered.right - edge && y > covered.top + 6 && y < host.clientHeight - covered.bottom - 6) return;
     void map.flyTo({ lon: spot[0], lat: spot[1] }, { width: map.view.width });
   }
   /** Closer or further, about the middle of the open window. If the reader has just chosen a place, it is kept well inside. */
@@ -458,8 +459,9 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
   }
   /** The part of the window where blocks and names may stand. */
   function room() {
-    const own = host.getBoundingClientRect(), box = zoom.getBoundingClientRect();
-    pins.room({ left: covers.left, top: covers.top, right: host.clientWidth - covers.right, bottom: host.clientHeight - covers.bottom }, [[box.left - own.left - 4, box.top - own.top - 4, box.right - own.left + 4, box.bottom - own.top + 4]]);
+    const own = host.getBoundingClientRect();
+    const boxes = [zoom, host.parentElement?.querySelector('.tbl-search')].flatMap((part) => part ? [part.getBoundingClientRect()] : []);
+    pins.room({ left: covers.left, top: covers.top, right: host.clientWidth - covers.right, bottom: host.clientHeight - covers.bottom }, boxes.map((box): [number, number, number, number] => [box.left - own.left - 4, box.top - own.top - 4, box.right - own.left + 4, box.bottom - own.top + 4]));
   }
 
   // ---- Sizes ----

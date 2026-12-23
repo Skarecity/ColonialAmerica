@@ -163,6 +163,9 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
       for (const part of parts) if (pin[part]) { pin[part]!.classList.add('tbl-pin'); pin[part]!.dataset.id = item.id; element.append(pin[part]!); }
       pins.set(item.id, pin);
     }
+    // The new elements stand where the old ones stood from the first picture on, not in the corner until they have been solved.
+    for (const pin of pins.values()) for (const part of parts) pin.size[part] = [pin[part]?.offsetWidth ?? 0, pin[part]?.offsetHeight ?? 0];
+    place();
     light();
     stale = fresh = true;
     settle();

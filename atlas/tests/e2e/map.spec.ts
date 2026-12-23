@@ -14,7 +14,7 @@ interface Locator {
 interface Page {
   goto(url: string): Promise<unknown>; locator(css: string, how?: { hasText?: string | RegExp }): Locator; url(): string; setViewportSize(size: { width: number; height: number }): Promise<void>;
   on(event: 'pageerror', listen: (error: Error) => void): void; on(event: 'console', listen: (message: { type(): string; text(): string; location(): { url: string } }) => void): void; on(event: 'request', listen: (request: { url(): string }) => void): void;
-  evaluate<T>(run: () => T): Promise<T>; addInitScript(run: () => void): Promise<void>; waitForTimeout(ms: number): Promise<void>; emulateMedia(media: { reducedMotion: 'no-preference' }): Promise<void>;
+  evaluate<T>(run: () => T): Promise<T>; evaluate<T, G>(run: (given: G) => T, given: G): Promise<T>; addInitScript(run: () => void): Promise<void>; waitForTimeout(ms: number): Promise<void>; emulateMedia(media: { reducedMotion: 'no-preference' }): Promise<void>;
   keyboard: { press(key: string): Promise<void>; type(text: string): Promise<void> }; mouse: { move(x: number, y: number, how?: { steps: number }): Promise<void>; down(): Promise<void>; up(): Promise<void>; click(x: number, y: number): Promise<void> };
 }
 interface Expect { toBe(value: unknown): Promise<void>; toEqual(value: unknown): Promise<void>; toContain(value: unknown): Promise<void>; toHaveText(value: string | RegExp): Promise<void>; toHaveCount(n: number): Promise<void>; toHaveURL(value: RegExp): Promise<void>; toBeVisible(how?: { timeout: number }): Promise<void>; toBeFocused(): Promise<void>; toBeGreaterThan(n: number): Promise<void>; toBeLessThan(n: number): Promise<void> }
@@ -103,6 +103,61 @@ test('with motion allowed, blocks and names come in within a second of the map',
   await ready(page);
   await expect(page.locator('html[data-waited]')).toHaveCount(1);
   await expect(Number(await page.locator('html').getAttribute('data-waited'))).toBeLessThan(1000);
+});
+
+/** Blocks, names, signs and years on the map: all that a reader can read there. */
+const READ = '.tbl-pin:not(.tbl-peg, .tbl-ring, .tbl-cross, .tbl-none)';
+
+test('blocks and names stay where they stand while the year changes, and never lie in the corner', async ({ page }) => {
+  await page.goto(home);
+  await ready(page);
+  await page.waitForTimeout(3000);
+  // Looks at every picture that the browser draws: where is the middle of each block and name that can be seen?
+  await page.evaluate((read) => {
+    const seen: Record<string, [number, number]>[] = [];
+    const look = () => {
+      const now: Record<string, [number, number]> = {};
+      for (const part of document.querySelectorAll<HTMLElement>(read)) {
+        if (part.hasAttribute('data-off')) continue;
+        const { left, top, width, height } = part.getBoundingClientRect();
+        if (width) now[`${part.dataset.id} ${part.classList[0]}`] = [left + width / 2, top + height / 2];
+      }
+      seen.push(now);
+      requestAnimationFrame(look);
+    };
+    Object.assign(window, { seen });
+    look();
+  }, READ);
+  await page.locator('.tbl-years').focus();
+  for (const key of ['ArrowLeft', 'ArrowLeft', 'ArrowRight']) { await page.keyboard.press(key); await page.waitForTimeout(2500); }
+  await expect(page.locator('h1')).toHaveText('The Caribbean, 1787');
+  const { followed, strayed } = await page.evaluate(() => {
+    const all = (window as unknown as { seen: Record<string, [number, number]>[] }).seen, [first, last] = [all[0]!, all.at(-1)!];
+    const far = (a: [number, number], b: [number, number]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    // Whatever has the same place in the end as in the beginning had it in between, too.
+    const same = Object.keys(first).filter((id) => last[id] && far(first[id]!, last[id]!) < 2);
+    return { followed: same.length, strayed: same.filter((id) => all.some((now) => now[id] && far(now[id]!, first[id]!) > 12)) };
+  });
+  if (followed < 40) throw new Error(`only ${followed} blocks and names to follow`);
+  await expect(strayed).toEqual([]);
+});
+
+test('with a page open, nothing that stands on the map lies under the search box', async ({ page }) => {
+  await page.goto(home);
+  await ready(page);
+  for (const place of ['barbados', 'dominica']) {
+    await page.locator(`.map-list button[data-id="${place}"]`).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.tbl-page').first()).toBeVisible();
+    await page.waitForTimeout(6000);
+    await expect(await page.evaluate((read) => {
+      const box = document.querySelector('.tbl-search-field input')!.getBoundingClientRect();
+      return [...document.querySelectorAll<HTMLElement>(`${read}:not([data-off])`)].filter((part) => {
+        const { left, top, right, bottom } = part.getBoundingClientRect();
+        return right > box.left && left < box.right && bottom > box.top && top < box.bottom;
+      }).map((part) => `${part.dataset.id} ${part.classList[0]}`);
+    }, READ)).toEqual([]);
+  }
 });
 
 test('a page opened from the search closes with Escape, and a wide page leaves the years within reach', async ({ page }) => {

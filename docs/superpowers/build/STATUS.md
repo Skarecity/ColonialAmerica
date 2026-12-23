@@ -4,22 +4,22 @@ The look is settled: **Table** (`atlas/style-frames/table`). Two other looks wer
 
 ## Milestones
 Every script is in `jobs/`; `@WORK@` in them stands for a working folder outside the repository. `contract.md` says which file belongs to which job.
-| Milestone | Job | State at 18:10 UTC |
+| Milestone | Job | State at 18:50 UTC |
 |---|---|---|
-| M1 The real app in the Table look, 1788 | `a_map.js`, `k_mapreview.js`, `q_secondlook.js` | committed; first review mended; second look at ddf38b1 running |
+| M1 The real app in the Table look, 1788 | `a_map.js`, `k_mapreview.js`, `q_secondlook.js` | second look: 15 of 15 points closed or measured, its three last points mended |
 | M2 Slider 1492 to 1804 and the layers | `b_layers.js`, `j_mend.js` | reviewed and mended |
 | M3 Sugar and slave-trade routes over time | `c_trade.js`, `i_sugar.js` | reviewed; yearly British sugar 1699 to 1775 passed its second look |
 | M4 Full pages: Barbados, Saint-Domingue, Kalinago | `d_page.js`, `f_stories.js` | reviewed; wars of 1799 to 1803 added to Saint-Domingue and passed |
 | M5 The Barbados sugar works in 3D | `e_scene.js` | sheet, viewer and model passed their reviews; on the page of Barbados. The .blend file is not kept here: `blender/scenes/barbados_sugar_works.py` makes it again |
-| Data: second reader, fact check | `g_data.js`, `m_facts.js`, `n_facts_mend.js` | 120 claims drawn by a fixed seed: 89 supported, 25 worded too strongly, 2 not supported, 4 not opened; all 31 mended, second look running |
+| Data: second reader, fact check | `g_data.js`, `m_facts.js`, `n_facts_mend.js` | 120 claims drawn by a fixed seed: 89 supported, 25 worded too strongly, 2 not supported, 4 not opened; all 31 mended and looked at twice |
 | M6 Audit; then the owner decides about the rest of the hemisphere | `h_audit.js` | waits for M1 to M5; checks every sentence of the three pages and every flow |
 
 Release 1 is M1 and M2 with the place pages and the sugar works. It is built from a commit, never from the working folder, after the map's second look and the fact check's second look.
 
 ## Open
-- All nine browser tests in one run on the release commit: owed.
+- All eleven browser tests in one run on the release commit: owed.
 - The sugar works: a small open box at the south-east corner of the boiling house wall, a front leg that comes through one skirt, and a blurred side of the ripe cane from near. For the next build of the model.
-- With Land switched on as well, dragging through the years is jerky (300 to 580 ms of script a year in the middle case, 1.1 s at worst; 58 ms with the layers the app opens with). The ground is painted again for every year. First job for the slider after release 1.
+- Dragging through the years with all four layers on: the flat map keeps up (57 ms between two pictures in the middle case) but stops for up to 0.7 s now and then; the raised map lags behind the hand on a machine without a graphics card. A real card was not tested. First job after release 1 (`jobs/r_slider.js`).
 - Beside a widened page the strip of map can show another island than the page's.
 - 82 figures and 3 movements (1 of them on the map) were seen only in a search result. They carry a question mark and say so. Ten library sites would have to be opened to read them (`jobs/p_read_unread.js`).
 - "Places have a record of how many people lived there" at 1492, where nobody counted: "an estimate or a count" (M6).
