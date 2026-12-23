@@ -64,3 +64,16 @@ Each chart has a table twin with the same rows. Counted solid, estimated hatched
 - Yearly British sugar 1699 to 1775 is compiled from the dossier's run and is the one British sugar line on the map in those years.
 - Ruling: of two overlapping records of people the nearer stays, except where it holds only a few of the other's people; then the wider one stays (Barbados's 260 Jewish residents never replace about 20,000 Europeans).
 - Ruling: deaths on the crossing are not given for a destination whose people came from one African region only in that period; the text says the table is too unsure there.
+
+## Release 1 (map, years, land, trade, pages together): must be right
+For the reviewer and the mender of the map job. Seen in the running app at 503af6d; check each, and mend what still stands. The mender of the map may also change PlacePage.css and TimeSlider.css for points 3 and 6.
+1. Without WebGL the flat map must show the same places with names, blocks of people, sugar routes, years and cards as the 3D map.
+2. Land: ground with no holder drawn for the year (the mainland outside 1776 to 1800) needs a line in the key, such as "Plain: mainland, not drawn for this year". At 1700 Dominica's own name is missing: only "Kalinago" stands there. Where a nation holds an island, the island's name shows, with the nation as its holder.
+3. A widened page covers half the year slider and cuts words in the bottom board. On wide screens the widened page ends above the board, and the board keeps its full width, so that the year can be changed with a wide page open.
+4. With a page open at normal width, no word of the key and no part of the goods menu is cut by "Rest of the key".
+5. The phone's opening view frames the islands from Cuba to Trinidad; South America fills no more than a strip.
+6. On a phone the slider's sentence never runs under a button (seen at 1700).
+7. people: draw every part whose basis is `people`, `other` and `african_all` included (the view has already removed overlaps); draw `total` when it is of the year itself and all parts are from other years. A total of part of a place is never called "Everyone".
+8. Goods: the label from trade.ts already ends with the caution, so the page prints it once. The heading and the name in the list come from the label's own start, never from the group's name (Dominica's group without St Lucia).
+9. A source button in the panel of people brought from Africa opens its source: 'slavevoyages/estimates' is flows.json `crossings.source`; a flow's own id is found in loadPlace(flow.from).
+Speed is good enough: nobody spends time on it.
