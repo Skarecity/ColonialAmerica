@@ -1,5 +1,5 @@
 // What the parts of a place page are given. Every section is a component with these props and nothing else.
-import type { FullCite, PlaceFile, PlaceRow, Source } from '../model/data.ts';
+import type { FullCite, PageTie, PlaceFile, PlaceRow, Quote, Source } from '../model/data.ts';
 
 /** One sentence or short paragraph written for the page, and the items that bear it out. */
 export interface Line { text: string; cites: string[] }
@@ -22,7 +22,14 @@ export interface Story {
 }
 
 /** public/data/story/<id>.json: the story with every passage and source that it cites. Made by `npm run stories`. */
-export interface StoryFile extends Story { cites: Record<string, FullCite>; sources: Source[] }
+export interface StoryFile extends Story {
+  cites: Record<string, FullCite>;
+  sources: Source[];
+  /** The chosen quotations in full. Many stand in another dossier's file, so the place file does not have them. */
+  quotes?: Quote[];
+  /** The records behind the story's ties, with their years and nature, for the same reason. */
+  records?: PageTie[];
+}
 
 export interface SectionProps {
   file: PlaceFile;
