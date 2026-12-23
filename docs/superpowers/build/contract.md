@@ -97,3 +97,11 @@ The same answer holds for two more files: `layers-people.test.ts` line 189 (Berb
 - Point 10 of 'Release 1' (AboutPage and the file of a flow) stays with the map's mender.
 ### For the map's mender
 - The four files above belong to you again from here on; keep the line, its sign and the test. Point 15 (Saint-Domingue at 1788) is still first.
+
+### Third answer for the mender of the yearly sugar job, 16:51: YES
+- You may change words about captive people, and the one overlap name of `flow_sugar/flw/017` (to `molasses_rum-british_west_indies-united_states-rum`), in `curation/facts/{flow_slave_trade,santo_domingo,flow_sugar,danish_west_indies}.json` and `curation/overlaps.json`. In `danish_west_indies/obs/048` too, for the price of people. Quotations stay as they are; no number, place or kind changes.
+- With that, the brief's narrower rule for 1787 goes in.
+- These are held for release 1, with the Scotland caution on the label (1699 to 1754: England alone, without Scotland; 1755 to 1775: Scotland counted too).
+
+### For the map's mender, 16:58
+- The lines of all the British and all the French islands carry their islands' name in the line itself (`tbl-lineyear`, `over` in `pins.ts`), at every size. Whatever you change in `pins.ts` or `TableMap.ts`: look at 1730 and 1770 at both sizes, and 'British West Indies' must stand on the broad line, with 'French Caribbean 1740' beside it in 1730 and never alone.

@@ -17,7 +17,7 @@ const LANDS: Record<string, string[]> = { dutch_guianas: ['suriname', 'demerara'
 const NOWHERE = new Set(['british_west_indies', 'french_caribbean', 'west_indies', 'foreign_caribbean', 'spanish_america', 'brazil', 'african_origins']);
 /** Goods of all the British or all the French islands together set out from the open sea between the islands, by the way of lanes.ts: their figures
  *  are too large to be left off the map because the source names no island. People sold on from there are told in words, as before. */
-const WHOLE = new Set(['british_west_indies', 'french_caribbean']);
+export const WHOLE = new Set(['british_west_indies', 'french_caribbean']);
 /** They begin north of this, clear of the strokes that stand for the people carried to Jamaica. */
 const CLEAR = 16.9;
 const EUROPE = ['england', 'france', 'spain', 'netherlands', 'denmark', 'portugal', 'northern_europe', 'scotland', 'ireland', 'sweden'];

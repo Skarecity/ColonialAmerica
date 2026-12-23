@@ -27,6 +27,8 @@ export interface Item {
   within?: number;
   /** A name that may be tied to its dot, and stand further off, rather than be left out. */
   must?: boolean;
+  /** It is written on a line, and may cover it. */
+  over?: boolean;
   /** A town: its name stands close by, since other towns are near. */
   town?: boolean;
   /** Where a sign or a date may lie: its middle, best first. It has neither dot nor tie. */
@@ -333,7 +335,7 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
     const priceName = (pin: Pin, seat: Seat | null, middle: Point, base: number, start: Point | undefined, limit = Infinity): number => {
       const rect = boxAt(middle, pin.size.name), plate = seat?.rect ?? null;
       if (base >= limit || !inside(rect)) return Infinity;
-      let cost = base + strokes.under(rect) * 4 + threads.under(rect) * (pin.middles.length ? 1 : 0.8) + thin.under(rect) * 0.15 + land.under(rect) * (plate ? 0.13 : 0.05);
+      let cost = base + strokes.under(rect) * 4 + threads.under(rect) * (pin.over ? 0.04 : pin.middles.length ? 1 : 0.8) + thin.under(rect) * 0.15 + land.under(rect) * (plate ? 0.13 : 0.05);
       if (cost >= limit) return Infinity;
       const own = groundOf(pin.ground ?? pin.id);
       if (!pin.mute) cost += foreign(rect, land, own) * 0.8 + Math.min(300, foreign(grown(rect, 9), land, own) * 0.9);

@@ -12,6 +12,7 @@ import { type Held, areasOf, colours, groundsOf, markOf } from './table/ground-o
 import { flatGround } from './table/ground-flat.ts';
 import { castHeight, groundGlsl } from './table/ground.ts';
 import { type Line, linesOf, ribbonGlsl, tonnesOf } from './table/lines.ts';
+import { WHOLE } from './table/ways.ts';
 import { asides, pieces, plateOf, yearOf } from './table/marks.ts';
 import { type Item, pinsOver } from './table/pins.ts';
 import { MUST, ORDER, SHORES, SHORT, SIDE, endsOf } from './table/where.ts';
@@ -255,10 +256,13 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
         items.push({ id: `sign-${line.id}`, at: spots[0]!, spots, rank: 4, mute: true, must: true, name: el('div', { class: 'tbl-sign', 'data-trade': line.trade, 'data-slim': from === 'jamaica' }, el('b', {}, text[0]!), text[1]!) });
       }
     }
-    // Lines that are not from the year of the map carry their own, let into the line like the height in a contour.
-    for (const line of first.filter(({ away }) => away).slice(0, 14)) {
-      const spots = along(line.path, [23.4, 22.2, 24.6, 21, 19.6, 17.8, 16, 14.2, 11.5]);
-      if (spots.length) items.push({ id: `year-${line.id}`, at: spots[0]!, spots, rank: 80, mute: true, name: el('span', { class: 'tbl-lineyear' }, yearsOf(line.mark.years)) });
+    // Lines that are not from the year of the map carry their own, let into the line like the height in a contour. Those of all the British or all the
+    // French islands set out from the open sea, beside islands that were Spanish: they carry the name of their islands, the widest first.
+    const group = ({ trade, mark }: Line) => trade === 'goods' && WHOLE.has(mark.from);
+    for (const line of first.filter((line) => line.away || group(line)).sort((a, b) => +group(b) - +group(a) || (group(a) ? wide(b) - wide(a) : 0)).slice(0, 14)) {
+      const whole = group(line), spots = along(line.path, whole ? [21.6, 22.6, 20.6, 23.6, 24.6, 19.8] : [23.4, 22.2, 24.6, 21, 19.6, 17.8, 16, 14.2, 11.5]);
+      const text = [whole && nameOf(line.mark.from), line.away && yearsOf(line.mark.years)].filter(Boolean).join(' ');
+      if (spots.length) items.push({ id: `year-${line.id}`, at: spots[0]!, spots, rank: whole ? line.away ? 5 : 4 : 80, mute: true, must: whole && !line.away, over: whole, name: el('span', { class: 'tbl-lineyear' }, text) });
     }
     return items;
   }
