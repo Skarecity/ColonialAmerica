@@ -15,7 +15,8 @@ const MOST_BYTES = 8_000_000;
 interface Gltf {
   nodes?: { name?: string; mesh?: number; children?: number[]; extensions?: { EXT_mesh_gpu_instancing?: { attributes: Record<string, number> } } }[];
   meshes?: { name?: string; primitives: { mode?: number; indices?: number; attributes: Record<string, number> }[] }[];
-  accessors?: { count: number }[];
+  accessors?: { count: number; bufferView?: number; byteOffset?: number; componentType: number; min?: number[]; max?: number[] }[];
+  bufferViews?: { byteOffset?: number; byteStride?: number }[];
   images?: { uri?: string }[];
   buffers?: { uri?: string }[];
   extensionsUsed?: string[];
@@ -37,6 +38,28 @@ function triangles({ nodes = [], meshes = [], accessors = [] }: Gltf): number {
     const copies = Object.values(extensions?.EXT_mesh_gpu_instancing?.attributes ?? {})[0];
     return sum + meshes[mesh!]!.primitives.reduce((all, one) => all + size(one), 0) * (copies === undefined ? 1 : accessors[copies]!.count);
   }, 0);
+}
+
+/** How each kind of number is stored: its bytes, and how to read one. */
+const STORED: Record<number, [number, (bytes: Buffer, at: number) => number]> = {
+  5120: [1, (bytes, at) => bytes.readInt8(at)], 5121: [1, (bytes, at) => bytes.readUInt8(at)],
+  5122: [2, (bytes, at) => bytes.readInt16LE(at)], 5123: [2, (bytes, at) => bytes.readUInt16LE(at)], 5126: [4, (bytes, at) => bytes.readFloatLE(at)],
+};
+/** The forms whose stated least and greatest places are not those of the numbers as they are stored. */
+function misstated(bytes: Buffer): string[] {
+  const { meshes = [], accessors = [], bufferViews = [] } = describeModel(bytes);
+  const numbers = 28 + bytes.readUInt32LE(12);
+  return meshes.filter(({ primitives }) => primitives.some(({ attributes }) => {
+    const { count, bufferView, byteOffset = 0, componentType, min, max } = accessors[attributes.POSITION!]!;
+    const { byteOffset: from = 0, byteStride } = bufferViews[bufferView!]!;
+    const [size, read] = STORED[componentType]!;
+    return [0, 1, 2].some((axis) => {
+      const all = Array.from({ length: count }, (_, i) => read(bytes, numbers + from + byteOffset + i * (byteStride ?? size * 3) + axis * size));
+      const [low, high] = [all.reduce((a, b) => Math.min(a, b)), all.reduce((a, b) => Math.max(a, b))];
+      const near = (stated: number | undefined, is: number) => stated !== undefined && Math.abs(stated - is) <= Math.abs(is) * 1e-6;
+      return !near(min?.[axis], low) || !near(max?.[axis], high);
+    });
+  })).map(({ name }) => name ?? 'without a name');
 }
 
 const names = existsSync(sheets) ? readdirSync(sheets).filter((file) => file.endsWith('.json')).map((file) => file.slice(0, -5)) : [];
@@ -77,6 +100,11 @@ describe.each(names)('the scene %s', (name) => {
     expect(drawn.length).toBeGreaterThan(0);
     const strange = [...drawn.map((node) => node.name), ...meshes.map((mesh) => mesh.name)].filter((mesh) => !objectOf(mesh ?? '', objects));
     expect(strange).toEqual([]);
+  });
+
+  it('has a model that states its sizes in the numbers as they are stored', (context) => {
+    if (!existsSync(file)) context.skip(`public/scenes/${name}.glb is not made yet`);
+    expect(misstated(readFileSync(file))).toEqual([]);
   });
 
   it('has a model light enough for a phone, which needs no decoder and no other file', (context) => {

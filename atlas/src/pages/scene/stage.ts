@@ -6,14 +6,14 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { SceneError } from './fetch.ts';
 import { hold } from './hands.ts';
-import { type Bounds, type Box, boundsOf, eyeOf, frame, HOME, homeFrom, keep, middle, nearer, type Point, step, TILTS, type View } from './orbit.ts';
+import { type Bounds, type Box, boundsOf, eyeOf, frame, HOME, homeFrom, keep, middle, nearer, type Point, step, type View } from './orbit.ts';
 import { isPeople, objectOf } from './sheet.ts';
 
 const LENS = 28; // degrees, from the top of the picture to its foot
 const LAG = 95; // milliseconds in which the view covers two thirds of the way it has to go
 const SPOT = 1; // the layer of what is picked out while the rest is dimmed
 const REACH = 6; // metres from the person who carries the label to the others shown with them
-const PATIENCE = 60; // milliseconds spent on looking for a clear view before the best so far is taken
+const PATIENCE = 120; // milliseconds spent on looking for a clear view before the best so far is taken
 const DEGREE = Math.PI / 180;
 
 export interface Tag { object: string; x: number; y: number }
@@ -77,6 +77,32 @@ export function partsOf(model: Object3D, objects: ReadonlySet<string>): { meshes
     if (row) rows.set(part, row);
   });
   return { meshes, rows };
+}
+
+/** From where most of `shapes` is seen past `others`, turning as little as possible. Of people, each one is to be seen. */
+export function clearest(view: View, shapes: Mesh[], others: Mesh[], people: boolean): View {
+  const spots = shapes.slice(0, 6).map((mesh) => {
+    const corners = mesh.geometry.getAttribute('position');
+    return [0, 1, 2, 3, 4, 5].map((i) => new Vector3().fromBufferAttribute(corners, Math.floor((i + 0.5) / 6 * corners.count)).applyMatrix4(mesh.matrixWorld));
+  });
+  const sight = new Raycaster();
+  const eye = new Vector3();
+  const free = (spot: Vector3) => {
+    sight.set(eye, spot.clone().sub(eye).normalize());
+    sight.far = eye.distanceTo(spot) * 0.999;
+    return !others.some((mesh) => sight.intersectObject(mesh, false).length > 0);
+  };
+  const until = performance.now() + PATIENCE;
+  let best = { view, seen: -1 };
+  for (const turn of [0, 30, -30, 60, -60, 90, -90, 120, -120, 150, -150]) for (const tilt of [view.tilt, Math.max(view.tilt, 55 * DEGREE)]) {
+    const next = { ...view, yaw: view.yaw + turn * DEGREE, tilt };
+    eye.set(...eyeOf(next));
+    const shares = spots.map((some) => some.filter(free).length / some.length);
+    const seen = people ? Math.min(...shares) : shares.reduce((sum, one) => sum + one, 0) / shares.length;
+    if (seen > best.seen + 0.1) best = { view: next, seen };
+    if (best.seen >= (people ? 0.6 : 0.5) || performance.now() > until) return best.view;
+  }
+  return best.view;
 }
 
 export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears): Promise<Stage> {
@@ -157,6 +183,9 @@ export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears)
     const head = new Vector3(...headOfRow(object));
     return own(object).filter((mesh) => new Box3().setFromObject(mesh).distanceToPoint(head) < REACH);
   }
+  /** The ground goes from side to side. It hides nothing from above, though the foot of a plant stands in it. */
+  const across = whole.getSize(new Vector3()).multiplyScalar(0.9);
+  const ground = meshes.filter((mesh) => { const { x, z } = new Box3().setFromObject(mesh).getSize(new Vector3()); return x > across.x && z > across.z; });
   const heads = new Map<string, Point>();
   function headOfRow(object: string): Point {
     let head = heads.get(object);
@@ -202,30 +231,6 @@ export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears)
     if (now !== goal) redraw();
   }
   const go = (view: View) => { goal = keep(view, bounds); looked = false; redraw(); };
-
-  /** From where most of it can be seen, turning as little as possible. */
-  function clearest(object: string, view: View): View {
-    const until = performance.now() + PATIENCE;
-    const spots: Vector3[] = [];
-    for (const mesh of group(object).slice(0, 6)) {
-      const place = mesh.geometry.getAttribute('position');
-      for (let i = 0; i < 6; i += 1) spots.push(new Vector3().fromBufferAttribute(place, Math.floor((i + 0.5) / 6 * place.count)).applyMatrix4(mesh.matrixWorld));
-    }
-    const eye = new Vector3();
-    let best = { view, seen: -1 };
-    for (const tilt of [view.tilt, 55 * DEGREE]) for (const turn of [0, 35, -35, 70, -70, 110, -110, 150, -150]) {
-      const next = { ...view, yaw: view.yaw + turn * DEGREE, tilt: Math.min(TILTS[1], tilt) };
-      eye.set(...eyeOf(next));
-      const seen = spots.filter((spot) => {
-        ray.set(eye, spot.clone().sub(eye).normalize());
-        const hit = ray.intersectObjects(meshes, false)[0];
-        return !hit || rows.get(hit.object) === object || hit.distance > eye.distanceTo(spot) * 0.999;
-      }).length / spots.length;
-      if (seen > best.seen + 0.15) best = { view: next, seen };
-      if (best.seen >= 0.5 || performance.now() > until) return best.view;
-    }
-    return best.view;
-  }
 
   const letGo = hold(host, {
     turn: (yaw, tilt) => go({ ...goal, yaw: goal.yaw + yaw, tilt: goal.tilt + tilt }),
@@ -274,11 +279,13 @@ export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears)
       chosen = object && own(object).length > 0 ? object : null;
       if (chosen && come) {
         over = null;
-        const around = boxOf(group(chosen).reduce((sum, mesh) => sum.expandByObject(mesh), new Box3()));
+        const people = isPeople(chosen);
+        const near = group(chosen);
+        const around = boxOf(near.reduce((sum, mesh) => sum.expandByObject(mesh), new Box3()));
         const high = Math.tan(LENS * DEGREE / 2);
         const close = frame(around, goal.yaw, Math.max(goal.tilt, 24 * DEGREE), high * size.w / size.h, high);
-        const view = keep({ ...close, at: middle(around), far: close.far * (isPeople(chosen) ? 1.25 : 2) }, bounds);
-        go(clearest(chosen, view));
+        const view = keep({ ...close, at: middle(around), far: close.far * (people ? 1.25 : 2) }, bounds);
+        go(clearest(view, near, meshes.filter((mesh) => rows.get(mesh) !== chosen && !ground.includes(mesh)), people));
       }
       redraw();
     },
