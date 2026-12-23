@@ -28,6 +28,10 @@ export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet;
   const card = useRef<HTMLDivElement>(null);
   const tag = useRef<HTMLParagraphElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const side = useRef<HTMLDivElement>(null);
+  const failure = useRef<HTMLParagraphElement>(null);
+  /** The focus was on the model or its buttons when they went away. */
+  const homeless = useRef(false);
   const help = useId();
   const running = phase.at === 'loading' || phase.at === 'open';
   const shown = rows.find(({ object }) => object === (chosen ?? rested)) ?? null;
@@ -38,7 +42,11 @@ export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet;
     const stop = new AbortController();
     const { signal } = stop;
     let mine: Stage | null = null;
-    const fail = (error: unknown) => { if (!signal.aborted) setPhase({ at: 'failed', why: failureOf(error) }); };
+    const fail = (error: unknown) => {
+      if (signal.aborted) return;
+      homeless.current = side.current?.contains(document.activeElement) ?? false;
+      setPhase({ at: 'failed', why: failureOf(error) });
+    };
     const label = (at: Tag | null) => {
       const element = tag.current;
       if (!element) return;
@@ -70,6 +78,10 @@ export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet;
     return () => { stop.abort(); mine?.dispose(); setStage(null); };
   }, [running, sheet]);
 
+  useEffect(() => {
+    if (phase.at === 'failed' && homeless.current) (button.current ?? failure.current)?.focus({ preventScroll: true });
+    homeless.current = false;
+  }, [phase.at]);
   useEffect(() => { stage?.choose(chosen, false); }, [stage, chosen]);
 
   const choose = (object: string) => { setChosen(object); stage?.choose(object, true); };
@@ -89,12 +101,14 @@ export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet;
     if (event.key !== 'Escape' || !chosen) return;
     event.stopPropagation();
     letGo();
+    // The card empties, and a source mark in it goes with the focus: that must stay in the scene for the next press.
+    if ((event.target as Element).closest('.scene-card')) (host.current ?? card.current?.querySelector('button'))?.focus({ preventScroll: true });
   };
 
   return (
     <Sources sheet={sheet}><section className="scene" aria-label={sheet.title} data-at={phase.at} onKeyDown={keys}>
       <div className="scene-in">
-        <div className="scene-side">
+        <div ref={side} className="scene-side">
           {(picture || running) && (
             <div className="scene-view">
               {picture && <img src={address(sheet.id, 'webp')} width={1600} height={900} alt={`${sheet.title}: a model seen from above.`} onError={() => setPicture(false)} />}
@@ -127,11 +141,11 @@ export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet;
           </>}
         </div>
         <div className="scene-words">
-          {phase.at === 'failed' && <p className="scene-failed" role="status">{sayFailure(phase.why, picture)}</p>}
+          {phase.at === 'failed' && <p ref={failure} className="scene-failed" role="status" tabIndex={-1}>{sayFailure(phase.why, picture)}</p>}
           {(phase.at === 'picture' || phase.at === 'failed') && <Lede sheet={sheet} />}
           {phase.at !== 'picture' && rows.length > 0 && <>
             <div ref={card} className="scene-steps">
-              <button type="button" onClick={() => next(-1)} aria-label="Before"><span aria-hidden="true">‹</span></button>
+              <button type="button" onClick={() => next(-1)} aria-label="Previous"><span aria-hidden="true">‹</span></button>
               <p>{shown && group ? `${group.title}, ${group.rows.indexOf(shown) + 1} of ${group.rows.length}` : 'Who and what is here'}</p>
               <button type="button" onClick={() => next(1)} aria-label="Next"><span aria-hidden="true">›</span></button>
             </div>

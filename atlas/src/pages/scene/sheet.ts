@@ -28,9 +28,10 @@ export const BASIS: Record<Basis, { word: string; says: string }> = {
   guessed: { word: 'Our guess', says: 'We have found no record of this, and chose what seemed most likely.' },
 };
 
+export const isPeople = (object: string): boolean => object.startsWith('people_');
 /** The people of a scene are never listed or counted with buildings, beasts and tools. They come first. */
 export function groupsOf(rows: Row[]): { title: string; rows: Row[] }[] {
-  const person = ({ object }: Row) => object.startsWith('people_');
+  const person = ({ object }: Row) => isPeople(object);
   return [{ title: 'The people', rows: rows.filter(person) }, { title: 'The place and its tools', rows: rows.filter((row) => !person(row)) }].filter((group) => group.rows.length > 0);
 }
 

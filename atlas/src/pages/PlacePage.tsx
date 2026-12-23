@@ -307,8 +307,15 @@ export function PlacePage({ id, year, data }: { id: string; year: number; data?:
     setWide(next);
   };
   useLayoutEffect(() => {
-    if (narrow && !wide) page.current!.scrollTop = 0;
-    else if (spot.current) { goBack(page.current!, spot.current); spot.current = null; }
+    const here = page.current!;
+    if (narrow && !wide) { here.scrollTop = 0; return; }
+    const back = spot.current;
+    if (!back) return;
+    spot.current = null;
+    goBack(here, back);
+    // The charts measure the new width and draw themselves again just after this, so the place is looked up once more.
+    let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => goBack(here, back)); });
+    return () => cancelAnimationFrame(frame);
   }, [wide, narrow]);
   // A reader on the keyboard is taken to the name of each new place.
   useEffect(() => {

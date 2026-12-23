@@ -49,11 +49,10 @@
 .pg-people .pg-people-table thead th:nth-child(2) { width: auto; }
 .pg-people .pg-people-table :is(td, thead th):last-child { padding-left: 14px; padding-right: 0; text-align: right; }
 .pg-people .pg-people-table small { white-space: normal; }
-/* A number stays whole; the words after it may go below. */
-.pg-people-table td b span { white-space: normal; }
 .pg-people-table .pg-people-swatch { vertical-align: -3px; margin-right: 6px; }
 /* In the panel and on a phone the words need the room: "1784 to" stands above "1787". */
 @container pg-people (max-width: 420px) {
   .pg-people .pg-people-table tbody th { white-space: normal; min-width: 7.5ch; padding-right: 8px; }
-  .pg-people .pg-people-table td:last-child { padding-left: 10px; }
+  .pg-people .pg-people-table td:last-child { min-width: 88px; padding-left: 10px; }
+  .pg-people .pg-people-table td:last-child b { white-space: normal; }
 }

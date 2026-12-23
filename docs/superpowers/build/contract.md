@@ -67,15 +67,17 @@ Each chart has a table twin with the same rows. Counted solid, estimated hatched
 
 ## Release 1 (map, years, land, trade, pages together): must be right
 For the reviewer and the mender of the map job. Seen in the running app at 503af6d; check each, and mend what still stands. The mender of the map may also change PlacePage.css and TimeSlider.css for points 3 and 6.
-1. Without WebGL the flat map must show the same places with names, blocks of people, sugar routes, years and cards as the 3D map.
+1. Settled: the flat map shows names, blocks and sugar. One question only, asked on a quiet machine: how long after the map appears do names and blocks appear? If over about a second, they come in with the map.
 2. Land: ground with no holder drawn for the year (the mainland outside 1776 to 1800) needs a line in the key, such as "Plain: mainland, not drawn for this year". At 1700 Dominica's own name is missing: only "Kalinago" stands there. Where a nation holds an island, the island's name shows, with the nation as its holder.
 3. A widened page covers half the year slider and cuts words in the bottom board. On wide screens the widened page ends above the board, and the board keeps its full width, so that the year can be changed with a wide page open.
 4. With a page open at normal width, no word of the key and no part of the goods menu is cut by "Rest of the key".
 5. The phone's opening view frames the islands from Cuba to Trinidad; South America fills no more than a strip.
 6. On a phone the slider's sentence never runs under a button (seen at 1700).
-7. people: draw every part whose basis is `people`, `other` and `african_all` included (the view has already removed overlaps); draw `total` when it is of the year itself and all parts are from other years. A total of part of a place is never called "Everyone".
+7. people: draw every part whose basis is `people`, `other` and `african_all` included (the view has already removed overlaps); draw `total` when it is of the year itself and all parts are from other years. A total of part of a place is never called "Everyone", on the card's heading either (Dominica 1750: 3,032 are only French settlers and the people they enslaved).
 8. Goods: the label from trade.ts already ends with the caution, so the page prints it once. The heading and the name in the list come from the label's own start, never from the group's name (Dominica's group without St Lucia).
 9. A source button in the panel of people brought from Africa opens its source: 'slavevoyages/estimates' is flows.json `crossings.source`; a flow's own id is found in loadPlace(flow.from).
+13. TableMap.ts, the name tags of land: Eleuthera, New Providence, the Caicos and Turks Islands after 1520 say "nobody lived here" and do not name the Lucayan people who were taken from there. Use the label of the land layer, which does.
+14. `titleOf(mark)` in layers/trade.ts gives the heading of a goods line.
 Speed is good enough: nobody spends time on it.
 The map's reviewer and mender run their browser commands with ATLAS_MAP=1 before the slot script: one slot is kept for them. The review for release 1 is short: the points of this list, the numbers on the map against public/data, and the e2e tests. Everything else goes on a list for the last audit, marked minor.
 Menders of page sections finish on unit tests and tsc; one picture run of the built app is taken for all of them together.

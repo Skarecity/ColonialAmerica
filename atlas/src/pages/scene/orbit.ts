@@ -7,7 +7,8 @@ export interface Bounds { home: View; box: Box; near: number; far: number }
 
 const DEGREE = Math.PI / 180;
 export const TILTS = [10 * DEGREE, 80 * DEGREE] as const;
-const HOME = { yaw: 0, tilt: 34 * DEGREE };
+/** Where the camera of the picture stood, so that the picture passes into the model without a turn. */
+export const HOME = { yaw: -30 * DEGREE, tilt: 33 * DEGREE };
 const clamp = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
 const each = (make: (i: 0 | 1 | 2) => number): Point => [make(0), make(1), make(2)];
 export const middle = ({ min, max }: Box): Point => each((i) => (min[i] + max[i]) / 2);

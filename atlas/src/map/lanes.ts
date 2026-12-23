@@ -29,7 +29,7 @@ const SEA: Record<string, [lon: number, lat: number, clear: number]> = {
   anegada_n: [-63.7, 19.3, 90], kitts_n: [-62.75, 17.55, 19], kitts_ne: [-62.35, 18.1, 48], antigua_w: [-62.2, 17.35, 39],
   barbuda_w: [-62.15, 17.9, 35], guadeloupe_n: [-61.55, 16.73, 29], guadeloupe_ne: [-60.9, 17.05, 72], cabrits: [-61.63, 15.5, 14],
   dominica_nw: [-61.8, 15.69, 25], dominica_n: [-61.45, 15.735, 13], dominica_ne: [-60.55, 15.7, 66], dominica_s: [-61.2, 15.04, 21],
-  dominica_sw: [-61.52, 15.02, 27], pelee: [-61.42, 14.93, 20], martinique_n: [-61.15, 14.97, 11],
+  dominica_sw: [-61.52, 15.02, 27], pelee: [-61.41, 15.02, 22], martinique_n: [-61.12, 15.1, 20],
   martinique_ne: [-60.3, 14.9, 57], marie_w: [-61.47, 15.97, 11],
   desirade: [-60.75, 16.08, 36], tobago_se: [-60.42, 11.05, 28], stlucia_n: [-60.95, 14.25, 18], stlucia_s: [-61.03, 13.53, 23],
   stvincent_s: [-61.1, 13.1, 9], bequia_n: [-61.22, 13.075, 4], bequia_w: [-61.37, 13.08, 14], grenada_s: [-61.7, 11.7, 38],

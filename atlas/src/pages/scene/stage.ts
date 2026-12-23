@@ -6,12 +6,14 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { SceneError } from './fetch.ts';
 import { hold } from './hands.ts';
-import { type Bounds, type Box, boundsOf, eyeOf, frame, homeFrom, keep, middle, nearer, type Point, step, TILTS, type View } from './orbit.ts';
-import { objectOf } from './sheet.ts';
+import { type Bounds, type Box, boundsOf, eyeOf, frame, HOME, homeFrom, keep, middle, nearer, type Point, step, TILTS, type View } from './orbit.ts';
+import { isPeople, objectOf } from './sheet.ts';
 
 const LENS = 28; // degrees, from the top of the picture to its foot
 const LAG = 95; // milliseconds in which the view covers two thirds of the way it has to go
 const SPOT = 1; // the layer of what is picked out while the rest is dimmed
+const REACH = 6; // metres from the person who carries the label to the others shown with them
+const PATIENCE = 60; // milliseconds spent on looking for a clear view before the best so far is taken
 const DEGREE = Math.PI / 180;
 
 export interface Tag { object: string; x: number; y: number }
@@ -61,21 +63,29 @@ function free(root: Object3D) {
   });
 }
 
+/** What the model is made of, and the row of each part. */
+export function partsOf(model: Object3D, objects: ReadonlySet<string>): { meshes: Mesh[]; rows: Map<Object3D, string> } {
+  const meshes: Mesh[] = [];
+  const rows = new Map<Object3D, string>();
+  model.traverse((part) => {
+    if (!(part instanceof Mesh)) return;
+    // The size that a file states for a form may be wrong, and then nothing is found where the reader points. So it is measured here.
+    part.geometry.computeBoundingBox();
+    part.geometry.computeBoundingSphere();
+    meshes.push(part);
+    const row = rowOf(part, objects);
+    if (row) rows.set(part, row);
+  });
+  return { meshes, rows };
+}
+
 export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears): Promise<Stage> {
   const model = await new GLTFLoader().parseAsync(bytes, '').then((file) => file.scene, () => { throw new SceneError('broken'); });
   model.updateMatrixWorld(true);
-  const meshes: Mesh[] = [];
-  const rows = new Map<Object3D, string>();
-  let baked = false;
-  model.traverse((part) => {
-    if (!(part instanceof Mesh)) return;
-    meshes.push(part);
-    const row = rowOf(part, hears.objects);
-    if (row) rows.set(part, row);
-    baked ||= part.geometry.hasAttribute('color');
-    // Bare metal mirrors its surroundings, and there are none here: it would be black.
-    for (const material of [part.material].flat()) if ('metalness' in material) material.metalness = Math.min(material.metalness as number, 0.3);
-  });
+  const { meshes, rows } = partsOf(model, hears.objects);
+  const baked = meshes.some(({ geometry }) => geometry.hasAttribute('color'));
+  // Bare metal mirrors its surroundings, and there are none here: it would be black.
+  for (const material of meshes.flatMap((mesh) => mesh.material)) if ('metalness' in material) material.metalness = Math.min(material.metalness as number, 0.3);
   const whole = new Box3().setFromObject(model);
   if (meshes.length === 0 || whole.isEmpty()) { free(model); throw new SceneError('broken'); }
 
@@ -98,7 +108,7 @@ export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears)
   const scene = new Scene();
   // One warm lamp, low on the left of the first view. It belongs to the table, so its light stays where it is while the reader goes round.
   const lamp = new DirectionalLight('#ffd9ab', baked ? 1.1 : 3);
-  lamp.position.set(-0.8, 0.5, 0.34);
+  lamp.position.set(-0.8, 0.5, 0.34).applyAxisAngle(new Vector3(0, 1, 0), HOME.yaw);
   const air = new AmbientLight('#eadfe6', baked ? 2.5 : 1.15);
   for (const light of [lamp, air]) light.layers.enable(SPOT);
   scene.add(model, lamp, air);
@@ -141,6 +151,12 @@ export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears)
     return Math.abs(at.x) > 1 || Math.abs(at.y) > 1 || at.z > 1 ? null : { object, x: (at.x + 1) / 2 * size.w, y: (1 - at.y) / 2 * size.h };
   }
   const own = (object: string) => meshes.filter((mesh) => rows.get(mesh) === object);
+  /** What the view comes to. People stand far apart: it comes to those by the label, near enough to see them at their work. */
+  function group(object: string): Mesh[] {
+    if (!isPeople(object)) return own(object);
+    const head = new Vector3(...headOfRow(object));
+    return own(object).filter((mesh) => new Box3().setFromObject(mesh).distanceToPoint(head) < REACH);
+  }
   const heads = new Map<string, Point>();
   function headOfRow(object: string): Point {
     let head = heads.get(object);
@@ -189,9 +205,9 @@ export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears)
 
   /** From where most of it can be seen, turning as little as possible. */
   function clearest(object: string, view: View): View {
-    const shapes = own(object);
+    const until = performance.now() + PATIENCE;
     const spots: Vector3[] = [];
-    for (const mesh of shapes.slice(0, 6)) {
+    for (const mesh of group(object).slice(0, 6)) {
       const place = mesh.geometry.getAttribute('position');
       for (let i = 0; i < 6; i += 1) spots.push(new Vector3().fromBufferAttribute(place, Math.floor((i + 0.5) / 6 * place.count)).applyMatrix4(mesh.matrixWorld));
     }
@@ -206,7 +222,7 @@ export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears)
         return !hit || rows.get(hit.object) === object || hit.distance > eye.distanceTo(spot) * 0.999;
       }).length / spots.length;
       if (seen > best.seen + 0.15) best = { view: next, seen };
-      if (best.seen >= 0.5) return best.view;
+      if (best.seen >= 0.5 || performance.now() > until) return best.view;
     }
     return best.view;
   }
@@ -258,10 +274,10 @@ export async function raise(host: HTMLElement, bytes: ArrayBuffer, hears: Hears)
       chosen = object && own(object).length > 0 ? object : null;
       if (chosen && come) {
         over = null;
-        const around = boxOf(own(chosen).reduce((sum, mesh) => sum.expandByObject(mesh), new Box3()));
+        const around = boxOf(group(chosen).reduce((sum, mesh) => sum.expandByObject(mesh), new Box3()));
         const high = Math.tan(LENS * DEGREE / 2);
         const close = frame(around, goal.yaw, Math.max(goal.tilt, 24 * DEGREE), high * size.w / size.h, high);
-        const view = keep({ ...close, at: middle(around), far: close.far * 2 }, bounds);
+        const view = keep({ ...close, at: middle(around), far: close.far * (isPeople(chosen) ? 1.25 : 2) }, bounds);
         go(clearest(chosen, view));
       }
       redraw();

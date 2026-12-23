@@ -1,13 +1,15 @@
 /* The source drawer: a board that rises over the page it belongs to. */
 .pg-drawer { position: fixed; inset: auto 0 0 auto; width: min(460px, 100vw); max-width: none; height: auto; max-height: 82vh; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; border: 0; border-top: 4px solid var(--lit); border-left: 1px solid var(--lit); background: var(--board); color: var(--ink); font: 400 16px/1.5 var(--face); scrollbar-color: var(--lit) transparent; scrollbar-width: thin; }
 .pg-drawer::backdrop { background: rgb(15 8 12 / .55); }
-.pg-drawer-in { padding: 16px 24px 28px 28px; }
+.pg-drawer-in { --left: 28px; --right: 24px; padding: 0 var(--right) 28px var(--left); }
 .pg-drawer :is(p, ul, h3, h4, h5, figure, blockquote) { margin: 0; padding: 0; }
 .pg-drawer ul { list-style: none; }
-.pg-drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+/* Close stays in reach however long the list is. */
+.pg-drawer-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin: 0 calc(-1 * var(--right)) 0 calc(-1 * var(--left)); padding: 16px var(--right) 6px var(--left); background: var(--board); }
 .pg-drawer-head h3 { font-size: 20px; font-weight: 600; line-height: 1.7; }
 .pg-drawer-head h3:focus { outline: none; }
 .pg-item { display: grid; gap: 9px; padding: 14px 0 18px; overflow-wrap: anywhere; }
+.pg-item:first-child { padding-top: 8px; }
 .pg-item + .pg-item { border-top: 1px solid var(--lit); }
 .pg-item h4 { font-size: 17px; font-weight: 600; line-height: 1.3; }
 .pg-item h5 { margin-top: 7px; font-size: 14px; font-weight: 600; color: var(--soft); }
@@ -22,4 +24,4 @@
 .pg-drawer .pg-warn { padding-left: 11px; border-left: 3px solid var(--lit); }
 .pg-warn strong { font-weight: 600; }
 .pg-read { font-size: 15px; color: var(--soft); }
-@media (max-width: 1199px) { .pg-drawer { inset: auto 0 0; width: auto; border-left: 0; } .pg-drawer-in { padding-inline: 20px; } }
+@media (max-width: 1199px) { .pg-drawer { inset: auto 0 0; width: auto; border-left: 0; } .pg-drawer-in { --left: 20px; --right: 20px; } }

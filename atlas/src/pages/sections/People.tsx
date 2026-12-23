@@ -319,7 +319,7 @@ function Rows({ items, hatch, say = said }: { items: Item[]; hatch: string; say?
                 {item.warn && <small>{item.warn}</small>}
                 {item.also?.map((other) => <small key={other.id}>Another record of the same: <Cited items={[other.id]} about={`${label}, ${said(other).years}`}>{amount(other)}{per(other)}, {how(other)}, {said(other).years}</Cited></small>)}
               </td>
-              <td><Cited items={[item.id]} about={`${label}, ${years}`}><b>{amount(item)}<span>{per(item)}</span></b><small>{how(item)}</small></Cited></td>
+              <td><Cited items={[item.id]} about={`${label}, ${years}`}><b>{amount(item)}{per(item)}</b><small>{how(item)}</small></Cited></td>
             </tr>
           );
         })}

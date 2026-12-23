@@ -226,7 +226,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     const small = rank < 0 || (narrow() && (rank > 26 || spot[1] < 9));
     return {
       id, at: spot, shores: shoresOf(id), dot, spare: !nation && !!plate, plate, name, rank: 10 + (rank < 0 ? town ? 75 : 60 : rank), side: SIDE[id], ground: GROUND[id],
-      island: outlines.has(id) && !nation && spot[1] > 9, partner, must: MUST.has(id), town, within: town ? TOWNS : small && !(plate && !narrow()) ? 14.5 : undefined,
+      island: outlines.has(id) && !nation && spot[1] > 9, partner, must: MUST.has(id) || (!plate && rank >= 0 && rank < 8), town, within: town ? TOWNS : small && !(plate && !narrow()) ? 14.5 : undefined,
     };
   }
 
