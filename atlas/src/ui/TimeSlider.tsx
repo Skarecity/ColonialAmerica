@@ -53,13 +53,14 @@ export function placeCounts({ places, facts }: Pick<AtlasData, 'places' | 'facts
 }
 
 /**
- * The sentence for a year, in pieces. Those marked `spare` are left out on a narrow screen. What is left must be true by itself, so it
- * always says that the record is of people: the same year may have records of other things.
+ * The sentence for a year. The short one, for a narrow screen, must be true by itself, so it still says that the record is of people:
+ * the same year may have records of other things. It never begins with "people", because it stands after the year.
  */
-export interface Piece { text: string; spare?: true }
-export function sentence({ counted, outOf }: PlaceCount): Piece[] {
-  if (counted > 0) return [{ text: `${counted} of ${outOf}` }, { text: ' places', spare: true }, { text: ` ${counted === 1 ? 'has' : 'have'} a record of` }, { text: ' how many', spare: true }, { text: ' people' }, { text: ' lived there', spare: true }];
-  return [{ text: 'no record' }, { text: ' found', spare: true }, { text: ' of how many ' }, { text: 'people ', spare: true }, { text: 'lived' }, { text: ` in any of ${outOf} places`, spare: true }];
+export function sentence({ counted, outOf }: PlaceCount, short = false): string {
+  if (counted === 0) return short ? 'no record of how many lived' : `no record found of how many people lived in any of ${outOf} places`;
+  const places = `${counted} of ${outOf} places`;
+  if (short) return `${places} ${counted === 1 ? 'records' : 'record'} people`;
+  return `${places} ${counted === 1 ? 'has' : 'have'} a record of how many people lived there`;
 }
 
 /**
@@ -79,8 +80,9 @@ export function recordsOf(coverage: Counts, year: number): Records {
 const total = ({ facts, flows, events }: Records) => facts + flows + events;
 
 /**
- * `48 figures, 1 event, 19 records of people carried or moved, 18 records of goods moved`. A kind with no record is left out. Many of the people were captives, so
- * they never share a number with goods: while the file has only one number for both, the words are there and the number is not.
+ * `48 figures, 1 event, 19 records of people carried or moved, 18 records of goods moved`. A kind with no record is left out. Many of the
+ * people were captives, so they never share a number with goods: while the file has only one number for both, the words are there and the
+ * number is not.
  */
 export function tally(records: Records, short = false): string {
   const { facts, flows, events, people, goods } = records;
@@ -93,7 +95,7 @@ export function tally(records: Records, short = false): string {
 }
 
 /** What a screen reader says for a year. */
-export const spoken = (year: number, count: PlaceCount, records: Records) => `${year}: ${sentence(count).map(({ text }) => text).join('')}. ${tally(records)}.`;
+export const spoken = (year: number, count: PlaceCount, records: Records) => `${year}: ${sentence(count)}. ${tally(records)}.`;
 
 /** The nearest year before (-1) or after (1) this one with a record of any kind, or null. */
 export function nextRecord(coverage: Counts, year: number, way: -1 | 1): number | null {
@@ -148,6 +150,9 @@ function Knob({ icon, name, about, off = false, press, ...rest }: { icon: keyof 
     </button>
   );
 }
+
+/** The width of the rail decides which one is seen. Whichever it is, a screen reader reads the full one. */
+const InTwoLengths = ({ full, brief }: { full: string; brief: string }) => <><span className="tbl-full">{full}</span><span className="tbl-brief" aria-hidden="true">{brief}</span></>;
 
 export function TimeSlider({ coverage, data }: { coverage: Coverage; data: AtlasData }) {
   const { year, setYear } = useAtlas();
@@ -223,10 +228,9 @@ export function TimeSlider({ coverage, data }: { coverage: Coverage; data: Atlas
       <div className="tbl-railhead">
         <details className="tbl-counts">
           <summary data-none={total(records) === 0 || undefined}>
-            <span className="tbl-told"><strong>{year}</strong> <span className="tbl-words">{sentence(count).map(({ text, spare }) => (spare ? <span key={text} className="tbl-rest">{text}</span> : text))}</span></span>
+            <span className="tbl-told"><strong>{year}</strong> <InTwoLengths full={sentence(count)} brief={sentence(count, true)} /></span>
             <span className="tbl-tally" data-apart={records.people !== undefined || undefined}>
-              <span className="tbl-long">{tally(records)}</span>
-              <span className="tbl-short-tally" aria-hidden="true">{tally(records, true)}</span>
+              <InTwoLengths full={tally(records)} brief={tally(records, true)} />
               <span className="tbl-what">What counts</span>
             </span>
           </summary>
@@ -256,9 +260,9 @@ function WhatCounts({ year, count, records }: { year: number; count: PlaceCount;
   return (
     <div>
       <p><strong>{year}: {tally(records)}.</strong> The bar over a year stands for all of these together. A year without a bar has no record.</p>
-      <p>A figure is any number in the atlas for that year: people, crops, prices. A record of people or of goods being moved counts in every year that its source covers.{records.flows > 0 && records.people === undefined && ' How many of these there are is not said, because the ones about people, many of them captives, have not been counted apart from the ones about goods.'}</p>
+      <p>A figure is any number in the atlas for that year: people, crops, prices. A record of people or of goods being moved counts in every year that its source covers.{records.flows > 0 && records.people === undefined && ' Their number is left out, because the records of people, many of them captives, are not yet counted apart from the records of goods.'}</p>
       <p>A place has a record of its people if someone counted or estimated them that year: all of them, one group, or one part, such as a town.{count.together > 0 && ` In ${year}, ${count.together} more ${count.together === 1 ? 'place was' : 'places were'} counted only together with other islands, and ${count.together === 1 ? 'is' : 'are'} not included.`}</p>
-      <p>The {count.outOf} places are the colonies and nations on the map in {year} that this atlas has researched so far. A few figures are only on the page of a place, not on the map, and those places are not included.</p>
+      <p>The {count.outOf} places are those on the map in {year} that this atlas has researched so far. A town is part of its colony. A few figures are only on the page of a place, not on the map, and those places are not included.</p>
     </div>
   );
 }

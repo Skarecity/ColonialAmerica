@@ -11,10 +11,10 @@ div.tbl-rail { container: rail / inline-size; padding: 7px 28px 0 26px; }
 .tbl-rail .tbl-told { display: block; font-size: 14.5px; line-height: 18px; }
 .tbl-rail .tbl-told strong { font-size: 16px; font-weight: 600; margin-right: 3px; font-variant-numeric: tabular-nums lining-nums; font-variation-settings: "FLAR" 100, "VOLM" 40; }
 .tbl-rail .tbl-tally { display: block; font-size: 13.5px; line-height: 17px; color: var(--soft); }
-.tbl-rail .tbl-short-tally { display: none; }
+.tbl-rail .tbl-brief { display: none; }
 .tbl-rail .tbl-what { margin-left: 12px; }
-.tbl-rail :is(.tbl-what, .tbl-short-tally) { text-decoration: underline; text-decoration-color: var(--lit); text-underline-offset: 3px; }
-.tbl-rail summary:hover :is(.tbl-what, .tbl-short-tally) { text-decoration-color: currentColor; }
+.tbl-rail :is(.tbl-what, .tbl-tally .tbl-brief) { text-decoration: underline; text-decoration-color: var(--lit); text-underline-offset: 3px; }
+.tbl-rail summary:hover :is(.tbl-what, .tbl-tally .tbl-brief) { text-decoration-color: currentColor; }
 .tbl-rail .tbl-counts > div { position: absolute; z-index: 1; left: 16px; right: auto; bottom: calc(100% + 4px); width: min(440px, calc(100% - 32px)); max-height: 60cqh; overflow: auto; padding: 16px 20px 18px; background: var(--board); border: 1px solid var(--lit); font-size: 14.5px; line-height: 1.45; white-space: normal; }
 .tbl-rail .tbl-counts p { margin: 0; }
 .tbl-rail .tbl-counts p + p { margin-top: 8px; }
@@ -54,13 +54,13 @@ div.tbl-rail { container: rail / inline-size; padding: 7px 28px 0 26px; }
 .tbl-rail .tbl-spoken { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 
 /* Too narrow for every word: some of each line goes, and the panel still has it. */
-@container rail (max-width: 860px) {
-  .tbl-rail [data-apart] .tbl-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .tbl-rail [data-apart] .tbl-short-tally { display: inline; }
+@container rail (min-width: 656px) and (max-width: 860px) {
+  .tbl-rail [data-apart] .tbl-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tbl-rail [data-apart] .tbl-brief { display: inline; text-decoration: none; }
 }
 @container rail (max-width: 655px) {
-  .tbl-rail :is(.tbl-rest, .tbl-long, .tbl-what) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .tbl-rail .tbl-short-tally { display: inline; }
+  .tbl-rail :is(.tbl-full, .tbl-what) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tbl-rail .tbl-brief { display: inline; }
 }
 @container rail (max-width: 480px) {
   .tbl-rail .tbl-railhead { gap: 6px; }
@@ -73,14 +73,12 @@ div.tbl-rail { container: rail / inline-size; padding: 7px 28px 0 26px; }
   .tbl-rail .tbl-ticks span:nth-child(even) { display: none; }
 }
 @container rail (max-width: 355px) {
-  .tbl-rail .tbl-counts summary { white-space: normal; padding-top: 4px; }
+  .tbl-rail .tbl-counts summary { white-space: normal; padding-top: 4px; font-size: 13px; line-height: 17px; }
   .tbl-rail .tbl-told { font-size: 13px; line-height: 17px; text-decoration: underline; text-decoration-color: var(--lit); text-underline-offset: 3px; }
   .tbl-rail .tbl-told strong { font-size: 14px; }
-  .tbl-rail .tbl-tally .tbl-short-tally { display: none; }
-  /* The one line there is room for has to say that the year has nothing at all. */
-  .tbl-rail [data-none] :is(.tbl-told, .tbl-tally) { display: inline; font-size: 13px; line-height: 17px; }
-  .tbl-rail [data-none] .tbl-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .tbl-rail [data-none] .tbl-tally .tbl-short-tally { display: inline; color: var(--ink); }
+  /* One line has room, and in a year with no record of any kind it is the one that says so. */
+  .tbl-rail summary:not([data-none]) .tbl-tally .tbl-brief, .tbl-rail [data-none] .tbl-told .tbl-brief { display: none; }
+  .tbl-rail [data-none] :is(.tbl-told, .tbl-tally) { display: inline; font-size: 13px; color: var(--ink); }
 }
 @container table (max-width: 1199px) { div.tbl-rail { padding: 5px 20px 0; } }
 @container table (max-width: 520px) { div.tbl-rail { padding-inline: 16px; } }

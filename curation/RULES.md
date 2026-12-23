@@ -53,7 +53,7 @@ First read the item's note and evidence, the dossier's `disputes`, and the `trus
 - the same goods one step on: an export is within the crop it was made from, and within the import of the country that took it in;
 - a part of a figure for the same place, where the scopes do not make that plain.
 
-If two figures share only some of their goods, the one that covers more ground, or else more years, is the larger. A name without its year means every figure so named: flow_slave_trade/obs/040, a total for 1626 to 1800, is within `captives_shipped_on-west_indies`, one total for each 25 years.
+If two figures share only some of their goods or people, the one that covers more ground, or else more years, is the larger. **The exception: where neither holds the other and one is much the better witness, the better one is drawn and the other is named within it, even if it covers more ground.** Governor Hart's round average for Antigua (leeward_islands/obs/049) is within the customs officer's account (leeward_islands/obs/089), and Liverpool's 303,737 people landed across the West Indies are within better counts for single islands. A name without its year means every figure so named: flow_slave_trade/obs/040, a total for 1626 to 1800, is within `captives_shipped_on-west_indies`, one total for each 25 years.
 
 **Awkward figures.** Prices, rates and shares are drawn as points. `law`, `daily_life` and `one_case` appear in words only and may keep the dossier's unit; use them when no listed unit fits.
 
@@ -89,7 +89,7 @@ If two figures share only some of their goods, the one that covers more ground, 
 
 Goods are made, sent out, brought in and sold on; people are put aboard, landed and sold on. Those are steps, and the same goods or people pass through all of them, so the atlas never adds one series to another.
 
-The test also looks for two items that may count the same goods or people: the same good at the same step or the next, places that hold each other, years that meet. Link each pair it reports. If they are different goods or people after all, add the pair to `apart`, under `double_counts` in `rules.json`, and say why. When in doubt, link them. The test cannot judge parts of one place in one year, limited scopes in different words, or counts a year apart: look for those yourself.
+The test also looks for two items that may count the same goods or people: the same good at the same step or the next, places that hold each other, years that meet. Link each pair it reports. If they are different goods or people after all, add the pair to `apart`, under `double_counts` in `rules.json`, and say why. When in doubt, link them. The test cannot judge parts of one place in one year, limited scopes in different words, counts a year apart, places outside the region that a figure is filed under (Brazil beside the totals under `west_indies`), or people landed beside people sold on: look for those yourself.
 
 ## overlaps.json
 
@@ -98,9 +98,12 @@ One row for each item that is drawn in place of others: `{"overlap", "draw", "ot
 - a copy, with the same `overlap` name: another witness to the same count, never drawn beside it;
 - a part, which has that name in `within`: still shown on its own place's page and in charts of that place alone. A map may show the parts instead, each island for itself, and then it leaves out `draw`.
 
-Two kinds of row need more care:
+Three kinds of row need more care:
 
 - **`draw` is a figure and `others` holds flows.** A figure is no line on the map of flows. The map draws the flows, and gives the total only where it shows none of them. So for 1770 it draws the sugar of eight British islands, and never the total for all of them (flow_sugar/obs/071) beside it. A chart may show the total instead, without the parts.
 - **`draw` is an average or a total of several years.** A chart shows it or the years inside it, never both, and no line joins them. Where those years were counted, show the years.
+- **`draw` is a minimum and `others` holds larger numbers.** The totals `captives_shipped_on-west_indies-1601` to `-1776` hold known voyages only. The port totals from the same database are already in them. The customs lists and the historians' estimates count some of the same people and others besides, so they are linked, never added, and never said to be inside. Take the size of Jamaica's trade from its customs list, and the directions from the voyages.
+
+The compiler finds two clashes by itself, and they need no row here. Everyone on an island, or everyone of African descent, is never drawn beside the enslaved or free people of the region it lies in, nor the other way round. And British North America and the United States are one coast, so the rum of one island is never drawn beside that of its whole region.
 
 If `draw` is in a dossier that is not sorted yet, `others` stay on the map until it is. Between flows, `draw` must be the one `drawable()` picks in `atlas/src/model/flows.ts`: counted first, then the shorter period, then the lower id. The test checks this, that every copy and part has a row under the name of its whole, and that every part in a row has that name in `within`.

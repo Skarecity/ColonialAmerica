@@ -2,7 +2,8 @@
 // The small wrong pages further down prove that each rule bites.
 //
 // A number may be written in digits or in words. It must stand in a passage that the line itself cites: in its text, evidence, note,
-// value or years. What a dossier marks as recalled from memory (`recalled_part`) does not count.
+// value or years. What a dossier marks as recalled from memory (a whole item, or its `recalled_part`) does not count, nor do the page
+// numbers of the books it names.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -43,7 +44,8 @@ const SMALL = new Map([
   ...listed('twenty thirty forty fifty sixty seventy eighty ninety', 20, 10),
 ]);
 const SCALE = new Map([['dozen', 12], ['score', 20], ['hundred', 100], ['thousand', 1e3], ['million', 1e6], ['billion', 1e9]]);
-const WHOLE = new Map([['threescore', 60], ['fourscore', 80], ['triple', 3], ['tripled', 3], ['treble', 3], ['trebled', 3], ['quadruple', 4], ['quadrupled', 4]]);
+const WHOLE = new Map([['threescore', 60], ['fourscore', 80], ['triple', 3], ['tripled', 3], ['treble', 3], ['trebled', 3], ['quadruple', 4], ['quadrupled', 4],
+  ['thrice', 3], ['tripling', 3], ['trebling', 3], ['quadrupling', 4]]);
 const ORDINAL = new Map([
   ...listed('first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth', 1),
   ...listed('twentieth thirtieth fortieth fiftieth sixtieth seventieth eightieth ninetieth hundredth', 20, 10),
@@ -54,7 +56,7 @@ const ITEM_ID = /\b(?:[a-z_]+\/)?(?:obs|flw|evt|rel|eco|life|quo|moc)\/\d{3}\b/g
 const TOKEN = /(?<!\d)\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\d)|(?<!\d)\d{1,3}(?:\.\d{3})+(?!\d)|\d+(?:\.\d+)?|\p{L}+|[^\s\p{L}\d]/gu;
 
 const MONEY = String.raw`\s*[£$]?\s*$`;
-const NEAR = new RegExp(String.raw`(?:\b(?:about|around|roughly|approximately|some|close to|near|circa|c\.|ca\.))${MONEY}`, 'i');
+const NEAR = new RegExp(String.raw`(?:\b(?:about|around|roughly|approximately|some|close to|near|circa|c\.|ca\.|perhaps|maybe|probably))${MONEY}`, 'i');
 const BELOW = new RegExp(String.raw`\b(?:nearly|almost|under|fewer than|less than|below|not quite|up to|close on)${MONEY}`, 'i');
 const DATED = /\b(?:in|en|an|ann[eé]e|anno|a[nñ]o|the|le|la|el|of|de|del|du|to|by|from|since|until|till|year|after|before|and|et|y|between|january|february|march|april|may|june|july|august|september|october|november|december)\s*$/i;
 const ABOVE = new RegExp(String.raw`\b(?:more than|over|above|at least|upwards of|no fewer than|no less than)${MONEY}`, 'i');
@@ -68,6 +70,16 @@ function numbersIn(raw: string): Said[] {
   const isDigits = (i: number): boolean => /^\d/.test(word(i));
   const pastHyphen = (i: number): number => (word(i) === '-' ? i + 1 : i);
   const scaleAt = (i: number): number | undefined => SCALE.get(word(i)) ?? SCALE.get(word(i).replace(/s$/, ''));
+
+  const isPercent = (i: number): boolean => word(i) === '%' || word(i) === 'percent' || (/^(per|pour|por)$/.test(word(i)) && /^(cent|centum|ciento|cento)$/.test(word(i + 1)));
+  /** `a third` is a part in `a third of them`, `a third were lost` and `fell by a third`, and an ordinal in `a third voyage`. `a quarter` is always a part. */
+  const isPart = (i: number, under: number, part: number): boolean => {
+    const next = word(under + 1);
+    if (word(under).endsWith('s') || !/^an?$/.test(word(i)) || next === 'of') return true;
+    if (part === 4) return next !== '-';
+    return /^(were|was|are|is|had|have|has|died|did|went|came|fled|lived|worked|survived)$/.test(next)
+      || (/^(by|about|nearly|almost|over|than|only|roughly|around|under)$/.test(word(i - 1)) && /^[.,;:)]?$/.test(next));
+  };
 
   /** `seventeenth` in `the seventeenth and early eighteenth centuries`. */
   const isCentury = (after: number): boolean => {
@@ -163,7 +175,7 @@ function numbersIn(raw: string): Said[] {
     const top = /^an?$/.test(word(i)) ? 1 : (SMALL.get(word(i)) ?? (/^\d{1,2}$/.test(word(i)) ? Number(word(i)) : undefined));
     const under = pastHyphen(i + 1);
     const part = /^quarters?$/.test(word(under)) ? 4 : ORDINAL.get(word(under).replace(/s$/, ''));
-    if (top !== undefined && top < 20 && part !== undefined && part > 2 && (word(under).endsWith('s') || !/^an?$/.test(word(i)) || word(under + 1) === 'of')) {
+    if (top !== undefined && top < 20 && part !== undefined && part > 2 && isPart(i, under, part)) {
       add(i, under + 1, { kind: 'share', value: top / part }, lent);
       i = under + 1;
       continue;
@@ -190,8 +202,11 @@ function numbersIn(raw: string): Said[] {
     let { next } = read;
     // The 1640s, the 1700s.
     const plural = touches(next) && word(next) === 's' ? next + 1 : touches(next) && word(next) === "'" && touches(next + 1) && word(next + 1) === 's' ? next + 2 : 0;
-    if (read.year && plural > 0 && read.value % 10 === 0) {
-      add(i, plural, { kind: 'span', value: read.value, to: read.value + (read.value % 100 === 0 ? 99 : 9) }, lent);
+    // The 50s of `the 1640s and 50s`.
+    const short = lent?.kind === 'span' && /^\d0$/.test(word(i));
+    if ((read.year || short) && plural > 0 && read.value % 10 === 0) {
+      const value = read.value + (short ? Math.floor((lent?.value ?? 0) / 100) * 100 : 0);
+      earlier = { said: add(i, plural, { kind: 'span', value, to: value + (value % 100 === 0 && !short ? 99 : 9) }, lent), next: plural };
       i = plural;
       continue;
     }
@@ -210,7 +225,9 @@ function numbersIn(raw: string): Said[] {
     const joint = word(next);
     const second = /^(to|or|-)$/.test(joint) || (joint === 'and' && word(i - 1) === 'between') ? readAt(next + 1) : null;
     const value = second && read.scale === 1 && !read.year && second.scale > 1 && read.value < second.scale && read.value * second.scale < second.value * 1.0001 ? read.value * second.scale : read.value;
-    const percent = word(next) === '%' || word(next) === 'percent' || (word(next) === 'per' && word(next + 1) === 'cent');
+    const percent = isPercent(next);
+    // The 40 of `40 to 50 per cent`.
+    if (percent && lent?.kind === 'count') lent.percent = true;
     const [start, end] = [tokens[i]?.at ?? 0, tokens[next - 1]?.end ?? 0];
     const amount = read.year === true && /^\s+\p{L}{4,}/u.test(text.slice(end)) && !DATED.test(text.slice(Math.max(0, start - 12), start));
     const edge = read.year ? /\b(after|before) $/i.exec(text.slice(0, start))?.[1]?.toLowerCase() : undefined;
@@ -246,7 +263,11 @@ function foreignNumbers(text: string): { counts: number[]; shares: number[] } {
     if (total + current > 0) found.counts.push(total + current);
     [total, current, last] = [0, 0, 0];
   };
-  for (const word of plain.match(/\p{L}+|[^\s\p{L}'’-]/gu) ?? []) {
+  for (const word of plain.replace(/\b(?:pour|por|per) (?:cent|ciento|cento|centum)\b/g, '%').match(/\p{L}+|[^\s\p{L}'’-]/gu) ?? []) {
+    if (word === '%' && total + current > 0) {
+      found.shares.push((total + current) / 100);
+      [total, current, last] = [0, 0, 0];
+    }
     const [small, scale, part] = [look(FOREIGN, word), look(FOREIGN_SCALE, word), look(FOREIGN_PART, word)];
     if (part !== undefined) {
       const top = last > 0 && last < part ? last : 0;
@@ -291,32 +312,48 @@ interface Known {
   /** The years an item covers from first to last. */
   covers: [number, number][];
   shares: number[];
+  /** Whether it speaks of a half, and of something twice or doubled. */
+  half: boolean;
+  twice: boolean;
 }
+
+const HALF = /(?<!\p{L})(?:half(?!-)|halves|halved|halving|demie?s?|moities?|mitad|medi[oa]|metade|mei[oa]|helft|halve)(?!\p{L})/iu;
+const TWICE = /(?<!\p{L})(?:twice|twofold|two-fold|two times|(?:doubl|dobl|dobr|dubbel|duplic)\p{L}*|deux fois|dos veces|duas vezes|tweemaal)(?!\p{L})/iu;
+/** Page numbers: `p. 195`, and the 192-195 of `(Sauer 1966:192-195)`. */
+const PAGES = /(?<=\b(?:1[89]|20)\d\d[a-z]?:\s?)\d+(?:\s?[-–,]\s?\d+)*(?=[);])|\b(?:pp?\.|fols?\.|pages?)\s?\d+(?:\s?[-–]\s?\d+|,\s\d+(?!,?\d))*/gi;
 
 /** The parts of an item that hold its text, evidence and notes. Not `recalled_part`, and not a `snippet` seen only in a search. */
 const WORDS = /^(text|translation|original|evidence.*|more_evidence|note|title|scope|date|period|context|mediation|written_down|outcome|formula|labour|destination|unit|(date|period|text|dating_or_source)_note)$/;
 const isNumber = (value: unknown): value is number => typeof value === 'number';
 
 function knownFrom(texts: string[], item?: Item): Known {
-  const known: Known = { counts: new Set(), years: new Set(), spans: [], covers: [], shares: [] };
-  for (const text of texts) {
+  const known: Known = { counts: new Set(), years: new Set(), spans: [], covers: [], shares: [], half: false, twice: false };
+  for (const text of texts.map((one) => one.replace(PAGES, ' '))) {
+    const plain = text.normalize('NFD').replace(/\p{M}/gu, '');
+    known.half ||= HALF.test(plain);
+    known.twice ||= TWICE.test(plain);
     for (const { kind, value, to, percent, amount } of numbersIn(text)) {
       if (kind === 'span') known.spans.push([value, to ?? value]);
       else if (kind === 'share') known.shares.push(value);
       else if (kind === 'year') known.years.add(value);
-      if (kind === 'count' || amount) known.counts.add(value);
+      // Forty acres are not 40 per cent.
       if (percent) known.shares.push(value / 100);
+      else if (kind === 'count' || amount) known.counts.add(value);
     }
-    const { counts, shares } = foreignNumbers(text.replace(/\bper cent\b/gi, ' '));
-    for (const value of counts) known.counts.add(value);
+    const { counts, shares } = foreignNumbers(text);
+    for (const value of counts) {
+      known.counts.add(value);
+      if (value >= 1400 && value <= 2100) known.years.add(value);
+    }
     known.shares.push(...shares);
   }
   if (!item) return known;
   const size = /^(thousand|million)\b/.exec(String(item.unit ?? ''))?.[1];
-  for (const value of [item.value, item.low, item.high].filter(isNumber)) {
-    known.counts.add(value);
-    if (size) known.counts.add(Math.round(value * (SCALE.get(size) ?? 1) * 1000) / 1000);
+  // A fall is stored as a number below nothing.
+  for (const value of [item.value, item.low, item.high].filter(isNumber).map(Math.abs)) {
     if (/per ?cent|%/.test(String(item.unit ?? ''))) known.shares.push(value / 100);
+    else known.counts.add(value);
+    if (size) known.counts.add(Math.round(value * (SCALE.get(size) ?? 1) * 1000) / 1000);
   }
   for (const year of [item.year, item.from, item.to, item.period_end, item.end_year].filter(isNumber)) known.years.add(year);
   if (isNumber(item.from)) known.covers.push([item.from, isNumber(item.to) ? item.to : item.from]);
@@ -343,11 +380,28 @@ function bears(known: Known, said: Said): boolean {
       || known.covers.some(([a, b]) => a <= to && value <= b);
   }
   // Three per cent of a year would be half a century. `About 1650` may stand for 1648, no further.
-  if (kind === 'year') return known.years.has(value) || known.counts.has(value) || (said.beside !== undefined && known.years.has(said.beside)) || (about === 'near' && [...known.years].some((year) => Math.abs(year - value) <= 3));
+  if (kind === 'year') return known.years.has(value) || (said.amount === true && known.counts.has(value)) || (said.beside !== undefined && known.years.has(said.beside)) || (about === 'near' && [...known.years].some((year) => Math.abs(year - value) <= 3));
   // A third is 33 per cent.
   if (kind === 'share') return known.shares.some((share) => near(share) || Math.abs(share - value) < 0.005);
   // A year is no count: 1,655 people do not follow from the year 1655.
-  return [...known.counts].some(near) || (percent === true && known.shares.some((share) => near(share * 100)));
+  return percent === true ? known.shares.some((share) => near(share * 100)) : [...known.counts].some(near);
+}
+
+/**
+ * `Half of them` and `twice as many` are figures too, though no number stands there to compare. The cited item must say the same or give 50
+ * per cent, or hold a number within 3 per cent of half, or twice, one that stands in the line: `42,091 people, about half of them by 1775`.
+ */
+function partsIn(text: string): { words: string; isBorne: (known: Known) => boolean }[] {
+  const numbers = numbersIn(text);
+  const wholes = numbers.filter(({ kind, value }) => kind === 'count' && value >= 10).map(({ value }) => value);
+  const holds = (known: Known, times: number): boolean => wholes.some((whole) => [...known.counts].some((count) => Math.abs(count - times * whole) <= 0.03 * times * whole));
+  const open = numbers.filter(({ words }) => /\bhalf\b/i.test(words)).reduce((left, { words }) => left.replace(words, ' '), text.replace(/’/g, "'").replace(/\b(?:first|second|latter|later|earlier) half\b/gi, ' '));
+  const half = /(?<!\p{L})(?:half|halved|halving)(?![-\p{L}])/iu.exec(open);
+  const twice = /(?<!\p{L})(?:twice|twofold|doubled?|doubling)(?![-\p{L}])/iu.exec(open);
+  return [
+    ...(half ? [{ words: half[0], isBorne: (known: Known) => known.half || known.shares.some((share) => same(share, 0.5)) || holds(known, 0.5) }] : []),
+    ...(twice ? [{ words: twice[0], isBorne: (known: Known) => known.twice || holds(known, 2) }] : []),
+  ];
 }
 
 const mustStand = ({ kind, value, digits }: Said): boolean => (digits === true || kind !== 'count' || value > 2) && !(kind === 'share' && value === 0.5);
@@ -358,7 +412,8 @@ const QUOTED = /“[^”]*”|"[^"]*"|‘[^‘]*?’(?!\p{L})|(?<![\p{L}\d])'(?!
 const REFUSED: [RegExp, string][] = [
   [/\bslaves?\b/i, 'write "enslaved people", "captives" or "slavery"'],
   [/\bdiscovered\b/i, 'write "found", "reached" or "came upon"'],
-  [/\bNew\s+World\b/i, 'write "the Americas"'],
+  // The name only: a new world may well open to somebody.
+  [/\bN(?:ew|EW)\s+W(?:orld|ORLD)\b/, 'write "the Americas"'],
 ];
 
 const SHAPE = {
@@ -403,6 +458,7 @@ function faultsOf(page: unknown, name: string, library: Library): string[] {
   /** One item that the page rests on. Gives its id back if it may be used. */
   const item = (id: unknown, where: string): string | null => {
     if (typeof id !== 'string' || !library.items.has(id)) return say(where, `no dossier has the item ${JSON.stringify(id)}`), null;
+    if (library.items.get(id)?.verification === 'recalled') return say(where, `${id} is recalled from memory, so no source bears it out`), null;
     const why = library.never.get(id);
     if (why !== undefined) return say(where, `${id} is marked "never" in curation/facts, so the page may not rest on it (${why})`), null;
     return id;
@@ -414,11 +470,14 @@ function faultsOf(page: unknown, name: string, library: Library): string[] {
       const recalled = ids.filter((id) => bears(knownFrom([String(library.items.get(id)?.recalled_part ?? '')]), said));
       const homes = new Set(ids.map((id) => id.split('/')[0]));
       const elsewhere = recalled.length > 0 || said.value < 100 ? [] : [...library.items.keys()]
-        .filter((id) => homes.has(id.split('/')[0]) && !library.never.has(id) && bears(knownOf(id), { ...said, about: undefined })).slice(0, 3);
+        .filter((id) => homes.has(id.split('/')[0]) && !library.never.has(id) && library.items.get(id)?.verification !== 'recalled' && bears(knownOf(id), { ...said, about: undefined })).slice(0, 3);
       const hint = recalled.length > 0 ? ` It is only in the recalled_part of ${recalled.join(', ')}, which no source bears out.`
         : elsewhere.length > 0 ? ` It does stand in ${elsewhere.join(', ')}.`
           : said.about ? ' "About" and the like allow 3 per cent, and 3 years.' : '';
       say(where, `the number "${said.words}" stands in none of its cited items (${ids.join(', ') || 'none'}).${hint} The text: "${text}"`);
+    }
+    for (const { words: said, isBorne } of partsIn(text)) {
+      if (!known.some(isBorne)) say(where, `"${said}" is a figure too, and none of its cited items (${ids.join(', ') || 'none'}) says so. The text: "${text}"`);
     }
   };
   /** Checks lines and gives back every item they cite. */
@@ -484,8 +543,10 @@ function faultsOf(page: unknown, name: string, library: Library): string[] {
     if (!tie) return;
     const id = item(tie.item, `${at}.item`);
     if (id !== null && !id.includes('/rel/')) say(`${at}.item`, `${id} is no relation: a tie needs a "rel" item`);
-    for (const end of ['a', 'b']) if (!actors.has(tie[end])) say(`${at}.${end}`, `${JSON.stringify(tie[end])} is no actor of this page`);
-    if (tie.a === tie.b) say(at, 'joins an actor to itself');
+    const parties = id === null ? [] : textsIn(library.items.get(id)?.parties);
+    const between = parties.length > 0 ? `: ${id} is between ${parties.join(' / ')}` : '';
+    for (const end of ['a', 'b']) if (!actors.has(tie[end])) say(`${at}.${end}`, `${JSON.stringify(tie[end])} is no actor of this page${between}`);
+    if (tie.a === tie.b) say(at, `joins an actor to itself${between}`);
     const key = [tie.item, ...[tie.a, tie.b].map(String).sort()].join(' ');
     if (ties.has(key)) say(at, `${key} is there twice`);
     ties.add(key);
@@ -574,13 +635,33 @@ describe('the story files', () => {
   it('keep the page as written, and hold each passage it cites and nothing else', () => {
     expect([...made.keys()].sort()).toEqual([...new Set(stories.map(({ id }) => id))].sort());
     for (const story of stories) {
-      const { cites, sources, ...rest } = made.get(story.id)!;
+      const { cites, sources, quotes, records, ...rest } = made.get(story.id)!;
       expect(rest).toEqual(story);
+      // Each voice with its author and year, and each tie with its years and nature, once and in the order of the page.
+      expect(quotes!.map(({ cite }) => cite.item)).toEqual(story.voices.map(({ item }) => item));
+      expect(records!.map(({ cite }) => cite.item)).toEqual([...new Set(story.ties.map(({ item }) => item))]);
+      for (const { cite } of [...quotes!, ...records!]) expect(cite).toEqual(cites[cite.item]);
       expect(Object.keys(cites).sort()).toEqual(citedBy(story).sort());
       const used = Object.values(cites).flatMap(({ sourceIds, more = [] }) => [...sourceIds, ...more.flatMap(({ sourceId }) => sourceId ?? [])]);
       expect(sources.map(({ id }) => id)).toEqual([...new Set(used)].sort());
       expect(sources.every(({ id, citation }) => /^[a-z_]+\/./.test(id) && citation.length > 0)).toBe(true);
     }
+  });
+
+  it.each([...made])('%s on disk is made from the page and the data as they are now', (id, story) => {
+    const file = join(root, 'atlas/public/data/story', `${id}.json`);
+    if (!existsSync(file) || readFileSync(file, 'utf8') !== print(story)) throw new Error(`public/data/story/${id}.json is out of date: run "npm run stories" in atlas.`);
+  });
+
+  it('can give any quotation read in its source and any relation in full, whichever dossier it stands in', { timeout: 30_000 }, () => {
+    const all = [...inputs.dossiers.values()];
+    const quotes = all.flatMap((d) => d.primary_quotes).filter(({ verification }) => verification === 'read_in_source');
+    const relations = all.flatMap((d) => d.relations);
+    const file = compileStories(inputs, [{ ...others, unknown: [], voices: quotes.map(({ id }) => ({ item: id, mediation: '' })), ties: relations.map(({ id }) => ({ item: id, a: '', b: '' })) }], out).get('barbados')!;
+    expect(file.quotes!.map(({ id, author, year }) => [id, author, year])).toEqual(quotes.map(({ id, author, year }) => [id, author, year]));
+    expect(file.records!.map(({ id, parties, yearFrom }) => [id, parties, yearFrom])).toEqual(relations.map(({ id, parties, from }) => [id, parties, from]));
+    expect(quotes.length).toBeGreaterThan(300);
+    expect(relations.length).toBeGreaterThan(300);
   });
 
   it('give the passages and sources of the compiler, and for the rest what stands in the dossier', { timeout: 30_000 }, () => {
@@ -611,6 +692,8 @@ describe('the story files', () => {
     expect(cite('barbados/obs/035')).toThrow('keeps out of the atlas');
     expect(cite('barbados/obs/999')).toThrow('no dossier holds');
     expect(cite('atlantis/obs/001')).toThrow('no dossier holds');
+    expect(() => compileStories(inputs, [{ ...others, unknown: [], voices: [{ item: 'barbados/life/001', mediation: '' }] }], out)).toThrow('no quotation');
+    expect(() => compileStories(inputs, [{ ...others, unknown: [], ties: [{ item: 'barbados/life/001', a: '', b: '' }] }], out)).toThrow('no relation');
   });
 });
 
@@ -625,7 +708,14 @@ const small: Library = {
     { id: 'isle/life/001', period: '1640s-1650s', text: 'Servants worked ten hours a day. Three or four hundred of them ran in 1647-50. A third of the crop was lost, and 40 per cent of the rum.' },
     { id: 'isle/eco/001', from: 1627, to: 1645, text: 'Tobacco, on farms of ten to thirty acres.' },
     { id: 'isle/evt/001', year: 1700, period: '1690-1720', text: 'Ships came in the seventeenth century.', evidence: '1500 hommes; en 1512 il partit; about 2000 seamen; feize mille Blancs; 33 per cent' },
-    { id: 'isle/rel/001', from: 1660, to: 1663, text: 'A treaty.' },
+    { id: 'isle/obs/005', year: 1700, value: 40, unit: 'per cent', note: 'Fifty to sixty per cent by 1720.' },
+    { id: 'isle/obs/006', year: 1700, value: 5555, verification: 'recalled', source_ids: [], note: 'From memory.' },
+    { id: 'isle/obs/008', year: 1700, value: 1655, note: '1,655 sheep.' },
+    { id: 'isle/obs/009', year: 1700, value: 42091, formula: '20632 + 21459' },
+    { id: 'isle/obs/007', year: 1700, value: -15, unit: 'percent', note: 'A fall.' },
+    { id: 'isle/life/002', period: '1700s', text: 'Half of the huts burned. The number of ships doubled.', evidence: 'came here (Sauer 1966:192-195; Handler 1969a: 39-40), and 12 huts. See p. 412, 413, and 50 people. Vol. iv, fol. 88' },
+    { id: 'isle/life/003', period: '1700s', text: '', evidence: 'dix pour cent des hommes; la moitié des femmes; dos veces' },
+    { id: 'isle/rel/001', from: 1660, to: 1663, text: 'A treaty.', parties: ['Kalinago of the isle', 'England'] },
     { id: 'isle/quo/001', year: 1657, text: 'The slaves have more hurt', verification: 'read_in_source' },
     { id: 'isle/quo/002', year: 1657, text: 'Words', verification: 'search_snippet' },
   ] as Item[]).map((one) => [one.id, one])),
@@ -657,6 +747,7 @@ const changed = (change: (page: Page) => void): string[] => {
 const says = (text: string, ...cites: string[]): string[] => changed((page) => { page.lede = [line(text, ...cites)]; });
 const [A, B, C, L, E] = ['isle/obs/001', 'isle/obs/002', 'isle/obs/003', 'isle/life/001', 'isle/eco/001'];
 const V = 'isle/evt/001';
+const [P, H, F] = ['isle/obs/005', 'isle/life/002', 'isle/life/003'];
 
 describe('the rules', () => {
   it('passes a good page', () => expect(changed(() => {})).toEqual([]));
@@ -668,8 +759,9 @@ describe('the rules', () => {
     ['a line without a cite', (p) => { p.lede[0] = line('Nothing.'); }, /lede\[0\]\.cites: must not be empty/],
     ['an unknown item', (p) => { p.lede[0]!.cites = ['isle/obs/999']; }, /no dossier has the item "isle\/obs\/999"/],
     ['an item marked never', (p) => { p.lede[0] = line('There were 999,000.', 'isle/obs/004'); }, /isle\/obs\/004 is marked "never".*slip/],
+    ['an item recalled from memory', (p) => { p.lede[0] = line('There were 5,555.', 'isle/obs/006'); }, /isle\/obs\/006 is recalled from memory/],
     ['the wrong id', (p) => { p.periods[0]!.title = 'x'; p.id = 'people'; p.id = 'nowhere'; }, /"nowhere" is not in curation\/places/],
-    ['a tie to nobody', (p) => { p.ties[0]!.b = 'spain'; }, /ties\[0\]\.b: "spain" is no actor/],
+    ['a tie to nobody', (p) => { p.ties[0]!.b = 'spain'; }, /ties\[0\]\.b: "spain" is no actor of this page: isle\/rel\/001 is between Kalinago of the isle \/ England/],
     ['a tie to itself', (p) => { p.ties[0]!.b = 'kalinago'; }, /joins an actor to itself/],
     ['a tie that is no relation', (p) => { p.ties[0]!.item = 'isle/obs/001'; }, /no relation/],
     ['a tie without its item', (p) => { p.ties[0]!.item = 'isle/rel/009'; }, /ties\[0\]\.item: no dossier/],
@@ -698,6 +790,7 @@ describe('the rules', () => {
   });
 
   it('allows the refused words inside quotation marks, and words that only look like them', () => {
+    expect(says('It was a new world for them.', E)).toEqual([]);
     for (const text of ['Ligon wrote of “masters, servants and slaves”.', 'He said "the New World".', "He wrote 'the planter's slaves' and left.", 'Enslaved people and enslavers.', 'The ‘slave code’ of the planters.']) expect(says(text, E)).toEqual([]);
     for (const text of ['“Masters” owned slaves and “servants”.', "The planters' slaves and the servants' huts."]) expect(says(text, E).join()).toMatch(/"slaves" outside/);
   });
@@ -706,8 +799,10 @@ describe('the rules', () => {
     ['23,000 people', A], ['Twenty-three thousand people', A], ['23 thousand people', A], ['eleven parishes', A], ['in 1655', A], ['in the 1650s', A], ['in the seventeenth century', A], ['the 17th century', A],
     ['about 22,500 people', A], ['more than 22,900 people', A], ['nearly 23,500 people', A], ['about 1654', A], ['about 20,400', B], ['163.4 million pounds', C], ['163,400,000 pounds', C], ['more than 160 million pounds', C],
     ['two thirds of it', C], ['two-thirds of it', C], ['2/3 of it', C], ['three or four hundred', L], ['300 to 400 people', L], ['between three and four hundred', L], ['1647–50', L], ['from 1647 to 1650', L], ['a third of the crop', L],
-    ['40 per cent', L], ['forty percent', L], ['ten to thirty acres', E], ['the 1640s', E], ['several hundred, hundreds, thousands of people', E], ['one or two of them', E], ['the Seven Years’ War', E], ['half of them', E], ['on that score', E],
-    ['1,500 men', V], ['about 2,000 seamen', V], ['after 1699', V], ['before 1701', V], ['in 1512', V], ['sixteen thousand people', V], ['a third of them', V], ['in the 1710s', V], ['half an acre', E],
+    ['40 per cent', L], ['forty percent', L], ['ten to thirty acres', E], ['the 1640s', E], ['several hundred, hundreds, thousands of people', E], ['one or two of them', E], ['the Seven Years’ War', E], ['half of them', H], ['on that score', E],
+    ['1,500 men', V], ['about 2,000 seamen', V], ['after 1699', V], ['before 1701', V], ['in 1512', V], ['sixteen thousand people', V], ['a third of them', V], ['in the 1710s', V], ['half an acre', H],
+    ['perhaps 22,500 people', A], ['a third were lost', L], ['cut by a third', L], ['a third had gone', L], ['the 1640s and 50s', L], ['40 per cent', P], ['50 per cent', P], ['sixty per cent', P], ['a fall of 15 per cent', 'isle/obs/007'], ['10 per cent', F],
+    ['half of the women', F], ['twice as many', F], ['twice as many', H], ['doubling', H], ['half the crop, 50 per cent', P], ['12 huts and 50 people', H], ['his half-brother in the first half of the century', E], ['42,091 people, about half of them later', 'isle/obs/009'],
   ])('finds "%s" in what is cited', (text, id) => expect(says(`It was ${text}.`, id)).toEqual([]));
 
   it.each([
@@ -717,7 +812,14 @@ describe('the rules', () => {
     ['half a million', E, 'half a million'], ['a hundred and fifty', E, 'a hundred and fifty'], ['between a hundred and two hundred', E, 'two hundred'], ['a dozen ships', E, 'a dozen'], ['three score men', E, 'three score'],
     ['the fourth voyage', E, 'fourth'], ['14 August', E, '14'], ['2 ships', E, '2'], ['three ships', E, 'three'], ['tenfold', A, 'tenfold'], ['£5,000', E, '5,000'], ['tripled', E, 'tripled'],
     ['1,512 men', V, '1,512'], ['after 1701', V, '1701'], ['in 1699', V, '1699'], ['in the 1610s', V, '1610s'], ['a quarter of them', V, 'a quarter'], ['1,700 men', V, '1,700'], ['one in three', E, 'three'],
+    ['so: a quarter died', L, 'a quarter'], ['so: a quarter were lost', C, 'a quarter'], ['a third died', E, 'a third'], ['less by a third', E, 'a third'], ['a tripling', E, 'tripling'], ['the 1640s and 60s', L, '60s'], ['perhaps 24,000 people', A, '24,000'],
+    ['40 acres', P, '40'], ['ten per cent', E, 'ten'], ['23,000 per cent', A, '23,000'], ['40 people', P, '40'], ['ten men', F, 'ten'], ['195 people', H, '195'], ['39 people', H, '39'], ['412 people', H, '412'], ['413 people', H, '413'], ['88 people', H, '88'],
+    ['in 1655', 'isle/obs/008', '1655'],
   ])('refuses "%s"', (text, id, number) => expect(says(`It was ${text}.`, id).join('\n')).toContain(`the number "${number}" stands in none`));
+
+  it.each([
+    ['half of them died', E, 'half'], ['half an acre', E, 'half'], ['doubled in size', E, 'doubled'], ['twice as many', A, 'twice'], ['halved', E, 'halved'], ['half of 20,000 people', A, 'half'], ['a doubling', B, 'doubling'], ['half of them', L, 'half'],
+  ])('refuses "%s" where no cited item says so', (text, id, word) => expect(says(`It was ${text}.`, id).join('\n')).toContain(`"${word}" is a figure too`));
 
   it('takes the years of a gap, and no amount, from the gaps of the dossier, and only for what is unknown', () => {
     const unknown = (text: string) => changed((p) => { p.unknown = [line(text, 'isle/obs/002')]; }).join();

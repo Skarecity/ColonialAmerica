@@ -33,7 +33,9 @@ const EVENT_PLACES: Record<string, { drop?: string[]; add?: string[] }> = {
   'bermuda_bahamas/evt/005': { drop: ['grenada', 'st_georges_grenada'], add: ['st_george_bermuda'] },
   'bermuda_bahamas/evt/014': { add: ['bahamas'] },
   'ceded_islands/evt/006': { add: ['st_vincent'] },
-  'ceded_islands/evt/013': { add: ['st_vincent'] },
+  'cuba/evt/001': { add: ['taino'] },
+  'cuba/evt/003': { add: ['taino'] },
+  'cuba/evt/011': { drop: ['saint_domingue'] },
   'cuba/evt/013': { drop: ['spanish_america'] },
   'danish_west_indies/evt/007': { add: ['st_john'] },
   'danish_west_indies/evt/012': { drop: ['new_york'] },
@@ -47,9 +49,11 @@ const EVENT_PLACES: Record<string, { drop?: string[]; add?: string[] }> = {
   'flow_sugar/evt/007': { add: ['british_north_america'] },
   'guianas/evt/001': { add: ['guianas'] },
   'guianas/evt/002': { drop: ['brazil'] },
+  'guianas/evt/003': { add: ['kalina'] },
   'guianas/evt/007': { drop: ['canada_new_france'] },
+  'jamaica/evt/003': { drop: ['santo_domingo'] },
+  'jamaica/evt/004': { drop: ['cuba'] },
   'jamaica/evt/005': { add: ['panama_cartagena', 'panama_city'] },
-  'jamaica/evt/009': { drop: ['maroons'], add: ['trelawny_town'] },
   'jamaica/evt/010': { drop: ['british_west_indies'] },
   'leeward_islands/evt/015': { drop: ['guadeloupe'] },
   'maroons/evt/002': { add: ['panama_cartagena', 'panama_maroons'] },
@@ -59,20 +63,52 @@ const EVENT_PLACES: Record<string, { drop?: string[]; add?: string[] }> = {
   'maroons/evt/011': { add: ['suriname'] },
   'maroons/evt/012': { add: ['suriname'] },
   'maroons/evt/013': { add: ['suriname'] },
-  'maroons/evt/014': { add: ['bahoruco'] },
-  'maroons/evt/015': { add: ['trelawny_town'] },
+  'maroons/evt/014': { add: ['bahoruco', 'saint_domingue', 'santo_domingo'] },
+  'maroons/evt/015': { add: ['acadia_nova_scotia', 'trelawny_town'] },
   'martinique_guadeloupe/evt/007': { drop: ['kalinago'] },
+  'puerto_rico_trinidad/evt/001': { drop: ['santo_domingo', 'trinidad'], add: ['taino'] },
   'puerto_rico_trinidad/evt/002': { add: ['puerto_rico'] },
-  'puerto_rico_trinidad/evt/005': { add: ['puerto_rico'] },
+  'puerto_rico_trinidad/evt/003': { drop: ['san_juan', 'santo_domingo'], add: ['puerto_rico', 'taino'] },
+  'puerto_rico_trinidad/evt/005': { add: ['puerto_rico', 'taino'] },
   'puerto_rico_trinidad/evt/013': { drop: ['spanish_america'] },
+  'saint_domingue/evt/002': { add: ['guadeloupe', 'martinique'] },
   'santo_domingo/evt/002': { add: ['taino'] },
+  'santo_domingo/evt/003': { add: ['taino'] },
+  'santo_domingo/evt/005': { add: ['taino'] },
+  'suriname/evt/008': { drop: ['maroons'] },
+  'suriname/evt/011': { drop: ['maroons'] },
+  'suriname/evt/013': { drop: ['maroons'] },
   'taino_kalinago/evt/001': { add: ['santo_domingo'] },
   'taino_kalinago/evt/002': { add: ['santo_domingo', 'taino'] },
   'taino_kalinago/evt/003': { add: ['santo_domingo'] },
   'taino_kalinago/evt/004': { add: ['taino'] },
   'taino_kalinago/evt/009': { add: ['kalinago'] },
+  'taino_kalinago/evt/010': { drop: ['barbados'] },
   'taino_kalinago/evt/011': { add: ['taino'] },
-  'taino_kalinago/evt/014': { add: ['st_vincent'] },
+  'taino_kalinago/evt/013': { add: ['baliceaux'] },
+  'taino_kalinago/evt/014': { add: ['baliceaux', 'st_vincent'] },
+};
+
+/**
+ * Events that two dossiers tell. The first is left out and the second, the better sourced, is kept, so that one peace does not look
+ * like two. A trade's own file keeps its telling.
+ */
+const RETOLD: Record<string, string> = {
+  'ceded_islands/evt/003': 'martinique_guadeloupe/evt/005',
+  'ceded_islands/evt/013': 'taino_kalinago/evt/014',
+  'flow_slave_trade/evt/011': 'cuba/evt/010',
+  'jamaica/evt/009': 'maroons/evt/010',
+  'martinique_guadeloupe/evt/006': 'saint_domingue/evt/002',
+  'saint_domingue/evt/008': 'maroons/evt/014',
+  'suriname/evt/009': 'maroons/evt/012',
+  'suriname/evt/010': 'maroons/evt/013',
+  'taino_kalinago/evt/008': 'martinique_guadeloupe/evt/005',
+};
+
+/** What a kept telling still needs: a title that says no more than its words do, or the caution of the one left out. */
+const EVENT_WORDS: Record<string, { title?: string; warn?: string }> = {
+  'maroons/evt/010': { title: 'Peace with Cudjoe' },
+  'taino_kalinago/evt/014': { warn: 'How many people were shipped is not settled: one account has 2,248 put aboard, another 2,026 landed, and we have seen both only in search results.' },
 };
 
 /** Areas of areas/caribbean.geojson that are no place of their own, and the place whose page tells who held them. */
@@ -119,7 +155,7 @@ const DESTINATIONS: Record<string, { places: string[]; name?: string }> = {
   'Rio de la Plata': { places: ['rio_de_la_plata'] },
   'Saint-Domingue': { places: ['saint_domingue'] },
   'South-east Brazil': { places: ['rio_sao_paulo_south'] },
-  'Spanish Circum-Caribbean': { places: ['spanish_america'], name: 'Spanish mainland around the Caribbean' },
+  'Spanish Circum-Caribbean': { places: ['spanish_america'], name: 'Other Spanish lands around the Caribbean' },
   'St. Kitts': { places: ['st_kitts'] },
   'St. Vincent': { places: ['st_vincent'] },
   'Trinidad / Tobago': { places: ['trinidad', 'tobago'], name: 'Trinidad and Tobago together' },
@@ -128,9 +164,11 @@ const DESTINATIONS: Record<string, { places: string[]; name?: string }> = {
 
 /** What the notes beside the tables say of one column in some periods. */
 function destinationIn(column: string, [from]: Span): { places: string[]; name?: string } {
+  if (column === 'Gulf states' && from < 1751) return { places: ['louisiana_illinois'], name: 'Louisiana' };
   if (column === 'Gulf states' && from === 1751) return { places: ['florida'] };
   if (column === 'Gulf states' && from === 1776) return { places: ['louisiana_illinois', 'florida'], name: 'Louisiana, lower Mississippi and Florida together' };
   if (column === 'Gulf states' && from === 1801) return { places: ['louisiana_illinois', 'florida'], name: 'Louisiana and Florida together' };
+  if (column === 'U.S.A. unspecified' && from < 1776) return { places: ['british_north_america'], name: 'British North America, port not known' };
   if (column === 'Northern U.S.' && from >= 1776) return { places: ['united_states'], name: 'Northern United States' };
   const known = DESTINATIONS[column];
   if (!known) throw new Error(`SlaveVoyages has a destination this script does not know: "${column}". Add it to DESTINATIONS.`);
@@ -185,19 +223,104 @@ const IN_BRACKETS = new RegExp(String.raw`\s*\([^()]*${ITEM_ID}[^()]*\)`, 'g');
 const SEE_ITEM = new RegExp(String.raw`[;:,]\s*see (?:also )?${ITEM_ID}(?: and ${ITEM_ID})*`, 'g');
 const HAS_ITEM = new RegExp(String.raw`${ITEM_ID}|\btables\.\w|"tables"`);
 
+/** Some notes speak of how the atlas was made: of its files, its sorting and its checks. Each wording is replaced by one with the same meaning. */
+const REWORDED: [from: string, to: string][] = [
+  ['The Martinique and Guadeloupe dossier has the treaty', 'The page for Martinique and Guadeloupe has the treaty'],
+  ['The Martinique and Guadeloupe dossier has more on Baba', 'The page for Martinique has more on Baba'],
+  ['The Santo Domingo dossier tells the story', 'The page for Santo Domingo tells the story'],
+  ["The Santo Domingo dossier recalls Livi Bacci's 200,000-300,000.", 'Livi Bacci has 200,000-300,000 (from general knowledge, not checked).'],
+  ['The Saint-Domingue dossier now uses', 'The page for Saint-Domingue uses'],
+  ['The Taíno, Lucayan, Kalinago and Garifuna dossier sets out', 'The page for the Taíno, Lucayan, Kalinago and Garifuna sets out'],
+  ['see the Taíno, Lucayan, Kalinago and Garifuna dossier', 'see the page for the Garifuna'],
+  [' (in the Taíno, Lucayan, Kalinago and Garifuna dossier)', ''],
+  ['The Leeward Islands (St Kitts, Nevis, Antigua, Montserrat) dossier gives', 'The page for the Leeward Islands gives'],
+  ['The Leeward Islands dossier has the same letter, canoes and houses', 'A shorter passage here tells of the same letter, canoes and houses'],
+  ['The Ceded Islands dossier tells the same expedition', 'Another passage here tells the same expedition'],
+  ['put aboard (Ceded Islands dossier)', 'put aboard (another account)'],
+  ['see the Suriname dossier', 'see the page for Suriname'],
+  ['has its own dossier', 'has its own page'],
+  ['See the Jamaica dossier for the little there is.', 'The page for Jamaica has the little there is.'],
+  ['in the Santo Domingo dossier, which cover', 'on the page for Santo Domingo, which cover'],
+  ['Puerto Rico gold shipments in the Puerto Rico dossier', 'gold shipments on the page for Puerto Rico'],
+  ['This dossier has no figure for it; the Santo Domingo dossier gives', 'We have no figure for it from the French side; the page for Santo Domingo gives'],
+  ['are a flow in the Cuba dossier only', 'are on the page for Cuba only'],
+  ['are in the colony dossiers, and by African region in The African societies captives came from', 'are on the pages of the colonies and, by part of Africa, on the map'],
+  ['25-year landings in the colony dossiers', '25-year landings on the pages of the colonies'],
+  ['free people of colour in this dossier', 'free people of colour in this atlas'],
+  ['Some are in the colony dossiers.', 'Some are on the pages of the colonies.'],
+  ['one overlaps another dossier', 'one overlaps another record'],
+  ['Other dossiers hold smaller Jamaican shipments', 'Other records have smaller Jamaican shipments'],
+  ["The dossier's item on August 1640 tells how Kalinago warriors drove English settlers off the island.", 'In August 1640 Kalinago warriors drove English settlers off the island, as the page for St Lucia tells.'],
+  [' in the Panama and Cartagena dossier', ''],
+  [' (central Mexico dossier)', ''],
+  [' (silver dossier)', ''],
+  [' See the dossier on Native enslavement.', ''],
+  ['Modern estimates in the Bahamas dossier put', 'Modern estimates put'],
+  ['The number living there before 1634 is not known to this dossier.', 'We found no number for the people living there before 1634.'],
+  ['quoted elsewhere in this dossier', 'quoted elsewhere in this atlas'],
+  ['other sources in this dossier', 'other sources in this atlas'],
+  ['other parts of the dossier', 'other sources in this atlas'],
+  ['quoted in another item here', 'quoted elsewhere in this atlas'],
+  ['judgement, in the next item', 'judgement'],
+  ['a summary of the dossier as a whole', 'a summary of all we have read on these islands'],
+  ['Aimes, already in this dossier, who', 'Aimes, who'],
+  ['The nearest this dossier comes', 'The nearest we come in Cuba'],
+  ['The period runs past the end of this dossier.', 'The period runs on past 1804, where this atlas ends.'],
+  ['none was read for this dossier', 'we have read none of it'],
+  ['for which this dossier has a figure', 'for which we have a figure'],
+  ["follows this dossier's date for", 'follows the date given here for'],
+  ['which this dossier treats as disputed', 'which we treat as disputed'],
+  ['This dossier follows the best recorded', 'We follow the best recorded'],
+  ['pounds already held for 1752', 'pounds recorded for 1752'],
+  ['quintals already held for the two', 'quintals given for the two'],
+  ['pounds already held for this year', 'pounds given for this year'],
+  ['Same table as the export totals already held.', 'From the same table as the export totals given here.'],
+  ["but outside the checker's reach", 'but could not be opened again for a second check'],
+  [", outside the checker's reach", ''],
+  [", but not through the project's text checker", ''],
+  ['We only have a snippet of 82 cases', 'We have only a search result, on 82 cases'],
+  ['SlaveVoyages flows', 'SlaveVoyages figures'],
+  ['add it to the French flows', 'add it to the sugar sent from the French islands'],
+  [' (see the flows)', ''],
+  [' Every year from 1699 to 1775 is in the series field.', ''],
+  [' The yearly figures are in the tables under series.', ''],
+  ['The sheet has no line for St Lucia and merges Tobago', 'SlaveVoyages has no line for St Lucia and counts Tobago together'],
+  ['our sheet has no St Lucia line and merges Tobago', 'the table we use has no line for St Lucia and counts Tobago together'],
+  ['the local SlaveVoyages table gives', 'the SlaveVoyages table we use gives'],
+  ['A Jamaica query on slavevoyages.org', 'A search for Jamaica on slavevoyages.org'],
+  ['treaties of 1739; see above.', 'treaties of 1739.'],
+  [' (see the observations)', ''],
+  ['The biggest British sugar flow', 'The biggest British sugar trade'],
+  ['The flows here are onward shipments', 'The figures here are onward shipments'],
+  ['; archive.org scan ashorthistoryba00frergoog', ''],
+  ['Both are marked as recalled.', 'Both come from general knowledge.'],
+  ['(recalled)', '(from general knowledge)'],
+  ['(recalled, not checked)', '(from general knowledge, not checked)'],
+  ['(recalled; none was opened)', '(from general knowledge; none was opened)'],
+];
+
+const reworded = (words: string): string => REWORDED.reduce((text, [from, to]) => text.replaceAll(from, to), words);
+
 /** Notes were written for the people who built the atlas. This takes out what points at our own item numbers, and names our files in words. */
 function forReaders(words: string, names: Map<string, string>): string {
   const plain = words.replace(IN_BRACKETS, '').replace(SEE_ITEM, '')
     .split(/(?<=[.?!]['’”"]?)(?<!\b(?:St|Mr|Mrs|Dr|Capt|vol|no|p|pp|c)\.)\s+/)
     .filter((sentence) => !HAS_ITEM.test(sentence)).join(' ');
-  return plain.replace(/\b[a-z]+(?:_[a-z]+)+\b/g, (id) => names.get(id) ?? id).trim();
+  const named = plain.replace(/\b[a-z]+(?:_[a-z]+)+\b/g, (id) => names.get(id) ?? id);
+  return reworded(named).trim();
 }
 
-/** Words with which a note says that a figure does not count someone. */
-const LEFT_OUT = /\b(without|except|excluding|leaves? out|left out|missing|not (included|counted|in)|no line|merges|separate(ly)?)\b/i;
+/** Words with which a note says that a figure does not count someone, or that nobody knows whether it does. */
+const LEFT_OUT = /\b(without|except|excluding|leaves? out|left out|missing|not (included|counted|in)|no line|merges|separate(ly)?|whether)\b/i;
 
 /** Words in a scope that take in the small islands under a larger one, without naming them. */
 const WITH_ALL = /\b(whole colony|dependent islands|Grenadines)\b/;
+
+/** One coast under two names, before and after 1776. */
+const ONE_COAST = ['british_north_america', 'united_states'];
+
+/** Large islands with small ones filed under them. Their records say when they take those in, or leave it open. */
+const MAIN_ISLANDS = new Set(['grenada', 'guadeloupe', 'st_vincent']);
 
 // ---- Places ------------------------------------------------------------------------------------------------------------------------------
 
@@ -402,7 +525,7 @@ class Compiler {
     const key = `${dossier.id}/${id}`;
     const { citation, type, ref, url } = must(dossier.sources.find((source) => source.id === id), `${item.id} rests on a source that ${dossier.id} does not list: ${id}.`);
     // Some citations also say where our own copy of a table lies, which is no help to a reader.
-    this.sources.set(key, tidy({ id: key, citation: citation.replace(/;[^;()]*research\/data\/[^;()]*/g, ''), type, ref: ref?.startsWith('local:') ? undefined : ref, url }));
+    this.sources.set(key, tidy({ id: key, citation: reworded(citation.replace(/;[^;()]*research\/data\/[^;()]*/g, '')), type, ref: ref?.startsWith('local:') ? undefined : ref, url }));
     return key;
   }
 
@@ -523,7 +646,8 @@ class Compiler {
     if (one && other) {
       if (one.place === other.place && one.group !== other.group) return false;
       if (holds(a, b) || holds(b, a)) return true;
-      if (one.group !== other.group || !this.atlas.meets(one.place, other.place)) return false;
+      if (!this.atlas.meets(one.place, other.place)) return false;
+      if (one.group !== other.group) return this.sharesPeople(one, other) || this.sharesPeople(other, one);
       return one.metric === other.metric || (a.step === 'first' && b.step === 'first' && a.goods.some((good) => b.goods.includes(good)));
     }
     if (holds(a, b) || holds(b, a)) return true;
@@ -532,12 +656,27 @@ class Compiler {
     if (flow && second) {
       // Two named parts of one trade, such as raw and white sugar, may stand side by side.
       const parts = flow.from === second.from && flow.to === second.to && [flow, second].every(({ overlap }) => overlap.split('-').length > 3);
-      return flow.leg === second.leg && !parts && this.atlas.meets(flow.from, second.from) && this.atlas.meets(flow.to, second.to);
+      return flow.leg === second.leg && !parts && this.meetsAtSea(flow.from, second.from) && this.meetsAtSea(flow.to, second.to);
     }
     const fact = one ?? other;
     const step = one ? a.step : b.step;
     if (!flow || !fact) return false;
     return step === 'in' ? this.atlas.meets(flow.to, fact.place) : step === flow.leg && this.atlas.meets(flow.from, fact.place);
+  }
+
+  /** True when two ends of a trade may be one coast, which the thirteen colonies and the United States were. */
+  private meetsAtSea(a: string, b: string): boolean {
+    return this.atlas.meets(a, b) || (ONE_COAST.includes(a) && ONE_COAST.includes(b));
+  }
+
+  /** True when a figure for a region and one for a place in it count some of the same people under two names: everyone, and the enslaved. */
+  private sharesPeople(region: PageFact, inside: PageFact): boolean {
+    if (region.metric !== inside.metric || region.basis !== inside.basis || !this.atlas.regionsOf(inside.place).has(region.place)) return false;
+    // Whether Carriacou was in Grenada's count of 1753 is not known.
+    if (MAIN_ISLANDS.has(region.place) && !WITH_ALL.test(region.scope)) return false;
+    const takesIn = (all: PageFact, some: PageFact): boolean => all.group === 'total' || (all.group === 'african_all' && ['african_enslaved', 'african_free'].includes(some.group));
+    // Everyone in a town is more than the colony's count of the enslaved alone can hold.
+    return takesIn(region, inside) || (this.atlas.get(inside.place).kind !== 'town' && takesIn(inside, region));
   }
 
   /** The years in which each mark is on the map. */
@@ -554,8 +693,12 @@ class Compiler {
     const slots = [...groupBy(marks, ({ slot }) => slot).values()];
     // A broad place comes before the places in it, so that a group of islands is not cut down to the one island with a record.
     const depth = ({ at }: Mark): number => sum(at.map((place) => this.atlas.regionsOf(place).size));
-    // A town must not push out the colony that its people are counted in.
-    const isTown = ({ kept }: Mark): boolean => kept.fact !== undefined && this.atlas.get(kept.fact.place).kind === 'town';
+    // A town, or a small island beside a large one, must not push out the colony that it belongs to.
+    const isLesser = ({ kept: { fact } }: Mark): boolean => {
+      if (fact === undefined) return false;
+      const { kind, part_of } = this.atlas.get(fact.place);
+      return kind === 'town' || MAIN_ISLANDS.has(part_of ?? '');
+    };
     const years = new Map(marks.map((mark) => [mark, [] as number[]]));
     for (let year = FIRST; year <= LAST; year += 1) {
       const nearest = slots.flatMap((slot) => {
@@ -564,7 +707,7 @@ class Compiler {
         const rank = (mark: Mark): number[] => [Number(mark.kept.fact?.scope.startsWith('only ') ?? false), gapTo(mark.years, year), ...mark.order];
         return near.sort((a, b) => compare(rank(a), rank(b)) || byId(a, b)).slice(0, 1);
       });
-      const rank = (mark: Mark): number[] => [Number(!mark.kept.flow), Number(mark.wide), Number(isTown(mark)), gapTo(mark.years, year), depth(mark)];
+      const rank = (mark: Mark): number[] => [Number(!mark.kept.flow), Number(mark.wide), Number(isLesser(mark)), gapTo(mark.years, year), depth(mark)];
       nearest.sort((a, b) => compare(rank(a), rank(b)) || byId(a, b));
       const chosen: Mark[] = [];
       for (const mark of nearest) {
@@ -627,14 +770,14 @@ class Compiler {
   }
 
   private event(dossier: FullDossier, item: Happening): AtlasEvent {
+    const { title = item.title, warn = this.cautions(dossier, item.text, [item.year, item.year]) } = EVENT_WORDS[item.id] ?? {};
     return tidy({
-      id: item.id, year: item.year, title: item.title, places: this.placesOf(dossier, item),
-      warn: this.cautions(dossier, item.text, [item.year, item.year]), cite: this.cite(dossier, item, item.text, item.note),
+      id: item.id, year: item.year, title, places: this.placesOf(dossier, item), warn, cite: this.cite(dossier, item, item.text, item.note),
     });
   }
 
   events(): { dossier: FullDossier; event: AtlasEvent }[] {
-    return this.built.flatMap((dossier) => dossier.events.filter((item) => !this.isCopy(item)).map((item) => ({ dossier, event: this.event(dossier, item) })))
+    return this.built.flatMap((dossier) => dossier.events.filter((item) => !this.isCopy(item) && RETOLD[item.id] === undefined).map((item) => ({ dossier, event: this.event(dossier, item) })))
       .sort((a, b) => a.event.year - b.event.year || byId(a.event, b.event));
   }
 
@@ -647,30 +790,13 @@ class Compiler {
 
   private readonly held = new Map<string, FullCite>();
 
-  /**
-   * Some rows rest on a passage whose own figure the rulebook rejects: it says where people lived, and its number is worthless. The row
-   * then points at the source by name, and neither the item nor its number reaches the atlas.
-   */
-  private rejected(id: string): { dossier: FullDossier; item: Entry } | undefined {
-    const dossier = this.built.find((one) => id.startsWith(`${one.id}/`));
-    const file = dossier && this.inputs.sorted.get(dossier.id);
-    const item = dossier && [...dossier.observations, ...dossier.flows].find((entry) => entry.id === id);
-    return item && (file?.facts[id] ?? file?.flows[id])?.rule === 'never' ? { dossier, item } : undefined;
-  }
-
-  private holdingKey(id: string): string {
-    const found = this.rejected(id);
-    return found ? `${found.dossier.id}/source/${found.item.source_ids.join('+')}` : id;
-  }
-
   /** What a row of the holdings rests on: a transfer from curation/transfers.json, or an item of any dossier. */
   private holdingCite(id: string): FullCite {
     const known = this.held.get(id);
     if (known) return known;
     const transfer = id.startsWith('transfer/') ? must(this.inputs.transfers.find((row) => `transfer/${row.id}` === id), `No transfer ${id}.`) : undefined;
-    const rejected = this.rejected(id);
-    const cite = transfer ? this.transferCite(transfer) : rejected ? this.placeCite(id, rejected) : this.itemCite(id);
-    this.held.set(id, cite).set(this.holdingKey(id), cite);
+    const cite = transfer ? this.transferCite(transfer) : this.itemCite(id);
+    this.held.set(id, cite);
     return cite;
   }
 
@@ -691,11 +817,6 @@ class Compiler {
     });
   }
 
-  private placeCite(id: string, { dossier, item }: { dossier: FullDossier; item: Entry }): FullCite {
-    const { sourceIds, verification } = this.cite(dossier, item, '');
-    return { item: this.holdingKey(id), dossier: dossier.id, text: 'Used only for the places it names. It also gives a number of people, which the atlas leaves out.', sourceIds, verification };
-  }
-
   private itemCite(id: string): FullCite {
     const kept = [...this.facts, ...this.flows].find(({ item }) => item.id === id);
     if (kept) return kept.shown.cite;
@@ -712,8 +833,8 @@ class Compiler {
     const ids = unique(rows.flatMap(({ cites }) => cites)).sort();
     const areas = unique(rows.map(({ area }) => area)).filter((area) => !this.atlas.byId.has(area));
     return {
-      rows: rows.map((row) => ({ ...row, cites: row.cites.map((id) => this.holdingKey(id)) })),
-      cites: Object.fromEntries(ids.map((id) => [this.holdingKey(id), light(this.holdingCite(id))])),
+      rows,
+      cites: Object.fromEntries(ids.map((id) => [id, light(this.holdingCite(id))])),
       pages: Object.fromEntries(areas.map((area) => [area, this.atlas.get(must(AREA_PAGES[area], `${area} is no place: name in AREA_PAGES the place whose page tells who held it.`)).id])),
     };
   }
@@ -865,6 +986,8 @@ class Compiler {
     if (place.kind === 'town' || place.kind === 'partner') return [];
     const regions = this.atlas.regionsOf(place.id);
     const meets = (a: Span, b: Span): boolean => a[0] <= b[1] && b[0] <= a[1];
+    // Nobody was counted in Demerara before there was a colony there.
+    const isThere = (years: Span): boolean => place.active[0] <= years[1];
     const members = (region: string, text: string): string[] => this.atlas.named(text).filter((id) => this.atlas.regionsOf(id).has(region));
     const isLeftOut = (text: string): boolean => text.split(/(?<=[.;?!])\s+/).some((sentence) => LEFT_OUT.test(sentence) && this.atlas.named(sentence).includes(place.id));
     const covers = ({ item, shown }: KeptFact): boolean => {
@@ -883,17 +1006,30 @@ class Compiler {
       return named.length > 1 && named.includes(place.id) && !isLeftOut(words);
     };
     const mine = this.facts.filter(({ shown }) => shown.place === place.id);
-    const figures = this.merged(this.facts).map(({ main }) => main).filter((kept) => {
+    // What the place sent or took in, told as a flow, is its own record of those goods.
+    const hasFlow = ({ judged, years }: KeptFact): boolean => {
+      const { act, product } = seriesOf(judged.series, this.rules);
+      const leg = act === undefined ? undefined : STEPS[act];
+      if (leg === undefined || product === undefined) return false;
+      const goods = GOODS_OF[product] ?? [product];
+      return this.flows.some(({ shown, years: when }) => goods.includes(shown.good) && meets(when, years)
+        && (leg === 'in' ? shown.to === place.id : shown.leg === leg && shown.from === place.id));
+    };
+    const joint = this.merged(this.facts).map(({ main }) => main).filter((kept) => {
       const { shown, years } = kept;
-      if (shown.show !== 'line' || !regions.has(shown.place)) return false;
+      if (shown.show !== 'line' || !regions.has(shown.place) || !isThere(years) || hasFlow(kept)) return false;
       const known = mine.filter((own) => own.shown.metric === shown.metric && own.shown.basis === shown.basis && meets(own.years, years));
       const groups = unique(known.map((own) => own.shown.group));
       return !groups.includes(shown.group) && !(shown.group === 'total' && groups.length > 1) && covers(kept);
-    }).map(({ shown, years }): CountedWith => tidy({ place: shown.place, item: shown.id, of: shown.metric, group: shown.group === 'n/a' ? undefined : shown.group, basis: shown.basis, years }));
+    });
+    // Where the Leeward Islands have a figure, the one for all the West Indies has nothing to add.
+    const closer = (a: KeptFact, b: KeptFact): boolean => this.atlas.regionsOf(b.shown.place).has(a.shown.place) && b.years[0] <= a.years[0] && a.years[1] <= b.years[1]
+      && a.shown.metric === b.shown.metric && a.shown.group === b.shown.group && a.shown.basis === b.shown.basis;
+    const figures = joint.filter((kept) => !joint.some((other) => closer(kept, other))).map(({ shown, years }): CountedWith => tidy({ place: shown.place, item: shown.id, of: shown.metric, group: shown.group === 'n/a' ? undefined : shown.group, basis: shown.basis, years }));
     const flows = (['from', 'to'] as const).flatMap((way) => this.flows.filter((kept) => {
       const { shown, years } = kept;
       const own = this.flows.some((other) => other.shown.good === shown.good && other.shown[way] === place.id && meets(other.years, years));
-      return regions.has(shown[way]) && !own && shares(kept, shown[way]);
+      return regions.has(shown[way]) && isThere(years) && !own && shares(kept, shown[way]);
     }).map(({ shown, years }): CountedWith => ({ place: shown[way], item: shown.id, of: shown.good, way, years })));
     const key = ({ item: _item, ...rest }: CountedWith): string => JSON.stringify(rest);
     return [...groupBy([...figures, ...flows], key).values()].flatMap(([first]) => first ?? [])
@@ -985,14 +1121,14 @@ export function toFiles(data: Compiled): Map<string, string> {
   ]);
 }
 
-/** Writes the files. One that an earlier run left behind is reported, for a person to remove: this script deletes nothing. */
+/** Writes the files. One that an earlier run left behind is reported, for a person to remove: this script deletes nothing. `story` belongs to `npm run stories`. */
 export function write(files: Map<string, string>, folder: string): void {
   for (const [path, text] of files) {
     mkdirSync(dirname(join(folder, path)), { recursive: true });
     writeFileSync(join(folder, path), text);
   }
   const left = readdirSync(folder, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile())
-    .map((entry) => relative(folder, join(entry.parentPath, entry.name)).replaceAll('\\', '/')).filter((path) => !files.has(path)).sort();
+    .map((entry) => relative(folder, join(entry.parentPath, entry.name)).replaceAll('\\', '/')).filter((path) => !files.has(path) && !path.startsWith('story/')).sort();
   if (left.length > 0) throw new Error(`No longer compiled, so delete by hand from ${folder}: ${left.join(', ')}`);
 }
 

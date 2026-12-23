@@ -1,6 +1,6 @@
 // Checks what `npm run data` writes against the dossiers and curated tables it was made from. Everything expected here is worked out
 // from those files again, not taken from the compiler.
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -16,6 +16,14 @@ const root = join(import.meta.dirname, '../../..');
 const inputs = load(root);
 const out = compile(inputs);
 const files = toFiles(out);
+
+/** Events that two dossiers tell, and the telling that the map keeps. */
+const RETOLD = new Map([
+  ['ceded_islands/evt/003', 'martinique_guadeloupe/evt/005'], ['taino_kalinago/evt/008', 'martinique_guadeloupe/evt/005'],
+  ['ceded_islands/evt/013', 'taino_kalinago/evt/014'], ['flow_slave_trade/evt/011', 'cuba/evt/010'], ['jamaica/evt/009', 'maroons/evt/010'],
+  ['martinique_guadeloupe/evt/006', 'saint_domingue/evt/002'], ['saint_domingue/evt/008', 'maroons/evt/014'],
+  ['suriname/evt/009', 'maroons/evt/012'], ['suriname/evt/010', 'maroons/evt/013'],
+]);
 
 const YEARS = Array.from({ length: 1804 - 1492 + 1 }, (_, i) => 1492 + i);
 const sorted = [...inputs.sorted.values()];
@@ -92,7 +100,7 @@ describe('what may be shown', () => {
 
   it('shows what was seen only in a search result, or recalled, with that status on it', () => {
     const all = [...everyPage.flatMap(([, data]) => cites(data)), ...[out.factsMap, out.flows, out.events, out.holdings].flatMap(cites)];
-    const mislabelled = all.filter((c) => c.dossier !== 'transfers' && !c.item.includes('/source/') && (c.verification !== entries.get(c.item)?.verification || (c.recalledPart === undefined) !== !entries.get(c.item)?.recalled_part));
+    const mislabelled = all.filter((c) => c.dossier !== 'transfers' && (c.verification !== entries.get(c.item)?.verification || (c.recalledPart === undefined) !== !entries.get(c.item)?.recalled_part));
     expect([...new Set(mislabelled.map((c) => c.item))]).toEqual([]);
     expect(new Set(all.map((c) => c.verification))).toEqual(new Set(['read_in_source', 'search_snippet', 'recalled']));
   });
@@ -116,6 +124,13 @@ describe('what may be shown', () => {
     };
     const slips = [...files].filter(([path]) => path.endsWith('.json')).flatMap(([path, text]) => words(JSON.parse(text)).filter((w) => /\b(obs|flw|evt|rel|eco|life|quo|moc)\/\d|\b[a-z]+_[a-z]+\b/.test(w)).map((w) => `${path}: ${w}`));
     expect(slips).toEqual([]);
+    // Words about how the atlas was made. Mend them in curation, or, in a dossier's text, by a line in REWORDED in pipeline/compile.ts.
+    const WORKING = /\bdossiers?\b|\bchecker\b|\b(search )?snippets?\b|\bitems?\b|\bseries field\b|\bunder series\b|\bflows?\b|(pounds|quintals|totals) already held|\((recalled|see the (flows|observations)|the \w+ dossier)\b|\bobs\b|\.(json|csv|txt|ts)\b|research\/data/i;
+    const said = [...files].filter(([path]) => path.endsWith('.json')).flatMap(([path, text]) => {
+      const sources = path === 'holdings.json' || !text.includes('"sources"') ? [] : (JSON.parse(text) as { sources: { citation: string }[] }).sources.map(({ citation }) => citation.replace(/\(castinstone[^)]*\), item \d+|archive\.org item \d+/, ''));
+      return [...words(JSON.parse(text)), ...sources].filter((w) => WORKING.test(w)).map((w) => `${path}: ${w}`);
+    });
+    expect([...new Set(said)]).toEqual([]);
     expect([...files].filter(([path, text]) => path.endsWith('.json') && text.includes('coord_note')).map(([path]) => path)).toEqual([]);
     expect(everyPage.flatMap(([path, data]) => cites(data).filter((c) => c.text.trim() === '').map((c) => `${path}: ${c.item}`))).toEqual([]);
     expect(everyPage.flatMap(([, data]) => [...data.facts, ...data.flows]).filter((shown) => /\btables\.\w/.test(shown.cite.formula ?? '')).map(({ id }) => id)).toEqual([]);
@@ -123,6 +138,13 @@ describe('what may be shown', () => {
 });
 
 describe('what the map draws', () => {
+  /** Every region that a place lies in. */
+  const above = (id: string, seen = new Set<string>()): Set<string> => {
+    const up = [inputs.rules.parents.get(id), ...Object.entries(inputs.rules.double_counts.holds).filter(([, held]) => held.includes(id)).map(([region]) => region)];
+    for (const next of up) if (next !== undefined && !seen.has(next)) above(next, seen.add(next));
+    return seen;
+  };
+
   const rule = (id: string) => factRules.get(id) ?? flowRules.get(id)!;
   const group = (id: string) => observations.get(id)?.group;
   const marks = [...out.factsMap, ...out.flows.flows];
@@ -147,11 +169,6 @@ describe('what the map draws', () => {
   });
 
   it('never shows a region beside one of its islands, or two figures for one group at one place', () => {
-    const above = (id: string, seen = new Set<string>()): Set<string> => {
-      const up = [inputs.rules.parents.get(id), ...Object.entries(inputs.rules.double_counts.holds).filter(([, held]) => held.includes(id)).map(([region]) => region)];
-      for (const next of up) if (next !== undefined && !seen.has(next)) above(next, seen.add(next));
-      return seen;
-    };
     const clashes = new Set<string>();
     for (const year of YEARS) {
       const drawn = out.factsMap.filter((f) => inside(year, f.drawn));
@@ -163,6 +180,29 @@ describe('what the map draws', () => {
       }
     }
     expect([...clashes]).toEqual([]);
+  });
+
+  it('never counts someone at an island and again in its group under another name, such as "enslaved" and "everyone"', () => {
+    const people = out.factsMap.filter((f) => f.basis !== 'not_people');
+    const holdsAll = (all: string, some: string) => all === 'total' || (all === 'african_all' && ['african_enslaved', 'african_free'].includes(some));
+    const isTown = (id: string) => inputs.places.find((p) => p.id === id)?.kind === 'town';
+    const twice = people.flatMap((region) => people.filter((f) => above(f.place).has(region.place) && f.metric === region.metric && f.basis === region.basis && f.group !== region.group
+      // A town's whole people were not all among the enslaved of the colony. And nobody says whether Carriacou was in Grenada's count of 1753.
+      && (holdsAll(region.group, f.group) || (holdsAll(f.group, region.group) && !isTown(f.place)))
+      && !(region.place === 'grenada' && region.year === 1753 && f.place === 'carriacou')
+      && YEARS.some((year) => inside(year, region.drawn) && inside(year, f.drawn))).map((f) => `${f.id} within ${region.id}`));
+    expect(twice).toEqual([]);
+  });
+
+  it('never shows rum of the British West Indies beside that of their Leeward Islands, though the coast it went to changed its name', () => {
+    const [all, part] = ['flow_sugar/flw/016', 'leeward_islands/flw/009'].map((id) => out.flows.flows.find((f) => f.id === id)!);
+    expect([all!.to, part!.to]).toEqual(['british_north_america', 'united_states']);
+    expect(YEARS.filter((year) => inside(year, all!.drawn) && inside(year, part!.drawn))).toEqual([]);
+  });
+
+  it('does not let the few people of a small island push out those of the large one it belongs to', () => {
+    const drawn = (place: string, group: string, year: number) => out.factsMap.find((f) => f.place === place && f.group === group && f.metric === 'population' && inside(year, f.drawn))?.value;
+    expect([drawn('grenada', 'european', 1750), drawn('carriacou', 'african_all', 1750)]).toEqual([1263, 107]);
   });
 
   it('shows a record in its own years, or as the nearest one within 12 years, and one voyage only in its own', () => {
@@ -283,7 +323,7 @@ describe('places', () => {
   it('tells everything in a dossier on some page: what concerns one island on its own, the rest on the card of its group', () => {
     const shown = new Set(everyPage.flatMap(([, data]) => [...data.ties, ...data.life, ...data.economy, ...data.motherCountry, ...data.events].map((x) => x.id)));
     const items = compiled.flatMap((d) => [...d.relations, ...d.life, ...d.economy, ...d.mother_country, ...d.events]);
-    expect(items.filter((x) => !shown.has(x.id)).map((x) => x.id)).toEqual([]);
+    expect(items.filter((x) => !shown.has(RETOLD.get(x.id) ?? x.id)).map((x) => x.id)).toEqual([]);
     const said = (pick: (d: { disputes: string[]; gaps: string[] }) => string[]) => compiled.filter((d) => out.pages.has(d.id)).map((d) => [d.id, pick(d).length, new Set([...out.pages.values()].filter((p) => inputs.places.find((q) => q.id === p.place.id)?.dossier === d.id).flatMap(pick)).size] as const);
     expect([...said((d) => d.disputes), ...said((d) => d.gaps)].filter(([, all, there]) => all !== there)).toEqual([]);
   });
@@ -309,6 +349,17 @@ describe('places', () => {
     });
     expect(astray).toEqual([]);
   });
+
+  it('says "counted with" only where the source counted the place, and the place had no figure of its own', () => {
+    const years = (id: string, of: string, region: string) => (page(id).countedWith ?? []).filter((c) => c.of === of && c.place === region).map((c) => c.years[0]);
+    // The source of 1753 does not say whether Carriacou was counted. The census of 1777 took it in.
+    expect(years('carriacou', 'population', 'grenada')).not.toContain(1753);
+    expect(years('carriacou', 'population', 'grenada')).toContain(1777);
+    expect(years('demerara', 'captives', 'dutch_guianas')).toEqual([1726, 1751, 1776]);
+    // Antigua's own sugar of 1770 is told as a flow.
+    expect(page('antigua').flows.some((f) => f.good === 'sugar' && f.yearFrom === 1770)).toBe(true);
+    expect(years('antigua', 'sugar_exported', 'british_west_indies')).not.toContain(1770);
+  });
 });
 
 describe('events', () => {
@@ -317,9 +368,24 @@ describe('events', () => {
   it('carries every event of the slider\'s years, with its year, and puts it on the page of each place it names', () => {
     const shown = new Map(out.events.map((e) => [e.id, e]));
     const copies = new Set(compiled.flatMap((d) => d.events).filter((e) => 'from_dossier' in e && inputs.sorted.has(String(e.from_dossier))).map((e) => e.id));
-    expect(dated.filter((e) => e.year <= 1804 && !copies.has(e.id) && shown.get(e.id)?.year !== e.year).map((e) => e.id)).toEqual([]);
+    expect(dated.filter((e) => e.year <= 1804 && !copies.has(e.id) && !RETOLD.has(e.id) && shown.get(e.id)?.year !== e.year).map((e) => e.id)).toEqual([]);
     expect(out.events.filter((e) => e.year < 1492 || e.year > 1804)).toEqual([]);
     expect(out.events.filter((e) => e.places.some((p) => !page(p).events.some((x) => x.id === e.id))).map((e) => e.id)).toEqual([]);
+  });
+
+  it('tells an event once, and leaves a telling out only for another of the same year and people', () => {
+    const texts = new Map(dated.map((e) => [e.id, e]));
+    const shown = new Map(out.events.map((e) => [e.id, e]));
+    for (const [left, kept] of RETOLD) {
+      expect([left, shown.has(left)]).toEqual([left, false]);
+      expect([left, shown.get(kept)?.year]).toEqual([left, texts.get(left)?.year]);
+    }
+    // The kept telling stands at every place that the other named.
+    expect(shown.get('martinique_guadeloupe/evt/005')?.places).toEqual(expect.arrayContaining(['dominica', 'guadeloupe', 'kalinago', 'martinique', 'st_vincent']));
+    expect(shown.get('taino_kalinago/evt/014')?.places).toEqual(expect.arrayContaining(['baliceaux', 'garifuna', 'roatan', 'st_vincent']));
+    expect(shown.get('maroons/evt/014')?.places).toEqual(['bahoruco', 'saint_domingue', 'santo_domingo']);
+    expect(shown.get('saint_domingue/evt/002')?.places).toEqual(['guadeloupe', 'martinique', 'saint_domingue']);
+    expect(shown.get('maroons/evt/010')?.places).toEqual(['jamaica', 'trelawny_town']);
   });
 
   it('keeps later events, such as the end of the British trade in 1807, on the pages', () => {
@@ -336,7 +402,7 @@ describe('events', () => {
   it('names every place of an event that touched several', () => {
     const places = (id: string) => out.events.find((e) => e.id === id)?.places;
     expect(places('barbados/evt/002')).toEqual(expect.arrayContaining(['barbados', 'st_kitts']));
-    expect(places('ceded_islands/evt/013')).toEqual(expect.arrayContaining(['garifuna', 'st_vincent']));
+    expect(places('taino_kalinago/evt/014')).toEqual(expect.arrayContaining(['garifuna', 'st_vincent']));
     expect(places('barbados/evt/008')).toEqual(expect.arrayContaining(['barbados', 'bridgetown']));
   });
 
@@ -357,7 +423,8 @@ describe('the removal of the Garifuna', () => {
     ].filter((x) => !x.warn).map((x) => `${path}: ${x.id}`));
     expect(bare).toEqual([]);
     expect(page('st_vincent').facts.filter((f) => [4633, 5080].includes(f.value ?? 0)).every((f) => (f.warn ?? '').length > 20)).toBe(true);
-    expect(out.events.find((e) => e.id === 'ceded_islands/evt/013')?.warn).toBeTruthy();
+    // The events of 1797 give no number, and the caution says why.
+    expect(out.events.find((e) => e.id === 'taino_kalinago/evt/014')?.warn).toMatch(/2,248 .*2,026 .*search results/);
   });
 
   it('draws the voyage to Roatán once', () => {
@@ -435,6 +502,9 @@ describe('the files', () => {
     const folder = mkdtempSync(join(tmpdir(), 'atlas-'));
     write(files, folder);
     expect(readFileSync(join(folder, 'places.json'), 'utf8')).toBe(files.get('places.json'));
+    // The page texts are written by a script of their own.
+    mkdirSync(join(folder, 'story'));
+    writeFileSync(join(folder, 'story/barbados.json'), '{}');
     write(files, folder);
     writeFileSync(join(folder, 'place/atlantis.json'), '{}');
     expect(() => write(files, folder)).toThrow('place/atlantis.json');

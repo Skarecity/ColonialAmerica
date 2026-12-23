@@ -2,7 +2,7 @@
 // cites. The passages are the compiler's own: nothing here words a passage or a source.
 import { mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { FullCite, PageData, Source } from '../src/model/data.ts';
+import type { FullCite, PageData, PageTie, Quote, Source } from '../src/model/data.ts';
 import type { Story, StoryFile } from '../src/pages/types.ts';
 import { compile } from './compile.ts';
 import type { Compiled } from './compile.ts';
@@ -18,11 +18,12 @@ export function citedBy(story: Story): string[] {
   return [...new Set([...lines.flatMap(({ cites }) => cites), ...story.ties.map(({ item }) => item), ...story.voices.map(({ item }) => item)])].sort(byText);
 }
 
-/** The passages of a compiled atlas by item, and its sources by id. */
-export interface Shelf { cites: Map<string, FullCite>; sources: Map<string, Source> }
+/** The passages, quotations and relations of a compiled atlas by item, and its sources by id. */
+export interface Shelf { cites: Map<string, FullCite>; quotes: Map<string, Quote>; ties: Map<string, PageTie>; sources: Map<string, Source> }
+const emptyShelf = (): Shelf => ({ cites: new Map(), quotes: new Map(), ties: new Map(), sources: new Map() });
 
 /** Everything the compiler has worded, or that and what is on a shelf already. */
-export function shelve({ pages, trades }: Compiled, { cites, sources }: Shelf = { cites: new Map(), sources: new Map() }): Shelf {
+export function shelve({ pages, trades }: Compiled, { cites, quotes, ties, sources }: Shelf = emptyShelf()): Shelf {
   const walk = (value: unknown): void => {
     if (Array.isArray(value)) value.forEach(walk);
     else if (typeof value === 'object' && value !== null) {
@@ -33,9 +34,11 @@ export function shelve({ pages, trades }: Compiled, { cites, sources }: Shelf = 
   const files: PageData[] = [...pages.values(), ...trades.values()];
   for (const file of files) {
     walk(file);
+    for (const quote of file.quotes) quotes.set(quote.cite.item, quote);
+    for (const tie of file.ties) ties.set(tie.cite.item, tie);
     for (const source of file.sources) sources.set(source.id, source);
   }
-  return { cites, sources };
+  return { cites, quotes, ties, sources };
 }
 
 /**
@@ -45,14 +48,17 @@ export function shelve({ pages, trades }: Compiled, { cites, sources }: Shelf = 
 function only(dossier: FullDossier, wanted: Set<string>): FullDossier {
   const passage = (item: Entry & { text: string }, note?: string): LifeItem => ({ ...item, aspect: '', period: '', note });
   const { flows, economy, life, relations, mother_country, events, primary_quotes, observations } = dossier;
+  const isRead = ({ verification }: Entry): boolean => verification === 'read_in_source';
   const told = [
-    ...[flows, economy, life, relations, mother_country, events].flat().map((item) => passage(item, item.note)),
+    ...[flows, economy, life, mother_country, events].flat().map((item) => passage(item, item.note)),
     // The compiler gives a quotation without its note.
-    ...primary_quotes.map((item) => passage(item)),
+    ...primary_quotes.filter((item) => !isRead(item)).map((item) => passage(item)),
   ];
   return {
     ...dossier, observations: observations.filter(({ id }) => wanted.has(id)), life: told.filter(({ id }) => wanted.has(id)),
-    flows: [], economy: [], relations: [], mother_country: [], events: [], primary_quotes: [], disputes: [], gaps: [],
+    // These two stay what they are, for a page shows the author of a quotation and the years of a relation.
+    primary_quotes: primary_quotes.filter((item) => wanted.has(item.id) && isRead(item)), relations: relations.filter(({ id }) => wanted.has(id)),
+    flows: [], economy: [], mother_country: [], events: [], disputes: [], gaps: [],
   };
 }
 
@@ -62,7 +68,11 @@ const unsorted = (place: string): JudgedFact => ({ kind: 'estimated', model: nul
 export function compileStories(inputs: Inputs, stories: Story[], atlas: Compiled = compile(inputs)): Map<string, StoryFile> {
   const shelf = shelve(atlas);
   const never = new Set([...inputs.sorted.values()].flatMap(({ facts, flows }) => [...Object.entries(facts), ...Object.entries(flows)]).filter(([, { rule }]) => rule === 'never').map(([id]) => id));
-  const missing = new Set(stories.flatMap(citedBy).filter((id) => !shelf.cites.has(id)));
+  const voices = (story: Story): string[] => [...new Set(story.voices.map(({ item }) => item))];
+  const ties = (story: Story): string[] => [...new Set(story.ties.map(({ item }) => item))];
+  const missing = new Set(stories.flatMap((story) => [
+    ...citedBy(story).filter((id) => !shelf.cites.has(id)), ...voices(story).filter((id) => !shelf.quotes.has(id)), ...ties(story).filter((id) => !shelf.ties.has(id)),
+  ]));
   for (const id of missing) if (never.has(id)) throw new Error(`A page cites ${id}, which curation/facts keeps out of the atlas.`);
   const homes = [...new Set([...missing].map((id) => id.split('/')[0] ?? ''))].sort(byText);
   if (homes.length > 0) {
@@ -87,7 +97,17 @@ export function compileStories(inputs: Inputs, stories: Story[], atlas: Compiled
       if (!source) throw new Error(`curation/pages/${story.id}.json rests on the source ${id}, which no dossier lists.`);
       return source;
     });
-    return [story.id, { ...story, cites: Object.fromEntries(cites.map((cite) => [cite.item, cite])), sources }];
+    const quotes = voices(story).map((id) => {
+      const quote = shelf.quotes.get(id);
+      if (!quote) throw new Error(`curation/pages/${story.id}.json lets ${id} speak, which is no quotation read in its source.`);
+      return quote;
+    });
+    const records = ties(story).map((id) => {
+      const tie = shelf.ties.get(id);
+      if (!tie) throw new Error(`curation/pages/${story.id}.json ties two parties by ${id}, which is no relation.`);
+      return tie;
+    });
+    return [story.id, { ...story, quotes, records, cites: Object.fromEntries(cites.map((cite) => [cite.item, cite])), sources }];
   }));
 }
 

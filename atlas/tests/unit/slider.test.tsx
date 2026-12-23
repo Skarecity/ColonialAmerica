@@ -52,8 +52,8 @@ describe('how many places have a record', () => {
       const year = coverage.first + i;
       expect(outOf).toBeLessThanOrEqual(drawn.filter((row) => isActive(row, year) && spotOf(row, year)).length);
     });
-    // Trelawny Town was taken to Nova Scotia in 1796.
-    expect(placeCounts(real, 1795, 1796).map(({ outOf }) => outOf)).toEqual([58, 57]);
+    // In 1796 Trelawny Town was taken to Nova Scotia, and until 1797 the island of Baliceaux is on the map.
+    expect(placeCounts(real, 1795, 1798).map(({ outOf }) => outOf)).toEqual([58, 58, 58, 57]);
   });
   it('never finds more places than there are, in any year of the real data', () => {
     const counts = placeCounts(real, coverage.first, coverage.last);
@@ -72,16 +72,16 @@ describe('how many places have a record', () => {
 });
 
 describe('the words', () => {
-  const whole = (counted: number) => sentence({ counted, together: 0, outOf: 55 }).map(({ text }) => text).join('');
-  const narrow = (counted: number) => sentence({ counted, together: 0, outOf: 55 }).map(({ text, spare }) => (spare ? '' : text)).join('');
+  const whole = (counted: number) => sentence({ counted, together: 0, outOf: 55 });
+  const narrow = (counted: number) => sentence({ counted, together: 0, outOf: 55 }, true);
   it('says how many places in one sentence', () => {
     expect(whole(15)).toBe('15 of 55 places have a record of how many people lived there');
     expect(whole(1)).toBe('1 of 55 places has a record of how many people lived there');
     expect(whole(0)).toBe('no record found of how many people lived in any of 55 places');
   });
-  it('still reads as a sentence on a narrow screen', () => {
-    expect(narrow(15)).toBe('15 of 55 have a record of people');
-    expect(narrow(1)).toBe('1 of 55 has a record of people');
+  it('still says on a narrow screen that the record is of people', () => {
+    expect(narrow(15)).toBe('15 of 55 places record people');
+    expect(narrow(1)).toBe('1 of 55 places records people');
     expect(narrow(0)).toBe('no record of how many lived');
   });
   it('keeps the kinds of record apart, and leaves out a kind that has none', () => {
@@ -137,7 +137,7 @@ describe('the markup', () => {
     expect(input).toMatch(/aria-valuetext="1788: \d+ of \d+ places have a record of how many people lived there\. .+"/);
   });
   it('says in the panel why the movements have no number, and only until they are counted apart', () => {
-    const why = 'have not been counted apart';
+    const why = 'not yet counted apart';
     const told = { ...coverage, people: coverage.facts, goods: coverage.events };
     atlas.setYear(1788);
     const html = renderToStaticMarkup(<TimeSlider coverage={told} data={real} />);
