@@ -17,7 +17,7 @@ Every script is in `jobs/`; `@WORK@` in them stands for a working folder outside
 Release 1 is M1 and M2 with the place pages and the sugar works. It is built from a commit, never from the working folder, after the map's second look and the fact check's second look.
 
 ## Open
-- **This state is not a release.** Release 1 is ad85dc5. Release 1.1 follows from the mended words, the years, the chapter and the slider, when the browser tests and the last looks are through. 1,492 unit and data tests pass at this state.
+- Release 1 is on the owner's page. Release 1.1 is the next commit after the mended words, the years and the chapter whose browser tests pass; the slider is not in it, because its reviewer found that the marks do not find their places while Play runs (`jobs/r_slider.js`, being mended).
 - Release 1 is ad85dc5. All 13 browser tests passed there in one run alone on the machine, at the unchanged limit of 90 s (23 December, 18:48 to 18:53 UTC, 4.8 minutes); 1,389 unit and data tests; check.py on 94 of 94 dossiers.
 - The sugar works: a small open box at the south-east corner of the boiling house wall, a front leg that comes through one skirt, and a blurred side of the ripe cane from near. For the next build of the model.
 - Dragging through the years with all four layers on: the flat map keeps up (57 ms between two pictures in the middle case) but stops now and then: for up to 0.66 s in a pull by hand, and up to 1.06 s of script for one step of five years with the profiler on; the raised map lags behind the hand on a machine without a graphics card. A real card was not tested. First job after release 1 (`jobs/r_slider.js`).

@@ -123,7 +123,7 @@ Rulings:
 
 ### For the data job 'gaps', 17:06
 - Add to your list: `maroons/obs/026` (Jamaica's Maroons, counted 1749: 664) is missing from `facts-map.json`, so the map at 1750 draws about 940 (1739, estimated) while the card says 664. The map gets the nearer count, by the same rule as every other place.
-- `public/data` stands at 5.98 MB without stories, with 6 MB as the limit of the test. Do not raise the limit. If your records do not fit, say so and name what could go.
+- `public/data`: a reader waits for the files at the start (test: under 1.45 MB, 1.36 now) and for the page of one place (test: under 330 KB, Jamaica 312). The sum has a wide limit of 8 MB. This rule replaces the old limit of 6 MB for the sum. If your records do not fit, say so and name what could go; do not raise a limit.
 
 ### For the data job 'gaps', 17:16: also yours, before release 1 (from the second look at the sugar job)
 - Goods words about captive people that still stand. Reword (REWORDED, or the file that words them): saint_domingue `summary` ('supplied food and captives on the side'), dutch_antilles/evt/004, flow_slave_trade/rel/001, rel/009 and moc/001, suriname/moc/004 ('slave-supply licence', 'supply captives', 'failed to deliver'), and the rows listed in `audit_later.md` in the scratch folder of this wave ('stand-in', 'quoted under', the bare 'Do not add'). Quotations stay as they are. Widen the passage test so that it finds 'supply', 'supplied', 'slave-supply' and 'deliver' near captives, slaves or enslaved people.

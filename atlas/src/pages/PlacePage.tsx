@@ -235,13 +235,15 @@ export function PlaceView({ file, story, data, year, openPlace, folded = false }
         {/* The chapter of the year comes first, on the low sheet of a phone too: the introduction may tell of another time. */}
         {story && chapter && <Chapter chapter={chapter} story={story} />}
         <Lede file={file} story={story} />
+        {/* A page without a story has nothing else to show on the low sheet than who lived there. */}
+        {!story && folded && <Card {...shared} file={file} data={data} />}
       </div>
       <div className="tbl-body pg-body" ref={body} inert={folded}>
         {shown.length > 1 && <nav className="tbl-links pg-links" aria-label="On this page">
           {SECTIONS.filter(({ id }) => shown.includes(id)).map(({ id, link }) => <button key={id} type="button" className="tbl-link" onClick={() => goTo(id)}>{link}</button>)}
         </nav>}
         <Family {...shared} place={file.place} data={data} />
-        {!story && <Card {...shared} file={file} data={data} />}
+        {!story && !folded && <Card {...shared} file={file} data={data} />}
         {SCENES[file.place.id] && <SceneView scene={SCENES[file.place.id]!} year={year} />}
         <Picture id={file.place.id} year={year} />
         {SECTIONS.map(({ id, Part }) => <div key={id} id={`pg-${id}`} className="pg-part" tabIndex={-1}><Part {...props} /></div>)}

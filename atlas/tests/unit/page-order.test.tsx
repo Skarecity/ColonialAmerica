@@ -82,6 +82,13 @@ describe('the chapter of the year', () => {
     }
   });
 
+  it('shows on the low sheet who lived there, where no story is written, and shows it once', () => {
+    for (const id of ['cayenne', 'st_john', 'jamaica']) {
+      const parts = (folded: boolean) => page(load(id), 1789, null, folded).split('<div class="tbl-body').map((part) => part.split('In short').length - 1);
+      expect([id, parts(true), parts(false)]).toEqual([id, [1, 0], [0, 1]]);
+    }
+  });
+
   it('keeps the headings in order on every page: none is more than one step below the one before', () => {
     for (const { id } of shown) for (const year of [1500, 1680, 1788]) {
       const file = load(id);
