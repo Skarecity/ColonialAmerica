@@ -2,7 +2,7 @@
 // said for the chosen year. No drawing here. Nothing is added up.
 import { scaleLinear } from 'd3-scale';
 import type { CountedWith, Line, PageFact, PageFlow, PlaceFile, Span } from '../../model/data.ts';
-import { isUnread, nearest, range, UNREAD } from '../../model/rules.ts';
+import { isUnread, nearest, range, reaches, UNREAD } from '../../model/rules.ts';
 import type { Cite, Kind } from '../../model/types.ts';
 
 /** The order everywhere on the page, the same as on the map. `noun` follows a number. */
@@ -231,8 +231,15 @@ function nobodyTwice(facts: PageFact[], year: number): PageFact[] {
 
 /** The records of the nearest year. Two witnesses to one year are both heard. */
 function recordsNear(rows: PageFact[], year: number): PageFact[] {
+  const able = rows.filter((row) => reaches(row, year));
+  const near = nearest(able, year);
+  return near.state === 'none' ? [] : able.filter((row) => row.year === near.item.year);
+}
+
+/** The year of the nearest record that is near enough and still may not speak for the chosen one, or null where there is none. */
+export function cutOff(rows: PageFact[], year: number): number | null {
   const near = nearest(rows, year);
-  return near.state === 'none' ? [] : rows.filter((row) => row.year === near.item.year);
+  return near.state === 'near' && !reaches(near.item, year) ? near.item.year : null;
 }
 
 /** The groups in one breath, and after them the total, which is none of them. */

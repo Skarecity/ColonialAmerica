@@ -185,20 +185,20 @@ describe('a page whose year is moved under the reader', () => {
     expect(Math.abs(topOf(heading) - stood)).toBeLessThanOrEqual(1);
   });
 
-  it('does not shut a table that the reader is in: Saint-Domingue from 1795 to 1794, in the other figures for goods', () => {
+  it('does not shut a table that the reader is in: Saint-Domingue from 1792 to 1791, in the other figures for goods', () => {
     open('saint_domingue', true);
-    show(1795);
+    show(1792);
     const table = sheet.querySelectorAll('details[open]').find((one) => one.textContent.startsWith('Other figures for goods'))!;
     const row = table.querySelectorAll('tr').at(-3)!;
     readAt(row);
     const stood = topOf(row);
-    show(1794);
+    show(1791);
     expect(table.hasAttribute('open')).toBe(true);
     expect(Math.abs(topOf(row) - stood)).toBeLessThanOrEqual(1);
     // Nobody is in it now, so the slider folds it as it folds it for everyone.
-    show(1795);
+    show(1792);
     sheet.scrollTop = 0;
-    show(1794);
+    show(1791);
     expect(table.hasAttribute('open')).toBe(false);
   });
 

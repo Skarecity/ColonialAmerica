@@ -240,8 +240,9 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
       holderLine(holder));
     const sure = year <= (SURE_UNTIL[id] ?? 0);
     const small = !sure && (rank < 0 || (narrow() && (rank > 26 || spot[1] < 9)));
-    // On a narrow screen, and for a group of islands, the great blocks look for their room before any other.
-    const great = list.reduce((sum, { low }) => sum + low, 0) > MANY && (narrow() || rank < 0);
+    // On a narrow screen, and for a group of islands, the great blocks look for their room before any other. Great is where many people were
+    // counted, even if the block can draw only some of them, as in Santo Domingo in 1788.
+    const great = Math.max(list.reduce((sum, { low }) => sum + low, 0), showing ? mark?.total?.low ?? 0 : 0) > MANY && (narrow() || rank < 0);
     return {
       id, at: spot, shores: shoresOf(id), dot, spare: !nation && !!plate, plate, name: nation && !plate && !wanted && told.has(id) ? undefined : name,
       rank: 10 + (great ? rank < 0 ? 2 : rank / 20 : rank < 0 ? town ? 75 : 60 : native && !plate ? Math.min(rank, 9) : rank), side: SIDE[id], ground: GROUND[id],

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 import type { PageFact, PlaceFile, PlaceRow } from '../../src/model/data.ts';
-import { layout, peopleOf, repick, toldFor } from '../../src/pages/sections/people-chart.ts';
+import { cutOff, layout, peopleOf, repick, toldFor } from '../../src/pages/sections/people-chart.ts';
 import { People } from '../../src/pages/sections/People.tsx';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../../public/data/${path}`, import.meta.url), 'utf8'));
@@ -182,9 +182,36 @@ describe('the chosen year', () => {
     expect(told('st_thomas', 1691)[0]).toEqual([1691, undefined, '555 enslaved people (only people on the tax lists) and 389 white people, counted']);
     expect(told('st_croix', 1745)[0]).toEqual([1745, 'only people on the tax lists', '2,878 enslaved people, counted']);
     // In a year that has both, the count of everyone speaks.
-    const [row] = peopleOf(load('st_thomas')).rows.filter(({ group }) => group === 'african_enslaved');
+    const row = peopleOf(load('st_thomas')).rows.find(({ group, reach }) => group === 'african_enslaved' && reach === undefined);
     const both = [{ scope: 'only people on the tax lists', value: 70 }, { scope: 'whole', value: 90 }].map((over, i) => ({ ...row!, year: 1700, ...over, id: `test/obs/${i}` }));
     expect(toldFor(both, 1700).flatMap(({ facts }) => facts.map(({ value }) => value))).toEqual([90]);
+  });
+
+  test('no figure is told across a break, at any place in any year', () => {
+    const breaks = JSON.parse(readFileSync(new URL('../../../curation/breaks.json', import.meta.url), 'utf8')) as { places: string[]; year: number; groups?: string[]; items?: string[] }[];
+    const across: string[] = [];
+    let told = 0;
+    for (const file of readdirSync(new URL('../../public/data/place/', import.meta.url))) {
+      const { rows } = peopleOf(load(file.replace('.json', '')));
+      for (let year = 1492; year <= 1804; year += 1) for (const fact of toldFor(rows, year).flatMap(({ facts }) => facts)) {
+        told += 1;
+        const cut = breaks.some((row) => (row.items ? row.items.includes(fact.id) : row.places.includes(fact.place) && (row.groups === undefined || row.groups.includes(fact.group)))
+          && (fact.years ?? [fact.year, fact.year])[1] < row.year !== year < row.year && year !== fact.year);
+        if (cut) across.push(`${file} ${year}: ${fact.id} of ${fact.year}`);
+      }
+    }
+    expect(told).toBeGreaterThan(5000);
+    expect(across).toEqual([]);
+  });
+
+  test('where only a figure from before or after a break is near, the page names its year and tells no number', () => {
+    // Slavery was ended in 1794, and nobody was counted again until it was back.
+    for (const [place, year, near] of [['guadeloupe', 1796, 1790], ['guadeloupe', 1798, 1802], ['cayenne', 1796, 1789], ['saint_domingue', 1795, 1790], ['barbados', 1620, 1627]] as const) {
+      const { rows } = peopleOf(load(place));
+      expect([place, year, toldFor(rows, year).filter(({ facts }) => facts.some(({ group }) => group !== 'indigenous')), cutOff(rows, year)]).toEqual([place, year, [], near]);
+      expect(textOf(html(load(place), year))).toContain(`No record found of how many people there were in ${year}. The nearest figure, of ${near}, does not stand for this year`);
+    }
+    expect(cutOff(peopleOf(load('barbados')).rows, 1690)).toBe(null);
   });
 
   test('a part speaks only where no record covers the whole', () => {

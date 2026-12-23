@@ -19,6 +19,9 @@ export function nearest<T extends { year: number }>(items: T[], year: number, ma
   return { state: gap === 0 ? 'exact' : 'near', item: best, gap };
 }
 
+/** History rule: a record may speak for other years only up to a break. A colony before a conquest or the end of slavery is not the one after it. */
+export const reaches = ({ reach }: { reach?: [number, number] }, year: number): boolean => reach === undefined || (reach[0] <= year && year <= reach[1]);
+
 /** History rule: evidence that is a range stays a range, and a missing number is null, never zero or a guess. */
 export function range(f: { value: number | null; low?: number; high?: number }): [number, number] | null {
   const low = f.low ?? f.value;

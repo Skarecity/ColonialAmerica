@@ -350,6 +350,28 @@ describe('trade', () => {
     ]);
   }, 60_000);
 
+  it('tells no shipment across a break, at any place in any year, and says so where nothing else is left', () => {
+    const breaks = JSON.parse(readFileSync(new URL('../../../curation/breaks.json', import.meta.url), 'utf8')) as { places: string[]; year: number; groups?: string[]; items?: string[] }[];
+    const touches = (row: (typeof breaks)[number], flow: PageFlow) => (row.items ? row.items.includes(flow.id) : !row.groups && [flow.from, flow.to].some((id) => row.places.includes(id)));
+    let told = 0;
+    const across: string[] = [];
+    for (const { id } of places.filter(({ built, partial }) => built || partial)) {
+      const file = load(id);
+      for (const year of YEARS_ALL) for (const { flow } of ribbons(file, year)) {
+        told += 1;
+        if (breaks.some((row) => touches(row, flow) && ((flow.yearTo < row.year && row.year <= year) || (year < row.year && row.year <= flow.yearFrom)))) across.push(`${id} ${year}: ${flow.id}`);
+      }
+    }
+    expect(told).toBeGreaterThan(2000);
+    expect(across).toEqual([]);
+    // The sugar, coffee, cotton and indigo of 1788 are not those of the years of war.
+    const text = words(html(Trade, load('saint_domingue'), 1794)).replace(/\s+/g, ' ');
+    expect(text).not.toMatch(/, 1788, the nearest record to 1794/);
+    expect(text).toContain('No record found, for 1794, of how much was brought in. The nearest, for 1780 to 1789, does not stand for this year');
+    // Taken in 1781, St Eustatius is not told by its trade of 1779 afterwards.
+    expect(words(html(Trade, load('st_eustatius'), 1785)).replace(/\s+/g, ' ')).not.toMatch(/nearest record to 1785/);
+  });
+
   it('on Saint-Domingue in 1788 warns of smuggling once in what stands open, and keeps the other figures folded', () => {
     const markup = html(Trade, load('saint_domingue'), 1788);
     const open = markup.replace(/<details class="pg-twin">.*?<\/details>/gs, '');
@@ -358,9 +380,9 @@ describe('trade', () => {
     expect(open).not.toContain('pg-twin');
     expect(markup).toContain('<details class="pg-twin"><summary>Other figures for goods (11)</summary>');
     for (const figure of ['68,151,180', '6,286,126', '930,016', '163,405,220']) expect(words(partsOf(markup).others)).not.toContain(figure);
-    // The figures of 1801 open it only from the year in which they are nearer than the shipments of 1788.
+    // The figures of 1801 open it from 1792 on: after the rising of August 1791 the shipments of 1788 speak for no year.
     const opens = (year: number) => html(Trade, load('saint_domingue'), year).includes('<details class="pg-twin" open=""><summary>Other figures');
-    expect([1789, 1794, 1795, 1801].map(opens)).toEqual([false, false, true, true]);
+    expect([1789, 1791, 1792, 1795, 1801].map(opens)).toEqual([false, false, true, true, true]);
   });
 
   it('folds the charts that have no figure within twelve years under a line with the good and its years, after all that has one', () => {

@@ -1082,12 +1082,12 @@ class Compiler {
   }
 
   /** True when a break of curation/breaks.json touches this figure or line. */
-  private touches({ id, at, kept: { fact } }: Mark, { places, groups, items }: Break): boolean {
+  private touches({ id, at, kept: { fact } }: Pick<Mark, 'id' | 'at' | 'kept'>, { places, groups, items }: Break): boolean {
     return items ? items.includes(id) : at.some((place) => places.includes(place)) && (groups === undefined || (fact !== undefined && groups.includes(fact.group)));
   }
 
   /** The furthest years a mark may be carried to: twelve to each side, but never across a break, nor to a year in which its place was not there. */
-  private reachOf(mark: Mark, breaks: Break[]): Span {
+  private reachOf(mark: Pick<Mark, 'id' | 'at' | 'kept' | 'years' | 'once'>, breaks: Break[]): Span {
     const { years, once, at } = mark;
     if (once) return years;
     const active = at.map((place) => this.atlas.get(place).active);
@@ -1430,12 +1430,22 @@ class Compiler {
       return ids.length > 0 ? ids : undefined;
     };
     return {
-      facts: counts.map(({ main, also }) => tidy({ ...main.shown, holds: heldBy(main), also: also.length > 0 ? also.map(({ shown }) => shown) : undefined }))
+      facts: counts.map(({ main, also }) => tidy({ ...main.shown, reach: this.shortReach(main), holds: heldBy(main), also: also.length > 0 ? also.map(({ shown }) => shown) : undefined }))
         .sort((a, b) => byText(a.metric, b.metric) || byText(a.group, b.group) || a.year - b.year || byId(a, b)),
       lines: this.lines(counts.map(({ main }) => main)),
-      flows: trades.map(({ main, also }) => tidy({ ...main.shown, holds: heldBy(main), also: also.length > 0 ? also.map(({ shown }) => shown) : undefined }))
+      flows: trades.map(({ main, also }) => tidy({ ...main.shown, reach: this.shortReach(main), holds: heldBy(main), also: also.length > 0 ? also.map(({ shown }) => shown) : undefined }))
         .sort((a, b) => byText(a.overlap, b.overlap) || a.yearFrom - b.yearFrom || byId(a, b)),
     };
+  }
+
+  /** The years for which a figure for people or a shipment may speak on a page, where that is less than twelve to each side. The map keeps to the same years. */
+  private shortReach({ shown, item, years }: KeptFact | KeptFlow): Span | undefined {
+    const isFlow = 'good' in shown;
+    if (!isFlow && shown.basis === 'not_people') return undefined;
+    const [at, kept] = isFlow ? [[shown.from, shown.to], { flow: shown }] : [[shown.place], { fact: shown }];
+    const inside = ([from, to]: Span): Span => [Math.max(from, FIRST), Math.min(to, LAST)];
+    const [own, full] = [inside(this.reachOf({ id: item.id, at, kept, years, once: false }, this.inputs.breaks)), inside([years[0] - REACH, years[1] + REACH])];
+    return own[0] === full[0] && own[1] === full[1] ? undefined : own;
   }
 
   private lines(facts: KeptFact[]): Line[] {

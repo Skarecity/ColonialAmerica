@@ -189,6 +189,8 @@ export interface PageFact extends Fact {
   show: 'line' | 'points' | 'text';
   /** Given where the figure is an average or a total of several years. */
   years?: Span;
+  /** The first and last year for which the figure may speak, where a break (curation/breaks.json) or the place itself allows less than twelve years to each side. */
+  reach?: Span;
   /** Ids of figures and flows this one already counts. A chart that shows it leaves them out, and no total adds them to it. */
   holds?: string[];
   /** Other records of the same count, kept as witnesses. Never drawn or added. */
@@ -197,6 +199,8 @@ export interface PageFact extends Fact {
 
 export interface PageFlow extends Flow {
   cite: FullCite;
+  /** As for a figure: a shipment does not speak for the years beyond a break at either end. */
+  reach?: Span;
   holds?: string[];
   also?: PageFlow[];
 }

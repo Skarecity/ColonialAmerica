@@ -7,7 +7,7 @@ import { Cited } from '../cite.tsx';
 import { amount, KindMark, span } from '../SourceDrawer.tsx';
 import type { SectionProps } from '../types.ts';
 import {
-  away, beside, cautionsByYear, closest, FIGURE_SAYS, goodName, groupBy, isGoods, isShipment, type Measure, measureName, measures, metricOf, nearerFigure, nearestFigures, ownRecord, partOf, REACH, type Ribbon, ribbons, type Series, shipped,
+  away, beside, cautionsByYear, closest, cutShipment, FIGURE_SAYS, goodName, groupBy, isGoods, isShipment, type Measure, measureName, measures, metricOf, nearerFigure, nearestFigures, ownRecord, partOf, REACH, type Ribbon, ribbons, type Series, shipped,
   tellsOf, underCautions, type Way, weight, whenOf, yearsIn,
 } from './trade-ribbons.ts';
 import './Trade.css';
@@ -79,10 +79,12 @@ export function Trade({ file, year, nameOf, openPlace }: SectionProps) {
       {rows.length > 0 && <Key rows={rows} here={the(here)} />}
       {rows.length + near.length > 0 && (['out', 'in'] as const).filter((way) => !rows.some(({ flow }) => (way === 'out' ? flow.from : flow.to) === file.place.id)).map((way) => {
         const moved = way === 'out' ? 'sent out' : 'brought in';
+        const cut = cutShipment(file, year, way);
         return <p key={way} className="pg-trade-note">{near.some((figure) => figure.way === way) ? `What was ${moved} near ${year} is in the figures below.`
+          : cut ? `No record found${alone(moved)}, for ${year}, of how much was ${moved}. The nearest, for ${span([cut.yearFrom, cut.yearTo])}, does not stand for this year: too much changed in between.`
           : `No record found${alone(moved)}, within ${REACH} years of ${year}, of how much was ${moved}.`}</p>;
       })}
-      {far && <p>No record of a shipment{alone('sent out', 'brought in')} found within {REACH} years of {year}. The nearest is for {span(far.years)}: <Cited items={itemsOf(far.record)} about={`${far.what}, ${span(far.years)}`}>{lower(far.what)}</Cited>.</p>}
+      {far && <p>No record of a shipment{alone('sent out', 'brought in')} found {away(far.record, year) > REACH ? `within ${REACH} years of ${year}` : `for ${year}`}. The nearest is for {span(far.years)}: <Cited items={itemsOf(far.record)} about={`${far.what}, ${span(far.years)}`}>{lower(far.what)}</Cited>.{away(far.record, year) <= REACH && ' It does not stand for this year: too much changed in between.'}</p>}
       {rows.length + near.length + joint.size === 0 && !far && <p>No record found of goods sent out or brought in.</p>}
       {[...also].map(([place, what]) => <p key={place}>Also counted in one figure with others: {listed([...what])}. <button type="button" className="tbl-link" onClick={() => openPlace(place)}>See {the(nameOf(place))}</button></p>)}
       {[...joint].map(([place, what]) => <p key={place}>Counted only together with others, not for {the(here)} alone: {listed([...what])}. <button type="button" className="tbl-link" onClick={() => openPlace(place)}>See {the(nameOf(place))}</button></p>)}

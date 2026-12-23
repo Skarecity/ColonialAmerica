@@ -1,7 +1,7 @@
 // What the trade section shows for a year: which records, how wide each ribbon, and the series drawn over the years.
 import { drawable } from '../../model/flows.ts';
 import type { CountedWith, Line, PageFact, PageFlow, PlaceFile, Span } from '../../model/data.ts';
-import { nearest, range } from '../../model/rules.ts';
+import { nearest, range, reaches } from '../../model/rules.ts';
 import { listed, span } from './people-chart.ts';
 
 /** People are not goods: whatever moved them, they are never in this section. */
@@ -83,10 +83,16 @@ export function ribbons(file: PlaceFile, year: number): Ribbon[] {
   }).sort((a, b) => goodName(a.flow.good).localeCompare(goodName(b.flow.good)) || (b.height ?? 0) - (a.height ?? 0) || (a.flow.id < b.flow.id ? -1 : 1));
 }
 /** Of records of the same goods, the one to show for a year, if any is within reach. Of two equally far the earlier one, as everywhere in the atlas. */
-function nearestOf(flows: PageFlow[], year: number): PageFlow[] {
+function nearestOf(same: PageFlow[], year: number): PageFlow[] {
+  const flows = same.filter((flow) => reaches(flow, year));
   const gap = Math.min(...flows.map((flow) => away(flow, year)));
   if (gap > REACH) return [];
   return drawable(flows, flows.some((flow) => flow.yearTo === year - gap) || gap === 0 ? year - gap : year + gap) as PageFlow[];
+}
+/** The nearest shipment sent out or brought in that is within twelve years and still may not speak for the chosen year, because a break lies between. */
+export function cutShipment(file: PlaceFile, year: number, way: 'out' | 'in'): PageFlow | null {
+  const cut = file.flows.filter((flow) => isGoods(flow.good) && (way === 'out' ? flow.from : flow.to) === file.place.id && away(flow, year) <= REACH && !reaches(flow, year));
+  return cut.sort((a, b) => away(a, year) - away(b, year) || a.yearFrom - b.yearFrom)[0] ?? null;
 }
 /** Only yearly weights can be set side by side: a total for fifty years, or one ship, is no yearly trade. */
 const scaled = (flow: PageFlow) => flow.tonnes !== undefined && flow.per === 'year';
@@ -182,7 +188,7 @@ export function isShipment(fact: PageFact, flow: PageFlow, here: string): boolea
 export function beside(file: PlaceFile, { metric, charts, others }: Measure, series: Series, year: number): boolean {
   const near = (record: PageFact | PageFlow) => away(record, year) <= REACH;
   return charts.some((chart) => chart !== series && chart.facts.some(near)) || others.some(({ fact }) => near(fact))
-    || (MOVED.test(metric) && file.flows.some((flow) => metricOf(flow, file.place.id) === metric && near(flow)));
+    || (MOVED.test(metric) && file.flows.some((flow) => metricOf(flow, file.place.id) === metric && near(flow) && reaches(flow, year)));
 }
 
 /** Whether the place has a record of its own of goods that another record counts for a group of places, in some of the same years. */

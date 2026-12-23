@@ -6,7 +6,7 @@ import { type Look, lookOf, range, UNREAD } from '../../model/rules.ts';
 import { Cited } from '../cite.tsx';
 import type { SectionProps } from '../types.ts';
 import {
-  amount, FOOT, groupsOf, how, isChart, isFlow, isWhole, type Joint, journey, labelOf, type Layout, layout, listed, number, type PeopleData, peopleOf, per, type Picked, repick, span, toldFor, TOP, unrecorded, who, withArticle, yearsOf,
+  amount, cutOff, FOOT, groupsOf, how, isChart, isFlow, isWhole, type Joint, journey, labelOf, type Layout, layout, listed, number, type PeopleData, peopleOf, per, type Picked, repick, span, toldFor, TOP, unrecorded, who, withArticle, yearsOf,
 } from './people-chart.ts';
 import './People.css';
 
@@ -74,6 +74,8 @@ function Year({ data, year, place }: { data: PeopleData; year: number; place: Pl
   if (data.rows.length === 0) return null;
   const told = toldFor(data.rows, year);
   if (told.length === 0) {
+    const cut = cutOff(data.rows, year);
+    if (cut !== null) return <p className="pg-people-year">No record found of how many people there were in {year}. The nearest figure, of {cut}, does not stand for this year: too much changed in between.</p>;
     // A nation has no single "here". Only the Native nations of the islands are also counted island by island.
     if (place.kind === 'nation') return <p className="pg-people-year">No record found, within 12 years of {year}, of how many there were in all.{data.rows.some(({ group }) => group === 'indigenous') && ' Numbers for single islands are on the pages of those islands.'}</p>;
     return <p className="pg-people-year">{place.built ? `No record found of how many people lived here in ${year}, or within 12 years of it.` : `Nothing we have sorted so far says how many people lived here around ${year}.`}</p>;

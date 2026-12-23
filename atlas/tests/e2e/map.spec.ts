@@ -140,7 +140,9 @@ test('blocks and names stay where they stand while the year changes, and never l
     const same = Object.keys(first).filter((id) => last[id] && far(first[id]!, last[id]!) < 2);
     return { followed: same.length, strayed: same.filter((id) => all.some((now) => now[id] && far(now[id]!, first[id]!) > 12)) };
   });
-  if (followed < 40) throw new Error(`only ${followed} blocks and names to follow`);
+  // Enough of the map must be followed for the look to mean anything. The three Danish islands are counted one by one since the counts of 1789
+  // are in, and find other places in 1787 than in 1788: 38 blocks and names keep theirs, of 59, where 42 of 55 did before.
+  if (followed < 35) throw new Error(`only ${followed} blocks and names to follow`);
   await expect(strayed).toEqual([]);
 });
 

@@ -15,7 +15,7 @@ import { Day } from './sections/Day.tsx';
 import { Disputes } from './sections/Disputes.tsx';
 import { MotherCountry } from './sections/MotherCountry.tsx';
 import { People } from './sections/People.tsx';
-import { groupsOf, peopleOf, toldFor, who } from './sections/people-chart.ts';
+import { cutOff, groupsOf, peopleOf, toldFor, who } from './sections/people-chart.ts';
 import { Relations } from './sections/Relations.tsx';
 import { Sources } from './sections/Sources.tsx';
 import { Timeline } from './sections/Timeline.tsx';
@@ -135,6 +135,7 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
   const { place } = file;
   const mark = useMemo(() => people.view(data, year).find((m) => m.place === place.id), [data, year, place.id]);
   const facts = useMemo(() => cardPeople(file, year, (mark?.parts ?? []).map(({ item }) => item)), [file, year, mark]);
+  const cut = cutOff(peopleOf(file).rows, year);
   const goods = mainGoods(file, year);
   const group = mark?.with ? placeOf(mark.with) : undefined;
   const nation = place.kind === 'nation';
@@ -151,6 +152,7 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
             </tr>;
           })}</tbody></table>
         : group ? <p>People: {mark!.label}. No figure for {place.name} alone was found near {year}. See <PlaceLink row={group} open={openPlace} mark="." /></p>
+        : cut !== null ? <p>People: no record found of how many {nation ? 'they were' : 'lived here'} in {year}. The nearest figure, of {cut}, does not stand for this year: too much changed in between.</p>
         : <p>People: no record found of how many {nation ? 'they were' : 'lived here'} within twelve years of {year}.</p>}
       {goods.length > 0
         ? <p>Main goods in {year}: {goods.map((row, i) => <span key={row.id}>{i > 0 && ' '}<Cited items={[row.id]} about={row.commodity}>{row.commodity}{i < goods.length - 1 ? ',' : '.'}</Cited></span>)}</p>
