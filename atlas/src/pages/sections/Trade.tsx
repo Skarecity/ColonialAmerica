@@ -10,7 +10,7 @@ import { closest, goodName, groupBy, isGoods, type Measure, measureName, measure
 import './Trade.css';
 
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
-const the = (name: string) => (/^The /.test(name) ? lower(name) : /^Bahamas$|\b(islands|indies|guianas|states|caribbean)\b/i.test(name) ? `the ${name}` : name);
+const the = (name: string) => (/^(The|Foreign) /.test(name) ? `${name.startsWith('The') ? '' : 'the '}${lower(name)}` : /^Bahamas$|\b(islands|indies|guianas|states|caribbean)\b/i.test(name) ? `the ${name}` : name);
 const listed = (words: string[]) => (words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`);
 const itemsOf = (record: { id: string; also?: { id: string }[] }) => [record.id, ...(record.also ?? []).map(({ id }) => id)];
 
@@ -30,7 +30,7 @@ export function Trade({ file, year, nameOf, openPlace }: SectionProps) {
   const joint = countedTogether(file, year);
   if (rows.length === 0 && !far && all.length === 0 && joint.size === 0) return null;
   const here = file.place.name;
-  const label = ({ flow, way, other }: Ribbon) => `${goodName(flow.good)} ${flow.to === other ? 'to' : 'from'} ${the(nameOf(other))}${way === 'on' ? ', sold on' : ''}`;
+  const label = ({ flow, way, other }: Ribbon) => `${flow.unit === 'vessels' ? 'Ships' : goodName(flow.good)} ${flow.to === other ? 'to' : 'from'} ${the(nameOf(other))}${way === 'on' ? ', sold on' : ''}`;
   return (
     <section className="pg-trade">
       <h3>Trade</h3>

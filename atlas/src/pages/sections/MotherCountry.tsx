@@ -64,7 +64,7 @@ export function MotherCountry({ file, year, nameOf }: SectionProps) {
   const names = holders(place, year).map((id) => countryName(id, year, nameOf));
   return (
     <section className="pg-mother">
-      <h3>{names.length > 0 ? names.join(' and ') : 'The mother country'}</h3>
+      <h3>{names.length > 0 ? names.join(' and ').replace(' and The ', ' and the ') : 'The mother country'}</h3>
       <p className="pg-mother-note">How {place.name} was ruled from Europe: government, tax, trade law and defence.</p>
       {now.length > 0 ? <Rows rows={now} /> : <p>No record found here for {year}.</p>}
       {then.length > 0 && <details open={now.length === 0}><summary>At other times ({then.length})</summary><Rows rows={then} /></details>}

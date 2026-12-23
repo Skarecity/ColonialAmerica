@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { loadAtlas } from '../../src/data/load.ts';
 import { CrossingsPanel } from '../../src/map/layers/CrossingsPanel.tsx';
-import { deathsInWords, peoplePerStroke } from '../../src/map/layers/crossings.ts';
+import { deathsInWords, inside, onward, peoplePerStroke } from '../../src/map/layers/crossings.ts';
 
 const folder = join(import.meta.dirname, '../../public/data');
 const data = await loadAtlas(async (address) => new Response(readFileSync(join(folder, address.replace('./data/', '')))));
@@ -95,7 +95,7 @@ describe('CrossingsPanel', () => {
 
   it('keeps onward sale apart, after the landings, with its own model', () => {
     const text = words(html(1730, 'jamaica'));
-    const at = text.indexOf('Sold on to another colony');
+    const at = text.indexOf('Sold on from here');
     expect(at).toBeGreaterThan(text.indexOf('died on the way'));
     expect(text.slice(at)).toContain('Never add them');
     expect(text.slice(at)).toContain('Borucki, Eltis and Wheat');
@@ -104,7 +104,108 @@ describe('CrossingsPanel', () => {
 
   it('shows Native captives under their own heading', () => {
     const text = words(html(1511, null));
-    expect(text.indexOf('40,000 Native people')).toBeGreaterThan(text.indexOf('Native people taken captive'));
+    expect(text.indexOf('40,000 Native people')).toBeGreaterThan(text.indexOf('taken captive in the Americas, not in Africa'));
+  });
+
+  it('lists a group of colonies by place where the table has no one number for it', () => {
+    for (const [year, id, name, first, last] of [
+      [1690, 'brazil', 'Brazil', 'Bahia (103,032)', 'Maranhão and Pará (1,096)'],
+      [1630, 'british_west_indies', 'the British West Indies', 'Barbados (25,875)', 'St Kitts (762)'],
+      [1722, 'leeward_islands', 'the Leeward Islands', 'Antigua (24,604)', 'St Kitts (7,118)'],
+      [1770, 'guianas', 'the Guianas', 'Dutch Guianas (101,932)', 'Cayenne (3,535)'],
+      [1740, 'british_north_america', 'British North America', 'The Chesapeake (53,913)', 'United States, port not known (851)'],
+    ] as const) {
+      const text = words(html(year, id));
+      expect(text).toContain(`The SlaveVoyages table gives no one number for ${name}. It lists the people landed`);
+      expect(text).toContain(`by place: ${first}; `);
+      expect(text).toContain(last);
+      expect(text).toContain('Nobody counted these people one by one');
+      expect(text).not.toContain('No record found.');
+    }
+  });
+
+  it('says that others were landed elsewhere in a group that has a line of its own', () => {
+    const text = words(html(1640, 'brazil'));
+    expect(text).toContain('1,404 people');
+    expect(text).toContain('Others were landed at places that the table lists apart: Bahia (69,239); ');
+    expect(words(html(1790, 'united_states'))).toContain('The Carolinas and Georgia (26,728)');
+  });
+
+  it('does not share out a number for two places of which only one is in the group', () => {
+    const text = words(html(1770, 'ceded_islands'));
+    expect(text).toContain('by place: Grenada (50,415); Dominica (41,778); St Vincent (14,013).');
+    expect(text).toContain('one number for Trinidad and Tobago together (1,924), and does not say how many of those people were landed here');
+    expect(words(html(1610, 'puerto_rico_trinidad'))).toContain('Trinidad and Tobago together (470)');
+  });
+
+  it('never says that nobody was brought to a place where the table lands someone', () => {
+    for (const period of periods) {
+      for (const { id } of data.places) {
+        const text = words(html(period.years[0], id));
+        const within = inside(data, period.years[0], id);
+        if (within.length === 0 && !period.destinations.some((d) => d.landed > 0 && d.places.includes(id))) continue;
+        expect(text).not.toMatch(/shows nobody|No record found\. The|no line for this place/);
+        for (const { name } of within) expect(text).toContain(name);
+      }
+    }
+  });
+
+  it('gives no number of dead where everyone came from one part of Africa', () => {
+    const text = words(html(1740, 'amazonia'));
+    expect(text).toContain('1,668 people');
+    expect(text).toContain('The table is too unsure here to say how many died on the way.');
+    expect(text).not.toMatch(/3,162|Of every|more died|how many died from each/);
+    const everyone = words(html(1740, null));
+    expect(everyone).toContain('Maranhão and Pará 1,668 not sure');
+    expect(everyone).toContain('The last line counts those people too');
+    expect(everyone).toContain('Where few people were landed, the number of dead is less sure.');
+  });
+
+  it('parts people sold on from a place from people brought to it', () => {
+    const from = words(html(1772, 'jamaica'));
+    expect(from.indexOf('Jamaica to Saint-Domingue')).toBeGreaterThan(from.indexOf('Sold on from here'));
+    expect(from.indexOf('Jamaica to Saint-Domingue')).toBeLessThan(from.indexOf('Brought here from another colony'));
+    const to = words(html(1772, 'saint_domingue'));
+    expect(to.indexOf('Jamaica to Saint-Domingue')).toBeGreaterThan(to.indexOf('Brought here from another colony'));
+    expect(to).toContain('These people had already been landed in another colony and were sold again.');
+    expect(words(html(1772, 'french_caribbean'))).toContain('Jamaica to Saint-Domingue');
+  });
+
+  it('says so where a number is for a whole group of colonies', () => {
+    expect(words(html(1750, 'barbados'))).toContain('This number is for all of the British West Indies. It does not say how many were sold from Barbados.');
+    expect(words(html(1740, 'amazonia'))).toContain('This number is for all of Brazil. It does not say how many were sold from Maranhão and Pará.');
+    expect(words(html(1800, 'trinidad'))).toContain('This number is for all of Spanish America. It does not say how many were brought to Trinidad.');
+    expect(words(html(1750, 'other_spanish_americas'))).toContain('It does not say how many were brought to the places this line covers.');
+    // The record itself has 155,500 people from Jamaica alone.
+    expect(words(html(1750, 'jamaica'))).toContain('This number is for all of the British West Indies. From all the British islands, 155,500 people from Jamaica alone.');
+    expect(words(html(1750, 'spanish_america'))).not.toContain('This number is for all of');
+  });
+
+  it('does not lay another island’s record on the islands that have no line of their own', () => {
+    expect(words(html(1772, 'other_british_caribbean'))).not.toContain('Jamaica to Saint-Domingue');
+  });
+
+  it('tells of the raids on the Bahamas, and never on Bermuda', () => {
+    expect(words(html(1511, 'bahamas'))).toContain('Bahamas to Santo Domingo (Hispaniola): about 40,000 Native people taken captive');
+    for (const id of ['bermuda', 'st_george_bermuda']) expect(words(html(1511, id))).not.toContain('Native people');
+  });
+
+  it('never speaks of people as goods, in any record of people sold on', () => {
+    const seen = new Set<string>();
+    for (const year of data.flows.flows.filter((flow) => /captives/.test(flow.good)).flatMap((flow) => flow.drawn.map(([first]) => first))) {
+      for (const record of onward(data, year)) seen.add(record.item);
+      expect(words(html(year, null))).not.toMatch(/cargo|shipment|re-?export|\bimport|deliver|lading/i);
+    }
+    expect(seen.size).toBe(data.flows.flows.filter((flow) => /captives/.test(flow.good)).length);
+  });
+
+  it('opens a source only for a record that has one to open', () => {
+    expect(html(1790, 'jamaica')).not.toContain('Source: people landed');
+    expect(html(1750, null)).toContain('aria-label="Source: British West Indies to Spanish America');
+  });
+
+  it('keeps every bar inside the list that it belongs to', () => {
+    expect(html(1790, 'jamaica')).not.toMatch(/<\/dd><svg/);
   });
 
   it('explains the one total that its rows do not reach', () => {

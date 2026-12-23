@@ -2,12 +2,12 @@
 .scene { container: scene / inline-size; margin: 16px 0 24px; color: var(--ink); font-size: 16px; line-height: 1.5; }
 .scene-in { display: grid; gap: 14px; }
 .scene-in > * { min-width: 0; }
-.scene :is(p, h3, h4, ol, ul) { margin: 0; padding: 0; }
-.scene :is(ol, ul) { list-style: none; }
+:where(.scene) :where(p, ol) { margin: 0; padding: 0; list-style: none; }
+.scene .scene-in :is(h3, h4) { margin: 0; }
 :where(.scene) button:where(:not(.cite)) { font: inherit; color: inherit; cursor: pointer; }
 .scene :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.scene h3 { font-size: 20px; font-weight: 600; line-height: 1.2; }
-.scene h4 { font-size: 18px; font-weight: 600; line-height: 1.25; }
+.scene .scene-in h3 { font-size: 20px; font-weight: 600; line-height: 1.2; }
+.scene .scene-in h4 { font-size: 18px; font-weight: 600; line-height: 1.25; }
 .scene-small { font-size: 14px; line-height: 1.4; color: var(--soft); }
 .scene-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -31,6 +31,8 @@
 .scene-tools .scene-close { margin-left: auto; }
 .scene-tools + p { margin-top: 7px; }
 .scene button:hover { background: var(--ink); color: var(--cut); }
+/* The keys are named for whoever uses them. */
+.scene:has(.scene-stage:focus-visible) .scene-hidden { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
 @media (hover: none) { .scene-mouse { display: none; } }
 @media (hover: hover) { .scene-touch { display: none; } }
 
@@ -57,10 +59,10 @@
 /* The same place and look as the drawer of the page. */
 .scene-drawer { position: fixed; inset: auto 0 0 auto; width: min(460px, 100vw); max-width: none; height: auto; max-height: 82vh; margin: 0; padding: 16px 24px 28px 28px; overflow-y: auto; overscroll-behavior: contain; border: 0; border-top: 4px solid var(--lit); border-left: 1px solid var(--lit); background: var(--board); color: var(--ink); font: 400 16px/1.5 var(--face); }
 .scene-drawer::backdrop { background: color-mix(in srgb, var(--cut) 60%, transparent); }
-.scene-drawer :is(p, ul, h3) { margin: 0; padding: 0; list-style: none; }
+:where(.scene-drawer) :where(p, ul) { margin: 0; padding: 0; list-style: none; }
 .scene-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.scene-drawer h3 { font-size: 20px; font-weight: 600; }
-.scene-drawer h3:focus { outline: none; }
+.scene-drawer .scene-drawer-head h3 { margin: 0; font-size: 20px; font-weight: 600; }
+.scene-drawer .scene-drawer-head h3:focus { outline: none; }
 .scene-drawer button { min-height: 36px; padding: 0 12px; border: 1px solid var(--lit); background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
 .scene-drawer button:hover { background: var(--ink); color: var(--cut); }
 .scene-drawer :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }

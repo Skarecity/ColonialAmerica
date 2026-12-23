@@ -36,7 +36,7 @@ mountMap(host: HTMLElement, data: AtlasData, on: { open(id: string): void; }): {
 `atlas/src/map/lanes.ts`: `lane(from: string, to: string, places): LonLat[]`, a sea way between two places that crosses no land, in the order of travel. Same pair, same lane.
 
 ## React shell
-`src/App.tsx` loads the data, calls `atlas.start`, builds the scene from the five views whenever year or good changes, and lays out: title, layer key, `<TimeSlider coverage places facts />`, `<Search places />`, map, and the panel: `<PlacePage id year />`. Table's class names and `table.css` stay.
+`src/App.tsx` loads the data, calls `atlas.start`, builds the scene from the five views whenever year or good changes, and lays out: title, layer key, `<TimeSlider coverage={data.coverage} data={data} />`, `<Search places />`, map, and the panel: `<PlacePage id year />`. Table's class names and `table.css` stay.
 
 ## Place page
 `src/pages/PlacePage.tsx` loads the file and story, provides `SourceContext`, and shows sections in this order: head and lede, People, Work (economy), Day, Relations, Trade, MotherCountry, Voices, Timeline, Unknown (gaps), Disputes, Sources. Every section is `(props: SectionProps) => JSX.Element | null` in `src/pages/sections/<Name>.tsx` with its own `<Name>.css`, and stands alone when `story` is null. `src/pages/SourceDrawer.tsx`: `({ items, file, story, onClose })`.

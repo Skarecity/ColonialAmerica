@@ -74,12 +74,13 @@ export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet;
     const at = rows.indexOf(shown!);
     choose(rows[at < 0 ? (by > 0 ? 0 : rows.length - 1) : (at + by + rows.length) % rows.length]!.object);
   };
-  const close = () => { setPhase({ at: 'picture' }); setChosen(null); setRested(null); requestAnimationFrame(() => button.current?.focus()); };
+  const letGo = () => { setChosen(null); setRested(null); };
+  const close = () => { setPhase({ at: 'picture' }); letGo(); requestAnimationFrame(() => button.current?.focus()); };
   // Escape lets go of the chosen thing first. Only the next press is for the page behind.
   const keys = (event: KeyboardEvent) => {
     if (event.key !== 'Escape' || !chosen) return;
     event.stopPropagation();
-    setChosen(null);
+    letGo();
   };
 
   return (
@@ -107,7 +108,7 @@ export function SceneBoard({ sheet, start = { at: 'picture' } }: { sheet: Sheet;
               <button type="button" onClick={() => stage?.turn(0.4, 0)} aria-label="Turn to the right"><span aria-hidden="true">↷</span></button>
               <button type="button" onClick={() => stage?.nearer(0.7)} aria-label="Closer"><span aria-hidden="true">+</span></button>
               <button type="button" onClick={() => stage?.nearer(1.4)} aria-label="Further away"><span aria-hidden="true">−</span></button>
-              <button type="button" onClick={() => { setChosen(null); stage?.whole(); }}>Whole</button>
+              <button type="button" onClick={() => { letGo(); stage?.whole(); }}>Whole</button>
               <button type="button" className="scene-close" onClick={close}>Close</button>
             </div>
             <p id={help} className="scene-small">

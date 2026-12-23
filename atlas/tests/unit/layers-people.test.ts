@@ -25,8 +25,8 @@ const markOf = (from: AtlasData, place: string, year: number): PeopleMark => {
 const mark = (place: string, year: number): PeopleMark => markOf(data, place, year);
 const part = (m: PeopleMark, group: string, basis = 'people'): PeoplePart | undefined => m.parts.find((p) => p.group === group && p.basis === basis);
 const figures = (m: PeopleMark): PeoplePart[] => (m.total ? [...m.parts, m.total] : m.parts);
-/** What stands on the map: "european 1668", in the order of the mark. */
-const groupsOf = (m: PeopleMark): string[] => m.parts.map((p) => `${p.group} ${p.year}`);
+/** The groups of people side by side at a place: "european 1668". */
+const groupsOf = (m: PeopleMark): string[] => m.parts.filter((p) => p.basis === 'people').map((p) => `${p.group} ${p.year}`);
 const inside = (year: number, { drawn }: MapFact): boolean => drawn.some(([from, to]) => from <= year && year <= to);
 
 /**
@@ -226,7 +226,8 @@ describe('people: a figure for some of the people never passes for all', () => {
     expect(mark('saint_domingue', 1730).label).toBe('estimated for 1730; counted in 1730, only the South province');
   });
 
-  test('a figure that takes in other islands names them', () => {
+  test('a figure that takes in other islands names them, once', () => {
+    expect(mark('guadeloupe', 1753).label).toBe('counted in 1753, estimated for 1753, with Marie-Galante, La Désirade, Les Saintes and part of St Martin');
     expect(mark('grenada', 1777).label).toBe('counted in 1777, with the Grenadines');
   });
 
@@ -287,8 +288,9 @@ describe('people: places counted only with others', () => {
 
   test('a town was in no count made before it existed', () => {
     expect(mark('santo_domingo_city', 1498)).toEqual({ place: 'santo_domingo_city', state: 'none', parts: [], label: 'no record found' });
-    expect(mark('bridgetown', 1628).state).toBe('none');
-    expect(mark('port_au_prince', 1749).state).toBe('none');
+    // The records of 1627 and 1745 were nearer, but they are older than the towns.
+    expect(mark('bridgetown', 1628).label).toBe('estimated with Barbados for 1636');
+    expect(mark('port_au_prince', 1749).label).toBe('estimated with Saint-Domingue for 1754');
     const founded = new Map(data.places.filter((p) => p.kind === 'town').map((p) => [p.id, p.active[0]]));
     for (const { marks } of all) {
       for (const m of marks) if (m.with && founded.has(m.place)) expect(Number(/\d{4}/.exec(m.label)![0])).toBeGreaterThanOrEqual(founded.get(m.place)!);
