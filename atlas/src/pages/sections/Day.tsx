@@ -11,14 +11,22 @@ const ASPECTS: Record<string, string> = {
   law: 'Law', towns: 'Towns',
 };
 
+/** How many parts of life stand open at first: those of the chosen year, or the nearest where none is of that year. */
+const MOST = 6;
+const NEAREST = 4;
+
 interface Entry { key: string; aspect: string; when: string; span: Span | null; lines?: Line[]; life?: Life }
 
 export function Day({ file, story, year }: SectionProps) {
   const entries = story?.day.length ? fromStory(story) : fromFacts(file.life);
+  const nearest = (records: Entry[]) => Math.min(...records.map(({ span }) => away(span, year)));
+  // The parts of life nearest to the chosen year stand first; those equally near keep the order they were written in.
   const aspects = [...new Set(entries.map((entry) => entry.aspect))].map((aspect) => ({
-    aspect, entries: entries.filter((entry) => entry.aspect === aspect).sort((a, b) => away(a.span, year) - away(b.span, year)),
-  }));
-  const [shown, button] = useFew(file.place.id, entries.length, aspects.length, `Show all ${entries.length} records of daily life`);
+    aspect, entries: entries.filter((entry) => entry.aspect === aspect).sort((a, b) => nearer(away(a.span, year), away(b.span, year))),
+  })).sort((a, b) => nearer(nearest(a.entries), nearest(b.entries)));
+  const ofYear = aspects.filter(({ entries: records }) => nearest(records) === 0).length;
+  const few = Math.min(aspects.length, ofYear > 0 ? Math.min(ofYear, MOST) : NEAREST);
+  const [shown, button] = useFew(file.place.id, entries.length, few, `Show all ${entries.length} records of daily life`);
   if (entries.length === 0) return null;
   const all = shown === entries.length;
   return (
@@ -26,7 +34,7 @@ export function Day({ file, story, year }: SectionProps) {
       <h3>A day here</h3>
       {entries.every(({ span }) => span !== null && away(span, year) > 0) && <p className="pg-note">No record found for {year}. These are from other years.</p>}
       <dl>
-        {aspects.map(({ aspect, entries: records }) => (
+        {(all ? aspects : aspects.slice(0, few)).map(({ aspect, entries: records }) => (
           <div key={aspect}>
             <dt>{aspect}</dt>
             {(all ? records : records.slice(0, 1)).map((entry) => (
@@ -86,6 +94,9 @@ function fromStory(story: StoryFile): Entry[] {
 }
 
 const named = (aspect: string) => ASPECTS[aspect] ?? aspect.charAt(0).toUpperCase() + aspect.slice(1).replaceAll('_', ' ');
+
+/** For sorting. Two records without a year are equally far: Infinity less Infinity is no number. */
+const nearer = (a: number, b: number) => (a === b ? 0 : a - b);
 
 /** Years between a record and the chosen year. A record without a year comes last. */
 function away(span: Span | null, year: number): number {

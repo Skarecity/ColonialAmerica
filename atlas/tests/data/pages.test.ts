@@ -77,8 +77,9 @@ function numbersIn(raw: string): Said[] {
     const next = word(under + 1);
     if (word(under).endsWith('s') || !/^an?$/.test(word(i)) || next === 'of') return true;
     if (part === 4) return next !== '-';
-    return /^(were|was|are|is|had|have|has|died|did|went|came|fled|lived|worked|survived)$/.test(next)
-      || (/^(by|about|nearly|almost|over|than|only|roughly|around|under)$/.test(word(i - 1)) && /^[.,;:)]?$/.test(next));
+    return /^(were|was|are|is|had|have|has|died|did|went|came|fled|lived|worked|survived|could|more|less|as|cheaper|smaller|higher)$/.test(next)
+      || /^(about|nearly|almost|over|than|only|roughly|around|under|fully|good|perhaps|least|most)$/.test(word(i - 1))
+      || (/^(by|of|lost|to)$/.test(word(i - 1)) && /^([.,;:)]|in|to|or|and|)$/.test(next));
   };
 
   /** `seventeenth` in `the seventeenth and early eighteenth centuries`. */
@@ -330,7 +331,8 @@ function knownFrom(texts: string[], item?: Item): Known {
   const known: Known = { counts: new Set(), years: new Set(), spans: [], covers: [], shares: [], half: false, twice: false };
   for (const text of texts.map((one) => one.replace(PAGES, ' '))) {
     const plain = text.normalize('NFD').replace(/\p{M}/gu, '');
-    known.half ||= HALF.test(plain);
+    // `The first half of the century` is no half of anybody.
+    known.half ||= HALF.test(plain.replace(/\b(?:first|second|latter|later|earlier) half\b/gi, ' '));
     known.twice ||= TWICE.test(plain);
     for (const { kind, value, to, percent, amount } of numbersIn(text)) {
       if (kind === 'span') known.spans.push([value, to ?? value]);
@@ -715,6 +717,7 @@ const small: Library = {
     { id: 'isle/obs/007', year: 1700, value: -15, unit: 'percent', note: 'A fall.' },
     { id: 'isle/life/002', period: '1700s', text: 'Half of the huts burned. The number of ships doubled.', evidence: 'came here (Sauer 1966:192-195; Handler 1969a: 39-40), and 12 huts. See p. 412, 413, and 50 people. Vol. iv, fol. 88' },
     { id: 'isle/life/003', period: '1700s', text: '', evidence: 'dix pour cent des hommes; la moitié des femmes; dos veces' },
+    { id: 'isle/life/004', period: '1700s', text: 'Three ships came in the first half of the century.' },
     { id: 'isle/rel/001', from: 1660, to: 1663, text: 'A treaty.', parties: ['Kalinago of the isle', 'England'] },
     { id: 'isle/quo/001', year: 1657, text: 'The slaves have more hurt', verification: 'read_in_source' },
     { id: 'isle/quo/002', year: 1657, text: 'Words', verification: 'search_snippet' },
@@ -814,11 +817,11 @@ describe('the rules', () => {
     ['1,512 men', V, '1,512'], ['after 1701', V, '1701'], ['in 1699', V, '1699'], ['in the 1610s', V, '1610s'], ['a quarter of them', V, 'a quarter'], ['1,700 men', V, '1,700'], ['one in three', E, 'three'],
     ['so: a quarter died', L, 'a quarter'], ['so: a quarter were lost', C, 'a quarter'], ['a third died', E, 'a third'], ['less by a third', E, 'a third'], ['a tripling', E, 'tripling'], ['the 1640s and 60s', L, '60s'], ['perhaps 24,000 people', A, '24,000'],
     ['40 acres', P, '40'], ['ten per cent', E, 'ten'], ['23,000 per cent', A, '23,000'], ['40 people', P, '40'], ['ten men', F, 'ten'], ['195 people', H, '195'], ['39 people', H, '39'], ['412 people', H, '412'], ['413 people', H, '413'], ['88 people', H, '88'],
-    ['in 1655', 'isle/obs/008', '1655'],
+    ['in 1655', 'isle/obs/008', '1655'], ['so: about a third starved', 'isle/life/004', 'a third'], ['so: it fell by a third in one year', 'isle/life/004', 'a third'],
   ])('refuses "%s"', (text, id, number) => expect(says(`It was ${text}.`, id).join('\n')).toContain(`the number "${number}" stands in none`));
 
   it.each([
-    ['half of them died', E, 'half'], ['half an acre', E, 'half'], ['doubled in size', E, 'doubled'], ['twice as many', A, 'twice'], ['halved', E, 'halved'], ['half of 20,000 people', A, 'half'], ['a doubling', B, 'doubling'], ['half of them', L, 'half'],
+    ['half of them died', E, 'half'], ['half an acre', E, 'half'], ['doubled in size', E, 'doubled'], ['twice as many', A, 'twice'], ['halved', E, 'halved'], ['half of 20,000 people', A, 'half'], ['a doubling', B, 'doubling'], ['half of them', L, 'half'], ['half of them', 'isle/life/004', 'half'],
   ])('refuses "%s" where no cited item says so', (text, id, word) => expect(says(`It was ${text}.`, id).join('\n')).toContain(`"${word}" is a figure too`));
 
   it('takes the years of a gap, and no amount, from the gaps of the dossier, and only for what is unknown', () => {

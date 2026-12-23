@@ -77,6 +77,8 @@ For the reviewer and the mender of the map job. Seen in the running app at 503af
 8. Goods: the label from trade.ts already ends with the caution, so the page prints it once. The heading and the name in the list come from the label's own start, never from the group's name (Dominica's group without St Lucia).
 9. A source button in the panel of people brought from Africa opens its source: 'slavevoyages/estimates' is flows.json `crossings.source`; a flow's own id is found in loadPlace(flow.from).
 Speed is good enough: nobody spends time on it.
+The map's reviewer and mender run their browser commands with ATLAS_MAP=1 before the slot script: one slot is kept for them. The review for release 1 is short: the points of this list, the numbers on the map against public/data, and the e2e tests. Everything else goes on a list for the last audit, marked minor.
+Menders of page sections finish on unit tests and tsc; one picture run of the built app is taken for all of them together.
 10. AboutPage fileOf(): for an item that is a captives or native_captives row of flows.json, load the place file of that row's own `from`, not the mark's: ceded_islands/flw/005 and taino_kalinago/flw/001 to 003 still open "we could not find the source".
 11. A mark with who 'native_captives' is headed "Native people taken captive", never "People sold on": they were seized in their own islands (1495, 1511). The same in the list of lines.
 12. The scene of the sugar works: at the opening distance the people read as people at work, and a first .glb is exported early so that the viewer is tested on the real model. SceneView stands at the head of the Barbados page.

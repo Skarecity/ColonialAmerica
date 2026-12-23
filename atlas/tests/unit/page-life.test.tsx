@@ -16,6 +16,7 @@ const places = new Map(read<PlaceRow[]>('places.json').map((place) => [place.id,
 const fileOf = (id: string) => read<PlaceFile>(`place/${id}.json`);
 const everyFile = readdirSync(new URL('place/', data)).map((name) => fileOf(name.replace('.json', '')));
 const five = ['barbados', 'saint_domingue', 'kalinago', 'nevis', 'cuba'].map(fileOf);
+const stories = readdirSync(new URL('story/', data)).map((name) => read<StoryFile>(`story/${name}`));
 const sections = { Day, Voices, Timeline, Unknown, Disputes };
 
 const html = (Section: ComponentType<SectionProps>, file: PlaceFile, year = 1788, story: StoryFile | null = null) => renderToStaticMarkup(
@@ -56,6 +57,12 @@ describe('all five sections', () => {
     }
   });
 
+  test.each(stories.map((story) => [story.id, story] as const))('%s: no slips of the machine in the text of its story', (id, story) => {
+    for (const Section of Object.values(sections)) for (const year of [1492, 1650, 1788, 1804]) {
+      expect(textOf(html(Section, fileOf(id), year, story))).not.toMatch(/\bNaN\b|\bundefined\b|\bnull\b|\[object|Infinity|\b[a-z_]+\/[a-z]+\/\d{3}\b|\b[a-z]+_[a-z_]+\b/);
+    }
+  });
+
   test('nothing to show is null, not an empty heading', () => {
     for (const Section of Object.values(sections)) expect(html(Section, empty)).toBe('');
     expect(html(Day, fileOf('nevis'))).toBe('');
@@ -77,15 +84,43 @@ describe('all five sections', () => {
 });
 
 describe('a day here', () => {
-  test('one record for each part of life, the closest to the year, each with its period and source', () => {
-    for (const file of five.filter(({ life }) => life.length > 0)) {
-      const page = html(Day, file);
-      const aspects = new Set(file.life.map(({ aspect }) => aspect));
-      expect(page.split('<dt>').length - 1).toBe(aspects.size);
-      expect(sourceMarks(page)).toBe(aspects.size);
+  const shownIn = (markup: string) => [...markup.matchAll(/<dt>(.*?)<\/dt>/g)].map(([, aspect]) => aspect!.replaceAll('&#x27;', "'"));
+
+  test('each part of life shows one record at first, with its period and source, and the button counts them all', () => {
+    for (const file of five.filter(({ life }) => life.length > 0)) for (const year of [1650, 1788]) {
+      const page = html(Day, file, year);
+      const shown = shownIn(page);
+      expect(shown.length).toBeGreaterThan(0);
+      expect(shown.length).toBeLessThanOrEqual(6);
+      expect(new Set(shown).size).toBe(shown.length);
+      expect(sourceMarks(page)).toBe(shown.length);
       expect(page).toContain(`Show all ${file.life.length} records of daily life`);
       for (const record of file.life) if (textOf(page).includes(flat(record.cite.text))) expect(textOf(page)).toContain(record.period);
     }
+  });
+
+  test.each(stories.map((story) => [story.id, story] as const))('%s: what fits the year stands first, and nothing else is open', (id, story) => {
+    for (const year of [1492, 1500, 1650, 1700, 1788, 1804]) {
+      const markup = html(Day, fileOf(id), year, story);
+      const covers = ({ from, to }: StoryFile['day'][number]) => from! <= year && year <= to!;
+      const ofYear = [...new Set(story.day.filter(covers).map(({ aspect }) => aspect.charAt(0).toUpperCase() + aspect.slice(1)))];
+      const shown = shownIn(markup).map((aspect) => aspect.toLowerCase());
+      if (ofYear.length > 0) {
+        expect(shown).toHaveLength(Math.min(6, ofYear.length));
+        expect(markup).not.toContain('data-away');
+        expect(textOf(markup)).not.toContain('No record found');
+      } else {
+        expect(shown).toHaveLength(4);
+        expect(textOf(markup)).toContain(`No record found for ${year}.`);
+      }
+      expect(textOf(markup)).toContain(`Show all ${story.day.length} records of daily life`);
+    }
+  });
+
+  test('Barbados in 1788 opens with the life of 1788, in the order of its story', () => {
+    const story = stories.find(({ id }) => id === 'barbados')!;
+    expect(shownIn(html(Day, barbados, 1788, story))).toEqual(['Food', 'Worship', 'Children', 'Houses', 'Buying and selling', 'Clothes']);
+    expect(shownIn(html(Day, barbados, 1627, story))).toEqual(['Native women and men']);
   });
 
   test('a year with no record says so, and the records of other years are fainter', () => {
@@ -98,13 +133,17 @@ describe('a day here', () => {
   });
 
   test('a story takes the place of the compiled facts', () => {
-    const page = textOf(html(Day, barbados, 1788, story));
-    expect(page).toContain('Work 1780 to 1790 Late work.');
+    const now = textOf(html(Day, barbados, 1788, story));
+    expect(now).toContain('Work 1780 to 1790 Late work.');
+    expect(now).toContain('Show all 3 records of daily life');
+    // In a year that has no record, the nearest come first and the undated last.
+    const page = textOf(html(Day, barbados, 1700, story));
+    expect(page).toContain('Work 1640 to 1660 Early work.');
     expect(page.indexOf('Late work')).toBeLessThan(page.indexOf('Leisure'));
     expect(page).toContain('Rest <b>day</b>.');
     // Its only source was never read.
     expect(page).toMatch(/Rest <b>day<\/b>\. source From general knowledge, not checked in a source\./);
-    expect(page).not.toContain(flat(barbados.life[0]!.cite.text));
+    for (const text of [now, page]) expect(text).not.toContain(flat(barbados.life[0]!.cite.text));
   });
 
   test('a record that nobody read in its source says so beside it', () => {
@@ -148,6 +187,22 @@ describe('voices', () => {
     expect(page).toContain('Henry Powell');
     expect(page).not.toContain('Morgan Godwyn');
     expect(page).toContain('Show all 7 voices');
+  });
+
+  test.each(stories.map((story) => [story.id, story] as const))('%s: every voice of the story has its speaker, its year and, where it is not English, its English', (id, story) => {
+    const file = fileOf(id);
+    const quotes = [...file.quotes, ...(story.quotes ?? [])];
+    for (const voice of story.voices) {
+      const quote = quotes.find(({ cite }) => cite.item === voice.item)!;
+      const markup = html(Voices, file, 1788, { ...story, voices: [voice] });
+      const page = textOf(markup);
+      expect(markup).toContain('<figcaption><strong>');
+      for (const words of [quote.author, `${quote.year} ${quote.work}`, voice.mediation, quote.context]) expect(page).toContain(flat(words));
+      expect(page).toContain(`“${flat(quote.translation ?? quote.text)}”`);
+      expect(page.includes('In the original:')).toBe(quote.translation !== undefined);
+      // A voice left in French, Creole or Spanish would show here.
+      if (quote.translation === undefined) expect(quote.text).not.toMatch(/\b(les|des|que|nous|vous|los|las|pou|yo)\b/i);
+    }
   });
 
   test('a story chooses the voices, and one that is found nowhere is left out', () => {
@@ -221,6 +276,14 @@ describe('gaps and disputes', () => {
     const page = textOf(html(Unknown, barbados, 1788, story));
     expect(page.indexOf('An unknown.')).toBeLessThan(page.indexOf(flat(barbados.gaps[0]!)));
     expect(page).toContain('Show all 11 gaps');
+    // A long story closes after its first few as well.
+    for (const story of stories) {
+      const file = fileOf(story.id);
+      const markup = html(Unknown, file, 1788, story);
+      expect(markup.split('<li>').length - 1).toBe(3);
+      expect(textOf(markup)).toContain(flat(story.unknown[0]!.text));
+      expect(textOf(markup)).toContain(`Show all ${story.unknown.length + file.gaps.length} gaps`);
+    }
   });
 
   test('an island leads on to its group, which always has gaps to tell', () => {

@@ -22,7 +22,7 @@ interface Voice {
 const FEW = 3;
 
 export function Voices({ file, story, year }: SectionProps) {
-  const chosen = story ? fromStory(story, file.quotes) : [];
+  const chosen = story ? fromStory(story, [...file.quotes, ...(story.quotes ?? [])]) : [];
   const voices = chosen.length ? chosen : file.quotes.map((quote) => fromQuote(quote)).sort((a, b) => a.year! - b.year!);
   const [shown, button] = useFew(file.place.id, voices.length, FEW, `Show all ${voices.length} voices`);
   if (voices.length === 0) return null;
@@ -63,6 +63,7 @@ function fromStory(story: StoryFile, quotes: Quote[]): Voice[] {
   return story.voices.flatMap(({ item, mediation }) => {
     const quote = quotes.find((each) => each.cite.item === item);
     if (quote) return [fromQuote(quote, mediation)];
+    // The last resort: a passage alone, which names no speaker and has no English.
     const cite = story.cites[item];
     if (!cite) return [];
     const from = story.sources.filter((source) => cite.sourceIds.includes(source.id)).map((source) => source.citation).join(' ');
