@@ -1,6 +1,6 @@
 // What the trade section shows for a year: which records, how wide each ribbon, and the series drawn over the years.
 import { drawable } from '../../model/flows.ts';
-import type { Line, PageFact, PageFlow, PlaceFile, Span } from '../../model/data.ts';
+import type { CountedWith, Line, PageFact, PageFlow, PlaceFile, Span } from '../../model/data.ts';
 import { nearest, range } from '../../model/rules.ts';
 
 /** People are not goods: whatever moved them, they are never in this section. */
@@ -17,7 +17,7 @@ export const goodName = (good: string) => GOODS[good] ?? upper(good.replaceAll('
 /** A record of a part of a trade carries a fourth word in its `overlap` name. */
 const PARTS: Record<string, string> = {
   company: 'one company’s trade only', ship: 'one ship only', fleet: 'one fleet only', molasses: 'molasses only', rum: 'rum only', annatto: 'annatto dye', foreign: 'only goods grown elsewhere',
-  clayed: 'white sugar only', raw: 'raw sugar only', muscovado: 'raw sugar only', cloth: 'cloth only', crown: 'the crown’s share only', five_towns: 'from five towns only',
+  clayed: 'white sugar only', raw: 'raw sugar only', muscovado: 'raw sugar only', cloth: 'cloth only', crown: 'the crown’s share only', five_towns: 'from five towns of Puerto Rico only',
   amsterdam: 'to the port of Amsterdam only', hamburg: 'to the port of Hamburg only', havana: 'from Havana only', bahamas: 'the Bahamas alone', bermuda: 'Bermuda alone',
   guadeloupe: 'from Guadeloupe alone', puerto_rico: 'Puerto Rico alone', essequibo_demerara: 'from Essequibo and Demerara only',
 };
@@ -148,6 +148,27 @@ export interface Shipped { fact: PageFact; name: string; way: 'out' | 'in' }
 export function shipped(all: Measure[]): Shipped[] {
   return all.filter(({ metric }) => /_(exported|imported|reexported)$|^exports_value$/.test(metric)).flatMap(({ metric, name, charts, others }) =>
     [...charts.flatMap(({ facts }) => facts), ...others.map(({ fact }) => fact)].map((fact) => ({ fact, name, way: metric.endsWith('_imported') ? 'in' as const : 'out' as const })));
+}
+
+const MOVED = /^(.+)_(exported|imported|reexported)$/;
+/** What a shipment is called among the figures over the years: `sugar_exported` for sugar that this place sent out. */
+const metricOf = (flow: PageFlow, here: string) => `${flow.good}_${flow.to === here ? 'imported' : flow.leg === 'first' ? 'exported' : 'reexported'}`;
+
+/** Whether the section has another record of the goods of a chart, moved the same way, within reach of the year: in another unit, in the table of
+ *  other figures or as a shipment. A chart without a figure near the year may not say then that no record is found. */
+export function beside(file: PlaceFile, { metric, charts, others }: Measure, series: Series, year: number): boolean {
+  const near = (record: PageFact | PageFlow) => away(record, year) <= REACH;
+  return charts.some((chart) => chart !== series && chart.facts.some(near)) || others.some(({ fact }) => near(fact))
+    || (MOVED.test(metric) && file.flows.some((flow) => metricOf(flow, file.place.id) === metric && near(flow)));
+}
+
+/** Whether the place has a record of its own of goods that another record counts for a group of places, in some of the same years. */
+export function ownRecord(file: PlaceFile, { of, way, years }: CountedWith): boolean {
+  const here = file.place.id;
+  const metrics = way ? (way === 'from' ? [`${of}_exported`, `${of}_reexported`] : [`${of}_imported`]) : [of];
+  const same = (record: PageFact | PageFlow) => { const [from, to] = yearsOf(record); return from <= years[1] && years[0] <= to; };
+  return file.facts.some((fact) => fact.basis === 'not_people' && fact.show === 'line' && metrics.includes(fact.metric) && same(fact))
+    || file.flows.some((flow) => metrics.includes(metricOf(flow, here)) && same(flow));
 }
 
 /** The figures to print for a year: the nearest within reach, and any others of the same year. An average stands for every year that it covers. */

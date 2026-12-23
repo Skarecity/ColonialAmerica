@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import type { HoldingsFile, PageFlow, PlaceFile, PlaceRow } from '../../src/model/data.ts';
 import { HELD, holders, MotherCountry } from '../../src/pages/sections/MotherCountry.tsx';
 import { Trade } from '../../src/pages/sections/Trade.tsx';
-import { isGoods, measures, ribbons, shipped } from '../../src/pages/sections/trade-ribbons.ts';
+import { goodName, isGoods, measures, ribbons, shipped } from '../../src/pages/sections/trade-ribbons.ts';
 import { Work } from '../../src/pages/sections/Work.tsx';
 import type { SectionProps } from '../../src/pages/types.ts';
 
@@ -14,6 +14,8 @@ const read = <T,>(file: string) => JSON.parse(readFileSync(new URL(`../../public
 const places = read<PlaceRow[]>('places.json');
 const nameOf = (id: string) => places.find((row) => row.id === id)?.name ?? id;
 const load = (id: string) => read<PlaceFile>(`place/${id}.json`);
+/** Every seventh year keeps the sweep short. PAGE_YEARS=1 walks through every year. */
+const STEP = Number(process.env.PAGE_YEARS ?? 7);
 const YEARS = [1500, 1650, 1700, 1770, 1788, 1804];
 const FIVE = ['barbados', 'saint_domingue', 'kalinago', 'nevis', 'cuba'];
 const MORE = ['jamaica', 'dominica', 'st_eustatius', 'puerto_rico_trinidad', 'santo_domingo', 'st_croix', 'guianas', 'suriname', 'antigua', 'france'];
@@ -101,7 +103,7 @@ describe('trade', () => {
     expect(text('st_kitts', 1730)).toContain('What was sent out near 1730 is in the figures below.');
     // The hogsheads of 1700 have a unit of their own, so they are in the table, which then stands open, and no chart denies them.
     expect(html(Trade, load('barbados'), 1700)).toMatch(/<details class="pg-twin" open=""><summary>Other figures for goods/);
-    expect(text('barbados', 1700)).toMatch(/Sugar sent out, in hogsheads\s+No record found in this unit within 12 years of 1700/);
+    expect(text('barbados', 1700)).toMatch(/Sugar sent out, in hogsheads\s+This chart has no figure within 12 years of 1700\. Other records of these goods near that year are in this section\./);
     // With nothing within reach, the nearest of all records is named, whether a shipment or a yearly figure.
     expect(text('barbados', 1600)).toMatch(/No record of a shipment found within 12 years of 1600\. The nearest is for 1676:\s+sugar sent out/);
     for (const id of ['barbados', 'nevis', 'st_kitts', 'montserrat', 'england', 'france', 'suriname', 'jamaica', 'st_croix', 'leeward_islands']) {
@@ -122,6 +124,53 @@ describe('trade', () => {
           if (near.some((one) => one.way === way)) expect(said, `${id} ${year}`).not.toMatch(new RegExp(`No record found[^.]*${moved}`));
       }
     }
+  });
+
+  it('never denies a record that stands elsewhere in the section, at any place in any year', () => {
+    const near = (from: number, to: number, year: number) => from - 12 <= year && year <= to + 12;
+    let denied = 0;
+    for (const { id, built, partial } of places) {
+      if (!built && !partial) continue;
+      const file = load(id);
+      const all = measures(file);
+      if (all.length + file.flows.length + (file.countedWith ?? []).length === 0) continue;
+      for (let year = 1492; year <= 1804; year += STEP) {
+        const drawn = html(Trade, file, year);
+        expect(drawn, `${id} ${year}`).not.toContain('No record found in this unit');
+        for (const { metric, name } of all) {
+          const [, good, moved] = /^(.+)_(exported|imported|reexported)$/.exec(metric) ?? [];
+          const known = file.facts.some((fact) => fact.basis === 'not_people' && fact.show === 'line' && fact.metric === metric && near(fact.years?.[0] ?? fact.year, fact.years?.[1] ?? fact.year, year))
+            || file.flows.some((flow) => flow.good === good && near(flow.yearFrom, flow.yearTo, year)
+              && (moved === 'imported' ? flow.to === id : flow.from === id && (flow.leg === 'first') === (moved === 'exported')));
+          for (const [, caption = ''] of drawn.matchAll(new RegExp(`<h4>${name}(?:, in [^<]*)?</h4><p>(No record found|This chart has no figure)`, 'g'))) {
+            denied += 1;
+            expect(`${id} ${year} ${name}: ${caption}`).toBe(`${id} ${year} ${name}: ${known ? 'This chart has no figure' : 'No record found'}`);
+          }
+        }
+        // What is said to be counted only for a group has no record of the place's own in the same years.
+        const only = words([...drawn.matchAll(/<p>Counted only together with others.*?<\/p>/g)].join(' '));
+        for (const { of, way, years: [from, to] } of file.countedWith ?? []) {
+          if (way === undefined || !isGoods(of)) continue;
+          const own = file.flows.some((flow) => flow.good === of && (way === 'from' ? flow.from : flow.to) === id && flow.yearFrom <= to && from <= flow.yearTo)
+            || file.facts.some((fact) => fact.show === 'line' && fact.metric.startsWith(`${of}_`) && new RegExp(way === 'from' ? '_(re)?exported$' : '_imported$').test(fact.metric)
+              && (fact.years?.[0] ?? fact.year) <= to && from <= (fact.years?.[1] ?? fact.year));
+          const told = `${goodName(of).toLowerCase()} ${way === 'from' ? 'sent out' : 'brought in'}, ${from === to ? from : `${from} to ${to}`}`;
+          if (own) expect(only.toLowerCase(), `${id} ${year}`).not.toContain(told);
+        }
+      }
+    }
+    expect(denied).toBeGreaterThan(100);
+  }, 60_000);
+
+  it('keeps apart what is counted only for a group and what is counted for the place too', () => {
+    const text = (id: string, year: number) => words(html(Trade, load(id), year));
+    for (const id of ['st_kitts', 'nevis', 'antigua', 'montserrat']) {
+      expect(text(id, 1730), id).toMatch(/Also counted in one figure with others: [^.]*sugar sent out, 1726 to 1730/);
+      expect(text(id, 1730), id).not.toMatch(/Counted only together with others[^.]*sugar sent out, 1726 to 1730/);
+    }
+    expect(text('antigua', 1770)).not.toMatch(/No record found within 12 years of 1770/);
+    expect(text('suriname', 1740)).not.toMatch(/No record found within 12 years of 1740/);
+    expect(text('bahamas', 1776)).toContain('No record found of goods sent out or brought in.');
   });
 
   it('writes out the hundredweight in the title of a chart and at the first amount, and names our own reckoning in small letters', () => {

@@ -6,7 +6,7 @@ import { range } from '../../model/rules.ts';
 import { Cited } from '../cite.tsx';
 import { amount, KindMark, span } from '../SourceDrawer.tsx';
 import type { SectionProps } from '../types.ts';
-import { away, closest, goodName, groupBy, isGoods, type Measure, measureName, measures, nearerFigure, nearestFigures, partOf, REACH, type Ribbon, ribbons, type Series, shipped, type Way, weight, whenOf } from './trade-ribbons.ts';
+import { away, beside, closest, goodName, groupBy, isGoods, type Measure, measureName, measures, nearerFigure, nearestFigures, ownRecord, partOf, REACH, type Ribbon, ribbons, type Series, shipped, type Way, weight, whenOf } from './trade-ribbons.ts';
 import './Trade.css';
 
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
@@ -32,7 +32,7 @@ export function Trade({ file, year, nameOf, openPlace }: SectionProps) {
   const figures = shipped(all);
   const near = figures.filter(({ fact }) => away(fact, year) <= REACH);
   const far = rows.length === 0 && near.length === 0 ? closest(file, year) : null;
-  const joint = countedTogether(file, year);
+  const { only: joint, also } = countedTogether(file, year);
   if (rows.length === 0 && !far && all.length === 0 && joint.size === 0) return null;
   const here = file.place.name;
   // Where the record has a figure for a group only, we say that none is found for this place alone.
@@ -68,9 +68,11 @@ export function Trade({ file, year, nameOf, openPlace }: SectionProps) {
           : `No record found${alone(moved)}, within ${REACH} years of ${year}, of how much was ${moved}.`}</p>;
       })}
       {far && <p>No record of a shipment{alone('sent out', 'brought in')} found within {REACH} years of {year}. The nearest is for {span(far.years)}: <Cited items={itemsOf(far.record)} about={`${far.what}, ${span(far.years)}`}>{lower(far.what)}</Cited>.</p>}
+      {rows.length + near.length + joint.size === 0 && !far && <p>No record found of goods sent out or brought in.</p>}
+      {[...also].map(([place, what]) => <p key={place}>Also counted in one figure with others: {listed([...what])}. <button type="button" className="tbl-link" onClick={() => openPlace(place)}>See {the(nameOf(place))}</button></p>)}
       {[...joint].map(([place, what]) => <p key={place}>Counted only together with others, not for {the(here)} alone: {listed([...what])}. <button type="button" className="tbl-link" onClick={() => openPlace(place)}>See {the(nameOf(place))}</button></p>)}
       {rows.length > 0 && <RibbonTable rows={rows} label={label} first={first} />}
-      {all.flatMap((measure) => measure.charts.map((series) => <Chart key={`${measure.metric} ${series.unit}`} name={measure.name} series={series} year={year} units={measure.charts.length > 1 || measure.others.some(({ fact }) => fact.unit !== series.unit)} />))}
+      {all.flatMap((measure) => measure.charts.map((series) => <Chart key={`${measure.metric} ${series.unit}`} name={measure.name} series={series} year={year} others={beside(file, measure, series, year)} />))}
       <Others measures={all} year={year} first={first} open={charted.length === 0 || onlyInTable} />
     </section>
   );
@@ -82,15 +84,18 @@ const toPeople = () => {
   part?.focus({ preventScroll: true });
 };
 
-/** Goods that the record gives only for a group of islands, in words, by the place whose page has the figure. */
-function countedTogether(file: PlaceFile, year: number): Map<string, Set<string>> {
-  const found = new Map<string, Set<string>>();
-  for (const { place, of, way, years } of file.countedWith ?? []) {
+/** Goods that a record gives for a group of islands together, in words, by the place whose page has the figure: `only` where this place has no
+ *  record of its own for those years, `also` where it has one. */
+function countedTogether(file: PlaceFile, year: number): Record<'only' | 'also', Map<string, Set<string>>> {
+  const all = { only: new Map<string, Set<string>>(), also: new Map<string, Set<string>>() };
+  for (const row of file.countedWith ?? []) {
+    const { place, of, way, years } = row;
+    const found = ownRecord(file, row) ? all.also : all.only;
     const what = way ? (isGoods(of) ? `${goodName(of)} ${way === 'from' ? 'sent out' : 'brought in'}` : null) : measureName(of);
     if (what === null || year < years[0] - REACH || year > years[1] + REACH) continue;
     found.set(place, (found.get(place) ?? new Set<string>()).add(`${lower(what)}, ${span(years)}`));
   }
-  return found;
+  return all;
 }
 
 // ---- The ribbons, and the same rows as a table
@@ -146,8 +151,8 @@ const short = (n: number) => (n >= 1e6 ? `${n / 1e6} million` : n.toLocaleString
 
 const [HEIGHT, TOP, FOOT] = [158, 12, 132];
 
-/** `units`: the same goods are also recorded in other units, so a chart may say only that its own unit has no record. */
-function Chart({ name, series: { unit, facts, lines }, year, units }: { name: string; series: Series; year: number; units: boolean }) {
+/** `others`: the section has another record of these goods near the year, so the chart speaks of itself alone. */
+function Chart({ name, series: { unit, facts, lines }, year, others }: { name: string; series: Series; year: number; others: boolean }) {
   const hatch = useId();
   const spans = facts.flatMap((fact) => fact.years ?? [fact.year]);
   const [first, last] = [Math.min(...spans), Math.max(...spans)];
@@ -161,7 +166,7 @@ function Chart({ name, series: { unit, facts, lines }, year, units }: { name: st
   return (
     <div className="pg-series">
       <h4>{name}{unit !== 'vessels' && `, in ${inFull(unit)}`}</h4>
-      <p>{now.length === 0 ? `No record found${units ? ' in this unit' : ''} within ${REACH} years of ${year}.` : now.map((fact, i) => <span key={fact.id} data-away={away(fact, year) > 0 || undefined}>{i > 0 && ' '}
+      <p>{now.length === 0 ? (others ? `This chart has no figure within ${REACH} years of ${year}. Other records of these goods near that year are in this section.` : `No record found within ${REACH} years of ${year}.`) : now.map((fact, i) => <span key={fact.id} data-away={away(fact, year) > 0 || undefined}>{i > 0 && ' '}
         <Cited items={itemsOf(fact)} about={`${name}, ${fact.year}`}><b>{figure(fact, 'number not known')}</b>, {yearsOf(fact)}{scopeOf(fact) && `, ${scopeOf(fact)}`}, <Kind of={fact} /></Cited></span>)}</p>
       <div className="pg-line" aria-hidden="true">
         <div className="pg-line-y" style={{ width: `${Math.max(...ticks.map((tick) => short(tick).length))}ch`, height: HEIGHT }}>{ticks.map((tick) => <span key={tick} style={{ top: y(tick) }}>{short(tick)}</span>)}</div>

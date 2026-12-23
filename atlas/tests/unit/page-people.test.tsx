@@ -211,7 +211,7 @@ describe('around the chart', () => {
 
   test('Nevis is counted with the Leeward Islands, and the words lead there', () => {
     const markup = html(load('nevis'), 1720);
-    expect(textOf(markup)).toContain('1672, 1720, 1724, 1729 and 1745: the people here were counted with the Leeward Islands');
+    expect(textOf(markup)).toContain('1672, 1720, 1724, 1729 and 1745: the people here were counted in one figure for the Leeward Islands');
     expect(markup).toContain('<button type="button" class="tbl-link">Leeward Islands</button>');
   });
 

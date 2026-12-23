@@ -105,7 +105,7 @@ function CountedWith({ joint, nameOf, openPlace }: { joint: Joint; nameOf: (id: 
   const name = withArticle(nameOf(joint.place));
   const the = name.startsWith('the ') ? 'the ' : '';
   const years = joint.years.map(span);
-  return <p>{listed(years)}: {JOINT_WORDS[joint.of]} counted with {the}<button type="button" className="tbl-link" onClick={() => openPlace(joint.place)}>{name.slice(the.length)}</button></p>;
+  return <p>{listed(years)}: {JOINT_WORDS[joint.of]} counted in one figure for {the}<button type="button" className="tbl-link" onClick={() => openPlace(joint.place)}>{name.slice(the.length)}</button></p>;
 }
 
 function MovedNote({ data: { rows, landed, moved } }: { data: PeopleData }) {
