@@ -1,5 +1,5 @@
 {
- "note": "One row for each point the reviews raised, with what was done about it; a change that a row passes to another dossier has since been made there, but changes to research/units.json, curation/places.json and curation/licences.data.json are still open.",
+ "note": "One row for each point the reviews raised, with what was done about it; a change that a row passes to another dossier has since been made there, and the changes to research/units.json, curation/places.json and curation/licences.data.json have been made too.",
  "rows": [
   {
    "row": "african_and_maroon/01",
@@ -397,7 +397,7 @@
    ],
    "problem": "Venezuela's African arrivals: Borucki's estimate of about 101,000 by all routes was seen only as an abstract. A 2024 article by the same author appears to use newer Voyages data and should be checked.",
    "status": "fixed",
-   "what_was_done": "Neither article could be opened (escholarship.org is not reachable), so the 101,000 is entered as a search_snippet item with its date. A search result for the 2024 article cites at least 62,310 people in the databases about 2022. That is a count, not a new estimate, and no newer estimate turned up. We read the live SlaveVoyages tables instead: 28,415 landed straight from Africa and 22,073 from other American ports up to 1825. The old 11,500 is therefore out of date. The 62,310 is more than the two database totals together (about 50,500 landed, 57,444 embarked), and the reason was not found; the dispute now says so. Added both database totals to 1800 and Brito Figueroa's estimate of 50,841 legal entries, read in the source. Dispute and gap rewritten.",
+   "what_was_done": "Neither article could be opened (escholarship.org is not reachable), so the 101,000 is entered as a search_snippet item with its date. A search result for the 2024 article cites at least 62,310 people embarked for Venezuela in the databases about 2022. That is a count of those put on board, not a new estimate, and no newer estimate turned up. We read the live SlaveVoyages tables instead: 28,415 landed straight from Africa and 22,073 from other American ports up to 1825. The old 11,500 is therefore out of date. The 62,310 should be compared with the 57,444 embarked in the two databases now, not with the 50,500 landed. The reason for the difference of about 4,900 was not found; the dispute now says so. Added both database totals to 1800 and Brito Figueroa's estimate of 50,841 legal entries, read in the source. Dispute and gap rewritten.",
    "items": [
     "venezuela/obs/052",
     "venezuela/obs/053",
@@ -552,7 +552,7 @@
    ],
    "problem": "Rio Grande do Sul's 60,000 people in 1801 (Southey) looks too high against a customs inspector's 66,665 reported in 1820.",
    "status": "fixed",
-   "what_was_done": "The earlier conclusion, that 60,000 'holds up', was too strong and is withdrawn. Two totals are reported for 1803. A book of 1922 has 59,142. Governor Silva Gama's own letter has 36,721. It is printed in a volume of old censuses published in Porto Alegre in 1981, now opened, with a table of 14 parishes that adds up exactly. It leaves out infants under one, line troops and over 4,000 roving men; the governor put the whole at more than 40,000. The Missions, with up to about 14,000 people, are not in the table. Those additions bring it near 55,000, so the two totals may count different things; the dossier marks that as our inference. Southey's 60,000 is neither confirmed nor ruled out. The 36,721 is new item obs/049, and obs/041 (59,142) is marked disputed. SECOND RESULT: the inspector's figures 'reported in 1820' are the census of 1814. Mulhall (1873) prints that census: whites 32,300, enslaved 20,611, Native people 8,655, free people of colour 5,399, infants 3,691, total 70,656. obs/025-028 are now dated 1814, whites corrected from 32,000 to 32,300. Southey's 40,000 Black people alone does look too high; it has its own dispute.",
+   "what_was_done": "The earlier conclusion, that 60,000 'holds up', was too strong and is withdrawn. Two totals are reported for 1803. A book of 1922 has 59,142. Governor Silva Gama's own letter has 36,721. It is printed in a volume of old censuses published in Porto Alegre in 1981, now opened, with a table of 14 parishes that adds up exactly. It leaves out infants under one, line troops and over 4,000 roving men; the governor put the whole at more than 40,000. The Missions, with up to about 14,000 people, are not in the table. Those additions bring it to 55,000 at most, so the two totals may count different things; the dossier marks that as our inference. Southey's 60,000 is neither confirmed nor ruled out. The 36,721 is new item obs/049, and obs/041 (59,142) is marked disputed. SECOND RESULT: the inspector's figures 'reported in 1820' are the census of 1814. Mulhall (1873) prints that census: whites 32,300, enslaved 20,611, Native people 8,655, free people of colour 5,399, infants 3,691, total 70,656. obs/025-028 are now dated 1814, whites corrected from 32,000 to 32,300. Southey's 40,000 Black people alone does look too high; it has its own dispute.",
    "items": [
     "rio_sao_paulo_south/obs/024",
     "rio_sao_paulo_south/obs/025",
@@ -757,12 +757,12 @@
    ],
    "problem": "jamaica/flw/011 (1787): its source says 'the British Colonies in America (including about 20,000 quintals of salted cod from Newfoundland)', which in 1787 means the colonies Britain still held, not the United States. Split the cod part out to newfoundland if the source gives its figure; for the rest keep british_north_america and say in `note` that it means the colonies Britain still held after 1783.",
    "status": "fixed",
-   "what_was_done": "Edwards gives a quantity for the Newfoundland cod, about 20,000 quintals, but no separate value. The cod is now its own flow from Newfoundland in quintals (new flw/015). flw/011 keeps the full 30,000 pounds sterling from british_north_america, with a note that this means the colonies Britain still held after 1783 and that the value includes the cod.",
+   "what_was_done": "Edwards gives a quantity for the Newfoundland cod, about 20,000 quintals, but no separate value. The cod is now its own flow from Newfoundland in quintals (new flw/015). flw/011 keeps the full 30,000 pounds sterling from british_north_america, with a note that this means the colonies Britain still held after 1783 and that the value includes the cod. Later, jamaica/flw/011 was moved to the new place british_north_america_after_1783.",
    "items": [
     "jamaica/flw/011",
     "jamaica/flw/015"
    ],
-   "for_curation": "Never add jamaica/flw/011 and flw/015: the cod is inside the 30,000 pounds. In curation/places.json british_north_america is on the map only to 1783 and is described there as the Thirteen Colonies, so jamaica/flw/011 (1787) may vanish or point to the wrong coast. bermuda_bahamas/flw/008 (Loyalists, 1783-85) also runs past that year. The other flows once in this position have been moved to united_states. african_origins/flw/011 and african_origins/flw/012 (1501-1866) go to british_north_america too, but as long-span totals. Decide on a place for the colonies Britain kept after 1783."
+   "for_curation": "Never add jamaica/flw/011 and flw/015: the cod is inside the 30,000 pounds. For the Loyalists draw the two counted parts, florida/flw/009 (about 3,200) and bermuda_bahamas/flw/011 (1,458 from New York), and give the total of 6,000 to 7,000 (bermuda_bahamas/flw/008) in text only: both parts are inside it, and its people came from two places that british_north_america stands for only loosely. That place leaves the map in 1783, while the total runs to 1785. The other flows once in this position have been moved to united_states. african_origins/flw/011 and african_origins/flw/012 (1501-1866) go to british_north_america too, but as long-span totals."
   },
   {
    "row": "flows_northern_and_balance/01",
@@ -886,7 +886,7 @@
    ],
    "problem": "Amazon captives 1680-1750, 200,000 (flow_native_enslavement/flw/005): two searches found the article by Dias, Bombardi and Costa but not the number. Still a search snippet.",
    "status": "fixed",
-   "what_was_done": "The number now has a passage behind it. A later article in the same journal says the study points to around 200,000 enslaved people in Portuguese Amazonia, leaving out people brought down as legally free. Search results give the parts, and every part is the authors' estimate, not a count. Official journeys, 22,100: yearly averages of 300, 500 and 700 for the years when parties went out (13 x 300 + 13 x 500 + 15 x 500 + 6 x 700 = 22,100). Wars, 5,810: an average for each expedition. Licensed private journeys, 13,252: the number the licences allowed, not the number brought in. Illegal slaving, 164,648: four times the other three, because a royal judge reported in 1734 that the registers showed one captive in five. Together 205,810. The item, the dispute and the gap now say this. An earlier wording, that about 41,000 'rest on records', was wrong and is gone. The other range, 110,000 to 390,000, comes from an article by Dias alone (Estudos Avançados, 2019) and counts legally free people too. A correction printed in 2020 changed 390,000 to 300,000, so it agrees with this study's nearly 300,000. Both are now in the source list. Value kept at 200,000. Label stays search_snippet, because no page of the articles could be opened.",
+   "what_was_done": "The number now has a passage behind it. A later article in the same journal says the study points to around 200,000 enslaved people in Portuguese Amazonia, leaving out people brought down as legally free. Search results give the parts, and every part is the authors' estimate, not a count. Official journeys, 22,100: yearly averages of 300, 500 and 700 for the years when parties went out (13 x 300 + 13 x 500 + 15 x 500 + 6 x 700 = 22,100). Wars, 5,810: an average for each expedition. Licensed private journeys, 13,252: the number the licences allowed, not the number brought in. Illegal slaving, 164,648: four times the other three, because the authors take it that only one captive in five was registered. Together 205,810. The item, the dispute and the gap now say this. An earlier wording, that about 41,000 'rest on records', was wrong and is gone. The other range, 110,000 to 390,000, comes from an article by Dias alone (Estudos Avançados, 2019) and counts legally free people too. A correction printed in 2020 changed 390,000 to 300,000, which brings it close to this study's 100,000 to 265,000. Both are now in the source list. Value kept at 200,000. Label stays search_snippet, because no page of the articles could be opened.",
    "items": [
     "flow_native_enslavement/flw/005"
    ],
@@ -1014,7 +1014,7 @@
    ],
    "problem": "units.json has no united_states place. flow_sugar flows[16] and several colony dossiers use it, while the cacao dossier uses british_north_america for United States trade in 1796.",
    "status": "kept",
-   "what_was_done": "flow_sugar/flw/017 (rum, 1787) is right to use united_states. curation/places.json already has that place, active 1776-1804, and every place id used in my five dossiers is in that file. No change to flow_sugar. The cacao flow is corrected under row 08. Only research/units.json still lacks the id; that is still open, as in british_caribbean/02. No flow in my five dossiers now uses british_north_america from 1783 on.",
+   "what_was_done": "flow_sugar/flw/017 (rum, 1787) is right to use united_states. curation/places.json already has that place, active 1776-1804, and every place id used in the five dossiers of this group is in that file. No change to flow_sugar. The cacao flow is corrected under row 08. Only research/units.json still lacks the id; that is still open, as in british_caribbean/02. No flow in those five dossiers now uses british_north_america from 1783 on.",
    "items": [
     "flow_sugar/flw/017"
    ]
@@ -1056,7 +1056,7 @@
    ],
    "problem": "Río de la Plata hides in 1783: Parish's 1,400,000 registered breaks Azara's ceiling of 800,000 a year. Probably several years' cargo; not proved.",
    "status": "fixed",
-   "what_was_done": "Parish's 1,400,000 is about 30 percent too high. Studies that use customs books have 1,069,578 hides for 1783 (Biangardi, after Garavaglia, already in rio_de_la_plata/obs/051) and almost 700,000 for 1784 (Camarda, who says the peak made up for shipments lost in the war). The library record of Garavaglia's thesis of 1970 gives 1,064,978 for 1783. All of these were seen only in search results. My own searches confirmed the thesis figure, \"more than a million\" in 1783 and Biangardi's 10,567 for Maldonado; they did not show his total of 1,069,578, which rests on the southern_cone_and_amazon job and the reviewer. The note on obs/059 and the dispute now agree with southern_cone_and_amazon/04, and the three sources were added. Azara's ceiling of 800,000 is too low as well. Parish's figure is quoted correctly, so its label stays.",
+   "what_was_done": "Parish's 1,400,000 is about 30 percent too high. Studies that use customs books have 1,069,578 hides for 1783 (Biangardi, after Garavaglia, already in rio_de_la_plata/obs/051) and almost 700,000 for 1784 (Camarda, who says the peak made up for shipments lost in the war). The library record of Garavaglia's thesis of 1970 gives 1,064,978 for 1783. All of these were seen only in search results. Later searches showed the total of 1,069,578 again, with Biangardi's 10,567 for Maldonado and \"more than a million\" in 1783. The note on obs/059 and the dispute now agree with southern_cone_and_amazon/04, and the three sources were added. Azara's ceiling of 800,000 is too low as well. Parish's figure is quoted correctly, so its label stays.",
    "items": [
     "flow_cacao_coffee_cotton_hides/obs/059",
     "flow_cacao_coffee_cotton_hides disputes[4]"
@@ -1074,7 +1074,7 @@
    "items": [
     "flow_rice_indigo_cochineal/obs/010"
    ],
-   "for_curation": "The same credit is still missing on four indigo figures that also come from Gray: flow_rice_indigo_cochineal/obs/017, obs/018, obs/019 and obs/022. No row named them, so they are unchanged. curation/licences.data.json lists them under Z 432-435."
+   "for_curation": "Four indigo figures that also come from Gray (flow_rice_indigo_cochineal/obs/017, obs/018, obs/019 and obs/022) now name him in their text too."
   },
   {
    "row": "flows_staples/08",
@@ -1096,7 +1096,7 @@
    ],
    "problem": "All SlaveVoyages landings for the Dutch Guianas (about 269,000 to 1800) are assigned to Suriname, though they include Berbice, Demerara and Essequibo. Suriname is overstated. The rows are now marked approximate.",
    "status": "fixed",
-   "what_was_done": "SlaveVoyages has no separate Suriname number, so the six flows keep its values and now say in plain words that they cover all the Dutch Guianas and overstate Suriname. Landings for Suriname alone were found in Arends (from Postma's voyage list) and entered: decades from 1680 to 1799 (obs/062-073), rougher estimates for 1651-1679 (obs/075-077), and the total of almost 185,000 for 1668-1803 (obs/074). The disputes and gaps in both dossiers explain that the difference of about 84,000 is not a count for Berbice, Demerara and Essequibo. While in the series, a 1684 count and head-tax and plantation-based numbers of enslaved people from 1695 to 1795 were added from Arends and van Stipriaan (obs/006, obs/051-060). The 1684 item (obs/006) now also gives Arends's other figure, 3,326, from Postma, which probably leaves out children. A source that no item cited any more (fatah) was removed.",
+   "what_was_done": "SlaveVoyages has no separate Suriname number, so the six flows keep its values and now say in plain words that they cover all the Dutch Guianas and overstate Suriname. Landings for Suriname alone were found in Arends (from Postma's voyage list) and entered: decades from 1680 to 1799 (obs/062-073), rougher estimates for 1651-1679 (obs/075-077), and the total of almost 185,000 for 1668-1803 (obs/074). The disputes and gaps in both dossiers explain that the difference of about 84,000 is not a count for Berbice, Demerara and Essequibo. While in the series, a 1684 count and head-tax and plantation-based numbers of enslaved people from 1695 to 1795 were added from Arends and van Stipriaan (obs/006, obs/051-060). The 1684 item (obs/006) now also gives Arends's other figure, 3,326, from Postma, which probably leaves out children. A source that no item cited any more (fatah) was removed. Later, suriname/flw/001 to flw/006 were moved to the new place dutch_guianas.",
    "items": [
     "suriname/flw/001",
     "suriname/flw/002",
@@ -1133,7 +1133,7 @@
     "suriname/obs/077",
     "suriname/obs/048"
    ],
-   "for_curation": "For Suriname draw suriname/obs/062-073, with obs/075-077 marked as estimates. suriname/obs/074 is the total of the same people. suriname/obs/048 (13,012 landed by the West India Company, 1731-1738) is already counted within obs/067 (1730-1739): do not add. Draw suriname/flw/001-006 only at a place that stands for all the Dutch Guianas ('dutch_guianas' is proposed, but not yet in curation/places.json). Never draw both sets, and do not count the flows again under guianas."
+   "for_curation": "For Suriname draw suriname/obs/062-073, with obs/075-077 marked as estimates. suriname/obs/074 is the total of the same people. suriname/obs/048 (13,012 landed by the West India Company, 1731-1738) is already counted within obs/067 (1730-1739): do not add. suriname/flw/001-006 now end at dutch_guianas, which stands for all the Dutch Guianas. Never draw both sets, and do not count the flows again under guianas."
   },
   {
    "row": "french_dutch_danish_caribbean/02",
@@ -1142,7 +1142,7 @@
    ],
    "problem": "Martinique's enslaved population for 1788 (71,438) comes only from a search digest of a blog. A manuscript note printed by Peytraud has 76,000. The summary's 164,000 for both islands rests on the lower figure.",
    "status": "fixed",
-   "what_was_done": "Settled from a book not used before: Moreau de Jonnès, Recherches statistiques sur l'esclavage colonial (1842), read in two scans. From official papers he prints 83,416 enslaved people for Martinique in 1788, beside the 10,603 whites and 4,851 free people of colour the blog also has; the three add up to his total of 98,870. The blog's 71,438 is now only in the dispute, and where it comes from is not known. obs/011, obs/016 and obs/020 now carry his figures and are read in the source. His figures for 1790 (83,965, 11,171 and 5,773) were added as obs/060-062. The 1776 count is now dated 1776 for all three groups (obs/015, obs/019, obs/057): Necker and Moreau de Jonnès both have that year, Daney alone has 1779, and the dispute no longer claims that Necker used his ministry's papers. The summary now says that planters declared some 176,500 in 1790: 83,965 on Martinique and 92,545 in Guadeloupe. Moreau de Saint-Méry's 76,000 (obs/058) and Necker's 85,327 for Guadeloupe in 1779 (obs/059) stay. The census originals (French overseas archives, series G1) were not opened.",
+   "what_was_done": "Settled from a book not used before: Moreau de Jonnès, Recherches statistiques sur l'esclavage colonial (1842), read in two scans. From official papers he prints 83,416 enslaved people for Martinique in 1788, beside the 10,603 whites and 4,851 free people of colour the blog also has; the three add up to his total of 98,870. The blog's 71,438 is now only mentioned in a note, the dispute and a gap; no value uses it, and where it comes from is not known. obs/011, obs/016 and obs/020 now carry his figures and are read in the source. His figures for 1790 (83,965, 11,171 and 5,773) were added as obs/060-062. The 1776 count is now dated 1776 for all three groups (obs/015, obs/019, obs/057): Necker and Moreau de Jonnès both have that year, Daney alone has 1779, and the dispute no longer claims that Necker used his ministry's papers. The summary now says that planters declared some 176,500 in 1790: 83,965 on Martinique and 92,545 in Guadeloupe. Moreau de Saint-Méry's 76,000 (obs/058) and Necker's 85,327 for Guadeloupe in 1779 (obs/059) stay. The census originals (French overseas archives, series G1) were not opened.",
    "items": [
     "martinique_guadeloupe/obs/011",
     "martinique_guadeloupe/obs/015",
@@ -1377,11 +1377,11 @@
    ],
    "problem": "Acadians in 1737: I could not tell whether 7,598 or 6,958 is right. The original in the French archives would settle it.",
    "status": "fixed",
-   "what_was_done": "7,598 is proven wrong. Rameau printed it in 1859 with four districts that add up to 6,598, and corrected it himself in 1889. 6,958 (a later official list that cites the archive copy) is exactly what the districts give if Port Royal had 1,406 and not 1,046, so it is probably right. obs/038 is now 6,598 to 6,958, with the Rameau passages, and the dispute explains it. The original (Archives nationales d'outre-mer, G1 466) was not seen and would settle 1,046 against 1,406.",
+   "what_was_done": "7,598 is proven wrong. Rameau printed it in 1859 with four districts that add up to 6,598, and corrected it himself in 1889. 6,958 (a later official list that cites the archive copy) is exactly what the districts give if Port Royal had 1,406 and not 1,046, but 6,958 and 6,598 are also one swap of digits apart, so the later list could be the misprint. obs/038 is now 6,598 to 6,958, with the Rameau passages, and the dispute explains it. The original (Archives nationales d'outre-mer, G1 466) was not seen and would settle 1,046 against 1,406.",
    "items": [
     "acadia_nova_scotia/obs/038"
    ],
-   "for_curation": "Draw acadia_nova_scotia/obs/038 as a range. If one number is needed, use 6,958 and mark it as probable."
+   "for_curation": "Draw acadia_nova_scotia/obs/038 as a range only."
   },
   {
    "row": "french_north_and_florida/02",
@@ -1441,7 +1441,7 @@
    ],
    "problem": "SlaveVoyages 'Gulf states': the local file does not say whether Florida is included, so I warned against adding Florida landings but could not confirm the overlap.",
    "status": "fixed",
-   "what_was_done": "Confirmed: 'Gulf states' includes Florida. The SlaveVoyages voyage file codes Florida and the Gulf coast apart, and we counted it. In 1701-1750 every listed voyage went to the Gulf coast. In 1751-1775 all ten went to Florida and none to Louisiana, so flw/003 (1,590 people) now points to Florida. In 1776-1800 about 560 of 2,478 listed people landed in Florida and 797 on the British lower Mississippi. The two landings in the Florida dossier (1767, 1773) are both in the file, so they are already inside the 1,590. The wrong notes, and the gap that said there was no line for Florida, were corrected.",
+   "what_was_done": "'Gulf states' seems to include Florida. No SlaveVoyages page that defines the region was found, so this is our inference. The SlaveVoyages voyage file codes Florida and the Gulf coast apart, and we counted it. In 1701-1750 every listed voyage went to the Gulf coast. In 1751-1775 all ten went to Florida and none to Louisiana, so flw/003 (1,590 people) now points to Florida. In 1776-1800 about 560 of 2,478 listed people landed in Florida and 797 on the British lower Mississippi. The two landings in the Florida dossier (1767, 1773) are both in the file, so they are already inside the 1,590. The wrong notes, and the gap that said there was no line for Florida, were corrected.",
    "items": [
     "louisiana_illinois/flw/001",
     "louisiana_illinois/flw/002",
@@ -1493,7 +1493,7 @@
    ],
    "problem": "Items labelled search_snippet, such as Mose in 1759 (67 people) and the refugee villages in 1728 (1,350), could not be checked against their sources.",
    "status": "cannot_check",
-   "what_was_done": "Mose in 1759 (obs/024, 67 people) could not be checked: the Florida Museum site is blocked and no open book gives it. The label stays search_snippet, as for florida obs/001, 012, 014, 015 and 017, acadia obs/029 and flw/006, and canada rel/013. The 1,350 for 1728 (obs/016) is in doubt: the governor's letter of that year, printed by Swanton, adds up to only 275 to 285, with some children left out. That was added as obs/056 and as a dispute. Two others were settled from sources read: Black people in Nova Scotia in 1767 are 101 in the census table (acadia obs/020, was 104), and the end of sanctuary in Florida (rel/014) rests on Jefferson's letter of 1791 and a Spanish minute of 1790. The scope of acadia obs/027 was wrong and is corrected.",
+   "what_was_done": "Mose in 1759 (obs/024, 67 people) could not be checked: the Florida Museum site is blocked and no open book gives it. The National Park Service has the same 67 people and 22 dwellings (search result). Jane Landers, 'Gracia Real de Santa Teresa de Mose' (American Historical Review, 1990), would settle it. The label stays search_snippet, as for florida obs/001, 012, 014, 015 and 017, acadia obs/029 and flw/006, and canada rel/013. The 1,350 for 1728 (obs/016) is in doubt: the governor's letter of that year, printed by Swanton, adds up to only 275 to 285 in Swanton's sum, with some children left out and one shifting town taken at its fullest. It describes the towns before the English raid of 20 March 1728. That was added as obs/056 and as a dispute. Two others were settled from sources read: Black people in Nova Scotia in 1767 are 101 in the census table (acadia obs/020, was 104), and the end of sanctuary in Florida (rel/014) rests on Jefferson's letter of 1791 and a Spanish minute of 1790. The scope of acadia obs/027 was wrong and is corrected.",
    "items": [
     "florida/obs/001",
     "florida/obs/012",
@@ -1510,7 +1510,7 @@
     "acadia_nova_scotia/flw/006",
     "canada_new_france/rel/013"
    ],
-   "for_curation": "Prefer florida/obs/056 (1728, 275 to 285, a minimum) to florida/obs/016 (1,350, unconfirmed), and never draw both. Mark the remaining search_snippet items as unconfirmed if they are drawn."
+   "for_curation": "Prefer florida/obs/056 (1728, 275 to 285, Swanton's sum) to florida/obs/016 (1,350, unconfirmed), and never draw both. Mark the remaining search_snippet items as unconfirmed if they are drawn."
   },
   {
    "row": "french_north_and_florida/09",
@@ -1629,14 +1629,14 @@
    ],
    "problem": "SlaveVoyages joins the Carolinas and Georgia, and units.json has no id for that region. Those flows stay on `south_carolina`, so a map label must say so. The 26,728 people landed in 1776-1800 have no flow.",
    "status": "fixed",
-   "what_was_done": "Added the missing flow: 26,728 people landed in 1776-1800, from the saved SlaveVoyages estimates. The source gives 0 for every period before 1701. All four flows now say in their text that they count the Carolinas and Georgia together and cannot be split. That most landed after 1783 is marked as general knowledge.",
+   "what_was_done": "Added the missing flow: 26,728 people landed in 1776-1800, from the saved SlaveVoyages estimates. The source gives 0 for every period before 1701. All four flows now say in their text that they count the Carolinas and Georgia together and cannot be split. That most landed after 1783 is marked as general knowledge. Later, south_carolina/flw/001, flw/002, flw/003 and flw/011 were moved to the new place carolinas_georgia.",
    "items": [
     "south_carolina/flw/001",
     "south_carolina/flw/002",
     "south_carolina/flw/003",
     "south_carolina/flw/011"
    ],
-   "for_curation": "Map label for south_carolina/flw/001, flw/002, flw/003 and flw/011: 'Carolinas and Georgia', never 'South Carolina'. curation/places.json has `carolina`, but that is the two Carolinas without Georgia, so do not use it for these. A new region id for Carolinas and Georgia would let the arrows end in the right place. If the map draws these from research/data/slavevoyages_region_to_dest_by_25yr.json, do not draw the four flows as well: they are the same numbers. south_carolina/flw/003 already contains the Georgia ships in the georgia dossier."
+   "for_curation": "Map label for south_carolina/flw/001, flw/002, flw/003 and flw/011: 'Carolinas and Georgia', never 'South Carolina'. They now end at the place carolinas_georgia, which has that name. (`carolina` is the two Carolinas without Georgia.) If the map draws these from research/data/slavevoyages_region_to_dest_by_25yr.json, do not draw the four flows as well: they are the same numbers. south_carolina/flw/003 already contains the Georgia ships in the georgia dossier."
   },
   {
    "row": "lower_south_chesapeake/07",
@@ -1646,7 +1646,7 @@
    ],
    "problem": "Gallay's 24,000-51,000 Native captives was seen only in a review. That it includes the North Carolina and Florida captives is likely but not checked in the book.",
    "status": "cannot_check",
-   "what_was_done": "The book could not be opened (Alan Gallay, The Indian Slave Trade, Yale University Press, 2002). A review in World History Connected says its detailed table of captives is on page 299; that page would settle which nations the range covers. The Commonplace review confirms 24,000 to 51,000 'exported'. The World History Connected review gives 30,000 to 50,000 captured for sale instead, so both are now in the relation and the dispute. The items were already labelled search_snippet; the wording 'probably already contains' stays, and the flow now says it was seen only in a review.",
+   "what_was_done": "The book could not be opened (Alan Gallay, The Indian Slave Trade, Yale University Press, 2002). Its table of captives would settle which nations the range covers. The Commonplace review confirms 24,000 to 51,000 'exported'. The World History Connected review gives 30,000 to 50,000 captured for sale instead, so both are now in the relation and the dispute. The items were already labelled search_snippet; the wording 'probably already contains' stays, and the flow now says it was seen only in a review.",
    "items": [
     "south_carolina/rel/005",
     "south_carolina/flw/010",
@@ -1665,7 +1665,7 @@
    ],
    "problem": "The North Carolina, South Carolina and Georgia lists were sampled, not read in full. Berkeley's 1,500 servants a year is also a flow in table_us_population, which I did not change.",
    "status": "fixed",
-   "what_was_done": "The review was right: the first reading missed many items whose text said more than the passage under it. All economy, life, relations, mother-country, flow, event and observation items in the three dossiers were read again. 46 South Carolina, 16 North Carolina and 6 Georgia items were changed. In most, the missing passage was in the same book and is now in the evidence. Where the source did not support the words, the words changed. South Carolina: the circuit courts were set up by an act of 1769 but opened only in 1772 (evt/012, a real error); the Westo were driven from 'their territory', not from the Savannah River (rel/003); the source does not say which colonies took the rice in flw/007; 'Officials' is gone from rel/012, which now rests on the missionary Richard Ludlam and Dr Milligen; the 1698 law made planters take servants in turn (evt/002); the numbers in evt/015 are Ramsay's. North Carolina: evt/006 marks the Virginia origin of the party and the shallow inlets as general knowledge. Every passage in the three dossiers marked as read in the source was then matched word for word against the saved scans, with none missing. Limits: for population-table rows only the pasted digits were compared, not the printed page; primary quotations were left to check.py; what is marked general knowledge was not sourced. Berkeley's 1,500: virginia/flw/018, table_us_population/flw/001 and flow_free_migration/flw/005 are the same estimate and all three say it is repeated.",
+   "what_was_done": "The review was right: the first reading missed many items whose text said more than the passage under it. All economy, life, relations, mother-country, flow, event and observation items in the three dossiers were read again. 49 South Carolina, 16 North Carolina and 6 Georgia items were changed. In most, the missing passage was in the same book and is now in the evidence. Where the source did not support the words, the words changed. South Carolina: the circuit courts were set up by an act of 1769 but opened only in 1772 (evt/012, a real error); the Westo were driven from 'their territory', not from the Savannah River (rel/003); the source does not say which colonies took the rice in flw/007; 'Officials' is gone from rel/012, which now rests on the missionary Richard Ludlam and Dr Milligen; the 1698 law made planters take servants in turn (evt/002); the numbers in evt/015 are Ramsay's. North Carolina: evt/006 marks the Virginia origin of the party and the shallow inlets as general knowledge. Every passage in the three dossiers marked as read in the source was then matched word for word against the saved scans, with none missing. Limits: for population-table rows only the pasted digits were compared, not the printed page; primary quotations were left to check.py; what is marked general knowledge was not sourced. Berkeley's 1,500: virginia/flw/018, table_us_population/flw/001 and flow_free_migration/flw/005 are the same estimate and all three say it is repeated.",
    "items": [
     "south_carolina/obs/029",
     "south_carolina/obs/030",
@@ -1779,7 +1779,7 @@
     "virginia/obs/105",
     "virginia/flw/017"
    ],
-   "for_curation": "The same licences table lists other items in these dossiers that rest on marked works and have no credit in `text` yet: south_carolina/obs/040, obs/041, obs/043 and georgia/obs/042 (indigo, Gray); virginia/obs/067 to obs/070 (tobacco); virginia/eco/007 and virginia/flw/020 (pig iron, Arthur Bining, 1933); virginia/obs/083, obs/084 and obs/085 (tobacco prices, Russell Menard, named only in the note). They were not in this row and were left alone."
+   "for_curation": "The same licences table lists other items in these dossiers that rest on marked works. They now name the author in `text` too: south_carolina/obs/040, obs/041, obs/043 and georgia/obs/042 (indigo, Gray); virginia/obs/067 to obs/070 (tobacco); virginia/eco/007 and virginia/flw/020 (pig iron, Arthur Bining, 1933); virginia/obs/083, obs/084 and obs/085 (tobacco prices, Russell Menard). The same was done for flow_tobacco/obs/001 to obs/004 and obs/023."
   },
   {
    "row": "middle_colonies/01",
@@ -1891,11 +1891,11 @@
    ],
    "problem": "The Black Minquas are mapped at 'haudenosaunee' although they were not League members. The map label should say so.",
    "status": "fixed",
-   "what_was_done": "The reader-facing text now says who they were, with evidence: Iroquoian-speaking, not in the League, expected in 1662 to help its enemies, and placed by the editor Albert Cook Myers in western Pennsylvania on the Allegheny River. The note says Johnson finds their identity with the Erie unproved. The place id was kept: the unit 'haudenosaunee' is defined as the Haudenosaunee and their neighbours, and no closer place exists. The map label belongs to curation/places.json. A new place, 'black_minquas', is proposed for it and is still open.",
+   "what_was_done": "The reader-facing text now says who they were, with evidence: Iroquoian-speaking, not in the League, expected in 1662 to help its enemies, and placed by the editor Albert Cook Myers in western Pennsylvania on the Allegheny River. The note says Johnson finds their identity with the Erie unproved. The place id was kept: the unit 'haudenosaunee' is defined as the Haudenosaunee and their neighbours, and no closer place exists. The map label belongs to curation/places.json. A new place, 'black_minquas', is proposed for it and is still open. Later, the place was added and delaware/flw/006 now starts from black_minquas. delaware/flw/007 (maize, 1643) is not a Black Minquas flow. It now starts from lenape, marked as our choice: its source names no nation, but Johnson and Printz name the Lenape as the colony's maize suppliers.",
    "items": [
     "delaware/flw/006"
    ],
-   "for_curation": "Do not draw delaware/flw/006 from the Haudenosaunee point or under that name. A place 'Black Minquas' is proposed, but not yet in curation/places.json; when it is there, start the arrow from it. delaware/flw/007 (maize, 1643) has the same problem: its sellers were probably Minquas, and Johnson says only 'the savages', so leave it off the map or label it 'Native sellers, probably Minquas'."
+   "for_curation": "delaware/flw/006 starts from black_minquas. delaware/flw/007 (maize, 1643) starts from lenape, but Johnson says only 'the savages': label it 'Native sellers, probably Lenape'."
   },
   {
    "row": "middle_colonies/08",
@@ -2067,12 +2067,12 @@
    ],
    "problem": "Massachusetts cod and shipping flows to 'british_west_indies' include French and Dutch islands, because no id covers the whole Caribbean. Label those arrows 'West Indies'.",
    "status": "kept",
-   "what_was_done": "The place id british_west_indies stays, because curation/places.json has no place for the whole West Indies and every dossier uses this id the same way. The text was changed so it claims only what the source shows. flw/002: the source says only 'West Indies' and does not divide the islands; that part went to French and Dutch islands is moved to the recalled part, because the source does not say it. flw/004: the heading is 'Caribbean', with Bermuda and the Bahamas counted separately. A new place, 'west_indies', is proposed and is still open. After review, the text and evidence of every flow that uses british_west_indies, in all dossiers, were looked through: 19 flows would move to the new place.",
+   "what_was_done": "The place id british_west_indies stays, because curation/places.json has no place for the whole West Indies and every dossier uses this id the same way. The text was changed so it claims only what the source shows. flw/002: the source says only 'West Indies' and does not divide the islands; that part went to French and Dutch islands is moved to the recalled part, because the source does not say it. flw/004: the heading is 'Caribbean', with Bermuda and the Bahamas counted separately. A new place, 'west_indies', is proposed and is still open. After review, the text and evidence of every flow that uses british_west_indies, in all dossiers, were looked through: 19 flows would move to the new place. Later, the place west_indies was added and the flow now ends there.",
    "items": [
     "massachusetts/flw/002",
     "massachusetts/flw/004"
    ],
-   "for_curation": "Label the arrows for massachusetts/flw/002 and flw/004 'West Indies', not 'British West Indies'. massachusetts/flw/002 is part of flow_fish_timber_provisions/flw/003 (all mainland colonies, 1770), so do not add them."
+   "for_curation": "massachusetts/flw/002 and flw/004 now end at west_indies, not at the British islands. massachusetts/flw/002 is part of flow_fish_timber_provisions/flw/003 (all mainland colonies, 1770), so do not add them."
   },
   {
    "row": "new_england/09",
@@ -2081,11 +2081,11 @@
    ],
    "problem": "massachusetts flow 1 (not edited): 172,500 quintals of cod go to the British West Indies, but the source says only West Indies.",
    "status": "kept",
-   "what_was_done": "The same item as row 08 (massachusetts/flw/002, counted from 0 as flow 1). The place id british_west_indies stays, because curation/places.json has no place for the whole West Indies and every dossier uses this id the same way. The text was changed so it claims only what the source shows. The value and years are right as printed.",
+   "what_was_done": "The same item as row 08 (massachusetts/flw/002, counted from 0 as flow 1). The place id british_west_indies stays, because curation/places.json has no place for the whole West Indies and every dossier uses this id the same way. The text was changed so it claims only what the source shows. The value and years are right as printed. Later, the place west_indies was added and the flow now ends there.",
    "items": [
     "massachusetts/flw/002"
    ],
-   "for_curation": "Same choice as new_england/08: label the arrow for massachusetts/flw/002 'West Indies'."
+   "for_curation": "See new_england/08."
   },
   {
    "row": "new_england/10",
@@ -2126,7 +2126,7 @@
     "central_mexico/flw/007",
     "central_mexico/flw/008"
    ],
-   "for_curation": "For 1788-92 draw flow_silver_gold/flw/011 to flw/016 (Humboldt's yearly averages). Beside them, do not draw or add central_mexico/flw/004 to flw/008, imperial_systems/flw/005 to imperial_systems/flw/010 or cuba/flw/011, which are the same payments. For Havana before 1788, draw flow_silver_gold/flw/009 and flow_silver_gold/flw/010 (what Veracruz shipped, for Havana, Puerto Rico and Louisiana together) and leave out cuba/flw/009 and cuba/flw/010 (what Havana took in). puerto_rico_trinidad/flw/005 (1765) and puerto_rico_trinidad/flw/006 (1778) are earlier years of the Puerto Rico payment and the only figures for it before 1788. Draw the 1765 one. Give the 1778 one as text, because flow_silver_gold/flw/009 already covers that year. The 1765 figure overlaps nothing. The 1778 figure must never be added to flow_silver_gold/flw/009 or cuba/flw/010, which already include other colonies' money for that year. santo_domingo/flw/006 (22 million over about a century) is a writer's round claim that spans all these years: use it as text, not as a flow. The origins 'central_mexico' and 'new_spain' both mean the treasury in Mexico City, so start both from one point. No place id was changed."
+   "for_curation": "For 1788-92 draw flow_silver_gold/flw/011 to flw/016 (Humboldt's yearly averages). Beside them, do not draw or add central_mexico/flw/004 to flw/008, imperial_systems/flw/005 to imperial_systems/flw/010 or cuba/flw/011, which are the same payments. For Havana before 1788, draw flow_silver_gold/flw/009 and flow_silver_gold/flw/010 (what Veracruz shipped, for Havana, Puerto Rico and Louisiana together; flw/010 runs to 1791 and overlaps flow_silver_gold/flw/011 to flw/015 for 1788-91, so never add them) and leave out cuba/flw/009 and cuba/flw/010 (what Havana took in). puerto_rico_trinidad/flw/005 (1765) and puerto_rico_trinidad/flw/006 (1778) are earlier years of the Puerto Rico payment and the only figures for it before 1788. Draw the 1765 one. Give the 1778 one as text, because flow_silver_gold/flw/009 already covers that year. The 1765 figure overlaps nothing. The 1778 figure must never be added to flow_silver_gold/flw/009 or cuba/flw/010, which already include other colonies' money for that year. santo_domingo/flw/006 (22 million over about a century) is a writer's round claim that spans all these years: use it as text, not as a flow. The origins 'central_mexico' and 'new_spain' both mean the treasury in Mexico City, so start both from one point. No place id was changed."
   },
   {
    "row": "new_spain_core/03",
@@ -2246,7 +2246,7 @@
    ],
    "problem": "I did not re-read the Sahagún passages or most search-snippet items beyond what check.py tests.",
    "status": "fixed",
-   "what_was_done": "Re-read the Sahagun passages in context: all four are right. Went through the search-snippet items in these dossiers by new searches. Six needed changes. Indigo: 60 per cent was a share of exports, not of production, so 520,000 is now 506,250 pounds a year of exports. Tlaxcalans: the headcount is disputed, 932 or 1,591, and now both are given. Cacao: the 22,000 loads for 1552 were found again in search extracts of Kathryn Sampeck's article (Cuadro 1: port of Acajutla, 22,000 loads a year, 242,000 pesos). The source now has its author and title, the 'weak' label is gone, and two later flows are added (1564 and 1562-80). Peten: the 1796 complaint is now tied to its article. The Belize censuses, the 1794 Yucatan census and the 1785 decree were matched. Tobacco: Deans-Smith's six state factories were confirmed in a search extract, and the claim now sits in recalled_part. Belize: no source was found for 'risings were rare and flight much commoner', so yucatan/rel/013 now gives only what a chapter by de Groot, Christen and Knight argues, that refuge close by made major risings less likely.",
+   "what_was_done": "Re-read the Sahagun passages in context: all four are right. Went through the search-snippet items in these dossiers by new searches. Six needed changes. Indigo: 60 per cent was a share of exports, not of production, so 520,000 is now 506,250 pounds a year of exports. Tlaxcalans: the headcount is disputed, 932 or 1,591, and now both are given. Cacao: the 22,000 loads for 1552 were found again in search extracts of Kathryn Sampeck's article (Cuadro 1: port of Acajutla, 22,000 loads a year, 242,000 pesos). The source now has its author and title, the 'weak' label is gone, and two later flows are added (1564 and 1562-80). The loads for 1564 turned out to rest only on two local-history websites, and the item now says so. Peten: the 1796 complaint is now tied to its article. The Belize censuses, the 1794 Yucatan census and the 1785 decree were matched. Tobacco: Deans-Smith's six state factories were confirmed in a search extract, and the claim now sits in recalled_part. Belize: no source was found for 'risings were rare and flight much commoner', so yucatan/rel/013 now gives only what a chapter by de Groot, Christen and Knight argues, that refuge close by made major risings less likely.",
    "items": [
     "central_mexico/life/008",
     "central_mexico/life/009",
@@ -2271,7 +2271,7 @@
     "yucatan/obs/051",
     "central_mexico/evt/012"
    ],
-   "for_curation": "Cacao from Acajutla is one trade at three dates: central_america/flw/002 (1552, 22,000 loads), flw/013 (1564, 25,000 to 30,000) and flw/014 (1562-80, about 50,000 a year). central_america/flw/002 is a valid earlier point beside flw/014. flw/013 falls inside the years of flw/014 and disagrees with it, so use it as a note, never as a second line to add. central_america/obs/033 is the same figure as central_america/flw/002. central_america/obs/039 now counts indigo exports: do not compare it with harvest figures."
+   "for_curation": "Cacao from Acajutla is one trade at three dates: central_america/flw/002 (1552, 22,000 loads), flw/013 (1564, 25,000 to 30,000, seen only on two local-history websites: do not draw) and flw/014 (1562-80, about 50,000 a year). central_america/flw/002 is a valid earlier point beside flw/014. flw/013 falls inside the years of flw/014 and disagrees with it, so never use it as a second line. central_america/obs/033 is the same figure as central_america/flw/002. central_america/obs/039 now counts indigo exports: do not compare it with harvest figures."
   },
   {
    "row": "northern_edges/01",
@@ -2311,7 +2311,7 @@
     "newfoundland/obs/055",
     "newfoundland/obs/056"
    ],
-   "for_curation": "Draw summer_population 1675-1738 as one line (newfoundland/obs/001-011, 052, 053) and winter_population 1680-1738 as another (obs/018-021, 054, 055). Show 1804 (obs/017) as a separate winter point, because its scope is the whole island. Show the permanent figures (obs/012, 016, 056) and the wide totals (obs/013, 014) as labelled points. Never draw one line from 1675 to 1804. obs/056 is part of obs/013, so do not add them. A chart that looks only for the metric \"population\" will now find Newfoundland figures for 1763, 1765 and 1785 only."
+   "for_curation": "Draw summer_population 1675-1738 as one line (newfoundland/obs/001-011, 052, 053) and winter_population 1680-1738 as another (obs/018-021, 054, 055). Show 1804 (obs/017) as a separate winter point, because its scope is the whole island. Show the permanent figures (obs/012, 016, 056) and the wide totals (obs/013, 014) as labelled points. Never draw one line from 1675 to 1804. obs/056 is part of obs/013, so do not add them. A chart that looks only for the metric \"population\" will now find whole-island totals for 1763, 1765 and 1785 only; the French at Placentia (obs/025, obs/026) and the Beothuk (obs/027 to obs/029) also keep this metric."
   },
   {
    "row": "northern_edges/02",
@@ -2404,7 +2404,7 @@
    ],
    "problem": "Beaver sold in London in 1739 reads 63,941 in one text and 69,911 in another. It is left out until someone sees the page image.",
    "status": "cannot_check",
-   "what_was_done": "The page image could not be reached, so 1739 stays out. The parliamentary report has 63,941 pounds. Umfreville's reprint of 1790 gives 69,911 for both 1739 and 1740 in every scan opened, and Innis and MacKay also have it for 1739. We tested both by price, each at its own text's price: 5s 3¾d in the report and 5s 5¼d in Umfreville. The report's lines come to about £23,100 and Umfreville's to about £25,700, against a printed total of £23,328. That seems to favour the lower number. But in each of the nine other years the printed total is 12 to 17 per cent more than its lines, and by that pattern neither number fits. The dispute now gives both figures and this test. The printed folio of the 1749 report or the Company's sales books (Winnipeg) would settle it.",
+   "what_was_done": "The page image could not be reached, so 1739 stays out. The parliamentary report has 63,941 pounds. Umfreville's reprint of 1790 gives 69,911 for both 1739 and 1740 in every scan opened, and Innis and MacKay also have it for 1739. We tested both by price, each at its own text's price: 5s 3¾d in the report and 5s 5¼d in Umfreville. The report's lines come to about £23,100 and Umfreville's to about £25,700, against a printed total of £23,328. The marten figure differs too: 13,196 in our scan of the report, 15,196 in Umfreville and Innis. With 15,196 the report's lines come to about £23,700. That seems to favour the lower number. But in each of the nine other years the printed total is about 11 to 17 per cent more than its lines, and by that pattern neither number fits. The dispute now gives both figures and this test. The printed folio of the 1749 report or the Company's sales books (Winnipeg) would settle it.",
    "items": [],
    "for_curation": "Start the Hudson's Bay beaver line at 1740 (hudsons_bay/obs/038). If flow_furs_skins/obs/023 (1739, 63,941) is drawn, mark it as disputed."
   },
@@ -2418,7 +2418,7 @@
    ],
    "problem": "I did not re-open every item. Quotations and most key figures were read in context; some daily-life, event and relation items were checked only against the passage quoted in the dossier.",
    "status": "fixed",
-   "what_was_done": "All 482 items labelled read_in_source were read against the passage they quote. Where the sentence seemed to say more than the passage, the source was opened again. That led to changes in 43 items. Twenty had wording that went too far or was wrong. Four were found in the first round: newfoundland/life/014 (fishing admirals, now general knowledge), newfoundland/evt/014 (not the first civil court), bermuda_bahamas/moc/008 (what the act of 1788 allowed in) and russian_america/life/013 (St Paul as main town, now general knowledge). Sixteen were found in the second round: newfoundland eco/001, life/004, life/010, rel/008, rel/009, rel/013, rel/015, moc/001 and evt/007; bermuda_bahamas eco/001, eco/005 and rel/010; hudsons_bay rel/007 and moc/005; russian_america life/006 and moc/006. Extra claims were cut, moved to recalled_part, or given a passage that supports them. bermuda_bahamas/rel/010: Lefroy prints the law in full as enacted in 1674, and again in summary under June 1675. It is dated 1674, and a dispute records the second date. In 23 more items the sentence was right but the quotation was too short, so it was lengthened. Three other quotations (newfoundland/obs/028, hudsons_bay/obs/041 and obs/042) had a dash or dots that did not match the scan. Every quoted passage in the four dossiers was then found word for word in its source. Only skimmed: the labour, destination and rank lines of the economy items, and the start and end years of long-running items. These have no quotation of their own. Items seen only in search results could not be opened and keep that label.",
+   "what_was_done": "All 482 items labelled read_in_source were read against the passage they quote. Where the sentence seemed to say more than the passage, the source was opened again. That led to changes in 43 items. Twenty had wording that went too far or was wrong. Four were found in the first round: newfoundland/life/014 (fishing admirals, now general knowledge), newfoundland/evt/014 (not the first civil court), bermuda_bahamas/moc/008 (what the act of 1788 allowed in) and russian_america/life/013 (St Paul as main town, now general knowledge). Sixteen were found in the second round: newfoundland eco/001, life/004, life/010, rel/008, rel/009, rel/013, rel/015, moc/001 and evt/007; bermuda_bahamas eco/001, eco/005 and rel/010; hudsons_bay rel/007 and moc/005; russian_america life/006 and moc/006. Extra claims were cut, moved to recalled_part, or given a passage that supports them. bermuda_bahamas/rel/010: Lefroy prints the law in full as enacted in 1674, and again in summary under June 1675. It is dated 1674, and a dispute records the second date. In 23 more items the sentence was right but the quotation was too short, so it was lengthened. Three other quotations (newfoundland/obs/028, hudsons_bay/obs/041 and obs/042) had a dash or dots that did not match the scan. Every quoted passage in the four dossiers was then found word for word in its source. In wave 3 the labour and destination lines of the economy items, and the start and end years of long-running items, were read against the sources in newfoundland, hudsons_bay and russian_america. 39 items changed: passages were added under more_evidence, what no source shows is now named as general knowledge or as our own bracket of years, and wrong years were corrected. New years: newfoundland eco/003 from 1591, eco/004 and eco/005 from 1723, moc/005 to 1800; hudsons_bay eco/004 1681 to 1790, rel/001 1680 to 1682, rel/012 to 1714, rel/014 1767 to 1791; russian_america eco/005 to 1823. Most Newfoundland salmon went to Spain, Portugal, Italy and Madeira. No source was found for where the Russian company sold its walrus ivory. The rank of each good is our own ordering, and the gaps list now says so. In bermuda_bahamas the same lines were read, but the changes are left to the owner of that dossier. newfoundland/eco/007 and hudsons_bay/eco/006 rest on search results, so their lines stay unread. Items seen only in search results could not be opened and keep that label.",
    "items": [
     "newfoundland/life/014",
     "newfoundland/evt/014",
@@ -2465,7 +2465,39 @@
     "russian_america/evt/013",
     "newfoundland/obs/028",
     "hudsons_bay/obs/041",
-    "hudsons_bay/obs/042"
+    "hudsons_bay/obs/042",
+    "newfoundland/eco/003",
+    "newfoundland/eco/004",
+    "newfoundland/eco/006",
+    "newfoundland/eco/007",
+    "newfoundland/eco/008",
+    "newfoundland/rel/007",
+    "newfoundland/rel/014",
+    "newfoundland/moc/004",
+    "newfoundland/moc/010",
+    "hudsons_bay/eco/001",
+    "hudsons_bay/eco/002",
+    "hudsons_bay/eco/003",
+    "hudsons_bay/eco/004",
+    "hudsons_bay/eco/005",
+    "hudsons_bay/rel/001",
+    "hudsons_bay/rel/002",
+    "hudsons_bay/rel/009",
+    "hudsons_bay/rel/012",
+    "hudsons_bay/rel/013",
+    "hudsons_bay/rel/014",
+    "russian_america/eco/001",
+    "russian_america/eco/002",
+    "russian_america/eco/003",
+    "russian_america/eco/004",
+    "russian_america/eco/005",
+    "russian_america/eco/006",
+    "russian_america/eco/007",
+    "russian_america/eco/008",
+    "russian_america/rel/008",
+    "russian_america/rel/013",
+    "russian_america/moc/001",
+    "russian_america/moc/002"
    ]
   },
   {
@@ -2658,7 +2690,7 @@
    ],
    "problem": "The same Guairá captives stand in four dossiers, one of them running to 1639.",
    "status": "kept",
-   "what_was_done": "Read all four items and the Southey passage behind the 1639 date. In Southey 1639 is the marginal year of the king's edict that repeats the figure of thirty thousand; the raids on Guairá were over by 1632. The item I own (tupi_guarani_amazon/flw/005) already has the right years and a count-once note, so it stays as it is. rio_sao_paulo_south/flw/011 now ends in 1632 and has a count-once note. The count-once note for paraguay/flw/009 has since been applied.",
+   "what_was_done": "Read all four items and the Southey passage behind the 1639 date. In Southey 1639 is the marginal year of the king's edict that repeats the figure of thirty thousand; the raids on Guairá were over by 1632. tupi_guarani_amazon/flw/005 already has the right years and a count-once note, so it stays as it is. rio_sao_paulo_south/flw/011 now ends in 1632 and has a count-once note. The count-once note for paraguay/flw/009 has since been applied.",
    "items": [
     "tupi_guarani_amazon/flw/005",
     "flow_native_enslavement/flw/002",
@@ -2970,7 +3002,7 @@
    ],
    "problem": "Maranhão cotton in 1771: Gaioso prints 4,055 arrobas and Simonsen's series 25,473. The dossier's cotton series joins Gaioso to Company cargo lists.",
    "status": "fixed",
-   "what_was_done": "For 1771 the value is 12,015 arrobas, from Dias's table of the Company's papers. A newer study has 12,141 (search result). Gaioso's 4,055 seems to be the cargo of the one ship he counts; Dias names three ships. Simonsen's 25,473 is close to Dias's 25,470 for 1769, so it may be a misplaced year; that is only a guess. For 1760 an earlier version of this row wrongly moved the value from 651 to Dias's 6,510. It is back to 651. Viveiros has 130 bags for 1760, and a bag held about 5 arrobas. Melo and Martins, who used cargo records, also have 651 (search result). The same test shows that Dias's 5,197 for 1761 is too high: obs/055 now has 2,022 from Martins and Melo (search result), which fits Viveiros's 385 bags. Dias's 1762 and 1764 do not fit the bags either and are marked doubtful. Leaving out 1760 and 1761, his total to 1777 is still about 16 percent above theirs, so other years may be high too. eco/005 is back to 651, and the dispute is rewritten.",
+   "what_was_done": "For 1771 the value is 12,015 arrobas, from Dias's table of the Company's papers. A newer study has 12,141 (search result). Gaioso's 4,055 seems to be the cargo of the one ship he counts; Dias names three ships. Simonsen's 25,473 is close to Dias's 25,470 for 1769, so it may be a misplaced year; that is only a guess. For 1760 an earlier version of this row wrongly moved the value from 651 to Dias's 6,510. It is back to 651. Viveiros has 130 bags for 1760, and a bag held about 5 arrobas. Melo and Martins, who used cargo records, also have 651 (search result). The same test shows that Dias's 5,197 for 1761 is too high: obs/055 now has 2,022 from Martins and Melo (search result), which fits Viveiros's 385 bags. Dias's 1762 and 1764 do not fit the bags either and are marked doubtful. For 1762 his own cargo table shows 3,615 arrobas on one ship and 5,260 in a second row, 8,875 in all, so the 3,396 in his yearly table looks like a slip; obs/056 now has the range 3,396 to 8,875. The bags also fail in 1767, 1776 and 1777, where the fault may be in Viveiros. Leaving out 1760 and 1761, his total to 1777 is still about 16 percent above theirs, so other years may be high too. eco/005 is back to 651, and the dispute is rewritten.",
    "items": [
     "maranhao_para/obs/033",
     "maranhao_para/eco/005",
@@ -2991,7 +3023,7 @@
     "maranhao_para/obs/068",
     "maranhao_para/obs/069"
    ],
-   "for_curation": "Yearly line for 1760-1778: maranhao_para/obs/033, obs/055 to obs/062, obs/034, obs/035, obs/063 to obs/068, obs/036, obs/069. Mark obs/056 (1762) and obs/058 (1764) as uncertain. All but 1760 (Gaioso) and 1761 (Martins and Melo) are from Dias. Then Gaioso as separate points: obs/037 (1783), obs/038 (1788) and obs/039, an average for 1805-12. Do not join the two parts with a solid line: Dias has shipments to Lisbon only, Gaioso's later figures have Lisbon and Porto. maranhao_para/flw/010 and flow_cacao_coffee_cotton_hides/flw/025 are the same as maranhao_para/obs/038. flow_cacao_coffee_cotton_hides/obs/041 to flow_cacao_coffee_cotton_hides/obs/045 repeat this series."
+   "for_curation": "Yearly line for 1760-1778: maranhao_para/obs/033, obs/055, obs/057 to obs/062, obs/034, obs/035, obs/063 to obs/068, obs/036, obs/069. Leave obs/056 (1762) off: the source contradicts itself. Mark obs/058 (1764) as uncertain. All but 1760 (Gaioso) and 1761 (Martins and Melo) are from Dias. Then Gaioso as separate points: obs/037 (1783), obs/038 (1788) and obs/039, an average for 1805-12. Do not join the two parts with a solid line: Dias has shipments to Lisbon only, Gaioso's later figures have Lisbon and Porto. maranhao_para/flw/010 and flow_cacao_coffee_cotton_hides/flw/025 are the same as maranhao_para/obs/038. flow_cacao_coffee_cotton_hides/obs/041 to flow_cacao_coffee_cotton_hides/obs/045 repeat this series."
   },
   {
    "row": "spanish_caribbean/01",
@@ -3000,7 +3032,7 @@
    ],
    "problem": "Havana's subsidy: Sagra averages about 4.6 million pesos a year for 1788-99, but the central Mexico dossier has 1,285,978 for about 1791. Tobacco money and onward payments may explain part of the gap.",
    "status": "fixed",
-   "what_was_done": "Read the subsidy pages in Sagra, Humboldt vol. 5 and Fonseca. The figures measure different things. Fonseca's 1,285,978 is navy, army and forts only. Adding 500,000 for tobacco sent to Spain and 40,000 for ships on the Mosquito coast gives Humboldt's 1,826,000 for Cuba. Sagra's own list, 3,536,074 a year, adds what Havana passed on to Puerto Rico, Santo Domingo, Florida, Louisiana, Pensacola and others. Real receipts average about 4.6 million a year, so about 0.9 million a year is still unexplained, and the dossier says so. Reworded the three Havana flows as all money entering Havana, not Cuba's income; made each one's note name the flows it really overlaps, by year; added Sagra's list as cuba/moc/011; rewrote the dispute. Sagra's lines as scanned are 189,998 short of his printed total, and the page image could not be viewed; this is noted on the item.",
+   "what_was_done": "Read the subsidy pages in Sagra, Humboldt vol. 5 and Fonseca. The figures measure different things. Fonseca's 1,285,978 is navy, army and forts only. Adding 500,000 for tobacco sent to Spain and 40,000 for ships on the Mosquito coast gives Humboldt's 1,826,000 for Cuba. Sagra's own list, 3,536,074 a year, adds what Havana passed on to Puerto Rico, Santo Domingo, Florida, Louisiana, Pensacola and others. Real receipts average about 4.6 million a year, so about a million a year is still unexplained, and the dossier says so. Reworded the three Havana flows as all money entering Havana, not Cuba's income; made each one's note name the flows it really overlaps, by year; added Sagra's list as cuba/moc/011; rewrote the dispute. An earlier reading of Sagra's list from a poor scan was corrected from a clearer one, in which the lines add up exactly to 3,536,074.",
    "items": [
     "cuba/flw/009",
     "cuba/flw/010",
@@ -3044,7 +3076,7 @@
    ],
    "problem": "Enslaved people in Santo Domingo in the 1780s: the dossier has 14,000 to 15,000, but modern works seen only in search results give 25,000 or 30,000.",
    "status": "fixed",
-   "what_was_done": "The figures come from different counts, and three sources, their passages read in full-text copies, point to the low ones. María Rosario Sevilla Soler's book gives the census of 1782-83 as 60,962 people and calls it the fullest document there is. The draft Black Code of December 1784, read in Lucena Salmoral's transcription, reckons about 15,000 Black people and pardos primerizos, enslaved and free together, so fewer than 15,000 were enslaved. Sánchez Valverde, writing for 1785, says 12,000 to 14,000. García gives 14,000 within 117,300 for about 1780 and about 30,000 within 152,640 for 1785; Moreau says 15,000 of 125,000. The 30,000 goes only with García's 152,640, which is two and a half times the census. The 25,000 (Cassá) was seen only in a search result and stays in the dispute. Upgraded obs/053 to read_in_source, added the Black Code's 15,000 as obs/056, marked the high totals as claims, and split the dispute in two: the colony's size, and the enslaved. The dispute also records that the code's total of 54,000 is from the Seville copy; by the editor's notes the copy in Cuba reads 36,000.",
+   "what_was_done": "The figures come from different counts, and three sources, their passages read in full-text copies, point to the low ones. María Rosario Sevilla Soler's book gives the census of 1782-83 as 60,962 people and calls it the fullest document there is. The draft Black Code of December 1784, read in Lucena Salmoral's transcription, reckons about 15,000 Black people and pardos primerizos, enslaved and free together, so fewer than 15,000 of these were enslaved; enslaved people of the other mixed classes are not counted. Sánchez Valverde, writing for 1785, says 12,000 to 14,000. García gives 14,000 within 117,300 for about 1780 and about 30,000 within 152,640 for 1785; Moreau says 15,000 of 125,000. The 30,000 goes only with García's 152,640, which is two and a half times the census. The 25,000 (Cassá) was seen only in a search result, an article in Perífrasis (2014), and stays in the dispute. Upgraded obs/053 to read_in_source, added the Black Code's 15,000 as obs/056, marked the high totals as claims, and split the dispute in two: the colony's size, and the enslaved. The dispute also records that the code's total of 54,000 is from the Seville copy; by the editor's notes the copy in Cuba reads 36,000.",
    "items": [
     "santo_domingo/obs/018",
     "santo_domingo/obs/019",
@@ -3090,12 +3122,12 @@
    ],
    "problem": "Puerto Rico smuggling in 1765 is mapped to the Danish islands because no neutral place id exists. The buyers were also Dutch and English, so a map would mislead.",
    "status": "fixed",
-   "what_was_done": "The value and the text are right: O'Reilly names Curaçao, St Eustatius, St Thomas, St Croix and nearby English islands and gives no split. No neutral place exists in research/units.json or curation/places.json, and an unknown id would break the place test, so the Danish id stays for now as a stand-in. Both flows now carry a note not to draw them as a line to or from the Danish islands alone. The lasting fix is a new place, 'foreign_caribbean', which is proposed and still open.",
+   "what_was_done": "The value and the text are right: O'Reilly names Curaçao, St Eustatius, St Thomas, St Croix and nearby English islands and gives no split. No neutral place exists in research/units.json or curation/places.json, and an unknown id would break the place test, so the Danish id stays for now as a stand-in. Both flows now carry a note not to draw them as a line to or from the Danish islands alone. The lasting fix is a new place, 'foreign_caribbean', which is proposed and still open. Later, the place foreign_caribbean was added and both flows now use it.",
    "items": [
     "puerto_rico_trinidad/flw/007",
     "puerto_rico_trinidad/flw/008"
    ],
-   "for_curation": "Do not draw puerto_rico_trinidad/flw/007 or flw/008 as a line to the Danish islands. Until curation/places.json has a neutral place for them ('foreign_caribbean' is proposed), show both as text on Puerto Rico's page. Do not add them to any Danish, Dutch or British total."
+   "for_curation": "puerto_rico_trinidad/flw/007 and flw/008 now run to and from foreign_caribbean, the foreign islands together. Do not add them to any Danish, Dutch or British total."
   },
   {
    "row": "spanish_caribbean/07",
@@ -3198,7 +3230,7 @@
     "table_us_trade/flw/011",
     "table_us_trade/flw/012"
    ],
-   "for_curation": "Ten-year averages: draw table_us_trade/obs/131, 132, 155, 156, 167, 168, 181, 182, 195, 196, 209 to 220. Leave out flow_manufactures_balance/obs/001 to flow_manufactures_balance/obs/012 and flow_manufactures_balance/obs/034 to flow_manufactures_balance/obs/043. Trade lines: draw table_us_trade/flw/001 to flw/012 (six regions, 1765-74). Leave out flow_manufactures_balance/flw/001 and flow_manufactures_balance/flw/002 (all 13 colonies, 1761-70), which are the same trade. Servants to Virginia: draw flow_free_migration/flw/005. Leave out virginia/flw/018 and table_us_population/flw/001."
+   "for_curation": "Ten-year averages: draw table_us_trade/obs/131, 132, 143, 144, 155, 156, 167, 168, 181, 182, 195, 196, 209 to 220. Leave out flow_manufactures_balance/obs/001 to flow_manufactures_balance/obs/012 and flow_manufactures_balance/obs/034 to flow_manufactures_balance/obs/043. Trade lines: draw table_us_trade/flw/001 to flw/012 (six regions, 1765-74). Leave out flow_manufactures_balance/flw/001 and flow_manufactures_balance/flw/002 (all 13 colonies, 1761-70), which are the same trade. Servants to Virginia: draw flow_free_migration/flw/005. Leave out virginia/flw/018 and table_us_population/flw/001."
   },
   {
    "row": "themes_law_and_empire/03",
@@ -3317,7 +3349,7 @@
    ],
    "problem": "Rows resting on recall or search results: 95 of the 162 land-transfer rows are recalled. In rebellions_wars, 16 items are search snippets, including 34 executed in New York in 1741 and 2,248 Garifuna shipped to Roatán.",
    "status": "fixed",
-   "what_was_done": "Transfers: all 95 recalled rows of tables.changed_hands now quote one or more passages under \"sources\", in the row and in the copy inside the event. Every quoted passage was found in its source with the scoring rule of check.py (lowest score 0.86); check.py itself does not look at tables. 65 of these 95 rows have year_in_passage false because the passages do not give the year, in figures or in words; the flag was removed from Fort Stanwix 1768 and 1784 and Greenville 1795, which spell it out. The other 67 rows quote only their event's passage and carry no such flag; the table note now says so. Where the passages show only part of a transfer, recalled_part says what they leave out (20 rows), among them the 1648 and 1667 treaties, Nipmuc country, Ryswick, the eastern Aleutians and the 1783 boundary. The table note and the gap line now define \"evidence\" that way. Wendake (1649) now also quotes the Five Nations' deed of 19 July 1701, which says that they drove the seven nations out and hunted beaver there for sixty years. The Tuscarora row (1713) now quotes the statement that the articles of peace limited the Tuscarora to one tract, and says which passage is of 1713 and which is of 5 June 1717. Four rows were corrected: Cayenne retaken 1676, not 1677; Colônia handed back in 1683, not 1681; the French part of St Kitts handed back in January 1699, not 1698; Colônia in 1705 was a siege and evacuation. Items: 13 of the 17 items resting on a search result or on recall are now read in a source. New York 1741: Aptheker (p. 195) counts 4 white people executed, 13 people burned and 18 hanged, 35 in all, and 70 banished; the 34 seen in the search result is kept as a dispute. The lists in the trial record are printed sideways and cannot be read in the scans. El Cobre moved from 1801 to 7 April 1800 (Pezuela), with 1801 recorded as a dispute. Riobamba, San Ildefonso, Otavalo, the Comanche peace and Saint-Pierre now have exact dates. The old claim that the Otavalo rising was aimed at the spread of textile workshops is now only a note: the book from the trial records gives fear of a customs tax as the start. Four items stay search_snippet: evt/364, obs/043 and flw/004 (2,248 Garifuna shipped to Roatán) and evt/335 (Engenho Santana). Their labels already said so. The first needs the embarkation return of 1797 in the British National Archives, or Gonzalez, Sojourners of the Caribbean; only the 4,633 who surrendered could be read (Southey, vol. 3). The second needs Schwartz, Hispanic American Historical Review 57 (1977). Neither could be opened.",
+   "what_was_done": "Transfers: all 95 recalled rows of tables.changed_hands now quote one or more passages under \"sources\", in the row and in the copy inside the event. Every quoted passage was found in its source with the scoring rule of check.py (lowest score 0.86); check.py itself does not look at tables. 64 of these 95 rows have year_in_passage false because the passages do not give the year, in figures or in words; the flag was removed from Fort Stanwix 1768 and 1784 and Greenville 1795, which spell it out, and from Guanabara Bay 1567, where the year is printed in the margin and scanned as \"156*7.\" The other 67 rows quote only their event's passage and carry no such flag; the table note now says so. Where the passages show only part of a transfer, recalled_part says what they leave out (20 rows), among them the 1648 and 1667 treaties, Nipmuc country, Ryswick, the eastern Aleutians and the 1783 boundary. The table note and the gap line now define \"evidence\" that way. Wendake (1649) now also quotes the Five Nations' deed of 19 July 1701, which says that they drove the seven nations out and hunted beaver there for sixty years. The Tuscarora row (1713) now quotes the statement that the articles of peace limited the Tuscarora to one tract, and says which passage is of 1713 and which is of 5 June 1717. Four rows were corrected: Cayenne retaken 1676, not 1677; Colônia handed back in 1683, not 1681; the French part of St Kitts handed back in January 1699, not 1698; Colônia in 1705 was a siege and evacuation. Items: 13 of the 17 items resting on a search result or on recall are now read in a source. New York 1741: Aptheker (p. 195) counts 4 white people executed, 13 people burned and 18 hanged, 35 in all, and 70 banished; the 34 seen in the search result is kept as a dispute. The lists in the trial record are printed sideways and cannot be read in the scans. El Cobre moved from 1801 to 7 April 1800 (Pezuela), with 1801 recorded as a dispute. Riobamba, San Ildefonso, Otavalo, the Comanche peace and Saint-Pierre now have exact dates. The old claim that the Otavalo rising was aimed at the spread of textile workshops is now only a note: the book from the trial records gives fear of a customs tax as the start. Four items stay search_snippet: evt/364, obs/043 and flw/004 (2,248 Garifuna shipped to Roatán) and evt/335 (Engenho Santana). Their labels already said so. The first needs the embarkation return of 1797 in the British National Archives, or Gonzalez, Sojourners of the Caribbean; only the 4,633 who surrendered could be read (Southey, vol. 3). The second needs Schwartz, Hispanic American Historical Review 57 (1977). Neither could be opened.",
    "items": [
     "rebellions_wars/evt/126",
     "rebellions_wars/evt/213",

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map kit demo</title>
+<style>
+html, body { margin: 0; height: 100%; }
+body { font: 15px/1.35 system-ui, sans-serif; color: #10181c; background: #9fb4bd; }
+#map { height: 100%; }
+.map-label { text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; }
+.map-label[data-active="true"] { text-decoration: underline; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #10181c; border: 2px solid #fff; box-sizing: content-box; }
+#says { position: absolute; left: 12px; bottom: 12px; max-width: min(320px, 70vw); margin: 0; padding: 8px 12px; background: #fff; }
+</style>
+</head>
+<body>
+<main id="map"></main>
+<p id="says" role="status">Point at something, or press Tab.</p>
+<script type="module" src="./demo.ts"></script>
+</body>
+</html>

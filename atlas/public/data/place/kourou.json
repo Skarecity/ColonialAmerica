@@ -1,0 +1,29 @@
+{
+"place": {"id":"kourou","name":"Kourou","kind":"town","lon":-52.65,"lat":5.16,"partOf":"cayenne","page":"card","active":[1714,1804],"built":true},
+"facts": [
+{"id":"guianas/obs/033","place":"kourou","scope":"only European settlers, of disease and hunger","group":"european","basis":"people","metric":"deaths","year":1764,"value":null,"low":9000,"high":14000,"unit":"people in the period","kind":"estimated","warn":"Nobody counted the dead of 1763 to 1765: the low number is a modern estimate seen only in search results, and the high one is a later official's claim.","show":"points","cite":{"item":"guianas/obs/033","dossier":"guianas","text":"Low is a modern estimate seen only in search extracts. High is Malouet's figure, repeated for generations.","sourceIds":["guianas/bshg_kourou","guianas/malouet"],"verification":"search_snippet"}},
+{"id":"guianas/obs/032","place":"kourou","scope":"whole","group":"european","basis":"people","metric":"population","year":1765,"value":918,"unit":"people","kind":"counted","warn":"Only people still at Kourou in January 1765, so survivors who had already left are not in it.","show":"line","cite":{"item":"guianas/obs/032","dossier":"guianas","text":"A royal officer sent to count the settlers. Written in words. Some survivors had already scattered or sailed home.","evidence":"Âussi le chevalier de Balzac, qui y fut envoyé, en janvier ijGS, pour faire le recensement de la population, n'y trouva-t-il plus que neuf cent dix-huit survivants : tout le reste avait succombé; et cepeudaut M. Malouet en fait monter le nombre à quatorze mille","recalledPart":"That some had scattered or sailed home is general knowledge, not in the quoted line.","sourceIds":["guianas/ternaux"],"verification":"read_in_source","formula":"\"neuf cent dix-huit\" written in words"}}
+],
+"lines": [],
+"flows": [],
+"ties": [],
+"life": [
+{"id":"guianas/life/013","aspect":"health","period":"1764","cite":{"item":"guianas/life/013","dossier":"guianas","text":"At Kourou, settlers were packed onto small islands fit for 400 people: 2,300 of them, with fever already aboard the ships.","evidence":"11 fallut donc entasser deux mille trois cents personnes sur des îlots qui étaient à peine convenables pour en recevoir quatre cents pendant quelques jours","recalledPart":"The fever aboard ship is told in the lines just before.","sourceIds":["guianas/ternaux"],"verification":"read_in_source"}},
+{"id":"guianas/life/014","aspect":"religion","period":"1714-1740s","cite":{"item":"guianas/life/014","dossier":"guianas","text":"Jesuits gathered over 500 people of several Native nations at the Kourou mission, brought in from what the French called scattered life in the forest.","evidence":"établien 1714une Miflion, où ils ont ramañlé plufteurs ‘nations Indiennes errantes & répan- _ dués dans les forêts. On ne fçauroit _ aflez louer le zéle avec lequel ces bons Peres cultivént cette Eglife , & _ inftruifent de plus en plus, des vérités “de notre Religion, plus de cinq cens Tndiens qu’ils ont foumis au joug de PEvangile","sourceIds":["guianas/barrere"],"verification":"read_in_source"}}
+],
+"economy": [],
+"motherCountry": [],
+"events": [
+{"id":"guianas/evt/007","year":1763,"title":"Kourou expedition sails","places":["cayenne","kourou"],"cite":{"item":"guianas/evt/007","dossier":"guianas","text":"After losing Canada, France sent thousands of Europeans to found a white colony at Kourou. The main convoy sailed on 14 November with 1,429 people. Little had been prepared.","evidence":"ne put mettre à la voile que le i4 novembre. Le convoi qu'il diri- geait était composé de onze bâtiments qui por- taient mille quatre cent vingt-neuf passagers","recalledPart":"The motive is told elsewhere in Ternaux and Raynal.","sourceIds":["guianas/ternaux"],"verification":"read_in_source"}},
+{"id":"guianas/evt/009","year":1765,"title":"Kourou collapses","places":["cayenne","kourou"],"cite":{"item":"guianas/evt/009","dossier":"guianas","text":"A royal officer counted 918 survivors. About 2,000 were later shipped home. Most of the rest had died of fever, dysentery and hunger within two years.","evidence":"Âussi le chevalier de Balzac, qui y fut envoyé, en janvier ijGS, pour faire le recensement de la population, n'y trouva-t-il plus que neuf cent dix-huit survivants : tout le reste avait succombé","recalledPart":"The 2,000 is Raynal's number.","sourceIds":["guianas/ternaux"],"verification":"read_in_source"}}
+],
+"quotes": [],
+"disputes": ["Kourou deaths. Malouet and others say 14,000. Raynal has 12,000 landed and 2,000 brought home. Modern studies, seen only in search extracts, put migrants at 11,000 to 12,000 and deaths at about 9,000, some lower. The January 1765 count found 918 alive on the spot."],
+"gaps": ["Recent counts of the Kourou migrants from ship lists and hospital registers were seen only in search extracts, so we could not check their method."],
+"sources": [
+{"id":"guianas/barrere","citation":"Pierre Barrère, Nouvelle relation de la France équinoxiale (Paris, 1743)","type":"primary","ref":"ia:nouvellerelation00barr","url":"https://archive.org/details/nouvellerelation00barr"},
+{"id":"guianas/bshg_kourou","citation":"Bulletin de la Société d'Histoire de la Guadeloupe nos. 175-176 (2016), article discussing the Kourou expedition. Search extract only; the link is the most likely of those listed","type":"secondary","url":"https://www.erudit.org/en/journals/bshg/2016-n175-176-bshg03088/1040139ar.pdf"},
+{"id":"guianas/malouet","citation":"V. P. Malouet, Collection de mémoires et correspondances officielles sur l'administration des colonies, vol. 1 (Paris, 1802)","type":"primary","ref":"ia:collectiondem01malo","url":"https://archive.org/details/collectiondem01malo"},
+{"id":"guianas/ternaux","citation":"Henri Ternaux-Compans, Notice historique sur la Guyane française (Paris, 1843)","type":"secondary","ref":"ia:bub_gb_Bh9hYhlxvogC","url":"https://archive.org/details/bub_gb_Bh9hYhlxvogC"}
+]
+}

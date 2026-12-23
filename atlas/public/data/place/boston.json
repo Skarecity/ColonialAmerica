@@ -1,0 +1,22 @@
+{
+"place": {"id":"boston","name":"Boston","also":["Shawmut"],"kind":"town","lon":-71.06,"lat":42.36,"partOf":"massachusetts","page":"card","active":[1630,1804],"built":false,"partial":true},
+"facts": [
+{"id":"flow_sugar/obs/054","place":"boston","scope":"only from foreign colonies","group":"n/a","basis":"not_people","metric":"molasses_imported","year":1716,"value":2000,"unit":"hogsheads","kind":"estimated","warn":"A customs searcher's round number for a usual year, not a count from the custom house books.","show":"line","cite":{"item":"flow_sugar/obs/054","dossier":"flow_sugar","text":"A customs searcher's report. Trade with foreign colonies was not yet taxed.","evidence":"there is annually imported here 2000 hh<is of Molasses and 2 or 300 hh^s of Suger and rume from Suriname Cayan St. Domingo & St Thomas being dutch french danish ports","sourceIds":["flow_sugar/pitman"],"verification":"read_in_source"}},
+{"id":"flow_sugar/obs/055","place":"boston","scope":"only from foreign colonies","group":"n/a","basis":"not_people","metric":"molasses_imported","year":1725,"value":3000,"unit":"hogsheads","kind":"estimated","warn":"A round number, and the historian who prints it does not say who made it.","show":"line","cite":{"item":"flow_sugar/obs/055","dossier":"flow_sugar","text":"All of it distilled into rum.","evidence":"In the year 1725, three thousand hogsheads of foreign molasses were imported into Boston, and distilled into rum","sourceIds":["flow_sugar/pitman"],"verification":"read_in_source","formula":"three thousand"}}
+],
+"lines": [
+{"from":"flow_sugar/obs/054","to":"flow_sugar/obs/055","style":"dashed"}
+],
+"flows": [],
+"ties": [],
+"life": [],
+"economy": [],
+"motherCountry": [],
+"events": [],
+"quotes": [],
+"disputes": [],
+"gaps": [],
+"sources": [
+{"id":"flow_sugar/pitman","citation":"Frank Wesley Pitman, The Development of the British West Indies, 1700-1763 (New Haven: Yale University Press, 1917), with appendices from the customs accounts.","type":"secondary","ref":"ia:developmentofbri00pitmuoft","url":"https://archive.org/details/developmentofbri00pitmuoft"}
+]
+}

@@ -170,17 +170,24 @@
    "metric": "population",
    "group": "european",
    "year": 1745,
-   "value": 7889,
+   "low": 7889,
+   "high": 10871,
    "unit": "persons",
    "scope": "St Kitts, Nevis, Antigua and Montserrat together",
-   "note": "Columns run: whites, enslaved, militia. The scan sets the St Kitts and Nevis lines side by side. The militia may have been left out of the 7,889 whites; see the disputes.",
+   "note": "Pitman prints this return twice. In his appendix the whites come to 7,889, with the militia in a column beside them. On page 58 they come to 10,871, which is the same whites plus the militia. We do not know whether the militia was already counted, so we give both. Draw no line of rising or falling numbers through this year; see the disputes.",
    "derived": true,
-   "formula": "3,538 Antigua + 2,377 St Kitts + 857 Nevis + 1,117 Montserrat",
+   "formula": "low: 3,538 Antigua + 2,377 St Kitts + 857 Nevis + 1,117 Montserrat; high: the same plus the militia, 1,417 + 845 + 309 + 411 (4,955 + 3,222 + 1,166 + 1,528 on page 58)",
    "source_ids": [
     "pitman"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua 3538 27892 1417 St. Christopher Nevis 2377 857 19174 6511 845 309 Montserrat 1117 5945 411"
+   "evidence": "Antigua 3538 27892 1417 St. Christopher Nevis 2377 857 19174 6511 845 309 Montserrat 1117 5945 411",
+   "more_evidence": [
+    {
+     "source_id": "pitman",
+     "evidence": "1744 4955 27892 ... 1744 1528 5945 ... 1744 1166 6511 ... 1744 1755 3222 2713 19174 21891"
+    }
+   ]
   },
   {
    "id": "leeward_islands/obs/011",
@@ -3688,7 +3695,7 @@
   "Nevis sugar in 1730: Pitman (1917) prints 66,059 cwt. The Calendar of State Papers prints the same account with 60,059, and only that makes the column add up to its total. We use 60,059.",
   "Antigua in 1770 and 1773: Bryan Edwards says there were \"no crops of any kind\" in 1770, 1773 and 1778 because of drought. Campbell, printing an account of 1770 a few years later, has 20,116 hogsheads shipped to Great Britain. British customs weighed 83,965 cwt from Antigua in 1773, less than half a good year but far from nothing. Young said in 1807 that Edwards's statement \"must certainly admit of qualification\". We use Campbell and the customs.",
   "Weight or casks: customs counted hundredweight, island officers counted casks, and the two cannot be joined safely. For 1728 the governor reports 12,351 hogsheads, 8,252 tierces and 4,099 barrels of brown sugar from Antigua, and English customs 187,260 cwt. That points to casks much lighter than the 16 cwt hogshead of the 1780s.",
-  "Antigua's sugar in the early 1720s: 12,000 hogsheads a year, or about 6,000. In July 1724 Governor Hart wrote that Antigua sent out 12,000 hogsheads a year \"at a medium of seven years past\". The customs officer's account for 1721-1729 averages 6,145, and its first four years are 1,460, 4,459, 6,279 and 5,395. That account also lists 5,656 tierces and 3,540 barrels a year. Our guess is that Hart turned every cask into hogsheads. If a tierce held two thirds of a hogshead and a barrel half (sizes from general knowledge, not read in a source), the account comes to about 11,700 a year. This does not close the whole gap: 1721-1724 alone come to about 9,500, and we do not know which seven years Hart meant. We chart the yearly account, and do not put Hart's figure on the same line.",
+  "Antigua's sugar in the early 1720s: 12,000 hogsheads a year, or about 6,000. In July 1724 Governor Hart wrote that Antigua sent out 12,000 hogsheads a year \"at a medium of seven years past\". The customs officer's account for 1721-1729 averages 6,145, and its first four years are 1,460, 4,459, 6,279 and 5,395. That account also lists 5,656 tierces and 3,540 barrels a year. Our guess is that Hart turned every cask into hogsheads. If a tierce held two thirds of a hogshead and a barrel half (sizes from general knowledge, not read in a source), the account comes to about 11,700 a year. English customs weighed 121,324 cwt a year from Antigua over seven years from 1722. By our sum that is about 12,000 hogsheads of 10 cwt, or 9,300 of 13 cwt, so Hart may have meant the whole export. This does not close the whole gap: 1721-1724 alone come to about 9,500, and we do not know which seven years Hart meant. We chart the yearly account, and do not put Hart's figure on the same line.",
   "Whites in the return of 1745. Pitman prints it twice. In his appendix the whites are 3,538 on Antigua, 2,377 on St Kitts, 857 on Nevis and 1,117 on Montserrat, 7,889 in all, with the militia in a column beside them. On page 58, under 1744, he has 4,955, 3,222, 1,166 and 1,528, or 10,871. Each of these is the first number plus the militia. If the militia was left out of the first list, white numbers fell on all four islands by 1756. If it was already in, they rose on every island but Antigua. Pitman took the first view: he wrote that whites \"either remained stationary or actually declined\". The report of 1789 also has the governor saying in 1756 that whites had decreased since the last accounts. We could not see the original (C.O. 152:25, Y 154). Until someone does, show 7,889 to 10,871 for 1745.",
   "Whites in the Virgin Islands in 1756. The report of 1789 prints 481 men and carries that number through its total of white men (3,669) and its total of whites (9,959). That makes 1,263 whites. Pitman, from the Colonial Office papers, prints 401 men, and the eight rows of his table add up to 401. That makes 1,184. One of the two miscopied a digit. The rows by island make us prefer 1,184, but only the original (C.O. 152:28) can settle it.",
   "White men on St Kitts in 1756. Pitman's appendix prints 992, the report of 1789 prints 922. With 922 the report's column of men adds up to its printed total. The 2,713 whites in Pitman's own table on page 58 also need 922. So 992 is a slip.",

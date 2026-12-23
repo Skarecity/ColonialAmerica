@@ -6,7 +6,7 @@
   "life": 15,
   "rel": 15,
   "moc": 8,
-  "flw": 10,
+  "flw": 11,
   "evt": 15,
   "quo": 6
  },
@@ -287,10 +287,10 @@
     "edwards1"
    ],
    "verification": "read_in_source",
-   "evidence": "Boys — 1,076 1,153 Women & Girls 3,061 23573 ” 52462 4919 Mem, Governor Brown remarked, when he tranfimitted the Lifts of 1783, that the Number of Free Negroes were quite inconfiderable",
+   "evidence": "® Men — 15325 1,193 Boys — 1,076 1,153 Women & Girls 3,061 23573 ” 52462 4919 Mem, Governor Brown remarked, when he tranfimitted the Lifts of 1783, that the Number of Free Negroes were quite inconfiderable",
    "evidence_2": "Tue number of white people of all ages in Bermudas is five thoufand four hundred and fixty-two ; of blacks four thoufand nine hun- dred and nineteen",
    "derived": true,
-   "formula": "1,325 men + 1,076 boys + 3,061 women and girls. The scan prints the total as \"52462\"; Edwards gives it in words as 5,462"
+   "formula": "1,325 men + 1,076 boys + 3,061 women and girls. The scan prints the men as \"15325\" and the total as \"52462\", where the comma was read as a digit; Edwards gives it in words as 5,462"
   },
   {
    "id": "bermuda_bahamas/obs/018",
@@ -971,7 +971,7 @@
    "labour": "English tenants and servants; enslaved Africans and Native people",
    "destination": "London, by the Company's yearly ship",
    "text": "One early Company ship left with about 60,000 pounds of tobacco for England.",
-   "recalled_part": "Bermuda began as a tobacco colony, and the Company sent a ship most years. This voyage belongs to about 1620. Leaf from Virginia later undersold Bermuda's, and planting faded late in the century.",
+   "recalled_part": "Bermuda began as a tobacco colony, and the Company sent a ship most years. This voyage belongs to about 1620. Leaf from Virginia later undersold Bermuda's, and planting faded late in the century. Who did the work, and the closing year, are general knowledge too.",
    "source_ids": [
     "historye"
    ],
@@ -1005,11 +1005,19 @@
    "text": "From about 1678 Bermuda planters took enslaved people to the Turks Islands each year to make salt.",
    "source_ids": [
     "lefroy2",
-    "csp1718"
+    "csp1718",
+    "csp1724"
    ],
    "verification": "read_in_source",
    "evidence": "It was the practice of some of the Bermuda planters to repair with their slaves to these Islands every year, to make salt, and they did so without molestation from about 1678 to 1710, when they were attacked and driven away by the Spaniards",
-   "note": "This is Lefroy's own account of 1879. He says he found no document on the first years."
+   "note": "This is Lefroy's own account of 1879. He says he found no document on the first years.",
+   "more_evidence": [
+    {
+     "source_id": "csp1724",
+     "evidence": "take in their white sailors with salt from Turks Islands, and under the covert of their old clearings from hence they proceed to some of the northern Plantations"
+    }
+   ],
+   "recalled_part": "The closing year is approximate."
   },
   {
    "id": "bermuda_bahamas/eco/004",
@@ -1018,13 +1026,25 @@
    "to": 1750,
    "rank": 3,
    "labour": "household work, free and enslaved",
-   "destination": "London and other colonies",
+   "destination": "England and nearby islands",
    "text": "In 1724 cedar, palmetto and train oil were called the only products. Tobacco, pineapples, oranges, onions and cabbages, once shipped by the load, had become rarities.",
    "source_ids": [
-    "csp1724"
+    "csp1724",
+    "lefroy2"
    ],
    "verification": "read_in_source",
-   "evidence": "The only production of these islands is, Cedar trees, palmetto trees, and train oil. The sloops (v. No. 1) are built of the cedar wood etc. Tobacco, pine-apples, oranges, onions, cabages, (formerly the productions of this place in such quantities that they have loaded their 1724. AMERICA AND WEST INDIES. 15 vessells with them,) are no more to be seen but as rarities"
+   "evidence": "The only production of these islands is, Cedar trees, palmetto trees, and train oil. The sloops (v. No. 1) are built of the cedar wood etc. Tobacco, pine-apples, oranges, onions, cabages, (formerly the productions of this place in such quantities that they have loaded their 1724. AMERICA AND WEST INDIES. 15 vessells with them,) are no more to be seen but as rarities",
+   "more_evidence": [
+    {
+     "source_id": "lefroy2",
+     "evidence": "The Export to other Neighbour-Islands are Beef, Pork, Fish, Wax, Honey, Palmetto-hats, Baskets, and Woodden ware"
+    },
+    {
+     "source_id": "csp1724",
+     "evidence": "the platt therein prohibited to be exported, was now become the commodity that answer’d best at home"
+    }
+   ],
+   "recalled_part": "That the plaiting was done in households, by free and enslaved people, is general knowledge. The closing year is approximate."
   },
   {
    "id": "bermuda_bahamas/eco/005",
@@ -1033,13 +1053,19 @@
    "to": 1723,
    "rank": 3,
    "labour": "",
-   "destination": "London",
+   "destination": "England",
    "text": "A report by the governor valued Bermuda's palmetto plait at £15,000 in local money, far above sloop timber at £2,160 or whale oil at £600.",
    "source_ids": [
     "csp1724"
    ],
    "verification": "read_in_source",
-   "evidence": "Of cedar timber manufactured into sloops, £2,160 of palmetto tops into platt, £15,000; of train oil, £600 (Bermuda money"
+   "evidence": "Of cedar timber manufactured into sloops, £2,160 of palmetto tops into platt, £15,000; of train oil, £600 (Bermuda money",
+   "more_evidence": [
+    {
+     "source_id": "csp1724",
+     "evidence": "the platt therein prohibited to be exported, was now become the commodity that answer’d best at home"
+    }
+   ]
   },
   {
    "id": "bermuda_bahamas/eco/006",
@@ -1069,22 +1095,37 @@
     "schoepf"
    ],
    "verification": "read_in_source",
-   "evidence": "Hunting out wrecked ships is finally one of the most important trades of the Bahama islanders"
+   "evidence": "Hunting out wrecked ships is finally one of the most important trades of the Bahama islanders",
+   "more_evidence": [
+    {
+     "source_id": "schoepf",
+     "evidence": "are but small ; they remain out many weeks"
+    }
+   ],
+   "recalled_part": "The span of years is general knowledge; the passage describes 1784."
   },
   {
    "id": "bermuda_bahamas/eco/008",
    "commodity": "mahogany and other wood",
-   "from": 1700,
+   "from": 1730,
    "to": 1790,
    "rank": 2,
    "labour": "enslaved woodcutters",
    "destination": "Nassau, then Europe",
    "text": "Most Nassau families kept enslaved people constantly cutting wood on other islands. White residents, the same visitor wrote, \"live by the sweat of their slaves\".",
    "source_ids": [
-    "schoepf"
+    "schoepf",
+    "csp1730"
    ],
    "verification": "read_in_source",
-   "evidence": "a considerable source of gain to most of the families here resident, who keep their negroes constantly employed in this way, and send them hither and yon on the business. One is puzzled to see most of the white inhabitants of Provi- dence living well and yet going about in idleness ; but they live by the sweat of their slaves"
+   "evidence": "a considerable source of gain to most of the families here resident, who keep their negroes constantly employed in this way, and send them hither and yon on the business. One is puzzled to see most of the white inhabitants of Provi- dence living well and yet going about in idleness ; but they live by the sweat of their slaves",
+   "more_evidence": [
+    {
+     "source_id": "csp1730",
+     "evidence": "One of the best employmts. the inhabitants have had of late is sawing mahogony and Madera plank to ship for Europe"
+    }
+   ],
+   "recalled_part": "The closing year is approximate; the visitor saw this in 1784."
   },
   {
    "id": "bermuda_bahamas/eco/009",
@@ -1095,12 +1136,19 @@
    "labour": "enslaved people brought or bought by Loyalists",
    "destination": "Britain",
    "text": "In 1788 worms ate at least 280 tons of Bahamian cotton, on a moderate estimate.",
-   "recalled_part": "Loyalist planters had turned to cotton. Thin soil and insects ruined most plantations by about 1800.",
+   "recalled_part": "Loyalist planters had turned to cotton. Thin soil and insects ruined most plantations by about 1800. That enslaved people grew it is general knowledge.",
    "source_ids": [
-    "edwards2"
+    "edwards2",
+    "siebert"
    ],
    "verification": "read_in_source",
-   "evidence": "The Bahama iſlands afforded a melancho| inſtance of the uncertainty af this production it 1788; no leſs than 280 tons, on a moderate elt mate, having been devoured by the worm, be tween September and March, in that year"
+   "evidence": "The Bahama iſlands afforded a melancho| inſtance of the uncertainty af this production it 1788; no leſs than 280 tons, on a moderate elt mate, having been devoured by the worm, be tween September and March, in that year",
+   "more_evidence": [
+    {
+     "source_id": "siebert",
+     "evidence": "with cotton for London, and tells us that during many years previous the exports of this commodity amounted to several hun- dred tons per annum"
+    }
+   ]
   }
  ],
  "life": [
@@ -1289,7 +1337,8 @@
     "martyr"
    ],
    "verification": "read_in_source",
-   "evidence": "were formerly very populous, while now they are deserted. The reason for this is that large numbers of the wretched islanders were transported to the gold-mines of Hispaniola and Femandina, when the native inhabitants there were exterminated, exhausted by disease and famine, as well as by excessive labour"
+   "evidence": "were formerly very populous, while now they are deserted. The reason for this is that large numbers of the wretched islanders were transported to the gold-mines of Hispaniola and Femandina, when the native inhabitants there were exterminated, exhausted by disease and famine, as well as by excessive labour",
+   "recalled_part": "The years are general knowledge; Martyr gives none in this passage."
   },
   {
    "id": "bermuda_bahamas/rel/002",
@@ -1305,7 +1354,8 @@
     "martyr"
    ],
    "verification": "read_in_source",
-   "evidence": "It is true that the Lucayans sometimes took vengeance on their oppressors by killing them"
+   "evidence": "It is true that the Lucayans sometimes took vengeance on their oppressors by killing them",
+   "recalled_part": "The years are general knowledge; Martyr gives none in this passage."
   },
   {
    "id": "bermuda_bahamas/rel/003",
@@ -1321,7 +1371,8 @@
     "martyr"
    ],
    "verification": "read_in_source",
-   "evidence": "they sought to persuade them to quit their native soil of their own accord and allow themselves to be conducted to the southern islands of Cuba and Hispaniola. They succeeded in convincing them that they would thus reach the country where the}^ would find their dead parents, their children, relatives, and friends, and where they would enjoy every delight in the embraces of their loved ones"
+   "evidence": "they sought to persuade them to quit their native soil of their own accord and allow themselves to be conducted to the southern islands of Cuba and Hispaniola. They succeeded in convincing them that they would thus reach the country where the}^ would find their dead parents, their children, relatives, and friends, and where they would enjoy every delight in the embraces of their loved ones",
+   "recalled_part": "The years are general knowledge; Martyr gives none in this passage."
   },
   {
    "id": "bermuda_bahamas/rel/004",
@@ -1558,14 +1609,15 @@
     "csp1724"
    ],
    "verification": "read_in_source",
-   "evidence": "it has always been the politick here, to wink at these practices, for a reason commonly and strongly urged by the inhabitants vizt : that if such things were not allow’d, they could not subsist, and that if the laws on this head were strictly put in execution, the con- sequence would be, that many of the inhabitants wou’d leave the Colony"
+   "evidence": "it has always been the politick here, to wink at these practices, for a reason commonly and strongly urged by the inhabitants vizt : that if such things were not allow’d, they could not subsist, and that if the laws on this head were strictly put in execution, the con- sequence would be, that many of the inhabitants wou’d leave the Colony",
+   "recalled_part": "The letter is of 1724. The span of years is our own bracket, not the source's."
   },
   {
    "id": "bermuda_bahamas/moc/004",
    "from": 1670,
    "to": 1787,
    "text": "In November 1670 the Crown granted the Bahamas to six proprietors, headed by the Duke of Albemarle.",
-   "recalled_part": "All six were also proprietors of Carolina.",
+   "recalled_part": "All six were also proprietors of Carolina. The closing year, when the last proprietors gave up their rights, is general knowledge.",
    "source_ids": [
     "csp1669"
    ],
@@ -1577,7 +1629,7 @@
    "from": 1703,
    "to": 1718,
    "text": "In 1716 one of the Bahamas was described as holding only a few scattered English settlements, \"notorious for being without Government\".",
-   "recalled_part": "The proprietors had sent no working governor for years.",
+   "recalled_part": "The proprietors had sent no working governor for years. The years run from the raid of 1703 that emptied Nassau to the arrival of a royal governor in 1718. Both are general knowledge.",
    "source_ids": [
     "csp1716"
    ],
@@ -1589,7 +1641,7 @@
    "from": 1717,
    "to": 1729,
    "text": "A trading partnership paid to resettle the Bahamas, and said in 1721 that it had sent out 580 people. If deserted again, it warned, the islands would become \"a sanctuary for pirates\".",
-   "recalled_part": "The partners held a lease from the proprietors.",
+   "recalled_part": "The partners held a lease from the proprietors. The span of years is our own bracket, from general knowledge.",
    "source_ids": [
     "csp1721"
    ],
@@ -1660,12 +1712,12 @@
    "id": "bermuda_bahamas/flw/003",
    "commodity": "provisions, hats, baskets and woodenware",
    "from_place": "bermuda_bahamas",
-   "to_place": "british_west_indies",
+   "to_place": "west_indies",
    "from": 1677,
    "to": 1677,
    "value": 6000,
    "unit": "pounds sterling a year (currency not stated)",
-   "text": "Beef, pork, fish, wax, honey and palmetto goods sent to \"Neighbour-Islands\".",
+   "text": "Beef, pork, fish, wax, honey and palmetto goods sent to \"other Neighbour-Islands\", which the answer does not name.",
    "source_ids": [
     "lefroy2"
    ],
@@ -1746,13 +1798,19 @@
    "low": 6000,
    "high": 7000,
    "unit": "people, total",
-   "text": "Siebert's estimate of the gain in both races, June 1783 to April 1785.",
+   "text": "Siebert's estimate of the gain in both races, June 1783 to April 1785. New York and East Florida were both important sources.",
    "source_ids": [
     "siebert"
    ],
    "verification": "read_in_source",
    "evidence": "it seems safe to say that the Bahama Islands gained between 6,000 and 7,000 inhabitants of both races from June, 1783, to April, 1785",
-   "note": "Includes the 3,200 or so from East Florida shown in the Florida dossier. Do not add them."
+   "note": "A total from more than one place: draw its two counted parts instead. They are the 3,200 or so from East Florida (florida/flw/009) and the 1,458 from New York in this dossier. Both are inside this total, so do not add them. The starting point stands for the British-held mainland. British rule there was ending in just these years, so it leaves the map in 1783.",
+   "more_evidence": [
+    {
+     "source_id": "siebert",
+     "evidence": "But East Florida was not the only important source of the multitudes coming to settle in the Bahama Islands during our period. From New York City, Carleton sent more"
+    }
+   ]
   },
   {
    "id": "bermuda_bahamas/flw/009",
@@ -1789,6 +1847,23 @@
    ],
    "verification": "read_in_source",
    "evidence": "Montferrat I 13c i 211 — — 21 1 Bahamas"
+  },
+  {
+   "id": "bermuda_bahamas/flw/011",
+   "commodity": "Loyalists",
+   "from_place": "new_york",
+   "to_place": "bermuda_bahamas",
+   "from": 1783,
+   "to": 1783,
+   "value": 1458,
+   "unit": "people",
+   "text": "Loyalists who sailed from New York for Abaco before the British troops left the city, by an official return. Eight companies of militia sent in October 1783 are not counted.",
+   "note": "Already inside the 6,000 to 7,000 people of the total for June 1783 to April 1785 (bermuda_bahamas/flw/008). Do not add them.",
+   "source_ids": [
+    "siebert"
+   ],
+   "verification": "read_in_source",
+   "evidence": "All told, 1,458 loyalists embarked at New York for Abaco, according to an official return of the Com- missary-General, dated two days before the British troops evac- uated that port.1 This number does not include eight com- panies of militia sent from New York to the Bahamas in October"
   }
  ],
  "events": [
@@ -2312,6 +2387,7 @@
   "SlaveVoyages groups both colonies under \"Other British Caribbean\". Slaves reached Bermuda mainly in small lots from other colonies, which its Intra-American database might show.",
   "Overall value of Bahamian exports after 1783 is unclear: Siebert's £5,800 for 1786-1787 looks like a misprint beside imports of £136,360.",
   "Michael Craton, A History of the Bahamas (1986), could not be opened. It is our only source for the numbers of 1671, 1783, 1786 and 1789, which carry the story of the Loyalist years. William Wylly's Short Account of the Bahama Islands (1789) also gives numbers for the time before and after, but the one scan is too damaged to read them.",
-  "How the Bahamas' 2,500 people of the 1750s divided between white, enslaved and free, and between New Providence, Eleuthera, Harbour Island and the rest. The report of 1789 gives totals only. No number at all was found for the Turks Islands, where Bermudians raked salt for part of the year. C.O. 23 at Kew and Craton and Saunders, Islanders in the Stream, would help."
+  "How the Bahamas' 2,500 people of the 1750s divided between white, enslaved and free, and between New Providence, Eleuthera, Harbour Island and the rest. The report of 1789 gives totals only. No number at all was found for the Turks Islands, where Bermudians raked salt for part of the year. C.O. 23 at Kew and Craton and Saunders, Islanders in the Stream, would help.",
+  "The rank of each good is our own ordering; no source ranks them."
  ]
 }

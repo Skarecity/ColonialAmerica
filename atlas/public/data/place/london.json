@@ -1,0 +1,24 @@
+{
+"place": {"id":"london","name":"London","kind":"town","lon":-0.08,"lat":51.51,"partOf":"england","page":"card","active":[1606,1804],"built":false,"partial":true},
+"facts": [
+{"id":"flow_sugar/obs/064","place":"london","scope":"whole","group":"n/a","basis":"not_people","metric":"sugar_price","year":1712,"value":35,"unit":"shillings sterling per cwt","kind":"estimated","warn":"An average for 1709 to 1715, given to the Privy Council more than seventy years later by an agent of the sugar islands.","show":"points","cite":{"item":"flow_sugar/obs/064","dossier":"flow_sugar","text":"Evidence of a Grenada and St Kitts agent to the Privy Council. It fell to 31s in 1716-22 and 27s 9d in the 1720s.","evidence":"For 7 Years, from 1709 to 1715, the medium Price was 35 8. per Cwi. 1716 to 1722, it was — 31s. 1723 to 172, it was — 278. 9 d. 1730 to 1736, it was ſunk to 248","sourceIds":["flow_sugar/report1789"],"verification":"read_in_source"}},
+{"id":"flow_sugar/obs/065","place":"london","scope":"whole","group":"n/a","basis":"not_people","metric":"sugar_price","year":1733,"value":24,"unit":"shillings sterling per cwt","kind":"estimated","warn":"An average for 1730 to 1736, given to the Privy Council some fifty years later by an agent of the sugar islands.","show":"points","cite":{"item":"flow_sugar/obs/065","dossier":"flow_sugar","text":"The low point, blamed on cheaper French sugar. The scan prints \"24s\" as \"248\".","evidence":"For 7 Years, from 1709 to 1715, the medium Price was 35 8. per Cwi. 1716 to 1722, it was — 31s. 1723 to 172, it was — 278. 9 d. 1730 to 1736, it was ſunk to 248","recalledPart":"The blame on French sugar is from other testimony of the time.","sourceIds":["flow_sugar/report1789"],"verification":"read_in_source"}}
+],
+"lines": [],
+"flows": [],
+"ties": [],
+"life": [],
+"economy": [],
+"motherCountry": [],
+"events": [
+{"id":"flow_slave_trade/evt/004","year":1672,"title":"Royal African Company chartered","places":["england","london"],"cite":{"item":"flow_slave_trade/evt/004","dossier":"flow_slave_trade","text":"The English crown gives one London company the sole right to the African trade.","sourceIds":[],"verification":"recalled"}},
+{"id":"flow_sugar/evt/010","year":1791,"title":"A call to give up sugar","places":["england","london"],"cite":{"item":"flow_sugar/evt/010","dossier":"flow_sugar","text":"A London pamphlet asks people to stop buying West India sugar. It tells them that in every pound they consume two ounces of human flesh.","evidence":"in every pound or Aigar iifed, ;rhe produce of flaves imported from Africa, we irsay bt- confidered as conrundng two ounces of hu- man ilcth","recalledPart":"The first printing was in 1791; this copy is a later one.","sourceIds":["flow_sugar/fox"],"verification":"read_in_source"}}
+],
+"quotes": [],
+"disputes": [],
+"gaps": [],
+"sources": [
+{"id":"flow_sugar/fox","citation":"[William Fox], An Address to the People of Great Britain, on the Propriety of Abstaining from West India Sugar and Rum (1791 and later printings).","type":"primary","ref":"ia:addresstopeopleo00foxw","url":"https://archive.org/details/addresstopeopleo00foxw"},
+{"id":"flow_sugar/report1789","citation":"Great Britain, Privy Council, Report of the Lords of the Committee of Council ... for Trade and Foreign Plantations (London, 1789).","type":"primary","ref":"ia:bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789","url":"https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"}
+]
+}

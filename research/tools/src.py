@@ -6,8 +6,9 @@
   src.py text gut:<number>                  cache a Project Gutenberg text, print its path
   src.py grep <ia:..|gut:..|local:..> "regex" [context_chars] [max_hits]
 """
+import tempfile
 import html, json, os, re, sys, urllib.parse, urllib.request
-CACHE = os.environ.get("SRC_CACHE", "/tmp/claude-0/s/853785594952/scratchpad/sources")
+CACHE = os.environ.get("SRC_CACHE", os.path.join(tempfile.gettempdir(), "atlas-sources"))
 UA = {"User-Agent": "research-text-reader/1.0"}
 
 def get(url, timeout=40):

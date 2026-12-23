@@ -1460,7 +1460,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "1701-1725: 2,521 people landed in Gulf states (region group: Mainland North America",
-   "note": "The region takes in Florida as well as the Gulf coast. By our count the voyage file lists ten voyages to the Gulf coast in these years, with about 2,086 people landed, and none to Florida."
+   "note": "The region seems to take in Florida as well as the Gulf coast. By our count the voyage file lists ten voyages to the Gulf coast in these years, with about 2,086 people landed, and none to Florida. That the region takes in Florida is our inference: no SlaveVoyages page we found defines it, but in 1751-1775 every listed voyage went to Florida and the estimates have no other region for it."
   },
   {
    "id": "louisiana_illinois/flw/002",
@@ -1479,7 +1479,7 @@
    "verification": "read_in_source",
    "evidence": "1726-1750: 4,694 people landed in Gulf states (region group: Mainland North America",
    "recalled_part": "Surrey counted close to 7,000 people landed by 1731, about as many as the first two periods here together.",
-   "note": "The region takes in Florida as well as the Gulf coast. By our count the voyage file lists 13 voyages to the Gulf coast in these years, with about 4,149 people landed, and none to Florida."
+   "note": "The region seems to take in Florida as well as the Gulf coast. By our count the voyage file lists 13 voyages to the Gulf coast in these years, with about 4,149 people landed, and none to Florida. That the region takes in Florida is our inference: no SlaveVoyages page we found defines it, but in 1751-1775 every listed voyage went to Florida and the estimates have no other region for it."
   },
   {
    "id": "louisiana_illinois/flw/003",
@@ -1493,12 +1493,19 @@
    "value": 1590,
    "source_ids": [
     "slavevoyages",
-    "sv_voyages"
+    "sv_voyages",
+    "surrey"
    ],
    "verification": "read_in_source",
    "evidence": "1751-1775: 1,590 people landed in Gulf states (region group: Mainland North America",
    "recalled_part": "People brought to Louisiana from the Caribbean islands are mostly not counted.",
-   "note": "By our count the voyage file lists ten voyages to Florida in these years, with about 1,365 people landed, and none to the Gulf coast. The landings of 1767 and 1773 in the Florida dossier (florida/flw/003 and flw/004) are two of the ten. Do not add them, and do not count this figure for Louisiana."
+   "note": "By our count the voyage file lists ten voyages to Florida in these years, with about 1,365 people landed, and none to the Gulf coast. The landings of 1767 and 1773 in the Florida dossier (florida/flw/003 and flw/004) are two of the ten. Do not add them, and do not count this figure for Louisiana. That the region takes in Florida is our inference: no SlaveVoyages page we found defines it, but in 1751-1775 every listed voyage went to Florida and the estimates have no other region for it. SlaveVoyages lists no voyage to Louisiana in 1751-1775, but that does not mean nobody was brought there. Surrey (p. 245) records an English ship with 414 Africans on board, seized by French frigates in 1759: two thirds were left at Grenada and the rest carried to Louisiana.",
+   "more_evidence": [
+    {
+     "source_id": "surrey",
+     "evidence": "Three French frigates in 1759 seized an English vessel that had on board 414 negroes. Two-thirds of the number were left at Grenada and the remainder carried to Louis- iana"
+    }
+   ]
   },
   {
    "id": "louisiana_illinois/flw/004",
@@ -1517,7 +1524,7 @@
    "verification": "read_in_source",
    "evidence": "1776-1800: 2,858 people landed in Gulf states (region group: Mainland North America",
    "recalled_part": "People brought from the Caribbean islands are mostly not counted, and that was probably the larger route.",
-   "note": "Not Louisiana alone. By our count the voyage file lists about 2,478 people landed: 1,121 in Louisiana from 1784, 797 on the Mississippi in 1776 and 560 in Florida."
+   "note": "Not Louisiana alone. By our count the voyage file lists about 2,478 people landed: 1,121 in Louisiana from 1784, 797 on the Mississippi in 1776 and 560 in Florida. That the region takes in Florida is our inference: no SlaveVoyages page we found defines it, but in 1751-1775 every listed voyage went to Florida and the estimates have no other region for it."
   },
   {
    "id": "louisiana_illinois/flw/005",
@@ -2074,6 +2081,7 @@
   "Deerskin exports have no steady series. Surrey gives scattered shipments; the Mobile storehouse accounts in series C13A would fill it in.",
   "Free people of colour before 1769 are almost invisible in these sources: we found only 99 in New Orleans in 1769. Parish and notarial registers would show more.",
   "Prices are in livres that lost value at different rates. We have not converted them, so the slave-price series shows money prices, not real cost.",
-  "Spanish crown spending in Louisiana by year is not established here. The dossier on central Mexico has one figure, a fixed subsidy of 537,869 pesos a year around 1791. The situado accounts from Mexico would give the series."
+  "Spanish crown spending in Louisiana by year is not established here. The dossier on central Mexico has one figure, a fixed subsidy of 537,869 pesos a year around 1791. The situado accounts from Mexico would give the series.",
+  "Africans landed in Louisiana between 1751 and 1775. SlaveVoyages lists no voyage there in those years. Surrey records one landing, in 1759: about a third of 414 people taken from an English ship. Others may have come unrecorded or from the islands."
  ]
 }

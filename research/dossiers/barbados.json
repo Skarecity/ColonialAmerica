@@ -362,7 +362,7 @@
    "year": 1748,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "Governor Grenville thought the true figure 68,000.",
+   "note": "Governor Grenville, who sent the list, thought the true figure 68,000. The list probably left many people out, so do not draw a rise from it to 1757. See the disputes.",
    "value": 47025,
    "source_ids": [
     "pitman"
@@ -613,7 +613,7 @@
   },
   {
    "id": "barbados/obs/040",
-   "metric": "raw sugar exported",
+   "metric": "sugar exported",
    "group": "n/a",
    "year": 1676,
    "unit": "hogsheads of about 12 hundredweight",
@@ -628,7 +628,7 @@
   },
   {
    "id": "barbados/obs/041",
-   "metric": "raw sugar exported",
+   "metric": "sugar exported",
    "group": "n/a",
    "year": 1730,
    "unit": "hogsheads",
@@ -643,7 +643,7 @@
   },
   {
    "id": "barbados/obs/042",
-   "metric": "raw sugar exported",
+   "metric": "sugar exported",
    "group": "n/a",
    "year": 1744,
    "unit": "hogsheads of 15 hundredweight",
@@ -658,7 +658,7 @@
   },
   {
    "id": "barbados/obs/043",
-   "metric": "raw sugar exported",
+   "metric": "sugar exported",
    "group": "n/a",
    "year": 1763,
    "unit": "hogsheads of 12 to 16 hundredweight",
@@ -673,7 +673,7 @@
   },
   {
    "id": "barbados/obs/044",
-   "metric": "raw sugar exported",
+   "metric": "sugar exported",
    "group": "n/a",
    "year": 1785,
    "unit": "hogsheads",
@@ -810,14 +810,14 @@
   },
   {
    "id": "barbados/obs/053",
-   "metric": "raw sugar exported",
+   "metric": "sugar exported",
    "group": "n/a",
    "year": 1720,
    "value": 17000,
    "unit": "hogsheads",
    "scope": "yearly average of the eight years to June 1724",
    "place": "barbados",
-   "note": "From the custom-house officers, sent by Governor Worsley. He adds that a great quantity more was smuggled out, because there were too few officers.",
+   "note": "From the custom-house officers, sent by Governor Worsley. He adds that a great quantity more was smuggled out, because there were too few officers. The source does not say whether clayed sugar is included.",
    "from": 1716,
    "to": 1724,
    "source_ids": [
@@ -875,14 +875,14 @@
   },
   {
    "id": "barbados/obs/055",
-   "metric": "raw sugar exported",
+   "metric": "sugar exported",
    "group": "n/a",
    "year": 1730,
    "value": 17077,
    "unit": "hogsheads",
    "scope": "port of London only",
    "place": "barbados",
-   "note": "The number behind the well known 22,769. The pamphlet writer counted 17,077 hogsheads and 256 barrels in London, then allowed one third more, 5,692, for the other ports. At 13 cwt each he made it 295,997 cwt. The customs total for the year was 250,075.",
+   "note": "The number behind the well known 22,769. The pamphlet writer counted 17,077 hogsheads and 256 barrels in London, then allowed one third more, 5,692, for the other ports. At 13 cwt each he made it 295,997 cwt. The customs total for the year was 250,075. The source does not say whether clayed sugar is included.",
    "source_ids": [
     "gapa_robertson1732"
    ],
@@ -973,14 +973,21 @@
    "value": 69870,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "Not known to be a count. Pitman took it from Schomburgk (1848), who gives no source and whose word is \"negroes\"; Pitman puts it in his column for slaves. It is far above the list of 1748 (47,025).",
+   "note": "Bryan Edwards wrote that he had an \"authentick\" return of the island's negroes in 1753. We have not seen the return itself. He does not say whether free Black people are in it. Pitman took the number from Schomburgk and put it in his column for slaves. It is far above the list of 1748 (47,025); see the disputes.",
    "source_ids": [
+    "edwards",
     "pitman",
     "schomburgk"
    ],
    "verification": "read_in_source",
    "evidence": "Year Men — Whites- Women Children Able to bear arms Free Mulattoes Total andNegrroes Slaves 175318 69870",
-   "evidence_2": "The number of negroes amounted in 1753 to 69,870"
+   "evidence_2": "The number of negroes amounted in 1753 to 69,870",
+   "more_evidence": [
+    {
+     "source_id": "edwards",
+     "evidence": "I have now before me authentick returns of the num- ber of its whites in 1724, and of its negroes in 1753: the former confifted of no more than eighteen thoufand two hundred and ninety-five, the latter of fixty-nine thoufand eight hundred ... and feventy. In 1786 the numbers were fixtecn"
+    }
+   ]
   },
   {
    "id": "barbados/obs/060",
@@ -1263,7 +1270,7 @@
    "id": "barbados/life/014",
    "aspect": "work",
    "period": "1647-1650",
-   "text": "Ligon says there were only a few enslaved Native people, taken from nearby islands and the mainland. The women made cassava bread and the potato drink mobbie. The men served as footmen and fished with their own bows and arrows. One could catch enough in a day to feed twelve people for two or three days.",
+   "text": "Ligon says there were only a few enslaved Native people, taken from nearby islands and the mainland. The women made cassava bread and the potato drink mobbie. The men served as footmen and fished with their own bows and arrows. In a day, he says, they could kill enough fish to feed a household of twelve for two or three days.",
    "source_ids": [
     "ligon1657"
    ],
@@ -2726,9 +2733,9 @@
   "Who brought sugar: Harlow credits planters copying Pernambuco, Handler and Lange Dutchmen from Brazil. Recent historians give more weight to English merchants' money and stress that servants and Africans already worked together on large farms before sugar (general knowledge, not checked here).",
   "Exports in 1785: hogsheads grew heavier over the century, from about 12 to 16 hundredweight, so the counts overstate the early trade against the later one.",
   "The 22,769 hogsheads of 1730 is not a count. It is 17,077 hogsheads landed in London plus a guessed third for the other ports. Later writers, including Edwards and Young, repeat it and move it to 1736. The customs figure for 1730 is 250,075 cwt, about 19,000 hogsheads of 13 cwt.",
-  "Exports to Britain around 1758-67: the first edition of Frere's Short History (1768, p. 114; archive.org scan ashorthistoryba00frergoog) has 22,000 hogsheads a year. The corrected edition of the same year (p. 122) has 20,000. Only 20,000 fits the total of 22,320 that Schomburgk took from the book.",
+  "Exports to Britain around 1758-67: the first edition of Frere's Short History (1768, p. 114; archive.org scan ashorthistoryba00frergoog) has 22,000 hogsheads a year. The first digit is damaged in the scan; 22,000 is the likely reading. The corrected edition of the same year (p. 122) has 20,000. Only 20,000 fits the total of 22,320 that Schomburgk took from the book.",
   "Exports in the 1760s and 1770s: Frere has 22,320 hogsheads a year for about 1758-1767, all destinations. The island's agent told the Commons in 1775 that about 15,000 common hogsheads was the average of many years, going by the 4½ per cent duty. Customs weighed 110,911 cwt from Barbados into Great Britain in 1773, which is 8,500 hogsheads of 13 cwt or 11,000 of 10. Trade with North America, and duty taken on less than the true weight, may explain part of the gap. We show all three and prefer the customs weight.",
-  "Enslaved people about 1750. Governor Grenville, who sent the list of 1748 (47,025), thought it too small and put the Black population at 68,000. Governor Robinson had guessed 70,000 in 1747. The census of 1757 found 63,645, and the deputy secretary wrote on it that everyone allowed it to be \"a very imperfect List\" that fell short of the real number. In 1762 the governor's letter had something over 70,000. A figure of 69,870 for 1753 is often repeated, but it goes back to Schomburgk, who prints it without a source, so it adds no weight. We think 60,000 to 70,000 people were enslaved here around 1750 and that 47,025 is too low."
+  "Enslaved people about 1750. Governor Grenville, who sent the list of 1748 (47,025), thought it too small and put the Black population at 68,000. Governor Robinson had guessed 70,000 in 1747. The census of 1757 found 63,645, and the deputy secretary wrote on it that everyone allowed it to be \"a very imperfect List\" that fell short of the real number. In 1762 the governor's letter had something over 70,000. For 1753 Bryan Edwards has 69,870, from what he called an authentic return. We have not seen that return, but his other one, 18,295 whites in 1724, matches the list in the Colonial Office papers. Southey, Schomburgk and Pitman repeat his number. We think 60,000 to 70,000 people were enslaved here around 1750 and that 47,025 is too low."
  ],
  "gaps": [
   "No sugar tonnage for 1650-1698 was found. An export list in casks, for March 1699 to March 1700, is the first we have. David Eltis, 'New Estimates of Exports from Barbados and Jamaica, 1665-1701' (William and Mary Quarterly, 1995), would supply it; only its title was seen.",

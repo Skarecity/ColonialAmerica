@@ -1,0 +1,295 @@
+// The shape of every file that `npm run data` writes to public/data. `pipeline/compile.ts` makes them, `src/data/load.ts` loads them.
+import type { Basis, Cite, Fact, Flow, Tie } from './types.ts';
+
+/**
+ * Source ids in these files carry their dossier, `barbados/ligon1657`, because two dossiers may use one short name for two books.
+ * The sources themselves, and the passages (`evidence`), are only in the files under `place` and `trade`: what the map shows about
+ * a place is there in full, under the same item id. For a flow, open the file of the end that is `built`; if neither is, of either.
+ */
+export interface Source {
+  id: string;
+  citation: string;
+  type?: 'primary' | 'secondary' | 'dataset';
+  /** Where the text was opened: `ia:...` on archive.org, `gut:...` on Project Gutenberg. */
+  ref?: string;
+  url?: string;
+}
+
+/** What the source drawer shows: the main passage, how a figure was worked out, and any further passages. */
+export interface FullCite extends Cite {
+  /** The sum behind a figure that the source does not print. */
+  formula?: string;
+  more?: { sourceId?: string; evidence: string }[];
+}
+
+/** First and last year, both included. */
+export type Span = [from: number, to: number];
+
+// ---- Loaded at first view -----------------------------------------------------------------------------------------------------------
+
+/** places.json: every place on the map, built or not. */
+export interface PlaceRow {
+  id: string;
+  /** The only name to print. */
+  name: string;
+  /** For search only: it may hold outsiders' terms of the time. */
+  also?: string[];
+  kind: 'colony' | 'nation' | 'partner' | 'town';
+  lon: number;
+  lat: number;
+  partOf?: string;
+  page: 'full' | 'card';
+  /** When the place's own marker is drawn. It never hides an event. */
+  active: Span;
+  /** Where the people had moved, or been moved, by a year. */
+  moves?: { year: number; lon: number; lat: number; note: string }[];
+  /** Lies outside the map, which shows it at the edge. */
+  edge?: true;
+  /** False: this place's own research is not sorted yet, so the map says "not built yet", never "no record found". */
+  built: boolean;
+  /** Not built, but `place/<id>.json` exists and holds what the built places say about it: sugar landed in England, for one. */
+  partial?: true;
+}
+
+/**
+ * The years in which the map shows a figure or flow, worked out by the rules of curation/RULES.md, so that nothing is ever on the map
+ * twice: not two copies of a count, a region beside its islands, nor a total beside the shipments it adds up. Outside its own years,
+ * at most 12 away, it is the nearest record: draw it faded, under its own year.
+ */
+export interface Drawn {
+  drawn: Span[];
+}
+
+/**
+ * facts-map.json: people counted at a place, and goods it made or sent out where no flow shows them. Other figures are on the pages.
+ * Never add up the groups at one place: `total` may stand beside its parts, and `african_all` beside `african_enslaved`, each from its own year.
+ */
+export interface MapFact extends Fact, Drawn {
+  /** Given where the figure is an average or a total of several years. */
+  years?: Span;
+}
+
+export interface MapFlow extends Flow, Drawn {}
+
+/**
+ * People taken from Africa to the Americas, from the SlaveVoyages table: the map's only source for this, so no flow in `flows` repeats
+ * it. Every figure is modelled. The same people are on the pages as flows named `captives-african_origins-...`.
+ */
+export interface Crossings {
+  model: string;
+  warn: string;
+  source: Source;
+  periods: CrossingPeriod[];
+}
+
+export interface CrossingPeriod {
+  years: Span;
+  /** Everyone landed alive in the period. */
+  landed: number;
+  /** Everyone put aboard who was not landed. */
+  died: number;
+  destinations: Destination[];
+  /** People landed, by the part of Africa they were taken from. Deaths cannot be given here: the table does not bear it. */
+  routes: { from: string; to: string; landed: number }[];
+}
+
+export interface Destination {
+  /** What `to` in a route points at. */
+  id: string;
+  name: string;
+  /** The places the table counts together here. More than one: never credit the figure to either alone. */
+  places: string[];
+  landed: number;
+  /** Left out where the table shows people put aboard and nobody landed. */
+  died?: number;
+}
+
+/** flows.json */
+export interface FlowsFile {
+  flows: MapFlow[];
+  crossings: Crossings;
+}
+
+/** An event with every place it touched. Places are never a reason to hide it, whatever their `active` years. */
+export interface AtlasEvent {
+  id: string;
+  year: number;
+  title: string;
+  places: string[];
+  /** The caution on a figure that the text repeats. */
+  warn?: string;
+  cite: FullCite;
+}
+
+/** events.json: the events of 1492 to 1804, the years of the slider. Later ones are on the pages. */
+export type EventsFile = AtlasEvent[];
+
+/** Who held an area of areas/caribbean.geojson, or claimed it. */
+export interface Holding {
+  area: string;
+  /** A place id where the holder has one. Otherwise words to print; `none` and `unknown` are to be said in words too. */
+  holder: string;
+  from: number;
+  to: number;
+  level: 'documented' | 'inferred' | 'claimed';
+  shared?: true;
+  note: string;
+  /** Item ids: keys of `cites`. */
+  cites: string[];
+}
+
+/** holdings.json */
+export interface HoldingsFile {
+  rows: Holding[];
+  cites: Record<string, Cite>;
+  /** The place whose file holds the passages for an area, where that is not the area's own id. */
+  pages: Record<string, string>;
+}
+
+/** coverage.json: how many records there are for each year from `first` to `last`, in order. A count that two dossiers hold is one record. */
+export interface Coverage {
+  first: number;
+  last: number;
+  facts: number[];
+  flows: number[];
+  events: number[];
+}
+
+/** An area to colour, as written in areas/caribbean.geojson. */
+export interface AreaProperties {
+  area: string;
+  name: string;
+  /** Drawn by hand: give it a soft edge and say so. */
+  approximate?: true;
+  note?: string;
+}
+
+// ---- Loaded with a page -------------------------------------------------------------------------------------------------------------
+
+export interface PageFact extends Fact {
+  cite: FullCite;
+  /** `line`: a chart over time. `points`: dated points that no line joins. `text`: said in words only. */
+  show: 'line' | 'points' | 'text';
+  /** Given where the figure is an average or a total of several years. */
+  years?: Span;
+  /** Ids of figures and flows this one already counts. A chart that shows it leaves them out, and no total adds them to it. */
+  holds?: string[];
+  /** Other records of the same count, kept as witnesses. Never drawn or added. */
+  also?: PageFact[];
+}
+
+export interface PageFlow extends Flow {
+  cite: FullCite;
+  holds?: string[];
+  also?: PageFlow[];
+}
+
+/** A line that a chart may draw between two of the page's facts. Nothing else may be joined. */
+export interface Line {
+  from: string;
+  to: string;
+  style: 'solid' | 'dashed';
+}
+
+/** A relation. `a` and `b` are given only where the source names two parties: with more, who dealt with whom is a judgement. */
+export interface PageTie extends Omit<Tie, 'a' | 'b'> {
+  parties: string[];
+  a?: string;
+  b?: string;
+  warn?: string;
+  cite: FullCite;
+}
+
+export interface Life {
+  id: string;
+  aspect: string;
+  period: string;
+  warn?: string;
+  cite: FullCite;
+}
+
+export interface Economy {
+  id: string;
+  commodity: string;
+  yearFrom: number;
+  yearTo: number;
+  rank?: number;
+  labour?: string;
+  destination: string;
+  warn?: string;
+  cite: FullCite;
+}
+
+export interface MotherCountry {
+  id: string;
+  yearFrom: number;
+  yearTo: number;
+  warn?: string;
+  cite: FullCite;
+}
+
+/** Only quotations read in the source are here. */
+export interface Quote {
+  id: string;
+  text: string;
+  /** In English, where `text` is not. */
+  translation?: string;
+  author: string;
+  work: string;
+  year: number;
+  /** Who wrote it down, when, and how. Always shown with the words. */
+  context: string;
+  cite: FullCite;
+}
+
+/** A figure that exists only for a group of islands. It carries no number: show "counted with ..." and open the group's page. */
+export interface CountedWith {
+  place: string;
+  /** The figure or flow on the group's page. */
+  item: string;
+  /** The series, for a figure, or the good, for a flow. */
+  of: string;
+  group?: string;
+  basis?: Basis;
+  /** For a flow: whether the goods or people were sent from the group or came to it. */
+  way?: 'from' | 'to';
+  years: Span;
+}
+
+/** What a page of either kind holds. */
+export interface PageData {
+  facts: PageFact[];
+  lines: Line[];
+  flows: PageFlow[];
+  ties: PageTie[];
+  life: Life[];
+  economy: Economy[];
+  motherCountry: MotherCountry[];
+  events: AtlasEvent[];
+  quotes: Quote[];
+  disputes: string[];
+  gaps: string[];
+  sources: Source[];
+}
+
+/**
+ * place/<id>.json. For a place that is not built it holds only facts, events and flows that no built place tells.
+ *
+ * What the dossiers tell of a whole group of islands (its laws, a gap in all its records) is on the page of the group, which `partOf`
+ * names, and not on the pages of the islands: say there "of the Leeward Islands together" and lead on to it. A group's own page is a
+ * card, so it does not repeat what an island's page tells.
+ */
+export interface PlaceFile extends PageData {
+  place: PlaceRow;
+  summary?: string;
+  countedWith?: CountedWith[];
+  /** The passages behind the rows of holdings.json that tell who held this place. */
+  land?: { cites: Record<string, FullCite> };
+}
+
+/** trade/<id>.json: a dossier about a trade, which belongs to no one place. */
+export interface TradeFile extends PageData {
+  id: string;
+  name: string;
+  summary: string;
+}

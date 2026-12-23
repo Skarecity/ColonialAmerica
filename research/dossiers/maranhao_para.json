@@ -856,16 +856,25 @@
    "metric": "cotton exports",
    "group": "n/a",
    "year": 1762,
-   "value": 3396,
+   "low": 3396,
+   "high": 8875,
    "unit": "arrobas (about 14.7 kg each)",
    "scope": "Sao Luis do Maranhao",
-   "note": "From Dias's yearly table for 1760-78. Doubtful: the scan of Viveiros's table seems to have 1,436 bags, which would be about 7,200 arrobas.",
+   "note": "Do not chart. Dias contradicts himself. His yearly table has 3,396 arrobas, but his cargo table for 1762 has 3,615 on one ship and 5,260 in a second row, 8,875 together. The scan is poor and loses the total. So the 3,396 looks like a slip. Viveiros's table has 1,436 bags, which would be about 7,200 arrobas.",
    "source_ids": [
     "dias1",
     "viveiros1"
    ],
    "verification": "read_in_source",
-   "evidence": "1760 6.510 - 1761 5.197 - 1762 3.396 - 1763 3.659 - 1764 6.476 - 1765 7.521"
+   "evidence": "1760 6.510 - 1761 5.197 - 1762 3.396 - 1763 3.659 - 1764 6.476 - 1765 7.521",
+   "derived": true,
+   "formula": "low: as printed in Dias's yearly table; high: 3,615 + 5,260, the two rows of his cargo table for 1762",
+   "more_evidence": [
+    {
+     "source_id": "dias1",
+     "evidence": "5: Lies s.260 | 1.265] 3.615] n9a as | 200 | ss (4 de agósto) ps 18.22 | 211] 5260] a -| so | «os picrt=d Soma 18.472 2.206"
+    }
+   ]
   },
   {
    "id": "maranhao_para/obs/057",
@@ -936,12 +945,19 @@
    "value": 12705,
    "unit": "arrobas (about 14.7 kg each)",
    "scope": "Sao Luis do Maranhao",
-   "note": "From Dias's yearly table for 1760-78.",
+   "note": "From Dias's yearly table for 1760-78. Viveiros has 4,762 bags for this year, only 2.7 arrobas a bag; he repeats his 1768 figure, so the fault may be his.",
    "source_ids": [
-    "dias1"
+    "dias1",
+    "viveiros1"
    ],
    "verification": "read_in_source",
-   "evidence": "1767 12.705 225 1768 23.810 273 1769 25.470 555 1770 15.542 627 vn 12.015 8.133 172 37.236 30.217"
+   "evidence": "1767 12.705 225 1768 23.810 273 1769 25.470 555 1770 15.542 627 vn 12.015 8.133 172 37.236 30.217",
+   "more_evidence": [
+    {
+     "source_id": "viveiros1",
+     "evidence": "1767 4.762 1787 1 1 . 349 1768 4.762 1788 11.354"
+    }
+   ]
   },
   {
    "id": "maranhao_para/obs/062",
@@ -1978,7 +1994,7 @@
    "year": 1727,
    "title": "Ajuricaba dies",
    "text": "Manao leader Ajuricaba was captured and shipped to Belem in chains. He and his men rose up in the canoe, and he jumped overboard. A Portuguese judge wrote nearly fifty years later that his people had gone on waiting for him to return.",
-   "note": "The year is firm. The governor reported the capture and the death to the king from Belem on 26 September 1727. Hemming writes that the war party left in 1728, but he quotes this same letter. A second war party, against the Mayapena, was to leave that December.",
+   "note": "The year is firm. The governor reported the capture and the death to the king from Belem on 26 September 1727. Hemming writes that the war party left in 1728, but he quotes this same letter. The same troop was to attack the Mayapena that December.",
    "source_ids": [
     "gama1727",
     "hemming",
@@ -2356,7 +2372,7 @@
  "disputes": [
   "How many Native people died in the first conquest? Vieira wrote in 1657 of more than two million in forty years. Simao Estacio da Silveira claimed over 500,000 dead or enslaved. Hemming calls two million \"doubtless exaggerated\" but the destruction real. None of these is a count.",
   "Africans sold by the Company in Para, 1757-77: Dias counts 14,749 from its account books. Baena says 12,587, and that most were sent on to Mato Grosso for lack of local buyers. The Company itself said almost 12,000 in a petition. SlaveVoyages has 22,927 for both captaincies in 1751-75, against the Company's 25,365 for 1757-77.",
-  "Cotton from Maranhao, 1760-78. For 1760 Gaioso has 651 arrobas and Dias 6,510. We use 651. Viveiros has 130 bags for 1760, and in six of the years 1763-70 his bags and Dias's arrobas come to 5 arrobas a bag. Melo and Martins, who worked from cargo records, also have 651, or 673 in an earlier paper. For 1761 they have 2,022, where Dias has 5,197 and Viveiros 385 bags, so we use 2,022. From 1762 we follow Dias, who used the Company's papers. For 1769, 1770, 1771 and 1773 the two studies are within about one percent of each other. For 1762 and 1764 Dias does not fit the bags. His printed total, 362,572, includes the doubtful 6,510 and 5,197. Melo and Martins count 274,554 for 1758-77, where Dias has 324,521 for 1760-77, so some of his other years may be too high. For 1771 Gaioso has 4,055 and says only one ship came. Dias names three ships and has 12,015. Viveiros's 811 bags make the same 4,055 at 5 a bag, so he and Gaioso probably drew on one map. Simonsen's 25,473 for 1771 is close to Dias's 25,470 for 1769 and may be a misplaced year. We saw Simonsen, Melo and Martins only in search results.",
+  "Cotton from Maranhao, 1760-78. For 1760 Gaioso has 651 arrobas and Dias 6,510. We use 651. Viveiros has 130 bags for 1760, and in six of the years 1763-70 his bags and Dias's arrobas come to 5 arrobas a bag. Melo and Martins, who worked from cargo records, also have 651, or 673 in an earlier paper. For 1761 they have 2,022, where Dias has 5,197 and Viveiros 385 bags, so we use 2,022. From 1762 we follow Dias, who used the Company's papers. For 1769, 1770, 1771 and 1773 the two studies are within about one percent of each other. For 1762 Dias's yearly table has 3,396, but his own cargo table seems to add up to 8,875, so 3,396 looks like a slip. For 1764 Dias does not fit the bags. The bags also do not fit in 1767, 1776 and 1777. Viveiros repeats his 1768 figure for 1767, and Dias's ship-by-ship table for 1777 has the same total as his yearly one, so the fault may be in Viveiros. His printed total, 362,572, includes the doubtful 6,510 and 5,197. Melo and Martins count 274,554 for 1758-77, where Dias has 324,521 for 1760-77, so some of his other years may be too high. For 1771 Gaioso has 4,055 and says only one ship came. Dias names three ships and has 12,015. Viveiros's 811 bags make the same 4,055 at 5 a bag, so he and Gaioso probably drew on one map. Simonsen's 25,473 for 1771 is close to Dias's 25,470 for 1769 and may be a misplaced year. We saw Simonsen, Melo and Martins only in search results.",
   "Deaths in the epidemic of 1743-50: 18,377 counted by the governor, his guess of 40,000 for the captaincy, about 20,000 mission villagers in Azevedo, and a third of all people in Baena.",
   "The figure 54,216 for mission villagers is dated 1720 by Baena, for Para, and 1730 by Hemming, for Para and Maranhao together.",
   "Population of Maranhao: the 98,743 people of 1787 (often given as 99,000) lived in Maranhao and Piaui together. Maranhao alone had 61,699, which fits between 47,410 in 1777 and 78,694 in 1798. Other works print 78,860 or 83,620 for 1798. All but the 1787 groups were seen only in search results.",

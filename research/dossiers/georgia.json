@@ -652,12 +652,20 @@
    "value": 4.5,
    "unit": "thousand lb",
    "scope": "Georgia",
+   "text": "Indigo shipped from Georgia. The figure comes from Lewis C. Gray, History of Agriculture in the Southern United States to 1860 (1933). Historical Statistics of the United States reprinted it.",
    "note": "Series Z 434; agrees with total less South Carolina.",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "hs_full"
    ],
    "verification": "read_in_source",
-   "evidence": "* 19.7 12.9 14.4 16.0 14.2 8.7 9.1 1.6 11.7 .6 9.6 18.2 9.3 4.5"
+   "evidence": "* 19.7 12.9 14.4 16.0 14.2 8.7 9.1 1.6 11.7 .6 9.6 18.2 9.3 4.5",
+   "more_evidence": [
+    {
+     "source_id": "hs_full",
+     "evidence": "Series Z 432-434, 1747-1775, Lewis C. Gray, History of Agriculture in the Southern United States to I860, vol. II, Carnegie In- stitution of Washington, D.C., 1933, p. 1024 (copyright)"
+    }
+   ]
   },
   {
    "id": "georgia/obs/043",
@@ -1519,7 +1527,7 @@
    "id": "georgia/flw/005",
    "commodity": "shingles",
    "from_place": "georgia",
-   "to_place": "british_west_indies",
+   "to_place": "west_indies",
    "from": 1772,
    "to": 1772,
    "value": 3525930,
@@ -2016,6 +2024,13 @@
    "type": "dataset",
    "ref": "ia:historicalstatis00unit_0",
    "url": "https://archive.org/details/historicalstatis00unit_0"
+  },
+  {
+   "id": "hs_full",
+   "citation": "The same volume of Historical Statistics, full text, including the source note to Z 432-435 on pp. 1160-1161, which the local chapter file lacks",
+   "type": "dataset",
+   "ref": "ia:HistoricalStatisticsOfTheUnitedStatesColonialTimesTo1970",
+   "url": "https://archive.org/details/HistoricalStatisticsOfTheUnitedStatesColonialTimesTo1970"
   }
  ],
  "disputes": [

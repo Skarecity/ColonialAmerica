@@ -1784,22 +1784,39 @@
    "id": "flow_fish_timber_provisions/flw/003",
    "commodity": "dried fish",
    "from_place": "british_north_america",
-   "to_place": "british_west_indies",
+   "to_place": "west_indies",
    "from": 1770,
    "to": 1770,
    "value": 206081,
    "unit": "quintals",
-   "text": "31 per cent of all dried fish in the account. The account says only \"West Indies\". The place code is British, but part went to French, Dutch and Danish islands.",
+   "text": "31 per cent of all dried fish in the account. Foreign islands are counted in, but not apart: Lord Sheffield, who printed the same customs account in 1784, heads this column \"British and foreign West Indies\".",
    "normalized": {
     "value": 10469,
     "unit": "tonnes per year",
     "formula": "206,081 quintals x 112 lb x 0.45359237 / 1000"
    },
    "source_ids": [
-    "macpherson"
+    "macpherson",
+    "sheffield",
+    "sheffield_b"
    ],
    "verification": "read_in_source",
-   "evidence": "351,625 57,550 20 206,081 29,582 402,958 21,438 955 49,33 S 83 2631 23,449"
+   "evidence": "351,625 57,550 20 206,081 29,582 402,958 21,438 955 49,33 S 83 2631 23,449",
+   "recalled_part": "The foreign islands were mainly French, Dutch and Danish.",
+   "more_evidence": [
+    {
+     "source_id": "sheffield_b",
+     "evidence": "Produce exported from the feveral Provinces of North America, the Iflands of Newfoundland, Bahama and Bermuda, between the sth Day of 1770, andthe sthof January, 1771."
+    },
+    {
+     "source_id": "sheffield_b",
+     "evidence": "{BRITISH AND FOREIGN WEST INDIES. TOTAL OF EXPORTS FROM NORTH"
+    },
+    {
+     "source_id": "sheffield",
+     "evidence": "206081 4 at 10s. — 110300 1g 660003 4"
+    }
+   ]
   },
   {
    "id": "flow_fish_timber_provisions/flw/004",
@@ -1826,22 +1843,43 @@
    "id": "flow_fish_timber_provisions/flw/005",
    "commodity": "bread and flour",
    "from_place": "british_north_america",
-   "to_place": "british_west_indies",
+   "to_place": "west_indies",
    "from": 1770,
    "to": 1770,
    "value": 23449,
    "unit": "long tons",
-   "text": "51 per cent of all bread and flour. The account says only \"West Indies\". The place code is British, but part went to French, Dutch and Danish islands.",
+   "text": "51 per cent of all bread and flour. Foreign islands are counted in, but not apart: Lord Sheffield, who printed the same customs account in 1784, heads this column \"British and foreign West Indies\". By his figures the British islands took and used 132,426 barrels of flour and biscuit a year out of 230,640, in the three years ending 1773.",
    "normalized": {
     "value": 23825,
     "unit": "tonnes per year",
     "formula": "23,449 long tons x 1.01605"
    },
    "source_ids": [
-    "macpherson"
+    "macpherson",
+    "sheffield",
+    "sheffield_b"
    ],
    "verification": "read_in_source",
-   "evidence": "351,625 57,550 20 206,081 29,582 402,958 21,438 955 49,33 S 83 2631 23,449"
+   "evidence": "351,625 57,550 20 206,081 29,582 402,958 21,438 955 49,33 S 83 2631 23,449",
+   "recalled_part": "The foreign islands were mainly French, Dutch and Danish.",
+   "more_evidence": [
+    {
+     "source_id": "sheffield_b",
+     "evidence": "Produce exported from the feveral Provinces of North America, the Iflands of Newfoundland, Bahama and Bermuda, between the sth Day of 1770, andthe sthof January, 1771."
+    },
+    {
+     "source_id": "sheffield_b",
+     "evidence": "{BRITISH AND FOREIGN WEST INDIES. TOTAL OF EXPORTS FROM NORTH"
+    },
+    {
+     "source_id": "sheffield_b",
+     "evidence": "3123449 tons, 4cwt. rqr. 161b. [257941 8 4 [145868 tons"
+    },
+    {
+     "source_id": "sheffield",
+     "evidence": "Flour and buiſcuit imported into the Britiſh and foreign Weſt Indies on 23 Barrels, average of three years, ending 1773 230,640 Fo Imported into and conſumed in the Britiſh Weſt Indies 132,426."
+    }
+   ]
   },
   {
    "id": "flow_fish_timber_provisions/flw/006",
@@ -1889,70 +1927,130 @@
    "id": "flow_fish_timber_provisions/flw/008",
    "commodity": "maize",
    "from_place": "british_north_america",
-   "to_place": "british_west_indies",
+   "to_place": "west_indies",
    "from": 1770,
    "to": 1770,
    "value": 402958,
    "unit": "bushels",
-   "text": "70 per cent of all maize; the other 175,221 bushels went to southern Europe. The account says only \"West Indies\". The place code is British, but part went to French, Dutch and Danish islands.",
+   "text": "70 per cent of all maize; the other 175,221 bushels went to southern Europe. Foreign islands are counted in, but not apart: Lord Sheffield, who printed the same customs account in 1784, heads this column \"British and foreign West Indies\".",
    "normalized": {
     "value": 10236,
     "unit": "tonnes per year",
     "formula": "402,958 bushels x 56 lb x 0.45359237 / 1000"
    },
    "source_ids": [
-    "macpherson"
+    "macpherson",
+    "sheffield",
+    "sheffield_b"
    ],
    "verification": "read_in_source",
-   "evidence": "351,625 57,550 20 206,081 29,582 402,958 21,438 955 49,33 S 83 2631 23,449"
+   "evidence": "351,625 57,550 20 206,081 29,582 402,958 21,438 955 49,33 S 83 2631 23,449",
+   "recalled_part": "The foreign islands were mainly French, Dutch and Danish.",
+   "more_evidence": [
+    {
+     "source_id": "sheffield_b",
+     "evidence": "Produce exported from the feveral Provinces of North America, the Iflands of Newfoundland, Bahama and Bermuda, between the sth Day of 1770, andthe sthof January, 1771."
+    },
+    {
+     "source_id": "sheffield_b",
+     "evidence": "{BRITISH AND FOREIGN WEST INDIES. TOTAL OF EXPORTS FROM NORTH"
+    },
+    {
+     "source_id": "sheffield",
+     "evidence": "402958 Z buſhels — 3022117"
+    }
+   ]
   },
   {
    "id": "flow_fish_timber_provisions/flw/009",
    "commodity": "horses",
    "from_place": "british_north_america",
-   "to_place": "british_west_indies",
+   "to_place": "west_indies",
    "from": 1770,
    "to": 1770,
    "value": 6692,
    "unit": "horses",
-   "text": "Every horse exported went to the West Indies. So did 3,184 cattle and 12,797 sheep and hogs. The account says only \"West Indies\". The place code is British, but part went to French, Dutch and Danish islands.",
+   "text": "Every horse exported went to the West Indies. So did 3,184 cattle and 12,797 sheep and hogs. Foreign islands are counted in, but not apart: Lord Sheffield, who printed the same customs account in 1784, heads this column \"British and foreign West Indies\". He says about three fifths of the horses went to foreign islands, on the average of 1768 to 1770.",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "sheffield",
+    "sheffield_b"
    ],
    "verification": "read_in_source",
-   "evidence": "35,922,168 315 144 163 11,116,141 3,817,899 62,099 3,184 6,692 12,797 2,615"
+   "evidence": "35,922,168 315 144 163 11,116,141 3,817,899 62,099 3,184 6,692 12,797 2,615",
+   "recalled_part": "The foreign islands were mainly French, Dutch and Danish.",
+   "more_evidence": [
+    {
+     "source_id": "sheffield_b",
+     "evidence": "Produce exported from the feveral Provinces of North America, the Iflands of Newfoundland, Bahama and Bermuda, between the sth Day of 1770, andthe sthof January, 1771."
+    },
+    {
+     "source_id": "sheffield",
+     "evidence": "[BRITISH AND FOREIGN WEST IND1Es mrs 2 . * SS\" „ * 1 — - al. | Vale, 2 barrels 2 1918 buſh, 388319 ws 127600, | 49337 buſhels 822 barrels 3173 ditto 1507 ditto 2 tons, No. 112 3 184 ditto 6692 ditto 2615 4 dozen 12797 No. 3 hhds. 164162 lbs. at 2 1 d. rr 5600 dito 34420458 feet 292710 ditto 20000 No. 198 No. and 100 feet 1 No. and 500 inches 3817899 No."
+    },
+    {
+     "source_id": "sheffield",
+     "evidence": "the Britiſh and foreign Weſt Indies from North America, on in average of three yeats, viz. 1768, 1769, and 1770, was 5989; of theſe about three fifths went to the foreign Weſt-India ſettlements."
+    }
+   ]
   },
   {
    "id": "flow_fish_timber_provisions/flw/010",
    "commodity": "boards and planks",
    "from_place": "british_north_america",
-   "to_place": "british_west_indies",
+   "to_place": "west_indies",
    "from": 1770,
    "to": 1770,
    "value": 35922168,
    "unit": "board feet",
-   "text": "84 per cent of all boards exported. The account says only \"West Indies\". The place code is British, but part went to French, Dutch and Danish islands.",
+   "text": "84 per cent of all boards exported. Foreign islands are counted in, but not apart: Lord Sheffield, who printed the same customs account in 1784, heads this column \"British and foreign West Indies\".",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "sheffield",
+    "sheffield_b"
    ],
    "verification": "read_in_source",
-   "evidence": "35,922,168 315 144 163 11,116,141 3,817,899 62,099 3,184 6,692 12,797 2,615"
+   "evidence": "35,922,168 315 144 163 11,116,141 3,817,899 62,099 3,184 6,692 12,797 2,615",
+   "recalled_part": "The foreign islands were mainly French, Dutch and Danish.",
+   "more_evidence": [
+    {
+     "source_id": "sheffield_b",
+     "evidence": "Produce exported from the feveral Provinces of North America, the Iflands of Newfoundland, Bahama and Bermuda, between the sth Day of 1770, andthe sthof January, 1771."
+    },
+    {
+     "source_id": "sheffield",
+     "evidence": "[BRITISH AND FOREIGN WEST IND1Es mrs 2 . * SS\" „ * 1 — - al. | Vale, 2 barrels 2 1918 buſh, 388319 ws 127600, | 49337 buſhels 822 barrels 3173 ditto 1507 ditto 2 tons, No. 112 3 184 ditto 6692 ditto 2615 4 dozen 12797 No. 3 hhds. 164162 lbs. at 2 1 d. rr 5600 dito 34420458 feet 292710 ditto 20000 No. 198 No. and 100 feet 1 No. and 500 inches 3817899 No."
+    }
+   ]
   },
   {
    "id": "flow_fish_timber_provisions/flw/011",
    "commodity": "staves and heading",
    "from_place": "british_north_america",
-   "to_place": "british_west_indies",
+   "to_place": "west_indies",
    "from": 1770,
    "to": 1770,
    "value": 11116141,
    "unit": "pieces",
-   "text": "54 per cent of the 20,546,326 staves and barrel heads exported. They became sugar, molasses and rum casks. The account says only \"West Indies\". The place code is British, but part went to French, Dutch and Danish islands.",
+   "text": "54 per cent of the 20,546,326 staves and barrel heads exported. They became sugar, molasses and rum casks. Foreign islands are counted in, but not apart: Lord Sheffield, who printed the same customs account in 1784, heads this column \"British and foreign West Indies\".",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "sheffield",
+    "sheffield_b"
    ],
    "verification": "read_in_source",
-   "evidence": "35,922,168 315 144 163 11,116,141 3,817,899 62,099 3,184 6,692 12,797 2,615"
+   "evidence": "35,922,168 315 144 163 11,116,141 3,817,899 62,099 3,184 6,692 12,797 2,615",
+   "recalled_part": "The foreign islands were mainly French, Dutch and Danish.",
+   "more_evidence": [
+    {
+     "source_id": "sheffield_b",
+     "evidence": "Produce exported from the feveral Provinces of North America, the Iflands of Newfoundland, Bahama and Bermuda, between the sth Day of 1770, andthe sthof January, 1771."
+    },
+    {
+     "source_id": "sheffield",
+     "evidence": "[BRITISH AND FOREIGN WEST IND1Es mrs 2 . * SS\" „ * 1 — - al. | Vale, 2 barrels 2 1918 buſh, 388319 ws 127600, | 49337 buſhels 822 barrels 3173 ditto 1507 ditto 2 tons, No. 112 3 184 ditto 6692 ditto 2615 4 dozen 12797 No. 3 hhds. 164162 lbs. at 2 1 d. rr 5600 dito 34420458 feet 292710 ditto 20000 No. 198 No. and 100 feet 1 No. and 500 inches 3817899 No."
+    }
+   ]
   },
   {
    "id": "flow_fish_timber_provisions/flw/012",
@@ -2397,6 +2495,13 @@
    "type": "primary",
    "ref": "ia:bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784",
    "url": "https://archive.org/details/bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784"
+  },
+  {
+   "id": "sheffield_b",
+   "citation": "The same work, another 1784 printing, in which the table of North American exports in 1770 reads more clearly",
+   "type": "primary",
+   "ref": "ia:cihm_40675",
+   "url": "https://archive.org/details/cihm_40675"
   },
   {
    "id": "pitman",

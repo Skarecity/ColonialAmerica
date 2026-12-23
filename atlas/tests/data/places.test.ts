@@ -11,6 +11,7 @@ interface Place extends Point {
   dossier: string | null; part_of?: string; page: 'full' | 'card'; active: [from: number, to: number];
   edge?: true; moves?: Move[]; coord_note: string;
 }
+interface Flow { id: string; from_place: string; to_place: string; from: number }
 interface Use { item: string; field: string; id: unknown }
 
 const root = join(import.meta.dirname, '../../..');
@@ -18,7 +19,8 @@ const read = <T>(path: string): T => JSON.parse(readFileSync(join(root, path), '
 
 const places = read<Place[]>('curation/places.json');
 const byId = new Map(places.map((p) => [p.id, p]));
-const units = read<{ units: { id: string; kind: string }[] }>('research/units.json').units;
+const { units, external_places: outside } =
+  read<{ units: { id: string; kind: string }[]; external_places: string[] }>('research/units.json');
 const dossiers = readdirSync(join(root, 'research/dossiers')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
 
 /** Every place id a dossier uses, however deep, with the nearest item id above it so a failure can be found. */
@@ -40,7 +42,7 @@ describe('places', () => {
   it('gives every place its own id and its own name', () => {
     expect(repeated(places.map((p) => p.id))).toEqual([]);
     expect(repeated(places.map((p) => p.name))).toEqual([]);
-    expect(idsWhere((p) => !/^[a-z]+(_[a-z]+)*$/.test(p.id))).toEqual([]);
+    expect(idsWhere((p) => !/^[a-z]+(_[a-z0-9]+)*$/.test(p.id))).toEqual([]);
   });
 
   it('is sorted by kind, then id', () => {
@@ -108,8 +110,26 @@ describe('places', () => {
   });
 
   it('keeps regional ids regional', () => {
-    const regions = ['leeward_islands', 'chesapeake', 'carolina', 'new_england', 'british_west_indies', 'french_caribbean', 'united_states'];
+    const regions = [
+      'leeward_islands', 'chesapeake', 'carolina', 'carolinas_georgia', 'new_england', 'west_indies', 'british_west_indies',
+      'french_caribbean', 'foreign_caribbean', 'dutch_guianas', 'united_states', 'british_north_america_after_1783',
+    ];
     for (const id of regions) expect(byId.get(id), id).toMatchObject({ page: 'card' });
+  });
+
+  it('starts and ends no flow in the British colonies as a whole when it begins after they had parted', () => {
+    const flows = dossiers.flatMap((id) => read<{ flows: Flow[] }>(`research/dossiers/${id}.json`).flows);
+    const [last, first] = [byId.get('british_north_america')?.active[1], byId.get('british_north_america_after_1783')?.active[0]];
+    const wrong = (region: string, test: (year: number) => boolean): string[] =>
+      flows.filter((f) => [f.from_place, f.to_place].includes(region) && test(f.from)).map((f) => f.id);
+    expect([last, first]).toEqual([1783, 1783]);
+    expect(wrong('british_north_america', (year) => year > 1783)).toEqual([]);
+    expect(wrong('british_north_america_after_1783', (year) => year < 1783)).toEqual([]);
+  });
+
+  it('is matched by the list of places without a dossier in research/units.json', () => {
+    const own = new Set(units.map((u) => u.id));
+    expect(outside).toEqual(places.map((p) => p.id).filter((id) => !own.has(id)));
   });
 
   it('gives every colony and nation dossier at least one full page', () => {

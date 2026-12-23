@@ -1530,12 +1530,28 @@
     "Taíno of Xaragua",
     "Spain"
    ],
-   "from": 1492,
+   "from": 1503,
    "to": 1606,
    "nature": "land_loss",
-   "text": "The French colony grew on emptied land. The west had been Xaragua, a leading Taíno chiefdom, ruined by Spanish conquest, forced labour and disease. In 1605-06 Spain also removed its own settlers from the western and northern coasts to stop smuggling, and French and other hunters moved in.",
-   "source_ids": [],
-   "verification": "recalled"
+   "text": "The French colony grew on land that Spain had emptied. In the western chiefdom of Xaragua, Governor Ovando's men hanged the ruler, Anacaona, and killed a great number of her people. In 1606 the crown destroyed its own towns on the north and west coasts, Bayajá and La Yaguana among them, to stop them trading with foreigners.",
+   "source_ids": [
+    "garcia",
+    "lascasas3"
+   ],
+   "verification": "read_in_source",
+   "recalled_part": "Xaragua was one of the leading Taíno chiefdoms. The killing is dated 1503, and forced labour and disease did the rest. The clearing of the coasts began in 1605. French and other hunters then moved in.",
+   "evidence": "se mandó a destruir en 1606 las poblaciones de Puerto Plata, Montecristi, Bayajá, y Yaguana o Santa María del Puerto, que eran las que por su situación daban vida al comercio de contrabando",
+   "more_evidence": [
+    {
+     "source_id": "lascasas3",
+     "evidence": "Sabido por la reina Anacaona que el Comendador Mayor la iba á visitar, como mujer muy prudente y comedida, mandó convocar todos los señores de aquel reino, y gentes de los pueblos, que viniesen á su ciudad de Xaraguá"
+    },
+    {
+     "source_id": "lascasas3",
+     "evidence": "fueron grandes los es- tragos y crueldades que en hombres, viejos y niños inocentes hicieron, y el número de gentes que mataron ... á la reina y señora Anacaona, por hacelle honra, la ahorcaron"
+    }
+   ],
+   "note": "The same events are told at more length in santo_domingo/rel/002 and rel/010."
   },
   {
    "id": "saint_domingue/rel/002",
@@ -2950,6 +2966,20 @@
    "type": "secondary",
    "ref": "ia:histoiredelaguad02laco_0",
    "url": "https://archive.org/details/histoiredelaguad02laco_0"
+  },
+  {
+   "id": "garcia",
+   "citation": "José Gabriel García, Compendio de la historia de Santo Domingo (1893-1906; 2016 edition), vols 1-2",
+   "type": "secondary",
+   "ref": "ia:garcia-jose-g.-compendio-de-la-historia-de-santo-domingo-2016",
+   "url": "https://archive.org/details/garcia-jose-g.-compendio-de-la-historia-de-santo-domingo-2016"
+  },
+  {
+   "id": "lascasas3",
+   "citation": "Bartolomé de las Casas, Historia de las Indias (written c. 1527-1561; first printed Madrid, 1875), vol. 3",
+   "type": "primary",
+   "ref": "ia:historiadelasind15casa_1",
+   "url": "https://archive.org/details/historiadelasind15casa_1"
   }
  ],
  "disputes": [

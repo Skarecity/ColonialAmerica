@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 
 interface Place { id: string; name: string; also?: string[]; lon: number; lat: number }
 interface Transfer {
-  id: string; year: number; place: string; to: string; note: string; cites: string[]; sources: { citation: string; ref: string }[]; drawn: boolean;
+  id: string; year: number; month_day: string | null; place: string; from: string; to: string; note: string; cites: string[]; sources: { citation: string; ref: string }[]; drawn: boolean;
 }
 interface Row {
   area: string; holder: string; from: number; to: number; level: 'documented' | 'inferred' | 'claimed';
@@ -89,6 +89,60 @@ describe('transfers', () => {
   it('places every transfer that is drawn, and names a source for it', () => {
     expect(transfers.filter((t) => t.drawn && !placeIds.has(t.place) && !(t.place in EXTRA_POINTS)).map((t) => t.id)).toEqual([]);
     expect(transfers.filter((t) => t.drawn && !t.sources.some((s) => s.citation && s.ref)).map((t) => t.id)).toEqual([]);
+  });
+
+  /**
+   * England used the old calendar until 1752 and Denmark until 1700; France, Spain and the Dutch used the new one. So that days can
+   * be compared, month_day is always in the new calendar, and a note that gives an old day says so.
+   */
+  const old: Record<string, string> = {
+    'san_juan-1598': '06-21', 'bermuda-1612': '07-11', 'st_kitts-1624': '01-28', 'st_kitts-1627': '05-03', 'tortuga-1631-b': '06-17',
+    'jamaica-1655': '05-11', 'st_eustatius-1665': '07-23', 'st_kitts-1666': '04-11', 'st_thomas-1666': '03-30', 'antigua-1666': '10-31',
+    'suriname-1667': '02-17', 'cayenne-1667': '09-15', 'suriname-1667-c': '10-07', 'st_vincent-1668': '03-23', 'jamaica-1670': '07-08',
+    'bahamas-1670': '11-01', 'st_kitts-1671': '07-05', 'st_thomas-1672': '05-26', 'tobago-1672': '12-21', 'new_providence-1684': '01-19',
+    'st_kitts-1689': '08-05', 'anguilla-1689': '09-30', 'st_barthelemy-1689': '12-20', 'st_kitts-1690': '07-14', 'st_kitts-1699': '01-13',
+    'st_kitts-1702': '07-05', 'nevis-1706': '03-24', 'puerto_rico-1718': '02-10', 'new_providence-1718': '07-27',
+    'trelawny_town-1739': '03-01', 'moore_town-1739': '06-23',
+  };
+
+  it('keeps every day in the new calendar, and says so where the source has the old one', () => {
+    const newDay = (year: number, day: string): string => {
+      const lag = year < 1700 || (year === 1700 && day < '02-29') ? 10 : 11;
+      return new Date(Date.parse(`${year}-${day}T00:00:00Z`) + lag * 86_400_000).toISOString().slice(5, 10);
+    };
+    const byId = new Map(transfers.map((t) => [t.id, t]));
+    const wrong = ([id, day]: [string, string]): boolean => {
+      const t = byId.get(id);
+      return !t || t.month_day !== newDay(t.year, day) || !t.note.includes('calendar');
+    };
+    expect(Object.entries(old).filter(wrong)).toEqual([]);
+  });
+
+  it('never gives an old day in a holdings note without saying which calendar it is in', () => {
+    const inWords = (day: string): string => {
+      const date = new Date(`2000-${day}T00:00:00Z`);
+      return `${date.getUTCDate()} ${date.toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' })}`;
+    };
+    const bare = ([id, day]: [string, string]): string[] =>
+      rows.filter((r) => r.cites.includes(`transfer/${id}`) && new RegExp(`\\b${inWords(day)}`).test(r.note) && !r.note.includes('calendar')).map((r) => r.note);
+    expect(Object.entries(old).flatMap(bare)).toEqual([]);
+  });
+
+  it('names the calendar of every day the English had a part in, unless the day comes from a French or Dutch book or a treaty', () => {
+    const alreadyNew = [
+      // French accounts
+      'st_croix-1650', 'st_lucia-1666', 'les_saintes-1666-b', 'marie_galante-1703',
+      // A Dutch account
+      'saba-1667',
+      // The treaties of Breda, Madrid and Utrecht
+      'antigua-1667', 'montserrat-1667-b', 'st_kitts-1667', 'cayman_islands-1670', 'st_kitts-1713',
+    ];
+    const caribbean = new Set([...rows.map((r) => r.area), 'san_juan', 'new_providence']);
+    const english = (t: Transfer): boolean => [t.from, t.to].some((side) => /England|English|Britain|British/.test(side));
+    const silent = transfers.filter(
+      (t) => t.month_day && t.year > 1582 && t.year < 1752 && caribbean.has(t.place) && english(t) && !t.note.includes('calendar'),
+    );
+    expect(silent.map((t) => t.id).sort()).toEqual(alreadyNew.sort());
   });
 });
 
@@ -243,7 +297,27 @@ describe('Caribbean holdings where the sources are thin', () => {
       expect([area, claimants(area, 1747).includes('england'), claimants(area, 1751)]).toEqual([area, true, ['england', 'france']]);
     }
     expect(claimants('st_vincent_windward', 1762)).toEqual(['england', 'france']);
-    expect(claimants('tobago', 1751)).toEqual(['france']);
+    expect(claimants('tobago', 1751)).toEqual(['england', 'france']);
+  });
+
+  it('follows short holdings that are easy to lose', () => {
+    expect(holders('anguilla', 1689)).toEqual(['none']); // taken, won back and emptied within weeks
+    expect(holders('anguilla', 1697)).toEqual(['unknown']);
+    expect(holders('anguilla', 1698)).toEqual(['england']);
+    expect(holders('st_lucia', 1755)).toEqual(['French settlers', 'kalinago']);
+    expect(holders('st_lucia', 1757)).toEqual(['france', 'kalinago']);
+    expect(holders('cayenne', 1656)).toEqual(['kalina']);
+    expect(holders('cayenne', 1657)).toEqual(['kalina', 'netherlands']);
+    expect(holders('suriname', 1641)).toEqual(['Warao', 'france', 'kalina', 'lokono']);
+    expect(holders('suriname', 1647)).toEqual(['Warao', 'kalina', 'lokono']);
+  });
+
+  it('shares Saint-Domingue between the French and those who fought them until the end of 1803', () => {
+    const independence = 'Armies of the war of independence';
+    expect(holders('saint_domingue', 1801)).toEqual(['Toussaint Louverture’s government']);
+    expect(holders('saint_domingue', 1802)).toEqual([independence, 'Toussaint Louverture’s government', 'france']);
+    expect(holders('saint_domingue', 1803)).toEqual([independence, 'france']);
+    expect(holders('saint_domingue', 1804)).toEqual(['Dessalines’s government in Haiti']);
   });
 });
 

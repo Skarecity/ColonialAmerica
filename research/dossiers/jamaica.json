@@ -1990,7 +1990,7 @@
    "unit": "people re-exported in the period",
    "text": "Island customs accounts list 497,736 people brought in and 137,014 sent out again between 1702 and 1775, more than one in four. The accounts do not say where they went, so the arrow to Spanish America is an assumption.",
    "recalled_part": "Most are thought to have gone to Spanish America, some to French and other British colonies.",
-   "note": "The scan breaks up 497,736; a second scan of the same page prints it whole. The Report's yearly exports add up to 137,014 exactly: 114,286 to 1755 and 22,728 after. The figure 137,114 is already in Macpherson's Annals of Commerce (1805) and is repeated by Pitman (1917). We use the Report's total because its own yearly figures add up to it. Three historians reckon that Spanish America took 95 per cent of the people sold on from Jamaica in the first half of the century and 60 per cent in the second. On those shares about 120,000 of the 137,014 are also in flow_slave_trade/flw/003 (178,900 from all the British islands). Do not add.",
+   "note": "The scan breaks up 497,736; a second scan of the same page prints it whole. The Report's yearly exports add up to 137,014 exactly: 114,286 to 1755 and 22,728 after. This takes 1725 as 3,388, as the second scan has it. The first scan's text reads 3,488, which would give 137,114; the printed subtotal of 114,286 supports 3,388. The figure 137,114 is already in Macpherson's Annals of Commerce (1805) and is repeated by Pitman (1917). We use the Report's total because its own yearly figures add up to it. Three historians reckon that Spanish America took 95 per cent of the people sold on from Jamaica in the first half of the century and 60 per cent in the second. On those shares about 120,000 of the 137,014 are also in flow_slave_trade/flw/003 (178,900 from all the British islands). Do not add.",
    "source_ids": [
     "report1789",
     "report1789b",
@@ -2036,7 +2036,7 @@
   {
    "id": "jamaica/flw/011",
    "commodity": "supplies, salt cod among them",
-   "from_place": "british_north_america",
+   "from_place": "british_north_america_after_1783",
    "to_place": "jamaica",
    "from": 1787,
    "to": 1787,
@@ -2252,13 +2252,19 @@
    "id": "jamaica/evt/006",
    "year": 1692,
    "title": "Port Royal earthquake",
-   "text": "On 7 June most of Port Royal fell into the sea. Its minister guessed that fifteen hundred people were lost. Kingston was founded across the harbour.",
-   "recalled_part": "The founding of Kingston is in Edwards, vol. 1.",
+   "text": "On 7 June most of Port Royal fell into the sea. Its minister guessed that fifteen hundred people were lost. Kingston was founded across the harbour in 1693, by Bryan Edwards's account.",
    "source_ids": [
-    "heath"
+    "heath",
+    "ed1"
    ],
    "verification": "read_in_source",
-   "evidence": "are loftFifteen hundred perfons"
+   "evidence": "are loftFifteen hundred perfons",
+   "more_evidence": [
+    {
+     "source_id": "ed1",
+     "evidence": "Kingfton and Port -Royal ; the former of which is fituated on the north-fide of a beautiful harbour, and was founded in 1693, when repeated defolations by earthquake and fire had driven the inhabitants from Port-Royal"
+    }
+   ]
   },
   {
    "id": "jamaica/evt/007",
@@ -2733,7 +2739,7 @@
   "Modyford's 1670 survey: Long's table adds up to 17,298. The Handbook, from the state papers, prints parish figures that add up to 15,198 with 2,500 privateers and hunters. Blome has 15,298 for seven parishes plus about 2,000 elsewhere. Pitman copies Long as 17,280 under 1665.",
   "Whites in the 1770s: 12,737 in 1775 (Handbook) or 18,420 in 1778 (census cited by Pitman). The same Handbook table counts 4,093 free people of colour. We use the 1778 census for whites and for the enslaved.",
   "Enslaved people about 1787-91: 210,894 on the tax rolls of 1787, or 240,000 to 250,000 after an Assembly committee added about a seventh for people owners had not declared and Edwards added later arrivals. Governor Hunter also thought the 1730 returns far too low. Every count of enslaved people here is probably too low.",
-  "Captives landed 1702-1775: island customs accounts give 497,736. SlaveVoyages, which adds voyages missing from the records, gives 555,425 for 1701-1775. Pitman's yearly list (1917), printed from a copy attached to a memorial of 1778, has the same total, but its years add up to only 488,765. For 1717 it has 1,775 and for 1722 3,469, where the 1789 Report has 7,551 and 8,469. We cannot tell who made the slips. Macpherson (1805) says that no year after 1702 fell as low as 2,200, which fits the Report and not Pitman. With the Report's figures the years come within about 700 of the printed total, which we use.",
+  "Captives landed 1702-1775: island customs accounts give 497,736. SlaveVoyages, which adds voyages missing from the records, gives 555,425 for 1701-1775. Pitman's yearly list (1917), printed from a copy attached to a memorial of 1778, has the same total, but its years add up to only 488,765. For 1717 it has 1,775 and for 1722 3,469, where the 1789 Report has 7,551 and 8,469. We cannot tell who made the slips. Macpherson (1805) says that no year after 1702 fell as low as 2,200, which fits the Report and not Pitman. With the Report's figures the years come within about 300 of the printed total, which we use.",
   "Tacky's Revolt: Long counts 300 to 400 rebels killed or dead by suicide and about 1,000 killed, executed or transported in all. Vincent Brown (2020, seen only in a search result) gives more than 500 killed in battle, executed or driven to suicide, and another 500 transported. Whether it was one planned war or several linked risings is argued over.",
   "Sugar in 1768: 55,761 hogsheads (Edwards and Stewart) or 68,160 (Long).",
   "Taino population at contact: 60,000 is often repeated in reference works, but we found no evidence behind it and give no figure.",

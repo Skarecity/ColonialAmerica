@@ -376,12 +376,18 @@
    "value": 1888,
    "unit": "persons",
    "scope": "free people of colour, whole colony",
-   "note": "From a head-tax list. It supports the higher figure of 1791 rather than the 650 of 1788.",
+   "note": "From a head-tax list. The list was called an underestimate at the time: it left out children under three and some free people of colour. Even so it supports the higher figure of 1791 rather than the 650 of 1788.",
    "source_ids": [
     "branashute"
    ],
    "verification": "read_in_source",
-   "evidence": "1787 49,000 (b) 650 (c) 3,360 (d) 1.3 16.2 1791 55,829 (b) 58,120 (i) 1,760 (i) 2,020 (i) 3.0 46.6 1801 57,892 (h) 1,888 (h) 2,200 (h) 3.3 46.2"
+   "evidence": "1787 49,000 (b) 650 (c) 3,360 (d) 1.3 16.2 1791 55,829 (b) 58,120 (i) 1,760 (i) 2,020 (i) 3.0 46.6 1801 57,892 (h) 1,888 (h) 2,200 (h) 3.3 46.2",
+   "more_evidence": [
+    {
+     "source_id": "branashute",
+     "evidence": "noted as an underestimate in 1801, as it was based on a capitation tax that excluded children under three years of age; those who had not been resident for years; slaves hidden by owners to avoid the tax; Indians; and a number of whites, and free coloreds and blacks."
+    }
+   ]
   },
   {
    "id": "suriname/obs/014",
@@ -1790,13 +1796,29 @@
    "from": 1686,
    "to": 1800,
    "nature": "treaty",
-   "text": "After burning five villages, Governor van Sommelsdijck made peace. The three nations were declared free people who could not be enslaved except for crimes. Captives from other nations could still be sold.",
+   "text": "After burning five villages, Governor van Sommelsdijck made peace, writes the historian Wolbers (1861). The three nations were declared free people who could not be enslaved except for crimes. Captives from other nations could still be sold.",
    "source_ids": [
-    "wolbers"
+    "wolbers",
+    "arends",
+    "branashute"
    ],
    "verification": "read_in_source",
    "evidence": "gelukte het den gouverneur met hen eenen voordeeligen vrede te sluiten; waarbij de drie natiën Caraïben, Warauen en Arawakken voor vrije lieden werden verklaard, die nooit dan om misdaden in slavernij zouden worden gebragt",
-   "recalled_part": "The year is usually given as about 1684-86. The point on other captives is in Wolbers’s account of 1712."
+   "note": "The terms come from later histories, not from the treaty itself. Arends (2017) dates it to 1684 and Brana-Shute (1985) to 1687. Arends adds that Van der Meiden (1987) found no archival evidence for it. We did not open Van der Meiden. The point on other captives is in Wolbers's account of 1712.",
+   "more_evidence": [
+    {
+     "source_id": "arends",
+     "evidence": "Note that, according to Van der Meiden (1987:113), there is no archival evidence for this treaty."
+    },
+    {
+     "source_id": "branashute",
+     "evidence": "was under Governor van Sommelsdi jk that a peace treaty finally was negotiated in 1687. Among the conditions elaborated in the treaty were those that forbade colonists and inhabitants of Suriname from enslaving any Indians that belonged to tribes under treaty. This did not mean that Indians from other tribes could not be enslaved."
+    },
+    {
+     "source_id": "wolbers",
+     "evidence": "Bij het verdrag, onder van Sommelsdijk met hen aangegaan, was dan ook slechts bepaald, dat de Caraïben, Arawakken en Warauen niet tot slaven mogten worden gemaakt."
+    }
+   ]
   },
   {
    "id": "suriname/rel/006",
@@ -2074,103 +2096,97 @@
    "id": "suriname/flw/001",
    "commodity": "enslaved people",
    "from_place": "african_origins",
-   "to_place": "suriname",
+   "to_place": "dutch_guianas",
    "from": 1651,
    "to": 1675,
    "value": 13953,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. It is placed on Suriname only because no smaller place fits, and it overstates Suriname. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
    "source_ids": [
     "sv"
    ],
    "verification": "read_in_source",
-   "evidence": "1651-1675: 13,953 people landed in Dutch Guianas (region group: Dutch Americas)",
-   "placement": "approximate"
+   "evidence": "1651-1675: 13,953 people landed in Dutch Guianas (region group: Dutch Americas)"
   },
   {
    "id": "suriname/flw/002",
    "commodity": "enslaved people",
    "from_place": "african_origins",
-   "to_place": "suriname",
+   "to_place": "dutch_guianas",
    "from": 1676,
    "to": 1700,
    "value": 26175,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. It is placed on Suriname only because no smaller place fits, and it overstates Suriname. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
    "source_ids": [
     "sv"
    ],
    "verification": "read_in_source",
-   "evidence": "1676-1700: 26,175 people landed in Dutch Guianas (region group: Dutch Americas)",
-   "placement": "approximate"
+   "evidence": "1676-1700: 26,175 people landed in Dutch Guianas (region group: Dutch Americas)"
   },
   {
    "id": "suriname/flw/003",
    "commodity": "enslaved people",
    "from_place": "african_origins",
-   "to_place": "suriname",
+   "to_place": "dutch_guianas",
    "from": 1701,
    "to": 1725,
    "value": 24244,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. It is placed on Suriname only because no smaller place fits, and it overstates Suriname. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
    "source_ids": [
     "sv"
    ],
    "verification": "read_in_source",
-   "evidence": "1701-1725: 24,244 people landed in Dutch Guianas (region group: Dutch Americas)",
-   "placement": "approximate"
+   "evidence": "1701-1725: 24,244 people landed in Dutch Guianas (region group: Dutch Americas)"
   },
   {
    "id": "suriname/flw/004",
    "commodity": "enslaved people",
    "from_place": "african_origins",
-   "to_place": "suriname",
+   "to_place": "dutch_guianas",
    "from": 1726,
    "to": 1750,
    "value": 60089,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. It is placed on Suriname only because no smaller place fits, and it overstates Suriname. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
    "source_ids": [
     "sv"
    ],
    "verification": "read_in_source",
-   "evidence": "1726-1750: 60,089 people landed in Dutch Guianas (region group: Dutch Americas)",
-   "placement": "approximate"
+   "evidence": "1726-1750: 60,089 people landed in Dutch Guianas (region group: Dutch Americas)"
   },
   {
    "id": "suriname/flw/005",
    "commodity": "enslaved people",
    "from_place": "african_origins",
-   "to_place": "suriname",
+   "to_place": "dutch_guianas",
    "from": 1751,
    "to": 1775,
    "value": 101932,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. It is placed on Suriname only because no smaller place fits, and it overstates Suriname. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
    "source_ids": [
     "sv"
    ],
    "verification": "read_in_source",
-   "evidence": "1751-1775: 101,932 people landed in Dutch Guianas (region group: Dutch Americas)",
-   "placement": "approximate"
+   "evidence": "1751-1775: 101,932 people landed in Dutch Guianas (region group: Dutch Americas)"
   },
   {
    "id": "suriname/flw/006",
    "commodity": "enslaved people",
    "from_place": "african_origins",
-   "to_place": "suriname",
+   "to_place": "dutch_guianas",
    "from": 1776,
    "to": 1800,
    "value": 42902,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. It is placed on Suriname only because no smaller place fits, and it overstates Suriname. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
    "source_ids": [
     "sv"
    ],
    "verification": "read_in_source",
-   "evidence": "1776-1800: 42,902 people landed in Dutch Guianas (region group: Dutch Americas)",
-   "placement": "approximate"
+   "evidence": "1776-1800: 42,902 people landed in Dutch Guianas (region group: Dutch Americas)"
   },
   {
    "id": "suriname/flw/007",
@@ -2660,7 +2676,8 @@
   "The boom of the 1720s. Pitman’s summary of what merchants told the Board of Trade in 1724 has Suriname sending Holland 36,000 to 50,000 hogsheads that year, against 4,000 to 6,000 in 1700. The colony’s own count is about 10,500 in 1700 and 25,800 in 1724. The merchants were explaining why England had lost its foreign sugar trade, and they seem to have overstated the change.",
   "After 1765 the two Suriname series part. Up to then van Stipriaan’s weights are the hogsheads of the Essai historique times 330 kg. From 1766 his figures are mostly higher. For 1770 the Essai has 14,730 hogsheads, about 5,300 tonnes at his 360 kg; he has 6,171 tonnes. For 1771 it is 10,314 hogsheads, about 3,700 tonnes, against 8,018. He cites other archives as well as the Essai, which may explain it. Do not mix the two series on one line.",
   "1775. Raynal (1780) has 24.3 million pounds of raw sugar on 70 ships, about 12,000 tonnes. Van Stipriaan has 7,708 tonnes. We prefer van Stipriaan, who worked from archives.",
-  "The free population \"in 1738\". Brana-Shute, following Van Lier, prints 598 free people of colour, 2,133 whites and more than 50,000 enslaved people for 1738. Arends says the year is a printing error for 1783 in Van Hogendorp's book of 1801, which later writers copied. He credits Beeldsnijder (1991) with proving it, and his own tables put the 598 freed people, the 2,133 whites and 51,096 enslaved people under 1783. The tax list of 1735 has only 22,196 enslaved people. Do not use these figures for the time around 1750."
+  "The free population \"in 1738\". Brana-Shute, following Van Lier, prints 598 free people of colour, 2,133 whites and more than 50,000 enslaved people for 1738. Arends says the year is a printing error for 1783 in Van Hogendorp's book of 1801, which later writers copied. He credits Beeldsnijder (1991) with proving it, and his own tables put the 598 freed people, the 2,133 whites and 51,096 enslaved people under 1783. The tax list of 1735 has only 22,196 enslaved people. Do not use these figures for the time around 1750.",
+  "Van Sommelsdijck's peace with the Kalina, Warao and Lokono in the 1680s. Wolbers (1861) and Brana-Shute (1985) give its terms. Arends (2017) dates it to 1684, Brana-Shute to 1687. But Arends notes that Van der Meiden (1987) found no archival evidence for the treaty. We know the terms only from these later books, and did not open Van der Meiden's."
  ],
  "gaps": [
   "The enslaved population from 1695 to 1744 is known here only from uncorrected head-tax lists, as printed by Arends. J. M. Postma’s The Dutch in the Atlantic Slave Trade (1990), their source, was not opened.",

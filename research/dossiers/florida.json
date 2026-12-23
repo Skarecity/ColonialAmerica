@@ -247,11 +247,19 @@
    "value": 1350,
    "unit": "people",
    "scope": "All refugee villages around St Augustine: Timucua, Guale, Yamasee, Apalachee, Jororo and others",
-   "note": "From the Florida Museum timeline, seen only as a search result. It does not fit the Spanish governor's list of the same year, which adds up to about 280 with some children left out, or the 417 counted in 1736. Another web page gives 1,007 people in 13 villages for 1726 (search result). See disputes. The Timucua alone were put at 70 in 1728.",
+   "note": "From the Florida Museum timeline, seen only as a search result. It does not fit the Spanish governor's list of the same year, which adds up to about 280 with some children left out, or the 417 counted in 1736. A web page on the mission villages gives 1,007 people in 13 villages for 1726, the most of any year (search result). The governor wrote in 1728 that the largest of the outlying settlements, before the people drew in under the guns of the fort, \"hardly had a population of sixty souls\". See disputes. The Timucua alone were put at 70 in 1728.",
    "source_ids": [
-    "s_flmnh_menace"
+    "s_flmnh_menace",
+    "s_storymap",
+    "s_swanton"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "more_evidence": [
+    {
+     "source_id": "s_swanton",
+     "evidence": "The rest of them remaining in their settle- ments, the largest of which hardly had a population of sixty souls, males, females, children, and Indians all told"
+    }
+   ]
   },
   {
    "id": "florida/obs/056",
@@ -262,14 +270,24 @@
    "high": 285,
    "unit": "people",
    "scope": "Seven refugee towns near St Augustine",
-   "note": "From a letter of Governor Dionisio de la Vega, 27 August 1728. A minimum: two towns have no number of children, and Swanton thinks women and children were undercounted. A Spanish list of 1736 has 417 people in eight towns (418 in Swanton's text). The Florida Museum gives 1,350 for 1728. See disputes.",
+   "note": "Swanton's sum from a letter of Governor Dionisio de la Vega, 27 August 1728. The letter describes the towns as they stood before an English and Native force burned one of them on 20 March 1728. One town had no fixed number: at times 30 or 40, at times four to six. The sum takes it at its fullest. Children are missing for two towns, and Swanton thinks women and children were undercounted. A Spanish list of 1736 has 417 people in eight towns (418 in Swanton's text). The Florida Museum gives 1,350 for 1728. See disputes.",
    "derived": true,
    "formula": "low: 115 men + 105 women + 55 children; high: 125 men + 105 women + 55 children",
    "source_ids": [
     "s_swanton"
    ],
    "evidence": "The first mentions seven settlements with an aggregate population of 115 to 125 men, 105 women, and upward of 55 children, the number of children in two towns not being given. The second list gives eight towns with 123 men capable of bearing arms and 295 women and children, a total of 418",
-   "verification": "read_in_source"
+   "verification": "read_in_source",
+   "more_evidence": [
+    {
+     "source_id": "s_swanton",
+     "evidence": "The fourth one has no fixed number; sometimes it has thirty or forty, and at other times only four or six, owing to its inhabitants being fond of moving about"
+    },
+    {
+     "source_id": "s_swanton",
+     "evidence": "Buta body of two hundred English having penetrated into that town on the aforesaid day, the twentieth of March [1728], together with as many Indians, they plundered and pillaged it and set the whole town on fire"
+    }
+   ]
   },
   {
    "id": "florida/obs/017",
@@ -383,9 +401,10 @@
    "value": 67,
    "unit": "people",
    "scope": "Gracia Real de Santa Teresa de Mose",
-   "note": "37 men, 15 women, 7 boys and 8 girls in 22 palm-thatch dwellings. From the parish census of February 1759.",
+   "note": "37 men, 15 women, 7 boys and 8 girls in 22 palm-thatch dwellings. From the parish census of February 1759. The National Park Service has the same 67 people and 22 dwellings. Jane Landers's article 'Gracia Real de Santa Teresa de Mose' (American Historical Review, 1990) should settle it; we could not open it.",
    "source_ids": [
-    "s_flmnh_mose"
+    "s_flmnh_mose",
+    "s_nps_heritage"
    ],
    "verification": "search_snippet"
   },
@@ -1812,13 +1831,24 @@
    "id": "florida/evt/005",
    "year": 1698,
    "title": "Pensacola settled",
-   "text": "Andres de Arriola built Fort San Carlos and settled Pensacola.",
-   "recalled_part": "Shea prints 1696. Modern histories give 1698, the year used here.",
+   "text": "Andres de Arriola built Fort San Carlos and settled Pensacola. Three ships had left Vera Cruz on 15 October with soldiers, colonists and supplies.",
    "source_ids": [
-    "s_shea"
+    "s_shea",
+    "leonard1929"
    ],
    "evidence": "The settlement was actually made in 1696 by Don Andres de Arriola, who erected Fort San Carlos on the Barrancas of Santo Tome",
-   "verification": "read_in_source"
+   "verification": "read_in_source",
+   "note": "Shea prints 1696. Leonard traces that date to a slip in Barcia's history of Florida, which later writers copied, and says Spanish sources settle it: the ships left Vera Cruz in October 1698.",
+   "more_evidence": [
+    {
+     "source_id": "leonard1929",
+     "evidence": "three vessels laden with soldiers, colonists, and supplies left Vera Cruz on October 15, 1698"
+    },
+    {
+     "source_id": "leonard1929",
+     "evidence": "states that Arriola established the Presidio de San Oarlos de Austria in Santa Maria de Galve Bay in 1696. This error has been repeated by later historians"
+    }
+   ]
   },
   {
    "id": "florida/evt/006",
@@ -2216,6 +2246,25 @@
    "citation": "SlaveVoyages, Trans-Atlantic Slave Trade Database, file of single voyages (2019 release), read with the 2022 codebook; our own count of voyages by place of landing",
    "type": "dataset",
    "url": "https://www.slavevoyages.org/documents/download/tastdb-exp-2019.csv"
+  },
+  {
+   "id": "s_storymap",
+   "citation": "'The Buried History of Mission Communities in St. Augustine', online story map, seen as a search result",
+   "type": "secondary",
+   "url": "https://storymaps.arcgis.com/stories/e62e9bf65f2340599671150dc735dee3"
+  },
+  {
+   "id": "s_nps_heritage",
+   "citation": "National Park Service, American Latino Heritage travel itinerary: Fort Mose (search record: 67 people and 22 dwellings in 1759)",
+   "type": "secondary",
+   "url": "https://www.nps.gov/nr/Travel/American_Latino_Heritage/Fort_Mose.html"
+  },
+  {
+   "id": "leonard1929",
+   "citation": "Irving A. Leonard, Don Carlos de Sigüenza y Góngora, a Mexican Savant of the Seventeenth Century (Berkeley, 1929), p. 164",
+   "type": "secondary",
+   "ref": "ia:doncarlosdesigen18berk",
+   "url": "https://archive.org/details/doncarlosdesigen18berk"
   }
  ],
  "disputes": [
@@ -2227,9 +2276,9 @@
   "Indigo. Mowat, from customs records, dates the first export of 6,189 pounds to 1770 and gives 28,143 pounds for 1771. Forbes dates the 6,189 pounds to 1769 and gives 20,063 for 1771.",
   "Trade with England in 1776. Mowat's tables print the same figure, £30,628, for exports to Florida in 1775 and for imports from Florida in 1776. One may be a copying error, so we chart neither.",
   "The fight at Mose in 1740. Montiano reported 68 enemy dead and 34 prisoners. The South Carolina report counts about fifty killed and upwards of twenty taken, and says that at least as many Spaniards were killed.",
-  "The founding of Pensacola. Shea gives 1696; modern histories give 1698.",
+  "The founding of Pensacola. Shea gives 1696. Leonard (1929, p. 164) calls that an error that began with Barcia, and gives 1698, which this dossier uses.",
   "Loyalist refugees in East Florida. The figures measure different things and mostly fit together. A return of spring 1783 lists 7,579 refugees, which is a minimum. A later estimate used by Mowat reaches 13,375. General McArthur put the whole population at about 16,000 in May 1783, near the 17,375 that Mowat reckons from the higher estimate. The recorded departures by ship add up to about 9,400. In April 1785 Governor Tonyn wrote that about 10,000 people had left on the transports and over 4,000 had gone overland into the interior, about 14,000 in all.",
-  "Refugee villages near St Augustine in 1728. A Florida Museum page gives 1,350 people (seen only as a search result). Governor de la Vega's letter of that year, which Swanton prints, lists seven towns with 115 to 125 men, 105 women and at least 55 children. A Spanish list of 1736 has 417 people and calls them the remains of about thirty thousand. The higher figure may cover more villages or an earlier date. We trust the letter more, because we could read it."
+  "Refugee villages near St Augustine in 1728. A Florida Museum page gives 1,350 people (seen only as a search result). Governor de la Vega's letter of that year, which Swanton prints, lists seven towns. Swanton adds them up to 115 to 125 men, 105 women and at least 55 children. That takes one shifting town at its fullest, and children are missing for two towns. The letter describes the towns before the English raid of 20 March 1728. It says that earlier the largest refugee settlement “hardly had a population of sixty souls”. A Spanish list of 1736 has 417 people and calls them the remains of about thirty thousand. Another web page gives 1,007 people in 13 villages for 1726. The higher figures may cover more villages or an earlier date. We trust the letter more, because we could read it."
  ],
  "gaps": [
   "The subsidy from Mexico year by year. The dossier on central Mexico has one part payment, 66,666 pesos around 1791. Amy Bushnell's The King's Coffer and John TePaske's treasury accounts would supply the series.",

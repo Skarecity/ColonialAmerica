@@ -1,0 +1,21 @@
+{
+"place": {"id":"northern_europe","name":"Northern Europe","also":["Germany","Baltic"],"kind":"partner","lon":9.99,"lat":53.55,"page":"card","active":[1492,1804],"built":false,"partial":true},
+"facts": [],
+"lines": [],
+"flows": [
+{"id":"flow_sugar/flw/007","good":"sugar","from":"france","to":"northern_europe","yearFrom":1788,"yearTo":1788,"per":"year","value":133069000,"unit":"French lb","tonnes":[65137,65177],"leg":"resale","legal":"recorded","kind":"counted","warn":"The source does not name the buyers, so the line to northern Europe is our reading.","overlap":"sugar-france-northern_europe","cite":{"item":"flow_sugar/flw/007","dossier":"flow_sugar","text":"Seven tenths of the sugar that France took in that year went out again. It had already crossed the ocean once, so never add it to what the colonies sent to France.","evidence":"La France reçut par l’importation française et étrangère, en 1788 , une masse de sucres pesant i88,35o,ooo livres; elle en exporta 1 33, 069, 000; il lui en resta, pour sa consommation, 55,3n,ooo livres","recalledPart":"Hamburg and other northern ports were the chief buyers.","sourceIds":["flow_sugar/moreau_jonnes"],"verification":"read_in_source"}},
+{"id":"flow_sugar/flw/021","good":"sugar","from":"france","to":"northern_europe","yearFrom":1764,"yearTo":1764,"per":"year","value":null,"low":50000,"high":60000,"unit":"hogsheads","leg":"resale","legal":"recorded","kind":"estimated","warn":"From British merchants at Hamburg who were asking for bounties on British sugar, so they had reason to stress the French lead.","overlap":"sugar-france-northern_europe-hamburg","cite":{"item":"flow_sugar/flw/021","dossier":"flow_sugar","text":"British merchants wrote from Hamburg that the French now brought in 50,000 to 60,000 hogsheads a year, and the English for many years next to nothing. Early in the century Hamburg had bought raw sugar from England alone.","evidence":"Hamburg, in the early part of the eighteenth century, was supplied with raw sugar from England alone. In 1764, however, the British merchants wrote that *^ Latterly the French have imported here from Fifty to Sixty Thousand Hogsheads per Annum; . . . the Eng- lish for many years past next to none at all … the Broker of the English Company, a very intelligent Person in Trade, assures me, that We maintain still the superiority over the French in the Sugar Trade … it might be beneficial if bounties were granted on all sugar, coffee, etc., exported from the British West Indies directly to Hamburg","note":"The source gives the numbers in words. The destination is the port of Hamburg. The merchants were asking for bounties on British sugar, so they had reason to stress the French lead. Not everyone agreed: in 1766 the English Company’s broker told the British consul that Britain still led the French in the sugar trade.","sourceIds":["flow_sugar/pitman"],"verification":"read_in_source"}}
+],
+"ties": [],
+"life": [],
+"economy": [],
+"motherCountry": [],
+"events": [],
+"quotes": [],
+"disputes": [],
+"gaps": [],
+"sources": [
+{"id":"flow_sugar/moreau_jonnes","citation":"Alexandre Moreau de Jonnès, Le commerce au dix-neuvième siècle, vol. 1 (Paris, 1825).","type":"secondary","ref":"ia:lecommerceaudixn00more","url":"https://archive.org/details/lecommerceaudixn00more"},
+{"id":"flow_sugar/pitman","citation":"Frank Wesley Pitman, The Development of the British West Indies, 1700-1763 (New Haven: Yale University Press, 1917), with appendices from the customs accounts.","type":"secondary","ref":"ia:developmentofbri00pitmuoft","url":"https://archive.org/details/developmentofbri00pitmuoft"}
+]
+}

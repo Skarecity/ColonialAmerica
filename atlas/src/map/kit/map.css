@@ -1,0 +1,17 @@
+/* Only what the kit needs to work. The look belongs to the page, whose own rules win over this layer. */
+@layer map-kit {
+  .map-kit { position: relative; overflow: hidden; }
+  .map-kit > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .map-stage { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; outline-offset: -4px; }
+  .map-stage[data-over="true"] { cursor: pointer; }
+  .map-stage:active { cursor: grabbing; }
+  .map-stage:focus-visible { outline: 3px solid currentColor; }
+  .map-pins { position: absolute; inset: 0; pointer-events: none; }
+  .map-mark, .map-label { position: absolute; left: 0; top: 0; width: max-content; will-change: transform; }
+  .map-mark[data-shown="false"], .map-label[data-shown="false"] { visibility: hidden; }
+  .map-mark[data-active="true"] { outline: 3px solid currentColor; outline-offset: 3px; }
+  .map-kit:not([data-state="ready"]) > .map-pins { visibility: hidden; }
+  /* The list lies unseen behind the map, which shows where the focus is. It comes into view if no map can be drawn. */
+  .map-list { position: absolute; inset: 0; overflow: auto; }
+  .map-kit:not([data-state="failed"]) > .map-list { opacity: 0; }
+}

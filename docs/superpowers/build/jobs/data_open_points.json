@@ -1,0 +1,57 @@
+{
+ "compile_report": {
+  "status": "DONE_WITH_CONCERNS",
+  "summary": "`npm run data` now builds the Caribbean data: 145 files, 5.80 MB in all. The files loaded at first view come to 264 KB compressed.\n\nFirst view loads places, map figures, flows, who held what, events, coverage and island outlines. Source passages and full citations load when a reader opens a place or trade.\n\nA separate check against the dossiers found every published figure unchanged and no rejected item in any file. SlaveVoyages landings for Barbados 1626–1775 sum to 457,612. Two runs gave identical bytes. All 568 tests pass (one is a pre-existing to-do), and type checking is clean. Nothing was committed.\n\nI added one map rule: a figure for part of a place, such as one district, is shown only when no figure for the whole place lies within 12 years. A town no longer hides its colony.",
+  "files": [
+   "/home/user/ColonialAmerica/atlas/pipeline/load.ts",
+   "/home/user/ColonialAmerica/atlas/pipeline/compile.ts",
+   "/home/user/ColonialAmerica/atlas/src/model/data.ts",
+   "/home/user/ColonialAmerica/atlas/src/data/load.ts",
+   "/home/user/ColonialAmerica/atlas/tests/data/compile.test.ts",
+   "/home/user/ColonialAmerica/atlas/public/data"
+  ],
+  "concerns": [
+   "Some editorial choices sit in compile.ts because the curation files were not mine to change: which places about 40 events belong to, which page each outline opens, and how SlaveVoyages destinations map to places. A historian should review them.",
+   "The \"counted with\" links depend partly on matching words in scopes and notes. I read the list by eye, but new or reworded dossier text could add or drop a link. A curated list of members for each figure would be safer.",
+   "Some events told in two dossiers appear twice on the map, such as the Garifuna exile of 1797 and the Ndyuka peace of 1760. Decide which to keep. One telling of the 1797 exile gives no numbers, so it has no warning.",
+   "Four rows on who held Bequia and Grenada rest on a rejected figure, taino_kalinago/obs/016. They now cite only its source, without the number. They need a different supporting item.",
+   "The total is only 0.2 MB under the 6 MB limit, so more Caribbean material will need trimming elsewhere. Rerun `npm run data` after any change to dossiers or curation. Some notes still say \"dossier\" or \"checker\" to readers."
+  ]
+ },
+ "overlaps_last_review": {
+  "verdict": "fix",
+  "issues": [
+   {
+    "severity": "important",
+    "where": "curation/overlaps.json, new row sugar_exported-antigua-1724 (draw leeward_islands/obs/049, others leeward_islands/obs/089)",
+    "problem": "The row draws the wrong figure and contradicts its own reason. It draws Governor Hart's round 12,000 hogsheads (estimated) and leaves out the customs officer's counted 6,145 a year. Its `why` then says 'the customs account is the better one'. The dossier's dispute says: 'We chart the yearly account, and do not put Hart's figure on the same line', and obs/089's note says 'Chart this account'. RULES.md says a chart that shows `draw` leaves out `others`, so for 1724 the atlas would show the figure the dossier sets aside and hide the better one. The link is also the wrong way round by the new rule: obs/089 covers nine years (1721-29), Hart's 'medium' seven.",
+    "fix": "Turn the row round. Put obs/049 within `sugar_exported-antigua-1721-brown`, add it to the `others` of the row that draws obs/089, and delete the row that draws obs/049. Drop obs/049's overlap name if nothing else uses it. Alternatively leave the two as unlinked witnesses under `apart`, with the reason."
+   },
+   {
+    "severity": "important",
+    "where": "curation/overlaps.json, rows captives_shipped_on-west_indies-1601, -1626, -1651, -1676, -1701, -1726, -1751 and -1776 (draw flow_slave_trade/obs/032 to obs/039)",
+    "problem": "Each `why` says the people on every listed route, or from every listed port, 'are already in this total for all ports'. The files show this is false. The totals count only voyages with a surviving record. In 1701-25 the total for all ports is 37,991, but the row lists Jamaica's customs list alone at 50,048 (obs/047). Known ships from Jamaica carried 21,259 in those years, so at least 28,789 of the people on that list are not in the total. The customs list is also larger than the known ships in 1726-50 (59,395 against 44,241) and 1751-75 (27,571 against 19,248). The Brazil to Río de la Plata flow, 28,777 for 1585-1640, is an estimate 2.25 times the 12,847 that captains declared. It cannot be inside totals of 7,925 and 3,671. The dossier's dispute says 'Use the customs list for size and the database for direction', and obs/041's own `why` calls the database 'far too low'. As written, a chart shows the smaller floor as the whole and drops the better count.",
+    "fix": "Keep the links, but rewrite the reasons. For example: 'Both count some of the same people, so never add them. This total holds known voyages only, and Jamaica's customs list alone is larger.' Keep 'already in this total' only for the port totals taken from the same database (obs/040 to obs/044). Say in the rows, or in RULES.md, that this total is a minimum and that Jamaica's size comes from the customs list."
+   },
+   {
+    "severity": "minor",
+    "where": "curation/RULES.md, Observations, within ('the one that covers more ground, or else more years, is the larger') against `within` in flow_sugar, flow_slave_trade and leeward_islands",
+    "problem": "Many links added this round break the rule added this round. flow_sugar/flw/019 and flw/020, casks from all the French islands, are within `sugar-guadeloupe-france` and `sugar-martinique-france`. flow_slave_trade/obs/081, Liverpool's 303,737 people across the West Indies in 1783-93, is within the Bahamas' 211 people of 1788. obs/043, Dominica to anywhere in 1751-1800, is within ceded_islands/flw/005, Dominica to the French islands in 1784-87. leeward_islands/obs/075 to obs/078, crops of 1720, are within an export average, although the rule puts an export within its crop. My script found 34 place links the wrong way round, though a few are only a matter of place ids. Which item is drawn may still be right, but a sorter cannot follow the rule and these examples together.",
+    "fix": "Either turn these links round, or add the real exception to RULES.md. For example: 'where neither holds the other, the better witness is drawn and the other is named within it, even if it covers more ground.' The rule that SlaveVoyages has the plain name already covers Liverpool and the Royal African Company beside SlaveVoyages flows, but not the Bahamas' 211 or the Havana customs list."
+   },
+   {
+    "severity": "minor",
+    "where": "curation/overlaps.json, rows captives-danish_west_indies-spanish_america (draw flow_slave_trade/flw/005 and flw/006, others obs/044)",
+    "problem": "The reasons say the people on recorded voyages from the Danish islands 'are part of this estimate'. obs/044 counts voyages to every destination in 1676-1800 (11,502, of whom 9,345 sailed in 1776-1800). The estimates cover Spanish America only, and flw/005's own text says 'Only 1,500 are in the records' for 1680-1789. How many of the 11,502 went to Spanish colonies is not known.",
+    "fix": "Say 'some of the people on recorded voyages', as the Dominica and Liverpool rows do."
+   },
+   {
+    "severity": "minor",
+    "where": "curation/RULES.md, Double counts, last paragraph (what the test cannot judge)",
+    "problem": "The list of blind spots is incomplete. Removing one `within` name at a time, 49 of 431 removals raised no fault. Some fit none of the three cases listed: flow_slave_trade/flw/008 to flw/011 (Brazil to the Río de la Plata) beside the all-ports totals, because Brazil is not under `west_indies`; obs/076 (the South Sea Company) beside people sold on, because landed and sold on are not neighbouring steps; and the silver flows.",
+    "fix": "Add 'places outside the region that a figure is filed under' and 'people landed beside people sold on' to the list of things sorters must look for themselves."
+   }
+  ],
+  "checked": "All 526 tests and the type check pass. No dossier changed in the maker's working window. I compared the maker's backup with the present files: 226 of 1,446 items changed and rows grew from 169 to 266. I read all 97 new rows and every extended one. All nine earlier issues have been acted on; issue 2's rows exist but carry a false reason. The 1770 sum is right (133,790 of 136,611). I removed each of 431 `within` names in turn, and 382 removals were caught. My own script listed every unlinked pair of the same good, place and years; I read the sugar, population, sold-on and landed pairs and found no important missing link. I reopened more than 20 items and two disputes."
+ }
+}

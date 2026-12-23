@@ -654,12 +654,20 @@
    "value": 138.3,
    "unit": "thousand lb",
    "scope": "South Carolina",
+   "text": "Indigo shipped from South Carolina. The figure comes from Lewis C. Gray, History of Agriculture in the Southern United States to 1860 (1933). Historical Statistics of the United States reprinted it.",
    "note": "Thousand lb. First year in the series.",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "hs_full"
    ],
    "verification": "read_in_source",
-   "evidence": "129.6 28.5 3.8 19.9 63.1 138.3 62.2 138.3"
+   "evidence": "129.6 28.5 3.8 19.9 63.1 138.3 62.2 138.3",
+   "more_evidence": [
+    {
+     "source_id": "hs_full",
+     "evidence": "Series Z 432-434, 1747-1775, Lewis C. Gray, History of Agriculture in the Southern United States to I860, vol. II, Carnegie In- stitution of Washington, D.C., 1933, p. 1024 (copyright)"
+    }
+   ]
   },
   {
    "id": "south_carolina/obs/041",
@@ -669,13 +677,21 @@
    "value": 876.4,
    "unit": "thousand lb",
    "scope": "South Carolina",
+   "text": "Indigo shipped from South Carolina. The figure comes from Lewis C. Gray, History of Agriculture in the Southern United States to 1860 (1933). Historical Statistics of the United States reprinted it.",
    "note": "Thousand lb. Wartime peak: rice was hard to ship, indigo was light and valuable.",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "hs_full"
    ],
    "verification": "read_in_source",
    "evidence": "695.7 ■563.0 876.4 222.8 303.5",
-   "recalled_part": "The reason for the peak is general knowledge, not in the table."
+   "recalled_part": "The reason for the peak is general knowledge, not in the table.",
+   "more_evidence": [
+    {
+     "source_id": "hs_full",
+     "evidence": "Series Z 432-434, 1747-1775, Lewis C. Gray, History of Agriculture in the Southern United States to I860, vol. II, Carnegie In- stitution of Washington, D.C., 1933, p. 1024 (copyright)"
+    }
+   ]
   },
   {
    "id": "south_carolina/obs/042",
@@ -700,12 +716,20 @@
    "value": 1122.2,
    "unit": "thousand lb",
    "scope": "South Carolina",
+   "text": "Indigo shipped from South Carolina. The figure comes from Lewis C. Gray, History of Agriculture in the Southern United States to 1860 (1933). Historical Statistics of the United States reprinted it.",
    "note": "Thousand lb. Not a full year: the table says it covers about six and a half months ending 24 February. Last shipments before trade with Britain closed.",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "hs_full"
    ],
    "verification": "read_in_source",
-   "evidence": "1,122.2 747.2 720.6 ' 746.7 434.2 550.8 402.7 [...] months ending Feb. 24"
+   "evidence": "1,122.2 747.2 720.6 ' 746.7 434.2 550.8 402.7 [...] months ending Feb. 24",
+   "more_evidence": [
+    {
+     "source_id": "hs_full",
+     "evidence": "Series Z 432-434, 1747-1775, Lewis C. Gray, History of Agriculture in the Southern United States to I860, vol. II, Carnegie In- stitution of Washington, D.C., 1933, p. 1024 (copyright)"
+    }
+   ]
   },
   {
    "id": "south_carolina/obs/044",
@@ -1263,12 +1287,13 @@
    "from": 1670,
    "to": 1715,
    "nature": "enslavement",
-   "text": "Alan Gallay's book is the standard estimate. One review reports 24,000 to 51,000 southeastern Native people exported from Carolina, another 30,000 to 50,000 captured for sale.",
+   "text": "Reviews of Alan Gallay's book give two ranges. One reports 24,000 to 51,000 southeastern Native people exported from Carolina, another 30,000 to 50,000 captured for sale.",
    "source_ids": [
     "gallay_rev",
     "gallay_whc"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "recalled_part": "Gallay's book, The Indian Slave Trade (2002), is the source usually cited."
   },
   {
    "id": "south_carolina/rel/006",
@@ -1535,7 +1560,7 @@
    "id": "south_carolina/flw/001",
    "commodity": "enslaved people",
    "from_place": "african_origins",
-   "to_place": "south_carolina",
+   "to_place": "carolinas_georgia",
    "from": 1701,
    "to": 1725,
    "value": 5472,
@@ -1552,7 +1577,7 @@
    "id": "south_carolina/flw/002",
    "commodity": "enslaved people",
    "from_place": "african_origins",
-   "to_place": "south_carolina",
+   "to_place": "carolinas_georgia",
    "from": 1726,
    "to": 1750,
    "value": 35673,
@@ -1568,7 +1593,7 @@
    "id": "south_carolina/flw/003",
    "commodity": "enslaved people",
    "from_place": "african_origins",
-   "to_place": "south_carolina",
+   "to_place": "carolinas_georgia",
    "from": 1751,
    "to": 1775,
    "value": 75530,
@@ -1699,7 +1724,7 @@
    "id": "south_carolina/flw/011",
    "commodity": "enslaved people",
    "from_place": "african_origins",
-   "to_place": "south_carolina",
+   "to_place": "carolinas_georgia",
    "from": 1776,
    "to": 1800,
    "value": 26728,
@@ -1753,7 +1778,7 @@
    "id": "south_carolina/evt/004",
    "year": 1715,
    "title": "Yamasee War begins",
-   "text": "On Good Friday, 15 April, the Yamasee killed the agent Thomas Nairne and traders at Pocotaligo. About 100 settlers fell into their hands in the first raids.",
+   "text": "On Good Friday, 15 April, the Yamasee attacked the agent Thomas Nairne and the traders at Pocotaligo. Some were killed at once. Nairne was reported burned at the stake over several days. About 100 settlers fell into their hands in the first raids.",
    "source_ids": [
     "crane"
    ],
@@ -2160,6 +2185,13 @@
    "citation": "Christopher Strobel, review of Alan Gallay, The Indian Slave Trade (2002), World History Connected (search result only)",
    "type": "secondary",
    "url": "https://worldhistoryconnected.press.uillinois.edu/4.1/br_strobel.html"
+  },
+  {
+   "id": "hs_full",
+   "citation": "The same volume of Historical Statistics, full text, including the source note to Z 432-435 on pp. 1160-1161, which the local chapter file lacks",
+   "type": "dataset",
+   "ref": "ia:HistoricalStatisticsOfTheUnitedStatesColonialTimesTo1970",
+   "url": "https://archive.org/details/HistoricalStatisticsOfTheUnitedStatesColonialTimesTo1970"
   }
  ],
  "disputes": [
@@ -2168,7 +2200,7 @@
   "How many Black people lived here in the 1760s? Historical Statistics gives 57,334 for 1760 and 75,178 for 1770. The second is a tax return, which leaves out anyone owners did not declare. People on the spot guessed higher: Milligen about 70,000 in 1763, Hewatt 80,000 to 90,000 in 1765, Lieutenant Governor Bull 80,000 in 1769. A Census Bureau history of 1909 prints 110,000 for 1773, with no source we could check. We use the table and treat it as a low figure.",
   "How many people were brought in as slaves in 1765? The customs series has 6,520, all imported for sale, and some of its figures for these years are worked out from the duty paid. Lieutenant Governor Bull wrote on 17 December that \"above 8000\" had come that year. His is a round number. Nothing we found reconciles the two.",
   "The 1708 count is often quoted as 2,900 Africans. That leaves out 1,200 children: the full number is 4,100, level with 4,080 whites.",
-  "How many Native people were sold? Reviews of Alan Gallay's book do not agree on his total. One gives 24,000 to 51,000 exported from Carolina; another gives 30,000 to 50,000 captured for sale, and says his detailed table is on page 299. We could not open the book, so we have not checked which nations the range covers. Few sales were recorded, so any total is an estimate.",
+  "How many Native people were sold? Reviews of Alan Gallay's book do not agree on his total. One gives 24,000 to 51,000 exported from Carolina; another gives 30,000 to 50,000 captured for sale. His detailed table of captives is in the book, which we could not open, so we have not checked which nations the range covers. Few sales were recorded, so any total is an estimate.",
   "What caused the Yamasee War? Crane (1928) stresses abuse by traders. Swanton (1922) adds the growing enslavement of Native people. Contemporaries blamed Spain. Later historians add land loss, debt and fear of being enslaved next.",
   "Did Africans bring the skill to grow rice? Peter Wood, Daniel Littlefield and Judith Carney argue yes; David Eltis and others say planters' demand mattered more. (Recalled; not checked here.)",
   "Deaths at Stono vary. The account in the Georgia records says about 40 Black and 20 white people in the whole action.",

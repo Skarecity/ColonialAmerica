@@ -302,7 +302,7 @@
   "to": "France",
   "instrument": "raid",
   "note": "Jacques de Sores took the town in half an hour. The small fort held out a little longer, then gave up. Sores later burned the town.",
-  "still_held_by": null,
+  "still_held_by": "Spain, once the French had sailed.",
   "cites": [
    "cuba/evt/004"
   ],
@@ -345,7 +345,7 @@
   "to": "England",
   "instrument": "raid",
   "note": "Francis Drake’s fleet took the city, burned part of it, and accepted 25,000 ducats to spare the rest. García says the English re-embarked twenty-five days after landing.",
-  "still_held_by": null,
+  "still_held_by": "Spain, in the rest of the island throughout, and in the city once the English had left.",
   "cites": [
    "santo_domingo/evt/009"
   ],
@@ -420,7 +420,7 @@
   "to": "England",
   "instrument": "raid",
   "note": "Walter Ralegh reached Trinidad on 22 March 1595 and burned the town. He found five Native chiefs there held on one chain.",
-  "still_held_by": null,
+  "still_held_by": "Spain, once the English had left.",
   "cites": [
    "puerto_rico_trinidad/evt/006",
    "puerto_rico_trinidad/rel/013"
@@ -447,7 +447,7 @@
   "place": "san_juan",
   "area_note": "The city of San Juan and its forts. The rest of Puerto Rico stayed Spanish.",
   "year": 1598,
-  "month_day": "06-21",
+  "month_day": "07-01",
   "from": "Spain",
   "to": "England",
   "instrument": "conquest",
@@ -570,11 +570,11 @@
   "place": "bermuda",
   "area_note": "All of Bermuda. No people lived there before English castaways arrived in 1609.",
   "year": 1612,
-  "month_day": "07-11",
+  "month_day": "07-21",
   "from": "uninhabited",
   "to": "England",
   "instrument": "settlement",
-  "note": "Fifty settlers landed on 11 July 1612 and found three Englishmen already there. Two of them, Carter and Waters, had stayed on from the wreck of the Sea Venture in 1609.",
+  "note": "Fifty settlers landed on 11 July 1612 in the old calendar, 21 July in the new, and found three Englishmen already there. Two of them, Carter and Waters, had stayed on from the wreck of the Sea Venture in 1609.",
   "still_held_by": null,
   "cites": [
    "bermuda_bahamas/evt/002",
@@ -608,11 +608,11 @@
   "place": "st_kitts",
   "area_note": "A small English settlement on Liamuiga (St Kitts). The Kalinago still held the island.",
   "year": 1624,
-  "month_day": "01-28",
+  "month_day": "02-07",
   "from": "Kalinago",
   "to": "England",
   "instrument": "settlement",
-  "note": "Thomas Warner landed with fifteen men on 28 January 1623/4 in the old calendar. The Kalinago supplied the settlers with food.",
+  "note": "Thomas Warner landed with fifteen men on 28 January 1623/4 in the old calendar, 7 February 1624 in the new. The Kalinago supplied the settlers with food.",
   "still_held_by": "The Kalinago.",
   "cites": [
    "leeward_islands/evt/001"
@@ -790,7 +790,7 @@
   "place": "st_kitts",
   "area_note": "The English took the middle of St Kitts. The French took the two ends.",
   "year": 1627,
-  "month_day": "05-03",
+  "month_day": "05-13",
   "from": "England and France",
   "to": "England and France",
   "instrument": "partition treaty",
@@ -877,13 +877,13 @@
   "id": "st_kitts-1629",
   "row": null,
   "place": "st_kitts",
-  "area_note": "The settled parts of St Kitts, for a few weeks.",
+  "area_note": "The settled parts of St Kitts.",
   "year": 1629,
   "month_day": null,
   "from": "England and France",
   "to": "Spain",
   "instrument": "conquest",
-  "note": "A Spanish fleet under Fadrique de Toledo broke up both colonies in October 1629. Six hundred men were sent to the mines and others shipped to England.",
+  "note": "A Spanish fleet under Fadrique de Toledo broke up both colonies in October 1629. Six hundred men were sent to the mines and others shipped to England. The fleet then sailed on to Brazil, and the source mentions no garrison.",
   "still_held_by": "Some English settlers, who stayed behind and refused to leave.",
   "cites": [],
   "sources": [
@@ -903,6 +903,12 @@
     "citation": "Thomas Southey, Chronological History of the West Indies, vol. 1 (London, 1827)",
     "ref": "ia:chronologicalhis01soutuoft",
     "evidence": "these, upon the departure of Don Frederic, hatl determined not to quit the island",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Thomas Southey, Chronological History of the West Indies, vol. 1 (London, 1827)",
+    "ref": "ia:chronologicalhis01soutuoft",
+    "evidence": "Don Frederic, declaring that he would not give quarter to any whom he should find upon the island at his return, embarked the eight guns belonging to the French, and proceeded on his voyage to Brazil",
     "verification": "read_in_source"
    }
   ],
@@ -932,6 +938,41 @@
     "citation": "Thomas Southey, Chronological History of the West Indies, vol. 1 (London, 1827)",
     "ref": "ia:chronologicalhis01soutuoft",
     "evidence": "M. d'Enambuc re-established his colony on that island, after an absence of three months",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "suriname-1630",
+  "row": null,
+  "place": "suriname",
+  "area_note": "A fortified English tobacco post on the Suriname river",
+  "year": 1630,
+  "month_day": null,
+  "from": "Native nations of the Suriname river",
+  "to": "England",
+  "instrument": "settlement",
+  "note": "Captain Marshall and sixty Englishmen built a palisaded post and planted tobacco. Wolbers dates it to 1630. The Dutch captain David de Vries spent a night there in October 1634. How and when it ended is not recorded.",
+  "still_held_by": "Carib (Kali’na), Lokono (Arawak) and Warao communities held the country around",
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Julien Wolbers, Geschiedenis van Suriname (Amsterdam, 1861)",
+    "ref": "gut:56257",
+    "evidence": "Kapitein Marechal, vergezeld van 60 Engelschen, vestigde zich in genoemd jaar aan de rivier Suriname, bijna 16 mijlen die rivier op",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "David Pietersz. de Vries, Voyages from Holland to America, A.D. 1632 to 1644, trans. Henry C. Murphy (New York, 1853)",
+    "ref": "ia:voyagesfromholla00vrie",
+    "evidence": "came to one or two houses which were made with palisades round them like a fort. An Englishman, named Cajatain Marshall, lived there Avith sixty English, and wanted to plant a colony.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Julien Wolbers, Geschiedenis van Suriname (Amsterdam, 1861)",
+    "ref": "gut:56257",
+    "evidence": "hoewel wij den juisten tijd en de wijze harer opheffing nergens vermeld hebben gevonden",
     "verification": "read_in_source"
    }
   ],
@@ -1001,11 +1042,11 @@
   "place": "tortuga",
   "area_note": "Tortuga island, renamed Association",
   "year": 1631,
-  "month_day": "06-17",
+  "month_day": "06-27",
   "from": "French and English freebooters",
   "to": "England",
   "instrument": "settlement",
-  "note": "English planters on the island put themselves under the Providence Company in May 1631, and a royal grant of 17 June added the island to the company’s lands. French and English hunters were living there already.",
+  "note": "English planters on the island put themselves under the Providence Company in May 1631, and a royal grant of 17 June in the old calendar, 27 June in the new, added the island to the company’s lands. French and English hunters were living there already.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -1201,6 +1242,53 @@
     "citation": "Curacao Papers, 1640-1665, trans. and ed. Charles T. Gehring (New Netherland Documents, vol. XVII; New Netherland Research Center, 2011)",
     "ref": "ia:NNI-DIG-VOL-XVII-CURACAO-PAPERS-TRANSLATION-ENG",
     "evidence": "The Spaniards attacked and occupied Bonaire in October of 1642 in retaliation for a Dutch raid on Lake Maracaibo the previous autumn.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "cayenne-1634",
+  "row": null,
+  "place": "cayenne",
+  "area_note": "A few small plantations on Cayenne island",
+  "year": 1634,
+  "month_day": null,
+  "from": "Native peoples of Cayenne (Aricaret and Kali’na)",
+  "to": "France",
+  "instrument": "settlement",
+  "note": "A few French colonists from the Sinnamary river moved to Cayenne island in 1634, by Ternaux-Compans’s account, and built a fort and village three years later. The Dutch captain David de Vries, there in September 1634, saw the ruins of an older French fort and a few Zeelanders and Englishmen growing tobacco. He left thirty settlers of his own, and heard later that they had abandoned the place. He called it “an island full of people, all Caribs”, at war with a nation he names Arricoens. By 1643 only five French were left.",
+  "still_held_by": "The Aricaret and the Kali’na.",
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Henri Ternaux-Compans, Notice historique sur la Guyane française (Paris, 1843)",
+    "ref": "ia:bub_gb_Bh9hYhlxvogC",
+    "evidence": "en f634 quelques-uns d'entre eux. passèrent dans Tile de Caycnue, et (1) Malouet, Mémoires sur les colonies , 1. 1 , p. 111. (a) Statistique des coIodîcs, t. Il, p. 143. biyiiized by Google (39) commencèrent à cultiver la côte de Remiro» Trois ans après, ils construisirent sur la rive op- ))osée9 ^ l'embouchure de la rivière de Cayenne, un fort et un village qui est devenu la capitale de la colonie.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "David Pietersz. de Vries, Voyages from Holland to America, A.D. 1632 to 1644, trans. Henry C. Murphy (New York, 1853)",
+    "ref": "ia:voyagesfromholla00vrie",
+    "evidence": "landed thirty men to make a beginning of a new colony",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "David Pietersz. de Vries, Voyages from Holland to America, A.D. 1632 to 1644, trans. Henry C. Murphy (New York, 1853)",
+    "ref": "ia:voyagesfromholla00vrie",
+    "evidence": "we found seven or eight Zealanders and Eng- lishmen, on account of Jan de Moer, of Zealand, who cultivated tobacco, and had been here eight months. This is an island full of people, all Caribs",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "David Pietersz. de Vries, Voyages from Holland to America, A.D. 1632 to 1644, trans. Henry C. Murphy (New York, 1853)",
+    "ref": "ia:voyagesfromholla00vrie",
+    "evidence": "They are a warlike peo])le, con- tinually at war with a nation called Arricoens.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "David Pietersz. de Vries, Voyages from Holland to America, A.D. 1632 to 1644, trans. Henry C. Murphy (New York, 1853)",
+    "ref": "ia:voyagesfromholla00vrie",
+    "evidence": "my colony, which I had established on the wild coast, was broken up by the disorders of some English and seamen who were among them",
     "verification": "read_in_source"
    }
   ],
@@ -1666,6 +1754,35 @@
   "drawn": true
  },
  {
+  "id": "suriname-1640",
+  "row": null,
+  "place": "suriname",
+  "area_note": "A French settlement on the Suriname and nearby rivers",
+  "year": 1640,
+  "month_day": null,
+  "from": "Native nations of the Suriname river",
+  "to": "France",
+  "instrument": "settlement",
+  "note": "French settlers came in 1640, by Wolbers’s account. The English adventurer John Scott has 370 French arrive in 1639 and more families follow the next year.",
+  "still_held_by": "Carib (Kali’na), Lokono (Arawak) and Warao communities held the country around",
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Julien Wolbers, Geschiedenis van Suriname (Amsterdam, 1861)",
+    "ref": "gut:56257",
+    "evidence": "In 1640 hebben de Franschen, waarschijnlijk van Cayenne, zich daar neder geslagen en de kolonie in bezit genomen",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "V. T. Harlow (ed.), Colonising Expeditions to the West Indies and Guiana, 1623-1667 (Hakluyt Society, London, 1925), including John Scott’s Description of Guyana",
+    "ref": "ia:colonisingexpedi0000vtha",
+    "evidence": "The tenth Collonie was two ships and a small vessell from France Anno 1639 with 370 men settled at Suramaca, and the yeare after came to theme from France many Famillies.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
   "id": "tortuga-1640",
   "row": null,
   "place": "tortuga",
@@ -1675,7 +1792,7 @@
   "from": "English settlers under their own governor",
   "to": "France",
   "instrument": "capitulation",
-  "note": "Le Vasseur, sent by the French governor-general de Poincy, landed by surprise on the last day of August 1640 and gave the English a day to leave. The French settlers on the island joined him.",
+  "note": "Le Vasseur, sent by the French governor-general de Poincy, landed by surprise on the last day of August 1640 and gave the English a day to leave. The French settlers on the island joined him. The sources do not say in which calendar the day is given.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -1695,6 +1812,47 @@
     "citation": "Thomas Southey, Chronological History of the West Indies, vol. 1 (London, 1827)",
     "ref": "ia:chronologicalhis01soutuoft",
     "evidence": "He consented to embark immediately, and Le Vasseur entered the fort without opposition, plundering whatever the English could not take with them.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "suriname-1642",
+  "row": null,
+  "place": "suriname",
+  "area_note": "The French settlement",
+  "year": 1642,
+  "month_day": null,
+  "from": "France",
+  "to": "Native nations of the Suriname river",
+  "instrument": "war",
+  "note": "Scott says the French quarrelled with the Native people and were “all cut of in one Day” in 1642. Wolbers gives no year. He says the French left because of sickness and constant Native attacks, and that the Native nations were then masters of the country again. An English note of 1668 instead has a French colony here cut off by the Native people in 1635.",
+  "still_held_by": "Carib (Kali’na), Lokono (Arawak) and Warao communities",
+  "cites": [],
+  "sources": [
+   {
+    "citation": "V. T. Harlow (ed.), Colonising Expeditions to the West Indies and Guiana, 1623-1667 (Hakluyt Society, London, 1925), including John Scott’s Description of Guyana",
+    "ref": "ia:colonisingexpedi0000vtha",
+    "evidence": "They lived peaceably vntill the yeare 1642 at what time they had great Supplies of men Ammu- nicion & provission from France. (They) grew carelesse, spred themselves to Suranam, and Curanteen, had differance with ye Indians, and were all cut of in one Day.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Julien Wolbers, Geschiedenis van Suriname (Amsterdam, 1861)",
+    "ref": "gut:56257",
+    "evidence": "De Franschen hebben Suriname echter spoedig verlaten, zoo wegens het ongezonde klimaat, veroorzaakt door de zware bosschen en veelvuldige moerassen, als door de gedurige invallen der Indianen",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Julien Wolbers, Geschiedenis van Suriname (Amsterdam, 1861)",
+    "ref": "gut:56257",
+    "evidence": "na het vertrek der Franschen waren zij weder alleen meesters en heeren",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1661-1668: notes on the West Indies by Joseph Williamson, January 1668",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1661-1668",
+    "evidence": "in 1635 the French colony, as big as ours, cut off by the Indians",
     "verification": "read_in_source"
    }
   ],
@@ -1733,7 +1891,7 @@
   "from": "Native peoples of Cayenne (Aricaret and Kali’na)",
   "to": "France",
   "instrument": "settlement",
-  "note": "Poncet de Brétigny landed with about 300 French colonists in late November 1643 and began a fort at Cayenne. Five Frenchmen were living there already. The source says the Aricaret lived on the island and calls the Galibi (Kali’na) the chief people of the region.",
+  "note": "Poncet de Brétigny landed with about 300 colonists in late November 1643 and began a fort: a new and much larger French colony. Only five Frenchmen were living there from earlier attempts. The source says the Aricaret lived on the island and calls the Galibi (Kali’na) the chief people of the region.",
   "still_held_by": "The Kali’na (Galibi), Arawak and Palikur held the mainland",
   "cites": [],
   "sources": [
@@ -1759,6 +1917,35 @@
     "citation": "Henri Ternaux-Compans, Notice historique sur la Guyane française (Paris, 1843)",
     "ref": "ia:bub_gb_Bh9hYhlxvogC",
     "evidence": "les Ari- carets qui habitaient File de Cayenne, les Ar- rouagues, les Caribous ou Paliconrs, et surtout les Galibis ou Caraïbes",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "suriname-1643",
+  "row": null,
+  "place": "suriname",
+  "area_note": "English plantations on the Suriname and nearby rivers",
+  "year": 1643,
+  "month_day": null,
+  "from": "Native nations of the Suriname river",
+  "to": "England",
+  "instrument": "settlement",
+  "note": "Scott says a Mr Marshall brought 300 English families in 1643, sent by the Earl of Warwick. An English note of 1668 also puts Marshall’s attempt in 1643. Wolbers does not mention it. A Captain Marshall also led the post of 1630, so one story may have been told twice.",
+  "still_held_by": "Carib (Kali’na), Lokono (Arawak) and Warao communities held the country around",
+  "cites": [],
+  "sources": [
+   {
+    "citation": "V. T. Harlow (ed.), Colonising Expeditions to the West Indies and Guiana, 1623-1667 (Hakluyt Society, London, 1925), including John Scott’s Description of Guyana",
+    "ref": "ia:colonisingexpedi0000vtha",
+    "evidence": "The elleauenth Collonie was one Mr. Marshall with 300 Families of English Imployed by the Earle of Warwick, &c', who settled Suranam, Suramaca & Curanteen Anno 1643",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1661-1668: notes on the West Indies by Joseph Williamson, January 1668",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1661-1668",
+    "evidence": "attempted in 1643 by Marshall",
     "verification": "read_in_source"
    }
   ],
@@ -1800,6 +1987,29 @@
     "citation": "Henri Ternaux-Compans, Notice historique sur la Guyane française (Paris, 1843)",
     "ref": "ia:bub_gb_Bh9hYhlxvogC",
     "evidence": "mais il paraît que l'établissement sub- sista environ un an.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "suriname-1645",
+  "row": null,
+  "place": "suriname",
+  "area_note": "The English plantations",
+  "year": 1645,
+  "month_day": null,
+  "from": "England",
+  "to": "Native nations of the Suriname river",
+  "instrument": "war",
+  "note": "Scott says these settlers took the side of the French in a quarrel with the Native people, who destroyed the colony in 1645. No other source used here tells of it.",
+  "still_held_by": "Carib (Kali’na), Lokono (Arawak) and Warao communities",
+  "cites": [],
+  "sources": [
+   {
+    "citation": "V. T. Harlow (ed.), Colonising Expeditions to the West Indies and Guiana, 1623-1667 (Hakluyt Society, London, 1925), including John Scott’s Description of Guyana",
+    "ref": "ia:colonisingexpedi0000vtha",
+    "evidence": "lived peaceably vntill the yeare 1645 at which time they espoused the Quarrell of ye French and were cut of by the natives.",
     "verification": "read_in_source"
    }
   ],
@@ -2440,7 +2650,7 @@
   "from": "Native nations of the Suriname river",
   "to": "England",
   "instrument": "settlement",
-  "note": "Lord Willoughby fitted out a ship at his own cost, and the Native people received its crew well. His royal grant says he settled “by treaty with the natives”, which is the English side of the story.",
+  "note": "Earlier English and French posts had failed. Lord Willoughby fitted out a ship at his own cost, and the Native people received its crew well. His royal grant says he settled “by treaty with the natives”, which is the English side of the story.",
   "still_held_by": "Carib (Kali’na), Lokono (Arawak) and Warao communities held most of the country beyond the plantations",
   "cites": [
    "suriname/rel/001"
@@ -2718,7 +2928,7 @@
   "from": "Kalinago",
   "to": "France",
   "instrument": "settlement",
-  "note": "Houël sent a hundred men, who built a new fort. The French kept the island from then on.",
+  "note": "Houël sent a hundred men, who built a new fort. The Kalinago did not take it back.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -2741,7 +2951,7 @@
   "from": "Kali’na (Galibi)",
   "to": "Netherlands",
   "instrument": "settlement",
-  "note": "Dutch refugees from Brazil settled with the permission of the Native people. The source gives no year; it was some time between the end of 1653 and 1664, and 1654 is only the earliest possible date.",
+  "note": "Dutch refugees from Brazil settled with the permission of the Native people. This source gives no year, and 1654 is only the earliest one possible. It is the settlement that Wolbers dates to 1656 or 1657. See the entry for 1657.",
   "still_held_by": "The Kali’na (Galibi) and other Native nations held the mainland",
   "cites": [],
   "sources": [
@@ -2830,11 +3040,11 @@
   "place": "jamaica",
   "area_note": "The south coast and the capital, St Jago de la Vega (Spanish Town). The mountains and north side were not in English hands.",
   "year": 1655,
-  "month_day": "05-11",
+  "month_day": "05-21",
   "from": "Spain",
   "to": "England",
   "instrument": "conquest",
-  "note": "An English fleet landed on 10 May 1655 and entered the town the next day, in the old calendar. The Spaniards signed terms, then most rejected them and fought on.",
+  "note": "An English fleet landed on 10 May 1655 and entered the town the next day, in the old calendar. In the new one those days are 20 and 21 May. The Spaniards signed terms, then most rejected them and fought on.",
   "still_held_by": "Spanish fighters until 1660. Black communities, once enslaved by the Spaniards, held the hills and refused English offers of land and freedom.",
   "cites": [
    "rebellions_wars/evt/097",
@@ -2905,6 +3115,29 @@
   "drawn": true
  },
  {
+  "id": "anguilla-1656",
+  "row": null,
+  "place": "anguilla",
+  "area_note": "Anguilla: the English settlement.",
+  "year": 1656,
+  "month_day": null,
+  "from": "England",
+  "to": "Kalinago",
+  "instrument": "raid",
+  "note": "Kalinago fighters crossed from St Barthélemy, where they had killed sixteen settlers. On Anguilla they killed almost all the men, burned the houses and carried off the women and children as slaves. They did not stay. Southey tells this under 1656.",
+  "still_held_by": "England.",
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
+    "ref": "ia:chronologicalhis02sout",
+    "evidence": "From this island the Caribs went to Anguilla, where they killed almost all the men, plundered and burnt the houses, but kept the women and children for slaves.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
   "id": "st_barthelemy-1656",
   "row": null,
   "place": "st_barthelemy",
@@ -2963,6 +3196,47 @@
     "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
     "ref": "ia:chronologicalhis02sout",
     "evidence": "an English refugee of considerable pro- perty, named Elias Ward (Elyazoiiard), came from Jamaica, with his wife and family and a dozen soldiers, and with a com- mission from the general, settled upon Tortuga: he was soon joined by several English and French",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "cayenne-1657",
+  "row": null,
+  "place": "cayenne",
+  "area_note": "A Dutch settlement on Cayenne island",
+  "year": 1657,
+  "month_day": null,
+  "from": "Kali’na (Galibi)",
+  "to": "Netherlands",
+  "instrument": "settlement",
+  "note": "Dutch settlers under Spranger, some of them refugees from Brazil, took over much of the old French colony in 1656 or 1657. The Native people gave them leave. In September 1659 the Dutch West India Company let David Nassy bring Jewish settlers, who had also been driven from Brazil.",
+  "still_held_by": "The Kali’na (Galibi) and other Native nations held the mainland",
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Julien Wolbers, Geschiedenis van Suriname (Amsterdam, 1861)",
+    "ref": "gut:56257",
+    "evidence": "In 1657, onder het bewind van Gerrit Spranger, namen zij daarvan een groot gedeelte in bezit",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Julien Wolbers, Geschiedenis van Suriname (Amsterdam, 1861)",
+    "ref": "gut:56257",
+    "evidence": "in 1656-1657 voor een groot gedeelte door de Hollanders in bezit was genomen",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Julien Wolbers, Geschiedenis van Suriname (Amsterdam, 1861)",
+    "ref": "gut:56257",
+    "evidence": "De W. I. Compagnie verleende dit charter aan David (Cohen) Nassy den 12den September 1659.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Henri Ternaux-Compans, Notice historique sur la Guyane française (Paris, 1843)",
+    "ref": "ia:bub_gb_Bh9hYhlxvogC",
+    "evidence": "Quelques Hollandais expulsésdu Brésil par les Portugais s'y réfugièrent avec leurs esclaves, et obtinrent des Indiens la permission de s'y établir.",
     "verification": "read_in_source"
    }
   ],
@@ -3244,7 +3518,7 @@
   "from": "Netherlands",
   "to": "France",
   "instrument": "capitulation",
-  "note": "A royal squadron under Tracy arrived in May 1664 and the Dutch director, Quirijn Spranger, gave up the settlement without a fight. The French then made a separate treaty by which the Galibi gave up Cayenne island.",
+  "note": "A royal squadron under Tracy arrived in May 1664 and the Dutch director, Quirijn Spranger, gave up the settlement without a fight. Southey dates this 15 May; Ternaux-Compans has the fleet arrive on 11 May and the French take over the fort on the 27th. The French then made a separate treaty by which the Galibi gave up Cayenne island.",
   "still_held_by": "The Kali’na (Galibi) and other Native nations held the mainland beyond the settlement",
   "cites": [
    "guianas/rel/003"
@@ -3260,6 +3534,18 @@
     "citation": "Henri Ternaux-Compans, Notice historique sur la Guyane française (Paris, 1843)",
     "ref": "ia:bub_gb_Bh9hYhlxvogC",
     "evidence": "un traité par lequel ils s'engageaient à quitter rîle de Cayenne, qu'ils abandonnaient entière- ment",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Henri Ternaux-Compans, Notice historique sur la Guyane française (Paris, 1843)",
+    "ref": "ia:bub_gb_Bh9hYhlxvogC",
+    "evidence": "arriva le 1 1 mai devant Cayenne",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Henri Ternaux-Compans, Notice historique sur la Guyane française (Paris, 1843)",
+    "ref": "ia:bub_gb_Bh9hYhlxvogC",
+    "evidence": "Ce fut le 27 biyiiiztxi by Google mai qu'eut lieu le débarqueuient des Français^ auxquels les Hollandais remirent lé fort",
     "verification": "read_in_source"
    }
   ],
@@ -3413,11 +3699,11 @@
   "place": "st_eustatius",
   "area_note": "St Eustatius",
   "year": 1665,
-  "month_day": "07-23",
+  "month_day": "08-02",
   "from": "Netherlands",
   "to": "England",
   "instrument": "capitulation",
-  "note": "Buccaneers from Jamaica under Edward Morgan landed and made the fort surrender. Morgan died in the heat of the attack.",
+  "note": "Buccaneers from Jamaica under Edward Morgan landed on 23 July 1665 in the old calendar, 2 August in the new, and made the fort surrender. Morgan died in the heat of the attack.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -3431,6 +3717,12 @@
     "citation": "J. Hartog, De Bovenwindse Eilanden (1964)",
     "ref": "ia:BNA-DIG-HARTOG-BOVENWINDS",
     "evidence": "Cary sommeerde commandeur Pieter Adriaenszen Fort Oranje over te geven.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1661-1668, no. 1088 i: Colonel Theodore Cary’s narrative, 1665",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1661-1668",
+    "evidence": "Account of their landing at Eustatia on 23rd July",
     "verification": "read_in_source"
    }
   ],
@@ -3506,12 +3798,12 @@
   "place": "antigua",
   "area_note": "Antigua.",
   "year": 1666,
-  "month_day": "10-31",
+  "month_day": "11-10",
   "from": "England",
   "to": "France",
   "instrument": "capitulation",
-  "note": "The island gave up on 31 October 1666. French troops and Kalinago fighters burned it, and the French carried off the enslaved people. They left no lasting settlement.",
-  "still_held_by": "A small number of English settlers stayed on the island.",
+  "note": "The island signed terms on 10 November 1666, or 31 October in the old calendar. Soldiers from Barbados stopped the handover, so the French landed again, and on 5 December, new calendar, the settlers swore loyalty to the king of France. French troops and Kalinago fighters burned the island, and the French carried off the enslaved people. They left no garrison.",
+  "still_held_by": "English settlers. Many had left for Nevis, but they were never driven out altogether.",
   "cites": [
    "leeward_islands/evt/004",
    "leeward_islands/rel/007",
@@ -3522,6 +3814,30 @@
     "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
     "ref": "ia:chronologicalhis02sout",
     "evidence": "Upon the 31st of October the island capitulated: the capitu- lation contains twenty-one articles",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Jean-Baptiste Du Tertre, Histoire generale des Ant-isles habitées par les François, vol. 4 (Paris, 1671)",
+    "ref": "ia:b33275944_0004",
+    "evidence": "Je dixiéme de Novembre mil fix cent foixanre. fix, & leder- nier d'Oétobre ftil Anglois, mil fix cent foisante.fix",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Jean-Baptiste Du Tertre, Histoire generale des Ant-isles habitées par les François, vol. 4 (Paris, 1671)",
+    "ref": "ia:b33275944_0004",
+    "evidence": "trois cent foldats venus de la Barbade en empéchoient execution",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Jean-Baptiste Du Tertre, Histoire generale des Ant-isles habitées par les François, vol. 4 (Paris, 1671)",
+    "ref": "ia:b33275944_0004",
+    "evidence": "Du 5. de Decembre 1666. ftil nouveau. [...] Jurons & promettons devant Dieu & fur les faintes Evangiles, de tenir & garder la foy, fidelité & obeiffance au Roy de France",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Jean-Baptiste Du Tertre, Histoire generale des Ant-isles habitées par les François, vol. 4 (Paris, 1671)",
+    "ref": "ia:b33275944_0004",
+    "evidence": "une garnifon & un Gouver- neur François : mais ne fe trouvanc pas en eftac de le faire",
     "verification": "read_in_source"
    },
    {
@@ -3680,7 +3996,7 @@
   "from": "England",
   "to": "France",
   "instrument": "capitulation",
-  "note": "Dutch refugees and French soldiers landed together in November 1666. The English gave up the fort to the French, who kept the island for themselves.",
+  "note": "Dutch refugees and French soldiers landed together in November 1666. The English gave up the fort to the French, who kept the island for themselves until 1667 or 1668.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -3705,7 +4021,7 @@
   "place": "st_kitts",
   "area_note": "The English part of St Kitts.",
   "year": 1666,
-  "month_day": "04-11",
+  "month_day": "04-21",
   "from": "England",
   "to": "France",
   "instrument": "capitulation",
@@ -3771,11 +4087,11 @@
   "place": "st_thomas",
   "area_note": "St Thomas",
   "year": 1666,
-  "month_day": "03-30",
+  "month_day": "04-09",
   "from": "a few settlers, mostly Dutch",
   "to": "Denmark",
   "instrument": "settlement",
-  "note": "A first Danish party landed at the end of 1665 or early in 1666 and joined a few Dutch and Danish settlers. Its governor, Erik Smidt, raised the Danish flag on 30 March 1666 and died in June.",
+  "note": "A first Danish party landed at the end of 1665 or early in 1666 and joined a few Dutch and Danish settlers. Its governor, Erik Smidt, raised the Danish flag on 30 March 1666 and died in June. That date is taken to be in the old calendar, which Denmark kept until 1700; in the new one it is 9 April.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -3942,14 +4258,20 @@
   "place": "cayenne",
   "area_note": "The French fort and settlement on Cayenne island",
   "year": 1667,
-  "month_day": "09-22",
+  "month_day": "09-25",
   "from": "France",
   "to": "England",
   "instrument": "conquest",
-  "note": "Sir John Harman’s fleet took Cayenne on its way to Suriname, carried off the guns, burned the settlement and left after about two weeks. They left no garrison.",
+  "note": "Sir John Harman’s fleet landed troops under Henry Willoughby on its way to Suriname. The fort gave up on 15 September 1667 in the old calendar, 25 September in the new, without a fight. The English carried off the guns, burned the settlement and left after two weeks. They left no garrison.",
   "still_held_by": "The Kali’na (Galibi) and other Native nations held the mainland; some French settlers sheltered among them",
   "cites": [],
   "sources": [
+   {
+    "citation": "V. T. Harlow (ed.), Colonising Expeditions to the West Indies and Guiana, 1623-1667 (Hakluyt Society, London, 1925), including John Scott’s Description of Guyana",
+    "ref": "ia:colonisingexpedi0000vtha",
+    "evidence": "Giuen from my quarters this 15th September, 1667. HENRY WILLOUGHBY.”’ [...] surrender the Fort. Wherevpon the Party aduanceinge, The Leuit-Generall Entred and tooke possession.",
+    "verification": "read_in_source"
+   },
    {
     "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
     "ref": "ia:chronologicalhis02sout",
@@ -4210,20 +4532,32 @@
   "place": "suriname",
   "area_note": "The English plantation colony",
   "year": 1667,
-  "month_day": "02-28",
+  "month_day": "02-27",
   "from": "England",
   "to": "Netherlands",
   "instrument": "capitulation",
-  "note": "A Zeeland squadron under Abraham Crijnssen sailed up the river, and the English governor, William Byam, gave up the fort when his powder ran low. Wolbers gives 28 February.",
+  "note": "A Zeeland squadron under Abraham Crijnssen sailed up the river, and the English governor, William Byam, gave up the fort when his powder ran low. Byam’s own account dates the terms 17 February 1667 in the old calendar, 27 February in the new. Wolbers, writing in 1861, gives the 28th.",
   "still_held_by": "Carib (Kali’na), Lokono (Arawak) and Warao communities held most of the country beyond the plantations",
   "cites": [
    "suriname/moc/002"
   ],
   "sources": [
    {
+    "citation": "V. T. Harlow (ed.), Colonising Expeditions to the West Indies and Guiana, 1623-1667 (Hakluyt Society, London, 1925), including John Scott’s Description of Guyana",
+    "ref": "ia:colonisingexpedi0000vtha",
+    "evidence": "Dated in y® Ship Zealand 26 Febr: 1667. ABRAHAM CRYNSENS.”’ [...] Willoughby Fort. Febr : 16, 1667. WILLIAM BIAM.” [...] This was done on Saturday in the afternoon, & about 7 or 8 a Clock on Sunday Morning neer high water, they all weighed, & came all 4 Frigotts to an Anchor just before y® Fort [...] Willoughby Fort, Febr. 17, 1667. “Tt was this day concluded & agreed upon between Lieutenant Gent Willm Byam, Governor of y® Province of Willoughby Land, & Monst Abraham Crynsens",
+    "verification": "read_in_source"
+   },
+   {
     "citation": "Julien Wolbers, Geschiedenis van Suriname (Amsterdam, 1861)",
     "ref": "gut:56257",
     "evidence": "Den 28sten Februarij 1667 stevenden deze drie oorlogsschepen en eenige kleine vaartuigen",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Julien Wolbers, Geschiedenis van Suriname (Amsterdam, 1861)",
+    "ref": "gut:56257",
+    "evidence": "en na eene korte schermutseling, waarbij de aanvallers slechts één man verloren, werd de sterkte, die slecht voorzien was, ingenomen, bij verdrag overgegeven",
     "verification": "read_in_source"
    },
    {
@@ -4303,7 +4637,7 @@
   "from": "France",
   "to": "uninhabited",
   "instrument": "abandonment",
-  "note": "The French garrison burned everything and left in March 1667, and nobody lived there afterwards. The Dutch were back by about 1671.",
+  "note": "The French garrison burned everything and left in March 1667, and nobody lived there afterwards. The Dutch were back by about 1671. Netscher says a Dutch fleet under Abraham Crijnssen won the island back in 1667.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -4317,6 +4651,12 @@
     "citation": "Henry Iles Woodcock, A History of Tobago (Ayr, 1867)",
     "ref": "ia:ahistorytobago01woodgoog",
     "evidence": "the Dutch renewed their attempts at a settlement",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "P. M. Netscher, Geschiedenis van de koloniën Essequebo, Demerary en Berbice (The Hague, 1888)",
+    "ref": "ia:geschiedenisvand00nets",
+    "evidence": "stevende verder naar Tobago en St Eustatius, welke beide eilanden hij heroverde.",
     "verification": "read_in_source"
    }
   ],
@@ -4373,7 +4713,7 @@
   "from": "France",
   "to": "Netherlands",
   "instrument": "restoration",
-  "note": "Louis XIV agreed in August 1667 to hand the island back as a favour to an ally. The Dutch government arranged for a new commander on 30 March 1668; the day of the handover itself was not found.",
+  "note": "Louis XIV agreed in August 1667 to hand the island back as a favour to an ally. The Dutch government arranged for a new commander on 30 March 1668; the day of the handover itself was not found. Netscher tells it differently: a Dutch fleet under Abraham Crijnssen won the island back in 1667.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -4387,6 +4727,12 @@
     "citation": "J. Hartog, De Bovenwindse Eilanden (1964)",
     "ref": "ia:BNA-DIG-HARTOG-BOVENWINDS",
     "evidence": "op 30 maart 1668, verleenden de Staten-Generaal aan de Kamer van Zeeland een blanco commissie tot benoeming van een commandeur.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "P. M. Netscher, Geschiedenis van de koloniën Essequebo, Demerary en Berbice (The Hague, 1888)",
+    "ref": "ia:geschiedenisvand00nets",
+    "evidence": "stevende verder naar Tobago en St Eustatius, welke beide eilanden hij heroverde.",
     "verification": "read_in_source"
    }
   ],
@@ -4421,11 +4767,11 @@
   "place": "st_vincent",
   "area_note": "All of St Vincent, on paper. No land changed hands.",
   "year": 1668,
-  "month_day": "03-23",
+  "month_day": "04-02",
   "from": "Kalinago and Garifuna",
   "to": "Kalinago and Garifuna",
   "instrument": "treaty",
-  "note": "Lord Willoughby, governor of Barbados, made peace with about twenty island leaders after failing to beat them. The English text says they accepted the king as ruler, for St Vincent and St Lucia. They kept the island. The date, 23 March 1668, is in the old calendar.",
+  "note": "Lord Willoughby, governor of Barbados, made peace with about twenty island leaders after failing to beat them. The English text says they accepted the king as ruler, for St Vincent and St Lucia. They kept the island. The date, 23 March 1668, is in the old calendar; in the new one it is 2 April.",
   "still_held_by": "The Kalinago and the Garifuna.",
   "cites": [],
   "sources": [
@@ -4487,11 +4833,11 @@
   "place": "bahamas",
   "area_note": "The Bahama islands as a whole, on paper. Most had nobody living on them.",
   "year": 1670,
-  "month_day": "11-01",
+  "month_day": "11-11",
   "from": "uninhabited",
   "to": "England",
   "instrument": "grant",
-  "note": "The crown granted the islands to six of the lords who already owned Carolina. This was an English claim, not a transfer from another power. The printed calendar of English state papers dates the grant 1 November 1670.",
+  "note": "The crown granted the islands to six of the lords who already owned Carolina. This was an English claim, not a transfer from another power. The English state papers date the grant 1 November 1670 in the old calendar, 11 November in the new.",
   "still_held_by": "Settlers on New Providence and Eleuthera only.",
   "cites": [
    "bermuda_bahamas/moc/004"
@@ -4567,7 +4913,13 @@
    {
     "citation": "Frances G. Davenport, ed., European Treaties bearing on the History of the United States and its Dependencies, vol. II, 1650-1697 (Washington, 1929)",
     "ref": "ia:europeantreaties02daveuoft",
-    "evidence": "terras omnes, regiones, insulas, colonias, ac dominia in Occidentali India aut quavis parte Americae sita habebunt, tenebunt, et possidebunt in perpetuum quaecunque dictus Magnae Britanniae Rex et subditi ejus impraesentiarum tenent ac possident … although neither Jamaica nor the other British-American possessions were mentioned by name",
+    "evidence": "terras omnes, regiones, insulas, colonias, ac dominia in Occidentali India aut quavis parte Americae sita habebunt, tenebunt, et possidebunt in perpetuum quaecunque dictus Magnae Britanniae Rex et subditi ejus impraesentiarum tenent ac possident",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Frances G. Davenport, ed., European Treaties bearing on the History of the United States and its Dependencies, vol. II, 1650-1697 (Washington, 1929)",
+    "ref": "ia:europeantreaties02daveuoft",
+    "evidence": "although neither Jamaica nor the other British-American possessions were mentioned by name",
     "verification": "read_in_source"
    },
    {
@@ -4641,7 +4993,7 @@
   "from": "Netherlands",
   "to": "England",
   "instrument": "capitulation",
-  "note": "An English party under William Burt occupied the island a few days after St Eustatius fell.",
+  "note": "An English party under William Burt occupied the island a few days after St Eustatius fell. The source gives 4 July 1672 and does not say in which calendar.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -4724,11 +5076,11 @@
   "place": "st_thomas",
   "area_note": "St Thomas",
   "year": 1672,
-  "month_day": "05-26",
+  "month_day": "06-05",
   "from": "uninhabited",
   "to": "Denmark",
   "instrument": "settlement",
-  "note": "The Danish West India Company’s first ship arrived on 25 May 1672 and raised the flag the next morning. An English party had burned its storehouse roof and gone six or seven weeks earlier.",
+  "note": "The Danish West India Company’s first ship arrived on 25 May 1672 and raised the flag the next morning. Those dates are taken to be in the old calendar, which Denmark kept until 1700; in the new one the flag went up on 5 June. An English party had burned its storehouse roof and gone six or seven weeks earlier.",
   "still_held_by": null,
   "cites": [
    "danish_west_indies/evt/001"
@@ -4749,7 +5101,7 @@
   "place": "tobago",
   "area_note": "The Dutch forts and settlement. The English destroyed them and left.",
   "year": 1672,
-  "month_day": "12-21",
+  "month_day": "12-31",
   "from": "Netherlands",
   "to": "England",
   "instrument": "capitulation",
@@ -4794,7 +5146,7 @@
   "from": "Netherlands",
   "to": "England",
   "instrument": "conquest",
-  "note": "When war with the Dutch began, Governor Stapleton of the Leeward Islands took over the island. He had done so by 13 July 1672. He ordered the fort pulled down and the people moved to St Kitts. The Dutch owners asked for it back in 1684, saying they had only put it under his protection. The English kept it.",
+  "note": "When war with the Dutch began, Governor Stapleton of the Leeward Islands took over the island. He had done so by 13 July 1672 in the old calendar. He ordered the fort pulled down and the people moved to St Kitts. The Dutch owners asked for it back in 1684, saying they had only put it under his protection. The English kept it.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -5131,12 +5483,12 @@
   "place": "new_providence",
   "area_note": "The town on New Providence. The Spaniards wrecked it and left.",
   "year": 1684,
-  "month_day": "01-19",
+  "month_day": "01-29",
   "from": "England",
   "to": "Spain",
   "instrument": "raid",
-  "note": "Ships from Havana plundered the town on 19 January 1684. A second force came later that year, burned all the houses, killed the governor and took women, children and enslaved Africans to Havana. Spain did not keep the island.",
-  "still_held_by": null,
+  "note": "Ships from Havana plundered the town on 19 January 1684 in the old calendar, 29 January in the new. A second force came later that year, burned all the houses, killed the governor and took women, children and enslaved Africans to Havana. Spain did not keep the island.",
+  "still_held_by": "Nobody, until English settlers came back in 1686.",
   "cites": [
    "bermuda_bahamas/evt/009",
    "rebellions_wars/evt/133"
@@ -5208,7 +5560,7 @@
   "from": "uninhabited",
   "to": "Courland",
   "instrument": "settlement",
-  "note": "Courland came back once more. In April 1687 its envoy in London said the new governor had more than 400 men. England had just refused to accept the duke’s claim.",
+  "note": "Courland came back once more. In April 1687 its envoy in London said the new governor had more than 400 men. England had just refused to accept the duke’s claim, because it claimed the island itself.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -5222,6 +5574,12 @@
     "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1685-1688, no. 1034: memorial to the Duke of Courland’s agent, December 1686",
     "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1685-1688",
     "evidence": "The King does not hold himself obliged to admit theDuke of Courland’s title nor to permit his subjects to settle there",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1685-1688, no. 1033: “The King of England’s title to Tobago”, December 1686",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1685-1688",
+    "evidence": "The Islan:! was taken possession of by Sir Thomas Warner in 1626, and granted to James, Karl of Carlisle.",
     "verification": "read_in_source"
    }
   ],
@@ -5237,7 +5595,7 @@
   "from": "Courland",
   "to": "uninhabited",
   "instrument": "abandonment",
-  "note": "By the spring of 1688 the governor was dead and a captain with a few soldiers was in charge. A Courland agent wrote later that the 400 men scattered after the governor’s death. He gives no date. Later plans to settle the island came to nothing.",
+  "note": "By the spring of 1688 the governor was dead and a captain with a few soldiers was in charge. A Courland agent wrote later that the 400 men scattered after the governor’s death. He gives no date. Later plans to settle the island came to nothing. England and France each went on claiming it.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -5252,6 +5610,30 @@
     "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1699",
     "evidence": "the present Duke sent another Governor thither with 400 men, who, after the Governor’s death, dispersed",
     "verification": "read_in_source"
+   },
+   {
+    "citation": "The Memorials of the English and French Commissaries concerning St. Lucia (London, 1755): French orders to Governor Blénac, 25 August 1687",
+    "ref": "ia:cihm_36854",
+    "evidence": "& fon intention eft au contraire de la conferver, & d’empécher u’aucune autre nation ne s'y etabliffe",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1699, no. 921 i: memorial of the French ambassador",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1699",
+    "evidence": "It remained in the hands of the French by right of conquest till the peace of Nimeguen, when it was ceded to them by the 7th article of the treaty made in that town in 1678.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1700, no. 10: Order in Council, January 1700",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1700",
+    "evidence": "reply to the French Ambassador insisting on His Majesty’s sole right to Tobago.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1730, no. 561 i: Council of Trade and Plantations",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1730",
+    "evidence": "what the French demand upon this subject would amount to a renunciation of your Majesty’s right to both those Islands",
+    "verification": "read_in_source"
    }
   ],
   "drawn": true
@@ -5260,30 +5642,129 @@
   "id": "anguilla-1689",
   "row": null,
   "place": "anguilla",
-  "area_note": "Anguilla, for a few years at most.",
+  "area_note": "Anguilla, for nine years at most.",
   "year": 1689,
-  "month_day": null,
+  "month_day": "10-10",
   "from": "England",
   "to": "uninhabited",
   "instrument": "abandonment",
-  "note": "After a raid by French and Irish forces, the people were moved to Antigua. They or others came back: by 1717 the island had 427 white and 824 Black inhabitants.",
+  "note": "Christopher Codrington, who commanded the English Leeward Islands, had the last of the settlers brought to Antigua on 30 September 1689 in the old calendar, 10 October in the new. He thought so few people could not hold the island against the French. The French had taken Anguilla that August, and an English party had won it back.",
   "still_held_by": null,
   "cites": [],
   "sources": [
    {
-    "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
-    "ref": "ia:chronologicalhis02sout",
-    "evidence": "1689. Captain Thorn removed the inhabitants from Anguilla to Antigua : they had suffered dreadfully from the barbarity of the French and Irish",
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1689-1692, no. 548: Christopher Codrington, November 1689",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1689-1692",
+    "evidence": "On the 30th of September the rest of the inhabitants of Anguilla with their goods were brought hither, being too weak to resist the French.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1689-1692, no. 444: Christopher Codrington, 19 September 1689",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1689-1692",
+    "evidence": "All the English with their slaves and goods have, been brought here where I mean that they shall stay, Anguilla being untenable against a small force.",
     "verification": "read_in_source"
    },
    {
     "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
     "ref": "ia:chronologicalhis02sout",
-    "evidence": "The first precise account of the Virgin Islands was returned this year, 1717. Whites. Negroes, The population of Anguilla was - 427 824",
+    "evidence": "1689. Captain Thorn removed the inhabitants from Anguilla to Antigua : they had suffered dreadfully from the barbarity of the French and Irish",
     "verification": "read_in_source"
    }
   ],
   "drawn": true
+ },
+ {
+  "id": "anguilla-1689-b",
+  "row": null,
+  "place": "anguilla",
+  "area_note": "Anguilla, for a few weeks at most.",
+  "year": 1689,
+  "month_day": null,
+  "from": "England",
+  "to": "France",
+  "instrument": "conquest",
+  "note": "French forces from St Martin and St Barthélemy took the island in August 1689, a few days after the English fort on St Kitts fell. They made the settlers swear loyalty to King James, whom England had just deposed, and left an Irishman as governor.",
+  "still_held_by": "The English settlers, under a governor the French had chosen.",
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1689-1692, no. 444: Christopher Codrington, 19 September 1689",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1689-1692",
+    "evidence": "The French at St. Martin’s and St. Bartholomew attacked Anguilla a few days after the capture of St. Christophers and subdued it, but from fear (I suppose) of reprisals have restored to the inhabitants most of their goods except the value of 1400 pieces-of-eight which they took to pay their expenses. They administered an oath of allegiance to King James, and made an Irishman Governor with a commission from the French Commander there.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "anguilla-1689-c",
+  "row": null,
+  "place": "anguilla",
+  "area_note": "Anguilla.",
+  "year": 1689,
+  "month_day": null,
+  "from": "France",
+  "to": "England",
+  "instrument": "reconquest",
+  "note": "Codrington sent three ships, and they took the island back by 19 September 1689 in the old calendar, when he wrote home about it. Edward Thorne, sent there with a hundred men, said later that he was never paid. The settlers were then moved to Antigua.",
+  "still_held_by": null,
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1689-1692, no. 444: Christopher Codrington, 19 September 1689",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1689-1692",
+    "evidence": "As soon as I heard of it I manned three vessels and ordered them there to retake the Island, which they did; and the Irish Governor with his commission now lies here in custody.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1689-1692, no. 1615: petition of Edward Thorne",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1689-1692",
+    "evidence": "On our return we find that the French had taken St. Christophers and Anguilla, and I was sent with 100 men to retake the latter.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "puerto_rico-1689",
+  "row": null,
+  "place": "puerto_rico",
+  "area_note": "Vieques, which the English called Crab Island, off the east coast of Puerto Rico.",
+  "year": 1689,
+  "month_day": "01-02",
+  "from": "England",
+  "to": "Spain",
+  "instrument": "raid",
+  "note": "About 150 English men, with women, children and enslaved people, had begun a settlement. Two Spanish ships came on 23 December 1688 in the old calendar, 2 January 1689 in the new, and opened fire. The settlers’ captain put up a white flag. About 250 people were carried off. The governor of the Leeward Islands wrote that most were sold as slaves in Hispaniola.",
+  "still_held_by": "Nobody. An English captain took the last forty or fifty people off to Anguilla and St Thomas.",
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1689-1692, no. 83: Sir Nathaniel Johnson, 1689",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1689-1692",
+    "evidence": "there are now a hundred and fifty men besides women, children and slaves there",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1689-1692, no. 83 i: deposition of Manning Rogers, January 1689",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1689-1692",
+    "evidence": "On the 23rd December last, two Spanish ships arrived at Crab Island",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1689-1692, no. 83: Abraham Howell, Anguilla, 6 January 1688/9",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1689-1692",
+    "evidence": "The Spaniards are reckoned to have carried off two hundred and fifty persons, of all ages.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1689-1692, no. 83: Sir Nathaniel Johnson, 1689",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1689-1692",
+    "evidence": "The ships taken at Crab Island were brought to Porto Rico and most of the people disposed of as slaves to Hispaniola.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": false
  },
  {
   "id": "st_barthelemy-1689",
@@ -5291,11 +5772,11 @@
   "place": "st_barthelemy",
   "area_note": "St Barthélemy",
   "year": 1689,
-  "month_day": "12-20",
+  "month_day": "12-30",
   "from": "France",
   "to": "England",
   "instrument": "conquest",
-  "note": "Sir Timothy Thornhill landed from Nevis with 500 men and burned the houses. The French gave up within a week. All of them, between six and seven hundred, were carried off to Nevis and St Christopher.",
+  "note": "Sir Timothy Thornhill landed from Nevis with 500 men and burned the houses. His first men went ashore on 20 December 1689 in the old calendar, 30 December in the new. The French gave up within a week. All of them, between six and seven hundred, were carried off to Nevis and St Christopher.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -5343,7 +5824,7 @@
   "place": "st_kitts",
   "area_note": "The English part of St Kitts.",
   "year": 1689,
-  "month_day": "08-05",
+  "month_day": "08-15",
   "from": "England",
   "to": "France",
   "instrument": "capitulation",
@@ -5430,11 +5911,11 @@
   "place": "st_kitts",
   "area_note": "The whole of St Kitts, including the French parts.",
   "year": 1690,
-  "month_day": "07-14",
+  "month_day": "07-24",
   "from": "France",
   "to": "England",
   "instrument": "capitulation",
-  "note": "The French fort surrendered on 14 July 1690 in the old calendar, on the same terms the English had been given a year before. England then held the whole island until the peace.",
+  "note": "The French fort surrendered on 14 July 1690 in the old calendar, 24 July in the new, on the same terms the English had been given a year before. England then held the whole island until the peace.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -5504,7 +5985,7 @@
   "from": "France",
   "to": "England",
   "instrument": "conquest",
-  "note": "The English under Codrington took the island without a fight in March 1691 on the way to attack Guadeloupe, plundered it and left when that attack failed in the spring. An earlier English raid in 1689 had burned the town and gone.",
+  "note": "The English under Codrington took the island in the spring of 1691 on the way to attack Guadeloupe, plundered it and left when that attack failed. Lacour says the settlers gave it up in March without a fight. Boyer-Peyreleau says it fell in May, after its governor had defended it hard. An earlier English raid in 1689 had burned the town and gone.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -5518,6 +5999,12 @@
     "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
     "ref": "ia:chronologicalhis02sout",
     "evidence": "took Mariegalante, and, after layingwaste the plantations, quitted the island",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 1 (Paris, 1823), a second scan",
+    "ref": "ia:lesantillesfranc01boye_0",
+    "evidence": "Les Anglais vinrent l'attaquer au mois ; de mai 1691, et malgré sa vigoureuse défense, f prirent la colonie, la pillèrent",
     "verification": "read_in_source"
    }
   ],
@@ -5556,7 +6043,7 @@
   "from": "France",
   "to": "uninhabited",
   "instrument": "abandonment",
-  "note": "On the king’s order 147 white people and 623 enslaved Black people were shipped to Saint-Domingue against their will. France kept its claim, but the island had no government until 1734. Other sources date the removal to 1696.",
+  "note": "On the king’s order 147 white people and 623 enslaved Black people were shipped to Saint-Domingue against their will. France kept its claim, but the island had no government until 1734. English woodcutters came later. Other sources date the removal to 1696.",
   "still_held_by": "A few free people left behind; the source calls the island “neglected and masterless”",
   "cites": [
    "danish_west_indies/evt/005"
@@ -5566,6 +6053,12 @@
     "citation": "Jens Larsen, Virgin Islands Story (Philadelphia: Muhlenberg Press, 1950)",
     "ref": "ia:virginislandssto00lars",
     "evidence": "The French occupied St. Croix from 1651 to 1695, when at the request of the French king, 147 whites and 623 Negro slaves were embarked against their will for Santo Domingo. Cattle and sheep and a few freemen were left behind but nearly all the houses were set on fire.” For thirty-eight 1 Westergaard, op. cit., p. 208. * Larsen, op. cit., p. 12. 40 PIONEER WORK ON ST. CROIX years, until 1734 when the island was purchased by Den- mark, it was “neglected and masterless.”",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1733, no. 225: Council of Trade and Plantations, June 1733",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1733",
+    "evidence": "since which time we have had some woodcutters settled there, and it has long been an Instruction to H.M. Govrs. of the Leeward Islands to suffer no other nation to settle there.",
     "verification": "read_in_source"
    }
   ],
@@ -5610,7 +6103,7 @@
   "from": "Spain",
   "to": "France",
   "instrument": "treaty",
-  "note": "No land moved. The Peace of Ryswick ended the raids and left each crown with what it held before the war. It has no clause giving the west to France; later writers read one into it.",
+  "note": "No land moved. The Peace of Ryswick ended the raids and left each crown with what it held before the war.",
   "still_held_by": "French settlers already held the coast",
   "cites": [
    "saint_domingue/evt/003",
@@ -5691,16 +6184,57 @@
   "drawn": true
  },
  {
+  "id": "anguilla-1698",
+  "row": null,
+  "place": "anguilla",
+  "area_note": "Anguilla.",
+  "year": 1698,
+  "month_day": null,
+  "from": "uninhabited",
+  "to": "England",
+  "instrument": "resettlement",
+  "note": "English settlers had come back by 1698. No source used here gives the year. The elder Codrington, who died in July 1698, had named one of them governor, and that year the Assembly of Antigua discussed which larger island should have charge of Anguilla. In 1700 it had about a hundred men. A count of 1717 gives 427 white and 824 Black people.",
+  "still_held_by": null,
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1701, no. 34: Christopher Codrington the younger, note on evidence of December 1700",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1701",
+    "evidence": "There are about 100 men on Anguilla. This Leonard is an honest old Sloop man and being now retired to y’ Island, and having ye best Cotton Plantation there, was made Governor by my Father.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 27 October 1697 to 31 December 1698, no. 692: Council of Nevis, July 1698",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_october-27-1697-december-31-1698",
+    "evidence": "Governor Codrington died at Antigua on the 20th inst.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 27 October 1697 to 31 December 1698, no. 747: the Assembly of Antigua",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_october-27-1697-december-31-1698",
+    "evidence": "The small islands should be under the charge of the larger, Anguilla being placed under Nevis",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
+    "ref": "ia:chronologicalhis02sout",
+    "evidence": "The first precise account of the Virgin Islands was returned this year, 1717. Whites. Negroes, The population of Anguilla was - 427 824",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
   "id": "st_kitts-1699",
   "row": "changed_hands/056",
   "place": "st_kitts",
   "area_note": "The French parts of St Kitts.",
   "year": 1699,
-  "month_day": "01-13",
+  "month_day": "01-23",
   "from": "England",
   "to": "France",
   "instrument": "handover",
-  "note": "The Peace of Ryswick had promised them back in 1697, and the order went out from London early in 1698. The French took possession only on 13 January 1699 (1698/9 in the old calendar).",
+  "note": "The Peace of Ryswick had promised them back in 1697, and the order went out from London early in 1698. The French took possession only on 13 January 1698/9 in the old calendar, 23 January 1699 in the new.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -5879,12 +6413,12 @@
   "place": "nevis",
   "area_note": "Nevis. The French plundered the island for a few weeks and left.",
   "year": 1706,
-  "month_day": "03-24",
+  "month_day": "04-04",
   "from": "England",
   "to": "France",
   "instrument": "raid",
-  "note": "Nevis surrendered on 24 March 1706 in the old calendar. The French carried off between 3,000 and 4,000 enslaved people and did not stay.",
-  "still_held_by": null,
+  "note": "Nevis surrendered on 24 March 1706 in the old calendar, 4 April in the new. The French carried off between 3,000 and 4,000 enslaved people and did not stay.",
+  "still_held_by": "England, once the French had left.",
   "cites": [
    "rebellions_wars/evt/165",
    "leeward_islands/evt/006"
@@ -5958,6 +6492,56 @@
     "citation": "J. Hartog, De Bovenwindse Eilanden (1964)",
     "ref": "ia:BNA-DIG-HARTOG-BOVENWINDS",
     "evidence": "Van 1708 tot 1715 is Sint Maarten dus onder alleen Nederlands bewind geweest.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "turks_islands-1710",
+  "row": null,
+  "place": "turks_islands",
+  "area_note": "The Turks Islands: the salt ponds.",
+  "year": 1710,
+  "month_day": null,
+  "from": "Britain",
+  "to": "Spain",
+  "instrument": "raid",
+  "note": "People from Bermuda had come every year since about 1678, with the workers they enslaved, to make salt. Spaniards attacked them about 1710 and drove them away. Lefroy, who tells this, names no document for it.",
+  "still_held_by": "Britain, once the Bermudians had driven the Spaniards out.",
+  "cites": [
+   "bermuda_bahamas/eco/003"
+  ],
+  "sources": [
+   {
+    "citation": "J. H. Lefroy, Memorials of the Discovery and Early Settlement of the Bermudas or Somers Islands, vol. 2 (London, 1879): documents printed from the colony's records",
+    "ref": "ia:memorialsofdisco02lefr",
+    "evidence": "It was the practice of some of the Bermuda planters to repair with their slaves to these Islands every year, to make salt, and they did so without molestation from about 1678 to 1710, when they were attacked and driven away by the Spaniards.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "turks_islands-1710-b",
+  "row": null,
+  "place": "turks_islands",
+  "area_note": "The Turks Islands: the salt ponds.",
+  "year": 1710,
+  "month_day": null,
+  "from": "Spain",
+  "to": "Britain",
+  "instrument": "reconquest",
+  "note": "Privateers from Bermuda under Captain Lewis Middleton drove the Spaniards out “soon after”. The source gives no year. The two sides went on raiding each other for about forty years.",
+  "still_held_by": null,
+  "cites": [
+   "bermuda_bahamas/eco/003"
+  ],
+  "sources": [
+   {
+    "citation": "J. H. Lefroy, Memorials of the Discovery and Early Settlement of the Bermudas or Somers Islands, vol. 2 (London, 1879): documents printed from the colony's records",
+    "ref": "ia:memorialsofdisco02lefr",
+    "evidence": "The Spaniards were in turn dispossessed by a privateering expedition sent soon after from Bermuda under Captain Lewis Middleton, and much petty warfare was carried on between the parties for the next forty years.",
     "verification": "read_in_source"
    }
   ],
@@ -6073,16 +6657,57 @@
   "drawn": true
  },
  {
+  "id": "puerto_rico-1717",
+  "row": null,
+  "place": "puerto_rico",
+  "area_note": "Vieques, which the English called Crab Island, off the east coast of Puerto Rico.",
+  "year": 1717,
+  "month_day": null,
+  "from": "uninhabited",
+  "to": "Britain",
+  "instrument": "settlement",
+  "note": "Hunger drove people off Anguilla. In 1717 Abraham Howell led more than forty white men and twenty to thirty Black people to Vieques, and others followed. A count of that year gives 230 white and 62 Black people. Southey says Denmark sent settlers from St Thomas the same year.",
+  "still_held_by": null,
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, August 1717 to December 1718, no. 40 i: George Leonard, Anguilla, 12 August 1717",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_august-1717-december-1718",
+    "evidence": "he went away to Crabb Island and carried away 40 odd white men and between 20 and 30 negroes with him",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, August 1717 to December 1718, no. 298: Governor Walter Hamilton, January 1718",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_august-1717-december-1718",
+    "evidence": "the poor people of Anguilla and Spanish Town being in a starving condition",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
+    "ref": "ia:chronologicalhis02sout",
+    "evidence": "The population of Anguilla was - 427 824 Spanish-town - 317 308 Tortola - 159 176 Crab Island - 230 62",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
+    "ref": "ia:chronologicalhis02sout",
+    "evidence": "government at St. Thomas sent a colony to Crab Island.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": false
+ },
+ {
   "id": "new_providence-1718",
   "row": null,
   "place": "new_providence",
   "area_note": "New Providence and its fort.",
   "year": 1718,
-  "month_day": "07-27",
+  "month_day": "08-07",
   "from": "Pirates of New Providence",
   "to": "Britain",
   "instrument": "resettlement",
-  "note": "Woods Rogers landed on 27 July 1718 with the king’s commission. Several hundred pirates gave up and about eighty sailed away with Charles Vane.",
+  "note": "Woods Rogers landed on 27 July 1718 in the old calendar, 7 August in the new, with the king’s commission. Several hundred pirates gave up and about eighty sailed away with Charles Vane.",
   "still_held_by": null,
   "cites": [
    "bermuda_bahamas/evt/011"
@@ -6102,6 +6727,35 @@
    }
   ],
   "drawn": true
+ },
+ {
+  "id": "puerto_rico-1718",
+  "row": null,
+  "place": "puerto_rico",
+  "area_note": "Vieques, which the English called Crab Island, off the east coast of Puerto Rico.",
+  "year": 1718,
+  "month_day": "02-21",
+  "from": "Britain",
+  "to": "Spain",
+  "instrument": "raid",
+  "note": "A Spanish warship and six sloops landed men on 10 February 1718 in the old calendar, 21 February in the new. They killed several of the British settlers and carried off others with their families and more than fifty enslaved people to Puerto Rico. The rest fled in small boats.",
+  "still_held_by": "Nobody. Spain claimed the island but no source used here says it settled it.",
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, August 1717 to December 1718, no. 442: Governor Walter Hamilton, 15 March 1718",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_august-1717-december-1718",
+    "evidence": "on the 10 of February last the Spaniards with one man of war and six sloops came to Crabb Island",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, August 1717 to December 1718, no. 442: Governor Walter Hamilton, 15 March 1718",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_august-1717-december-1718",
+    "evidence": "they immediately after landed, have killed severalls of our men and taken others with their wives and children with upwards of 50 negroes and carried them all to Porto Rico, the rest saved themselves by flight to the Windward part of the Island and were taken off by small sloops that accidentally were coming down there, and were carried to Anguilla and Spanish Town",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": false
  },
  {
   "id": "st_john-1718",
@@ -6208,11 +6862,9 @@
   "from": "neutral",
   "to": "Britain",
   "instrument": "settlement",
-  "note": "George I granted the island to the Duke of Montagu. His settlers met French, Kalinago and Garifuna opposition. In January 1723 the French forced them to agree to leave within seven days.",
+  "note": "George I granted the island to the Duke of Montagu. His settlers landed in December 1722. In January 1723 French troops from Martinique, 1,400 by the settlers’ count, landed behind them and made them agree to leave within seven days.",
   "still_held_by": "French settlers and the Kalinago.",
-  "cites": [
-   "taino_kalinago/evt/012"
-  ],
+  "cites": [],
   "sources": [
    {
     "citation": "Henry H. Breen, St. Lucia: Historical, Statistical, and Descriptive (London, 1844)",
@@ -6229,7 +6881,13 @@
    {
     "citation": "Nathaniel Uring, A Relation of the Late Intended Settlement of the Islands of St. Lucia and St. Vincent (London, 1725), with Captain Braithwaite's report",
     "ref": "ia:bim_eighteenth-century_a-relation-of-the-late-i_uring-nathaniel_1725",
-    "evidence": "the Brother of the Chief of the Negroes was arrived with Five Hundred Negroes, moſt armed with Fuzees",
+    "evidence": "with à good Number of the beſt and mot experienced Officers che French had in the Carribee lands, and a Body Gf 1400 Men, wllich had been landed thè Night beforè in à little Harbour on the Windward Side df the Iſland, who had cut a Path al croſg it, and now joined | their Camp",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Nathaniel Uring, A Relation of the Late Intended Settlement of the Islands of St. Lucia and St. Vincent (London, 1725), with Captain Braithwaite's report",
+    "ref": "ia:bim_eighteenth-century_a-relation-of-the-late-i_uring-nathaniel_1725",
+    "evidence": "the ſaid Colony of Monſieur the Duke of Montags ſhall bona fide and entirely eva- cuate the ſaid Iſland of St. Lucia, both by Sea and Land in the Space of Seven Days",
     "verification": "read_in_source"
    }
   ],
@@ -6245,7 +6903,7 @@
   "from": "Britain",
   "to": "neutral",
   "instrument": "treaty",
-  "note": "The Marquis de Champigny’s troops from Martinique made the British agree to leave within seven days. The same terms bound the French troops to leave after them. The island was to stay neutral until the two crowns settled their claims.",
+  "note": "The Marquis de Champigny’s troops from Martinique made the British agree, on 18 January 1723 in the new calendar, to leave within seven days. The same terms bound the French troops to leave after them. The island was to stay neutral until the two crowns settled their claims.",
   "still_held_by": "French settlers and the Kalinago.",
   "cites": [],
   "sources": [
@@ -6254,9 +6912,58 @@
     "ref": "ia:stluciahistoric01breegoog",
     "evidence": "on the 18th, to avoid the efiiision of blood, a treaty was concluded to the effect, that the English should evacuate the island within seven days; that the forts and batteries should be demolished; that the French troops should withdraw, immediately after the departure of the English; that the Island should remain neutral until the decision of the two Crowns on their respective pretensions",
     "verification": "read_in_source"
+   },
+   {
+    "citation": "Nathaniel Uring, A Relation of the Late Intended Settlement of the Islands of St. Lucia and St. Vincent (London, 1725), with Captain Braithwaite's report",
+    "ref": "ia:bim_eighteenth-century_a-relation-of-the-late-i_uring-nathaniel_1725",
+    "evidence": "the Eighteenth Day of Fanuary, N. S. under the Seal at Arms of the faid Mar- quis de Champigny",
+    "verification": "read_in_source"
    }
   ],
   "drawn": true
+ },
+ {
+  "id": "st_vincent-1723",
+  "row": null,
+  "place": "st_vincent",
+  "area_note": "St Vincent. No land changed hands.",
+  "year": 1723,
+  "month_day": null,
+  "from": "Kalinago and Garifuna",
+  "to": "Kalinago and Garifuna",
+  "instrument": "failed settlement",
+  "note": "The Duke of Montagu’s grant covered St Vincent as well. When his settlers had been driven from St Lucia, Captain Braithwaite came to ask for a place here. The Kalinago leader met him with about a hundred armed men, and the Garifuna chief’s brother brought five hundred more. They told him it was impossible and that they would trust no Europeans.",
+  "still_held_by": "The Kalinago and the Garifuna.",
+  "cites": [
+   "taino_kalinago/evt/012"
+  ],
+  "sources": [
+   {
+    "citation": "Nathaniel Uring, A Relation of the Late Intended Settlement of the Islands of St. Lucia and St. Vincent (London, 1725), with Captain Braithwaite's report",
+    "ref": "ia:bim_eighteenth-century_a-relation-of-the-late-i_uring-nathaniel_1725",
+    "evidence": "amidſt a Guard of about a Hundred Jr. © dians",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Nathaniel Uring, A Relation of the Late Intended Settlement of the Islands of St. Lucia and St. Vincent (London, 1725), with Captain Braithwaite's report",
+    "ref": "ia:bim_eighteenth-century_a-relation-of-the-late-i_uring-nathaniel_1725",
+    "evidence": "But now I found the Brother of the Chief of the Negroes was arrived with Five Hundred Negroes, moſt armed with Fuzees",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Nathaniel Uring, A Relation of the Late Intended Settlement of the Islands of St. Lucia and St. Vincent (London, 1725), with Captain Braithwaite's report",
+    "ref": "ia:bim_eighteenth-century_a-relation-of-the-late-i_uring-nathaniel_1725",
+    "evidence": "that it was impoſſible; the * Dutch had before attempted it",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Nathaniel Uring, A Relation of the Late Intended Settlement of the Islands of St. Lucia and St. Vincent (London, 1725), with Captain Braithwaite's report",
+    "ref": "ia:bim_eighteenth-century_a-relation-of-the-late-i_uring-nathaniel_1725",
+    "evidence": "but de- * clared, they would ttuſt no Europeans",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": false
  },
  {
   "id": "st_croix-1733",
@@ -6268,7 +6975,7 @@
   "from": "France",
   "to": "Denmark",
   "instrument": "purchase",
-  "note": "The Danish company bought the island from the French crown for 750,000 livres by a treaty of 15 June 1733. Danish settlers raised their flag there on 6 September 1734.",
+  "note": "The Danish company bought the island from the French crown for 750,000 livres by a treaty of 15 June 1733. Danish settlers raised their flag there on 6 September 1734. A few English settlers had moved in before them and offered to pay for their land. Britain had claimed the island too.",
   "still_held_by": null,
   "cites": [
    "danish_west_indies/evt/005",
@@ -6285,6 +6992,18 @@
     "citation": "Jens Larsen, Virgin Islands Story (Philadelphia: Muhlenberg Press, 1950)",
     "ref": "ia:virginislandssto00lars",
     "evidence": "On September 6, 1734, after a clearing for the fort had been made on the northern side of the island, near Bassin, later called Christiansted, he delivered a sermon and offered prayer. Dannebrog, the Danish flag, was hoisted and the king’s commission to the new governor was solemnly read.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Waldemar Westergaard, The Danish West Indies under Company Rule (1671-1754) (New York, 1917)",
+    "ref": "ia:danishwestindies00west",
+    "evidence": "A few English settlers ^^ who had moved to St. Croix before the Danes secured it, signified their willingness to pay for their land",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1730, no. 561 i: Council of Trade and Plantations",
+    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1730",
+    "evidence": "what the French demand upon this subject would amount to a renunciation of your Majesty’s right to both those Islands",
     "verification": "read_in_source"
    }
   ],
@@ -6352,11 +7071,11 @@
   "place": "moore_town",
   "area_note": "The mountain towns of the Windward Maroons in eastern Jamaica.",
   "year": 1739,
-  "month_day": "06-23",
+  "month_day": "07-04",
   "from": "Britain",
   "to": "Windward Maroons (Quao’s people)",
   "instrument": "treaty",
-  "note": "Quao’s people made their own peace on 23 June 1739 in the old calendar, after a British party seized their food gardens. They stayed free, with fewer than five hundred people. They had to hand over anyone who had joined them in the last three years and let soldiers be posted among them.",
+  "note": "Quao’s people made their own peace on 23 June 1739 in the old calendar, 4 July in the new, after a British party seized their food gardens. They stayed free, with fewer than five hundred people. They had to hand over anyone who had joined them in the last three years and let soldiers be posted among them.",
   "still_held_by": "The Windward Maroons, before and after the treaty.",
   "cites": [
    "maroons/rel/011"
@@ -6389,11 +7108,11 @@
   "place": "trelawny_town",
   "area_note": "Fifteen hundred acres between Trelawny Town and the Cockpits, in the north-west of Jamaica.",
   "year": 1739,
-  "month_day": "03-01",
+  "month_day": "03-12",
   "from": "Britain",
   "to": "Maroons of Trelawny Town (Cudjoe’s people)",
   "instrument": "treaty",
-  "note": "After decades of war Britain recognised Cudjoe’s people as free and granted them this land for ever. They had to send back people who fled slavery. The date is 1 March 1738/9 in the old calendar.",
+  "note": "After decades of war Britain recognised Cudjoe’s people as free and granted them this land for ever. They had to send back people who fled slavery. The date is 1 March 1738/9 in the old calendar, 12 March 1739 in the new.",
   "still_held_by": "The Maroons, before and after the treaty.",
   "cites": [
    "rebellions_wars/evt/206",
@@ -6662,10 +7381,10 @@
   "area_note": "The French part of St Martin",
   "year": 1748,
   "month_day": "10-18",
-  "from": "Britain",
+  "from": "uninhabited",
   "to": "France",
   "instrument": "treaty",
-  "note": "The Peace of Aix-la-Chapelle, signed on 18 October 1748, gave back everything taken in the West Indies during the war. It does not name St Martin, and no date was found for the return of the French.",
+  "note": "The Peace of Aix-la-Chapelle, signed on 18 October 1748, gave back everything taken in the West Indies during the war. The French part had lain empty since 1745, so all that came back was the right to it. The treaty does not name St Martin, and no date was found for the return of the French.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -6745,7 +7464,7 @@
   "from": "disputed",
   "to": "neutral",
   "instrument": "treaty",
-  "note": "A French settlement begun that year was given up after British protests, and the next year France signed an agreement to leave. In 1751 it still wrote of its rights to the island. Edwards and Southey wrote that the peace of 1748 made the island neutral; the printed treaty does not name it.",
+  "note": "A French settlement begun that year was given up after British protests, and the next year France signed an agreement to leave. In 1751 it still wrote of its rights to the island. Britain claimed the island too. Edwards and Southey wrote that the peace of 1748 made the island neutral; the printed treaty does not name it.",
   "still_held_by": "Kalinago people. In 1764 a later almanac said they were its only inhabitants.",
   "cites": [
    "ceded_islands/moc/002",
@@ -6775,9 +7494,38 @@
     "ref": "ia:cihm_36854",
     "evidence": "Les juftes droits de la France fur fabago, que Sa Ma- jefté a bien voulu auffi faire évacuer condii:onnellement",
     "verification": "read_in_source"
+   },
+   {
+    "citation": "Henry Iles Woodcock, A History of Tobago (Ayr, 1867)",
+    "ref": "ia:ahistorytobago01woodgoog",
+    "evidence": "Captain TyreU gave the French officers to nndetstand that their Sovereign had no right to settle on the island",
+    "verification": "read_in_source"
    }
   ],
   "drawn": false
+ },
+ {
+  "id": "st_lucia-1756",
+  "row": null,
+  "place": "st_lucia",
+  "area_note": "The whole island.",
+  "year": 1756,
+  "month_day": null,
+  "from": "neutral",
+  "to": "France",
+  "instrument": "occupation",
+  "note": "When Britain and France went back to war, the governor of the French islands sent troops to St Lucia and gave M. de Longueville his military command again. The French held the island until the British took it in 1762.",
+  "still_held_by": "French settlers, the people they enslaved, and the Kalinago.",
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Henry H. Breen, St. Lucia: Historical, Statistical, and Descriptive (London, 1844)",
+    "ref": "ia:stluciahistoric00breegoog",
+    "evidence": "On the renewal of hostilities in 1756 M. de Bompart, Governor-General, reinstated M. de Longueville in his military attributions, and sent him some troops to assist in putting the island in a state of defence.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
  },
  {
   "id": "guadeloupe-1759",
@@ -7110,7 +7858,7 @@
   "from": "France",
   "to": "Britain",
   "instrument": "conquest",
-  "note": "British forces took the island at about the same time as Grenada. The sources disagree about who was there. Southey says the French had settled it; Woodcock says there was no European settlement in 1757.",
+  "note": "British forces took the island at about the same time as Grenada. One writer, Coke, says they came less to conquer than to make good an old British claim. The sources disagree about who was there. Southey says the French had settled it; Woodcock says there was no European settlement in 1757.",
   "still_held_by": "Kalinago people.",
   "cites": [],
   "sources": [
@@ -7130,6 +7878,12 @@
     "citation": "Henry Iles Woodcock, A History of Tobago (Ayr, 1867)",
     "ref": "ia:ahistorytobago01woodgoog",
     "evidence": "at Tobago, in 1757, when the Europeans then had no settlement",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Henry Iles Woodcock, A History of Tobago (Ayr, 1867)",
+    "ref": "ia:ahistorytobago01woodgoog",
+    "evidence": "Doctor Coke considers that the English took possession of the island, not so much by way Digitized by VjOOQIC 34 CHAPTER II. of conquest, as to assert former rights, on which they founded their pretensions of possession.*",
     "verification": "read_in_source"
    }
   ],
@@ -7408,10 +8162,10 @@
   "area_note": "The whole island.",
   "year": 1763,
   "month_day": "02-10",
-  "from": "Britain",
+  "from": "neutral",
   "to": "France",
   "instrument": "treaty",
-  "note": "The Peace of Paris gave St Lucia to France and three other “neutral” islands to Britain. The Kalinago were not mentioned.",
+  "note": "The Peace of Paris gave St Lucia to France and three other “neutral” islands to Britain. British troops had held St Lucia since February 1762. The Kalinago were not mentioned.",
   "still_held_by": null,
   "cites": [
    "rebellions_wars/evt/252",
@@ -7543,7 +8297,7 @@
   "to": "France",
   "instrument": "raid",
   "note": "A French force from Saint-Domingue wrecked the salt-makers’ houses and took them prisoner. France then disowned the attack and ordered the islands given back.",
-  "still_held_by": null,
+  "still_held_by": "Britain, once France had ordered the islands given back.",
   "cites": [
    "bermuda_bahamas/evt/012"
   ],
@@ -7641,7 +8395,7 @@
   "to": "United States",
   "instrument": "raid",
   "note": "An American squadron under Commodore Hopkins took the island, carried off the governor and a large store of guns, and left.",
-  "still_held_by": null,
+  "still_held_by": "Britain, once the Americans had left.",
   "cites": [],
   "sources": [
    {
@@ -8271,7 +9025,7 @@
   "from": "Britain",
   "to": "France",
   "instrument": "capitulation",
-  "note": "Nevis was covered by the surrender of St Kitts in February 1782. No separate day is recorded in the sources used.",
+  "note": "Nevis fell with St Kitts in February 1782. No separate day is recorded in the sources used.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -8637,7 +9391,7 @@
   "from": "Britain",
   "to": "France",
   "instrument": "conquest",
-  "note": "A French force took and fortified the islands about February 1783. A British attempt to retake them in March failed. No source used here gives the day they went back to Britain after the peace.",
+  "note": "A French force took and fortified the islands about February 1783. A British attempt to retake them in March failed.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -8979,6 +9733,47 @@
   "drawn": true
  },
  {
+  "id": "turks_islands-1784",
+  "row": null,
+  "place": "turks_islands",
+  "area_note": "The Turks Islands.",
+  "year": 1784,
+  "month_day": null,
+  "from": "France",
+  "to": "Britain",
+  "instrument": "restoration",
+  "note": "The islands were British again after the peace of September 1783. No source used here gives the day or the terms, and 1784 is an estimate. In January 1786 a ship was on its way there from Bermuda. An act of about 1788 counted the islands as part of the Bahamas.",
+  "still_held_by": null,
+  "cites": [],
+  "sources": [
+   {
+    "citation": "Thomas Southey, Chronological History of the West Indies, vol. 3 (London, 1827)",
+    "ref": "ia:chronologicalhis03sout_0",
+    "evidence": "In her passage she saved the crew of the Charming Molly, bound from Bermudas to Brougham’s Colonial Policy, book i. sect. 3. p. 498. Report of the Lords of the Committee, 1789, Spain. Bolinbroke’s Voyage to Demerary, Appendix. Annual Register, 1786, p.195. 1786. | | _ OF THE WEST INDIES. 11 Turk’s Island; which vessel had foundered three days before",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "J. H. Lefroy, Memorials of the Discovery and Early Settlement of the Bermudas or Somers Islands, vol. 2 (London, 1879): documents printed from the colony's records",
+    "ref": "ia:memorialsofdisco02lefr",
+    "evidence": "This led to investigation of the real ownership of these small islands, resulting in a just decision that they belonged to the British Crown",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "J. H. Lefroy, Memorials of the Discovery and Early Settlement of the Bermudas or Somers Islands, vol. 2 (London, 1879): documents printed from the colony's records",
+    "ref": "ia:memorialsofdisco02lefr",
+    "evidence": "they also appertained to the colony of the Bahamas (28 Geo. III., cap..6)",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Thomas Southey, Chronological History of the West Indies, vol. 3 (London, 1827)",
+    "ref": "ia:chronologicalhis03sout_0",
+    "evidence": "Besides New Providence, the following islands were in cultivation, the chief staple was cotton:— Great and Little Exuma, Long Island, Crooked Island, Eleuthera Harbour Island, Abaco Andros Island, Rum Key, the Caycos’, ‘Turk’s Island, &c.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
   "id": "saint_domingue-1785",
   "row": null,
   "place": "saint_domingue",
@@ -9205,7 +10000,7 @@
   "from": "France",
   "to": "Britain",
   "instrument": "capitulation",
-  "note": "The Guadeloupe capitulation covered all its dependencies. British forces were on the islets in 1801 and 1802; whether they had stayed the whole time was not checked.",
+  "note": "The Guadeloupe surrender covered all its dependencies. The British kept the islets until the Peace of Amiens in 1802, while France won back Guadeloupe itself in December 1794.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -9213,6 +10008,12 @@
     "citation": "Auguste Lacour, Histoire de la Guadeloupe, vol. 2 (Basse-Terre, 1857)",
     "ref": "ia:histoiredelaguad02laco_0",
     "evidence": "« Les îles de Marie-Galante, de la Désirade et toutes les « dépendances de ce gouvernement sont comprises dans la « présente capitulation. « Donné à la Basse-Terre, le 20 avril 1794.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 1 (Paris, 1823), a second scan",
+    "ref": "ia:lesantillesfranc01boye_0",
+    "evidence": "En 1794, les Anglais s'emparèrent des Saintes ; ‘etles gardèrent jusqu’au traité d’Amiens ,en 1802.",
     "verification": "read_in_source"
    }
   ],
@@ -10143,6 +10944,110 @@
   "drawn": true
  },
  {
+  "id": "guadeloupe-1801",
+  "row": null,
+  "place": "guadeloupe",
+  "area_note": "Guadeloupe",
+  "year": 1801,
+  "month_day": "10-21",
+  "from": "France",
+  "to": "Guadeloupe’s provisional council under Magloire Pélage",
+  "instrument": "revolt",
+  "note": "Governor Lacrosse had been having men of colour arrested since August. On 21 October 1801 his officers at Pointe-à-Pitre arrested several officers of colour, and Black soldiers and officers of colour rose there. Lacrosse, who said he had not ordered those arrests, came to the town and was locked up on the 24th. He was put on a Danish ship on 5 November. A council under Magloire Pélage took office on 15 November and swore loyalty to France. Southey puts all of this under 21 October.",
+  "still_held_by": null,
+  "cites": [
+   "martinique_guadeloupe/evt/014"
+  ],
+  "sources": [
+   {
+    "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 3 (Paris, 1823)",
+    "ref": "ia:lesantillesfranc03boye",
+    "evidence": "fit arrêter tous ceux qui lui parurent suspects",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 3 (Paris, 1823)",
+    "ref": "ia:lesantillesfranc03boye",
+    "evidence": "Le 29 vendémiaire au matin ( 21 octobre ) le ca- pitainé Gedéon et plusieurs de ses camarades ve- najent d'être arrêtés à la Pointe-à-Pitre",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 3 (Paris, 1823)",
+    "ref": "ia:lesantillesfranc03boye",
+    "evidence": "et des ordres qu'on lui attribuait pour les arres- tations..…, qu'il protestait. n'en avoir donné au- cun",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 3 (Paris, 1823)",
+    "ref": "ia:lesantillesfranc03boye",
+    "evidence": "Le 2 brumaire au point du jour (24 octobre) [...] Pendant les douze jours que le capitaine-général resta ainsi détenu",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 3 (Paris, 1823)",
+    "ref": "ia:lesantillesfranc03boye",
+    "evidence": "ei l'embarqua, le 14 brumaire (5 novembre), avec ses deux aides-de-camp européens.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 3 (Paris, 1823)",
+    "ref": "ia:lesantillesfranc03boye",
+    "evidence": "Leconseil provisoire s'installa, le 24 brumaire (15 novembre), et son premier acte fut de jurer fidélité et attachement à la mère-patrie.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Thomas Southey, Chronological History of the West Indies, vol. 3 (London, 1827)",
+    "ref": "ia:chronologicalhis03sout_0",
+    "evidence": "At Guadaloupe, October the 21st, the Blacks and people of colour, headed by Pelagie, revolted, and established a provisional government. ‘They seized Admiral Lacrosse, the governor, as he was visiting the out-posts, and forced him on board a Danish: vessel then in the roads",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "port_au_prince-1801",
+  "row": null,
+  "place": "port_au_prince",
+  "area_note": "Port-au-Prince, then called Port-Républicain",
+  "year": 1801,
+  "month_day": "07-02",
+  "from": "France",
+  "to": "Toussaint Louverture’s government",
+  "instrument": "constitution",
+  "note": "Toussaint Louverture’s constitution of 2 July 1801 covered the whole colony, this town included. It was drawn up here.",
+  "still_held_by": null,
+  "cites": [
+   "saint_domingue/rel/014"
+  ],
+  "sources": [
+   {
+    "citation": "Constitution française des colonies de Saint-Domingue (1801)",
+    "ref": "ia:constitutionfran00sain",
+    "evidence": "Sc-Domingue dans toute son étendue, finsi que Samana , la Tortue , la Gouavt , hs CaïniUes , i'hk-à-Vache , la. Unne , ec ies autres îles adjacentes , forment le territoire d'une seule :olonie, laqueîlefair partie de l'empire français , mais qui esc gouvernée jar des lois particulières.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Constitution française des colonies de Saint-Domingue (1801)",
+    "ref": "ia:constitutionfran00sain",
+    "evidence": "les rênes du gouvernement lui sont con- fiées pour tout le tem* de sa vie glorieuse.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Constitution française des colonies de Saint-Domingue (1801)",
+    "ref": "ia:constitutionfran00sain",
+    "evidence": "Donné au Cap-Ftançais , le 13 messidor , an 9",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Constitution française des colonies de Saint-Domingue (1801)",
+    "ref": "ia:constitutionfran00sain",
+    "evidence": "Fait au Port-RépubliCain., le 19 floréal , an 9",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": false
+ },
+ {
   "id": "saba-1801",
   "row": null,
   "place": "saba",
@@ -10160,6 +11065,49 @@
     "citation": "Thomas Southey, Chronological History of the West Indies, vol. 3 (London, 1827)",
     "ref": "ia:chronologicalhis03sout_0",
     "evidence": "Upon the 22d of April, Daniel Roda, the late governor of Eustatia, signed an order to Mr. Thomas Dezey, the vice-commander of Saba, to deliver up that island to the English, as it was included in the capitulation of St. Eustatia.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "saint_domingue-1801",
+  "row": null,
+  "place": "saint_domingue",
+  "area_note": "All of Hispaniola, the former Spanish part included, with the islands around it",
+  "year": 1801,
+  "month_day": "07-02",
+  "from": "France",
+  "to": "Toussaint Louverture’s government",
+  "instrument": "constitution",
+  "note": "Toussaint Louverture already commanded the colony’s army. The constitution he approved on 2 July 1801 made him governor for life and ended slavery for ever. It kept Saint-Domingue in the French empire, under laws of its own.",
+  "still_held_by": null,
+  "cites": [
+   "saint_domingue/rel/014"
+  ],
+  "sources": [
+   {
+    "citation": "Constitution française des colonies de Saint-Domingue (1801)",
+    "ref": "ia:constitutionfran00sain",
+    "evidence": "Sc-Domingue dans toute son étendue, finsi que Samana , la Tortue , la Gouavt , hs CaïniUes , i'hk-à-Vache , la. Unne , ec ies autres îles adjacentes , forment le territoire d'une seule :olonie, laqueîlefair partie de l'empire français , mais qui esc gouvernée jar des lois particulières.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Constitution française des colonies de Saint-Domingue (1801)",
+    "ref": "ia:constitutionfran00sain",
+    "evidence": "les rênes du gouvernement lui sont con- fiées pour tout le tem* de sa vie glorieuse.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Constitution française des colonies de Saint-Domingue (1801)",
+    "ref": "ia:constitutionfran00sain",
+    "evidence": "Donné au Cap-Ftançais , le 13 messidor , an 9",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Constitution française des colonies de Saint-Domingue (1801)",
+    "ref": "ia:constitutionfran00sain",
+    "evidence": "l'esclavage est aboli",
     "verification": "read_in_source"
    }
   ],
@@ -10197,6 +11145,43 @@
    }
   ],
   "drawn": true
+ },
+ {
+  "id": "santo_domingo-1801-b",
+  "row": null,
+  "place": "santo_domingo",
+  "area_note": "The former Spanish part of Hispaniola",
+  "year": 1801,
+  "month_day": "07-02",
+  "from": "France",
+  "to": "Toussaint Louverture’s government",
+  "instrument": "constitution",
+  "note": "Toussaint Louverture had taken this colony in January in the name of France. His constitution of 2 July 1801 joined the whole island under one government, with himself at its head for life.",
+  "still_held_by": null,
+  "cites": [
+   "saint_domingue/rel/014"
+  ],
+  "sources": [
+   {
+    "citation": "Constitution française des colonies de Saint-Domingue (1801)",
+    "ref": "ia:constitutionfran00sain",
+    "evidence": "Sc-Domingue dans toute son étendue, finsi que Samana , la Tortue , la Gouavt , hs CaïniUes , i'hk-à-Vache , la. Unne , ec ies autres îles adjacentes , forment le territoire d'une seule :olonie, laqueîlefair partie de l'empire français , mais qui esc gouvernée jar des lois particulières.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Constitution française des colonies de Saint-Domingue (1801)",
+    "ref": "ia:constitutionfran00sain",
+    "evidence": "les rênes du gouvernement lui sont con- fiées pour tout le tem* de sa vie glorieuse.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Constitution française des colonies de Saint-Domingue (1801)",
+    "ref": "ia:constitutionfran00sain",
+    "evidence": "Donné au Cap-Ftançais , le 13 messidor , an 9",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": false
  },
  {
   "id": "st_barthelemy-1801",
@@ -10502,7 +11487,7 @@
   "from": "Guadeloupe’s provisional council under Magloire Pélage",
   "to": "France",
   "instrument": "conquest",
-  "note": "Black soldiers and officers of colour had put out the governor in October 1801, and a provisional council ruled while swearing loyalty to France. General Richepance landed in May 1802. Louis Delgrès and his men fought, and blew themselves up at Matouba rather than surrender. An order of 17 July 1802 restored slavery.",
+  "note": "Black soldiers and officers of colour had locked up the governor in October 1801 and shipped him off in November. A provisional council ruled, and swore loyalty to France. General Richepance landed in May 1802. Louis Delgrès and his men fought, and blew themselves up at Matouba rather than surrender. An order of 17 July 1802 restored slavery.",
   "still_held_by": null,
   "cites": [
    "martinique_guadeloupe/evt/014",
@@ -10546,12 +11531,18 @@
   "from": "Britain",
   "to": "France",
   "instrument": "treaty",
-  "note": "British forces were holding the islets in 1801 and 1802 while France held Guadeloupe. The Peace of Amiens of 27 March 1802 returned what Britain had taken from France. The day the British left has not been found.",
+  "note": "The British had held the islets since 1794. The Peace of Amiens of 27 March 1802 returned what Britain had taken from France. The day the British left has not been found.",
   "still_held_by": null,
   "cites": [
    "rebellions_wars/evt/381"
   ],
   "sources": [
+   {
+    "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 1 (Paris, 1823), a second scan",
+    "ref": "ia:lesantillesfranc01boye_0",
+    "evidence": "En 1794, les Anglais s'emparèrent des Saintes ; ‘etles gardèrent jusqu’au traité d’Amiens ,en 1802.",
+    "verification": "read_in_source"
+   },
    {
     "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 3 (Paris, 1823)",
     "ref": "ia:lesantillesfranc03boye",
@@ -10565,7 +11556,7 @@
     "verification": "read_in_source"
    }
   ],
-  "drawn": false
+  "drawn": true
  },
  {
   "id": "martinique-1802",
@@ -10649,7 +11640,7 @@
   "from": "Toussaint Louverture’s government",
   "to": "France",
   "instrument": "conquest",
-  "note": "Bonaparte sent General Leclerc to take the colony back from its Black governor. The ports fell in February 1802 and Toussaint Louverture laid down his arms on 1 May.",
+  "note": "Bonaparte sent General Leclerc to take the colony back from its Black governor. The ports fell in February 1802 and Toussaint Louverture laid down his arms on 1 May. Bands in the mountains fought on, and the north and west rose again in October.",
   "still_held_by": null,
   "cites": [],
   "sources": [
@@ -10663,6 +11654,61 @@
     "citation": "T. Lothrop Stoddard, The French Revolution in San Domingo (Boston, 1914). Used only for dates and archival facts; the author was a white supremacist and his interpretation is not followed",
     "ref": "ia:frenchrevolution00stod_0",
     "evidence": "On May 1, Dessalines and Toussaint Louverture capitulated on similar terms, and shortly afterward they made their formal submission at Le Cap.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "T. Lothrop Stoddard, The French Revolution in San Domingo (Boston, 1914). Used only for dates and archival facts; the author was a white supremacist and his interpretation is not followed",
+    "ref": "ia:frenchrevolution00stod_0",
+    "evidence": "Each day the rebels attack, and the firing can be heard in Le Cap.",
+    "verification": "read_in_source"
+   }
+  ],
+  "drawn": true
+ },
+ {
+  "id": "saint_domingue-1802-b",
+  "row": null,
+  "place": "saint_domingue",
+  "area_note": "Saint-Domingue outside Le Cap, the Môle, the coast towns of the west, and the south",
+  "year": 1802,
+  "month_day": "10-14",
+  "from": "France",
+  "to": "Armies of the war of independence",
+  "instrument": "revolt",
+  "note": "Black generals and generals of colour had gone over to the French that spring. Many now feared that slavery would come back, as it had in Guadeloupe. Pétion and Clervaux rose in the night of 14 October 1802, by Madiou’s account; Stoddard gives the 10th. Christophe and Dessalines followed. By mid-November the French held only Le Cap and the Môle in the north, the coast towns of the west, and the south. They won some ground back that winter.",
+  "still_held_by": "French troops held Le Cap, the Môle, the coast towns of the west, and the south.",
+  "cites": [
+   "saint_domingue/evt/015"
+  ],
+  "sources": [
+   {
+    "citation": "Thomas Madiou, Histoire d'Haïti, vol. 2 (Port-au-Prince, 1847)",
+    "ref": "ia:histoiredhaiti02madi",
+    "evidence": "et Clervaux se soulevèrent contre les français dix Jours après l'exébut de Charles Bélair, dans la nuit du 14 au 15 Octobre 1802 ( du 22 au 23 Vendémiaire }",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "T. Lothrop Stoddard, The French Revolution in San Domingo (Boston, 1914). Used only for dates and archival facts; the author was a white supremacist and his interpretation is not followed",
+    "ref": "ia:frenchrevolution00stod_0",
+    "evidence": "On October 10, the mulatto general, Clervaux, suddenly revolted and carried with him all his troops.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Pamphile de Lacroix, Mémoires pour servir à l’histoire de la révolution de Saint-Domingue, vol. 2 (Paris, 1819)",
+    "ref": "ia:mmoirespourser02lacr",
+    "evidence": "La nouvelle vraie ou fausse en fut accréditée comme un présage certain du rétablissement de l'esclavage à Saint-Domingue. La fidélité des chefs des troupes coloniales fut dès-lors irrévocablement ébranlée.",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "T. Lothrop Stoddard, The French Revolution in San Domingo (Boston, 1914). Used only for dates and archival facts; the author was a white supremacist and his interpretation is not followed",
+    "ref": "ia:frenchrevolution00stod_0",
+    "evidence": "by mid-November the French held only Le Cap and the Mole in the North, and the coast towns of the West. However, the faithful Laplume still kept the South intact",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "T. Lothrop Stoddard, The French Revolution in San Domingo (Boston, 1914). Used only for dates and archival facts; the author was a white supremacist and his interpretation is not followed",
+    "ref": "ia:frenchrevolution00stod_0",
+    "evidence": "Fort Dauphin was re- captured in December, Port-de-Paix in January, 1803, and much of the hinterland in both North and West was recovered.",
     "verification": "read_in_source"
    }
   ],
@@ -11257,6 +12303,18 @@
     "citation": "Marcus Rainsford, An Historical Account of the Black Empire of Hayti (London, 1805)",
     "ref": "ia:historicalaccoun00rain",
     "evidence": "Rochambeau offered arti- cles of capitulation, which, to the honor of the Black General, by foregoing the desire of revenge for the conduct of the French, he accepted, granting them ten days to evacuate the city",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "T. Lothrop Stoddard, The French Revolution in San Domingo (Boston, 1914). Used only for dates and archival facts; the author was a white supremacist and his interpretation is not followed",
+    "ref": "ia:frenchrevolution00stod_0",
+    "evidence": "the scattered garrisons of the coast towns were crushed in turn by Dessalines’s overwhelming forces",
+    "verification": "read_in_source"
+   },
+   {
+    "citation": "Thomas Madiou, Histoire d'Haïti, vol. 3 (Port-au-Prince, 1848)",
+    "ref": "ia:histoiredhaiti03madi",
+    "evidence": "Le 4 Décembre 1803, Pour- cely prit possession du Môle",
     "verification": "read_in_source"
    }
   ],

@@ -1333,7 +1333,7 @@
   },
   {
    "id": "flow_sugar/obs/063",
-   "metric": "raw sugar exported",
+   "metric": "sugar exported",
    "group": "n/a",
    "year": 1676,
    "unit": "hogsheads of about 12 hundredweight",
@@ -1493,7 +1493,7 @@
    "place": "british_west_indies",
    "note": "Added from one book that lists each island's exports in 1770. Jamaica sent 42 per cent and the three islands of Antigua, Grenada and St Kitts 41 per cent. About 12,000 smaller tierces went as well. British customs have 1,818,229 cwt that year, which fits casks of some 12 to 13 cwt.",
    "derived": true,
-   "formula": "57,675 Jamaica + 20,116 Antigua + 18,004 Grenada + 17,964 St Kitts + 10,498 Barbados + 4,338 Montserrat + 2,866 St Vincent + 2,446 Tortola + 2,329 Nevis + 307 Dominica + 68 Anguilla",
+   "formula": "57,675 Jamaica + 20,116 Antigua + 18,004 Grenada + 17,964 St Kitts + 10,498 Barbados (5,349 clayed + 5,149 raw) + 4,338 Montserrat + 2,866 St Vincent + 2,446 Tortola + 2,329 Nevis + 307 Dominica + 68 Anguilla",
    "source_ids": [
     "gapa_campbell1774"
    ],
@@ -1531,6 +1531,18 @@
     {
      "source_id": "gapa_campbell1774",
      "evidence": "20,1 1 6 Hogflieads, 72 Tierces of Sugar 352,894"
+    },
+    {
+     "source_id": "gapa_campbell1774",
+     "evidence": "5349 Hogfheads, Two Tierces of clayed Sugar at Twenty Pounds the Hogfhead"
+    },
+    {
+     "source_id": "gapa_campbell1774",
+     "evidence": "Sugar 2446 Hogfheads, 20 Tierces, 73 Bar¬ rels, 43,337 1."
+    },
+    {
+     "source_id": "gapa_campbell1774",
+     "evidence": "68 Hogfheads of Sugar, 1 190 1. in all to Great Britain"
     }
    ]
   },
@@ -1741,7 +1753,7 @@
    "unit": "quintals (100 French pounds)",
    "scope": "port of Bordeaux only; resale, not first shipment",
    "place": "france",
-   "note": "The table does not say how much of it was refined. The book’s tables of landings and of sales abroad do not fit each other: in 1765, 1766, 1775 and 1776 more sugar leaves than arrives. So no share sold abroad should be worked out from them.",
+   "note": "The table does not say how much of it was refined. The book’s tables of landings and of sales abroad do not fit each other: in ten of the years, by most in 1765, 1766, 1775 and 1776, more sugar leaves than arrives. So no share sold abroad should be worked out from them.",
    "source_ids": [
     "gapb_malvezin3"
    ],
@@ -2752,13 +2764,14 @@
    "to": 1778,
    "value": 64730,
    "unit": "casks (barriques) a year",
-   "text": "At the same three ports, more casks held clayed sugar than raw. Claying drained off the dark syrup in the colony. Garnault says an order of 1684 forbade this in the colonies and was never carried out.",
+   "text": "At the same three ports, more casks held clayed sugar than raw. Garnault says an order of 1684 forbade claying in the colonies and was never carried out.",
    "note": "Overlaps the figures for 1775 already held by weight (flw/006 and obs/034). Do not add them.",
    "source_ids": [
     "gapb_garnault"
    ],
    "verification": "read_in_source",
-   "evidence": "De 1774 à 1778, les importations des colonies à Bordeaux, Nantes et au Havre s'étaient élevées, année commune : sucre brut, 53,221 barriques ; sucre terré, 64,730 barriques … l'inexécution de l'arrêt de 1684, qui défendait le terrage des sucres aux colonies"
+   "evidence": "De 1774 à 1778, les importations des colonies à Bordeaux, Nantes et au Havre s'étaient élevées, année commune : sucre brut, 53,221 barriques ; sucre terré, 64,730 barriques … l'inexécution de l'arrêt de 1684, qui défendait le terrage des sucres aux colonies",
+   "recalled_part": "Claying drained the dark syrup off the raw sugar before it was shipped."
   },
   {
    "id": "flow_sugar/flw/021",
@@ -3523,6 +3536,41 @@
    "type": "secondary",
    "ref": "ia:rhode-island",
    "url": "https://archive.org/details/rhode-island"
+  },
+  {
+   "id": "gapa_csp1730",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1730, no. 176: \"Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728\", signed by John Oxenford, Assistant Inspector General of Customs [C.O. 152/17]; no. 326 ix: \"Account of Exports from Antigua, 25th Dec., 1720-1729\"",
+   "type": "primary",
+   "ref": "ia:calendarofstatep1730grea",
+   "url": "https://archive.org/details/calendarofstatep1730grea"
+  },
+  {
+   "id": "gapa_long1b",
+   "citation": "[Edward Long], The History of Jamaica, vol. 1 (London, 1774), p. 528, table of sugar and rum, second scan",
+   "type": "primary",
+   "ref": "ia:McGillLibrary-rbsc_history-jamaica_QUARTO-6222-v1-25279",
+   "url": "https://archive.org/details/McGillLibrary-rbsc_history-jamaica_QUARTO-6222-v1-25279"
+  },
+  {
+   "id": "long1",
+   "citation": "Edward Long, The History of Jamaica, vol. 1 (London, 1774)",
+   "type": "primary",
+   "ref": "ia:historyofjamaica01long",
+   "url": "https://archive.org/details/historyofjamaica01long"
+  },
+  {
+   "id": "gapa_votes1792",
+   "citation": "Votes of the Honourable House of Assembly of Jamaica, 1792: report on the slave trade and sugar colonies, with accounts of sugar and coffee exported signed by A. Galbraith, Naval Officer",
+   "type": "primary",
+   "ref": "ia:votesofhonourabl1792jama",
+   "url": "https://archive.org/details/votesofhonourabl1792jama"
+  },
+  {
+   "id": "young1807",
+   "citation": "Sir William Young, The West-India Common-place Book, compiled from Parliamentary and Official Documents (London, 1807), pp. 3, 24 and 28",
+   "type": "primary",
+   "ref": "ia:westindiacommonp00youn",
+   "url": "https://archive.org/details/westindiacommonp00youn"
   }
  ],
  "disputes": [
@@ -3546,8 +3594,8 @@
   "Hogsheads from the Guianas have no stated weight and cannot be turned into tonnes safely. For Suriname van Stipriaan gives 330 kg when loaded, for 1740-1769, and 360 kg for the 1770s.",
   "Deaths on sugar estates are not measured here. The enslaved who cut and boiled the cane appear mostly as numbers, and only Cugoano speaks for himself.",
   "Local use of sugar and rum in the Spanish colonies and Brazil is almost unrecorded. Humboldt's guess for New Spain is the only figure.",
-  "The weight of sugar each island sent to Britain is known year by year for 1722-1730 (Leeward Islands, in their own dossier), 1727-1730 (all the islands) and 1773 (all the islands). That yearly weight by island is what is missing for 1731-1766. For 1767-1772 and 1774-1775 only Dominica has it. Customs 3 at Kew has it in manuscript.",
-  "What survives in print for the gap is of another kind: Jamaica's hogsheads by year, casks from every island in 1770, and the duty on sugar sent to North America from six islands in 1745-1751.",
+  "The weight of sugar each island sent to Britain is known year by year for 1722-1730 (Leeward Islands), 1727-1730 (all the islands) and 1773 (all the islands). That yearly weight by island is what is missing for 1731-1766. For 1767-1772 and 1774-1775 only Dominica has it. Customs 3 at Kew has it in manuscript.",
+  "What survives in print for the gap is of another kind: Jamaica's hogsheads by year, casks from every island in 1770, and the duty on sugar sent to North America from six islands in 1745-1751. The yearly figures are in the tables under series.",
   "French sugar before 1775 has no official yearly series here. The one table we could read in full covers Bordeaux alone. Arnould, De la balance du commerce (1791), and Jean Tarrade, Le commerce colonial de la France (1972), have the national figures. Neither could be opened. The records of the Bureau de la balance du commerce are in the French National Archives (series F12).",
   "J. J. Reesse, De suikerhandel van Amsterdam (1908), has figures for sugar reaching Amsterdam from every source. We found it only as quoted by Prinsen Geerligs."
  ],
@@ -4288,6 +4336,731 @@
      "year": 1787,
      "tonnes": 8928,
      "doubt": "St Croix only"
+    }
+   ]
+  },
+  "leeward_sugar_into_england_1722_1730": {
+   "about": "Sugar from the four main Leeward Islands entered at the English customs, year by year. Legal trade only.",
+   "unit": "hundredweight of 112 lb; quarters and pounds dropped",
+   "source_ids": [
+    "gapa_csp1730",
+    "gapa_csp1732b",
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "note": "1722 to 1728 are from an account signed in April 1730, except Antigua in 1728, which that printed account leaves out. Antigua's 187,260 and the years 1729 and 1730 are from the account of 1732. With 187,260 Antigua's seven years give the printed average of 121,324. For Nevis in 1730 Pitman copied 66,059; only 60,059 makes the column add up. The years 1727 to 1730 repeat english_imports_by_colony_1727_1730_cwt. The single figures for 1722 to 1726 are also observations in the leeward_islands dossier (obs/054 to obs/073). Draw one or the other.",
+   "evidence": [
+    {
+     "source_id": "gapa_csp1730",
+     "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. Antigua, cwt. 80,067. 0. 9 ; 149,361. 1. 6 ; 119,367. 2. 8. ; 149,421. 2. 5. ; 67,678. 0. 22. ; 96,112. 0. 25. Average, 121,324. Mountserrat, 28,872. 2. 15. ; 30,900. 0. 4. ; 18,455. 0. 20. ; 29,889. 3. 27. ; 26,047. 1. 7. ; 32,689. 3. 19. ; 50,635. 3. 7. Average, 31,070. Nevis, 58,724. 1. 8. ; 56,489. 0. 18. ; 52,939. 0. 1. ; 59,402. 2. 18. ; 25,856. 1. 18. ; 30,233. 2. 22. ; 50,293. 3. 9. Average, 47,701. St. Christophers, 114,035. 1. 6. ; 122,101. 1. 27. ; 95,495. 2. 5. ; 128,746. 3. 26. ; 127,168. 1. 16. ; 141,366. 1. 10. ; 165,642. 2. 7. Average, 127,793. Average total, 327,893."
+    },
+    {
+     "source_id": "gapa_csp1732b",
+     "evidence": "Account of sugar imported from the British Sugar Islands, 1727-1730. 1727. 1728. cwt. rs. lb. cwt. rs. lb. wt. . Antigua 96112 25 | 187260 1 2) 205532 2 25 182277 Barbados 164013. 2 10 238664 0 18 22 250075 Jamaica 176230 23 , 271665 10 3546 q 319456 Mountserat 32689 19 50635 3 7 5316 25 44751 Nevis | 30233 22 , 50293 9 60059 St. Christo- | phers | 141366 1 10 | 165642 7 26 | 162407 West Indies in general 2485 1 90 4397 22 | : 3 1742 Totals | 643131 1 25 | 968499 19 | 0 11 | 1,020,770"
+    },
+    {
+     "source_id": "pitman",
+     "evidence": "Antigua 96112 0 25 187260 1 2 205532 2 25 182,277 2 1' Barbadoes 164013 2 10 238664 0 18 159843 2 22 250,075 2 21"
+    }
+   ],
+   "rows": [
+    {
+     "year": 1722,
+     "Antigua": 80067,
+     "St Kitts": 114035,
+     "Nevis": 58724,
+     "Montserrat": 28872
+    },
+    {
+     "year": 1723,
+     "Antigua": 149361,
+     "St Kitts": 122101,
+     "Nevis": 56489,
+     "Montserrat": 30900
+    },
+    {
+     "year": 1724,
+     "Antigua": 119367,
+     "St Kitts": 95495,
+     "Nevis": 52939,
+     "Montserrat": 18455
+    },
+    {
+     "year": 1725,
+     "Antigua": 149421,
+     "St Kitts": 128746,
+     "Nevis": 59402,
+     "Montserrat": 29889
+    },
+    {
+     "year": 1726,
+     "Antigua": 67678,
+     "St Kitts": 127168,
+     "Nevis": 25856,
+     "Montserrat": 26047
+    },
+    {
+     "year": 1727,
+     "Antigua": 96112,
+     "St Kitts": 141366,
+     "Nevis": 30233,
+     "Montserrat": 32689
+    },
+    {
+     "year": 1728,
+     "Antigua": 187260,
+     "St Kitts": 165642,
+     "Nevis": 50293,
+     "Montserrat": 50635
+    },
+    {
+     "year": 1729,
+     "Antigua": 205532,
+     "St Kitts": 158728,
+     "Nevis": 71540,
+     "Montserrat": 36316
+    },
+    {
+     "year": 1730,
+     "Antigua": 182277,
+     "St Kitts": 162407,
+     "Nevis": 60059,
+     "Montserrat": 44751
+    }
+   ]
+  },
+  "jamaica_sugar_exports_1736_1752": {
+   "about": "All the sugar shipped from Jamaica, year by year, from Edward Long's History of Jamaica (1774), 'according to the best accounts'.",
+   "unit": "hogsheads, weight not stated",
+   "source_ids": [
+    "gapa_long1b",
+    "long1"
+   ],
+   "verification": "read_in_source",
+   "note": "The whole island, all destinations. Do not join this to jamaica_sugar_into_london_1756_1772, which is London alone. Bryan Edwards has 33,155 hogsheads of 14 cwt for 1739, against 19,236 here; see the jamaica dossier.",
+   "evidence": [
+    {
+     "source_id": "gapa_long1b",
+     "evidence": "of fagar and rum from Jamaica into the port of London, from the year 1756 to 1772 inclufive, compared with the whole export from Jamaica for an equal number of years preceding, according to the beft accounts? Year. Hhds. fugar. Punch. rum. Year. Hhds. fugar. Punch. rum. 1756 = 21,039 4,667 1736 = 20,625 1,442 1757 24,494 5,841 1737 18,072 1,118 1758 333439 6,749 1738 23,708 1,281 1759 = 415313 6,383 1739 19,236 1,431 1760 44,518 59510 1749 235996 1,391 1761 36,135 75421 1741 25,718 1,942 1762 = 34,126 7,950 1742 19,299 1,881 1763 43,095 8,186 1743 32,383 2,531 1764 41,813 7,908 1744 23,543 2,864 1765 365515 95355 1745 255705 3,212 1766 39,415 8,913 1746 335341 35225 1767 41,652 8,360 19747 37,076 5,061 1768 425393 8,989 1748 38,192 5,024 1769 43,091 92762 1749 27,668 3°982 1770 39,760 8,743 1750 295354 45561 1771 39136 10,737 175% 27,877 4,671 1772 45,889 12,483 $752 23,229 3,994"
+    }
+   ],
+   "rows": [
+    {
+     "year": 1736,
+     "hogsheads": 20625
+    },
+    {
+     "year": 1737,
+     "hogsheads": 18072
+    },
+    {
+     "year": 1738,
+     "hogsheads": 23708
+    },
+    {
+     "year": 1739,
+     "hogsheads": 19236,
+     "reading_doubt": "one scan has 19,230, the other 19,236"
+    },
+    {
+     "year": 1740,
+     "hogsheads": 23996
+    },
+    {
+     "year": 1741,
+     "hogsheads": 25718
+    },
+    {
+     "year": 1742,
+     "hogsheads": 19299
+    },
+    {
+     "year": 1743,
+     "hogsheads": 32383
+    },
+    {
+     "year": 1744,
+     "hogsheads": 23543
+    },
+    {
+     "year": 1745,
+     "hogsheads": 25705
+    },
+    {
+     "year": 1746,
+     "hogsheads": 33341
+    },
+    {
+     "year": 1747,
+     "hogsheads": 37076
+    },
+    {
+     "year": 1748,
+     "hogsheads": 38192
+    },
+    {
+     "year": 1749,
+     "hogsheads": 27668
+    },
+    {
+     "year": 1750,
+     "hogsheads": 29354
+    },
+    {
+     "year": 1751,
+     "hogsheads": 27877
+    },
+    {
+     "year": 1752,
+     "hogsheads": 23229
+    }
+   ]
+  },
+  "jamaica_sugar_into_london_1756_1772": {
+   "about": "Jamaica sugar landed at the port of London, year by year, from Edward Long's History of Jamaica (1774).",
+   "unit": "hogsheads, weight not stated",
+   "source_ids": [
+    "gapa_long1b",
+    "long1"
+   ],
+   "verification": "read_in_source",
+   "note": "London only; other British ports and North America are left out. In 1772 London took 45,889 of the 69,451 hogsheads the island's Naval Officer recorded. Do not join this to jamaica_sugar_exports_1736_1752, which is the whole island.",
+   "evidence": [
+    {
+     "source_id": "gapa_long1b",
+     "evidence": "of fagar and rum from Jamaica into the port of London, from the year 1756 to 1772 inclufive, compared with the whole export from Jamaica for an equal number of years preceding, according to the beft accounts? Year. Hhds. fugar. Punch. rum. Year. Hhds. fugar. Punch. rum. 1756 = 21,039 4,667 1736 = 20,625 1,442 1757 24,494 5,841 1737 18,072 1,118 1758 333439 6,749 1738 23,708 1,281 1759 = 415313 6,383 1739 19,236 1,431 1760 44,518 59510 1749 235996 1,391 1761 36,135 75421 1741 25,718 1,942 1762 = 34,126 7,950 1742 19,299 1,881 1763 43,095 8,186 1743 32,383 2,531 1764 41,813 7,908 1744 23,543 2,864 1765 365515 95355 1745 255705 3,212 1766 39,415 8,913 1746 335341 35225 1767 41,652 8,360 19747 37,076 5,061 1768 425393 8,989 1748 38,192 5,024 1769 43,091 92762 1749 27,668 3°982 1770 39,760 8,743 1750 295354 45561 1771 39136 10,737 175% 27,877 4,671 1772 45,889 12,483 $752 23,229 3,994"
+    },
+    {
+     "source_id": "long1",
+     "evidence": "1763 43,695 8,186 1743 325383 2,531"
+    }
+   ],
+   "rows": [
+    {
+     "year": 1756,
+     "hogsheads": 21039
+    },
+    {
+     "year": 1757,
+     "hogsheads": 24494
+    },
+    {
+     "year": 1758,
+     "hogsheads": 33439
+    },
+    {
+     "year": 1759,
+     "hogsheads": 41313
+    },
+    {
+     "year": 1760,
+     "hogsheads": 44518
+    },
+    {
+     "year": 1761,
+     "hogsheads": 36135
+    },
+    {
+     "year": 1762,
+     "hogsheads": 34126
+    },
+    {
+     "year": 1763,
+     "hogsheads": 43695,
+     "reading_doubt": "43,695 in one scan, 43,095 in the other"
+    },
+    {
+     "year": 1764,
+     "hogsheads": 41813
+    },
+    {
+     "year": 1765,
+     "hogsheads": 36515
+    },
+    {
+     "year": 1766,
+     "hogsheads": 39415
+    },
+    {
+     "year": 1767,
+     "hogsheads": 41652,
+     "reading_doubt": "41,652 in one scan, 41,052 in the other"
+    },
+    {
+     "year": 1768,
+     "hogsheads": 42393
+    },
+    {
+     "year": 1769,
+     "hogsheads": 43091,
+     "reading_doubt": "43,091 in one scan, 43,094 in the other"
+    },
+    {
+     "year": 1770,
+     "hogsheads": 39760
+    },
+    {
+     "year": 1771,
+     "hogsheads": 39136,
+     "reading_doubt": "39,136 in one scan, 39,336 in the other"
+    },
+    {
+     "year": 1772,
+     "hogsheads": 45889
+    }
+   ]
+  },
+  "dominica_sugar_into_great_britain_1767_1778": {
+   "about": "Sugar imported from Dominica into Great Britain, year by year: grown on the island, and foreign sugar passed through its free port. A return laid before the House of Commons in March 1806.",
+   "unit": "hundredweight of 112 lb; quarters and pounds dropped",
+   "source_ids": [
+    "young1807",
+    "gapa_young1807b"
+   ],
+   "verification": "read_in_source",
+   "note": "By Young's account the foreign sugar was the produce of Martinique and Guadeloupe, so do not count it as Dominica's crop. Null means that nothing is entered for that year.",
+   "evidence": [
+    {
+     "source_id": "young1807",
+     "evidence": "An Account of the Falue of British Produce and Manifactures Exported from Great Britain to the Island of Dominica, from the Year 17^7 to the Year \\778, hoth inclusive ; and of the Quantities of Sugar and Coffee Imported from the said Island in the same Period ; dis- tinguishing Foreign Produce from British, and in each Case the several Years respectively. '•-■ ' Value of British Produce and Manufactures Exported. Sugar and Coffee Imported. Sugar. . Coffee. Years. Eritibli Plantation. Foreign Planution. British Plantation. Foreign Plantation. 1767 1768 £. s. d. 28,667 5 1 17,036 7 10 27,156 5 5 31,656 9 11 53,135 18 8 56,696 13 8 40,770 7 9 44,782 14 1 59,694 16 3 57,225 10 8 43,759 13 2 27.152 15 7 civt. qr. lb. 8764 1 21 1499 2 8 1560 3 26 12,841 3 7 10,258 0 4 10,370 2 8 26,705 1 5 53,464 2 12 40,683 1 21 39,837 1 14 36,987 0 18 35,022 2 17 ... 23,764 3 6 46,868 1 23 18,611 0 17 14.517 1 4 9704 3 2 14.518 0 12 17,423 1 2 ... 301 0 0 5 1 8 2144 2 1"
+    }
+   ],
+   "rows": [
+    {
+     "year": 1767,
+     "british": 8764,
+     "foreign": 23764
+    },
+    {
+     "year": 1768,
+     "british": 1499,
+     "foreign": 46868
+    },
+    {
+     "year": 1769,
+     "british": 1560,
+     "foreign": 18611
+    },
+    {
+     "year": 1770,
+     "british": 12841,
+     "foreign": 14517
+    },
+    {
+     "year": 1771,
+     "british": 10258,
+     "foreign": 9704
+    },
+    {
+     "year": 1772,
+     "british": 10370,
+     "foreign": 14518
+    },
+    {
+     "year": 1773,
+     "british": 26705,
+     "foreign": 17423
+    },
+    {
+     "year": 1774,
+     "british": 53464,
+     "foreign": null
+    },
+    {
+     "year": 1775,
+     "british": 40683,
+     "foreign": null
+    },
+    {
+     "year": 1776,
+     "british": 39837,
+     "foreign": 301
+    },
+    {
+     "year": 1777,
+     "british": 36987,
+     "foreign": 5
+    },
+    {
+     "year": 1778,
+     "british": 35022,
+     "foreign": 2144
+    }
+   ]
+  },
+  "antigua_brown_sugar_exports_1721_1729": {
+   "about": "Brown sugar shipped from Antigua to all destinations, year by year, from the island's customs account.",
+   "unit": "casks: hogsheads, tierces and barrels, weights not stated",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "note": "Each year starts on 25 December of the year before. The three columns are different casks and all count: from general knowledge, a tierce is smaller than a hogshead and a barrel smaller still. They cannot be put on one line with hundredweight. Small amounts of white sugar are left out. Drought cut the crop of 1726 (see leeward_islands/obs/089).",
+   "evidence": [
+    {
+     "source_id": "gapa_csp1730",
+     "evidence": "Account of Exports from Antigua, 25th Dec, 1720 — 1729 :— White Sugar 2d White Sugar Brown Sugar Tierces Barrels Hhds. Tierces Barrels Hhds. Tierces Barrels 1720-1721 . — — — — — 1460 2619 2190 1721-1722 . — — — — — 4459 5243 2904 1722-1723 . — — — — 6279 7005 4140 1723-1724 . \" — — — — 5395 5527 4018 1724-1725 . — — 12 16 14 7575 7185 4718 1725-1726 . '.'. 21 4 24 129 64 2365 3699 2717 1726-1727 . — — 16 — 4953 5090 2832 1727-1728 . [_ 6 — 14 12351 8252 4099 1728-1729 . — — — 27 — 10470 6284 4244"
+    }
+   ],
+   "rows": [
+    {
+     "year": 1721,
+     "hogsheads": 1460,
+     "tierces": 2619,
+     "barrels": 2190
+    },
+    {
+     "year": 1722,
+     "hogsheads": 4459,
+     "tierces": 5243,
+     "barrels": 2904
+    },
+    {
+     "year": 1723,
+     "hogsheads": 6279,
+     "tierces": 7005,
+     "barrels": 4140
+    },
+    {
+     "year": 1724,
+     "hogsheads": 5395,
+     "tierces": 5527,
+     "barrels": 4018
+    },
+    {
+     "year": 1725,
+     "hogsheads": 7575,
+     "tierces": 7185,
+     "barrels": 4718
+    },
+    {
+     "year": 1726,
+     "hogsheads": 2365,
+     "tierces": 3699,
+     "barrels": 2717
+    },
+    {
+     "year": 1727,
+     "hogsheads": 4953,
+     "tierces": 5090,
+     "barrels": 2832
+    },
+    {
+     "year": 1728,
+     "hogsheads": 12351,
+     "tierces": 8252,
+     "barrels": 4099
+    },
+    {
+     "year": 1729,
+     "hogsheads": 10470,
+     "tierces": 6284,
+     "barrels": 4244
+    }
+   ]
+  },
+  "duty_on_sugar_to_north_america_1745_1751": {
+   "about": "Money raised by the duty on sugar sent from six British islands to North America, after costs, year by year.",
+   "unit": "pounds sterling; shillings and pence dropped",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "note": "Years end at Christmas. The duty was 1s 6d a hundredweight on raw sugar and 5s on white, so the money does not give the weight. Legal trade only, and Pitman thought the duty was widely dodged. The columns add up exactly to the printed totals, and the rows come within two pounds of theirs, because Pitman dropped the shillings.",
+   "evidence": [
+    {
+     "source_id": "pitman",
+     "evidence": "The net produce of the duty of Is. 6d. per cwt. on brown and 5s. on white sugar collected (by 25 Car. II, c. 7) in the West Indies on its export to North America for the years 1745-1751 was as follows (shillings and pence omitted, hence apparent discrepancies in addition) : St. Year 1745 Jamaica £ 389 Barbadoes £ 507 Antigua £ 211 Christopher £136 Nevis £ 48 Montserrat £ 15 Total £1307 1746 1747 373 311 529 417 191 50 70 75 7 8 14 8 1184 870 1748 1749 344 205 675 507 203 121 136 66 15 9 25 8 1398 915 1750 736 955 182 131 19 17 2040 1751 847 918 248 132 16 16 2179 £3205 £4508 £1206 £746 £122 £103 £9891"
+    }
+   ],
+   "rows": [
+    {
+     "year": 1745,
+     "Jamaica": 389,
+     "Barbados": 507,
+     "Antigua": 211,
+     "St Kitts": 136,
+     "Nevis": 48,
+     "Montserrat": 15,
+     "printed total": 1307
+    },
+    {
+     "year": 1746,
+     "Jamaica": 373,
+     "Barbados": 529,
+     "Antigua": 191,
+     "St Kitts": 70,
+     "Nevis": 7,
+     "Montserrat": 14,
+     "printed total": 1184
+    },
+    {
+     "year": 1747,
+     "Jamaica": 311,
+     "Barbados": 417,
+     "Antigua": 50,
+     "St Kitts": 75,
+     "Nevis": 8,
+     "Montserrat": 8,
+     "printed total": 870
+    },
+    {
+     "year": 1748,
+     "Jamaica": 344,
+     "Barbados": 675,
+     "Antigua": 203,
+     "St Kitts": 136,
+     "Nevis": 15,
+     "Montserrat": 25,
+     "printed total": 1398
+    },
+    {
+     "year": 1749,
+     "Jamaica": 205,
+     "Barbados": 507,
+     "Antigua": 121,
+     "St Kitts": 66,
+     "Nevis": 9,
+     "Montserrat": 8,
+     "printed total": 915
+    },
+    {
+     "year": 1750,
+     "Jamaica": 736,
+     "Barbados": 955,
+     "Antigua": 182,
+     "St Kitts": 131,
+     "Nevis": 19,
+     "Montserrat": 17,
+     "printed total": 2040
+    },
+    {
+     "year": 1751,
+     "Jamaica": 847,
+     "Barbados": 918,
+     "Antigua": 248,
+     "St Kitts": 132,
+     "Nevis": 16,
+     "Montserrat": 16,
+     "printed total": 2179
+    }
+   ]
+  },
+  "jamaica_sugar_to_north_america_1745_1751": {
+   "about": "Sugar declared for duty in Jamaica on its way to North America, year by year.",
+   "unit": "hundredweight of 112 lb",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "note": "Years end at Christmas. The columns add up to the printed 88,224 cwt of raw sugar and 453 of white. Sugar that dodged the duty is not here.",
+   "evidence": [
+    {
+     "source_id": "pitman",
+     "evidence": "The following table gives the quantities of goods exported from Jamaica to North America on which ''enumeration dues\" were paid in the same period : Year 1745 Sugar White at Muscovado 5s. per at Is. 6d. cwt. per cwt. 10891 cwt. Ginger at Is. per cwt. 85 cwt. Dyeing Wood at 6d. per cwt. Indigo at 2d. per lb. Cocoa at Id. per lb. Cotton at J^d. per lb. 2669 lbs. 1746 10453 58 \" 2873 \" 1747 8715 78 \" 1748 9628 23 \" 15 cwt. 6061 lbs. 7354 \" 1749 5724 80 \" 257 \" 2384 \" 1750 156 cwt. 20074 109 '' 220 \" 127 lbs. 1084 '' 3625 \" 1751 297 \" 22739 n 298 '' 15164 \" 453 cwt. 88224 cwt."
+    }
+   ],
+   "rows": [
+    {
+     "year": 1745,
+     "raw": 10891,
+     "white": 0
+    },
+    {
+     "year": 1746,
+     "raw": 10453,
+     "white": 0
+    },
+    {
+     "year": 1747,
+     "raw": 8715,
+     "white": 0
+    },
+    {
+     "year": 1748,
+     "raw": 9628,
+     "white": 0
+    },
+    {
+     "year": 1749,
+     "raw": 5724,
+     "white": 0
+    },
+    {
+     "year": 1750,
+     "raw": 20074,
+     "white": 156
+    },
+    {
+     "year": 1751,
+     "raw": 22739,
+     "white": 297
+    }
+   ]
+  },
+  "jamaica_sugar_exports_1772_1775": {
+   "about": "Sugar shipped from Jamaica by destination, from the Naval Officer's return printed by the island's Assembly in 1792.",
+   "unit": "hogsheads; tierces and barrels left out",
+   "source_ids": [
+    "gapa_votes1792"
+   ],
+   "verification": "read_in_source",
+   "note": "Each row adds up to its total. The scan is damaged and some digits were settled by those sums. 1773 is left out, because its America figure and its total cannot be read. The row for 1775 has no year in the scan and is the fourth after 1772, 1773 and 1774. A note under the return says a hogshead weighed 12 and a fraction cwt in Great Britain; the fraction cannot be read.",
+   "evidence": [
+    {
+     "source_id": "gapa_votes1792",
+     "evidence": "An account of fugar and cojfce, exported from the ijland of Javiaica, in the Jollowing years ; viz. ^ Sugar U U F F IC E To where exported <^ Jlhds. Tirrcc^ Los, 3772 05,769 8,68(- 194 EngLaid. 2 , (\") 2 1 5 1 4 3<-' 1 , 1 CO Scntland. 1 ,06 1 73*^ 4 c 399,803 America. Tut a I 69,451"
+    },
+    {
+     "source_id": "gapa_votes1792",
+     "evidence": "J774 65,87 J 8,147 154 412,913 England. 2.53^^ 325 5 7 1 1,09'- Scotland. 1,172 '77^ 67 3 » 5.0 '^8 America. Total '>9'579"
+    },
+    {
+     "source_id": "gapa_votes1792",
+     "evidence": "70,59c 7.865 .72 148,179 England. 3.35i 63 1 54 10,927 Scotland. «>350 587 199 34>875 America. Total 1 75>'^9'"
+    }
+   ],
+   "rows": [
+    {
+     "year": 1772,
+     "England": 65769,
+     "Scotland": 2621,
+     "America": 1061,
+     "total": 69451
+    },
+    {
+     "year": 1774,
+     "England": 65871,
+     "Scotland": 2536,
+     "America": 1172,
+     "total": 69579
+    },
+    {
+     "year": 1775,
+     "England": 70590,
+     "Scotland": 3351,
+     "America": 1350,
+     "total": 75291
+    }
+   ]
+  },
+  "sugar_into_great_britain_by_island_1773": {
+   "about": "Sugar from each British island entered at the customs of England and of Scotland, Christmas 1772 to Christmas 1773.",
+   "unit": "hundredweight of 112 lb; quarters and pounds dropped",
+   "source_ids": [
+    "sheffield_a",
+    "sheffield_b"
+   ],
+   "verification": "read_in_source",
+   "note": "Dominica's 44,128 includes 17,423 cwt of foreign sugar. Without it the islands come within 7 cwt of the customs total for the year, 1,762,387. The table is wide and every scan garbles part of it. Digits were settled by comparing five scans, and by the Scottish column, which adds up exactly to its printed 70,287 cwt.",
+   "evidence": [
+    {
+     "source_id": "sheffield_b",
+     "evidence": "1017091 1 71 2 $0866 3 16"
+    },
+    {
+     "source_id": "sheffield_a",
+     "evidence": "Granada - - | 198159 2 211 — $519 1 7"
+    },
+    {
+     "source_id": "sheffield_a",
+     "evidence": "Monferrat =~ - | 33776 = 25"
+    },
+    {
+     "source_id": "sheffield_a",
+     "evidence": "St. Kitts - - (106368 1 18 _ 4289 1:13"
+    },
+    {
+     "source_id": "sheffield_a",
+     "evidence": "St. Vincents - - | 58691 t 7 = 2392 311"
+    },
+    {
+     "source_id": "sheffield_a",
+     "evidence": "Tobago 3 ~ | T4153 3 17"
+    },
+    {
+     "source_id": "sheffield_b",
+     "evidence": "80885 1 25 — | 3080 23"
+    },
+    {
+     "source_id": "sheffield_b",
+     "evidence": "110911 2 | 2 1 — it 2 1 74636 — — — 44128 2 7"
+    },
+    {
+     "source_id": "sheffield_b",
+     "evidence": "14153 3171 — — _ | $0 70. — — 30126 3 24"
+    },
+    {
+     "source_id": "sheffield_a",
+     "evidence": "Nevis - - - | 27430 141 _ 2939 9"
+    }
+   ],
+   "rows": [
+    {
+     "colony": "Antigua",
+     "England": 80885,
+     "Scotland": 3080,
+     "Great Britain": 83965
+    },
+    {
+     "colony": "Barbados",
+     "England": 110911,
+     "Scotland": 0,
+     "Great Britain": 110911
+    },
+    {
+     "colony": "Dominica",
+     "England": 44128,
+     "Scotland": 0,
+     "Great Britain": 44128
+    },
+    {
+     "colony": "Grenada",
+     "England": 198159,
+     "Scotland": 4519,
+     "Great Britain": 202678
+    },
+    {
+     "colony": "Jamaica",
+     "England": 1017091,
+     "Scotland": 40866,
+     "Great Britain": 1057957
+    },
+    {
+     "colony": "Montserrat",
+     "England": 33776,
+     "Scotland": 0,
+     "Great Britain": 33776
+    },
+    {
+     "colony": "Nevis",
+     "England": 27430,
+     "Scotland": 2939,
+     "Great Britain": 30369
+    },
+    {
+     "colony": "St Kitts",
+     "England": 106368,
+     "Scotland": 4289,
+     "Great Britain": 110657
+    },
+    {
+     "colony": "St Vincent",
+     "England": 58691,
+     "Scotland": 2392,
+     "Great Britain": 61083
+    },
+    {
+     "colony": "Tobago",
+     "England": 14153,
+     "Scotland": 0,
+     "Great Britain": 14153
+    },
+    {
+     "colony": "Tortola",
+     "England": 30126,
+     "Scotland": 0,
+     "Great Britain": 30126
     }
    ]
   }

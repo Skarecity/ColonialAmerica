@@ -1,0 +1,23 @@
+/* The Table: logwood, a copper casting on it, one lamp low on the left. Every colour in the atlas is named here and nowhere else. */
+@font-face {
+  font-family: "Table Commissioner";
+  src: url("./fonts/commissioner-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: oblique 0deg 12deg;
+  font-display: swap;
+}
+:root {
+  --wood: #2a1a22;   /* the table */
+  --board: #321e28;  /* a panel laid on it */
+  --cut: #1a1016;    /* a tray sunk into it */
+  --lit: #7d5e6b;    /* an edge that catches the lamp: rules and borders */
+  --ink: #edf1ec;    /* text */
+  --soft: #d0c2c9;   /* second text */
+  --conch: #f58872;  /* enslaved people, and people taken from Africa. Never goods */
+  --straw: #f0e58a;  /* free people of colour */
+  --blue: #4b83d2;   /* white people */
+  --sea: #3fcdb4;    /* Native people */
+  --bone: #d9cfd4;   /* people the record does not divide, and totals */
+  --own: #d3dccf;    /* ground that Native nations and Maroons held; also goods in motion */
+  --face: "Table Commissioner", "Gill Sans", "Segoe UI", sans-serif;
+}

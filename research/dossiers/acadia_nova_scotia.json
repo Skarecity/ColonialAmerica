@@ -574,8 +574,8 @@
    "low": 6598,
    "high": 6958,
    "unit": "persons",
-   "scope": "northern part of the Acadian peninsula (Port Royal, Minas, Cobequid, Beaubassin districts)",
-   "note": "The 1876 census volume prints 7,598, but that is an addition error. Rameau printed it in 1859 with four districts that add up to 6,598, and corrected it himself in 1889. A later official list, citing the archive copy, has 6,958. That is exactly what the four districts give if Port Royal had 1,406 people and not 1,046. French-speaking settlers only; Mi'kmaq are not counted.",
+   "scope": "northern part of the Acadian peninsula: Port Royal, Pigiguit, Rivière aux Canards and Beaubassin. Cobequid is not mentioned.",
+   "note": "The 1876 census volume prints 7,598, but that is an addition error. Rameau printed it in 1859 with four districts that add up to 6,598, and corrected it himself in 1889. A later official list, citing the archive copy, has 6,958. That is what the four districts give if Port Royal had 1,406 people and not 1,046, but the later list may equally have swapped two digits of 6,598. French-speaking settlers only; Mi'kmaq are not counted.",
    "derived": true,
    "formula": "low: 1,046 + 1,623 + 2,113 + 1,816; high: as printed in the later list",
    "source_ids": [
@@ -1504,12 +1504,14 @@
    "value": 8000,
    "unit": "persons",
    "text": "About 8,000 New Englanders moved to Nova Scotia and the Saint John valley between 1759 and 1768.",
-   "note": "The figure is widely repeated, but we saw it only in search results. A Royal Nova Scotia Historical Society paper, also seen only there, has about 7,000 living in the colony by 1768. The census of 1767 counts 5,969 people of American birth or origin in Nova Scotia (obs/048).",
+   "note": "The figure is widely repeated, but we saw it only in search results. The Nova Scotia Archives also have about 8,000, for 1760 to 1768. Elizabeth Mancke has about 7,000 for 1759 to 1764. The census of 1767 counts 5,969 people of American birth or origin in Nova Scotia (obs/048).",
    "source_ids": [
-    "pier21"
+    "pier21",
+    "mancke",
+    "nsarch_settle"
    ],
    "verification": "search_snippet",
-   "recalled_part": "Many took up land from which Acadians had been removed. A University of British Columbia thesis, also seen only as a search result, counts about 5,000 for the Nova Scotia townships."
+   "recalled_part": "Many took up land from which Acadians had been removed."
   },
   {
    "id": "acadia_nova_scotia/flw/007",
@@ -2055,6 +2057,18 @@
    "type": "secondary",
    "ref": "ia:indiantribesofno00swan_1",
    "url": "https://archive.org/details/indiantribesofno00swan_1"
+  },
+  {
+   "id": "mancke",
+   "citation": "Elizabeth Mancke, 'Corporate Structure and Private Interest: The Mid-Eighteenth-Century Expansion of New England', in They Planted Well (Acadiensis Press), seen as a search result",
+   "type": "secondary",
+   "url": "https://journals.lib.unb.ca/static_content/ACAD/acadpress/theyplantedwell/161-175Mancke.pdf"
+  },
+  {
+   "id": "nsarch_settle",
+   "citation": "Nova Scotia Archives, page 'Settlement Patterns and Cultural Diversity', seen as a search result",
+   "type": "secondary",
+   "url": "https://archives.novascotia.ca/settlement-patterns"
   }
  ],
  "disputes": [
@@ -2068,7 +2082,7 @@
   "Black population: the 1772 estimate prints 30 in the English text and 20 in the French text of the same volume. Neither can be squared with the 101 counted in 1767. The Nova Scotia Archives give 104 for that year because their figure covers a wider area. Whether these people were free or enslaved is also unclear.",
   "Loyalists: 20,000 in Governor Parr's autumn 1783 letters, more than 25,000 in his November letter, and near 30,000 in a later one. The totals include the future New Brunswick.",
   "The Mi'kmaw letter of 1749 is headed a 'declaration of war' by its nineteenth-century editor. Its words claim the land; how far the priest Maillard shaped it is debated.",
-  "Acadians in 1737: 7,598, in the 1876 census volume, is an addition error that Rameau had already printed in 1859. Rameau's four districts add up to 6,598, as he pointed out himself in 1889. A later official list, citing the archive copy, has 6,958, which fits if Rameau or his printer swapped two digits at Port Royal (1,046 for 1,406). We give 6,598 to 6,958. The original would settle it (Archives nationales d'outre-mer, series G1, volume 466).",
+  "Acadians in 1737: 7,598, in the 1876 census volume, is an addition error that Rameau had already printed in 1859. Rameau's four districts add up to 6,598, as he pointed out himself in 1889. A later official list, citing the archive copy, has 6,958. That fits if Rameau or his printer swapped two digits at Port Royal (1,046 for 1,406). But the later list may equally have swapped the 5 and the 9 in 6,598. The wrong 7,598 is one digit away from 6,598, and Rameau kept 1,046 in 1889. We give 6,598 to 6,958. The original would settle it (Archives nationales d'outre-mer, series G1, volume 466).",
   "Where the deported were sent in 1755: the compilers' five destinations add up to 6,000 and leave out other colonies that received exiles. Lawrence's orders for the Annapolis River (Akins, p. 275) sent 300 people to Philadelphia, 200 to New York, 300 to Connecticut and 200 to Boston, and he wrote that he was spreading them 'from Georgia to New England'. Doughty has 400 sent to Connecticut and ships from Chignecto bound for South Carolina and Georgia. So the five-way split is a rough guide."
  ],
  "gaps": [

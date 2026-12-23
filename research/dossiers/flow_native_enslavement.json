@@ -4,7 +4,7 @@
   "obs": 47,
   "eco": 8,
   "life": 12,
-  "rel": 15,
+  "rel": 16,
   "moc": 8,
   "flw": 9,
   "evt": 14,
@@ -1391,6 +1391,24 @@
     "conrad"
    ],
    "verification": "search_snippet"
+  },
+  {
+   "id": "flow_native_enslavement/rel/016",
+   "parties": [
+    "Native captives from New England",
+    "Providence Island Company",
+    "Enslaved Africans"
+   ],
+   "from": 1638,
+   "to": 1638,
+   "nature": "enslavement",
+   "text": "In July 1638 the Providence Island Company told its settlers to take “special care” of the “Cannibal negroes brought from New England”. It also set a limit of one Black person for every two English in a household.",
+   "recalled_part": "These were almost certainly the Pequot captives whom Massachusetts had shipped off the year before. “Cannibal” was a settlers’ word for Native people of the Caribbean and is no description.",
+   "source_ids": [
+    "gapd_csp1574"
+   ],
+   "verification": "read_in_source",
+   "evidence": "To two English men in a family, one negro may be received and no more ... Special care to be taken of the \" Cannibal negroes brought from New England"
   }
  ],
  "mother_country": [
@@ -1580,7 +1598,7 @@
    "value": 200000,
    "unit": "people, whole period, about",
    "text": "A modern estimate, not a count. It adds private and illegal slaving to the official parties. Four fifths of it is an allowance for illegal slaving. People brought down as legally free are left out.",
-   "note": "Every part is an estimate, and the parts come from search results. Official journeys, 22,100: a yearly average of 300 to 700 people for the years when parties went out. Wars, 5,810: an average for each expedition. Licensed private journeys, 13,252: the number the licences allowed, not the number brought in. Illegal slaving, 164,648: four times the other three, because a royal judge reported in 1734 that the registers showed one captive in five. That makes 205,810. The article itself was not opened. Includes flw/004 (1722-28). Do not add.",
+   "note": "Every part is an estimate, and the parts come from search results. Official journeys, 22,100: a yearly average of 300 to 700 people for the years when parties went out. Wars, 5,810: an average for each expedition. Licensed private journeys, 13,252: the number the licences allowed, not the number brought in. Illegal slaving, 164,648: four times the other three, because the authors take it that only one captive in five was registered. That makes 205,810. The article itself was not opened. Includes flw/004 (1722-28). Do not add.",
    "normalized": {
     "value": 2857,
     "unit": "people per year",
@@ -1597,7 +1615,7 @@
    "id": "flow_native_enslavement/flw/006",
    "commodity": "Native captives, duty paid",
    "from_place": "south_carolina",
-   "to_place": "british_west_indies",
+   "to_place": "west_indies",
    "from": 1716,
    "to": 1716,
    "value": 308,
@@ -1619,7 +1637,7 @@
    "id": "flow_native_enslavement/flw/007",
    "commodity": "Pequot captives",
    "from_place": "massachusetts",
-   "to_place": "british_west_indies",
+   "to_place": "providence_island",
    "from": 1637,
    "to": 1637,
    "value": 17,
@@ -2130,6 +2148,13 @@
    "type": "primary",
    "ref": "ia:documentsrelativ13brod",
    "url": "https://archive.org/details/documentsrelativ13brod"
+  },
+  {
+   "id": "gapd_csp1574",
+   "citation": "W. N. Sainsbury (ed.), Calendar of State Papers, Colonial Series, 1574-1660 (London, 1860). Short summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:colonialrecordsc01greauoft",
+   "url": "https://archive.org/details/colonialrecordsc01greauoft"
   }
  ],
  "disputes": [
@@ -2138,7 +2163,7 @@
   "Nicaragua. Las Casas said more than 500,000. Radell gives 450,000, Newson 200,000 to 500,000 and Sherman about 50,000 for all Central America. Critics say there were too few ships for the high figures. The Central America dossier shows 50,000 to 500,000.",
   "Venezuela. Las Casas said more than a million people were sold in 16 years. Reséndez gives 130,000 to 200,000 for the whole Caribbean rim up to 1550, so the claim cannot stand.",
   "The Guaraní. Many books say 300,000 were taken to São Paulo. Monteiro thinks a clerk at court miscopied a number and accepts 30,000 to 60,000. The Paraguay dossier shows 15,000 for the 1629 raids and also records claims of 300,000 and 600,000.",
-  "The Amazon. Vieira wrote of two million people killed or destroyed in 40 years. Official parties brought in a few hundred captives a year. Dias, Bombardi and Costa (2020) put the number enslaved from 1680 to 1750 at about 200,000. All of this is estimated. About 41,000 is the authors' figure for official journeys, licensed private ones and wars, worked out from averages and from licences; the rest is an allowance for illegal slaving, four times that number. Adding people brought down as legally free, they give 100,000 by lawful means and 265,000 with illegal slaving, or nearly 300,000 with a margin of 12 per cent. An article by Dias alone (Estudos Avançados, 2019) printed 110,000 to 390,000, also counting people brought down as legally free; a correction in 2020 changed 390,000 to 300,000, so the two agree. The Maranhão dossier's 10,000 is the number held at one time, about 1700.",
+  "The Amazon. Vieira wrote of two million people killed or destroyed in 40 years. Official parties brought in a few hundred captives a year. Dias, Bombardi and Costa (2020) put the number enslaved from 1680 to 1750 at about 200,000. All of this is estimated. About 41,000 is the authors' figure for official journeys, licensed private ones and wars, worked out from averages and from licences; the rest is an allowance for illegal slaving, four times that number. Adding people brought down as legally free, they give 100,000 by lawful means and 265,000 with illegal slaving. An article by Dias alone (Estudos Avançados, 2019) printed 110,000 to 390,000, also counting people brought down as legally free; a correction in 2020 changed 390,000 to 300,000, which brings it close to the later study's 100,000 to 265,000. The Maranhão dossier's 10,000 is the number held at one time, about 1700.",
   "Choctaw and Chickasaw losses. Lauber gives 500 Chickasaw and 800 Choctaw prisoners sold to the English. Crane's version of Iberville's 1702 speech gives 500 Choctaw captured, 1,800 Choctaw killed and 800 Chickasaw killed. The numbers 500 and 800 appear in both, so Lauber or his source probably misread the speech. This file uses Crane.",
   "Florida. Lauber counts about 1,400 people carried to Charles Town between 1702 and 1708. Florida's governor said 10,000 to 12,000 people had gone. Lauber's number matches the 100 slaves and 1,300 'free' captives James Moore reported in 1704 alone, so it is probably too low for all three raids. The governor's number may include people who fled or died.",
   "South Carolina in 1708. Lauber and Crane both give 1,400 enslaved Native people. Lauber counts 4,100 enslaved Africans and Crane 2,900. The lower figure leaves out 1,200 children, as the South Carolina dossier shows. With them included, about a quarter of all enslaved people were Native.",

@@ -1,0 +1,42 @@
+{
+ "verdict": "fix",
+ "issues": [
+  {
+   "severity": "important",
+   "where": "pins.ts nameSpot() and priceName(), where.ts ORDER; zooming to the Lesser Antilles at 1440x900, and the opening view at all sizes",
+   "problem": "The first point of round 1 is only half fixed. Blocks now stay beside their islands, but some islands still have no name up close, and some names stand beside another island's block.\n- St Vincent: I centred the map on it at widths 7, 5, 4, 3.5 and 3. Its name was missing every time, with clear water all round. The island carries only 'Garifuna 1796' and 'Kalinago', while tiny Bequia is named. At width 3.5 'Kalinago' stands about 5 px above the block of 11,853 enslaved people, so that block reads as the Kalinago's.\n- St Thomas: centred at width 5 it has no name. 'St John 1789' lies under both blocks.\n- Antigua and Barbuda have no record. At width 10 centred on Martinique, Montserrat's block of 8,310 enslaved people stood against Antigua, right under the name 'Antigua'. At width 14 it stood under 'Barbuda'. This varies with how the map was reached; on one later visit it stood correctly at Montserrat.\n- Dominica was unnamed at width 3.5.\n- In the opening view 13 of 26 blocks have no name at 1440, Puerto Rico among them. At 720 it is 13 of 23. At 390 it is 17 of 19, Cuba included.",
+   "fix": "Three causes are in the code:\n1. Names ranked 21 or later are dropped once their cost passes 110. St Vincent is exactly 21. From width 14 inwards, give every place with a block the same priority as the first group, so its name goes only if there is truly no free spot.\n2. The guard against standing near another place's block runs only for names that have a block of their own ('if (plate)'). Apply it to Kalinago, Antigua, Barbuda, Saba, Anguilla and Tortola too.\n3. A block may stand beside another island for a cost of only 45. Forbid it when that island has no record.\nName Cuba on the phone and Puerto Rico at 1440. Then test by script: centre on every place at widths 14, 10, 7, 5, 3.5 and 3, reached both by wheel and by jump. Require its name to show and no other name to be nearer to its block."
+  },
+  {
+   "severity": "important",
+   "where": "key.ts set() and edge(), table.css .tbl-shelf; 1440x900 with Land or Events switched on",
+   "problem": "The key looks broken at the reader's first click. Turning on Land scrolls the key sideways. The People key goes out of sight and leaves the scraps '00' and 'ated' at the left edge. At the right the new key is cut off: 'Held by a Native nation or by', 'Only claimed, by the crown o', 'Who held it is no'. That is the sentence that explains claimed land against held land. With Events on, one long line runs off the edge ('with no room fo') above an empty strip, and the People key is gone although there is room for it. With all four layers on, both faults show together. The cause: the shelf scrolls before its 74 px margin for the button is applied. I measured scrollLeft 417 where the end is 491.",
+   "fix": "Set the margin before scrolling, and always stop at the start of a layer's key, never in the middle of a word. Wrap the Events sentence to about 200 px so that People, Trade and Events fit together. For Land, shorten or fold People's second column so that the four colours of people never leave the view while People is on. Check all 16 combinations at 1440 and 1200 for cut words."
+  },
+  {
+   "severity": "minor",
+   "where": "key.ts, 'Come closer for its count' beside the white dot; opening view at 1440",
+   "problem": "The sentence is untrue for every white dot in that view. The four dots are Marie-Galante, Les Saintes, Carriacou and Bequia. All are counted with another island, so coming closer never gives a count. Round 1 asked for this mark to be explained.",
+   "fix": "Say 'Counted with a neighbour, or come closer', or give the two cases different marks."
+  },
+  {
+   "severity": "minor",
+   "where": "lines.ts linesOf(), flat map without WebGL",
+   "problem": "St Croix's sugar is an estimate, but on the flat map it is drawn as a solid line, the form that stands for a count. The flat key does not mention estimates either.",
+   "fix": "Pass form 'hatched' when flow.kind is 'estimated', at 8 px or wider as the kit requires, and add 'Hatched: estimated' to the flat key."
+  },
+  {
+   "severity": "minor",
+   "where": "table.css .tbl-acts at 1200 px and wider; index.ts zoomBy()",
+   "problem": "'Go closer' is hidden on wide screens. After choosing St Vincent I pressed + three times and arrived south of Hispaniola, with St Vincent out of sight. A reader who picks a small island on a desk has no direct way to it except the wheel.",
+   "fix": "Show 'Go closer' on wide screens too, or let + move towards the chosen place while it is in view."
+  },
+  {
+   "severity": "minor",
+   "where": "pins.ts, 'Santo Domingo 1789' at 1440 after closing the page",
+   "problem": "The name runs off the east end of Hispaniola and its year lands on Puerto Rico. In the opening view the same name lies under both Santo Domingo's and Puerto Rico's blocks while Puerto Rico has no name.",
+   "fix": "Do not let a name lie on another place's land, and name Puerto Rico in the opening view."
+  }
+ ],
+ "checked": "I built the page myself and ran it under a strict content policy in Chromium with software WebGL. I used it at 1440x900, 720x900, 390x844 and 360x740, by mouse, touch emulation and keyboard, and in the flat fallback.\n\n**First look:** It is striking and clearly the table: a verdigris casting on a plum wood table, with fine white threads and coral strokes. Land alone and Trade alone are the strongest views. It could stand beside good museum work.\n\n**Round 1 points that are fixed:**\n- Jamaica, Cuba and Saint-Domingue stay clear with Land, with Events and with all layers on.\n- Saint-Domingue's ground and the Windward Passage are visible, and Jamaica's two routes can be followed.\n- The Kalinago and Garifuna names stand on clear water in the opening view.\n- The false 'no record' sentences are gone.\n- Trinidad and Puerto Rico now show one record in mark, hover text and page.\n- Narrow screens have a short key that is always visible, and each page I opened there leads with a sentence about the people.\n- The African regions are headed as people landed.\n- 'Whole view' uses the freed space after the page is closed.\n- Escape returned to St Vincent in the list.\n\nThe relief close up is better but still a little soft at width 3.\n\n**Numbers:**\n- All 32 blocks of people match data-1788.json in count, kind and year. They share one scale, 3.00 px a square at the opening.\n- Threads counted in the pixels: Saint-Domingue 16, Jamaica 6 on each route, Grenada 2, Barbados 1, St Kitts 2. All match the data. Antigua and Cuba were not cleanly measurable because other lines run close.\n- I read the text of all 91 pages by script. Every number before the source lists is in the data except the key's own units (1,000 people, 5,000 tonnes) and 15,450, which is quoted from a data note as a misprint.\n\n**Captives:** They are treated as people. Their strokes cannot be taken for sugar, and SlaveVoyages' model is named.\n\n**Colour-blind check:** In both simulations the gap in each block, the diamonds and the outline squares keep the groups apart, although Native and undivided remain close in colour (7 to 12).\n\n**Quality:** No text is under 13 px, no page overflows sideways, there were no page errors and nothing was requested from another host. The opening plays people first, then sugar, and is skipped with reduced motion. The slider says plainly that only 1788 is held, and it returns. The load is about 7.6 MB in all. The map was ready in about 2 seconds here and had full detail in about 10, with software graphics.\n\n**Not tested:** a real graphics card, Safari, Firefox, a real phone and a screen reader. I did not measure text contrast on the map pixel by pixel."
+}

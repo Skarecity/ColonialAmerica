@@ -71,7 +71,7 @@
    "checked_on": "2026-12-23",
    "usable": true,
    "usable_if": "The atlas stays non-commercial.",
-   "credit": "The Intra-American Slave Trade Database. 2022. SlaveVoyages. https://www.slavevoyages.org/american/database (accessed December 22, 2026). Used under CC BY-NC 3.0 US. Totals and groupings on this site are our own.",
+   "credit": "The Intra-American Slave Trade Database. 2022. SlaveVoyages. https://www.slavevoyages.org/american/database (accessed December 22 and 23, 2026). Used under CC BY-NC 3.0 US. Totals and groupings on this site are our own.",
    "credit_required": true,
    "terms_summary": "Numbers the site marks with an asterisk or \"(IMP)\" are imputed, which means its authors worked them out where the record gives none. They are under CC BY-NC 3.0 US: free to reuse and rework with credit, never commercially without written permission. Every figure we use is a sum of such numbers or is worked out from those sums, so the licence covers them all. Plain figures from historical documents are public domain, but we use none from here. Do not suggest that the Consortium endorses the atlas.",
    "used_in": [
@@ -97,6 +97,14 @@
      "tables": [
       "onward_by_port",
       "onward_routes"
+     ]
+    },
+    {
+     "dossier": "flow_slave_trade",
+     "source_id": "sv_ssc",
+     "items": [
+      "flow_slave_trade/obs/076",
+      "flow_slave_trade/obs/084"
      ]
     }
    ],
@@ -140,9 +148,9 @@
    "checked_on": "2026-12-23",
    "usable": true,
    "usable_if": "The atlas stays non-commercial.",
-   "credit": "The Trans-Atlantic Slave Trade Database. 2020. SlaveVoyages. https://www.slavevoyages.org/voyage/database (accessed December 22, 2026). Read together with The Intra-American Slave Trade Database (2022) on the site's \"All Voyages\" page. Used under CC BY-NC 3.0 US.",
+   "credit": "The Trans-Atlantic Slave Trade Database. 2020. SlaveVoyages. https://www.slavevoyages.org/voyage/database (accessed December 22 and 23, 2026). Read together with The Intra-American Slave Trade Database (2022) on the site's \"All Voyages\" page. Used under CC BY-NC 3.0 US.",
    "credit_required": true,
-   "terms_summary": "We take one thing from here: the average price of a captive in each quarter-century. The credit names two databases because the page searches them together. Values marked with an asterisk or \"(IMP)\" are imputed and under CC BY-NC 3.0 US: free to reuse and rework with credit, never commercially without written permission. The price carries no such mark, and the codebook lists it among the data variables. But the site works it out by adjusting recorded prices to the Jamaica market, so we treat it as under the same licence. Do not suggest that the Consortium endorses the atlas.",
+   "terms_summary": "We take two things from here: the average price of a captive in each quarter-century, and the South Sea Company's voyages. The credit names two databases because the page searches them together. Values marked with an asterisk or \"(IMP)\" are imputed and under CC BY-NC 3.0 US: free to reuse and rework with credit, never commercially without written permission. The South Sea Company's numbers of captives are marked \"(IMP)\". The price carries no such mark, and the codebook lists it among the data variables. But the site works it out by adjusting recorded prices to the Jamaica market, so we treat it as under the same licence. Do not suggest that the Consortium endorses the atlas.",
    "used_in": [
     {
      "dossier": "flow_slave_trade",
@@ -166,6 +174,14 @@
       "flow_slave_trade/obs/060",
       "flow_slave_trade/obs/061",
       "flow_slave_trade/obs/062"
+     ]
+    },
+    {
+     "dossier": "flow_slave_trade",
+     "source_id": "sv_ssc",
+     "items": [
+      "flow_slave_trade/obs/076",
+      "flow_slave_trade/obs/084"
      ]
     }
    ],
@@ -845,7 +861,7 @@
      "marked_source": "Sutherland, Population Distribution in Colonial America (1966), marked at Z 534-538",
      "linked_by": "1772 New Jersey Archives, 1st Series, X, pp. 452-453. From Stella H. Sutherland, Population Distribution in Colonial America, Columbia University Press, New York, 1936; reprinted AMS Press, Inc., New York, 1966, pp. 98-99.",
      "applies_to": "1772 only",
-     "note": "Less certain: the book is cited in full here without the mark. The note also names the New Jersey Archives, where the count could be read directly.",
+     "note": "Less certain: the book is cited in full here without the mark. The note also names the New Jersey Archives, where the count could be read directly. The count has since been read there: it covers eight of thirteen counties (71,023 people, new_jersey/obs/051 and obs/052) and carries no claim. The 122,003 is Sutherland's own total, probably partly estimated (our inference), so the credit to her stays.",
      "corpus_items": [
       "new_jersey/obs/031"
      ]
@@ -956,6 +972,7 @@
       "flow_rice_indigo_cochineal/obs/018",
       "flow_rice_indigo_cochineal/obs/019",
       "flow_rice_indigo_cochineal/obs/022",
+      "flow_rice_indigo_cochineal/obs/071",
       "south_carolina/obs/040",
       "south_carolina/obs/041",
       "south_carolina/obs/043",
@@ -1100,6 +1117,47 @@
     "To settle it, a person should open the DOI in an ordinary browser, read the \"Terms\" tab, and copy the licence line here. This also applies to the places gazetteer and raw data in the same collection.",
     "Two signs are search results only, not opened pages: the World Historical Gazetteer's terms, and a CC BY-SA 4.0 notice that covers the project's wiki rather than its data.",
     "credit_required is set to true as a precaution."
+   ]
+  },
+  {
+   "id": "newberry_county_boundaries",
+   "title": "Atlas of Historical County Boundaries",
+   "maker": "Newberry Library, Dr. William M. Scholl Center for American History and Culture; John H. Long, editor",
+   "year": "2012",
+   "holder": "Newberry Library, Chicago; copy at the Library of Congress",
+   "page_url": "https://www.loc.gov/item/2018487899/",
+   "rights_line": "Creative Commons CC0 \"No Rights Reserved\" license.",
+   "rights_read_at": "\"Rights advisory\" on the Library of Congress record for its copy, https://www.loc.gov/item/2018487899/",
+   "licence": "CC0 1.0",
+   "checked_on": "2026-12-23",
+   "usable": true,
+   "credit": "Atlas of Historical County Boundaries, Newberry Library, Chicago.",
+   "credit_required": false,
+   "terms_summary": "Free to use, change and republish. CC0 asks for no credit; we give it anyway. Take the files from the Library of Congress copy, whose record carries the rights line.",
+   "notes": [
+    "Nothing in the atlas is drawn from it yet. This row is here so that its borders can be used.",
+    "The read-me and metadata inside the files date from 2011 and still carry a non-commercial notice (Attribution-NonCommercial-ShareAlike). The Library of Congress record is later. See the disputes in research/dossiers/geodata_boundaries.json."
+   ]
+  },
+  {
+   "id": "paullin_wright_1932",
+   "title": "Atlas of the Historical Geography of the United States",
+   "maker": "Charles O. Paullin; edited by John K. Wright",
+   "year": "1932",
+   "holder": "Carnegie Institution of Washington, by the record of the scan",
+   "page_url": "https://archive.org/details/atlasofhistorica00paul",
+   "rights_line": "In copyright. Digitized with permission of rights holder",
+   "rights_read_at": "\"possible-copyright-status\" on the archive.org record of the University of Illinois scan, https://archive.org/metadata/atlasofhistorica00paul/metadata. The record also links to CC BY-NC-SA 4.0.",
+   "licence": "Not settled",
+   "checked_on": "2026-12-23",
+   "usable": false,
+   "why_not_usable": "The signs disagree. The record of the scan calls the book in copyright and offers it under CC BY-NC-SA 4.0. But the book was registered on 19 October 1932 (A 56885), so its United States copyright had to be renewed by October 1960, and we found no renewal in the printed lists for 1959 to 1961.",
+   "credit": "Charles O. Paullin and John K. Wright, Atlas of the Historical Geography of the United States (Carnegie Institution of Washington and American Geographical Society of New York, 1932)",
+   "credit_required": true,
+   "terms_summary": "Do not trace or reproduce its plates yet. Citing a fact from it, with credit, is fine.",
+   "notes": [
+    "To settle it, ask the Copyright Office for a renewal search, or use the plates under CC BY-NC-SA 4.0, which would bind whatever is traced from them: credit, no commercial use, and the same licence.",
+    "Our search was of scanned pages, for books and for maps, and proves nothing by itself. Copyright outside the United States was not checked."
    ]
   }
  ],

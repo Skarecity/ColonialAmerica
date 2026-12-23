@@ -355,12 +355,20 @@
     "unit": "tonnes per year",
     "formula": "138.3 thousand lb x 0.45359237"
    },
+   "text": "Indigo shipped from South Carolina. The figure comes from Lewis C. Gray, History of Agriculture in the Southern United States to 1860 (1933). Historical Statistics of the United States reprinted it.",
    "note": "First year of the series.",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "hs_full"
    ],
    "verification": "read_in_source",
-   "evidence": "129.6 28.5 3.8 19.9 63.1 138.3 62.2 138.3"
+   "evidence": "129.6 28.5 3.8 19.9 63.1 138.3 62.2 138.3",
+   "more_evidence": [
+    {
+     "source_id": "hs_full",
+     "evidence": "Series Z 432-434, 1747-1775, Lewis C. Gray, History of Agriculture in the Southern United States to I860, vol. II, Carnegie In- stitution of Washington, D.C., 1933, p. 1024 (copyright)"
+    }
+   ]
   },
   {
    "id": "flow_rice_indigo_cochineal/obs/018",
@@ -375,12 +383,20 @@
     "unit": "tonnes per year",
     "formula": "3.8 thousand lb x 0.45359237"
    },
+   "text": "Indigo shipped from South Carolina. The figure comes from Lewis C. Gray, History of Agriculture in the Southern United States to 1860 (1933). Historical Statistics of the United States reprinted it.",
    "note": "The trade almost died when peace returned.",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "hs_full"
    ],
    "verification": "read_in_source",
-   "evidence": "129.6 28.5 3.8 19.9 63.1 138.3 62.2 138.3"
+   "evidence": "129.6 28.5 3.8 19.9 63.1 138.3 62.2 138.3",
+   "more_evidence": [
+    {
+     "source_id": "hs_full",
+     "evidence": "Series Z 432-434, 1747-1775, Lewis C. Gray, History of Agriculture in the Southern United States to I860, vol. II, Carnegie In- stitution of Washington, D.C., 1933, p. 1024 (copyright)"
+    }
+   ]
   },
   {
    "id": "flow_rice_indigo_cochineal/obs/019",
@@ -395,12 +411,20 @@
     "unit": "tonnes per year",
     "formula": "894.5 thousand lb x 0.45359237"
    },
+   "text": "Indigo shipped from South Carolina and Georgia. The figure comes from Lewis C. Gray, History of Agriculture in the Southern United States to 1860 (1933). Historical Statistics of the United States reprinted it.",
    "note": "Seven Years War peak.",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "hs_full"
    ],
    "verification": "read_in_source",
-   "evidence": "517.7 (NA) 2 506.2 351.9 543.2 447.7 264.4 385.6 519.3 696.2 572.6 894.5 232.1 308.0"
+   "evidence": "517.7 (NA) 2 506.2 351.9 543.2 447.7 264.4 385.6 519.3 696.2 572.6 894.5 232.1 308.0",
+   "more_evidence": [
+    {
+     "source_id": "hs_full",
+     "evidence": "Series Z 432-434, 1747-1775, Lewis C. Gray, History of Agriculture in the Southern United States to I860, vol. II, Carnegie In- stitution of Washington, D.C., 1933, p. 1024 (copyright)"
+    }
+   ]
   },
   {
    "id": "flow_rice_indigo_cochineal/obs/020",
@@ -453,12 +477,20 @@
     "unit": "tonnes per year",
     "formula": "1122.2 thousand lb x 0.45359237"
    },
+   "text": "Indigo shipped from South Carolina. The figure comes from Lewis C. Gray, History of Agriculture in the Southern United States to 1860 (1933). Historical Statistics of the United States reprinted it.",
    "note": "Only about six and a half months, to 24 February: a rush before trade closed.",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "hs_full"
    ],
    "verification": "read_in_source",
-   "evidence": "759.8 454.1 573.1 416.6 2833.5 2 974.1 2 757.1 2 626.2 2 713.9 2 3289.5 1,122.2 747.2 720.6"
+   "evidence": "759.8 454.1 573.1 416.6 2833.5 2 974.1 2 757.1 2 626.2 2 713.9 2 3289.5 1,122.2 747.2 720.6",
+   "more_evidence": [
+    {
+     "source_id": "hs_full",
+     "evidence": "Series Z 432-434, 1747-1775, Lewis C. Gray, History of Agriculture in the Southern United States to I860, vol. II, Carnegie In- stitution of Washington, D.C., 1933, p. 1024 (copyright)"
+    }
+   ]
   },
   {
    "id": "flow_rice_indigo_cochineal/obs/023",
@@ -1969,23 +2001,34 @@
    "id": "flow_rice_indigo_cochineal/flw/004",
    "commodity": "rice",
    "from_place": "british_north_america",
-   "to_place": "british_west_indies",
+   "to_place": "west_indies",
    "from": 1770,
    "to": 1770,
    "value": 38066,
    "unit": "barrels",
-   "text": "Rice to the West Indies, British and foreign islands together. Much of it fed enslaved people.",
+   "text": "Rice to the West Indies. The column is headed \"British and foreign West Indies\", so foreign islands are counted in, but not apart. Much of it fed enslaved people.",
    "normalized": {
     "value": 9065,
     "unit": "tonnes per year",
     "formula": "38,066 barrels x 525 lb x 0.45359237 / 1000"
    },
    "source_ids": [
-    "sheff84"
+    "sheff84",
+    "sheff84c"
    ],
    "verification": "read_in_source",
    "evidence": "Rice * — 74073 barrels, at 2l. 5s. — [166661 5 || — — — 36296 & barrels — 81667 2 6 11 bls. _ 263 5 38066 z | ditto — 87674 12 6 [149453",
-   "recalled_part": "Who ate it is general knowledge."
+   "recalled_part": "Who ate it is general knowledge.",
+   "more_evidence": [
+    {
+     "source_id": "sheff84c",
+     "evidence": "Produce exported from the feveral Provinces of North America, the Iflands of Newfoundland, Bahama and Bermuda, between the sth Day of 1770, andthe sthof January, 1771."
+    },
+    {
+     "source_id": "sheff84c",
+     "evidence": "{BRITISH AND FOREIGN WEST INDIES. TOTAL OF EXPORTS FROM NORTH"
+    }
+   ]
   },
   {
    "id": "flow_rice_indigo_cochineal/flw/005",
