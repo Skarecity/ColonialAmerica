@@ -1,4 +1,4 @@
-import { type AreaGrid, REACH, areaAt } from './areas.ts';
+import { type AreaGrid, REACH, areaAt, paintGrid } from './areas.ts';
 import { type Sheet, isLand, loadSheet, nearness, read, standardHeight } from './relief.ts';
 import { HATCH, RING, type Strip, dashOf } from './ribbon.ts';
 import { rgb, type FlatArea, type FlatGround, type Ribbon, ringOf, type Stage, type StageOptions } from './stage.ts';
@@ -30,7 +30,7 @@ export function stageFlat(options: StageOptions): Stage {
   let [whole, part] = [null as Piece | null, null as Piece | null];
   /** The view that is about to be painted, and whether the painted one is out of date. */
   let [due, stale] = [null as Box | null, false];
-  let [timer, gone] = [0, false];
+  let [timer, waiting, gone] = [0, 0, false];
 
   function bake(box: Box, w: number, h: number): Piece {
     const image = Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -97,8 +97,11 @@ export function stageFlat(options: StageOptions): Stage {
   }
   function placeAreas() {
     if (makeGrid && sheets[0]) grid = makeGrid(sheets[0]);
-    inks = grid?.list.map(({ paint }) => [...rgb(paint.color), paint.alpha ?? 1]) ?? [];
+    ink();
   }
+  function ink() { inks = grid?.list.map(({ paint }) => [...rgb(paint.color), paint.alpha ?? 1]) ?? []; }
+  /** Painting takes a moment, so while the year is being dragged only the last one asked for is painted. */
+  function later() { clearTimeout(waiting); waiting = window.setTimeout(repaint, 90); }
   const load = async (name: 'wide' | 'near') => { const sheet = await loadSheet(name, options.height ?? standardHeight); if (!gone) sheets.push(sheet); };
   const ready = load('wide').then(() => { placeAreas(); repaint(); });
   const full = ready.then(() => load('near')).then(() => { stale = true; options.redraw(); });
@@ -179,12 +182,13 @@ export function stageFlat(options: StageOptions): Stage {
     heightAt: () => 0,
     isLand: (x, y) => isLand(sheets[0], sheets[1], x, y),
     setAreas(make) { makeGrid = make; placeAreas(); repaint(); },
+    paintAreas(paint) { if (grid) { paintGrid(grid, paint); ink(); later(); } },
     areas: () => grid,
     light(places) {
       stale ||= Boolean(grid?.list.some(({ properties: { place } }) => lit.has(place) !== places.has(place)));
       lit = places;
     },
-    setUniforms: repaint,
+    setUniforms: later,
     setRibbon(ribbon) { ribbons.set(ribbon.id, ribbon); },
     dropRibbon(id) { ribbons.delete(id); },
     draw(eye, seconds, moved) {
@@ -214,6 +218,7 @@ export function stageFlat(options: StageOptions): Stage {
     dispose() {
       gone = true;
       clearTimeout(timer);
+      clearTimeout(waiting);
       for (const sheet of sheets.splice(0)) { sheet.land.close(); sheet.shade.close(); }
       [whole, part, grid] = [null, null, null];
       canvas.remove();

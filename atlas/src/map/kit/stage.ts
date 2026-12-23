@@ -1,4 +1,4 @@
-import type { AreaGrid } from './areas.ts';
+import type { AreaGrid, PaintArea } from './areas.ts';
 import type { HeightOf, Sheet } from './relief.ts';
 import type { Strip } from './ribbon.ts';
 import type { Eye } from './view.ts';
@@ -58,6 +58,8 @@ export interface Stage {
   heightAt(x: number, y: number): number;
   isLand(x: number, y: number): boolean;
   setAreas(make: (ground: Sheet) => AreaGrid): void;
+  /** New colours for the same areas. */
+  paintAreas(paint: PaintArea): void;
   areas(): AreaGrid | null;
   light(places: Set<string>): void;
   setUniforms(values: Uniforms): void;

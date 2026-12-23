@@ -1,0 +1,84 @@
+// The whole atlas on one table: the map, its key, the years, the search, and the page of whatever the reader has chosen.
+import { type KeyboardEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { type AtlasData, loadAtlas } from './data/load.ts';
+import { AboutPage } from './map/AboutPage.tsx';
+import { sceneAt } from './map/scene.ts';
+import { type Subject, type TableMap, mountMap } from './map/TableMap.ts';
+import { PlacePage } from './pages/PlacePage.tsx';
+import { LayerKey } from './ui/LayerKey.tsx';
+import { Search } from './ui/Search.tsx';
+import { TimeSlider } from './ui/TimeSlider.tsx';
+import { atlas, useAtlas } from './ui/state.ts';
+
+export function App() {
+  const [data, setData] = useState<AtlasData | null>(null), [failed, setFailed] = useState<string | null>(null), [tries, setTries] = useState(0);
+  useEffect(() => {
+    let live = true;
+    setFailed(null);
+    loadAtlas().then((found) => live && setData(found), (error: Error) => live && setFailed(error.message));
+    return () => { live = false; };
+  }, [tries]);
+  if (data) return <Table data={data} />;
+  return (
+    <main className="tbl">
+      {failed ? <div className="tbl-notice" role="alert"><p>{failed}</p><button type="button" className="tbl-button" onClick={() => setTries(tries + 1)}>Try again</button></div>
+        : <p className="tbl-wait" role="status">Laying out the map</p>}
+    </main>
+  );
+}
+
+function Table({ data }: { data: AtlasData }) {
+  const { year, place, layers, good } = useAtlas();
+  const [subject, setSubject] = useState<Subject | null>(null), [flat, setFlat] = useState(false);
+  const frame = useRef<HTMLElement>(null), host = useRef<HTMLDivElement>(null), map = useRef<TableMap | null>(null);
+  const scene = useMemo(() => sceneAt(data, year, good), [data, year, good]);
+  const paged = place !== null || subject !== null;
+
+  useLayoutEffect(() => {
+    const ids = new Set(data.places.map(({ id }) => id));
+    if (atlas.get().good === null) atlas.setGood('sugar');
+    return atlas.start((id) => ids.has(id));
+  }, [data]);
+  useEffect(() => { if (place) setSubject(null); }, [place]);
+
+  /** What the page and the panels cover of the map. On a narrow screen the sheet counts at its low height whether it is open or not, so
+   *  that opening and closing it never moves the map under the reader's hand. */
+  const cover = useCallback(() => {
+    const table = frame.current!, title = table.querySelector<HTMLElement>('.tbl-title')!, key = table.querySelector<HTMLElement>('.tbl-key');
+    const [w, h] = [table.clientWidth, table.clientHeight], open = table.querySelector('.tbl-page') !== null;
+    if (w >= 1200) { const right = open ? parseFloat(getComputedStyle(table).getPropertyValue('--page')) || 0 : 0; map.current?.setPadding({ top: 10, right, bottom: 6, left: 0 }, { right }); return; }
+    const sheet = h < 560 ? 56 : w < 520 ? 218 : 180;
+    table.style.setProperty('--title', `${title.offsetHeight}px`);
+    table.style.setProperty('--sheet', `${sheet}px`);
+    map.current?.setPadding({ top: title.offsetHeight + (h < 560 ? 26 : 100), right: 0, bottom: sheet, left: 0 }, { top: title.offsetHeight + (key?.offsetHeight ?? 0), bottom: open ? sheet : 0 });
+  }, []);
+
+  useEffect(() => {
+    const made = mountMap(host.current!, data, { open: (id) => atlas.open(id), about: (next) => { atlas.close(); setSubject(next); }, kind: (kind) => setFlat(kind === 'flat') });
+    map.current = made;
+    cover();
+    const watch = new ResizeObserver(cover);
+    for (const part of [frame.current!, ...frame.current!.querySelectorAll('.tbl-title, .tbl-key')]) watch.observe(part);
+    return () => { watch.disconnect(); made.dispose(); map.current = null; };
+  }, [data, cover]);
+  useEffect(() => map.current?.setScene(scene, layers), [scene, layers]);
+  useLayoutEffect(cover, [paged, cover]);
+  useEffect(() => { if (!subject) map.current?.select(place); }, [place, subject]);
+
+  const close = () => { if (place) atlas.close(); setSubject(null); };
+  const keys = (event: KeyboardEvent) => { if (event.key === 'Escape' && !event.defaultPrevented && paged) close(); };
+  return (
+    <main className="tbl" ref={frame} data-flat={flat} onKeyDown={keys}>
+      <div className="tbl-board" />
+      <header className="tbl-title">
+        <h1>The Caribbean, {year}</h1>
+        <p>Who lived here, who was brought here from Africa, and the goods that were shipped away.</p>
+      </header>
+      <Search places={data.places} />
+      <LayerKey data={data} />
+      <TimeSlider coverage={data.coverage} data={data} />
+      <div className="tbl-map" ref={host} />
+      {place ? <PlacePage id={place} year={year} data={data} /> : subject && <AboutPage subject={subject} scene={scene} data={data} openPlace={atlas.open} about={setSubject} close={close} />}
+    </main>
+  );
+}

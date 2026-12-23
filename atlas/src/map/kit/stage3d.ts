@@ -2,7 +2,7 @@ import {
   AdditiveBlending, BufferAttribute, BufferGeometry, Camera, DataTexture, DynamicDrawUsage, FloatType, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh,
   NormalBlending, RedFormat, RGBAFormat, Scene, ShaderMaterial, Sphere, Texture, UnsignedByteType, Vector2, Vector3, Vector4, WebGLRenderer, type IUniform,
 } from 'three';
-import { type AreaGrid, REACH } from './areas.ts';
+import { type AreaGrid, REACH, paintGrid } from './areas.ts';
 import { groundFragment, groundVertex, plainRibbon, ribbonFragment, ribbonVertex } from './glsl.ts';
 import { FADE, NEAR, WIDE, isLand, loadSheet, nearness, read, type Sheet, standardHeight } from './relief.ts';
 import { RING, type Strip } from './ribbon.ts';
@@ -125,9 +125,9 @@ export function stage3d(options: StageOptions): Stage {
     (own.tAreas!.value as Texture).dispose();
     show(texture, own.tAreas!);
     (own.uAreaBox!.value as Vector4).fromArray(grid.box);
-    paintAreas();
+    colourAreas();
   }
-  function paintAreas() {
+  function colourAreas() {
     const data = paints.image.data as Float32Array;
     grid?.list.forEach(({ properties, paint, soft }, i) => {
       data.set([...rgb(paint.color), paint.alpha ?? 1], i * 4);
@@ -155,8 +155,9 @@ export function stage3d(options: StageOptions): Stage {
     },
     isLand: (x, y) => isLand(sheets.wide, sheets.near, x, y),
     setAreas(make) { makeGrid = make; placeAreas(); },
+    paintAreas(paint) { if (grid) { paintGrid(grid, paint); colourAreas(); } },
     areas: () => grid,
-    light(places) { lit = places; paintAreas(); },
+    light(places) { lit = places; colourAreas(); },
     setUniforms(values) { for (const [name, value] of Object.entries(values)) (own[name] ?? (material.uniforms[name] = own[name] = { value: 0 })).value = uniform(value); },
     setRibbon(ribbon) {
       let mesh = ribbons.get(ribbon.id);

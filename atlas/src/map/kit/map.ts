@@ -1,5 +1,5 @@
 import { project, unproject } from '../../model/projection.ts';
-import { type AreaData, type AreaPaint, type AreaProperties, areaAt, gridAreas } from './areas.ts';
+import { type AreaData, type AreaPaint, type AreaProperties, type PaintArea, areaAt, gridAreas } from './areas.ts';
 import { controls } from './controls.ts';
 import { stageFlat } from './flat.ts';
 import { Labels, type PlaceSpec } from './labels.ts';
@@ -11,7 +11,7 @@ import type { Ribbon, RibbonStyle, Stage, StageOptions, Uniforms } from './stage
 import { Eye, type Frame, type Limits, type LonLat, type Padding, type View, fit, keep } from './view.ts';
 import './map.css';
 
-export type { AreaData, AreaPaint, AreaProperties, LonLat, Padding, PlaceSpec, RibbonStyle, View };
+export type { AreaData, AreaPaint, AreaProperties, PaintArea, LonLat, Padding, PlaceSpec, RibbonStyle, View };
 export type { Flat, FlatGround, Form } from './stage.ts';
 
 export interface RibbonSpec extends RibbonStyle {
@@ -23,7 +23,7 @@ export interface RibbonSpec extends RibbonStyle {
  *  tell who held it and who claimed it; either may be missing. 'undrawn' is land that no area covers: this map does not show who held
  *  it, which is not the same as finding no record. From the keyboard, x and y are where the place, or the middle of what shows of the
  *  route, will be once the map has brought it into view. */
-export interface Hit { type: 'place' | 'ribbon' | 'area' | 'undrawn'; id: string; held?: AreaProperties; claim?: AreaProperties; x: number; y: number; by: 'mouse' | 'touch' | 'keyboard' }
+export interface Hit { type: 'place' | 'ribbon' | 'area' | 'undrawn'; id: string; held?: AreaProperties; claim?: AreaProperties; bare?: AreaProperties; x: number; y: number; by: 'mouse' | 'touch' | 'keyboard' }
 /** Where to fly: a place or route by its id, places to hold in view, or a point. */
 export type Target = string | { hold: LonLat[] } | { lon: number; lat: number };
 
@@ -67,6 +67,7 @@ export function createMap(container: HTMLElement, options: MapOptions) {
 
   const ribbons = new Map<string, { spec: RibbonSpec; ribbon: Ribbon }>();
   let areas: Parameters<Stage['setAreas']>[0] | null = null;
+  let recolour = (_paint: PaintArea) => {};
   let [pointed, chosen] = [null as Hit | null, null as string | null];
   let [touched, gone, stale, shown] = [false, false, true, false];
   /** Every route as it lies on the screen now. */
@@ -257,9 +258,11 @@ export function createMap(container: HTMLElement, options: MapOptions) {
     const ground = now.toGround(x, y, low);
     const grid = stage.areas();
     if (!grid || !ground || !stage.isLand(...ground)) return null;
-    const of = (claimed: boolean) => { const { index } = areaAt(grid, ...ground, claimed); return index ? grid.list[index]!.properties : undefined; };
+    const of = (claimed: boolean) => { const { index } = areaAt(grid, ...ground, claimed), area = grid.list[index]!; return index && area.paint.alpha !== 0 ? area.properties : undefined; };
     const [held, claim] = [of(false), of(true)];
-    return { type: held || claim ? 'area' : 'undrawn', id: (held ?? claim)?.place ?? '', held, claim, x, y, by };
+    // Ground that is on the map but has no colour this year: nobody is known to have held it, which the page then says.
+    const bare = held || claim ? undefined : grid.list[areaAt(grid, ...ground, false).index]!.properties;
+    return { type: held || claim || bare?.both ? 'area' : 'undrawn', id: (held ?? claim ?? bare)?.place ?? '', held, claim, x, y, by, ...(bare?.both && { bare }) };
   }
 
   // ---- Pointing and picking ----
@@ -274,7 +277,7 @@ export function createMap(container: HTMLElement, options: MapOptions) {
   function point(hit: Hit | null) {
     element.dataset.over = String(hit !== null);
     // Ground held and ground only claimed can belong to the same place, so the name alone does not tell whether something changed.
-    if (hit && pointed ? (['type', 'id', 'held', 'claim'] as const).every((key) => hit[key] === pointed![key]) : hit === pointed) return;
+    if (hit && pointed ? (['type', 'id', 'held', 'claim', 'bare'] as const).every((key) => hit[key] === pointed![key]) : hit === pointed) return;
     pointed = hit;
     mark();
     options.onHover?.(hit);
@@ -317,7 +320,9 @@ export function createMap(container: HTMLElement, options: MapOptions) {
     },
     removeRibbon(id: string) { ribbons.delete(id); strips.delete(id); stage.dropRibbon(id); list.drop(id); redraw(); },
     /** Drape areas on the ground. The GLSL reads them as `g.held` and `g.claim`. */
-    setAreas(data: AreaData, paint: (area: AreaProperties) => AreaPaint) { areas = (ground) => gridAreas(data, paint, ground); stage.setAreas(areas); redraw(); },
+    setAreas(data: AreaData, paint: PaintArea) { let colours = paint; areas = (ground) => gridAreas(data, colours, ground); recolour = (next) => { colours = next; }; stage.setAreas(areas); redraw(); },
+    /** New colours for the same areas, as when the year changes. */
+    paintAreas(paint: PaintArea) { recolour(paint); stage.paintAreas(paint); redraw(); },
     setUniforms(values: Uniforms) { Object.assign(drawing.uniforms!, values); stage.setUniforms(values); redraw(); },
     /** Mark a place, route or area as the one being read about, or none. */
     select(id: string | null) { chosen = id; mark(); },

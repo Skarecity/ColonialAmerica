@@ -4,15 +4,19 @@ import { WIDE, type Sheet, read } from './relief.ts';
 import type { Box } from './view.ts';
 
 /** What the kit needs to know of an area. Anything else in the file is passed on to the designer untouched. */
-export interface AreaProperties { place: string; id?: string; holder?: string; holderKind?: 'empire' | 'nation' | 'maroon'; level?: 'documented' | 'inferred' | 'claimed'; note?: string }
+export interface AreaProperties { place: string; id?: string; holder?: string; holderKind?: 'empire' | 'nation' | 'maroon'; level?: 'documented' | 'inferred' | 'claimed'; note?: string;
+  /** The same outline serves for whoever held it and for whoever claimed it. Its paint is asked for twice, once for each. */
+  both?: true }
+export type Side = 'held' | 'claim';
 /** How to paint one area. `soft` is how much of the way from its border to its middle the colour takes to reach full strength: 0
  *  is a hard edge, 1 fades all the way in. A shore is not a border, so nothing fades there. `kind` is any number the designer's GLSL wants to tell areas apart by. */
 export interface AreaPaint { color: string; alpha?: number; soft?: number; kind?: number }
+export type PaintArea = (area: AreaProperties, side: Side) => AreaPaint;
 export type AreaData = FeatureCollection<Polygon | MultiPolygon, AreaProperties>;
 
 /** Areas as a grid the graphics card can look things up in. Each cell holds four bytes: the number of the area that held it, how
  *  far it is from that area's nearest border on land, then the same for the area that claimed it. `soft` is in map units. */
-export interface AreaGrid { box: Box; width: number; height: number; cells: Uint8Array; list: { properties: AreaProperties; paint: AreaPaint; soft: number }[] }
+export interface AreaGrid { box: Box; width: number; height: number; cells: Uint8Array; list: { properties: AreaProperties; side: Side; paint: AreaPaint; soft: number; /** From its border to its middle, in map units. */ deep: number }[] }
 
 const CELL = 0.015;
 /** Distances to a border are measured up to this many map units. */
@@ -29,14 +33,17 @@ const INLAND = 0.08;
 type Point = [x: number, y: number];
 
 /** Rasterise. History rule: ground held and ground claimed are kept apart, so that a claim can never paint over a holder. */
-export function gridAreas(data: AreaData, paint: (properties: AreaProperties) => AreaPaint, ground: Sheet): AreaGrid {
-  const list: AreaGrid['list'] = [{ properties: { place: '' }, paint: { color: '#000000', alpha: 0 }, soft: 0 }];
+export function gridAreas(data: AreaData, paint: PaintArea, ground: Sheet): AreaGrid {
+  const list: AreaGrid['list'] = [{ properties: { place: '' }, side: 'held', paint: { color: '#000000', alpha: 0 }, soft: 0, deep: 0 }];
   const shapes = data.features.map(({ properties, geometry }) => {
-    list.push({ properties, paint: paint(properties), soft: 0 });
+    list.push({ properties, side: properties.level === 'claimed' ? 'claim' : 'held', paint: list[0]!.paint, soft: 0, deep: 0 });
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
     const rings = polygons.flat().map((ring) => thin(ring.map(([lon, lat]) => project(lon!, lat!))));
     return { claim: properties.level === 'claimed' ? 2 : 0, holder: properties.holder, rings, crossings: levels(rings) };
   });
+  /** For each area that serves for both, the number it has as a claim. */
+  const twin = new Uint8Array(256);
+  data.features.forEach(({ properties }, i) => { if (properties.both) { twin[i + 1] = list.length; list.push({ ...list[i + 1]!, side: 'claim' }); } });
   if (list.length > 256) throw new Error('at most 255 areas');
   const points = shapes.flatMap((shape) => shape.rings.flat());
   const edge = (axis: 0 | 1, sign: 1 | -1) => sign * points.reduce((most, p) => Math.max(most, sign * p[axis]), -Infinity);
@@ -92,7 +99,7 @@ export function gridAreas(data: AreaData, paint: (properties: AreaProperties) =>
     if (index && away > deepest[index]!) deepest[index] = away;
     cells[c * 2 + 1] = Math.round(away / REACH * 255);
   }
-  list.forEach((entry, i) => { entry.soft = (entry.paint.soft ?? 0) * deepest[i]!; });
+  list.forEach((entry, i) => { entry.deep = deepest[i]!; });
   // Grow each area over its own shore, a cell at a time, but never inland, save over the river mouths that the relief takes for land:
   // ground in neither layer that is shut in from two sides.
   const beside = [-4, 4, -width * 4, width * 4];
@@ -107,7 +114,19 @@ export function gridAreas(data: AreaData, paint: (properties: AreaProperties) =>
       rim = next;
     }
   }
-  return { box, width, height, cells, list };
+  for (let c = 0; c < cells.length; c += 4) { const claim = twin[cells[c]!]!; if (claim) { cells[c + 2] = claim; cells[c + 3] = cells[c + 1]!; list[claim]!.deep = list[cells[c]!]!.deep; } }
+  const grid = { box, width, height, cells, list };
+  paintGrid(grid, paint);
+  return grid;
+}
+
+/** Give every area its colour again. Where the areas lie does not change, so this is quick enough to do for every year. */
+export function paintGrid(grid: AreaGrid, paint: PaintArea): void {
+  grid.list.forEach((entry, i) => {
+    if (i === 0) return;
+    entry.paint = paint(entry.properties, entry.side);
+    entry.soft = (entry.paint.soft ?? 0) * entry.deep;
+  });
 }
 
 /** The area at a point: its number and how far inside its border the point lies. The same sums as `findArea` in glsl.ts. */

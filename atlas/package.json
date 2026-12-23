@@ -10,8 +10,10 @@
     "dev": "vite",
     "build": "vite build",
     "test": "vitest run",
+    "test:e2e": "vite build && NODE_PATH=$(npm root -g) playwright test",
     "typecheck": "tsc --noEmit",
-    "data": "node pipeline/compile.ts"
+    "data": "node pipeline/compile.ts",
+    "stories": "node pipeline/stories.ts"
   },
   "dependencies": {
     "d3-geo": "3.1.2",

@@ -1,0 +1,149 @@
+// The built atlas in a real browser, from a folder address as on the published site.
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import { type Server, createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import type { AddressInfo } from 'node:net';
+import { extname, join } from 'node:path';
+
+// Playwright is installed beside the project, not in it, so only what is used here is described.
+interface Box { x: number; y: number; width: number; height: number }
+interface Locator {
+  first(): Locator; click(): Promise<void>; focus(): Promise<void>; count(): Promise<number>; boundingBox(): Promise<Box | null>;
+  allTextContents(): Promise<string[]>; getAttribute(name: string): Promise<string | null>; selectOption(value: string): Promise<unknown>;
+}
+interface Page {
+  goto(url: string): Promise<unknown>; locator(css: string, how?: { hasText?: string | RegExp }): Locator; url(): string; setViewportSize(size: { width: number; height: number }): Promise<void>;
+  on(event: 'pageerror', listen: (error: Error) => void): void; on(event: 'console', listen: (message: { type(): string; text(): string; location(): { url: string } }) => void): void; on(event: 'request', listen: (request: { url(): string }) => void): void;
+  evaluate<T>(run: () => T): Promise<T>; addInitScript(run: () => void): Promise<void>; waitForTimeout(ms: number): Promise<void>;
+  keyboard: { press(key: string): Promise<void> }; mouse: { move(x: number, y: number, how?: { steps: number }): Promise<void>; down(): Promise<void>; up(): Promise<void>; click(x: number, y: number): Promise<void> };
+}
+interface Expect { toBe(value: unknown): Promise<void>; toEqual(value: unknown): Promise<void>; toContain(value: unknown): Promise<void>; toHaveText(value: string | RegExp): Promise<void>; toHaveCount(n: number): Promise<void>; toHaveURL(value: RegExp): Promise<void>; toBeVisible(how?: { timeout: number }): Promise<void>; toBeFocused(): Promise<void>; toBeGreaterThan(n: number): Promise<void> }
+interface Test {
+  (name: string, run: (given: { page: Page }) => Promise<void>): void;
+  beforeAll(run: () => Promise<void>): void; afterAll(run: () => void): void; beforeEach(run: (given: { page: Page }) => Promise<void>): void; afterEach(run: () => void): void;
+}
+const { test, expect } = createRequire(import.meta.url)('playwright/test') as { test: Test; expect: ((value: unknown) => Expect) & { poll(read: () => Promise<unknown>, how?: { timeout: number }): Expect } };
+
+const DIST = join(import.meta.dirname, '../../dist'), FOLDER = '/some/folder/';
+const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
+let server: Server, home = '';
+test.beforeAll(async () => {
+  if (!existsSync(join(DIST, 'index.html'))) throw new Error('Build the atlas first: npm run build');
+  server = createServer((request, response) => {
+    const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+    const file = join(DIST, pathname === FOLDER ? 'index.html' : pathname.startsWith(FOLDER) ? decodeURIComponent(pathname.slice(FOLDER.length)) : '..');
+    if (!file.startsWith(join(DIST, '/')) || !existsSync(file) || statSync(file).isDirectory()) { response.writeHead(404).end(); return; }
+    response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
+    createReadStream(file).pipe(response);
+  });
+  await new Promise<void>((done) => server.listen(0, done));
+  home = `http://localhost:${(server.address() as AddressInfo).port}${FOLDER}`;
+});
+test.afterAll(() => { server.closeAllConnections(); server.close(); });
+
+/** Every test also checks these two at its end: nothing went wrong, and nothing was fetched from anywhere else. */
+let faults: string[] = [], elsewhere: string[] = [];
+test.beforeEach(async ({ page }) => {
+  [faults, elsewhere] = [[], []];
+  page.on('pageerror', (error) => faults.push(error.message));
+  // Most places have no written story yet; the page asks for one and is told so.
+  page.on('console', (message) => { if (message.type() === 'error' && !message.location().url.includes('/data/story/')) faults.push(message.text()); });
+  page.on('request', (request) => { if (!/^(data|blob):/.test(request.url()) && !request.url().startsWith(home)) elsewhere.push(request.url()); });
+});
+test.afterEach(async () => {
+  if (faults.length || elsewhere.length) throw new Error([...faults, ...elsewhere.map((url) => `asked another address: ${url}`)].join('\n'));
+});
+
+const ready = (page: Page) => expect(page.locator('.map-kit[data-state="ready"]')).toBeVisible({ timeout: 60_000 });
+const places = async (page: Page) => (await page.locator('.map-list ul[aria-label="Places"] button').allTextContents()).sort();
+const noWebGL = (page: Page) => page.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) { return kind.startsWith('webgl') ? null : (get as (...all: unknown[]) => unknown).call(this, kind, ...rest); } as typeof get; });
+
+test('the map draws, and a click on Barbados opens it', async ({ page }) => {
+  await page.goto(home);
+  await ready(page);
+  await expect(page.locator('h1')).toHaveText('The Caribbean, 1788');
+  await expect(page.locator('.tbl').first()).toBeVisible();
+  const name = page.locator('.tbl-name:not([data-off])', { hasText: 'Barbados' });
+  await expect(name).toBeVisible({ timeout: 20_000 });
+  await page.waitForTimeout(500);
+  const box = (await name.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.locator('.tbl-page h2').first()).toHaveText('Barbados');
+  await expect(page).toHaveURL(/#barbados-1788$/);
+  await page.locator('.tbl-close', { hasText: 'Close' }).click();
+  await expect(page.locator('.tbl-page')).toHaveCount(0);
+  await expect(page).toHaveURL(/#map-1788$/);
+});
+
+test('Barbados opens from the keyboard, and Escape goes back to where the reader was', async ({ page }) => {
+  await page.goto(home);
+  await ready(page);
+  const entry = page.locator('.map-list button[data-id="barbados"]');
+  await page.locator('.tbl-skip').focus();
+  for (let i = 0; i < 90 && await page.evaluate(() => (document.activeElement as HTMLElement).dataset.id) !== 'barbados'; i += 1) await page.keyboard.press('Tab');
+  await expect(entry).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.tbl-page h2').first()).toHaveText('Barbados');
+  await expect(page.locator('.tbl-page h2').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.tbl-page')).toHaveCount(0);
+  await expect(entry).toBeFocused();
+});
+
+test('an address opens its place, and an address of nowhere opens the map at 1788', async ({ page }) => {
+  await page.goto(`${home}#barbados-1700`);
+  await expect(page.locator('.tbl-page h2').first()).toHaveText('Barbados');
+  await expect(page.locator('h1')).toHaveText('The Caribbean, 1700');
+  await page.goto('about:blank');
+  await page.goto(`${home}#nowhere-9999`);
+  await ready(page);
+  await expect(page.locator('h1')).toHaveText('The Caribbean, 1788');
+  await expect(page.locator('.tbl-page')).toHaveCount(0);
+});
+
+test('without WebGL, and on a phone, the flat map has the same places, years and pages', async ({ page }) => {
+  await page.goto(`${home}#map-1700`);
+  await ready(page);
+  await expect(page.locator('.tbl').first()).toBeVisible();
+  const raised = await places(page);
+  if (raised.length < 40) throw new Error(`only ${raised.length} places`);
+  await page.goto('about:blank');
+  await noWebGL(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${home}#map-1700`);
+  await ready(page);
+  await expect(page.locator('.tbl[data-flat="true"]')).toBeVisible();
+  await expect.poll(() => places(page)).toEqual(raised);
+  await page.locator('.tbl-years').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('h1')).toHaveText('The Caribbean, 1701');
+  await page.locator('.map-list button[data-id="barbados"]').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.tbl-page h2').first()).toHaveText('Barbados');
+});
+
+test('the slider runs through every year with all layers on and nothing fails', async ({ page }) => {
+  await noWebGL(page);
+  await page.goto(home);
+  await ready(page);
+  for (const layer of ['Land', 'Events']) await page.locator('.tbl-switch', { hasText: layer }).click();
+  await page.locator('.tbl-goods select').selectOption('');
+  const { x, y, width, height } = (await page.locator('.tbl-years').boundingBox())!, middle = y + height / 2;
+  await page.mouse.move(x + 11 + (width - 22) * ((1788 - 1492) / 312), middle);
+  await page.mouse.down();
+  await page.mouse.move(x + 2, middle, { steps: 160 });
+  await expect(page.locator('h1')).toHaveText('The Caribbean, 1492');
+  await page.mouse.move(x + width - 2, middle, { steps: 330 });
+  await page.mouse.up();
+  await expect(page.locator('h1')).toHaveText('The Caribbean, 1804');
+  await expect(page).toHaveURL(/#map-1804$/);
+});
+
+test('the raised map takes a new year and a new layer without an error', async ({ page }) => {
+  await page.goto(home);
+  await ready(page);
+  await page.locator('.tbl-switch', { hasText: 'Land' }).click();
+  await page.locator('.tbl-years').focus();
+  for (const key of ['Home', 'PageUp', 'PageUp', 'End', 'PageDown', 'ArrowLeft']) { await page.keyboard.press(key); await page.waitForTimeout(150); }
+  await expect(page.locator('h1')).toHaveText('The Caribbean, 1793');
+});

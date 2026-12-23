@@ -1,9 +1,9 @@
 import { DataUtils } from 'three';
-import meta from '../../../public/relief/caribbean/meta.json';
-import nearLand from '../../../public/relief/caribbean/land.webp';
-import nearShade from '../../../public/relief/caribbean/shade.webp';
 import bounds from './relief/bounds.json';
 import nearGround from './relief/near-ground.webp';
+import nearLand from './relief/near-land.webp';
+import nearShade from './relief/near-shade.webp';
+import meta from './relief/near.json';
 import wideGround from './relief/wide-ground.webp';
 import wideLand from './relief/wide-land.webp';
 import wideShade from './relief/wide-shade.webp';
