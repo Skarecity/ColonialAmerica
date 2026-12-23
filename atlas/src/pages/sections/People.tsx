@@ -2,8 +2,7 @@
 import { area, line } from 'd3-shape';
 import { type PointerEvent, type ReactNode, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { PageFact, PageFlow, PlaceRow } from '../../model/data.ts';
-import { range } from '../../model/rules.ts';
-import type { Kind } from '../../model/types.ts';
+import { type Look, lookOf, range, UNREAD } from '../../model/rules.ts';
 import { Cited } from '../cite.tsx';
 import type { SectionProps } from '../types.ts';
 import {
@@ -145,7 +144,7 @@ function Chart({ data, year, built, hatch }: { data: PeopleData; year: number; b
           {data.lines.map((join) => <Join key={`${join.from.id} ${join.to.id}`} join={join} at={at} />)}
           {[...rows].sort((a, b) => Number(isWhole(b)) - Number(isWhole(a))).map((row) => {
             const [low, high] = range(row)!;
-            return <Mark key={row.id} id={row.id} group={row.group} kind={row.kind} small={!isWhole(row)} ring={row === fact || ringed.has(row.id)} hatch={hatch} x={at.x(row.year)} top={at.people.y(high)} foot={at.people.y(low)} />;
+            return <Mark key={row.id} id={row.id} group={row.group} kind={lookOf(row)} small={!isWhole(row)} ring={row === fact || ringed.has(row.id)} hatch={hatch} x={at.x(row.year)} top={at.people.y(high)} foot={at.people.y(low)} />;
           })}
         </Plot>
         <Reading item={fact} />
@@ -162,8 +161,8 @@ function Chart({ data, year, built, hatch }: { data: PeopleData; year: number; b
             const bar = { x: from, width: Math.max(3, to - from) };
             const { y, base } = at.arrivals;
             return (
-              <g key={one.id} className="pg-people-mark" data-item={one.id} data-kind={one.kind} data-ring={one === flow || undefined} style={{ color: 'var(--conch)' }}>
-                <rect {...bar} y={y(low)} height={Math.max(0, base - y(low))} fill={fillOf(one.kind, 'conch', hatch)} />
+              <g key={one.id} className="pg-people-mark" data-item={one.id} data-kind={lookOf(one)} data-ring={one === flow || undefined} style={{ color: 'var(--conch)' }}>
+                <rect {...bar} y={y(low)} height={Math.max(0, base - y(low))} fill={fillOf(lookOf(one), 'conch', hatch)} />
                 {high > low && <rect {...bar} y={y(high)} height={y(low) - y(high)} fill="currentColor" fillOpacity=".25" />}
               </g>
             );
@@ -237,10 +236,10 @@ function Join({ join: { from, to, style }, at }: { join: PeopleData['lines'][num
   );
 }
 
-const fillOf = (kind: Kind, colour: string, hatch: string) => (kind === 'counted' ? 'currentColor' : kind === 'estimated' ? `url(#${hatch}-${colour})` : 'var(--board)');
+const fillOf = (kind: Look, colour: string, hatch: string) => (kind === 'counted' ? 'currentColor' : kind === 'estimated' ? `url(#${hatch}-${colour})` : 'var(--board)');
 
-/** Counted is solid, estimated is hatched, modelled is a broken outline. Native people are diamonds. A range is a bar from its low end to its high one. */
-function Mark({ id, group, kind, small, ring, hatch, x, top, foot }: { id?: string; group: string; kind: Kind; small?: boolean; ring?: boolean; hatch: string; x: number; top: number; foot: number }) {
+/** Counted is solid, estimated is hatched, modelled is a broken outline, and one seen only in a search result an unbroken one. Native people are diamonds. A range is a bar from its low end to its high one. */
+function Mark({ id, group, kind, small, ring, hatch, x, top, foot }: { id?: string; group: string; kind: Look; small?: boolean; ring?: boolean; hatch: string; x: number; top: number; foot: number }) {
   const size = small ? 6 : 9;
   const [across, down] = group === 'african_all' ? [size * 0.6, size * 1.3] : group === 'mixed' || group === 'other' ? [size * 1.3, size * 0.6] : [size, size];
   const isRange = foot > top;
@@ -276,18 +275,18 @@ function Hatches({ id }: { id: string }) {
   );
 }
 
-const Swatch = ({ group, kind, small, hatch }: { group: string; kind: Kind; small?: boolean; hatch: string }) => (
+const Swatch = ({ group, kind, small, hatch }: { group: string; kind: Look; small?: boolean; hatch: string }) => (
   <svg className="pg-people-swatch" width="16" height="16" aria-hidden="true"><Mark group={group} kind={kind} small={small} hatch={hatch} x={8} top={8} foot={8} /></svg>
 );
 
 /** Only what the chart really shows. */
 function Key({ data: { rows, lines }, hatch }: { data: PeopleData; hatch: string }) {
-  const kinds = (['counted', 'estimated', 'modelled'] as const).filter((kind) => rows.some((row) => row.kind === kind));
+  const kinds = (['counted', 'estimated', 'modelled', 'unread'] as const).filter((kind) => rows.some((row) => lookOf(row) === kind));
   return (
     <div className="pg-people-key">
       <ul>{groupsOf(rows).map((group) => <li key={group}><Swatch group={group} kind="counted" hatch={hatch} />{labelOf(group)}</li>)}</ul>
       <ul>
-        {kinds.map((kind) => <li key={kind}><Swatch group="total" kind={kind} hatch={hatch} />{kind}</li>)}
+        {kinds.map((kind) => <li key={kind}><Swatch group="total" kind={kind} hatch={hatch} />{kind === 'unread' ? UNREAD : kind}</li>)}
         {rows.some((row) => !isWhole(row)) && <li><Swatch group="total" kind="counted" small hatch={hatch} />only a part of the place or group</li>}
         {rows.some((row) => row.value === null) && <li><svg className="pg-people-swatch" width="16" height="16" aria-hidden="true"><Mark group="total" kind="counted" hatch={hatch} x={8} top={1} foot={15} /></svg>a range</li>}
         {lines.some(({ style }) => style === 'dashed') && <li><svg className="pg-people-swatch" width="26" height="16" aria-hidden="true"><g className="pg-people-join" data-style="dashed"><path d="M0 8H26" /></g></svg>not both counted</li>}
@@ -314,7 +313,7 @@ function Rows({ items, hatch, say = said }: { items: Item[]; hatch: string; say?
             <tr key={item.id} data-item={item.id}>
               <th scope="row">{years}</th>
               <td>
-                {people && <Swatch group={groupOf(item)} kind={item.kind} small={!isFlow(item) && !isWhole(item)} hatch={hatch} />}{label}
+                {people && <Swatch group={groupOf(item)} kind={lookOf(item)} small={!isFlow(item) && !isWhole(item)} hatch={hatch} />}{label}
                 {part && <small>{part}</small>}
                 {item.warn && <small>{item.warn}</small>}
                 {item.also?.map((other) => <small key={other.id}>Another record of the same: <Cited items={[other.id]} about={`${label}, ${said(other).years}`}>{amount(other)}{per(other)}, {how(other)}, {said(other).years}</Cited></small>)}

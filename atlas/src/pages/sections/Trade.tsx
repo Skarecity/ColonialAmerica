@@ -2,7 +2,7 @@
 import { useId } from 'react';
 import { scaleLinear } from 'd3-scale';
 import type { PageFact, PageFlow, PlaceFile } from '../../model/data.ts';
-import { range } from '../../model/rules.ts';
+import { isUnread, lookOf, range } from '../../model/rules.ts';
 import { Cited } from '../cite.tsx';
 import { amount, KindMark, span } from '../SourceDrawer.tsx';
 import type { SectionProps } from '../types.ts';
@@ -19,7 +19,7 @@ const figure = (record: PageFact | PageFlow, none: string, unit = record.unit) =
 /** `cwt` is written out in the titles of charts, and at the first amount of the section, whose id is `first`. */
 const inFull = (unit: string) => unit.replace(/\bcwt\b/, 'hundredweight (cwt)');
 const amountOf = (flow: PageFlow, first?: string) => figure(flow, 'amount not known', flow.id === first ? inFull(flow.unit) : flow.unit);
-const Kind = ({ of: { kind, model } }: { of: PageFact | PageFlow }) => <KindMark kind={kind} model={model} />;
+const Kind = ({ of }: { of: PageFact | PageFlow }) => <KindMark kind={of.kind} model={of.model} unread={isUnread(of)} />;
 const LAW = { recorded: '', smuggled: 'smuggled', mixed: 'legal and smuggled together' };
 const WAYS: [Way, string, string][] = [
   ['out', 'Sent out', ''], ['in', 'Brought in', ''],
@@ -109,7 +109,7 @@ function RibbonRow({ row, label, year, first, nearer }: { row: Ribbon; label: st
     <li className="pg-ribbon" data-away={gap > 0 || undefined}>
       <span>{label}</span>
       <Cited items={itemsOf(flow)} about={`${label}, ${span([flow.yearFrom, flow.yearTo])}`}><b>{amountOf(flow, first)}</b></Cited>
-      <i className="pg-band" data-kind={flow.kind} data-look={look} data-way={flow.to === row.other ? 'out' : 'in'} style={height ? { height: `${height.toFixed(1)}px` } : undefined} aria-hidden="true" />
+      <i className="pg-band" data-kind={lookOf(flow)} data-look={look} data-way={flow.to === row.other ? 'out' : 'in'} style={height ? { height: `${height.toFixed(1)}px` } : undefined} aria-hidden="true" />
       <small><Kind of={flow} />, {whenOf(flow)}{gap > 0 && (nearer ? `, with a nearer figure below, of ${span(nearer.years ?? [nearer.year, nearer.year])}` : `, the nearest record ${row.whole ? 'of the whole trade ' : ''}to ${year}`)}{flow.tonnes && `, ${weight(flow.tonnes)}`}{more && `, ${more}`}.</small>
       {flow.good === 'other' || flow.good === 'manufactures' ? <small>{flow.cite.text}</small> : null}
       {flow.warn && <small>{flow.warn}</small>}
@@ -177,10 +177,10 @@ function Chart({ name, series: { unit, facts, lines }, year, others }: { name: s
           {lines.map(({ from, to, style }) => <line key={`${from} ${to}`} className="pg-join" data-style={style} x1={at(byId.get(from)!.year)} y1={mid(byId.get(from)!)} x2={at(byId.get(to)!.year)} y2={mid(byId.get(to)!)} />)}
           {facts.map((fact) => {
             const [low, high] = range(fact)!;
-            return <g key={fact.id} data-kind={fact.kind} data-item={fact.id} className="pg-point">
+            return <g key={fact.id} data-kind={lookOf(fact)} data-item={fact.id} className="pg-point">
               {fact.years && <line x1={at(fact.years[0])} x2={at(fact.years[1])} y1={mid(fact)} y2={mid(fact)} />}
-              {low === high ? <circle cx={at(fact.year)} cy={y(high)} r="4.5" fill={fact.kind === 'estimated' ? `url(#${hatch})` : undefined} />
-                : <rect x={at(fact.year)} y={y(high)} width="9" height={y(low) - y(high)} transform="translate(-4.5 0)" fill={fact.kind === 'estimated' ? `url(#${hatch})` : undefined} />}
+              {low === high ? <circle cx={at(fact.year)} cy={y(high)} r="4.5" fill={lookOf(fact) === 'estimated' ? `url(#${hatch})` : undefined} />
+                : <rect x={at(fact.year)} y={y(high)} width="9" height={y(low) - y(high)} transform="translate(-4.5 0)" fill={lookOf(fact) === 'estimated' ? `url(#${hatch})` : undefined} />}
             </g>;
           })}
           {[first, ...x.ticks(4).filter((tick) => Number.isInteger(tick) && x(tick) - 4 > 14 && 96 - x(tick) > 14), last].map((tick) => <text key={tick} x={at(tick)} y={HEIGHT - 6}>{tick}</text>)}

@@ -2,6 +2,7 @@
 import type { AtlasData } from '../../data/load.ts';
 import type { MapFlow, PlaceRow, Span } from '../../model/data.ts';
 import { perYear } from '../../model/flows.ts';
+import { isUnread, UNREAD } from '../../model/rules.ts';
 import type { RouteMark } from '../marks.ts';
 
 /** Every good the atlas knows, in the order of the reader's menu. People bought, sold or moved are not goods and are not on it. */
@@ -79,7 +80,7 @@ export function view(data: AtlasData, year: number, good: string | null): RouteM
     const amount = amountOf(flow);
     return {
       id: flow.id, good: flow.good, from: flow.from, to: flow.to, years: [flow.yearFrom, flow.yearTo], when, width, amount, kind: flow.kind,
-      ...(flow.model !== undefined && { model: flow.model }),
+      ...(flow.model !== undefined && { model: flow.model }), ...(isUnread(flow) && { unread: true as const }),
       leg: flow.leg, legal: flow.legal,
       ...(flow.warn !== undefined && { warn: flow.warn }),
       item: flow.id,
@@ -187,10 +188,9 @@ function nameOf(id: string, places: Map<string, PlaceRow>): string {
   return name.replace(/^The /, 'the ').replace(/^Foreign /, 'foreign ').replace(/^Northern /, 'northern ');
 }
 
-function madeBy({ kind, model }: MapFlow): string {
-  if (kind === 'counted') return 'counted';
-  if (kind === 'estimated') return 'an estimate';
-  return `worked out by ${(model ?? 'a model').replace('This atlas', 'this atlas')}`;
+function madeBy({ kind, model, cite }: MapFlow): string {
+  const made = kind === 'counted' ? 'counted' : kind === 'estimated' ? 'an estimate' : `worked out by ${(model ?? 'a model').replace('This atlas', 'this atlas')}`;
+  return isUnread({ cite }) ? `${made}, ${UNREAD}` : made;
 }
 
 function weightIn(flow: MapFlow, width: RouteMark['width']): string {

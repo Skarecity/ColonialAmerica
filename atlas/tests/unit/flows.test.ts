@@ -3,7 +3,7 @@ import { drawable, perYear } from '../../src/model/flows.ts';
 import type { Cite, Flow } from '../../src/model/types.ts';
 
 const cite: Cite = {
-  item: 'test/flw/001', dossier: 'test', text: 'A made-up flow for testing.',
+  item: 'test/flw/001', text: 'A made-up flow for testing.',
   sourceIds: ['s1'], verification: 'recalled',
 };
 

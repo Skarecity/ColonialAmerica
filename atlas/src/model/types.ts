@@ -10,7 +10,8 @@ export type Basis = 'people' | 'fighting_men' | 'tributaries' | 'households' | '
 /** The passage behind a statement. Readers see `text`; `evidence` appears only in the source drawer. */
 export interface Cite {
   item: string;
-  dossier: string;
+  /** In older files only; the item's id says the same. */
+  dossier?: string;
   text: string;
   evidence?: string;
   recalledPart?: string;

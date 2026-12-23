@@ -26,7 +26,17 @@ export function pieces(mark: PeopleMark | undefined): Piece[] {
   const parts = mark.parts.filter(({ basis }) => basis === 'people'), { total } = mark, whole = total?.basis === 'people' ? [piece(total)] : [];
   // A total of the year itself says more of it than groups from other years.
   if (!parts.length || (whole.length && total!.when === 'exact' && parts.every(({ when }) => when === 'near'))) return whole;
-  return parts.map(piece).sort((a, b) => PARTS.indexOf(a.part) - PARTS.indexOf(b.part));
+  const rest = undividedOf(mark);
+  return [...parts.map(piece), ...(rest ? [piece(rest)] : [])].sort((a, b) => PARTS.indexOf(a.part) - PARTS.indexOf(b.part));
+}
+/** Those whom the total of the same year has beside the groups drawn: the record says that they lived there, and not who they were. A total of
+ *  another year never fills a block up. */
+export function undividedOf(mark: PeopleMark): PeoplePart | undefined {
+  const { total } = mark, parts = mark.parts.filter(({ basis }) => basis === 'people');
+  if (total?.basis !== 'people' || !parts.length || parts.some(({ year }) => year !== total.year)) return undefined;
+  const [least, most] = [total.low - parts.reduce((sum, { low }) => sum + low, 0), total.high - parts.reduce((sum, { high }) => sum + high, 0)];
+  const [low, high] = [Math.max(0, Math.min(least, most)), Math.max(least, most)];
+  return high > 0 ? { ...total, group: 'undivided', low, high, value: low === high ? low : null } : undefined;
 }
 export const asides = (mark: PeopleMark | undefined): PeoplePart[] => (mark ? [...mark.parts, ...(mark.total ? [mark.total] : [])] : []).filter(({ basis }) => basis !== 'people' && basis !== 'not_people');
 

@@ -2,7 +2,7 @@
 // which record stands for which year is settled in facts-map.json (`drawn`), and a place without one says so.
 import type { AtlasData } from '../../data/load.ts';
 import type { MapFact, PlaceRow } from '../../model/data.ts';
-import { nearest, range } from '../../model/rules.ts';
+import { isUnread, nearest, range, UNREAD } from '../../model/rules.ts';
 import type { Basis } from '../../model/types.ts';
 import type { PeopleMark, PeoplePart } from '../marks.ts';
 
@@ -68,7 +68,7 @@ function partOf(fact: MapFact, year: number): PeoplePart {
   const warn = warnOf(fact);
   return {
     group: fact.group, basis: fact.basis, value: fact.value, low, high, blur: high > low ? (high - low) / (high + low) : 0,
-    year: fact.year, when: fact.year === year ? 'exact' : 'near', kind: fact.kind, ...(fact.model && { model: fact.model }),
+    year: fact.year, when: fact.year === year ? 'exact' : 'near', kind: fact.kind, ...(fact.model && { model: fact.model }), ...(isUnread(fact) && { unread: true as const }),
     unit: fact.unit, ...(warn && { warn }), item: fact.id,
   };
 }
@@ -202,11 +202,11 @@ function labelOf(facts: MapFact[]): string {
     const phrases = new Map<string, MapFact[]>();
     for (const fact of facts) {
       if (fact.basis !== basis) continue;
-      const words = wordsFor(fact).join(' ');
+      const words = [...wordsFor(fact), isUnread(fact)].join(' ');
       phrases.set(words, [...(phrases.get(words) ?? []), fact]);
     }
     if (phrases.size === 0) return [];
-    const said = [...phrases].map(([words, same]) => ({ when: `${words} ${list([...new Set(same.map(({ year }) => year))].sort((a, b) => a - b))}`, who: whoIsIn(same) }));
+    const said = [...phrases.values()].map((same) => ({ when: `${wordsFor(same[0]!).join(' ')} ${list([...new Set(same.map(({ year }) => year))].sort((a, b) => a - b))}${isUnread(same[0]!) ? ` (${UNREAD})` : ''}`, who: whoIsIn(same) }));
     const who = said[0]!.who;
     // Said once where it goes for every phrase, else after each phrase that it belongs to.
     if (said.every((phrase) => phrase.who === who)) return [NOUNS[basis] + [...said.map(({ when }) => when), who].filter(Boolean).join(', ')];

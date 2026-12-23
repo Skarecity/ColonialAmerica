@@ -3,7 +3,7 @@ import { nearest, range, segments } from '../../src/model/rules.ts';
 import type { Cite, Fact } from '../../src/model/types.ts';
 
 const cite: Cite = {
-  item: 'test/obs/001', dossier: 'test', text: 'A made-up figure for testing.',
+  item: 'test/obs/001', text: 'A made-up figure for testing.',
   sourceIds: ['s1'], verification: 'recalled',
 };
 

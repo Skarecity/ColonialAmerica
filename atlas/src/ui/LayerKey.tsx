@@ -3,12 +3,19 @@ import { useEffect, useMemo, useRef } from 'react';
 import type { AtlasData } from '../data/load.ts';
 import { menu } from '../map/layers/trade.ts';
 import { keyOf } from '../map/table/key.ts';
+import { goodsWays } from '../map/table/ways.ts';
 import { useAtlas } from './state.ts';
+
+/** Some records are of a trade that never touched the places of this map: their goods stay in the menu, and it says so. */
+function goodsOf(data: AtlasData) {
+  const lined = new Map(menu({ ...data, flows: { ...data.flows, flows: data.flows.flows.filter(({ from, to }) => goodsWays(from, to, data).length > 0) } }).map(({ id, years }) => [id, years]));
+  return menu(data).map((good) => ({ ...good, lines: lined.get(good.id) ?? [] }));
+}
 
 export function LayerKey({ data }: { data: AtlasData }) {
   const { layers, year, good, toggle, setGood } = useAtlas();
   const host = useRef<HTMLDivElement>(null);
-  const key = useMemo(() => keyOf({ list: menu(data), choose: setGood }, toggle), [data, setGood, toggle]);
+  const key = useMemo(() => keyOf({ list: goodsOf(data), choose: setGood }, toggle), [data, setGood, toggle]);
 
   useEffect(() => {
     host.current!.append(key.element);

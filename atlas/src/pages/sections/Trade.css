@@ -18,6 +18,7 @@
 .pg-band[data-kind="estimated"] { --fill: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 4.2px); }
 .pg-band[data-kind="modelled"] { --fill: repeating-linear-gradient(90deg, currentColor 0 10px, transparent 10px 15px); }
 /* No weight to compare: a thin arrow with a head of its own, so that it is never taken for a very light ribbon. */
+.pg-band[data-kind="unread"] { --fill: linear-gradient(color-mix(in srgb, currentColor 34%, transparent) 0 0); }
 .pg-band[data-look="plain"] { height: 9px; background: linear-gradient(currentColor 0 0) var(--head, right) / 10px 100% no-repeat, var(--fill, linear-gradient(currentColor 0 0)); margin: 2px 0 3px; clip-path: polygon(0 3px, calc(100% - 10px) 3px, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, calc(100% - 10px) 6px, 0 6px); }
 .pg-band[data-look="plain"][data-way="in"] { --head: left; clip-path: polygon(100% 3px, 10px 3px, 10px 0, 0 50%, 10px 100%, 10px 6px, 100% 6px); }
 .pg-band[data-look="unknown"] { height: 0; background: none; clip-path: none; border-top: 1px dashed currentColor; }
@@ -45,4 +46,5 @@
 .pg-join[data-style="dashed"] { stroke-dasharray: 5 4; }
 .pg-point { stroke: currentColor; stroke-width: 1.5; }
 .pg-point[data-kind="counted"] { fill: currentColor; }
+.pg-point[data-kind="unread"] { fill: var(--board); }
 .pg-point[data-kind="modelled"] { fill: var(--board); stroke-dasharray: 2.5 2; }

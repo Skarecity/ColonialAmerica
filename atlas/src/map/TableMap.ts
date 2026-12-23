@@ -33,6 +33,8 @@ export interface TableMap {
   flyTo(id: string): void;
   /** `covers` is what the page and its panels cover now, where that is less than `padding`, the room they may take. */
   setPadding(padding: Padding, covers?: Padding): void;
+  /** How much of its head lies under the title for good, so that the relief need not reach there. */
+  roof(pixels: number): void;
   readonly kind: '3d' | 'flat';
   dispose(): void;
 }
@@ -44,6 +46,8 @@ const [WIDE_OPEN, NARROW_OPEN]: LonLat[][] = [[[-85.3, 22], [-82.4, 25.6], [-58.
 const CLOSEST = 3;
 /** Towns are named from this many map units across, and other small places from the second. */
 const [TOWNS, SMALL] = [9, 17];
+/** The block of a place with more people than this is never left out of the opening view to make room for a name. */
+const MANY = 50_000;
 /** Whose ground a block may stand on, where an area has another name than its place. */
 const GROUND: Record<string, string> = { garifuna: 'st_vincent_windward', st_martin: 'st_martin_french' };
 /** Areas with a name of their own though no place on the map stands for them, and how close the reader must be to read it. */
@@ -58,7 +62,8 @@ const HOMELANDS: { id: string; text: string; at: LonLat }[] = [{ id: 'wayuu', te
 const SIGN_AT: Record<string, LonLat[]> = {
   'saint_domingue>france': [[-66.05, 26], [-66.4, 25.4], [-65.8, 26.6], [-68.4, 24.3], [-67.6, 23.6]], 'jamaica>england': [[-82.3, 16.4], [-81.9, 15.8], [-82.6, 17]],
   'british_west_indies>england': [[-71.8, 14.6], [-65.9, 14], [-71.8, 13.4], [-73.8, 15.6], [-62.2, 24.4], [-61.6, 23]],
-  'africa>saint_domingue': [[-67.3, 22.5], [-67.1, 22.9], [-67.7, 22.1], [-73.6, 15.6], [-70.6, 13.6]],
+  // Never in the sea south of the colony: its own block of people needs that room.
+  'africa>saint_domingue': [[-67.3, 22.5], [-67.1, 22.9], [-67.7, 22.1], [-71.2, 13.3], [-69.6, 14.2]],
 };
 
 export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): TableMap {
@@ -200,6 +205,13 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
   const named = (place: PlaceRow) => SHORT[place.id] ?? place.name;
   const shoresOf = (id: string) => { const area = outlines.get(GROUND[id] ?? id); return SHORES[id] ?? (area ? endsOf(area) : undefined); };
   const bare = (words: string) => words.replace(/^the /, '');
+  /** Who held the ground, as it stands under a name. Where nobody lived, the land layer's own words, which name the people taken from there. */
+  const holderOf = (mark: LandMark) => mark.holder ? bare(mark.holderName) : mark.holderName === 'nobody' ? mark.label.slice(mark.name.length + 2) : 'holder not known';
+  const holderLine = (words: string | undefined) => words ? el('span', { class: 'tbl-holder', 'data-long': words.length > 28 }, words) : null;
+  const heldAt = ({ id, kind }: PlaceRow) => layers.has('land') && kind !== 'nation' && kind !== 'town' && !GROUPS.has(id) ? grounds.get(GROUND[id] ?? id)?.held : undefined;
+  const ofNation = (mark: LandMark | undefined) => mark?.holderKind === 'nation' || mark?.holderKind === 'maroon';
+  /** The nations that hold an island on the map this year. The island's name says so, and stands instead of the nation's own. */
+  let told = new Set<string>();
 
   function placeItem(place: PlaceRow, spot: LonLat): Item | null {
     const { id, kind } = place, mark = people.get(id), year = scene!.year, showing = layers.has('people');
@@ -217,18 +229,21 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     // A cross stands for a block that found no room: the reader has to come closer for it. A peg stands for a place that is counted with
     // another, for one whose record counts something else than people, or for any place while the people are laid aside.
     const dot = el('span', { class: nation ? 'tbl-ring' : plate ? 'tbl-cross' : !showing || partner || aside || mark?.state === 'not_built' ? 'tbl-peg' : 'tbl-none' });
-    const held = layers.has('land') && !nation && !town && !group ? grounds.get(GROUND[id] ?? id)?.held : undefined;
+    const held = heldAt(place), native = ofNation(held);
     const other = id === 'st_martin' ? grounds.get('st_martin_dutch')?.held : undefined;
-    const holder = held && [...new Set([held, other].flatMap((one) => one ? [bare(one.holder ? one.holderName : one.holderKind === 'none' && one.holderName === 'nobody' ? 'nobody lived here' : 'holder not known')] : []))].join(', ');
+    const holder = held && [...new Set([held, other].flatMap((one) => one ? [holderOf(one)] : []))].join(', ');
     const name = el('div', { class: 'tbl-name', 'data-own': nation }, el('b', {}, named(place)),
       showing && when && when !== year ? el('span', { class: 'tbl-when' }, ` ${when}`) : null,
       aside ? el('span', { class: 'tbl-when tbl-families' }, near ? ` ${groupOf(aside)}, ${aside.year}` : ` ${aside.year}`) : null,
       showing && partner && !town && near ? el('span', { class: 'tbl-when tbl-inside' }, `counted with ${bare(byId.get(partner)?.name ?? partner)}`) : null,
-      holder ? el('span', { class: 'tbl-holder' }, holder) : null);
+      holderLine(holder));
     const small = rank < 0 || (narrow() && (rank > 26 || spot[1] < 9));
+    // On a narrow screen, and for a group of islands, the great blocks look for their room before any other.
+    const great = list.reduce((sum, { low }) => sum + low, 0) > MANY && (narrow() || rank < 0);
     return {
-      id, at: spot, shores: shoresOf(id), dot, spare: !nation && !!plate, plate, name, rank: 10 + (rank < 0 ? town ? 75 : 60 : rank), side: SIDE[id], ground: GROUND[id],
-      island: outlines.has(id) && !nation && spot[1] > 9, partner, must: MUST.has(id) || (!plate && rank >= 0 && rank < 8), town, within: town ? TOWNS : small && !(plate && !narrow()) ? 14.5 : undefined,
+      id, at: spot, shores: shoresOf(id), dot, spare: !nation && !!plate, plate, name: nation && !plate && !wanted && told.has(id) ? undefined : name,
+      rank: 10 + (great ? rank < 0 ? 2 : rank / 20 : rank < 0 ? town ? 75 : 60 : native && !plate ? Math.min(rank, 9) : rank), side: SIDE[id], ground: GROUND[id],
+      island: outlines.has(id) && !nation && spot[1] > 9, partner, must: MUST.has(id) || (!plate && ((rank >= 0 && rank < 8) || native)), town, within: town ? TOWNS : small && !(plate && !narrow()) ? 14.5 : undefined,
     };
   }
 
@@ -297,10 +312,11 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     if (!scene) return;
     const items: Item[] = [sea('sea-c', 'Caribbean Sea', [[-69.6, 14.9], [-68.2, 14.2], [-71, 14.2], [-77.5, 14.4]])];
     if (!narrow()) items.push(sea('sea-a', 'Atlantic Ocean', [[-63.2, 26.4], [-66, 27], [-64.4, 25.2]]));
+    told = new Set(places.flatMap((place) => { const held = here.has(place.id) ? heldAt(place) : undefined; return held?.holder && ofNation(held) ? [held.holder] : []; }));
     for (const place of places) { const spot = here.get(place.id), item = spot && placeItem(place, spot); if (item) items.push(item); }
     for (const { area, text, within, spots } of AREA_NAMES) {
       const held = grounds.get(area)?.held;
-      items.push({ id: `name-${area}`, at: spots[0]!, spots, rank: 72, within, mute: true, name: el('div', { class: 'tbl-name' }, el('b', {}, text), layers.has('land') && held?.holder ? el('span', { class: 'tbl-holder' }, bare(held.holderName)) : null) });
+      items.push({ id: `name-${area}`, at: spots[0]!, spots, rank: 72, within, mute: true, name: el('div', { class: 'tbl-name' }, el('b', {}, text), layers.has('land') && held ? holderLine(holderOf(held)) : null) });
     }
     if (layers.has('trade')) items.push(...signItems());
     if (layers.has('events')) items.push(...eventItems());
@@ -473,6 +489,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
       aim = id;
       if (spot) void map.flyTo({ lon: spot[0], lat: spot[1] }, { width: Math.min(map.view.width, narrow() ? 5 : 7.5) });
     },
+    roof(pixels) { map.roof(pixels); },
     setPadding(padding, now = padding) { covers = whole(now); cover(whole(padding)); room(); },
     get kind() { return map.kind; },
     dispose() {

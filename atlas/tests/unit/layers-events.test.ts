@@ -15,7 +15,7 @@ beforeAll(async () => {
 const YEARS = Array.from({ length: 1804 - 1492 + 1 }, (_, i) => 1492 + i);
 const event = (id: string, year: number, over: Partial<AtlasEvent> = {}): AtlasEvent => ({
   id, year, title: `What happened in ${year}`, places: ['barbados'],
-  cite: { item: id, dossier: 'test', text: 'Made up for testing.', sourceIds: ['test/s'], verification: 'recalled' }, ...over,
+  cite: { item: id, text: 'Made up for testing.', sourceIds: ['test/s'], verification: 'recalled' }, ...over,
 });
 
 describe('events: the last few years', () => {

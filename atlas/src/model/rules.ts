@@ -1,4 +1,4 @@
-import type { Fact, Near } from './types.ts';
+import type { Cite, Fact, Kind, Near } from './types.ts';
 
 /** Two figures further apart than this are never joined by a line. */
 const JOIN_YEARS = 30;
@@ -72,3 +72,9 @@ function addTo<K, V>(groups: Map<K, V[]>, key: K, item: V): void {
   if (group) group.push(item);
   else groups.set(key, [item]);
 }
+
+/** How a figure is drawn. Solid, hatched and dashed are for figures that we read in their source. One seen only in a search result is drawn open. */
+export type Look = Kind | 'unread';
+export const UNREAD = 'seen only in a search result';
+export const isUnread = ({ cite }: { cite: Pick<Cite, 'verification'> }): boolean => cite.verification !== 'read_in_source';
+export const lookOf = (record: { kind: Kind; cite: Pick<Cite, 'verification'> }): Look => (isUnread(record) ? 'unread' : record.kind);

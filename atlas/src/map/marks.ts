@@ -21,6 +21,8 @@ export interface PeoplePart {
   when: When;
   kind: Kind;
   model?: string;
+  /** Seen only in a search result, never in the source: drawn open, whatever its kind. */
+  unread?: true;
   unit: string;
   warn?: string;
   item: string;
@@ -70,6 +72,7 @@ export interface RouteMark {
   amount: string;
   kind: Kind;
   model?: string;
+  unread?: true;
   /** Drawn the same width as the first shipment's share, in its own style, and never added to it. */
   leg: 'first' | 'resale' | 'onward';
   legal: 'recorded' | 'smuggled' | 'mixed';

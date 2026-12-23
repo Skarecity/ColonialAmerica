@@ -1,6 +1,7 @@
 // What the map says in words: in the note beside the pointer, to a screen reader, and on the cards.
 import type { PeopleMark, PeoplePart } from '../marks.ts';
 import { number } from './dom.ts';
+import { undividedOf } from './marks.ts';
 
 const GROUPS: Record<string, string> = {
   african_enslaved: 'enslaved people', african_free: 'free people of colour', african_all: 'Black people, enslaved and free,', mixed: 'people of mixed descent',
@@ -28,5 +29,6 @@ export function livedOf(mark: PeopleMark | undefined): string {
   if (!mark) return '';
   const parts = [...mark.parts, ...(mark.total ? [mark.total] : [])];
   if (!parts.length) return mark.state === 'none' ? `${upper(mark.label)} of how many people lived here.` : `${upper(mark.label)}.`;
-  return `${parts.map(groupOf).join('; ')}. ${upper(mark.label)}.`;
+  const rest = undividedOf(mark);
+  return `${parts.map(groupOf).join('; ')}${rest ? ` in all, ${amountOf(rest)} of them not divided in the record` : ''}. ${upper(mark.label)}.`;
 }

@@ -5,7 +5,7 @@ import { project } from '../../model/projection.ts';
 export interface View { x: number; y: number; width: number; tilt: number; bearing: number }
 /** Screen edges covered by the page's own panels, in pixels. The map centres itself in what is left. */
 export interface Padding { top?: number; right?: number; bottom?: number; left?: number }
-export interface Frame { w: number; h: number; pad: Required<Padding> }
+export interface Frame { w: number; h: number; pad: Required<Padding>; /** Pixels at the top that always lie under a panel: the relief need not reach there. */ roof?: number }
 export type Box = [west: number, south: number, east: number, north: number];
 export type LonLat = [lon: number, lat: number];
 type Vector = [number, number, number];
@@ -95,7 +95,7 @@ export function keep(view: View, frame: Frame, limits: Limits, sheet: Box): void
   view.y = clamp(view.y, limits.centre[1], limits.centre[3]);
   for (let step = 0; step < 40; step += 1) {
     const eye = new Eye(view, frame);
-    const corners = [[0, 0], [frame.w, 0], [0, frame.h], [frame.w, frame.h]].map(([x, y]) => eye.toGround(x!, y!) ?? [1e3, 1e3]);
+    const { w, h, roof = 0 } = frame, corners = [[0, roof], [w, roof], [0, h], [w, h]].map(([x, y]) => eye.toGround(x!, y!) ?? [1e3, 1e3]);
     const over = (axis: 0 | 1) => [sheet[axis] - Math.min(...corners.map((c) => c[axis]!)), Math.max(...corners.map((c) => c[axis]!)) - sheet[axis + 2]!] as const;
     const [[west, east], [south, north]] = [over(0), over(1)];
     if (Math.max(west, east, south, north) <= 0) return;

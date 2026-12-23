@@ -2,16 +2,20 @@ import type { Span } from '../../model/data.ts';
 import type { Layer } from '../../ui/state.ts';
 import { el, number, svg } from './dom.ts';
 import { METAL, OTHER, OWN } from './holders.ts';
+import { YEARS } from '../layers/mainland.ts';
 import { THREAD } from './lines.ts';
 import { type Piece, block } from './marks.ts';
 import { upper } from './words.ts';
+
+/** England and Scotland became one kingdom in this year. */
+const UNION = 1707;
 
 const NAMES: [Layer, string][] = [['people', 'People'], ['trade', 'Trade'], ['land', 'Land'], ['events', 'Events']];
 
 type Cell = { layer: Layer; box: HTMLElement };
 
-/** The goods the reader can choose between, and the years in which each has a line. */
-export interface Goods { list: { id: string; name: string; years: Span[] }[]; choose(good: string | null): void }
+/** The goods the reader can choose between, the years in which each has a record, and those in which it has a line on this map. */
+export interface Goods { list: { id: string; name: string; years: Span[]; lines: Span[] }[]; choose(good: string | null): void }
 
 /** The key is also the switch for each layer. It is made of the marks themselves, so nothing in it has to be translated. On a desk it lies
  *  in the front edge of the table and never grows; on a narrow screen its shortest form stands under the title and the rest folds out. */
@@ -27,11 +31,15 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
   const people = (wide?: number) => sample(strokes(wide), 'M2 7H42', 'tbl-cuts'), sugar = (wide?: number) => sample(threads(wide), 'M0 7H44', 'tbl-skein');
   const either = (sculpted: string, plain: string) => [el('span', { class: 'tbl-sculpted' }, sculpted), el('span', { class: 'tbl-plain' }, plain)];
   const swatch = (color: string, punch = 0, claimed = false) => el('i', { class: 'tbl-metal', style: `--metal:${color}`, 'data-punch': punch, 'data-claimed': claimed });
-  const crown = (id: string) => row(swatch(METAL[id]!.color, METAL[id]!.punch), METAL[id]!.name);
+  const england = row(swatch(METAL.england!.color, METAL.england!.punch), METAL.england!.name);
+  const crown = (id: string) => id === 'england' ? england : row(swatch(METAL[id]!.color, METAL[id]!.punch), METAL[id]!.name);
   const span = () => block([{ part: 'enslaved', low: 1000, high: 3000, kind: 'counted', year: 1788 }], 3)!;
   const list = (...rows: Node[]) => el('ul', { class: 'tbl-list' }, ...rows);
   const line = (mark: Element, head: string, ...text: (Node | string)[]) => el('div', { class: 'tbl-line' }, mark, el('p', {}, el('b', {}, head), ' ', ...text));
   const pair = (...marks: [Element, string][]) => el('li', { class: 'tbl-pair' }, ...marks.flatMap(([mark, text]) => [el('span', { class: 'tbl-sample' }, mark), el('span', {}, text)]));
+
+  /** The mainland is drawn for a few years only. In all others it is plain, and the key says why. */
+  const plain = 'mainland, not drawn for this year', bare = [el('ul', { class: 'tbl-list tbl-bare' }, Object.assign(row(swatch('#64786f'), `Plain: ${plain}`), { className: 'tbl-tall' })), el('span', { class: 'tbl-bare' }, swatch('#64786f'), ` ${plain}`)] as const;
 
   const menu = el('select', { 'aria-label': 'Goods on the map', onchange: () => goods.choose(menu.value || null) });
   const sampleYear = el('span', {}, '1788');
@@ -51,6 +59,7 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
     ] },
     { layer: 'land', about: 'Key to Land', marks: [
       list(...Object.keys(METAL).map(crown), row(swatch(OWN), 'Native, Maroon'), row(swatch(OTHER), 'Others, named'), row(swatch(METAL.spain!.color, 0, true), 'Only claimed, by the crown of that colour'), row(el('i', { class: 'tbl-metal tbl-blurred' }), 'Blurred edge: we infer where it ran')),
+      bare[0],
     ] },
     { layer: 'events', about: 'Key to Events', marks: [
       list(Object.assign(row(el('span', { class: 'tbl-event' }, sampleYear), 'This year and the five before. Choose one to read it'), { className: 'tbl-tall' }), Object.assign(row(el('span', { class: 'tbl-peg', 'data-event': '' }), 'An event with no room for its year'), { className: 'tbl-tall' })),
@@ -60,7 +69,7 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
   const short: Record<Layer, Node[]> = {
     people: [el('span', {}, one('enslaved'), ' 1,000 enslaved people')],
     trade: [el('span', {}, sugar(32), ' ', shipped), el('span', {}, people(23), ' people brought from Africa, SlaveVoyages\u2019 model')],
-    land: [el('span', {}, swatch(METAL.spain!.color, 0, true), ' only claimed'), el('span', {}, swatch(OWN), ' Native or Maroon ground')],
+    land: [el('span', {}, swatch(METAL.spain!.color, 0, true), ' only claimed'), el('span', {}, swatch(OWN), ' Native or Maroon ground'), bare[1]],
     events: [el('span', {}, el('span', { class: 'tbl-event' }, '1788'), ' an event')],
   };
   const switches = new Map(NAMES.map(([layer, name]) => [layer, el('button', { type: 'button', role: 'switch', class: 'tbl-switch', onclick: () => toggle(layer) }, name)]));
@@ -100,12 +109,16 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
   /** The goods with a line in this year, and those without: they say so, and can still be chosen. */
   function time(year: number, good: string | null) {
     const has = (years: Span[]) => years.some(([from, to]) => from <= year && year <= to);
-    const options = goods.list.map(({ id, name, years }) => el('option', { value: id }, has(years) ? upper(name) : `${upper(name)}: no record in ${year}`));
+    const say = ({ name, years, lines }: Goods['list'][number], more = '') => has(lines) ? `${name}${more}` : has(years) ? `${name}: none on this map in ${year}` : `${name}: no record in ${year}`;
+    const options = goods.list.map((good) => el('option', { value: good.id }, upper(say(good))));
     menu.replaceChildren(el('option', { value: '' }, 'All goods'), ...options);
     menu.value = good ?? '';
     const chosen = goods.list.find(({ id }) => id === good);
-    shipped.textContent = chosen ? has(chosen.years) ? `${chosen.name} shipped away` : `${chosen.name}: no record in ${year}` : 'goods shipped away';
+    shipped.textContent = chosen ? say(chosen, ' shipped away') : 'goods shipped away';
     sampleYear.textContent = String(year);
+    england.lastChild!.textContent = year < UNION ? 'England' : METAL.england!.name;
+    const drawn = YEARS[0] <= year && year <= YEARS[1];
+    if (bare[0].hidden !== drawn) { for (const part of bare) part.hidden = drawn; edge(); }
   }
   function set(state: ReadonlySet<Layer>) {
     let fresh: Layer | undefined;

@@ -5,6 +5,7 @@ import { type AtlasData, loadAtlas, loadPlace } from '../data/load.ts';
 import * as land from '../map/layers/land.ts';
 import * as people from '../map/layers/people.ts';
 import type { Economy, PageFact, PlaceFile, PlaceRow } from '../model/data.ts';
+import { isUnread, lookOf } from '../model/rules.ts';
 import { atlas } from '../ui/state.ts';
 import { Cited, SourceContext } from './cite.tsx';
 import { Day } from './sections/Day.tsx';
@@ -130,8 +131,8 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
             const { label, part } = who(fact);
             const when = span(fact.years ?? [fact.year, fact.year]);
             return <tr key={fact.id} data-away={fact.year !== year || undefined}>
-              <th scope="row"><i className={`tbl-swatch tbl-${SWATCHES[fact.group] ?? 'undivided'}`} data-kind={fact.kind} />{label}{part && <small>{part}</small>}</th>
-              <td><Cited items={[fact.id]} about={[label, part, when].filter(Boolean).join(', ')}><b>{fact.unit === 'people' ? amount(fact)!.replace(/ people$/, '') : amount(fact)}</b></Cited><small><KindMark kind={fact.kind} model={fact.model} />, {when}</small></td>
+              <th scope="row"><i className={`tbl-swatch tbl-${SWATCHES[fact.group] ?? 'undivided'}`} data-kind={lookOf(fact)} />{label}{part && <small>{part}</small>}</th>
+              <td><Cited items={[fact.id]} about={[label, part, when].filter(Boolean).join(', ')}><b>{fact.unit === 'people' ? amount(fact)!.replace(/ people$/, '') : amount(fact)}</b></Cited><small><KindMark kind={fact.kind} model={fact.model} unread={isUnread(fact)} />, {when}</small></td>
             </tr>;
           })}</tbody></table>
         : group ? <p>People: {mark!.label}. No figure for {place.name} alone was found near {year}. See <PlaceLink row={group} open={openPlace} mark="." /></p>

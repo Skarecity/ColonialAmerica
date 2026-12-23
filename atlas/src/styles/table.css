@@ -39,7 +39,7 @@
 .tbl-pin { position: absolute; left: 0; top: 0; width: max-content; will-change: transform; }
 .tbl-pin[data-off] { visibility: hidden; }
 .tbl-pin[data-active] { z-index: 2; }
-.tbl-ties { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .8s; }
+.tbl-ties { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tbl-ties path { fill: none; }
 .tbl-tie { stroke: #b7a0ab; stroke-width: 1; }
 .tbl-tie-under { stroke: var(--cut); stroke-width: 3; }
@@ -47,7 +47,7 @@
 
 /* A block of people lies in a tray sunk into the table: its wall towards the lamp is dark, the far one is lit. */
 .tbl-plate { padding: 3px; background: var(--cut); border: 1px solid; border-color: #0f080c #80626e #80626e #0f080c; }
-.tbl-pins :is(.tbl-plate, .tbl-name, .tbl-sign, .tbl-ring, .tbl-none, .tbl-peg, .tbl-cross, .tbl-lineyear) { transition: opacity .8s; }
+.tbl-pins :is(.tbl-sign, .tbl-lineyear) { transition: opacity .8s; }
 .tbl-block { display: block; width: calc(var(--across) * var(--tile)); height: calc(var(--rows) * var(--tile)); shape-rendering: geometricPrecision; }
 .tbl-away, .tbl-faint .tbl-block { fill-opacity: .62; }
 /* Of a range, the squares above its lower end are only just there. */
@@ -72,6 +72,7 @@
 .tbl-name b { font-weight: 580; }
 .tbl-when { color: #dccfd5; }
 .tbl-holder, .tbl-inside { display: block; font-size: 13px; }
+.tbl-holder[data-long] { width: 176px; white-space: normal; }
 .tbl-sea { font-size: 19px; font-weight: 350; font-style: oblique 10deg; color: #d0bfc8; }
 .tbl-sign { max-width: 244px; padding: 1px 5px 2px; font-size: 14px; line-height: 1.3; }
 .tbl-sign b { display: block; font-weight: 600; }
@@ -79,7 +80,8 @@
 .tbl-sign[data-trade="people"] b { color: #ff9d88; }
 .tbl-sign[data-slim] { max-width: 158px; }
 .tbl-lineyear { padding: 0 3px; background: var(--wood); font-size: 13px; line-height: 16px; color: #dccfd5; }
-.tbl-map[data-opening] .tbl-pins :is(.tbl-plate, .tbl-name, .tbl-ring, .tbl-none, .tbl-peg, .tbl-cross, .tbl-lineyear, .tbl-ties), .tbl-map[data-opening="people"] .tbl-sign:not([data-trade="people"]) { opacity: 0; }
+/* In the opening the people and their names are there with the map. Only what is written on a line waits for the line. */
+.tbl-map[data-opening] .tbl-lineyear, .tbl-map[data-opening="people"] .tbl-sign:not([data-trade="people"]) { opacity: 0; }
 .tbl-event { display: block; padding: 1px 6px 0; background: color-mix(in srgb, var(--ink) calc(100% - var(--ago, 0) * 8%), var(--board)); color: var(--cut); font-size: 14px; font-weight: 650; line-height: 20px; }
 .tbl .tbl-event small { font-size: 13px; color: inherit; }
 .tbl-free { display: grid; grid-template-columns: auto auto; gap: 4px; align-items: center; }
@@ -119,6 +121,8 @@
 .tbl-marks .tbl-tall { height: auto; align-items: start; white-space: normal; }
 .tbl-marks[data-layer="land"] .tbl-list { width: 296px; display: grid; grid-template-columns: 1fr 1fr; }
 .tbl-marks[data-layer="land"] li:nth-child(n + 9) { grid-column: 1 / -1; }
+.tbl-marks .tbl-list.tbl-bare { display: block; width: 158px; }
+.tbl-bare[hidden], .tbl-short > .tbl-bare[hidden] { display: none !important; }
 .tbl-marks[data-layer="events"] .tbl-list { width: 152px; }
 .tbl-tall .tbl-sample { padding-top: 2px; }
 .tbl-sample { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 14px; }
@@ -249,6 +253,12 @@
 .tbl:not(:has(.tbl-page[data-open="true"])) { --page: 0px; }
 .tbl-board, .tbl-key { right: var(--page); }
 .tbl-rail { right: var(--page); }
+
+/* The widened page ends above the board, which keeps its full width: the year can be changed beside it. */
+@container table (min-width: 1200px) {
+  .tbl:has(.pg-page[data-wide="true"]) :is(.tbl-board, .tbl-key, .tbl-rail) { right: 0; }
+  .tbl:has(.pg-page[data-wide="true"]) .tbl-zoom { right: auto; left: 28px; top: 68px; }
+}
 
 /* ---- Narrower than a desk: the title stands at the head, the page is a sheet from below, and the whole key folds out. ---- */
 @container table (max-width: 1199px) {

@@ -1,5 +1,5 @@
 // The whole atlas on one table: the map, its key, the years, the search, and the page of whatever the reader has chosen.
-import { type KeyboardEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { type AtlasData, loadAtlas } from './data/load.ts';
 import { AboutPage } from './map/AboutPage.tsx';
 import { sceneAt } from './map/scene.ts';
@@ -41,16 +41,18 @@ function Table({ data }: { data: AtlasData }) {
   }, [data]);
   useEffect(() => { if (place) setSubject(null); }, [place]);
 
-  /** What the page and the panels cover of the map. On a narrow screen the sheet counts at its low height whether it is open or not, so
-   *  that opening and closing it never moves the map under the reader's hand. */
+  /** What the page and the panels cover of the map. On a narrow screen without a page the islands lie low, over a strip of South America, and
+   *  their blocks have the sea above. When the sheet opens or closes, the map holds the picture still under the reader's hand. */
   const cover = useCallback(() => {
     const table = frame.current!, title = table.querySelector<HTMLElement>('.tbl-title')!, key = table.querySelector<HTMLElement>('.tbl-key');
     const [w, h] = [table.clientWidth, table.clientHeight], open = table.querySelector('.tbl-page') !== null;
-    if (w >= 1200) { const right = open ? parseFloat(getComputedStyle(table).getPropertyValue('--page')) || 0 : 0; map.current?.setPadding({ top: 10, right, bottom: 6, left: 0 }, { right }); return; }
+    if (w >= 1200) { map.current?.roof(0); const right = open ? parseFloat(getComputedStyle(table).getPropertyValue('--page')) || 0 : 0; map.current?.setPadding({ top: 10, right, bottom: 6, left: 0 }, { right }); return; }
     const sheet = h < 560 ? 56 : w < 520 ? 218 : 180;
     table.style.setProperty('--title', `${title.offsetHeight}px`);
     table.style.setProperty('--sheet', `${sheet}px`);
-    map.current?.setPadding({ top: title.offsetHeight + (h < 560 ? 26 : 100), right: 0, bottom: sheet, left: 0 }, { top: title.offsetHeight + (key?.offsetHeight ?? 0), bottom: open ? sheet : 0 });
+    const room = table.querySelector<HTMLElement>('.tbl-map')!.offsetHeight, top = title.offsetHeight + (h < 560 ? 26 : 100);
+    if (key?.dataset.open !== 'true') map.current?.roof(title.offsetHeight + (key?.offsetHeight ?? 0));
+    map.current?.setPadding(open ? { top, right: 0, bottom: sheet, left: 0 } : { top: Math.max(top, room - 0.72 * w), right: 0, bottom: 0, left: 0 }, { top: title.offsetHeight + (key?.offsetHeight ?? 0), bottom: open ? sheet : 0 });
   }, []);
 
   useEffect(() => {
@@ -65,10 +67,16 @@ function Table({ data }: { data: AtlasData }) {
   useLayoutEffect(cover, [paged, cover]);
   useEffect(() => { if (!subject) map.current?.select(place); }, [place, subject]);
 
-  const close = () => { if (place) atlas.close(); setSubject(null); };
-  const keys = (event: KeyboardEvent) => { if (event.key === 'Escape' && !event.defaultPrevented && paged) close(); };
+  const close = useCallback(() => { if (atlas.get().place) atlas.close(); setSubject(null); }, []);
+  // The whole document listens, since the cursor may be nowhere once a place is opened from the search.
+  useEffect(() => {
+    if (!paged) return;
+    const keys = (event: KeyboardEvent) => { if (event.key === 'Escape' && !event.defaultPrevented) close(); };
+    document.addEventListener('keydown', keys);
+    return () => document.removeEventListener('keydown', keys);
+  }, [paged, close]);
   return (
-    <main className="tbl" ref={frame} data-flat={flat} onKeyDown={keys}>
+    <main className="tbl" ref={frame} data-flat={flat}>
       <div className="tbl-board" />
       <header className="tbl-title">
         <h1>The Caribbean, {year}</h1>

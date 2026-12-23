@@ -2,8 +2,8 @@
 // said for the chosen year. No drawing here. Nothing is added up.
 import { scaleLinear } from 'd3-scale';
 import type { CountedWith, Line, PageFact, PageFlow, PlaceFile, Span } from '../../model/data.ts';
-import { nearest, range } from '../../model/rules.ts';
-import type { Kind } from '../../model/types.ts';
+import { isUnread, nearest, range, UNREAD } from '../../model/rules.ts';
+import type { Cite, Kind } from '../../model/types.ts';
 
 /** The order everywhere on the page, the same as on the map. `noun` follows a number. */
 const GROUPS: Record<string, { label: string; noun: string }> = {
@@ -124,9 +124,9 @@ export function per(item: PageFact | PageFlow): string {
   return to > from ? ' each year' : '';
 }
 
-export function how({ kind, model }: { kind: Kind; model?: string }): string {
-  if (kind !== 'modelled') return kind;
-  return model === undefined ? 'modelled' : `modelled by ${model === 'This atlas' ? 'this atlas' : model}`;
+export function how({ kind, model, cite }: { kind: Kind; model?: string; cite: Pick<Cite, 'verification'> }): string {
+  const made = kind !== 'modelled' || model === undefined ? kind : `modelled by ${model === 'This atlas' ? 'this atlas' : model}`;
+  return isUnread({ cite }) ? `${made}, ${UNREAD}` : made;
 }
 
 /** Whether a figure covers all of the place, or even more than it. The others count a part. */
@@ -191,7 +191,7 @@ export function toldFor(rows: PageFact[], year: number): Told[] {
   });
   const found = new Map<string, Told>();
   for (const fact of nobodyTwice(told, year)) {
-    const key = JSON.stringify([fact.year, fact.kind, fact.model]);
+    const key = JSON.stringify([fact.year, fact.kind, fact.model, isUnread(fact)]);
     const same = found.get(key) ?? { year: fact.year, kind: fact.kind, ...(fact.model && { model: fact.model }), facts: [], text: '' };
     same.facts.push(fact);
     found.set(key, same);
@@ -200,7 +200,7 @@ export function toldFor(rows: PageFact[], year: number): Told[] {
   for (const told of all) {
     const [first] = told.facts;
     if (first!.scope !== 'whole' && told.facts.every(({ scope, group }) => scope === first!.scope && group !== 'other')) told.scope = first!.scope;
-    told.text = `${figures(told.facts, told.scope === undefined)}, ${how(told)}`;
+    told.text = `${figures(told.facts, told.scope === undefined)}, ${how(first!)}`;
   }
   return all;
 }

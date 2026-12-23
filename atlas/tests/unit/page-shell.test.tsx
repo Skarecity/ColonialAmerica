@@ -232,7 +232,7 @@ describe('the source drawer', () => {
   });
 
   it('finds what only the story cites', () => {
-    const cite = { item: 'jamaica/evt/001', dossier: 'jamaica', text: 'Told by the story alone.', sourceIds: ['jamaica/x'], verification: 'recalled' as const };
+    const cite = { item: 'jamaica/evt/001', text: 'Told by the story alone.', sourceIds: ['jamaica/x'], verification: 'recalled' as const };
     const story: StoryFile = { id: 'nevis', lede: [], periods: [], actors: [], ties: [], day: [], voices: [], unknown: [], cites: { 'jamaica/evt/001': cite }, sources: [{ id: 'jamaica/x', citation: 'A book' }] };
     const text = words(drawer(load('nevis'), ['jamaica/evt/001'], story));
     expect(text).toContain('Told by the story alone.');

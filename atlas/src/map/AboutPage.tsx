@@ -6,8 +6,12 @@ import { type OpenSource, Cited, SourceContext } from '../pages/cite.tsx';
 import { itemsOf, KindMark, SourceDrawer } from '../pages/SourceDrawer.tsx';
 import type { Subject } from './TableMap.ts';
 import { CrossingsPanel } from './layers/CrossingsPanel.tsx';
+import type { Crossing } from './layers/crossings.ts';
 import { titleOf } from './layers/trade.ts';
-import type { LandMark, Scene } from './marks.ts';
+import type { CrossingMark, LandMark, Scene } from './marks.ts';
+import { number } from './table/dom.ts';
+import { GROUPS } from './places.ts';
+import { linesOf } from './table/lines.ts';
 import { upper } from './table/words.ts';
 
 interface Props { subject: Subject; scene: Scene; data: AtlasData; openPlace: (id: string) => void; about: (subject: Subject) => void; close: () => void }
@@ -44,9 +48,9 @@ function contents({ subject, scene, data, openPlace, about }: Omit<Props, 'close
   const link = (id: string) => { const place = placeOf(id); return place && (place.built || place.partial) ? <button key={id} type="button" className="tbl-link" onClick={() => openPlace(id)}>{place.name}</button> : <span key={id}>{nameOf(id)}</span>; };
 
   if (subject.type === 'people') {
-    if (!subject.mark) return { name: 'Taken from Africa', body: <CrossingsPanel data={data} year={year} destination={null} openSource={openSource} /> };
-    const { leg, from, to, places } = subject.mark;
-    const name = leg === 'ocean' ? 'People taken from Africa' : 'People sold on';
+    if (!subject.mark) return { name: 'Taken from Africa', body: <>{withoutLine(scene, data) && <p>{withoutLine(scene, data)}</p>}<CrossingsPanel data={data} year={year} destination={null} openSource={openSource} /></> };
+    const { leg, from, to, places, who } = subject.mark as CrossingMark & Partial<Crossing>;
+    const name = who === 'native_captives' ? 'Native people taken captive' : leg === 'ocean' ? 'People taken from Africa' : 'People sold on';
     return { name, body: <><CrossingsPanel data={data} year={year} destination={leg === 'ocean' ? to : from} openSource={openSource} /><p className="tbl-links">{(leg === 'ocean' ? places : [from, to]).map(link)}<button type="button" className="tbl-link" onClick={() => about({ type: 'people', mark: null })}>Everyone brought from Africa</button></p></> };
   }
   if (subject.type === 'goods') {
@@ -55,7 +59,7 @@ function contents({ subject, scene, data, openPlace, about }: Omit<Props, 'close
     return { name: titleOf(mark), body: <>
       {!now && <p className="pg-status">This record is not for {year}, so its line is not on the map now.</p>}
       <p>{label} <Cited items={[item]} about={label} /></p>
-      <p><KindMark kind={kind} model={model} /></p>
+      <p><KindMark kind={kind} model={model} unread={!!mark.unread} /></p>
       {legal !== 'recorded' && <p>{legal === 'smuggled' ? 'Smuggled: the law of the time did not allow this trade.' : 'Partly smuggled: some of this trade was against the law of the time.'}</p>}
       <p className="tbl-note">The way the line takes over the sea is ours. No source here gives the course of a voyage.</p>
       <p className="tbl-links">{[from, to].map(link)}</p>
@@ -77,6 +81,14 @@ function contents({ subject, scene, data, openPlace, about }: Omit<Props, 'close
   return { name, body: <><p className="tbl-note">{year}</p>{marks.map(tell)}{placeOf(page) && <p className="tbl-links">{link(page)}</p>}</> };
 }
 
+/** People landed in or round the Caribbean who have no line on the map, because the table names no island or port for them. */
+export function withoutLine(scene: Scene, data: AtlasData): string {
+  const marks = linesOf(scene, data, true, false).unplaced.filter(({ leg, places, landed }) => leg === 'ocean' && landed && places.every((id) => GROUPS.has(id)));
+  if (!marks.length) return '';
+  const [from, to] = marks[0]!.years, parts = marks.map(({ label, landed }) => `${label.split(':')[0]} (${number(landed!)})`);
+  return `The map has no line for these people, because the table names no island or port where they were landed alive from ${from} to ${to}: ${parts.join('; ')}.`;
+}
+
 /** The drawer needs the file that holds the passage. */
 function Source({ items, data, close }: { items: string[]; data: AtlasData; close: () => void }) {
   const [file, setFile] = useState<PlaceFile | 'failed' | null>(null);
@@ -93,7 +105,7 @@ function Source({ items, data, close }: { items: string[]; data: AtlasData; clos
 export async function fileOf(item: string, data: AtlasData, get?: Parameters<typeof loadPlace>[1]): Promise<PlaceFile> {
   const { source, warn } = data.flows.crossings;
   if (item === source.id) {
-    const cite = { item, dossier: 'slavevoyages', text: `${source.citation} ${warn}`, sourceIds: [source.id], verification: 'read_in_source' as const };
+    const cite = { item, text: `${source.citation} ${warn}`, sourceIds: [source.id], verification: 'read_in_source' as const };
     return { ...NOTHING, land: { cites: { [item]: cite } }, sources: [source], place: data.places[0]! };
   }
   const dossier = item.split('/')[0]!, flow = data.flows.flows.find(({ id }) => id === item), event = data.events.find(({ id }) => id === item);

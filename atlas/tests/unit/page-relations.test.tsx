@@ -36,7 +36,7 @@ const story: StoryFile = {
     { item: 'saint_domingue/rel/002', a: 'the_crown', b: 'the_enslaved' }, { item: 'saint_domingue/rel/002', a: 'the_planters', b: 'the_enslaved' },
     { item: 'saint_domingue/rel/009', a: 'free_colour', b: 'the_enslaved' }, { item: 'elsewhere/rel/001', a: 'the_planters', b: 'the_crown' },
   ],
-  cites: { 'elsewhere/rel/001': { item: 'elsewhere/rel/001', dossier: 'elsewhere', text: 'A record of another page.', sourceIds: [], verification: 'read_in_source' } },
+  cites: { 'elsewhere/rel/001': { item: 'elsewhere/rel/001', text: 'A record of another page.', sourceIds: [], verification: 'read_in_source' } },
 };
 
 describe('the relations of a place', () => {

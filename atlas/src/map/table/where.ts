@@ -5,17 +5,18 @@ import type { LonLat } from '../kit/map.ts';
 export const ORDER = ['jamaica', 'saint_domingue', 'cuba', 'santo_domingo', 'puerto_rico', 'barbados', 'guadeloupe', 'martinique', 'kalinago', 'garifuna', 'bahoruco', 'st_vincent', 'dominica', 'grenada', 'trinidad', 'st_kitts', 'curacao', 'st_lucia', 'st_croix', 'tobago', 'antigua', 'bahamas',
   'suriname', 'demerara', 'essequibo', 'berbice', 'cayenne', 'saramaka', 'ndyuka', 'nevis', 'montserrat', 'st_eustatius', 'st_thomas', 'accompong', 'st_john', 'kalina', 'lokono', 'turks_islands'];
 export const SHORT: Record<string, string> = {
-  tortola: 'Tortola', trelawny_town: 'Trelawny Town', charles_town_maroons: 'Charles Town', moore_town: 'Moore Town', bahoruco: 'Bahoruco', accompong: 'Accompong Maroons', santo_domingo: 'Santo Domingo',
+  tortola: 'Tortola', trelawny_town: 'Trelawny Town', charles_town_maroons: 'Charles Town', moore_town: 'Moore Town', bahoruco: 'Bahoruco', taino: 'Taíno', accompong: 'Accompong Maroons', santo_domingo: 'Santo Domingo',
   santo_domingo_city: 'City of Santo Domingo', st_george_bermuda: 'St George\u2019s', st_johns_antigua: 'St John\u2019s', kalina: 'Kali\u2019na', san_basilio: 'San Basilio',
 };
 
 /**
  * Where a block of people is moored: points on the shore of its own island, best first, and the way the block likes to stand from each, in
  * degrees clockwise from up the screen. The larger islands have several, so that one is in sight however close the reader comes. The way is
- * chosen to keep clear of the island's own ground and of the routes at its port; the rest is worked out on the screen.
+ * chosen to keep clear of the island's own ground and of the routes at its port; the rest is worked out on the screen. A fourth number is
+ * what it costs a block, in the view of all the islands, to stand above the point: north of Saint-Domingue it would be read as one of the Bahamas.
  */
-export const SHORES: Record<string, [lon: number, lat: number, way: number][]> = {
-  saint_domingue: [[-74.3, 18.32, 180], [-72.72, 19.05, 270], [-73.2, 19.93, 0]],
+export const SHORES: Record<string, [lon: number, lat: number, way: number, above?: number][]> = {
+  saint_domingue: [[-74.3, 18.32, 180, 900], [-72.72, 19.05, 270, 900], [-73.2, 19.93, 0, 900]],
   jamaica: [[-77.4, 17.74, 190], [-78.3, 18.2, 250], [-77.0, 18.42, 0]],
   cuba: [[-79.6, 21.62, 195], [-82.0, 22.45, 180], [-76.9, 19.88, 190], [-77.2, 21.65, 20], [-75.0, 20.7, 20]],
   santo_domingo: [[-70.55, 18.2, 180], [-69.9, 18.42, 180], [-68.6, 18.2, 160], [-70.0, 19.7, 0], [-71.4, 17.65, 200]],

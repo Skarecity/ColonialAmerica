@@ -327,6 +327,8 @@ export function createMap(container: HTMLElement, options: MapOptions) {
     /** Mark a place, route or area as the one being read about, or none. */
     select(id: string | null) { chosen = id; mark(); },
     setPadding(padding: Padding) { Object.assign(frame.pad, padding); reframe(); },
+    /** How much of the top lies under a panel for good. It counts from the next move on. */
+    roof(pixels: number) { frame.roof = pixels; },
 
     /** Map units: x east, y north, z up. 1 is 100 km. */
     world(lon: number, lat: number): [number, number, number] { const at = project(lon, lat); return [...at, stage.heightAt(...at)]; },

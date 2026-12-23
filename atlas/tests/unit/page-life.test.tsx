@@ -29,7 +29,7 @@ const sourceMarks = (markup: string) => markup.split('class="cite"').length - 1;
 
 const barbados = fileOf('barbados');
 const empty: PlaceFile = { ...barbados, life: [], quotes: [], events: [], gaps: [], disputes: [] };
-const cite = (item: string, more: Partial<FullCite> = {}): FullCite => ({ item, dossier: 'barbados', text: `Text of ${item.length}.`, sourceIds: ['barbados/x'], verification: 'read_in_source', ...more });
+const cite = (item: string, more: Partial<FullCite> = {}): FullCite => ({ item, text: `Text of ${item.length}.`, sourceIds: ['barbados/x'], verification: 'read_in_source', ...more });
 const line = (text: string, ...cites: string[]) => ({ text, cites });
 const story: StoryFile = {
   id: 'barbados', lede: [], actors: [], ties: [],

@@ -1,6 +1,7 @@
 import type { AtlasData } from '../../data/load.ts';
 import type { RibbonSpec } from '../kit/map.ts';
 import type { Crossing } from '../layers/crossings.ts';
+import { titleOf } from '../layers/trade.ts';
 import type { CrossingMark, RouteMark, Scene } from '../marks.ts';
 import { listed, number } from './dom.ts';
 import { goodsWays, waysOf } from './ways.ts';
@@ -87,7 +88,7 @@ export function linesOf(scene: Scene, data: AtlasData, flat: boolean, narrow: bo
       const each = i ? 0 : Math.round(mark.perYear ?? 0), faint = mark.when === 'near', native = mark.who === 'native_captives';
       lines.push({
         id: `people-${mark.id}-${i}`, trade: 'people', mark, away: faint, from: mark.leg === 'ocean' ? 0.45 : 0, until: 1,
-        name: mark.leg === 'ocean' ? `People brought from Africa to ${listed(mark.places.map((id) => name.get(id) ?? id))}` : `People sold on from ${name.get(mark.from) ?? mark.from} to ${name.get(mark.to) ?? mark.to}`,
+        name: mark.leg === 'ocean' ? `People brought from Africa to ${listed(mark.places.map((id) => name.get(id) ?? id))}` : `${native ? 'Native people taken captive,' : 'People sold on'} from ${name.get(mark.from) ?? mark.from} to ${name.get(mark.to) ?? mark.to}`,
         detail: mark.label, path, cap: 'flat', room: 5, file: Math.max(1, Math.round(each / 100)) * (narrow ? 3.2 : 4) * 1.1 + 10, opacity: faint ? 0.62 : 1,
         ...(flat ? { color: native ? '#3fcdb4' : '#f58872', width: Math.max(2, each / 1200), form: 'dashed' as const } : { color: hex(each >> 8, each & 255, native ? 100 : 0), width: narrow ? 8 : 10 }),
       });
@@ -100,7 +101,7 @@ export function linesOf(scene: Scene, data: AtlasData, flat: boolean, narrow: bo
       const sold = mark.leg !== 'first', faint = mark.when === 'near';
       const wide = Math.max(sold && known ? 3 : 1, threads) * PITCH, look = !known ? 'unknown' : mark.kind !== 'counted' ? mark.kind : sold ? 'resale' : 'counted';
       lines.push({
-        id: `goods-${mark.id}-${i}`, trade: 'goods', mark, away: faint, from: 0, until: 0.55, name: `${name.get(mark.from) ?? mark.from} to ${name.get(mark.to) ?? mark.to}: ${mark.good.replaceAll('_', ' and ')}`, detail: mark.label,
+        id: `goods-${mark.id}-${i}`, trade: 'goods', mark, away: faint, from: 0, until: 0.55, name: titleOf(mark), detail: mark.label,
         path, cap: 'flat', room: (flat && look === 'estimated' ? 8 : wide) / 2 + 2, opacity: faint ? 0.66 : 1,
         // On the flat map an estimate has to be this wide, or its hatching would not show. The key says so.
         ...(flat ? { color: '#e6eef0', width: look === 'estimated' ? Math.max(8, wide) : wide, form: look === 'estimated' ? 'hatched' as const : look === 'counted' ? 'solid' as const : 'dashed' as const }

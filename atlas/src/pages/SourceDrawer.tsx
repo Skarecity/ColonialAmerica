@@ -2,7 +2,7 @@
 import { type KeyboardEvent, useEffect, useMemo, useRef } from 'react';
 import type { AtlasEvent, FullCite, PlaceFile, Source, Span } from '../model/data.ts';
 import type { Kind } from '../model/types.ts';
-import { range } from '../model/rules.ts';
+import { isUnread, range, UNREAD } from '../model/rules.ts';
 import type { StoryFile } from './types.ts';
 import './SourceDrawer.css';
 
@@ -70,9 +70,9 @@ const WHAT: Record<Kind, string> = {
   modelled: 'worked out by a rule from other evidence',
 };
 
-/** Solid, hatched or dashed, and always the word as well. */
-export function KindMark({ kind, model }: { kind: Kind; model?: string }) {
-  return <span className="pg-kind"><i data-kind={kind} aria-hidden="true" />{KINDS[kind].toLowerCase()}{kind === 'modelled' && model ? ` by ${model === 'This atlas' ? 'this atlas' : model}` : ''}</span>;
+/** Solid, hatched, dashed or, for a figure that we have not read in its source, open; and always the words as well. */
+export function KindMark({ kind, model, unread }: { kind: Kind; model?: string; unread: boolean }) {
+  return <span className="pg-kind" data-unread={unread || undefined}><i data-kind={unread ? 'unread' : kind} aria-hidden="true" />{KINDS[kind].toLowerCase()}{kind === 'modelled' && model ? ` by ${model === 'This atlas' ? 'this atlas' : model}` : ''}{unread && `, ${UNREAD}`}</span>;
 }
 
 export function Citation({ source }: { source: Source }) {
@@ -90,7 +90,7 @@ function Item({ found: { cite, title, translation, figure, when, kind, model, wa
       {figure && <p className="pg-item-figure"><b>{figure}</b>{when && <span>{when}</span>}</p>}
       <p>{cite.text}</p>
       {translation && <p>In English: {translation}</p>}
-      {kind && <p className="pg-item-kind"><KindMark kind={kind} model={model} /> <small>{WHAT[kind]}</small></p>}
+      {kind && <p className="pg-item-kind"><KindMark kind={kind} model={model} unread={isUnread({ cite })} /> <small>{WHAT[kind]}</small></p>}
       {warn && <p className="pg-warn"><strong>Take care. </strong>{warn}</p>}
       {cite.formula && <><h5>How the figure was worked out</h5><p>{cite.formula}</p></>}
       {passages.length > 0 && <>

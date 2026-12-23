@@ -76,6 +76,6 @@
 @container scene (max-width: 559px) { .scene:is([data-at="loading"], [data-at="open"]) .scene-view { aspect-ratio: 5 / 4; } }
 @container scene (min-width: 880px) {
   .scene-in { grid-template-columns: minmax(0, 1fr) minmax(270px, 340px); gap: 24px; align-items: start; }
-  .scene-side { position: sticky; top: 12px; }
+  .scene-side { position: sticky; top: calc(var(--stuck, 4px) + 8px); }
 }
 @media (prefers-reduced-motion: reduce) { .scene-view img, .scene-stage canvas { transition: none; } }

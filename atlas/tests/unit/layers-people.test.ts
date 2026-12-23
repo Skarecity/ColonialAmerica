@@ -75,7 +75,7 @@ const fact = (over: Partial<MapFact> = {}): MapFact => {
   const id = `test/obs/${made}`;
   return {
     id, place: 'isle', scope: 'whole', group: 'european', basis: 'people', metric: 'population', year: 1700, value: 1000, unit: 'people',
-    kind: 'counted', drawn: [[1690, 1710]], cite: { item: id, dossier: 'test', text: 'Made up for testing.', sourceIds: ['test/s'], verification: 'recalled' }, ...over,
+    kind: 'counted', drawn: [[1690, 1710]], cite: { item: id, text: 'Made up for testing.', sourceIds: ['test/s'], verification: 'read_in_source' }, ...over,
   };
 };
 const atlasOf = (places: PlaceRow[], facts: MapFact[]): AtlasData => ({
@@ -237,7 +237,7 @@ describe('people: a figure for some of the people never passes for all', () => {
   });
 
   test('each way of counting names its own part', () => {
-    expect(mark('saint_domingue', 1730).label).toBe('estimated for 1730; counted in 1730, only the South province');
+    expect(mark('saint_domingue', 1730).label).toBe('estimated for 1730 (seen only in a search result); counted in 1730, only the South province');
   });
 
   test('a figure that takes in other islands names them, once', () => {

@@ -22,7 +22,7 @@ const BARBADOS_1730: MapFlow = {
   id: 'barbados/flw/009', good: 'sugar', from: 'barbados', to: 'england', yearFrom: 1730, yearTo: 1730, per: 'year', value: 22769, unit: 'hogsheads of 13 cwt', tonnes: [15037, 15037],
   leg: 'first', legal: 'recorded', kind: 'estimated', overlap: 'sugar-barbados-england', drawn: [[1718, 1742]],
   warn: 'Not a count: 17,077 hogsheads landed in London, with a guessed third added for the other ports; the customs weighed about 15 per cent less.',
-  cite: { item: 'barbados/flw/009', dossier: 'barbados', text: '', sourceIds: [], verification: 'read_in_source' },
+  cite: { item: 'barbados/flw/009', text: '', sourceIds: [], verification: 'read_in_source' },
 };
 /** The mark of one flow as if the map had no other. */
 function only(flow: MapFlow, year: number): RouteMark {
