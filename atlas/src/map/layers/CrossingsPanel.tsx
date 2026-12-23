@@ -2,7 +2,7 @@
 import type { AtlasData } from '../../data/load.ts';
 import { Cited, type OpenSource, SourceContext } from '../../pages/cite.tsx';
 import type { Destination } from '../../model/data.ts';
-import { chosenAt, type Chosen, deadAt, deathsInWords, fit, hasOwnNumber, inSentence, inside, inTable, type Landing, landingsAt, mostFrom, nameOf, number, onward, type Onward, partlyInside, people, peoplePerStroke, periodAt, perYearInWords, TOO_UNSURE, yearsInWords } from './crossings.ts';
+import { chosenAt, type Chosen, countedUnder, deadAt, deathsInWords, fit, hasOwnNumber, inSentence, inside, inTable, type Landing, landingsAt, mostFrom, nameOf, number, onward, type Onward, partlyInside, people, peoplePerStroke, periodAt, perYearInWords, TOO_UNSURE, yearsInWords } from './crossings.ts';
 import './CrossingsPanel.css';
 
 export interface CrossingsPanelProps {
@@ -48,8 +48,10 @@ export function CrossingsPanel({ data, year, destination, openSource }: Crossing
 
 function whyNone(data: AtlasData, year: number, destination: string | null): string {
   const { periods } = data.flows.crossings;
-  if (destination !== null && !inTable(data, destination)) return 'The SlaveVoyages table has no line for this place by itself. People landed here may be counted under another name.';
   const period = periodAt(data, year);
+  const wider = period && destination !== null && countedUnder(period, destination);
+  if (wider) return `The SlaveVoyages table has no number for ${inSentence(nameOf(data, year, destination))} alone in these years. It has one number for ${inSentence(wider.name)} (${number(wider.landed)}), and does not say how many of those people were landed here.`;
+  if (destination !== null && !inTable(data, destination)) return 'The SlaveVoyages table has no line for this place by itself. People landed here may be counted under another name.';
   if (period) return `The SlaveVoyages table shows nobody brought here from Africa ${yearsInWords(period.years)}.`;
   return year < periods[0]!.years[0] ? `The SlaveVoyages table begins in ${periods[0]!.years[0]}.` : `The part of the SlaveVoyages table used here ends in ${periods.at(-1)!.years[1]}.`;
 }
@@ -57,11 +59,15 @@ function whyNone(data: AtlasData, year: number, destination: string | null): str
 /** A group of colonies that the table counts by its parts. */
 function Narrower({ name, years, within, partly, alone }: { name: string; years: Landing['years']; within: Destination[]; partly: Destination[]; alone: boolean }) {
   const list = (destinations: Destination[]) => destinations.map((d) => `${d.name} (${number(d.landed)})`).join('; ');
+  // A line for one place is here in part only because the place joined the group partway through the period.
+  const joined = partly.filter((d) => d.places.length === 1);
+  const together = partly.filter((d) => d.places.length > 1);
   return (
     <p>
       {alone && `The SlaveVoyages table gives no one number for ${inSentence(name)}. `}
       {within.length > 0 && (alone ? `It lists the people landed ${yearsInWords(years)} by place: ${list(within)}. ` : `Others were landed at places that the table lists apart: ${list(within)}. `)}
-      {partly.length > 0 && `The table ${alone && within.length === 0 ? '' : 'also '}has one number for ${list(partly)}, and does not say how many of those people were landed here.`}
+      {joined.length > 0 && `The table also lists ${list(joined)}. These places became part of ${inSentence(name)} only partway through these years, and the table does not say how many people were landed there before and after. `}
+      {together.length > 0 && `The table ${alone && within.length === 0 ? '' : 'also '}has one number for ${list(together)}, and does not say how many of those people were landed here.`}
     </p>
   );
 }
@@ -162,7 +168,7 @@ function SoldOn({ data, year, destination }: { data: AtlasData; year: number; de
     );
   }
   const chosen = chosenAt(data, year, destination);
-  const at = (records: Onward[], end: 'from' | 'to') => records.filter((record) => fit(data, record[end], chosen) !== null);
+  const at = (records: Onward[], end: 'from' | 'to') => records.filter((record) => fit(data, year, record[end], chosen) !== null);
   const note = (record: Onward) => ofTheGroup(data, year, record, chosen, nameOf(data, year, destination));
   const [from, to] = [at(captives, 'from'), at(captives, 'to')];
   const nativeHere = native.filter((record) => at([record], 'from').length + at([record], 'to').length > 0);
@@ -181,7 +187,7 @@ function SoldOn({ data, year, destination }: { data: AtlasData; year: number; de
 
 /** Says that a number is for a whole group of colonies, where the reader chose one place in it. */
 function ofTheGroup(data: AtlasData, year: number, record: Onward, chosen: Chosen, name: string): string | null {
-  const [from, to] = [fit(data, record.from, chosen), fit(data, record.to, chosen)];
+  const [from, to] = [fit(data, year, record.from, chosen), fit(data, year, record.to, chosen)];
   if (from === 'here' || to === 'here') return null;
   const all = `This number is for all of ${inSentence(nameOf(data, year, from ? record.from : record.to))}.`;
   if (!chosen.rest && hasOwnNumber(record.text, name)) return all;

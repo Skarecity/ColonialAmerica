@@ -46,8 +46,10 @@ const TWICE: Record<string, string[]> = {
       + 'jamaica/obs/023 jamaica/obs/025 jamaica/obs/026 jamaica/obs/028 jamaica/obs/029 jamaica/obs/067 jamaica/obs/068 jamaica/obs/069',
   ],
   martinique: ['*martinique_guadeloupe/obs/017 > martinique_guadeloupe/obs/021'],
-  puerto_rico: ['puerto_rico_trinidad/obs/011 > puerto_rico_trinidad/obs/016 puerto_rico_trinidad/obs/017 taino_kalinago/obs/028'],
-  saint_domingue: ['saint_domingue/obs/001 > saint_domingue/obs/002 saint_domingue/obs/003 saint_domingue/obs/005'],
+  puerto_rico: ['puerto_rico_trinidad/obs/011 > puerto_rico_trinidad/obs/016 puerto_rico_trinidad/obs/017 taino_kalinago/obs/028',
+    // The three groups of 1802 add up to everyone counted that year, so the Native people of 1787 or their families are in them.
+    '*puerto_rico_trinidad/obs/022 puerto_rico_trinidad/obs/023 puerto_rico_trinidad/obs/024 > puerto_rico_trinidad/obs/053'],
+  saint_domingue: ['saint_domingue/obs/007 > saint_domingue/obs/003', 'saint_domingue/obs/001 > saint_domingue/obs/002 saint_domingue/obs/003 saint_domingue/obs/005'],
   santo_domingo: ['santo_domingo/obs/056 > santo_domingo/obs/052'],
   st_eustatius: ['dutch_antilles/obs/026 dutch_antilles/obs/029 dutch_antilles/obs/032 > dutch_antilles/obs/027 dutch_antilles/obs/028 dutch_antilles/obs/030 dutch_antilles/obs/031 '
     + 'dutch_antilles/obs/033 dutch_antilles/obs/034 dutch_antilles/obs/055 dutch_antilles/obs/056 dutch_antilles/obs/057'],
@@ -151,6 +153,18 @@ describe('people: nobody stands twice', () => {
   test('Puerto Rico from 1771: the groups of 1776 are nearer than all free people of 1765', () => {
     expect(groupsOf(mark('puerto_rico', 1770))).toEqual(['african_enslaved 1765', 'other 1765']);
     expect(groupsOf(mark('puerto_rico', 1771))).toEqual(['african_enslaved 1776', 'african_free 1776', 'european 1776', 'indigenous 1777']);
+  });
+
+  test('Puerto Rico from 1795: the three groups of 1802 are everyone, so no group of 1787 stands beside them', () => {
+    expect(groupsOf(mark('puerto_rico', 1794))).toEqual(['african_enslaved 1787', 'african_free 1787', 'european 1787', 'indigenous 1787']);
+    for (const year of [1795, 1797, 1799]) {
+      expect(groupsOf(mark('puerto_rico', year))).toEqual(['african_enslaved 1802', 'african_free 1802', 'european 1802']);
+    }
+  });
+
+  test('Saint-Domingue around 1692: people of mixed descent are not shown beside the freed people who take them in', () => {
+    const free = (year: number) => groupsOf(mark('saint_domingue', year)).filter((group) => /mixed|african_free/.test(group));
+    expect([1691, 1692, 1693, 1694].map(free)).toEqual([['mixed 1681'], ['mixed 1681'], ['african_free 1703'], ['african_free 1703']]);
   });
 
   test('Barbados in 1668: all Black people of that year, not the enslaved of 1673 as well', () => {
@@ -383,6 +397,15 @@ describe('people: made-up rows', () => {
     const rows = atlasOf([place()], [fact({ group: 'african_all', value: 90, year: 1695 }), fact({ group: 'african_enslaved', value: 70 })]);
     expect([1697, 1698].map((year) => groupsOf(markOf(rows, 'isle', year)))).toEqual([['african_all 1695'], ['african_enslaved 1700']]);
     expect(groupsOf(markOf(atlasOf([place()], [fact({ group: 'african_all', year: 1695 })]), 'isle', 1700))).toEqual(['african_all 1695']);
+  });
+
+  test('groups that add up to everyone of their year leave no room for a group of another year, unless it lived outside', () => {
+    const groups = [fact({ value: 60 }), fact({ group: 'african_enslaved', value: 40 })];
+    const others = [fact({ group: 'indigenous', year: 1695, value: 5 }), fact({ group: 'african_free', scope: 'only Maroon towns', year: 1695, value: 9 })];
+    const total = (value: number) => fact({ group: 'total', value, drawn: [[1701, 1710]] });
+    const shown = (all: number) => groupsOf(markOf(atlasOf([place()], [...groups, ...others, total(all)]), 'isle', 1700));
+    expect(shown(100)).toEqual(['african_enslaved 1700', 'african_free 1695', 'european 1700']);
+    expect(shown(105)).toEqual(['african_enslaved 1700', 'african_free 1695', 'european 1700', 'indigenous 1695']);
   });
 
   test('a record without a usable number pushes nothing out', () => {

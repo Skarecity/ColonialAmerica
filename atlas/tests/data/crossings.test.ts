@@ -17,6 +17,9 @@ const onward = (year: number) => view(data, year).filter((mark) => mark.leg === 
 const nameOf = (id: string) => data.places.find((place) => place.id === id)!.name;
 
 const partsOfAfrica = (period: (typeof periods)[number], id: string) => period.routes.filter((route) => route.to === id).length;
+/** Totals of the dead that one impossible cell of the table bends: see the eleven cells in slavevoyages.test.ts. */
+const BENT = ['french_caribbean_unspecified-1751', 'africa-1751', 'africa-1776'];
+const bears = (period: (typeof periods)[number], id: string) => partsOfAfrica(period, id) > 1 && !BENT.includes(`${id}-${period.years[0]}`);
 
 describe('people taken across the ocean', () => {
   it('gives no number of dead that rests on one part of Africa alone', () => {
@@ -25,6 +28,16 @@ describe('people taken across the ocean', () => {
     for (const { year, id } of single) {
       const mark = ocean(year).find((m) => m.to === id)!;
       expect('died' in mark).toBe(false);
+      expect(mark.label).toContain('too unsure here to say how many died');
+      expect(landingsAt(data, year, id)[0]!.died).toBeUndefined();
+    }
+  });
+
+  it('nor one that a cell with more people landed than put aboard, or with none landed, would bend', () => {
+    for (const [id, year] of [['french_caribbean_unspecified', 1760], ['africa', 1760], ['africa', 1790]] as const) {
+      const mark = ocean(year).find((m) => m.to === id)!;
+      expect('died' in mark).toBe(false);
+      expect(mark.landed).toBeGreaterThan(0);
       expect(mark.label).toContain('too unsure here to say how many died');
       expect(landingsAt(data, year, id)[0]!.died).toBeUndefined();
     }
@@ -41,7 +54,7 @@ describe('people taken across the ocean', () => {
       for (const year of period.years) {
         const marks = ocean(year);
         expect(sum(marks.map((mark) => mark.landed))).toBe(period.landed);
-        expect(marks.map((mark) => mark.died)).toEqual(period.destinations.filter((d) => d.landed > 0).map((d) => (partsOfAfrica(period, d.id) > 1 ? d.died : undefined)));
+        expect(marks.map((mark) => mark.died)).toEqual(period.destinations.filter((d) => d.landed > 0).map((d) => (bears(period, d.id) ? d.died : undefined)));
         for (const mark of marks) {
           expect(mark.years).toEqual(period.years);
           expect(mark.perYear! * (period.years[1] - period.years[0] + 1)).toBeCloseTo(mark.landed!, 6);

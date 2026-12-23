@@ -64,6 +64,12 @@ const MENDED: Record<string, { from?: string; to?: string; text?: string }> = {
   'ceded_islands/flw/005': { text: 'Of 6,203 people landed at Dominica each year, four in five were sold on. Edwards names French and Spanish colonists as the buyers.' },
   'dutch_antilles/flw/007': { text: 'About 3,600 people were taken to Spain’s mainland colonies under the first subcontract of the asiento, Spain’s contract for captives.' },
 };
+/** Places that the table counts in a wider line, by curation/rules.json, in the periods when it has no line nearer to them. */
+const COUNTED_UNDER: Record<string, string> = { berbice: 'dutch_guianas', demerara: 'dutch_guianas', essequibo: 'dutch_guianas', suriname: 'dutch_guianas' };
+/** One cell of the table has more people landed than put aboard, or none landed at all: see tests/data/slavevoyages.test.ts. */
+const BENT = ['french_caribbean_unspecified-1751', 'africa-1751', 'africa-1776'];
+/** By the peace of this year Grenada, Dominica, St Vincent and Tobago went to Britain, and St Lucia to France. */
+const CEDED = 1763;
 /** Records of people who escaped from slavery, among the others who moved. */
 const ESCAPED = ['danish_west_indies/flw/007', 'maroons/flw/001', 'maroons/flw/002'];
 export const TOO_UNSURE = 'The table is too unsure here to say how many died on the way.';
@@ -100,21 +106,29 @@ function destinationsAt(period: CrossingPeriod, id: string): Destination[] {
   return own.length > 0 ? own : period.destinations.filter((destination) => destination.places.includes(id));
 }
 
-/** The wider groups of colonies that a place belongs to, the nearest first. */
-function groupsOf(data: AtlasData, id: string): string[] {
+/** The line of the table that counts the people landed at this place together with others, where the place has none of its own. */
+export function countedUnder(period: CrossingPeriod, id: string): Destination | undefined {
+  return period.destinations.find((d) => d.id === COUNTED_UNDER[id] && d.landed > 0);
+}
+
+/** The wider groups of colonies that a place belongs to in a year, the nearest first. */
+function groupsOf(data: AtlasData, id: string, year: number): string[] {
   const partOf = (of: string) => data.places.find((place) => place.id === of)?.partOf;
   const groups: string[] = [];
   for (let group = partOf(id); group !== undefined && !groups.includes(group); group = partOf(group)) groups.push(group);
+  const all = [id, ...groups];
+  if (year >= CEDED && all.includes('ceded_islands') && !all.includes('st_lucia')) groups.push('british_west_indies');
   return groups;
 }
 
-/** Destinations of the table that lie in this group, all of them or in part, but do not name it. */
+/** Destinations of the table that lie in this group, but do not name it: `part` where only some of their places do, or only from some year of the period on. */
 function narrower(data: AtlasData, period: CrossingPeriod, id: string): { whole: Destination[]; part: Destination[] } {
   const found: { whole: Destination[]; part: Destination[] } = { whole: [], part: [] };
   for (const d of period.destinations) {
     if (d.id === id || d.places.includes(id)) continue;
-    const within = d.places.filter((place) => ALSO_IN[d.id]?.includes(id) || groupsOf(data, place).includes(id)).length;
-    if (within > 0) found[within === d.places.length ? 'whole' : 'part'].push(d);
+    const within = (year: number): number => d.places.filter((place) => ALSO_IN[d.id]?.includes(id) || groupsOf(data, place, year).includes(id)).length;
+    const [first, last] = [within(period.years[0]), within(period.years[1])];
+    if (last > 0) found[first === d.places.length && last === d.places.length ? 'whole' : 'part'].push(d);
   }
   return found;
 }
@@ -125,7 +139,7 @@ export function inside(data: AtlasData, year: number, id: string): Destination[]
   const period = periodAt(data, year);
   return period ? mostFirst(narrower(data, period, id).whole) : [];
 }
-/** Lines that count a place in the group together with one outside it. */
+/** Lines that count a place in the group together with one outside it, or with years before it was in the group. */
 export function partlyInside(data: AtlasData, year: number, id: string): Destination[] {
   const period = periodAt(data, year);
   return period ? mostFirst(narrower(data, period, id).part) : [];
@@ -138,10 +152,10 @@ export const inTable = (data: AtlasData, id: string): boolean => data.flows.cros
 
 /**
  * Those put aboard for a destination and not landed. Undefined where everyone landed came from one part of Africa: the number would then
- * be of that one line, and the table is not to be trusted for deaths in a single line.
+ * be of that one line, and the table is not to be trusted for deaths in a single line. Undefined too where one such line bends the total.
  */
 export function deadAt(period: CrossingPeriod, { id, died }: Destination): number | undefined {
-  return period.routes.filter((route) => route.to === id).length < 2 ? undefined : died;
+  return period.routes.filter((route) => route.to === id).length < 2 || BENT.includes(`${id}-${period.years[0]}`) ? undefined : died;
 }
 
 export function view(data: AtlasData, year: number): Crossing[] {
@@ -261,14 +275,14 @@ export interface Chosen {
 export function chosenAt(data: AtlasData, year: number, id: string): Chosen {
   const lines = linesFor(data, year, id);
   const places = lines.find((d) => d.id === id)?.places ?? [id];
-  const rest = !places.includes(id) && lines.some((d) => d.id !== id && d.places.every((place) => places.some((p) => place === p || groupsOf(data, place).includes(p))));
-  const groups = places.flatMap((place) => groupsOf(data, place));
+  const rest = !places.includes(id) && lines.some((d) => d.id !== id && d.places.every((place) => places.some((p) => place === p || groupsOf(data, place, year).includes(p))));
+  const groups = places.flatMap((place) => groupsOf(data, place, year));
   return rest ? { places: [], groups: [...places, ...groups], rest } : { places, groups, rest };
 }
 
 /** Whether one end of a record is the chosen place or lies in it (`here`), or is a wider group that holds it (`group`). */
-export function fit(data: AtlasData, end: string, { places, groups }: Chosen): 'here' | 'group' | null {
-  if (places.includes(end) || groupsOf(data, end).some((group) => places.includes(group))) return 'here';
+export function fit(data: AtlasData, year: number, end: string, { places, groups }: Chosen): 'here' | 'group' | null {
+  if (places.includes(end) || groupsOf(data, end, year).some((group) => places.includes(group))) return 'here';
   return groups.includes(end) ? 'group' : null;
 }
 

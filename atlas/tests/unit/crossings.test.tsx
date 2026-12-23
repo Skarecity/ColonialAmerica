@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { loadAtlas } from '../../src/data/load.ts';
 import { CrossingsPanel } from '../../src/map/layers/CrossingsPanel.tsx';
-import { deathsInWords, inside, onward, peoplePerStroke } from '../../src/map/layers/crossings.ts';
+import { deathsInWords, inside, onward, partlyInside, peoplePerStroke } from '../../src/map/layers/crossings.ts';
 
 const folder = join(import.meta.dirname, '../../public/data');
 const data = await loadAtlas(async (address) => new Response(readFileSync(join(folder, address.replace('./data/', '')))));
@@ -137,6 +137,42 @@ describe('CrossingsPanel', () => {
     expect(text).toContain('by place: Grenada (50,415); Dominica (41,778); St Vincent (14,013).');
     expect(text).toContain('one number for Trinidad and Tobago together (1,924), and does not say how many of those people were landed here');
     expect(words(html(1610, 'puerto_rico_trinidad'))).toContain('Trinidad and Tobago together (470)');
+  });
+
+  it('counts the ceded islands with the British West Indies once they are British, and not before', () => {
+    const listed = (year: number, id = 'british_west_indies') => inside(data, year, id).map((d) => `${d.name} ${d.landed}`);
+    expect(listed(1790)).toEqual(expect.arrayContaining(['Grenada 71437', 'Dominica 59697', 'St Vincent 36466']));
+    expect(words(html(1790, 'british_west_indies'))).toMatch(/lists apart: .*Grenada \(71,437\); Dominica \(59,697\);.* St Vincent \(36,466\)/);
+    const early = words(html(1722, 'british_west_indies'));
+    for (const name of ['Grenada', 'Dominica', 'St Vincent']) expect(early).not.toContain(name);
+    // British from 1763, and the table's period begins in 1751: they are named, but not among the places that were British all along.
+    expect(partlyInside(data, 1770, 'british_west_indies').map((d) => d.id)).toEqual(['grenada', 'dominica', 'st_vincent', 'trinidad_tobago']);
+    expect(listed(1770).join()).not.toMatch(/Grenada|Dominica|St Vincent/);
+    const text = words(html(1770, 'british_west_indies'));
+    expect(text).toContain('The table also lists Grenada (50,415); Dominica (41,778); St Vincent (14,013). These places became part of the British West Indies only partway through these years');
+    expect(text).toContain('one number for Trinidad and Tobago together (1,924), and does not say how many of those people were landed here');
+  });
+
+  it('shows the record of all the British islands at a ceded island once it is British', () => {
+    for (const [id, name] of [['grenada', 'Grenada'], ['st_vincent', 'St Vincent']] as const) {
+      const text = words(html(1785, id));
+      expect(text).toContain('178,900 captive people');
+      expect(text).toContain(`This number is for all of the British West Indies. It does not say how many were sold from ${name}.`);
+    }
+    expect(words(html(1710, 'grenada'))).not.toContain('178,900');
+    // The peace of 1763 gave St Lucia to France, and so did that of 1783.
+    expect(words(html(1785, 'st_lucia'))).not.toContain('178,900');
+    expect(words(html(1785, 'british_west_indies'))).toContain('Dominica to French Caribbean');
+  });
+
+  it('names the wider line that counts a place, and never says that nobody was landed there', () => {
+    for (const [id, name] of [['berbice', 'Berbice'], ['demerara', 'Demerara'], ['essequibo', 'Essequibo'], ['suriname', 'Suriname']] as const) {
+      expect(words(html(1760, id))).toContain(`No record found. The SlaveVoyages table has no number for ${name} alone in these years. `
+        + 'It has one number for the Dutch Guianas (101,932), and does not say how many of those people were landed here.');
+      for (const { years: [year], destinations } of periods) {
+        if (destinations.some((d) => d.id === 'dutch_guianas' && d.landed > 0)) expect(words(html(year, id)), `${id} ${year}`).not.toMatch(/shows nobody|no line for this place/);
+      }
+    }
   });
 
   it('never says that nobody was brought to a place where the table lands someone', () => {

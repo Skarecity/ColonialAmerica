@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it, test } from 'vitest';
 import { loadAtlas } from '../../src/data/load.ts';
 import type { AtlasData } from '../../src/data/load.ts';
-import { GOODS, menu, view } from '../../src/map/layers/trade.ts';
+import { GOODS, menu, titleOf, view } from '../../src/map/layers/trade.ts';
 import type { RouteMark } from '../../src/map/marks.ts';
 import type { MapFlow } from '../../src/model/data.ts';
 
@@ -164,6 +164,22 @@ describe('label: what kind of trade it was', () => {
     expect(mark(1505, 'santo_domingo/flw/001').label).toMatch(/^Gold from Santo Domingo \(Hispaniola; the crown’s share alone\) to Spain/);
     expect(mark(1620, 'bermuda_bahamas/flw/002').label).toMatch(/^Tobacco from Bermuda and the Bahamas \(Bermuda alone\) to England/);
     expect(mark(1787, 'leeward_islands/flw/009').label).toMatch(/^Rum from the Leeward Islands to the United States/);
+    expect(mark(1765, 'puerto_rico_trinidad/flw/007').label).toContain(' from Puerto Rico and Trinidad (five towns of Puerto Rico alone) to ');
+    // The inspector reckoned the clothes of the people he had counted, all of them in Puerto Rico.
+    expect(mark(1765, 'puerto_rico_trinidad/flw/008').label).toMatch(/^Cloth from .+ to Puerto Rico and Trinidad \(Puerto Rico alone\), 1765: /);
+  });
+
+  test('the heading of a line is the start of its label, without the year', () => {
+    expect(titleOf(mark(1730, 'barbados/flw/009'))).toBe('Sugar from Barbados to England');
+    expect(titleOf(mark(1760, 'suriname/flw/008'))).toBe('Coffee from Suriname to the Netherlands (Amsterdam alone)');
+    expect(titleOf(mark(1737, 'dutch_antilles/flw/015'))).toBe('Smuggled foreign sugar from St Eustatius to the Leeward Islands');
+    expect(titleOf(made({ value: null, per: 'period', yearFrom: 1726, yearTo: 1730 }))).toBe('Sugar from Barbados to England');
+    for (let year = 1492; year <= 1804; year += 1) {
+      for (const line of view(data, year, null)) {
+        expect(titleOf(line)).toMatch(/^[A-Z].* from .+ to .+/);
+        expect(titleOf(line)).not.toMatch(/\d|:|_/);
+      }
+    }
   });
 
   test('every part that the data names has its words, and none of them is an id', () => {

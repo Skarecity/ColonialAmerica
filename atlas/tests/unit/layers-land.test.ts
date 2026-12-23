@@ -83,7 +83,8 @@ describe('land: every area in every year', () => {
     const at = (share: number, times: number[]): number => times.sort((a, b) => a - b)[Math.floor(share * times.length)]!;
     // Each copy is new to the layer, so its first call makes the index. The middle one of nine, because other work on the machine can stop any single call.
     expect(at(0.5, Array.from({ length: 9 }, () => time({ ...data }, 1788)))).toBeLessThan(5);
-    expect(at(0.95, YEARS.map((year) => time(data, year)))).toBeLessThan(5);
+    // The best of three for each year, for the same reason.
+    expect(at(0.95, YEARS.map((year) => Math.min(time(data, year), time(data, year), time(data, year))))).toBeLessThan(5);
   });
 });
 
@@ -124,6 +125,7 @@ describe('land: who is named, and how', () => {
       ['saint_domingue', 1803, 1803, 'Armies of the war of independence', 'other'],
       ['santo_domingo', 1493, 1503, 'taino', 'nation'],
       ['st_john', 1733, 1733, 'Amina rebels', 'other'],
+      ['st_lucia', 1794, 1794, 'england', 'empire'],
       ['st_vincent', 1795, 1795, 'garifuna', 'nation'],
       // A post of sixty men, and later settlements, on ground that three nations held.
       ['suriname', 1492, 1649, 'kalina', 'nation'],
@@ -164,7 +166,11 @@ describe('land: who is named, and how', () => {
 
   test('keeps "nobody lived here" apart from "no record says who held it"', () => {
     expect(heldAt('bermuda', 1550)).toMatchObject({ holder: null, holderKind: 'none', label: 'Bermuda: nobody lived here' });
-    expect(heldAt('caicos', 1700).label).toBe('The Caicos Islands: probably nobody lived here');
+    expect(heldAt('caicos', 1700).label).toBe('The Caicos Islands: probably nobody lived here after the Lucayan people were taken');
+    for (const island of ['caicos', 'eleuthera', 'new_providence', 'turks_islands']) for (const year of [1520, 1521, 1640]) {
+      expect(heldAt(island, year)).toMatchObject({ holder: null, holderName: 'nobody' });
+      expect(heldAt(island, year).label).toMatch(/: probably nobody lived here after the Lucayan people were taken$/);
+    }
     expect(heldAt('barbuda', 1650)).toMatchObject({ holder: null, holderKind: 'unknown', label: 'Barbuda: no record says who held it' });
     // In the year a place was emptied, people had lived there until then.
     expect(heldAt('anguilla', 1689).label).toBe('Anguilla: nobody lived here by the end of the year');
@@ -270,9 +276,11 @@ describe('mainland: ground the compiled record lacks', () => {
     const noteOf = (id: string, note: string): string => (id === 'margarita' ? 'Shown as Spanish in these years. No source for that has been recorded here yet.' : note.replaceAll("'", '’'));
     for (const { mark, geometry, place } of mainland.view(drawn, data, 1788)) {
       const { properties, geometry: shape } = drawn.features.find((f) => f.properties.id === mark.area)!;
+      // The file calls Margarita documented, but nobody has recorded the document.
+      const level = mark.area === 'margarita' ? 'inferred' : properties.level;
       expect({ ...mark, place }).toMatchObject({
-        place: properties.place, holder: properties.holder === 'britain' ? 'england' : properties.holder, holderKind: properties.holderKind, level: properties.level, note: noteOf(properties.id, properties.note),
-        edge: { documented: 'firm', inferred: 'soft', claimed: 'dashed' }[properties.level], cites: [],
+        place: properties.place, holder: properties.holder === 'britain' ? 'england' : properties.holder, holderKind: properties.holderKind, level, note: noteOf(properties.id, properties.note),
+        edge: { documented: 'firm', inferred: 'soft', claimed: 'dashed' }[level], cites: [],
       });
       expect(geometry).toBe(shape);
       expect(mark.note).not.toBe('');
@@ -284,7 +292,7 @@ describe('mainland: ground the compiled record lacks', () => {
     expect(markOf('saramaka')).toMatchObject({ holderKind: 'maroon', holderName: 'the Saramaka' });
     expect(markOf('kalina')).toMatchObject({ holder: 'kalina', shared: true });
     expect(markOf('kalina').label).toContain('held partly by the Kali’na, partly by the Lokono and partly by the Warao');
-    expect(markOf('margarita').label).toBe('Margarita: held by Spain');
+    expect(markOf('margarita')).toMatchObject({ level: 'inferred', edge: 'soft', label: 'Margarita: held by Spain' });
     expect(markOf('new_granada-claim').label).toBe('New Granada: claimed by Spain, which held only part of it');
     expect(markOf('belize')).toMatchObject({ holder: 'england', holderName: 'Britain', label: 'Belize: worked by British wood-cutters, on land that stayed Spanish by treaty' });
   });

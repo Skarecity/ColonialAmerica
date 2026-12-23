@@ -65,6 +65,9 @@ const EMPTY = new Set([
   'st_martin_french 1690', 'st_martin_french 1745', 'tobago 1667', 'tobago 1673', 'tortuga 1655', 'turks_islands 1520',
 ]);
 
+/** Of those, the islands that were empty because the Lucayan people had been taken away. The map prints the label alone, so the label says it. */
+const TAKEN = new Set(['caicos 1520', 'eleuthera 1520', 'new_providence 1520', 'turks_islands 1520']);
+
 /**
  * The rows of shared ground whose holders come first where the order in `first` would put someone else there: by area, first year and
  * holder, read one by one from the notes. They held most of the ground; where that changed within the year, the later comes first.
@@ -78,7 +81,8 @@ export const LEAD = new Set([
   'grenada 1795 Insurgents led by Julien Fédon',
   // Our reading: the English had the town, and the Spaniards "held out in the country".
   'jamaica 1655 england',
-  // France took "most of the colony" from February. Toussaint Louverture laid down his arms on 1 May.
+  // France took "most of the colony" from February and held it until the rising of October, so it comes first for the year as a whole.
+  // Toussaint Louverture laid down his arms on 1 May.
   'saint_domingue 1802 france',
   // The French "lost it all again": the open country from the summer, then the coast towns.
   'saint_domingue 1803 Armies of the war of independence',
@@ -86,6 +90,8 @@ export const LEAD = new Set([
   'st_john 1733 Amina rebels',
   // Divided as it had been before 1666, when England came first, and as it was again from 1699.
   'st_kitts 1671 england',
+  // Our reading: the British took Morne Fortuné on 4 April, and the French side fought on "from the woods".
+  'st_lucia 1794 england',
   // Britain held "Kingstown and the forts close to it". The Garifuna reached the hills above the town.
   'st_vincent 1795 garifuna',
   // "The shape is far larger" than the English post of 1630 and the French settlement of 1640. These three nations held the rest.
@@ -170,9 +176,11 @@ const first = (a: HeldBy, b: HeldBy): number =>
 function heldMark(area: AreaProperties, holders: HeldBy[], year: number): LandMark {
   const { row, kind, name } = holders[0]!;
   const nobody = row.holder === 'none' || row.holder === 'unknown' ? row.holder : null;
-  const empty = nobody === 'none' && EMPTY.has(`${row.area} ${row.from}`);
+  const key = `${row.area} ${row.from}`;
+  const empty = nobody === 'none' && EMPTY.has(key);
   // A place that was emptied in a year had people in it until then.
-  const words = empty ? `${likely(row)}nobody lived here${year === row.from && year > 1492 ? ' by the end of the year' : ''}`
+  const since = TAKEN.has(key) ? ' after the Lucayan people were taken' : year === row.from && year > 1492 ? ' by the end of the year' : '';
+  const words = empty ? `${likely(row)}nobody lived here${since}`
     : nobody ? 'no record says who held it' : heldBy(holders.map((h) => ({ name: h.name, sure: h.row.level === 'documented' })));
   return {
     area: area.area,

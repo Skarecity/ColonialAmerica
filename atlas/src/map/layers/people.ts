@@ -43,7 +43,7 @@ function markOf(entry: Entry, index: Map<string, Entry>, year: number): PeopleMa
   const drawn = drawnIn(entry, year);
   if (drawn.length === 0) return countedWith(entry, index, year) ?? { place, state: 'none', parts: [], label: 'no record found' };
   // A record without a number is still a record, though nothing can be drawn from it.
-  const facts = withoutOverlap(drawn.filter((fact) => range(fact) !== null), entry.overlaps, year);
+  const facts = withoutLeftOver(withoutOverlap(drawn.filter((fact) => range(fact) !== null), entry.overlaps, year), entry.facts);
   if (facts.length === 0) return { place, state: 'none', parts: [], label: 'a record without a usable number' };
 
   const total = facts.find(isTotal);
@@ -95,6 +95,8 @@ const FREE = ['european', 'african_free', 'mixed', 'indigenous'];
 /** Which records take in which groups, by group and scope: the first row that fits a record counts. A total of the whole place is not here, for it stands apart. */
 const DIVIDED: [group: string, scope: RegExp, takesIn: string[]][] = [
   ['african_all', /^/, ['african_enslaved', 'african_free']],
+  // The one place with both, Saint-Domingue, counted freed people "of African or mixed descent" as free in 1703, and 'mixed' in 1681.
+  ['african_free', /^whole$/, ['mixed']],
   ['other', /^only free people\b/, FREE],
   ['other', /^only enslaved people, Black and Native together$/, ['african_enslaved']],
   ['total', /^only (white and enslaved people|French settlers and the people they enslaved)$/, ['african_enslaved', 'european']],
@@ -140,6 +142,17 @@ function withoutOverlap(facts: MapFact[], overlaps: Overlap[], year: number): Ma
     kept = kept.filter((fact) => (wholeStays ? !parts.has(fact) : fact !== whole));
   }
   return kept;
+}
+
+/**
+ * Where the groups of one year add up to everyone counted at the place that year, nobody is left for a group of another year: its people,
+ * or their families, are in those groups already. Only people who lived outside the colony can stand beside them.
+ */
+function withoutLeftOver(shown: MapFact[], all: MapFact[]): MapFact[] {
+  const groups = shown.filter((fact) => fact.basis === 'people' && !isTotal(fact));
+  const sum = (year: number): number => groups.filter((fact) => fact.year === year).reduce((total, { value }) => total + (value ?? NaN), 0);
+  const full = all.find((fact) => isTotal(fact) && fact.value !== 0 && fact.value === sum(fact.year));
+  return full ? shown.filter((fact) => !groups.includes(fact) || fact.year === full.year || OUTSIDE.test(fact.scope)) : shown;
 }
 
 // ---- Counted only with others

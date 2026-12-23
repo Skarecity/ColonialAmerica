@@ -36,11 +36,13 @@ interface Ground {
   words?: string;
   /** Given where the file has no note, so that the reader is told what the ground rests on. */
   note?: string;
+  /** Given where the file calls the ground documented and names no source for it. */
+  level?: LandMark['level'];
 }
 
 /** The features of the file that lie outside every compiled area. All its other features are islands and strips that the record has. */
 const GROUND: Record<string, Ground> = {
-  margarita: { note: 'Shown as Spanish in these years. No source for that has been recorded here yet.' },
+  margarita: { level: 'inferred', note: 'Shown as Spanish in these years. No source for that has been recorded here yet.' },
   saramaka: {},
   ndyuka: {},
   wayuu: {},
@@ -73,8 +75,9 @@ export const load = async (): Promise<Drawn> => JSON.parse((await import('../../
 export function view(drawn: Drawn, data: AtlasData, year: number): MainlandGround[] {
   if (!within(YEARS, year)) return [];
   return drawn.features.flatMap(({ properties, geometry }) => {
-    const { id, place, level } = properties;
+    const { id, place } = properties;
     const ground = GROUND[id];
+    const level = ground?.level ?? properties.level;
     const holder = properties.holder === 'britain' ? 'england' : properties.holder;
     if (!ground || !within(ground.years ?? YEARS, year) || (level === 'claimed' && lost(data, place, holder, year))) return [];
     const { kind, name: holderName } = nameOf(data, holder, year);
@@ -82,7 +85,7 @@ export function view(drawn: Drawn, data: AtlasData, year: number): MainlandGroun
     const name = holder === place ? `The homeland of ${holderName}` : placeName;
     const names = [holderName, ...(ground.with ?? []).map((other) => nameOf(data, other, year).name)];
     const words = ground.words ?? (level === 'claimed' ? `claimed by ${holderName}, which held only part of it`
-      : heldBy(names.map((each) => ({ name: each, sure: true }))) + (level === 'inferred' ? '; how far it reached is our reading' : ''));
+      : heldBy(names.map((each) => ({ name: each, sure: true }))) + (properties.level === 'inferred' ? '; how far it reached is our reading' : ''));
     const mark: LandMark = {
       area: id,
       name,

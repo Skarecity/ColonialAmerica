@@ -42,7 +42,7 @@ const PARTS: Record<string, { at: 'from' | 'to'; name: string }> = {
   crown: { at: 'from', name: 'the crown’s share' },
   fleet: { at: 'from', name: 'one fleet' },
   ship: { at: 'from', name: 'one ship' },
-  five_towns: { at: 'from', name: 'five towns' },
+  five_towns: { at: 'from', name: 'five towns of Puerto Rico' },
   essequibo_demerara: { at: 'from', name: 'Essequibo and Demerara' },
   hamburg: { at: 'to', name: 'Hamburg' },
 };
@@ -56,6 +56,7 @@ const NAMED_IN_SOURCE: Record<string, { part?: string; kind?: string; from?: str
   'puerto_rico_trinidad/flw/001': { part: 'puerto_rico' },
   'puerto_rico_trinidad/flw/002': { part: 'puerto_rico' },
   'puerto_rico_trinidad/flw/003': { part: 'puerto_rico' },
+  'puerto_rico_trinidad/flw/008': { part: 'puerto_rico', kind: 'cloth' },
   'danish_west_indies/flw/010': { part: 'puerto_rico' },
   'bermuda_bahamas/flw/002': { part: 'bermuda' },
   'ceded_islands/flw/007': { kind: 'rum' },
@@ -86,6 +87,9 @@ export function view(data: AtlasData, year: number, good: string | null): RouteM
     };
   });
 }
+
+/** A heading for a line: the start of its label, up to the figure and without the year. "Sugar from Barbados to England". */
+export const titleOf = ({ label }: Pick<RouteMark, 'label'>): string => label.split(': ')[0]!.replace(/, \d{4}( to \d{4})?$/, '');
 
 /** For the reader's menu: the goods that have a line, and the years in which they have one. */
 export function menu(data: AtlasData): { id: string; name: string; years: Span[] }[] {
