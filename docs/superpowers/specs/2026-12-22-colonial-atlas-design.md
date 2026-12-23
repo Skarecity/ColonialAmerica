@@ -1,6 +1,6 @@
 # The Colonial Americas, 1492–1804: an interactive atlas
 
-**Status:** proposal, waiting for approval. Nothing has been built. An independent reviewer checked it against the
+**Status:** approved by the user, 23 December 2026. An independent reviewer checked it against the
 research files; its corrections are included.
 Lines marked **(my call)** are choices made for you to correct.
 
