@@ -1,7 +1,7 @@
 {
  "id": "maryland",
  "id_counter": {
-  "obs": 50,
+  "obs": 55,
   "eco": 7,
   "life": 14,
   "rel": 15,
@@ -126,7 +126,7 @@
    "year": 1700,
    "unit": "people",
    "scope": "whole colony, non-Native",
-   "note": "Historical Statistics series Z 13, a scholars' estimate for the whole colony; Native people are left out. The scan scrambles the table; the figure was placed by adding every colony and matching the printed total (see research/data/us_population_z1_19.csv, which has every decade). Enslaved and free together.",
+   "note": "Historical Statistics series Z 13, a scholars' estimate for the whole colony; Native people are left out. The scan scrambles the table; the figure was placed by adding every colony and matching the printed total (see research/data/us_population_z1_19.csv, which has every decade). Enslaved and free together. It equals 10.9 per cent of the total to the nearest person, so it may be a set share too. The count of 4,475 in 1704 is the first safe figure.",
    "value": 3227,
    "source_ids": [
     "hs_z"
@@ -156,7 +156,7 @@
    "year": 1720,
    "unit": "people",
    "scope": "whole colony, non-Native",
-   "note": "Historical Statistics series Z 13, a scholars' estimate for the whole colony; Native people are left out. The scan scrambles the table; the figure was placed by adding every colony and matching the printed total (see research/data/us_population_z1_19.csv, which has every decade). Enslaved and free together.",
+   "note": "Historical Statistics series Z 13, a scholars' estimate for the whole colony; Native people are left out. The scan scrambles the table; the figure was placed by adding every colony and matching the printed total (see research/data/us_population_z1_19.csv, which has every decade). Enslaved and free together. It is exactly 18.9 per cent of the total, the share the table also gives for 1730, so it was worked out and not counted. Another estimate, for 1719, is twice as high: see disputes.",
    "value": 12499,
    "source_ids": [
     "hs_z"
@@ -186,7 +186,7 @@
    "year": 1750,
    "unit": "people",
    "scope": "whole colony, non-Native",
-   "note": "Historical Statistics series Z 13, a scholars' estimate for the whole colony; Native people are left out. The scan scrambles the table; the figure was placed by adding every colony and matching the printed total (see research/data/us_population_z1_19.csv, which has every decade). Enslaved and free together.",
+   "note": "Historical Statistics series Z 13, a scholars' estimate for the whole colony; Native people are left out. The scan scrambles the table; the figure was placed by adding every colony and matching the printed total (see research/data/us_population_z1_19.csv, which has every decade). Enslaved and free together. It is exactly 30.8 per cent of the total, so it was probably worked out from a set share. The census of 1755 is safer.",
    "value": 43450,
    "source_ids": [
     "hs_z"
@@ -216,7 +216,7 @@
    "year": 1780,
    "unit": "people",
    "scope": "whole colony, non-Native",
-   "note": "Historical Statistics series Z 13, a scholars' estimate for the whole colony; Native people are left out. The scan scrambles the table; the figure was placed by adding every colony and matching the printed total (see research/data/us_population_z1_19.csv, which has every decade). Enslaved and free together.",
+   "note": "Historical Statistics series Z 13, a scholars' estimate for the whole colony; Native people are left out. The scan scrambles the table; the figure was placed by adding every colony and matching the printed total (see research/data/us_population_z1_19.csv, which has every decade). Enslaved and free together. It is exactly 32.8 per cent of the total, so it was probably worked out from a set share.",
    "value": 80515,
    "source_ids": [
     "hs_z"
@@ -771,6 +771,82 @@
    ],
    "verification": "read_in_source",
    "evidence": "Before the end of the proprietary government came, the net annual amount of the territorial revenue probably exceeded £ 12,000 sterling"
+  },
+  {
+   "id": "maryland/obs/051",
+   "metric": "enslaved people",
+   "group": "african_enslaved",
+   "year": 1704,
+   "unit": "people",
+   "scope": "whole colony, official count",
+   "note": "The first full count found. The column is headed \"Slaves young & old\". It is about 13 people in every 100.",
+   "value": 4475,
+   "source_ids": [
+    "am25"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A List of Men, Women, children & slaves in her Majesty's Province of Maryland in 1704, — referred to in Col. Seymour's letter of 3d. July 1705. [...] Totals, 5,172 7,163 10,935 5,854 1,313 4,475 11,386"
+  },
+  {
+   "id": "maryland/obs/052",
+   "metric": "population",
+   "group": "total",
+   "year": 1704,
+   "unit": "people",
+   "scope": "whole colony, non-Native, official count",
+   "note": "Householders, free women and servant women, children, free and servant men, servant boys and girls, and slaves, added up. The list also gives 11,386 men fit to bear arms, who are already inside the other columns.",
+   "value": 34912,
+   "derived": true,
+   "formula": "5,172 + 7,163 + 10,935 + 5,854 + 1,313 + 4,475",
+   "source_ids": [
+    "am25"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A List of Men, Women, children & slaves in her Majesty's Province of Maryland in 1704, — referred to in Col. Seymour's letter of 3d. July 1705. [...] Totals, 5,172 7,163 10,935 5,854 1,313 4,475 11,386"
+  },
+  {
+   "id": "maryland/obs/053",
+   "metric": "population",
+   "group": "african_all",
+   "year": 1710,
+   "unit": "people",
+   "scope": "whole colony, official count",
+   "note": "Counted as \"Negroes young & old\", nearly all enslaved. Historical Statistics uses this count for 1710.",
+   "value": 7945,
+   "source_ids": [
+    "am25",
+    "morriss"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There were in Maryland in 1704, 4475 negroes, in 1708, 4657, in 1710, 7945, in 1712, 8408,'''* and by 1720 as many as 25,000.^°^ [...] Number of white men, women & children & of Negroes young & old in her M. Pro. of Maryland-1710. [...] Total, 11,091 8,294 I5411 7>945"
+  },
+  {
+   "id": "maryland/obs/054",
+   "metric": "estates with bound labour that held slaves",
+   "group": "african_enslaved",
+   "year": 1677,
+   "unit": "per cent of those estates",
+   "scope": "Maryland estates, 1674-79",
+   "note": "The other estates with bound labour held only servants. Estates with bound labour of either kind were 36 per cent of all estates. The average slaveholder had 2.89 slaves. Seen only in the abstract of Philip Payne's 1968 thesis.",
+   "value": 24,
+   "source_ids": [
+    "payne"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "maryland/obs/055",
+   "metric": "estates with bound labour that held slaves",
+   "group": "african_enslaved",
+   "year": 1697,
+   "unit": "per cent of those estates",
+   "scope": "Maryland estates, 1695-99",
+   "note": "Three times the share of 1674-79. But estates with bound labour of either kind had fallen from 36 to 24 per cent of all estates, so this is not growth across all estates alike. The average slaveholder now had 5.50 slaves, and servants per servant-holding estate had fallen from 2.88 to 2.15. Seen only in the abstract of Philip Payne's 1968 thesis.",
+   "value": 72,
+   "source_ids": [
+    "payne"
+   ],
+   "verification": "search_snippet"
   }
  ],
  "economy": [
@@ -1979,6 +2055,12 @@
    "url": "https://archive.org/details/negroinmarylands00bracrich"
   },
   {
+   "id": "payne",
+   "citation": "Philip Marshall Payne, Slaveholding and Indentured Servitude in Seventeenth Century Maryland, 1674-1699 (thesis, University of Maryland, 1968; abstract seen as a search result only)",
+   "type": "secondary",
+   "url": "https://drum.lib.umd.edu/items/9d8d74d5-753c-4921-87e6-1697f96dcbf4"
+  },
+  {
    "id": "msa_black",
    "citation": "Maryland State Archives, Black Military Service (search result only)",
    "type": "secondary",
@@ -2003,7 +2085,8 @@
   "How many Africans were landed around 1700. The naval officers' lists give 2,290 for 1698-1707 and 648 for 1708. In 1710 Henry Darnall claimed 'upwards of six Thousand'. The lists were made ship by ship and look the safer guide.",
   "How many convicts came. Scharf estimated at least 20,000, and McCormac thought that might be low, though he found no way to count them. The 1755 census found 1,981 then serving.",
   "Whether children of the enslaved followed father or mother. The act of 1664 says the father. From general knowledge: Virginia had chosen the mother in 1662, and Maryland practice came to follow the mother too.",
-  "When slave labour overtook servant labour. Governor Seymour's count for 1707 has 4,657 enslaved people and 3,003 white servants. The series for 1660 to 1690 is a fixed share, so it cannot date the change.",
+  "When slave labour overtook servant labour. The Historical Statistics figures for 1660 to 1690 are a fixed 9 per cent share, so they cannot date the change. A thesis on Maryland estates (abstract only) found slaves in 24 per cent of estates with bound labour in 1674-79 and in 72 per cent in 1695-99, while estates with bound labour fell from 36 to 24 per cent of all estates. Official counts give 4,475 enslaved people in 1704, 4,657 in 1707 beside 3,003 white servants, and 7,945 Black people in 1710.",
+  "The Black population about 1720. Historical Statistics gives 12,499, a set share of its total. An estimate for 1719, printed by Donnan and repeated by Morriss, gives 25,000. The counts of 8,408 in 1712 and about 36,000 in 1748 leave room for either, so neither should be drawn as a count.",
   "How servants were treated. Alsop, a former servant writing to recruit, praised the terms. The Danckaerts journal and Eddis describe poor food, overwork and harsh discipline. All three wrote for a purpose.",
   "What happened to the Nanticoke, Choptank and Piscataway. The editor of Archives of Maryland 32 wrote that the Choptank 'soon disappeared'. Communities of their descendants live in the region today."
  ],

@@ -1,7 +1,7 @@
 {
  "id": "flow_rice_indigo_cochineal",
  "id_counter": {
-  "obs": 70,
+  "obs": 71,
   "eco": 7,
   "life": 10,
   "rel": 10,
@@ -212,17 +212,18 @@
    "value": 76265700,
    "unit": "lb",
    "scope": "South Carolina and Georgia, all destinations",
+   "text": "Rice shipped from South Carolina and Georgia. The Charleston count comes from Lewis C. Gray, History of Agriculture in the Southern United States to 1860 (1933). Historical Statistics of the United States built the total on it.",
    "normalized": {
     "value": 34594,
     "unit": "tonnes per year",
     "formula": "76,265,700 lb x 0.45359237 / 1000"
    },
-   "note": "South Carolina and Georgia together. Counted in barrels; the source turns barrels into pounds at an assumed weight.",
+   "note": "South Carolina and Georgia together. Counted in barrels; the source turns barrels into pounds at an assumed weight. Georgia was not counted that year: the source assumes it sent 13.9 percent of the total.",
    "source_ids": [
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "76,265,700 81,476,325 69,218,625 81,755,100 83,708,625 73,078,950 77,284,200 63,465,150 48,396,600 65,710,575 55,937,250 61,959,450 47,435,325 58,430,275"
+   "evidence": "76,265,700 81,476,325 69,218,625 81,755,100 83,708,625 73,078,950 77,284,200 63,465,150 48,396,600 65,710,575 55,937,250 61,959,450 47,435,325 58,430,275 [...] for 1773 and 1774, from Gray (cited above for series Z 432-435, p. 1022) [...] In 1773 and 1774, Georgia is assumed to have contributed 13.9 percent of the total exports, as it did from 1768 to 1772."
   },
   {
    "id": "flow_rice_indigo_cochineal/obs/011",
@@ -1401,6 +1402,29 @@
     "whe"
    ],
    "verification": "search_snippet"
+  },
+  {
+   "id": "flow_rice_indigo_cochineal/obs/071",
+   "metric": "indigo exported",
+   "group": "n/a",
+   "year": 1773,
+   "value": 720591,
+   "unit": "lb",
+   "scope": "Charleston, by the heading in the source; 6 November 1772 to 12 November 1773",
+   "text": "Indigo shipped from Charleston, by a table in Lewis C. Gray, History of Agriculture in the Southern United States to 1860 (1933).",
+   "normalized": {
+    "value": 326.9,
+    "unit": "tonnes per year",
+    "formula": "720,591 lb x 0.45359237 / 1000"
+   },
+   "note": "Gray heads the column Charleston. The editors of Historical Statistics think his figures for 1747-1765 cover all South Carolina, and they print this one, as 720.6 thousand lb, under South Carolina. English customs counted far more arriving; see disputes. The 11,882 lb beside it is Savannah's, which Romans's table, Gray's source, dates January 1772 to January 1773.",
+   "source_ids": [
+    "gray2",
+    "hs_full",
+    "romans"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1772-1773 (Nov. 6-Nov. 12)................. a 720,591 11,882 732,473 [...] Comparison of Gray's figures for 1747-1765 with those for 1768- 1773 in Customs 16/1 suggests that Gray's figures are not for Charles- ton and Savannah alone, as shown by his headings, but for South Carolina and Georgia. [...] Jan. 1772, to Jan. 1773, 84 | 1331 217] 11246 235401 118821213475"
   }
  ],
  "economy": [
@@ -1972,7 +1996,7 @@
    "to": 1773,
    "value": 1107660,
    "unit": "lb",
-   "text": "Carolina supplied nearly three quarters of the indigo England imported.",
+   "text": "By the English customs count, Carolina supplied nearly three quarters of the indigo England imported.",
    "normalized": {
     "value": 502,
     "unit": "tonnes per year",
@@ -1982,8 +2006,8 @@
     "sheff84c"
    ],
    "verification": "read_in_source",
-   "evidence": "Carolina - = - 1370290 2 § _ 8492 % 27 one 76 3 19) — — caak 1107660",
-   "note": "1,107,660 of 1,518,552 lb = 73 per cent. Historical Statistics gives only 720,600 lb exported that year; see disputes."
+   "evidence": "Carolina - = - 1370290 2 § _ 8492 % 27 one 76 3 19) — — caak 1107660 [...] 15185 52/604898 2924",
+   "note": "Christmas 1772 to Christmas 1773. 1,107,660 of 1,518,552 lb = 73 per cent. \"Carolina\" covers North and South. Figures from the American side show about a third less leaving Charleston (flow_rice_indigo_cochineal/obs/071); see disputes. Never draw this as part of the American export series."
   },
   {
    "id": "flow_rice_indigo_cochineal/flw/006",
@@ -2039,6 +2063,7 @@
    "value": 43277,
    "unit": "arrobas",
    "text": "The rush after peace. Two to three years of Oaxaca's crop left Veracruz in one year, worth 3.3 million pesos.",
+   "note": "Fine grade only. With granilla (2,355) and dust (1,322) the year comes to 46,954 arrobas. Humboldt has 46,964 in nahua_maya/flw/002, with the same total value to the peso, so these are the same shipments. Count once.",
    "normalized": {
     "value": 498,
     "unit": "tonnes per year",
@@ -2357,6 +2382,13 @@
    "ref": "local:hist_stats_chapter_Z"
   },
   {
+   "id": "hs_full",
+   "citation": "The same volume, full text, including the source note to Z 432-435 on pp. 1160-1161, which the local chapter file lacks",
+   "type": "dataset",
+   "ref": "ia:HistoricalStatisticsOfTheUnitedStatesColonialTimesTo1970",
+   "url": "https://archive.org/details/HistoricalStatisticsOfTheUnitedStatesColonialTimesTo1970"
+  },
+  {
    "id": "lerdo",
    "citation": "Miguel Lerdo de Tejada, Comercio esterior de México desde la conquista hasta hoy (Mexico, 1853). Prints fleet manifests, the Veracruz consulado trade balances and, as document 55, the Oaxaca cochineal registry year by year",
    "type": "primary",
@@ -2432,6 +2464,20 @@
    "type": "secondary",
    "ref": "ia:historyagricult2gray",
    "url": "https://archive.org/details/historyagricult2gray"
+  },
+  {
+   "id": "romans",
+   "citation": "Bernard Romans, A Concise Natural History of East and West Florida (New York, 1775), p. 104, table of Georgia's exports by William Brown, comptroller of customs at Savannah",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_a-concise-natural-histor_romans-bernard_1775",
+   "url": "https://archive.org/details/bim_eighteenth-century_a-concise-natural-histor_romans-bernard_1775"
+  },
+  {
+   "id": "drayton",
+   "citation": "John Drayton, A View of South Carolina, as Respects Her Natural and Civil Concerns (Charleston, 1802), pp. 163-164",
+   "type": "primary",
+   "ref": "ia:viewofsouthcarol00dray",
+   "url": "https://archive.org/details/viewofsouthcarol00dray"
   },
   {
    "id": "amhus",
@@ -2563,7 +2609,7 @@
   "How much cochineal was smuggled? Ward says at least a third. But he compared the average crop of 1758-1815 with exports of 1796-1820, when crops were far smaller. For 1796-1819 the registry adds up to about 348,000 arrobas, against his 352,843 exported in 1796-1820. On those years the gap vanishes. This is our own comparison; dye that was never registered would not show in either figure.",
   "Guatemalan indigo about 1800: the Central America dossier gives 951,915 lb a year for 1798-1802. That counts only ships from the Golfo Dulce to Cádiz. Veracruz shipped another 1,480,570 lb to Spain in 1802 alone, much of it Guatemalan and part of it stock held back by war. Neither figure is the whole trade.",
   "Carolina rice in the 1730s: Governor Glen's table gives 499,525 barrels for 1730-1739. The Historical Statistics series adds up to about 465,000 for the two colonies. Barrel sizes and year-ends differ.",
-  "Carolina indigo in 1773: English customs count 1,107,660 lb arriving from Carolina. The American series shows only 720,600 lb leaving South Carolina in the year to 11 November. North Carolina, different year-ends and re-shipped foreign indigo may explain some of it.",
+  "Carolina indigo in 1773. English customs count 1,107,660 lb arriving from Carolina between Christmas 1772 and Christmas 1773. Lewis C. Gray's table has 720,591 lb leaving Charleston between 6 November 1772 and 12 November 1773. The English figure is not a misprint: the entries we can read in its table add up to within 2,163 lb of the printed total. John Drayton's book on South Carolina (1802) gives the same 1,107,660 lb as sent to Britain, for 1772 to 1773. It looks like the English figure copied, not a second count. Different year-ends do not explain the gap. In Gray's table Charleston shipped 590,728 lb in the year before and about 747,000 lb in the eleven months after, both far below 1,107,660. Other South Carolina ports sent 7.8 percent of the colony's indigo in 1768-1773. If Gray's heading is right, adding them lifts his figure to about 782,000 lb. But the editors of Historical Statistics think his figures for 1747-1765 already cover the whole colony, and they print this one under South Carolina. So between 326,000 and 387,000 lb is unexplained. Foreign indigo entered as Carolina's to earn the bounty is one possibility, but we read no evidence of it.",
   "Logwood: British customs counted about 3,700 tons a year for 1713-1716. Long was told 20,000 tons a year left Honduras Bay about 1774, three quarters of it in Dutch ships. If he is even half right, British import figures miss most of the trade.",
   "Were Oaxaca's growers forced? The older view is that magistrates pushed cash advances on villages and took cochineal back at low prices. Jeremy Baskes argues it was credit that villagers wanted, and that output fell after 1780 because European demand fell. We have read only the abstract and reviews."
  ],

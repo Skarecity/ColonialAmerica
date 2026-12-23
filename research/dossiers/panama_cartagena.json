@@ -1,7 +1,7 @@
 {
  "id": "panama_cartagena",
  "id_counter": {
-  "obs": 53,
+  "obs": 57,
   "eco": 9,
   "life": 15,
   "rel": 15,
@@ -114,28 +114,78 @@
    "value": 8629,
    "unit": "people of African descent",
    "scope": "kingdom of Tierra Firme (the isthmus)",
-   "note": "From a report of about 1575 summarised by Anderson. He ties the figure to slave labour but writes only \"negroes\", so free people may be included. Do not chart it as people held in slavery.",
+   "note": "A royal judge's own count, written in words in the source, and his table adds up to it exactly. It takes in more than 2,500 maroons living free in the bush and 300 free people in the Panama district. Do not chart it as people held in slavery. A modern article prints 8,639, which is a misprint.",
    "source_ids": [
+    "criado1575",
     "anderson"
    ],
    "verification": "read_in_source",
-   "evidence": "all the labor being performed by slaves, which accounted for the great number of negroes in the kingdom, amounting in all to 8,629",
-   "recalled_part": "Modern accounts of the 1575 report, seen only as search results, count about 2,500 maroons among these people. One prints the total as 8,639."
+   "evidence": "Por manera que' vienen á ser todos los dichos n^os que en este reyno de Tierra-firme están ocho mili y seis- cientos y veynte y nueve"
+  },
+  {
+   "id": "panama_cartagena/obs/054",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1575,
+   "value": 2500,
+   "unit": "maroons (cimarrones), or more",
+   "scope": "bush country of the isthmus, outside Spanish control",
+   "note": "\"More than\" 2,500: a Spanish judge's figure for people he could not count. Already inside the 8,629 of the same report, so never add the two.",
+   "source_ids": [
+    "criado1575"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los n^ros y n^;ras cimarrones que andan en el monte passan de dos mili y quinientos 2. 500"
+  },
+  {
+   "id": "panama_cartagena/obs/055",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1575,
+   "value": 300,
+   "unit": "free Black men and women",
+   "scope": "Panama City and its district",
+   "note": "Already inside the 8,629 of the same report, so never add the two.",
+   "source_ids": [
+    "criado1575"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los negros y nafras horras, trecientos 300"
+  },
+  {
+   "id": "panama_cartagena/obs/056",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1575,
+   "value": 5829,
+   "unit": "people listed at work, taken here as enslaved (approximate)",
+   "scope": "kingdom of Tierra Firme (the isthmus)",
+   "note": "Our subtraction from the 8,629, so never add the two. The report lists these people by workplace: 1,600 in town service in Panama, 1,200 in the mines of Veragua, 1,000 at Nombre de Dios, 401 on the mule trains. The table calls them only \"negros\", but the report's own text says the mule trains, river boats and pearl fishing were worked by the owners' slaves. That all of them were enslaved is our reading, and Anderson's. The maroons taken away were \"more than\" 2,500, so the result is approximate.",
+   "derived": true,
+   "formula": "8,629 - 2,500 maroons - 300 free = 5,829",
+   "source_ids": [
+    "criado1575",
+    "anderson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En la ciudad de Panamá, mili y seiscientos negros de servicio i .600 En la lavor de las güertas de esta ciudad, ciento y dos 102 En las recuas de muías que andan en el camino de Cruces y de Nombre de Dios, quatro cientos y uno 401",
+   "evidence_2": "Tienen también por hacienda los vezinos de Panamá recuas de muías y barcos con sus esclavos que las administran",
+   "evidence_3": "á do algunos vezínos desta ciudad tienen por trato sacar perlas con sus esclavos en can- tidad"
   },
   {
    "id": "panama_cartagena/obs/008",
-   "metric": "population_component",
+   "metric": "households",
    "group": "indigenous",
    "year": 1575,
    "value": 130,
-   "unit": "Native residents",
+   "unit": "Native householders (vecinos)",
    "scope": "town of Chepo",
-   "note": "From the same report of about 1575.",
+   "note": "Householders, not people: the town held several times as many. Anderson's summary turns them into \"130 natives\". Written in words in the source.",
    "source_ids": [
-    "anderson"
+    "criado1575"
    ],
    "verification": "read_in_source",
-   "evidence": "Chepo inhabited by 130 natives with their cacique, and 7 or 8 Spaniards"
+   "evidence": "Ay ansí mismo otro pueblo de yndios, seys leguas de Panamá, que llaman Chepo; ten- drá ciento y treinta vezinos de yndios con su cagique y siete á ocho españoles"
   },
   {
    "id": "panama_cartagena/obs/009",
@@ -222,7 +272,7 @@
    "value": 41,
    "unit": "Native men (35 married, 5 widowed, 1 single)",
    "scope": "town of Chepo",
-   "note": "Also 6 widows, 43 boys and 30 girls. Counting the 35 wives gives about 155 people, no fewer than the 130 of about 1575, though the report says Chepo was always shrinking. Written in words in the source.",
+   "note": "Also 6 widows, 43 boys and 30 girls. Counting the 35 wives gives about 155 people. About 1575 the town had 130 householders, so it had shrunk sharply, and the report itself says Chepo was always shrinking. Written in words in the source.",
    "source_ids": [
     "desc1607"
    ],
@@ -401,10 +451,11 @@
    "value": 35924,
    "unit": "persons",
    "scope": "province of Panama (without Darién, Veragua or Portobelo)",
-   "note": "From a report of 1789, copying parish lists made some years earlier; it dates others in the set 1778 and 1779. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. Men and women add to 35,668, not 35,924.",
+   "note": "From a report of 1789, copying parish lists of some years before. The date 1778 comes from modern tables of the same figures, seen only in search results. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. As scanned, men and women add to 35,668, not 35,924. The larger figure fits the isthmus totals better; see disputes.",
    "recalled_part": "The general census of the viceroyalty was taken about 1778-1780.",
    "source_ids": [
-    "silvestre"
+    "silvestre",
+    "jaen"
    ],
    "verification": "read_in_source",
    "evidence": "Poblacion consiste en 35,924 Almas, comprehendidas en 7 Poblacio- nos, y Partidos. Hombres 17.028, Mvrcrcs 18.640, Blancos de ambos sexos 7,951"
@@ -417,10 +468,11 @@
    "value": 7951,
    "unit": "persons called blancos",
    "scope": "province of Panama (without Darién, Veragua or Portobelo)",
-   "note": "From a report of 1789, copying parish lists made some years earlier; it dates others in the set 1778 and 1779. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two.",
+   "note": "From a report of 1789, copying parish lists of some years before. The date 1778 comes from modern tables of the same figures, seen only in search results. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two.",
    "recalled_part": "The general census of the viceroyalty was taken about 1778-1780.",
    "source_ids": [
-    "silvestre"
+    "silvestre",
+    "jaen"
    ],
    "verification": "read_in_source",
    "evidence": "Poblacion consiste en 35,924 Almas, comprehendidas en 7 Poblacio- nos, y Partidos. Hombres 17.028, Mvrcrcs 18.640, Blancos de ambos sexos 7,951"
@@ -433,10 +485,11 @@
    "value": 5465,
    "unit": "persons",
    "scope": "province of Panama (without Darién, Veragua or Portobelo)",
-   "note": "From a report of 1789, copying parish lists made some years earlier; it dates others in the set 1778 and 1779. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. Native people under Spanish rule only.",
+   "note": "From a report of 1789, copying parish lists of some years before. The date 1778 comes from modern tables of the same figures, seen only in search results. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. Native people under Spanish rule only.",
    "recalled_part": "The general census of the viceroyalty was taken about 1778-1780.",
    "source_ids": [
-    "silvestre"
+    "silvestre",
+    "jaen"
    ],
    "verification": "read_in_source",
    "evidence": "Blancos de ambos sexos 7,951. Da cllog Varones 3,253, inclusos 151 Eclesiasticos Secularez y Rogulares. Muge- res 3,999, inclusas 3 3 y Mulrimonios 1,0541 Yndiog 5,465"
@@ -449,10 +502,11 @@
    "value": 2793,
    "unit": "enslaved persons",
    "scope": "province of Panama (without Darién, Veragua or Portobelo)",
-   "note": "From a report of 1789, copying parish lists made some years earlier; it dates others in the set 1778 and 1779. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two.",
+   "note": "From a report of 1789, copying parish lists of some years before. The date 1778 comes from modern tables of the same figures, seen only in search results. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two.",
    "recalled_part": "The general census of the viceroyalty was taken about 1778-1780.",
    "source_ids": [
-    "silvestre"
+    "silvestre",
+    "jaen"
    ],
    "verification": "read_in_source",
    "evidence": "3 Matrimonios. De ellos Varones 9,163, Mi : 2,741, Esclavos 2,793. Da cles Varones 1,5: res 1,254; y 310 "
@@ -465,12 +519,14 @@
    "value": 19715,
    "unit": "free people of colour (libres)",
    "scope": "province of Panama (without Darién, Veragua or Portobelo)",
-   "note": "From a report of 1789, copying parish lists made some years earlier; it dates others in the set 1778 and 1779. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. The printed figure is lost in a bad scan, so this is the remainder.",
+   "note": "From a report of 1789, copying parish lists of some years before. The date 1778 comes from modern tables of the same figures, seen only in search results. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. The printed figure is lost in a bad scan, so this is the remainder. A check: a modern article gives 33,377 free people of colour on the whole isthmus in 1778 (search result). Less Silvestre's 11,522 in Veragua, 1,411 in Portobelo and 742 in Darién, that leaves 19,702.",
    "recalled_part": "The general census of the viceroyalty was taken about 1778-1780.",
    "derived": true,
    "formula": "35,924 - 7,951 - 5,465 - 2,793 = 19,715",
    "source_ids": [
-    "silvestre"
+    "silvestre",
+    "jaen",
+    "kalmanovitz"
    ],
    "verification": "read_in_source",
    "evidence": "Poblacion consiste en 35,924 Almas, comprehendidas en 7 Poblacio- nos, y Partidos. Hombres 17.028, Mvrcrcs 18.640, Blancos de ambos sexos 7,951. Da cllog Varones 3,253, inclusos 151 Eclesiasticos Secularez y Rogulares. Muge- res 3,999, inclusas 3 3 y Mulrimonios 1,0541 Yndiog 5,465. De cioz Varones 2,017. M que se comprehenden en 903 Matrimonios. De ellos Varones 9,163, Mi : 2,741, Esclavos 2,793"
@@ -483,12 +539,13 @@
    "value": 119647,
    "unit": "persons",
    "scope": "province of Cartagena",
-   "note": "From a report of 1789, copying parish lists made some years earlier; it dates others in the set 1778 and 1779. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. The page prints 112,647, but its own men and women add to 119,647.",
+   "note": "From a report of 1789, copying parish lists of some years before. The date is that of the province's own return of 1778, seen only in search results; its figures are close but not the same. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. The page prints 112,647, but its own men and women add to 119,647 and its classes to 119,629. The province's own return gives 118,378. Draw only one.",
    "recalled_part": "The general census of the viceroyalty was taken about 1778-1780.",
    "derived": true,
    "formula": "58,428 men + 61,219 women = 119,647",
    "source_ids": [
-    "silvestre"
+    "silvestre",
+    "meisel"
    ],
    "verification": "read_in_source",
    "evidence": "Componen todos 112,647 Almas. Las 58,428 de Hombres: y las 61,219 de Mugeres"
@@ -501,10 +558,11 @@
    "value": 12056,
    "unit": "persons called blancos",
    "scope": "province of Cartagena",
-   "note": "From a report of 1789, copying parish lists made some years earlier; it dates others in the set 1778 and 1779. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two.",
+   "note": "From a report of 1789, copying parish lists of some years before. The date is that of the province's own return of 1778, seen only in search results; its figures are close but not the same. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. The province's own return has 13,426.",
    "recalled_part": "The general census of the viceroyalty was taken about 1778-1780.",
    "source_ids": [
-    "silvestre"
+    "silvestre",
+    "meisel"
    ],
    "verification": "read_in_source",
    "evidence": "Blancos hay 12,056. Los 5,945 Hombres"
@@ -517,10 +575,11 @@
    "value": 20928,
    "unit": "persons",
    "scope": "province of Cartagena",
-   "note": "From a report of 1789, copying parish lists made some years earlier; it dates others in the set 1778 and 1779. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two.",
+   "note": "From a report of 1789, copying parish lists of some years before. The date is that of the province's own return of 1778, seen only in search results; its figures are close but not the same. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. The province's own return has 19,416.",
    "recalled_part": "The general census of the viceroyalty was taken about 1778-1780.",
    "source_ids": [
-    "silvestre"
+    "silvestre",
+    "meisel"
    ],
    "verification": "read_in_source",
    "evidence": "Hay Yndios 20,928, Los 10,069 Varones: y las 10,859 Mugeres"
@@ -533,10 +592,11 @@
    "value": 77920,
    "unit": "free people of colour (libres)",
    "scope": "province of Cartagena",
-   "note": "From a report of 1789, copying parish lists made some years earlier; it dates others in the set 1778 and 1779. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. Libres means free people who were neither counted as white nor as Indian, most with African ancestry.",
+   "note": "From a report of 1789, copying parish lists of some years before. The date is that of the province's own return of 1778, seen only in search results; its figures are close but not the same. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. Libres means free people who were neither counted as white nor as Indian, most with African ancestry. The province's own return has 75,490.",
    "recalled_part": "The general census of the viceroyalty was taken about 1778-1780.",
    "source_ids": [
-    "silvestre"
+    "silvestre",
+    "meisel"
    ],
    "verification": "read_in_source",
    "evidence": "Hay Libres 77,920. Los 37,760 Hombres: y las 40,160 Mugeres"
@@ -549,29 +609,44 @@
    "value": 8725,
    "unit": "enslaved persons",
    "scope": "province of Cartagena",
-   "note": "From a report of 1789, copying parish lists made some years earlier; it dates others in the set 1778 and 1779. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two.",
+   "note": "From a report of 1789, copying parish lists of some years before. The date is that of the province's own return of 1778, seen only in search results; its figures are close but not the same. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. The province's own return has 9,622.",
    "recalled_part": "The general census of the viceroyalty was taken about 1778-1780.",
    "source_ids": [
-    "silvestre"
+    "silvestre",
+    "meisel"
    ],
    "verification": "read_in_source",
    "evidence": "Esclavos hay 8,725. Los 4,292 Hombres: y las 4,429 Mugeres"
+  },
+  {
+   "id": "panama_cartagena/obs/057",
+   "metric": "population",
+   "group": "total",
+   "year": 1778,
+   "value": 118378,
+   "unit": "persons",
+   "scope": "province of Cartagena",
+   "note": "The province's own return of 1778, kept in the national archive in Bogotá: 13,426 whites, 19,416 Native people, 75,490 free people of colour, 9,622 enslaved and 424 others. Seen only in search results. Other modern books print 118,242 to 118,750. It covers the same people as Silvestre's 119,647, so draw only one.",
+   "source_ids": [
+    "meisel"
+   ],
+   "verification": "search_snippet"
   },
   {
    "id": "panama_cartagena/obs/036",
    "metric": "population",
    "group": "total",
    "year": 1778,
-   "low": 1663,
-   "high": 1763,
+   "value": 1763,
    "unit": "persons, troops left out",
    "scope": "Portobelo",
-   "note": "From a report of 1789, copying parish lists made some years earlier; it dates others in the set 1778 and 1779. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. The page prints 1,663, but its groups add to 1,763 (142 white, 45 Native, 1,411 free of colour, 165 enslaved).",
+   "note": "From a report of 1789, copying parish lists of some years before. The date 1778 comes from modern tables of the same figures, seen only in search results. Part of the Audiencia of Santa Fe total in the New Granada dossier, so never add the two. The page prints 1,663, a slip of 100: its four groups add to 1,763. It makes the same slip for women, printing 890 where its groups give 990. A modern table has 1,762.",
    "recalled_part": "The general census of the viceroyalty was taken about 1778-1780.",
    "derived": true,
-   "formula": "low = printed 1,663; high = 142 + 45 + 1,411 + 165 = 1,763",
+   "formula": "142 white + 45 Native + 1,411 free of colour + 165 enslaved = 1,763",
    "source_ids": [
-    "silvestre"
+    "silvestre",
+    "jaen"
    ],
    "verification": "read_in_source",
    "evidence": "sin contar la tropa, en 1,663 Almas. Las 772 Hombres: y Mugercs las 890. Se componen de 183 Matrimonios. Hay Blan- cos 142: de éllos Varones 65: y otras tantas Mugeres: y 16 Eclesiasticos Seculares, y Regulares: y Matrimonios de estos 24. Hay Yndios 45. Varones 32; y Mugeres 13, que componen 8 Matrimonios. Libres 1,411. Los 588 Varones. Mugeres (76. digo) 823: y 143 Matrimonios. Esclavos 165: Varones 76: y Mugeres 89"
@@ -1686,13 +1761,14 @@
    "id": "panama_cartagena/evt/002",
    "year": 1519,
    "title": "Balboa executed at Acla",
-   "text": "Governor Pedrarias had Vasco Núñez de Balboa beheaded.",
-   "recalled_part": "The accepted date is January 1519. Anderson (1911), the source used, prints 1517, which is wrong.",
+   "text": "Governor Pedrarias had Vasco Núñez de Balboa beheaded in January 1519. On the 12th he had ordered his judge to finish the treason case fast, without sending it to the Crown.",
+   "note": "Anderson (1911) prints 1517, which cannot be right: Balboa was still on trial on 12 January 1519.",
    "source_ids": [
-    "anderson"
+    "aram"
    ],
    "verification": "read_in_source",
-   "evidence": "in 1517, Balboa, who discovered the Pacific Ocean, was beheaded by order of the infamous Pedrarias"
+   "evidence": "quando por mandado del dicho Pedro Arias de Avila se cortó la cabeza a Basco Núñez de Balboa, su yerno [...] los presentes ni criticaron ni aplaudieron la ejecución de enero de 1519",
+   "evidence_2": "syn dar lugar a terminos e dilaciones e syn haser remisyon e remisyones cerca de la determinacion desta cabsa e cabsas a Sus Altezas ni a otros qualesquier juezes [...] Fecha en la dicha villa de Acla, doze días del mes de enero, año de mill e quinientos e diez e nueve años. Pedrarias Davila"
   },
   {
    "id": "panama_cartagena/evt/003",
@@ -1977,6 +2053,13 @@
    "url": "https://archive.org/details/descripcion-del-reyno-de-santa-fe-de-bogota"
   },
   {
+   "id": "criado1575",
+   "citation": "Alonso Criado de Castilla, Sumaria descripción del Reyno de Tierra-Firme, llamado Castilla del Oro (Nombre de Dios, 7 May 1575); in Manuel M. de Peralta, ed., Costa-Rica, Nicaragua y Panamá en el siglo XVI (Madrid, 1883), pp. 530 and 533, and the table on pp. 535-536",
+   "type": "primary",
+   "ref": "ia:costaricanicara00peragoog",
+   "url": "https://archive.org/details/costaricanicara00peragoog"
+  },
+  {
    "id": "sandoval_en",
    "citation": "Alonso de Sandoval, Treatise on Slavery: Selections from De instauranda Aethiopum salute (1627), ed. and trans. Nicole von Germeten (Hackett, 2008)",
    "type": "primary",
@@ -2016,17 +2099,36 @@
    "citation": "Adolfo Meisel Roca and María Aguilera Díaz, Tres siglos de historia demográfica de Cartagena de Indias (Banco de la República); seen only as a search result",
    "type": "secondary",
    "url": "https://www.banrep.gov.co/es/node/28952"
+  },
+  {
+   "id": "aram",
+   "citation": "Bethany Aram, Leyenda negra y leyendas doradas en la conquista de América: Pedrarias y Balboa (Madrid: Marcial Pons, 2008), p. 138, and the trial papers printed on pp. 338-346",
+   "type": "secondary",
+   "ref": "ia:aram-b.-leyenda-negra-y-leyendas-doradas-en-la-conquista-de-america.-pedrarias",
+   "url": "https://archive.org/details/aram-b.-leyenda-negra-y-leyendas-doradas-en-la-conquista-de-america.-pedrarias"
+  },
+  {
+   "id": "jaen",
+   "citation": "Omar Jaén Suárez, La población del istmo de Panamá del siglo XVI al siglo XX (1978); seen only as a search result",
+   "type": "secondary",
+   "url": "https://bdigital.binal.ac.pa/bdp/poblacion1.pdf"
+  },
+  {
+   "id": "kalmanovitz",
+   "citation": "Salomón Kalmanovitz, \"El federalismo y la fiscalidad del Estado Soberano de Panamá, 1850-1886\", Revista de Economía Institucional (2012), with a table of the 1778 census; seen only as a search result",
+   "type": "secondary",
+   "url": "https://dialnet.unirioja.es/descarga/articulo/4105718.pdf"
   }
  ],
  "disputes": [
   "Free Black people in Panama City, 1607. The report lists 559 free negros and mulatos. A modern study gives 742, which matches only if quarterones, zambahigos, mestizos and town Indians are added (about 745).",
   "People of African descent in Panama City, about 1640. A Jesuit figure of 12,000 clashes with parish lists of 1638: 8,000 communicants of all groups, nearby villages included.",
-  "Africans on the isthmus, about 1575. Anderson cites a report of 8,629 in the kingdom. The report seems to include some 2,500 maroons (seen only in search results). Haring counts 400 Black people in the city alone. They may cover different areas, or one may leave out the enslaved outside town.",
+  "How many Africans were on the isthmus in 1575? Criado de Castilla's report lists 8,629 by place and kind of work, more than 2,500 of them maroons. Haring gives only 400 Black people for Panama City, where Criado has 1,600 in town service alone. Haring may have picked up the 401 mule-train workers of the same table; that is our guess.",
   "Size of Panama before Morgan burned it. Exquemelin gives 2,000 fine houses and 5,000 others. The parish lists of 1638 count 750 houses. Exquemelin is not credible here.",
-  "Silvestre's printed totals do not add up. Cartagena province: 112,647 printed, but men and women make 119,647. Portobelo: 1,663 printed, but the groups make 1,763. Panama: 35,924 printed, but men and women make 35,668.",
+  "Silvestre's printed totals do not add up. Cartagena province: he prints 112,647, but his men and women make 119,647 and his classes 119,629. The province's own return of 1778 gives 118,378 (seen only in search results), so his printed total has a wrong digit. Portobelo: 1,663 printed, but the groups make 1,763. Panama: 35,924 printed, but men and women, as scanned, make 35,668. Totals for the whole isthmus in a modern article (search result) fit 35,924 better.",
   "Cartagena's size in the 1770s. Peredo (1772) counts 11,297 communicants inside the walls. The census of 1777 gives 13,690 people. Peredo leaves out small children, so the two may agree.",
   "San Basilio. Popular histories credit Benkos Biohó (peace of 1605 or 1613) with founding it. Peredo dates its treaty to Bishop Casiani in the early 1700s. The earlier palenque may be a different one.",
-  "Morgan's capture of Portobelo is dated 1669 by Anderson and 1668 in standard accounts. Anderson also dates Balboa's death 1517; the accepted date is January 1519, used here.",
+  "Morgan's capture of Portobelo is dated 1669 by Anderson and 1668 in standard accounts. Anderson also dates Balboa's death 1517, but the trial papers show him still alive on 12 January 1519. Bethany Aram, who prints them, dates the execution to that month.",
   "Native tributaries near Cartagena. Velasco gives 7,000 to 8,000 about 1574. A search result quotes the bishop in 1575 as saying 25,000 had fallen to 2,500. The bishop's letter was not seen."
  ],
  "gaps": [
@@ -2034,7 +2136,7 @@
   "Native population of Cartagena province between 1574 and 1772. The inspections of about 1610 and 1675, and the work of María del Carmen Borrego Plá and Julián Ruiz Rivera, would fill it.",
   "Silver and goods passing through each fair. Enriqueta Vila Vilar, Alfredo Castillero Calvo and the Panama treasury accounts in the Archive of the Indies would settle it. The best series here ends in 1605.",
   "Slave landings by port. The estimates cover the whole Spanish Caribbean. The SlaveVoyages voyage database and David Wheat's study of Cartagena (1570-1640) would separate Cartagena from Portobelo.",
-  "The original census tables of about 1778-1780. Silvestre copies them with errors, and the free population of Panama had to be worked out by subtraction.",
+  "The original census tables of 1778. Silvestre copies them with errors, and the free population of Panama had to be worked out by subtraction, because that line is unreadable in the scan. Cartagena's return is in the Archivo General de la Nación, Bogotá (Mapoteca 7). For Panama, the tables in Omar Jaén Suárez's book of 1978 would settle it.",
   "Size of the maroon and Darién peoples. Every figure comes from enemies guessing. No Native or maroon account was found.",
   "Smuggling. Contemporaries call it huge but give no totals. Records of the South Sea Company factories would help.",
   "Numbers and deaths in the Scottish colony were not checked. The Darien Company papers would give them."

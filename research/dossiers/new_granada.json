@@ -1,7 +1,7 @@
 {
  "id": "new_granada",
  "id_counter": {
-  "obs": 53,
+  "obs": 59,
   "eco": 10,
   "life": 15,
   "rel": 15,
@@ -12,7 +12,7 @@
  },
  "name": "New Granada",
  "kind": "colony",
- "summary": "New Granada lived on gold washed from river gravel. In 1537 Spaniards came up the Magdalena and plundered the Muisca, farmers, weavers and salt-makers of the cold highlands around Tunja and Bogotá. Those highlands had people but no gold mines, so Spaniards lived there on tribute and forced service. In Tunja province the count of tributary men fell from 61,500 in 1551 to 8,610 in 1635. The gold lay in the hot lowlands. There owners worked enslaved Africans in gangs, first at Zaragoza and Remedios and later in the Chocó, where Native people were made to grow the miners' maize. The Wayuu of the Guajira were still unconquered in 1789. By 1778 free people of mixed ancestry were the largest group counted, far ahead of Native people. New taxes set off the Comunero rising of 1781, when thousands marched to Zipaquirá. The authorities swore to their terms and then broke them. The mints struck about twice as much gold in 1806 as in the 1760s.",
+ "summary": "New Granada lived on gold washed from river gravel. In 1537 Spaniards came up the Magdalena and plundered the Muisca, farmers, weavers and salt-makers of the cold highlands around Tunja and Bogotá. Those highlands had people but no gold mines, so Spaniards lived there on tribute and forced service. In Tunja province one study counts about 36,400 tributary men in 1562 and about 10,100 in 1635. The gold lay in the hot lowlands. There owners worked enslaved Africans in gangs, first at Zaragoza and Remedios and later in the Chocó, where Native people were made to grow the miners' maize. The Wayuu of the Guajira were still unconquered in 1789. By 1778 free people of mixed ancestry were the largest group counted, far ahead of Native people. New taxes set off the Comunero rising of 1781, when thousands marched to Zipaquirá. The authorities swore to their terms and then broke them. The mints struck about twice as much gold in 1806 as in the 1760s.",
  "observations": [
   {
    "id": "new_granada/obs/001",
@@ -22,9 +22,10 @@
    "value": 61500,
    "unit": "tributary men",
    "scope": "province of Tunja (mostly Muisca)",
-   "note": "Counted tributaries (men liable to tribute, roughly 17 to 54). Colmenares's table, seen only through a search result whose scanned layout was garbled; check the page before publishing.",
+   "note": "Colmenares's reconstruction, not a head count. J. M. Francis says it rests on a single number: the 41,000 married men that the chronicler Aguado reports from the inspection of 1551, to which Colmenares added 20,500. Tributaries were men liable to tribute, roughly 17 to 54. Both studies were seen only as search results. Do not put Colmenares's figures and Francis's on one line. See disputes.",
    "source_ids": [
-    "colmenares_tunja"
+    "colmenares_tunja",
+    "francis_tunja"
    ],
    "verification": "search_snippet"
   },
@@ -33,11 +34,13 @@
    "metric": "tributaries",
    "group": "indigenous",
    "year": 1562,
-   "value": 59111,
+   "value": 53465,
    "unit": "tributary men",
    "scope": "province of Tunja (mostly Muisca)",
-   "note": "Counted tributaries (men liable to tribute, roughly 17 to 54). Colmenares's table, seen only through a search result whose scanned layout was garbled; check the page before publishing.",
+   "note": "Colmenares's reconstruction, from his later book as tabulated by J. M. Francis: a first count of 38,755 men and 14,710 more added for 48 towns. Colmenares's earlier article printed 59,111. Francis himself counts about 36,400 for 1562-63. Seen only as search results. See disputes.",
    "source_ids": [
+    "francis_tunja",
+    "suelo_virgen",
     "colmenares_tunja"
    ],
    "verification": "search_snippet"
@@ -50,9 +53,10 @@
    "value": 8610,
    "unit": "tributary men",
    "scope": "province of Tunja (mostly Muisca)",
-   "note": "Counted tributaries (men liable to tribute, roughly 17 to 54). Colmenares's table, seen only through a search result whose scanned layout was garbled; check the page before publishing.",
+   "note": "Colmenares's figure, the same in his article and in his later book. J. M. Francis counts 10,144 for 1635-36. Seen only as search results. See disputes.",
    "source_ids": [
-    "colmenares_tunja"
+    "colmenares_tunja",
+    "suelo_virgen"
    ],
    "verification": "search_snippet"
   },
@@ -64,9 +68,10 @@
    "value": 196800,
    "unit": "persons (estimate)",
    "scope": "province of Tunja (mostly Muisca)",
-   "note": "Colmenares's estimate: tributaries multiplied by 3.2. Already after the first epidemics and the conquest, so not a pre-conquest number. Seen only through a search result.",
+   "note": "Colmenares's estimate: tributaries multiplied by 3.2. The 61,500 tributaries behind it are themselves a reconstruction, built up from one number, the chronicler Aguado's 41,000 married men. Already after the first epidemics and the conquest, so not a pre-conquest number. Seen only through a search result.",
    "source_ids": [
-    "colmenares_tunja"
+    "colmenares_tunja",
+    "francis_tunja"
    ],
    "verification": "search_snippet"
   },
@@ -93,7 +98,7 @@
    "high": 53000,
    "unit": "tributary men",
    "scope": "province of Tunja",
-   "note": "Written in words in the source ('cincuenta y dos ó cincuenta y tres mil'). Fits between Colmenares's figures for 1562 and 1635.",
+   "note": "Written in words in the source ('cincuenta y dos ó cincuenta y tres mil'). This looks like an old number copied, not a count of 1570: he gives the same 114 towns and almost the same total as an official report of 1560 (114 entries, 52,525 men). Do not draw it as a separate point.",
    "source_ids": [
     "velasco"
    ],
@@ -487,18 +492,18 @@
   },
   {
    "id": "new_granada/obs/032",
-   "metric": "enslaved people counted for the gold mines",
+   "metric": "enslaved people at work in the gold mines",
    "group": "african_enslaved",
    "year": 1770,
    "value": 1462,
    "unit": "persons",
    "scope": "province of Antioquia",
-   "note": "'Negros' counted in the viceroy's passage on the gold mines, not the whole enslaved population. The report adds that a third should be taken off for small children and house servants. Not comparable with Silvestre's 8,931 for the whole province. See disputes.",
+   "note": "Mine workers only. The anonymous report of 1772 says the mines 'occupy' this number, 'besides others in private service', so house servants are already left out. The report of 1789 repeats the number and advises taking off about a third for small children and house servants, so the two reports do not agree on who was counted. Not the whole enslaved population. Not on the same basis as the figures for 1778 and 1788. See disputes.",
    "source_ids": [
     "relaciones"
    ],
    "verification": "read_in_source",
-   "evidence": "El año pasado de 70 se computaban en esta provincia 1,462 negros; en el 78, según el padrón jeneral, 4,896, y en el de 88 bajaron á 4,296"
+   "evidence": "cuyo fondo principalmente consiste en los minerales de oro, de que abunda y en que ocupa 1462 negros esclavos, fuera de otros de particular servicio"
   },
   {
    "id": "new_granada/obs/033",
@@ -508,7 +513,7 @@
    "value": 8931,
    "unit": "persons",
    "scope": "province of Antioquia",
-   "note": "Silvestre, from parish lists of about 1778-79: 4,896 men and 4,035 women. The viceroy's report gives 4,896 for 1778, which is the men alone. See disputes.",
+   "note": "Silvestre, from parish lists of about 1778-79: 4,896 males and 4,035 females of all ages. The viceroy's report gives 4,896 for 1778, taken from the general census, which is the males alone, boys included. See disputes.",
    "source_ids": [
     "silvestre"
    ],
@@ -517,13 +522,13 @@
   },
   {
    "id": "new_granada/obs/034",
-   "metric": "enslaved people counted for the gold mines",
+   "metric": "enslaved people in a mining province, basis not stated",
    "group": "african_enslaved",
    "year": 1788,
    "value": 4296,
    "unit": "persons",
    "scope": "province of Antioquia",
-   "note": "'Negros' counted in the viceroy's passage on the gold mines, not the whole enslaved population. The report adds that a third should be taken off for small children and house servants. Not comparable with Silvestre's 8,931 for the whole province. See disputes.",
+   "note": "From a 'special census' of 1788. The viceroy's report does not say who was counted; it only advises taking off about a third for small children and house servants. It may be males only, like his figure for 1778. Do not chart with 1770 or with Silvestre's 8,931. See disputes.",
    "source_ids": [
     "relaciones"
    ],
@@ -532,13 +537,13 @@
   },
   {
    "id": "new_granada/obs/035",
-   "metric": "enslaved people counted for the gold mines",
+   "metric": "enslaved people at work in the gold mines",
    "group": "african_enslaved",
    "year": 1770,
    "value": 4297,
    "unit": "persons working in mines",
    "scope": "Chocó",
-   "note": "Includes some from Barbacoas. Not the whole enslaved population. The report adds that a third should be taken off for small children and house servants.",
+   "note": "Includes some from Barbacoas. Not the whole enslaved population. The anonymous report of 1772 says they were 'for the work of its mines'. The report of 1789 advises taking off about a third for small children and house servants, so the two do not agree on who was counted.",
    "source_ids": [
     "relaciones"
    ],
@@ -553,7 +558,7 @@
    "value": 5916,
    "unit": "persons",
    "scope": "Chocó, whole province",
-   "note": "3,145 men and 2,771 women. The viceroy's report gives 3,054 people in the mines for the same year. Do not draw a line from the 4,297 of 1770 to this figure.",
+   "note": "3,145 men and 2,771 women. The viceroy's report gives 3,054 for the same year, which is close to the men alone. Do not draw a line from the 4,297 of 1770 to this figure.",
    "source_ids": [
     "silvestre"
    ],
@@ -833,6 +838,97 @@
    ],
    "verification": "read_in_source",
    "evidence": "consta que de 30,791 pesos, que salieron el año de 84, ca- si gradualmente ha ido subiendo hasta 247,039 pesos"
+  },
+  {
+   "id": "new_granada/obs/054",
+   "metric": "tributaries",
+   "group": "indigenous",
+   "year": 1560,
+   "value": 52525,
+   "unit": "tributary men",
+   "scope": "province of Tunja, 114 grants (encomiendas)",
+   "note": "Total of an official inspection report of 1560, as tabulated by J. A. Gamboa. High beside the 36,400 that J. M. Francis counts for 1562-63.",
+   "source_ids": [
+    "gamboa_2013"
+   ],
+   "verification": "read_in_source",
+   "evidence": "114 [Achaca Luis de Sanabria 50 0,1 Totales 52.525 16.906 |30.336 1.886 Promedio 461 368 460 27 Fuente: “Visita”."
+  },
+  {
+   "id": "new_granada/obs/055",
+   "metric": "tributaries",
+   "group": "indigenous",
+   "year": 1562,
+   "low": 36375,
+   "high": 36475,
+   "unit": "tributary men",
+   "scope": "province of Tunja (mostly Muisca)",
+   "note": "J. M. Francis's figure, from a table that compares historians, for 1562-63. One of four points in a single series (1562, 1572, 1601, 1635). Do not mix it with Colmenares's figures. Seen only as a search result.",
+   "source_ids": [
+    "francis_tunja",
+    "suelo_virgen"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "new_granada/obs/056",
+   "metric": "tributaries",
+   "group": "indigenous",
+   "year": 1572,
+   "value": 32418,
+   "unit": "tributary men",
+   "scope": "province of Tunja (mostly Muisca)",
+   "note": "J. M. Francis's figure, from a table that compares historians, for 1571-72. One of four points in a single series (1562, 1572, 1601, 1635). Do not mix it with Colmenares's figures. Seen only as a search result.",
+   "source_ids": [
+    "francis_tunja",
+    "suelo_virgen"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "new_granada/obs/057",
+   "metric": "tributaries",
+   "group": "indigenous",
+   "year": 1601,
+   "value": 19616,
+   "unit": "tributary men",
+   "scope": "province of Tunja (mostly Muisca)",
+   "note": "J. M. Francis's figure, from a table that compares historians, for 1600-02. One of four points in a single series (1562, 1572, 1601, 1635). Do not mix it with Colmenares's figures. Seen only as a search result.",
+   "source_ids": [
+    "francis_tunja",
+    "suelo_virgen"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "new_granada/obs/058",
+   "metric": "tributaries",
+   "group": "indigenous",
+   "year": 1635,
+   "value": 10144,
+   "unit": "tributary men",
+   "scope": "province of Tunja (mostly Muisca)",
+   "note": "J. M. Francis's figure, from a table that compares historians, for 1635-36. One of four points in a single series (1562, 1572, 1601, 1635). Do not mix it with Colmenares's figures. Seen only as a search result.",
+   "source_ids": [
+    "francis_tunja",
+    "suelo_virgen"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "new_granada/obs/059",
+   "metric": "married Native men",
+   "group": "indigenous",
+   "year": 1551,
+   "value": 41000,
+   "unit": "married men",
+   "scope": "province of Tunja, with the Laches beyond the Sogamoso river",
+   "note": "The chronicler Aguado, writing in the 1570s, on the official inspection of 1551. The number is written in words in the source. He leaves out 'the old, the young men and the boys of fifteen and under', so it may not cover every tribute payer. Colmenares's 61,500 is built on it. A different kind of count from the tributary series, so do not join them.",
+   "source_ids": [
+    "aguado"
+   ],
+   "verification": "read_in_source",
+   "evidence": "discurrió este Visitador en este año de cin- cuenta y uno por todos los repartimientos de la Provincia de Tunja, los cuales entran los indios llamados laches que están de la otra banda del río Sogamoso, y haciendo la discreción de los naturales en la forma y manera dicha, halló que ha- bía cuarenta y un mil indios casados sin los viejos y mozos y muchachos de quince años para abajo"
   }
  ],
  "economy": [
@@ -1983,31 +2079,45 @@
   },
   {
    "id": "colmenares_tunja",
-   "citation": "Germán Colmenares, article on the Native population of the province of Tunja, Revista de la Universidad Nacional (table seen only through a search result; confirm title, page and link before citing)",
+   "citation": "Germán Colmenares, article on the Native population of the province of Tunja, Revista de la Universidad Nacional (table seen only through a search result; title and pages not confirmed)",
    "type": "secondary",
    "url": "https://revistas.unal.edu.co/index.php/revistaun/article/download/11753/12443/29629"
   },
   {
    "id": "suelo_virgen",
-   "citation": "La peste que dejó despobladas las casas y yermas las ciudades en el Nuevo Reino de Granada, 1633, HiSTOReLo (2023) (abstract seen through a search result)",
+   "citation": "La peste que dejó despobladas las casas y yermas las ciudades en el Nuevo Reino de Granada, 1633, HiSTOReLo 15 (2023), doi 10.15446/historelo.v15n34.102425 (abstract, and a table comparing Colmenares's, Eugenio Martínez's and Francis's tribute counts for Tunja, seen through search results; the table at https://www.redalyc.org/journal/3458/345877762007/html/)",
    "type": "secondary",
    "url": "https://revistas.unal.edu.co/index.php/historelo/article/view/102425"
+  },
+  {
+   "id": "gamboa_2013",
+   "citation": "Jorge Augusto Gamboa, El cacicazgo muisca en los años posteriores a la Conquista (Bogotá, 2013), annex, table 1: grants, holders, population and tribute of the province of Tunja in 1560",
+   "type": "secondary",
+   "ref": "ia:gamboa-jorge-augusto-2013-el-cacicazgo-muisca-en-los-anos-posteriores-a-la-conqu",
+   "url": "https://archive.org/details/gamboa-jorge-augusto-2013-el-cacicazgo-muisca-en-los-anos-posteriores-a-la-conqu"
+  },
+  {
+   "id": "francis_tunja",
+   "citation": "J. Michael Francis, 'Población, enfermedad y cambio demográfico, 1537-1636. La demografía histórica de Tunja: una mirada crítica', Fronteras de la Historia 7 (2002), doi 10.22380/20274688.682 (seen through search results only; also listed at https://dialnet.unirioja.es/descarga/articulo/7138162.pdf)",
+   "type": "secondary",
+   "url": "https://revistas.icanh.gov.co/index.php/fh/article/view/682"
   }
  ],
  "disputes": [
   "The 1770 count. Both scans of the 1789 viceroy's report print 97,209 people for the Santa Fe district. The same page says that the 1778 count of 746,641 was 240,432 higher, which means 506,209. We use the second figure.",
   "The 1778 total. Viceroy Caballero y Góngora gives 746,641 for the Santa Fe district and 1,279,440 for the viceroyalty. J. M. Restrepo gives 747,440 and 1,249,081. Silvestre gives 825,550 (or 826,550, which is what his classes add up to) and 1,412,010. They used different lists and drew the Popayán border in different places.",
   "A likely slip of 100,000 in Silvestre. He counts 184,689 white men but only 92,379 white women. His separate province lists add up to roughly 740,000 people in all and about 185,000 whites. Reading 84,689 white men gives 726,550 people, close to the viceroy's 746,641. This is our own check, not a published correction.",
-  "Enslaved people in the gold provinces about 1778. The viceroy's report gives 4,896 for Antioquia and 3,054 for the Chocó. Silvestre gives 8,931 and 5,916 for the whole provinces. For Antioquia the viceroy's number is exactly Silvestre's count of enslaved men (4,896 men, 4,035 women), and for the Chocó it is close to his 3,145 men. The viceroy's series for 1770, 1778 and 1788 therefore should not be read as total population. The report itself also says that a third should be taken off for children and house servants, which does not fit a count of men only.",
+  "Enslaved people in the gold provinces about 1778. The viceroy's report of 1789, using the general census, gives 4,896 for Antioquia and 3,054 for the Chocó. Silvestre's parish lists give 8,931 and 5,916. The viceroy's Antioquia number is exactly Silvestre's count of enslaved males of all ages (4,896 males, 4,035 females), and his Chocó number is close to Silvestre's 3,145 males. That fits the report's advice to take off a third for small children and house servants, because boys and servants are in it. The figures for 1770 are a different count: the anonymous report of 1772 says the Antioquia mines occupied 1,462 people, 'besides others in private service', though the 1789 report would take a third off these numbers too. The figure for 1788 (4,296) comes from a special census whose rules are not given. These are three kinds of count, so they must not be joined into one line.",
   "How much gold there was. For 1538-1560 Haring, working from treasury accounts, allows 6 million pesos. Vicente Restrepo's figures give 12.6 million and Soetbeer's 19 million. Restrepo's century totals (53, 173 and 205 million pesos) are reasoned guesses. Modern work by Colmenares, West and Melo was not reached.",
   "The 17th century. Restrepo's total implies that output doubled. The usual modern view, from Colmenares, is of two gold cycles with a slump between them. A search result shows that this view is itself now challenged for Antioquia.",
-  "What happened to Native people. Silvestre said in 1789 that forced labour had killed nobody and that Native people had simply become mestizos. The tribute counts for Tunja fall by 86 per cent between 1551 and 1635, long before he wrote. Both death and leaving the rolls played a part; the shares are not settled.",
+  "What happened to Native people. Silvestre said in 1789 that forced labour had killed nobody and that Native people had simply become mestizos. The tribute counts for Tunja fall by 72 per cent between 1562 and 1635 in Francis's series and by 86 per cent between 1551 and 1635 in Colmenares's, long before he wrote. Both death and leaving the rolls played a part; the shares are not settled.",
   "Exports in 1784-88. Vicente Restrepo says that cinchona bark exports rose from about 30,700 to 247,000 pesos. The viceroy's own report gives those figures for all produce except gold and silver. We follow the report.",
-  "The Comunero army. Later histories say 18,000 to 20,000 people at Zipaquirá; the Audiencia said 15,000. The name of Manuela Beltrán for the woman who tore up the notice is not in the testimony we read."
+  "The Comunero army. Later histories say 18,000 to 20,000 people at Zipaquirá; the Audiencia said 15,000. The name of Manuela Beltrán for the woman who tore up the notice is not in the testimony we read.",
+  "Tributary men in Tunja province. Colmenares's series starts at 61,500 in 1551 and ends at 8,610 in 1635. In between, his article and his later book differ: 59,111 or 53,465 for 1562, and 42,679 or 38,495 for 1572. J. M. Francis objects that much of this is reconstruction. The 61,500 rests on one number, the 41,000 married men that the chronicler Aguado reports from the inspection of 1551, to which Colmenares added 20,500. The 53,465 is a first count of 38,755 and 14,710 more added for 48 towns. Of the 38,495 for 1572, papers cover only about 22,000, and about 16,000 were added. Francis's own counts are 36,375 to 36,475 in 1562-63, 32,418 in 1571-72, 19,616 in 1600-02 and 10,144 in 1635-36. López de Velasco's 52,000 to 53,000 'for 1570' does not test either series, because it matches an official report of 1560 (52,525 men in 114 grants). Both historians were seen only as search results. Use one series at a time and do not average them."
  ],
  "gaps": [
   "No sound number for the Muisca before 1537. Published guesses run from a few hundred thousand to three million. J. Michael Francis, 'Población, enfermedad y cambio demográfico, 1537-1636' (Fronteras de la Historia, 2002), is the study to read.",
-  "The Tunja tribute series was seen only in a search result, and nothing was found between 1635 and 1778. Colmenares, La provincia de Tunja, and the inspection records in the Archivo General de la Nación in Bogotá would fill it.",
+  "The Tunja tribute series of Colmenares and Francis were seen only as search results, and nothing was found between 1635 and 1778. Colmenares, La provincia de Tunja, Francis's article, and the inspection records in the Archivo General de la Nación in Bogotá would fill it.",
   "No yearly series of taxed gold for the 17th and early 18th centuries. Colmenares, Historia económica y social de Colombia, and the treasury accounts published by TePaske would supply it.",
   "How many enslaved Africans reached the interior. SlaveVoyages has one region, 'Spanish Circum-Caribbean', and no line for New Granada, so those landings belong with Panama and Cartagena. Sales records in Popayán, Antioquia and Cartagena are the way in. Sharp's Slavery on the Spanish Frontier has Chocó counts that we could not open.",
   "The exact wording of the 1781 Zipaquirá terms on Native land, salt and free Black people. We read only J. M. Restrepo's summary. Cárdenas Acosta's edition or Phelan's The People and the King would settle it.",

@@ -1,7 +1,7 @@
 {
  "id": "northern_new_spain",
  "id_counter": {
-  "obs": 56,
+  "obs": 61,
   "eco": 9,
   "life": 15,
   "rel": 15,
@@ -157,7 +157,7 @@
    "value": 4000,
    "unit": "people",
    "scope": "Guanajuato town",
-   "note": "Given by a historian of 1883 without a source. Elsewhere Marmolejo makes the same number vecinos (households).",
+   "note": "Do not chart. A historian of 1883 gives it without a source, and elsewhere makes the same number vecinos (households). Households are very unlikely: Gerhard's sources list only 85 vecinos in 1639 and 150 in 1649, with 1,330 workers.",
    "source_ids": [
     "marmolejo"
    ],
@@ -172,7 +172,7 @@
    "value": 16000,
    "unit": "people",
    "scope": "Guanajuato town",
-   "note": "Given by a historian of 1883 without a source.",
+   "note": "Do not chart. A historian of 1883 gives it without a source. Gerhard's nearest sourced figure is a little over 5,000 families of Spaniards and castas in 1743, in the three mining camps.",
    "source_ids": [
     "marmolejo"
    ],
@@ -874,6 +874,81 @@
    ],
    "verification": "read_in_source",
    "evidence": "ochenta, y cinco mil, ochocientas, y cincuenta, y dos fanegas de maizs"
+  },
+  {
+   "id": "northern_new_spain/obs/057",
+   "metric": "households",
+   "group": "european",
+   "year": 1639,
+   "value": 85,
+   "unit": "vecinos (householders)",
+   "scope": "Guanajuato mines",
+   "note": "Householders only. Workers are not counted. Gerhard writes 'only' 85, after 600 Spanish miners reported in 1570. The source says only vecinos; that they were Spanish householders is our reading.",
+   "source_ids": [
+    "gerhard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En 1639 se registran solamente 85 vecinos, y en 1649, 150 (junto con 1330 \"“operarios”)."
+  },
+  {
+   "id": "northern_new_spain/obs/058",
+   "metric": "households",
+   "group": "european",
+   "year": 1649,
+   "value": 150,
+   "unit": "vecinos (householders)",
+   "scope": "Guanajuato mines",
+   "note": "Householders only. The source lists 1,330 workers beside them. The source says only vecinos; that they were Spanish householders is our reading.",
+   "source_ids": [
+    "gerhard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En 1639 se registran solamente 85 vecinos, y en 1649, 150 (junto con 1330 \"“operarios”)."
+  },
+  {
+   "id": "northern_new_spain/obs/059",
+   "metric": "mine workforce",
+   "group": "total",
+   "year": 1649,
+   "value": 1330,
+   "unit": "people",
+   "scope": "Guanajuato mines",
+   "note": "'Operarios', workers. The source does not say how many were Native, enslaved or free.",
+   "source_ids": [
+    "gerhard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En 1639 se registran solamente 85 vecinos, y en 1649, 150 (junto con 1330 \"“operarios”)."
+  },
+  {
+   "id": "northern_new_spain/obs/060",
+   "metric": "families",
+   "group": "other",
+   "year": 1743,
+   "value": 5000,
+   "unit": "families",
+   "scope": "the three mining camps of Guanajuato",
+   "note": "'A little over' 5,000 families of Spaniards and castas. Native families are not included.",
+   "source_ids": [
+    "gerhard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En los tres reales vivían en 1743 algo más de 5000 familias de españoles y castas, y en 1791 la población no india de Guanaxuato-Marfil-Santa Ana alcanzaba a 43 198 personas, y la de todo el partido a 74815"
+  },
+  {
+   "id": "northern_new_spain/obs/061",
+   "metric": "population",
+   "group": "other",
+   "year": 1791,
+   "value": 43198,
+   "unit": "people",
+   "scope": "Guanajuato, Marfil and Santa Ana",
+   "note": "Everyone not classed as Indian. The whole district had 74,815. The 1793 figure of 32,098 seems to cover the city alone.",
+   "source_ids": [
+    "gerhard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En los tres reales vivían en 1743 algo más de 5000 familias de españoles y castas, y en 1791 la población no india de Guanaxuato-Marfil-Santa Ana alcanzaba a 43 198 personas, y la de todo el partido a 74815"
   }
  ],
  "economy": [
@@ -1903,6 +1978,13 @@
    "url": "https://archive.org/details/b24871424"
   },
   {
+   "id": "gerhard",
+   "citation": "Peter Gerhard, Geografía histórica de la Nueva España, 1519-1821, México: UNAM, 1986 (Spanish translation)",
+   "type": "secondary",
+   "ref": "ia:geografia-historica-de-la-nueva-espana",
+   "url": "https://archive.org/details/geografia-historica-de-la-nueva-espana"
+  },
+  {
    "id": "humb1",
    "citation": "Alexander von Humboldt, Political Essay on the Kingdom of New Spain, trans. John Black, vol. I, London 1811",
    "type": "primary",
@@ -1960,7 +2042,7 @@
  "disputes": [
   "Who found the silver of Zacatecas. Spanish accounts credit Juan de Tolosa in 1546. Santa María, writing in 1575, credits Native people who had been enslaved after the Mixtón War, escaped, and showed the ore to the Spanish to avoid being taken south to mine.",
   "When Guanajuato began. Humboldt dates the building of the city to 1554 and the first shafts on the main vein to April 1558. López de Velasco says the mines were found about 1561. These may be separate strikes.",
-  "How big Guanajuato was. The 1793 count gives 32,098, Humboldt 70,600 with the mine towns in 1803, and Marmolejo quotes 66,000 for 1800 and nearly 100,000 for the end of the century. The areas counted differ. For 1600 Marmolejo gives 4,000 inhabitants in one place and 4,000 households in another.",
+  "How big Guanajuato was. The 1793 count gives 32,098, Humboldt 70,600 with the mine towns in 1803, and Marmolejo quotes 66,000 for 1800 and nearly 100,000 for the end of the century. The areas counted differ. For 1600 Marmolejo gives 4,000 inhabitants in one place and 4,000 households in another, both without a source. The reports Gerhard used are far smaller: 85 householders in 1639, and 150 with 1,330 workers in 1649.",
   "Whether Zacatecas shrank. Rivera Bernárdez gives 40,000 people in 1732 and the 1793 count gives 25,495. The first is a local author's round number, so the fall may be overstated.",
   "Whether the north had a 17th-century silver slump. Bakewell dated a long decline at Zacatecas from 1635. A reviewer (seen only as a search result) argues that New Spain's total output from 1635 to 1700 was no lower than before, because other northern camps made up the loss.",
   "How free mine labour was. Humboldt called it 'entirely free' in 1803. Earlier records show enslaved Africans, enslaved Native captives, and forced drafts in Nueva Vizcaya beside the wage workers. A 2020 conference abstract (search result only) finds all of these together in the 17th-century camps.",

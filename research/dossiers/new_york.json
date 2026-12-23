@@ -1,7 +1,7 @@
 {
  "id": "new_york",
  "id_counter": {
-  "obs": 50,
+  "obs": 52,
   "eco": 7,
   "life": 15,
   "rel": 15,
@@ -355,60 +355,93 @@
    "metric": "population_census",
    "group": "total",
    "year": 1756,
-   "value": 96765,
+   "value": 96790,
    "unit": "people",
    "scope": "province, ten counties; official count, Native nations not counted",
-   "note": "Tryon later printed 83,233 whites and a total of 96,775; see disputes. Historical Statistics, with the addition corrected, gives 96,790.",
+   "note": "83,242 white and 13,548 Black. The original return prints 83,223 and 13,542, a total of 96,765, but its counties were added up wrongly. Adding them again gives 96,790, as in the state census report of 1855 and in Historical Statistics.",
    "source_ids": [
+    "hough",
+    "hs",
     "dh1"
    ],
    "verification": "read_in_source",
-   "evidence": "Whites 83,223 Blacks 13,542 Total 96,765"
+   "evidence": "2,619 859 845 2,278 430 2,169 465 1,045 1,500 1,338 17, 424 14, 157 2, 707 13, 040 4, 886 10, 786 2, vn 10,290 8,105 13, 257 13,548 1 96,790",
+   "more_evidence": [
+    {
+     "source_id": "hs",
+     "evidence": "163,348 74,456 88,892 96,790 45,713 51,077"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "Whites 83,223 Blacks 13,542 Total 96,765"
+    }
+   ]
   },
   {
    "id": "new_york/obs/022",
    "metric": "population_census",
    "group": "african_all",
    "year": 1756,
-   "value": 13542,
+   "value": 13548,
    "unit": "people",
    "scope": "province, ten counties; official count, Native nations not counted",
-   "note": "About 14% of the total. Historical Statistics, with the addition corrected, gives 13,548.",
+   "note": "About 14% of the total. The original return prints 13,542, but its ten counties add up to 13,548, as in the state census report of 1855 and in Historical Statistics.",
    "source_ids": [
+    "hough",
     "dh1"
    ],
    "verification": "read_in_source",
-   "evidence": "Whites 83,223 Blacks 13,542 Total 96,765"
+   "evidence": "2,619 859 845 2,278 430 2,169 465 1,045 1,500 1,338 17, 424 14, 157 2, 707 13, 040 4, 886 10, 786 2, vn 10,290 8,105 13, 257 13,548 1 96,790",
+   "more_evidence": [
+    {
+     "source_id": "dh1",
+     "evidence": "Whites 83,223 Blacks 13,542 Total 96,765"
+    }
+   ]
   },
   {
    "id": "new_york/obs/023",
    "metric": "population_census",
    "group": "total",
    "year": 1771,
-   "value": 168007,
+   "value": 168017,
    "unit": "people",
-   "scope": "province, including two counties (Cumberland and Gloucester) now in Vermont",
-   "note": "As Governor Tryon printed it. A corrected addition gives 168,017. Historical Statistics gives 163,348 because it leaves the two Vermont counties out.",
+   "scope": "whole province, twelve counties, two of them (Cumberland and Gloucester) now in Vermont; official count, Native nations not counted",
+   "note": "148,124 white and 19,893 Black. Governor Tryon printed 168,007, but his counties add up to ten more. The ten counties that stayed in New York had 163,348; the two now in Vermont had 4,669. In the scan a footnote mark, 2 for \"corrected figures\", runs into the numbers.",
    "source_ids": [
+    "rossiter",
     "dh1"
    ],
    "verification": "read_in_source",
-   "evidence": "Whites . . . 148,124 Blacks . . . 19,883 Total Number of Inhabitants in 1771 . . 168,007"
+   "evidence": "33, 492 38, 139 148, 124 4,416 5,372 848 2 4,060 5,197 219,893 2168,017 WM TYRON",
+   "more_evidence": [
+    {
+     "source_id": "dh1",
+     "evidence": "Whites . . . 148,124 Blacks . . . 19,883 Total Number of Inhabitants in 1771 . . 168,007"
+    }
+   ]
   },
   {
    "id": "new_york/obs/024",
    "metric": "population_census",
    "group": "african_all",
    "year": 1771,
-   "value": 19883,
+   "value": 19893,
    "unit": "people",
-   "scope": "province, including two counties now in Vermont",
-   "note": "About 12% of the total: the number kept growing but the share had fallen since 1723. A corrected addition gives 19,893. Historical Statistics gives 19,874 without the two Vermont counties.",
+   "scope": "whole province, twelve counties, two of them (Cumberland and Gloucester) now in Vermont; official count, Native nations not counted",
+   "note": "About 12% of the total: the number kept growing but the share had fallen since 1723. Governor Tryon printed 19,883, but his counties add up to ten more. The two counties now in Vermont had only 19 of these people. In the scan a footnote mark, 2 for \"corrected figures\", runs into the numbers.",
    "source_ids": [
+    "rossiter",
     "dh1"
    ],
    "verification": "read_in_source",
-   "evidence": "Whites . . . 148,124 Blacks . . . 19,883 Total Number of Inhabitants in 1771 . . 168,007"
+   "evidence": "33, 492 38, 139 148, 124 4,416 5,372 848 2 4,060 5,197 219,893 2168,017 WM TYRON",
+   "more_evidence": [
+    {
+     "source_id": "dh1",
+     "evidence": "Whites . . . 148,124 Blacks . . . 19,883 Total Number of Inhabitants in 1771 . . 168,007"
+    }
+   ]
   },
   {
    "id": "new_york/obs/025",
@@ -609,12 +642,23 @@
    "value": 7246,
    "unit": "skins",
    "scope": "one ship, the Arms of Amsterdam, from New Netherland to Holland",
-   "note": "",
+   "note": "From Pieter Schagen's letter of 5 November 1626. De Laet gives 7,258 beavers and 857 otters for the whole year. That is almost certainly this same cargo, which had about 850 otters (our inference). Never add the two.",
    "source_ids": [
-    "d1"
+    "d1",
+    "nnn"
    ],
    "verification": "read_in_source",
-   "evidence": "7246 Beaver skins"
+   "evidence": "The cargo of the aforesaid ship is : — 7246 Beaver skins. 17Si Otter^^skins. 675 Otter'skins.",
+   "more_evidence": [
+    {
+     "source_id": "d1",
+     "evidence": "Yesterday, arrived here the Ship the Arms of Amsterdam, which sailed from New Netherland, out of the River Mauritius, on the 23\"* September."
+    },
+    {
+     "source_id": "nnn",
+     "evidence": "for 1626, 7,258 beavers and 857 otters, etc., yielding 45,050 guilders; and still more in 1627, 1628, 1629 and 1630."
+    }
+   ]
   },
   {
    "id": "new_york/obs/037",
@@ -826,6 +870,58 @@
    ],
    "verification": "read_in_source",
    "evidence": "This makes labor continue very dear a common laborer usually earning 3 shillings by the day"
+  },
+  {
+   "id": "new_york/obs/051",
+   "metric": "population_census",
+   "group": "total",
+   "year": 1771,
+   "value": 163348,
+   "unit": "people",
+   "scope": "province, ten counties; official count, Native nations not counted",
+   "note": "143,474 white and 19,874 Black, in the ten counties that stayed in New York. This is the figure to set beside the earlier counts. The whole province had 168,017, with two counties now in Vermont. Albany County still took in some settlers in what is now western Vermont.",
+   "source_ids": [
+    "hs",
+    "hsz",
+    "dh1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "163,348 74,456 88,892 96,790 45,713 51,077",
+   "more_evidence": [
+    {
+     "source_id": "hsz",
+     "evidence": "These figures cover Cumberland and Gloucester counties which were superseded after Vermont became a State. Vermont was enumerated in the New York Census of 1771."
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "it is to be observed that the new counties of Charlotte and Try on were then part of Albany"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "Charlotte County embraced what now are Franklin, Clinton, Essex, Warren & Washington Counties in this State,and the West half of the State of Vermont"
+    }
+   ]
+  },
+  {
+   "id": "new_york/obs/052",
+   "metric": "population_census",
+   "group": "african_all",
+   "year": 1771,
+   "value": 19874,
+   "unit": "people",
+   "scope": "province, ten counties; official count, Native nations not counted",
+   "note": "In the ten counties that stayed in New York, about 12% of the people. This is the figure to set beside the earlier counts. The two counties now in Vermont had 19 more.",
+   "source_ids": [
+    "hsz"
+   ],
+   "verification": "read_in_source",
+   "evidence": "18,889 9,521 9,368 19,874 8,470 11, 404 ( 13,548 6,060 10,623",
+   "more_evidence": [
+    {
+     "source_id": "hsz",
+     "evidence": "These figures cover Cumberland and Gloucester counties which were superseded after Vermont became a State. Vermont was enumerated in the New York Census of 1771."
+    }
+   ]
   }
  ],
  "economy": [
@@ -1429,12 +1525,15 @@
    "from": 1741,
    "to": 1741,
    "nature": "resistance",
-   "text": "After the trials 34 people were executed: 13 Black men burned, 17 Black men hanged, and four white people hanged.",
+   "text": "After the trials four white people were executed. Thirteen enslaved people were burned alive and 18 were hanged. Seventy were banished.",
+   "note": "Aptheker's count, 35 dead. Another count, seen only as a search result, has 17 hanged and 34 dead.",
    "source_ids": [
+    "apt",
     "wiki1741"
    ],
-   "verification": "search_snippet",
-   "recalled_part": "A run of fires started the panic, and the case for a great plot rested on confessions made to escape death. More than 70 others were shipped out of the colony. The sailors had been sold as slaves after capture though they claimed to be free subjects of Spain."
+   "verification": "read_in_source",
+   "evidence": "Four whites, an inn-keeper, John Hughson, his wife, Sarah, a woman of unsavory reputation and various names, though usually referred to as Margaret Kerry, and a man held to be a Spanish priest,®^ John Ury, were executed, the slaves arrested, thirteen were burned alive, eighteen were hanged (two in chains), and seventy banished.",
+   "recalled_part": "A run of fires started the panic, and the case for a great plot rested on confessions made to escape death. The sailors had been sold as slaves after capture though they claimed to be free subjects of Spain."
   },
   {
    "id": "new_york/rel/015",
@@ -1588,12 +1687,24 @@
    "to": 1626,
    "value": 7246,
    "unit": "skins",
-   "text": "Cargo of one ship from New Netherland, with otter and other furs besides.",
+   "text": "Cargo of one ship, the Arms of Amsterdam, with otter and other furs besides. She left New Netherland in September 1626.",
    "source_ids": [
-    "d1"
+    "d1",
+    "nnn"
    ],
    "verification": "read_in_source",
-   "evidence": "7246 Beaver skins"
+   "evidence": "The cargo of the aforesaid ship is : — 7246 Beaver skins. 17Si Otter^^skins. 675 Otter'skins.",
+   "more_evidence": [
+    {
+     "source_id": "d1",
+     "evidence": "Yesterday, arrived here the Ship the Arms of Amsterdam, which sailed from New Netherland, out of the River Mauritius, on the 23\"* September."
+    },
+    {
+     "source_id": "nnn",
+     "evidence": "for 1626, 7,258 beavers and 857 otters, etc., yielding 45,050 guilders; and still more in 1627, 1628, 1629 and 1630."
+    }
+   ],
+   "note": "The same skins appear among the observations; do not add them. De Laet's 7,258 for the year 1626 is almost certainly this cargo too (our inference)."
   },
   {
    "id": "new_york/flw/002",
@@ -2263,13 +2374,34 @@
    "citation": "Wikipedia, \"New York slave codes\" and \"New York Slave Revolt of 1712\" (seen only as search results)",
    "type": "secondary",
    "url": "https://en.wikipedia.org/wiki/New_York_slave_codes"
+  },
+  {
+   "id": "hough",
+   "citation": "Franklin B. Hough, Census of the State of New York, for 1855 (Albany, 1857), introduction, which reprints the colonial censuses county by county",
+   "type": "secondary",
+   "ref": "ia:cu31924078305582",
+   "url": "https://archive.org/details/cu31924078305582"
+  },
+  {
+   "id": "rossiter",
+   "citation": "U.S. Bureau of the Census (W. S. Rossiter), A Century of Population Growth, 1790-1900 (Washington, 1909), tables 97 and 98: the New York censuses of 1756 and 1771 with corrected additions",
+   "type": "secondary",
+   "ref": "ia:centuryofpopula000unit",
+   "url": "https://archive.org/details/centuryofpopula000unit"
+  },
+  {
+   "id": "apt",
+   "citation": "Herbert Aptheker, American Negro Slave Revolts (New York: Columbia University Press, 1943)",
+   "type": "secondary",
+   "ref": "ia:in.ernet.dli.2015.533101",
+   "url": "https://archive.org/details/in.ernet.dli.2015.533101"
   }
  ],
  "disputes": [
   "Population. The Census Bureau's modern series (Z 9) and the counts taken at the time differ: 19,107 for 1700 against 18,067 counted in 1698, and 76,696 for 1750 against 73,348 counted in 1749. We use counts from 1698 to 1771 and the modern series only outside those years.",
-  "1749 census: the return prints 73,448 people, 10,692 of them Black, but Queens County is added up wrongly; we use the corrected 73,348 and 10,592. 1756 census: the table prints 83,223 whites and 96,765 people; Governor Tryon's 1774 report prints 83,233 and 96,775. 1771 census: Tryon prints 168,007; adding the county figures again gives 168,017. Historical Statistics corrects 1756 to 96,790.",
+  "1749 census: the return prints 73,448 people, 10,692 of them Black, but Queens County is added up wrongly; we use the corrected 73,348 and 10,592. 1756 census: the return prints 83,223 whites, 13,542 Black people and 96,765 in all, and Governor Tryon's 1774 report prints 83,233 and 96,775. Adding the counties again gives 83,242, 13,548 and 96,790, which we use. Rossiter's table (1909) has 96,590, because it reads one Albany figure as 403 where the 1855 report has 603; his own text has 96,790. 1771 census: Tryon prints 168,007; adding the counties again gives 168,017, which we use for the whole province. The 1855 report has 168,006, because it reads two figures for Black girls lower than Rossiter: 766, not 776, in Westchester and 545, not 546, in Queens. The column totals in Tryon's own table agree with Rossiter. Without the two counties now in Vermont it is 163,348.",
   "1731 census: printed totals of 50,289 and others do not agree with the corrected 50,286 (43,055 white and 7,231 Black) in Historical Statistics, so we left that year out.",
-  "Beaver exports. Bellomont was told that 66,000 skins left in one Dutch year, and Dongan spoke of 35,000 to 40,000 as usual before 1687. Both men were complaining of decline and neither gives a record. The only firm counts here are 7,246 (one ship, 1626) and 15,241 (1699-1700).",
+  "Beaver exports. Bellomont was told that 66,000 skins left in one Dutch year, and Dongan spoke of 35,000 to 40,000 as usual before 1687. Both men were complaining of decline and neither gives a record. The only firm counts here are 7,246 (one ship, 1626) and 15,241 (1699-1700). De Laet's 7,258 for 1626 is almost certainly the same cargo, not a second one.",
   "The ship Gideon, 1664: 300 people were listed at Curacao and 290 reached New Amsterdam. The sources seen do not say what happened to the other ten.",
   "The Palatine migration of 1710. Governor Hunter wrote that 2,814 started and 446 died before the end of July. The Palatines' own later petition says about 4,000 were sent and about 1,700 died at sea or on landing. Knittle (1937) calls the petition exaggerated, and we chart Hunter's count.",
   "The first settlement on Manhattan: 270 people are given under both 1626 and 1628 in the same Dutch chronicle.",
@@ -2283,7 +2415,7 @@
   "The exact text of the December 1712 act on slaves and freed people could not be read in the scans; a clean copy of Colonial Laws of New York, vol. I, would settle it. The 1706 act (a child follows the mother's condition; baptism does not free) could be read only in very poor scanning.",
   "Slave imports before 1701 and smuggled arrivals are not covered. The SlaveVoyages database, searched voyage by voyage for New York, would give African regions and deaths at sea.",
   "The 1711 city order for a slave market at Wall Street was seen only in search results. The Minutes of the Common Council, vol. II, would settle it.",
-  "The number of people transported in 1741 is from general knowledge. The list at the end of Horsmanden's book is scrambled in the scan and should be read from page images.",
+  "The number of people transported in 1741, seventy, comes from Aptheker. The list at the end of Horsmanden's book is scrambled in the scan and should be read from page images.",
   "Population of the Lenape, Mahican and Long Island peoples over time: only Van der Donck's report of a nine-tenths loss and scattered later counts were found.",
   "Wheat and flour exports have only two dated figures (1678 and about 1756). The Customs 16/1 ledgers for 1768-1772 would give a proper series.",
   "Women's work, prices of food and the lives of tenants on the manors are thin here. The Van Rensselaer and Livingston manor papers would help."

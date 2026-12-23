@@ -297,14 +297,16 @@
    "metric": "Population",
    "group": "african_all",
    "year": 1767,
-   "value": 104,
+   "value": 101,
    "unit": "persons",
-   "scope": "Nova Scotia",
-   "note": "The archives page calls them free, but sales of enslaved people in Halifax are documented in these years. Legal status is uncertain.",
+   "scope": "Nova Scotia with Cape Breton, without Île Saint-Jean or the later New Brunswick",
+   "note": "36 men, 18 boys, 30 women and 17 girls (the scan misreads 17 as W7, but only 17 gives the total). The Nova Scotia Archives page gives 104 for the whole province with Île Saint-Jean and part of the later New Brunswick (seen only as a search result). It calls them free, but sales of enslaved people in Halifax are documented in these years. Legal status is uncertain.",
+   "evidence": "Negroes.— Negres, [...] 36 18 30 W7 101",
    "source_ids": [
+    "census1871_b",
     "nsarch7"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source"
   },
   {
    "id": "acadia_nova_scotia/obs/021",
@@ -404,8 +406,8 @@
    "year": 1767,
    "value": 11779,
    "unit": "persons",
-   "scope": "Nova Scotia, including Cape Breton, Île Saint-Jean and the Saint John River",
-   "note": "The table gives 11,650 whites. The remaining 129 are Black and Native people together, so most Mi'kmaq were plainly left out.",
+   "scope": "Nova Scotia with Cape Breton, without Île Saint-Jean or the later New Brunswick",
+   "note": "The table gives 11,650 whites. The remaining 129 are 101 Black people and, by subtraction, 28 Native people, so most Mi'kmaq were plainly left out. The same volume has separate tables for the later New Brunswick (1,196 people when the religions are added up) and Île Saint-Jean, which are not in this total.",
    "source_ids": [
     "census1871"
    ],
@@ -436,10 +438,11 @@
    "high": 26000,
    "unit": "persons",
    "scope": "Mi'kma'ki or Nova Scotia; authors' areas differ",
-   "note": "Modern estimates, not counts. The Canadian Encyclopedia gives 3,500 to 6,000; Miller argues for as many as 26,000.",
+   "note": "Modern estimates, not counts. The Canadian Encyclopedia gives 3,500 to 6,000; Miller argues for as many as 26,000. Both were seen only as search results. The low figure is also James Mooney's for the year 1600, which Swanton (1952) prints and traces to Biard's estimate of 3,000 to 3,500.",
    "source_ids": [
     "canenc",
-    "miller"
+    "miller",
+    "swanton52"
    ],
    "verification": "search_snippet"
   },
@@ -568,17 +571,20 @@
    "metric": "Population, Acadian (French) settlers",
    "group": "european",
    "year": 1737,
-   "low": 6958,
-   "high": 7598,
+   "low": 6598,
+   "high": 6958,
    "unit": "persons",
    "scope": "northern part of the Acadian peninsula (Port Royal, Minas, Cobequid, Beaubassin districts)",
-   "note": "Two official lists print different totals for what looks like the same count: 7,598 in the 1876 census volume and 6,958 in a later list that cites the archive copy. One may be a misprint. French-speaking settlers only; Mi'kmaq are not counted.",
+   "note": "The 1876 census volume prints 7,598, but that is an addition error. Rameau printed it in 1859 with four districts that add up to 6,598, and corrected it himself in 1889. A later official list, citing the archive copy, has 6,958. That is exactly what the four districts give if Port Royal had 1,406 people and not 1,046. French-speaking settlers only; Mi'kmaq are not counted.",
+   "derived": true,
+   "formula": "low: 1,046 + 1,623 + 2,113 + 1,816; high: as printed in the later list",
    "source_ids": [
-    "census1871",
+    "rameau1859",
+    "rameau1889",
     "censuslist"
    ],
    "verification": "read_in_source",
-   "evidence": "French population of the North of the Acadian Peninsula : 7,598. [...] Acadia, North part of the Acadien Peninsula.- French population: 6,958."
+   "evidence": "Le recensement de 1737, exécuté sans doute clandestinement par les soins du ^uvemement français, puisque alors le pays était sous la Juridiction an- glaise, présente les résultats suivants : PortrRoyal, 1,046 Ames; Pigiguit, 1,623; rivière aux Canards, 2,113; Beau-Bassm, 1,816; total, 7,598 habitants. [...] son total, 7, .598, est erroné : il suffit de refaire l'addition des chiffres pour voir qu'il faut lire 6,59S habitants [...] French population: 6,958."
   },
   {
    "id": "acadia_nova_scotia/obs/039",
@@ -1426,17 +1432,19 @@
    "id": "acadia_nova_scotia/flw/002",
    "commodity": "deported Acadians",
    "from_place": "acadia_nova_scotia",
-   "to_place": "british_north_america",
+   "to_place": "south_carolina",
    "from": 1755,
    "to": 1755,
    "value": 2000,
    "unit": "persons",
-   "text": "Acadians shipped to 'Carolina'. The source does not say which Carolina, so the region id is used. The compilers' figures rest on a French memoir, an Acadian letter of 1756 and surviving English records. They cover the first removals from the peninsula only.",
+   "text": "Acadians shipped to 'Carolina'. The census compilers' figures rest on a French memoir, an Acadian letter of 1756 and surviving English records. They cover the first removals from the peninsula only. Doughty says over a thousand were landed at Charleston within a few weeks and a thousand more soon after.",
+   "note": "Placed on South Carolina because Doughty's account of Charleston fits the number. He thinks the second thousand were probably passed on by other colonies, so some may be counted twice. At least one party was landed in North Carolina.",
    "source_ids": [
-    "census1871"
+    "census1871",
+    "doughty"
    ],
    "verification": "read_in_source",
-   "evidence": "1,500 to Virginia ; 2,000 to Carolina ; 1,200 to Maryland ; 400 to Pennsylvania ; and 900 to Boston"
+   "evidence": "1,500 to Virginia ; 2,000 to Carolina ; 1,200 to Maryland ; 400 to Pennsylvania ; and 900 to Boston [...] in the course of a few weeks over a thousand had been landed at Charleston. Soon after, probably passed on by other colonies, a thousand more arrived"
   },
   {
    "id": "acadia_nova_scotia/flw/003",
@@ -1496,6 +1504,7 @@
    "value": 8000,
    "unit": "persons",
    "text": "About 8,000 New Englanders moved to Nova Scotia and the Saint John valley between 1759 and 1768.",
+   "note": "The figure is widely repeated, but we saw it only in search results. A Royal Nova Scotia Historical Society paper, also seen only there, has about 7,000 living in the colony by 1768. The census of 1767 counts 5,969 people of American birth or origin in Nova Scotia (obs/048).",
    "source_ids": [
     "pier21"
    ],
@@ -2011,6 +2020,41 @@
    "type": "dataset",
    "ref": "ia:31761119736411",
    "url": "https://archive.org/details/31761119736411"
+  },
+  {
+   "id": "rameau1859",
+   "citation": "Edme Rameau, La France aux colonies (Paris, 1859), first part: Les Acadiens, with the 1737 census by district",
+   "type": "secondary",
+   "ref": "ia:lafranceauxcolo00pgoog",
+   "url": "https://archive.org/details/lafranceauxcolo00pgoog"
+  },
+  {
+   "id": "rameau1889",
+   "citation": "Edme Rameau, Une colonie féodale en Amérique: l'Acadie (1604-1881), vol. 2 (Paris and Montreal, 1889)",
+   "type": "secondary",
+   "ref": "ia:unecoloniefoda02rame",
+   "url": "https://archive.org/details/unecoloniefoda02rame"
+  },
+  {
+   "id": "census1871_b",
+   "citation": "Censuses of Canada, 1665 to 1871, Statistics of Canada, vol. IV (Ottawa, 1876); a second scan of census1871, in which the 1767 table of Native and Black people can be read",
+   "type": "secondary",
+   "ref": "ia:censusofcana1800cana",
+   "url": "https://archive.org/details/censusofcana1800cana"
+  },
+  {
+   "id": "doughty",
+   "citation": "Arthur G. Doughty, The Acadian Exiles: A Chronicle of the Land of Evangeline (Toronto, 1916)",
+   "type": "secondary",
+   "ref": "gut:6502",
+   "url": "https://www.gutenberg.org/ebooks/6502"
+  },
+  {
+   "id": "swanton52",
+   "citation": "John R. Swanton, The Indian Tribes of North America, Bureau of American Ethnology Bulletin 145 (1952)",
+   "type": "secondary",
+   "ref": "ia:indiantribesofno00swan_1",
+   "url": "https://archive.org/details/indiantribesofno00swan_1"
   }
  ],
  "disputes": [
@@ -2021,11 +2065,11 @@
   "Acadians in 1703: the census volume prints 1,344 in its introduction and 1,244 in its table. The columns add up to 1,244.",
   "Île Royale in 1752: Pichon's letters assume 3,200 people; another memoir says 4,325, besides a garrison of 1,300.",
   "Winslow's list for Grand Pré prints a total of 2,743 people, but its parts (483 men, 387 women, 527 sons, 576 daughters, 820 old and infirm) add up to 2,793. One figure is misread or miscopied.",
-  "Black population: the 1772 estimate prints 30 in the English text and 20 in the French text of the same volume. Neither can be squared with 104 counted in 1767. Whether those 104 were free or enslaved is also unclear.",
+  "Black population: the 1772 estimate prints 30 in the English text and 20 in the French text of the same volume. Neither can be squared with the 101 counted in 1767. The Nova Scotia Archives give 104 for that year because their figure covers a wider area. Whether these people were free or enslaved is also unclear.",
   "Loyalists: 20,000 in Governor Parr's autumn 1783 letters, more than 25,000 in his November letter, and near 30,000 in a later one. The totals include the future New Brunswick.",
   "The Mi'kmaw letter of 1749 is headed a 'declaration of war' by its nineteenth-century editor. Its words claim the land; how far the priest Maillard shaped it is debated.",
-  "Acadians in 1737: 7,598 in the 1876 census volume, 6,958 in a later official list. We give both.",
-  "Where the deported were sent in 1755: the compilers' five destinations add up to 6,000 and leave no room for other colonies. Connecticut, New York and Georgia also received exiles (recalled, not checked), so the split is a rough guide."
+  "Acadians in 1737: 7,598, in the 1876 census volume, is an addition error that Rameau had already printed in 1859. Rameau's four districts add up to 6,598, as he pointed out himself in 1889. A later official list, citing the archive copy, has 6,958, which fits if Rameau or his printer swapped two digits at Port Royal (1,046 for 1,406). We give 6,598 to 6,958. The original would settle it (Archives nationales d'outre-mer, series G1, volume 466).",
+  "Where the deported were sent in 1755: the compilers' five destinations add up to 6,000 and leave out other colonies that received exiles. Lawrence's orders for the Annapolis River (Akins, p. 275) sent 300 people to Philadelphia, 200 to New York, 300 to Connecticut and 200 to Boston, and he wrote that he was spreading them 'from Georgia to New England'. Doughty has 400 sent to Connecticut and ships from Chignecto bound for South Carolina and Georgia. So the five-way split is a rough guide."
  ],
  "gaps": [
   "No count of the Mi'kmaq or Wolastoqiyik covers the whole period. Missionary censuses in the French colonial archives (series C11D and C11B) would be the place to look.",

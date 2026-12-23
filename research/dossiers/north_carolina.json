@@ -1,7 +1,7 @@
 {
  "id": "north_carolina",
  "id_counter": {
-  "obs": 56,
+  "obs": 57,
   "eco": 8,
   "life": 15,
   "rel": 15,
@@ -127,7 +127,7 @@
    "value": 30000,
    "unit": "people",
    "scope": "whole colony, non-Native",
-   "note": "Historical Statistics series Z 15: scholars' estimate of European plus African people. Native people are left out. White population is this figure minus the african_all figure for the same year. The 1730 figure is probably low: see disputes.",
+   "note": "Historical Statistics series Z 15: scholars' estimate of European plus African people. Native people are left out. White population is this figure minus the african_all figure for the same year. It need not be low. Growth from here to 51,760 in 1740 would give about 35,000 people by January 1733, close to Governor Burrington's 36,000.",
    "source_ids": [
     "hs_z"
    ],
@@ -429,12 +429,12 @@
    "value": 30000,
    "unit": "people",
    "scope": "whole colony",
-   "note": "Governor Burrington's own estimate ('full thirty thousand'), based on 5,000 enrolled militia and at least 1,000 more not enrolled. Compare 24,000 white people implied by Historical Statistics for 1730.",
+   "note": "Governor Burrington's own estimate ('full thirty thousand'), based on 5,000 enrolled militia and at least 1,000 more not enrolled. Historical Statistics implies 24,000 white people in 1730. Burrington wrote that a thousand white men had settled since he arrived, with more expected, so both can be right.",
    "source_ids": [
     "crnc3"
    ],
    "verification": "read_in_source",
-   "evidence": "I compute the White men, women, and children, in North Carolina; to be full thirty thousand, and the Negroes about six thousand. The Indians, men, women and children, less then eight hundred.",
+   "evidence": "I do not exceed in saying a thousand white men have already settled in North Carolina, since my arrival, and more are expected. [...] The Mili- tia I am certain consists of five thousand men, and there are at least another thousand not enrolled. I compute the White men, women, and children, in North Carolina; to be full thirty thousand, and the Negroes about six thousand. The Indians, men, women and children, less then eight hundred.",
    "derived": true,
    "formula": "number written in words in the source"
   },
@@ -815,12 +815,12 @@
    "value": 50,
    "unit": "mills",
    "scope": "creeks of the Cape Fear River",
-   "note": "Tryon: two saws each, about 200,000 feet of boards a year per mill, and more being built.",
+   "note": "Tryon: two saws each, about 200,000 feet of boards a year per mill, and more being built. In January 1767 he wrote 150,000 feet per mill. These are what the mills could saw, not exports.",
    "source_ids": [
     "crnc7"
    ],
    "verification": "read_in_source",
-   "evidence": "On these creeks, there are fifty saw mills now in repair and more bnilding, each with two saws ; These mills will saw upon a medium two hundred thousand feet apiece per annum.",
+   "evidence": "On these creeks, there are fifty saw mills now in repair and more bnilding, each with two saws ; These mills will saw upon a medium two hundred thousand feet apiece per annum. [...] Upon a medium each mill is supposed to saw annually one hundred and fifty thou- sand feet of Board and scantling",
    "derived": true,
    "formula": "number written in words: 'fifty'"
   },
@@ -866,12 +866,29 @@
    "value": 100000,
    "unit": "barrels a year",
    "scope": "whole state, average for 1785-1788",
-   "note": "Just after the period, and the only colony-wide volume found. Williamson's figure, printed 1812.",
+   "note": "Just after the period, and the only colony-wide volume of naval stores found. Williamson's figure, printed 1812.",
    "source_ids": [
     "williamson"
    ],
    "verification": "read_in_source",
-   "evidence": "20 millions of shingles, 2 millions of staves and heading, 5 millions feet of boards and scantling, 100,000 barrels of tar, pitch, and turpentine."
+   "evidence": "The average exports for the years 1785, 6, 7, and 8, were nearly as follows,. 20 millions of shingles, 2 millions of staves and heading, 5 millions feet of boards and scantling, 100,000 barrels of tar, pitch, and turpentine."
+  },
+  {
+   "id": "north_carolina/obs/057",
+   "metric": "boards and scantling exported in a year",
+   "group": "n/a",
+   "year": 1787,
+   "value": 5000000,
+   "unit": "feet a year",
+   "scope": "whole state, average for 1785-1788",
+   "note": "Just after the period, and the only export figure for sawn lumber that covers the whole of North Carolina. Williamson's round figure, printed 1812. He names no destination. Shingles and staves are counted apart.",
+   "source_ids": [
+    "williamson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The average exports for the years 1785, 6, 7, and 8, were nearly as follows,. 20 millions of shingles, 2 millions of staves and heading, 5 millions feet of boards and scantling",
+   "derived": true,
+   "formula": "'5 millions feet' written as a number"
   }
  ],
  "economy": [
@@ -1087,7 +1104,7 @@
     "crnc7"
    ],
    "verification": "read_in_source",
-   "evidence": "As to North Carolina, the state of Religion therein is greatly to be lamented … Marriages (thro' want of Clergy) are performed by every ordinary Magistrate",
+   "evidence": "As to North Carolina, the state of Religion therein is greatly to be lamented — If it can be said there is any Religion or a Religious person in it [...] Marriages (thro' want of Clergy) are performed by every ordinary Magistrate",
    "recalled_part": "He meant Anglican religion. Quakers, Baptists, Presbyterians, Lutherans and Moravians were all active."
   },
   {
@@ -1132,7 +1149,7 @@
     "schoepf"
    ],
    "verification": "read_in_source",
-   "evidence": "Edenton was the first town we came to in North Carolina, and it is none of the worst, although con- sisting of not more than lOO framed houses, all stand- ing apart and surrounded with galleries or piazzas."
+   "evidence": "Edenton was the first town we came to in North Carolina, and it is none of the worst, although con- sisting of not more than lOO framed houses, all stand- ing apart and surrounded with galleries or piazzas. The place was once for a considerable time the capi- tal of this province"
   },
   {
    "id": "north_carolina/life/013",
@@ -1256,7 +1273,7 @@
     "barnwell"
    ],
    "verification": "read_in_source",
-   "evidence": "when we forced the log houses while we were putting the men to the sword, our Indians got all the slaves & plunder, only one girl we gott",
+   "evidence": "when we forced the log houses while we were putting the men to the sword, our Indians got all the slaves & plunder, only one girl we gott [...] Jan'y 30th in taking ye fort of Narhontes head Town of ye Tuscaruros",
    "recalled_part": "South Carolina's army was mostly Native soldiers, and captives were their main pay."
   },
   {
@@ -1284,12 +1301,12 @@
    "from": 1717,
    "to": 1717,
    "nature": "treaty",
-   "text": "For their help in the war, Blount's people were granted land on the north side of the Roanoke (then the Moratock) River. In return they gave up any claim to all other land.",
+   "text": "Tom Blount's people had been \"very Servicable\" to the colony and feared attack by its enemies to the south. They asked for safer land and were granted a tract on the north side of the Roanoke (then the Moratock) River. In return they gave up any claim to other land on either side of that river.",
    "source_ids": [
     "crnc2"
    ],
    "verification": "read_in_source",
-   "evidence": "They do hereby Give unto him the said Blount for his further and better support of himselfe and his Indyans all the Land lying between M Jones’s Lower land on the northside of the Mor- ratock river to Quitmak Swamp And the said King Blount doth hereby agree to remove all his Indyans from off the other Lands down to Roovosskee by Chrismas next And that they shall not molest nor dis- turb the Inhabitants nor their stocks in Hunting in any of the adjacent Grounds but that they shall take all the due Care therein they can and that they shall not nor will not Claim any Right or property to any Other Lands hereafter"
+   "evidence": "they are in Danger of being Attacked and destroyed by those Indyans and therefore has prayed to be allowed a Settlement on Morratock River for their further Security [...] that for as much as the said Blount and his Indyans have been very Servicable to this Gov- ernment and still Continues so to be And as a particular mar k of Favor from this Goyernment They do hereby Give unto him the said Blount for his further and better support of himselfe and his Indyans all the Land lying between M Jones’s Lower land on the northside of the Mor- ratock river to Quitmak Swamp [...] And the said King Blount doth hereby agree to remove all his Indyans from off the other Lands down to Roovosskee by Chrismas next And that they shall not molest nor dis- turb the Inhabitants nor their stocks in Hunting in any of the adjacent Grounds but that they shall take all the due Care therein they can and that they shall not nor will not Claim any Right or property to any Other Lands hereafter on Either side of Morratock River"
   },
   {
    "id": "north_carolina/rel/008",
@@ -1305,7 +1322,7 @@
     "crnc4"
    ],
    "verification": "read_in_source",
-   "evidence": "Chief Men of the Chowan Indians to William Hill for one hundred Acres of Land was read the consideration Money therein men- tioned being sixty barrels of Tar"
+   "evidence": "the Petition of Chowan Indians setting forth that they being possessed of a large parcel of Lands lying in Chowan precinct and but few in number to cultivate the same or make any benefit thereby and praying leave to make sale of part thereof [...] A Deed of Sale from Thomas Hoyter James Bennet and Charles Beasley Chief Men of the Chowan Indians to William Hill for one hundred Acres of Land was read the consideration Money therein men- tioned being sixty barrels of Tar"
   },
   {
    "id": "north_carolina/rel/009",
@@ -1354,7 +1371,7 @@
     "crnc9"
    ],
    "verification": "read_in_source",
-   "evidence": "white people on their hunting Grounds at Wataga River, where a very large Settlement is formed upwards of fifty miles beyond the established Boundarj^ … ordered an Interpreter with a party of principal Indians to warn them to remove",
+   "evidence": "white people on their hunting Grounds at Wataga River, where a very large Settlement is formed upwards of fifty miles beyond the established Boundarj^, and as I am apprehensive that it consists of Emigrants from your province to which it is contiguous I must beg your Excellency's Interposition to endeavour to prevail on them to remove otherwise the consequences may in a little time prove very fatal. I have in the mean time ordered an Interpreter with a party of principal Indians to warn them to remove. within a certain time, and should they then neglect to move off, I am much afraid it will be impossible to restrain the Indians from taking redre.ss themselves by robbing and perhaps murdering some of them",
    "recalled_part": "The settlement began about 1770. Settlers came from Virginia and North Carolina."
   },
   {
@@ -1373,7 +1390,7 @@
     "crnc10"
    ],
    "verification": "read_in_source",
-   "evidence": "Rutherford destroyed COLONIAL RECORDS. * 8G1 the greater part of the \"\\\"alley Towns, killed twelve & took nine Indians … having destroyed all the Towns, the corn and everything which might be of Service to the Indians",
+   "evidence": "marched from the head of Catawba River, on the 1\" of Septemb'', and arrived, unmolested, and undiscovered, within thirty miles of the middle Settlements [...] Rutherford destroyed COLONIAL RECORDS. * 8G1 the greater part of the \"\\\"alley Towns, killed twelve & took nine Indians, and make prisoners Seven White Wen, from whom he got four Negroes, a considerable Quantity of Stock & Deer leather, about 100 w' of gunpowder & 2000 of Lead, to the amount of £2500 proc, which they were conveying to Mobile. Col° Williamson, with the So : Carolina Forces,' now joined Gen' Rutherford, & having destroyed all the Towns, the corn and everything which might be of Service to the Indians",
    "recalled_part": "The Cherokee attacks that came first, the hunger that followed, and the 1777 treaty that took more land."
   },
   {
@@ -1407,8 +1424,7 @@
     "laws23"
    ],
    "verification": "read_in_source",
-   "evidence": "There we came upon a Family of Mulat- toes, that call'd themselvs free, tho' by the Shy- ness of the Master of the House, who took care to keep least in Sight, their Freedom seem'd a little Doubtful. It is certain many Slaves Shelter them- selves in this Obscure Part of the World, nor will any of theii* righteous I^eighbours discover them. … several of them have intermarried with the white Inhabitants of this Province",
-   "recalled_part": "The 1723 act's extra tax is in its title, in the same volume of laws."
+   "evidence": "There we came upon a Family of Mulat- toes, that call'd themselvs free, tho' by the Shy- ness of the Master of the House, who took care to keep least in Sight, their Freedom seem'd a little Doubtful. It is certain many Slaves Shelter them- selves in this Obscure Part of the World, nor will any of theii* righteous I^eighbours discover them. [...] An Act for an additional Tax on all free Negroes, Mulattoes, Mustees, and cuch Persons, Male and Female, as now are, or hereafter shall be, inter- married with any such Persons [...] great Numbers of Free Negroes, Mulat- toes, and other Persons of mixt Blood, that have lately removed themselves into this Government, and that several of them have intermarried with the white Inhabitants of this Province"
   },
   {
    "id": "north_carolina/rel/015",
@@ -1445,7 +1461,7 @@
     "crnc1"
    ],
    "verification": "read_in_source",
-   "evidence": "rose up in armes and seized the records and Imprisoned the President Thomas Miller and two more of your Deputies … 327068 pounds wch in hogsheads allowing 400 pounds to one hogshead comes to about 817 hogsheads",
+   "evidence": "hindered by a great Tumult and Rebellion that broke out in the month of December 1677 in woh John Culpeper and Zeehariah Gillam & others were Ringleaders the Petition' being put in Irons and in a cruel 1 and Barbarous manner shutt up from all Society & Robbed of the Books Specialties Papers and goods that related to his Mats Debts and Revenues [...] 327068 pounds wch in hogsheads allowing 400 pounds to one hogshead comes to about 817 hogsheads [...] rose up in armes and seized the records and Imprisoned the President Thomas Miller and two more of your Deputies",
    "recalled_part": "The motive, and the name Culpeper's Rebellion."
   },
   {
@@ -1493,7 +1509,7 @@
     "crnc2"
    ],
    "verification": "read_in_source",
-   "evidence": "£200 Currency is worth no more than £100 Ster- ling which is a great Loss upon our Trade to Britain; as we have no Specie nor Staple … first paper certificates of public indebtedness"
+   "evidence": "£200 Currency is worth no more than £100 Ster- ling which is a great Loss upon our Trade to Britain; as we have no Specie nor Staple [...] this war saddled upon the colony a debt that could be met only by the emission of paper obligations. The first was in 1712 for £4,000, and the next for £8,000. These were the first paper certificates of public indebtedness ever issued in North Carolina"
   },
   {
    "id": "north_carolina/moc/007",
@@ -1582,13 +1598,16 @@
    "from": 1764,
    "to": 1764,
    "value": 30000000,
-   "unit": "feet a year",
-   "text": "Governor Dobbs claimed 'above 30,000,000 feet' for the Cape Fear River alone, from about 40 sawmills. Tryon's 1766 figures, 50 mills at about 200,000 feet each, give only 10 million. Do not chart this as a measured amount. Tryon names the West Indies as the market.",
+   "unit": "feet a year, one governor's claim",
+   "text": "A claim, not a count: do not draw it. Governor Dobbs wrote in 1764 that the Cape Fear River exported \"above 30,000,000 feet\" of lumber a year, from about 40 mills. That looks far too high. Governor Tryon's figures are what the mills could saw, not what was shipped: 50 mills at 200,000 feet each in 1766 (10 million), or 150,000 each in January 1767 (7.5 million). Some of that was used in the province and the rest went to the West Indies. In 1785-88 the whole state exported about 5 million feet a year. All the British mainland colonies together shipped about 43 million feet overseas in 1770.",
    "source_ids": [
-    "crnc6"
+    "crnc6",
+    "crnc7",
+    "williamson",
+    "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "in lumber and scantling above 30,000,000 feet having erected about 40 Saw Mills on the Branches of Cape Fear River"
+   "evidence": "in lumber and scantling above 30,000,000 feet having erected about 40 Saw Mills on the Branches of Cape Fear River [...] there are fifty saw mills now in repair and more bnilding, each with two saws ; These mills will saw upon a medium two hundred thousand feet apiece per annum [...] there are fifty erected and more constructing ; chiefly with two saws. Upon a medium each mill is supposed to saw annually one hundred and fifty thou- sand feet of Board and scantling. \" Ton timber is hewed or scjuared where the timber is fallen; what is not consumed of these articles in the province is exported to the West Indies [...] 5 millions feet of boards and scantling [...] 42,756,306 11,011"
   },
   {
    "id": "north_carolina/flw/006",
@@ -1636,7 +1655,7 @@
     "moore"
    ],
    "verification": "read_in_source",
-   "evidence": "Prisoners 392, Scolps 192, out of ye sd"
+   "evidence": "Prisoners 392, Scolps 192, out of ye sd [...] After the taking of the fort all of Moore's Indians except about 180 returned to South Carolina to sell their captives 4-0 SO. CA. HISTORICAL AND GENEALOGICAL MAGAZINE as slaves"
   },
   {
    "id": "north_carolina/flw/009",
@@ -1775,13 +1794,13 @@
    "id": "north_carolina/evt/006",
    "year": 1718,
    "title": "Blackbeard killed at Ocracoke",
-   "text": "A naval party sent from Virginia killed Edward Teach and nine of his men and took nine prisoners. The shallow inlets that hurt trade had sheltered pirates.",
+   "text": "A naval party sent from Virginia killed Edward Teach and nine of his men at Ocracoke inlet and took nine prisoners.",
    "source_ids": [
     "crnc2"
    ],
    "verification": "read_in_source",
    "evidence": "Came up with Tach at Oecceh inlett on ye 22nd Nov’r last, and after an obstinate Resistance, wherein Tach, w’th nine of his men, were killed, and nine more made prisoners",
-   "recalled_part": "That the party came from Virginia."
+   "recalled_part": "That the party came from Virginia, and that the shallow inlets which hurt trade had sheltered pirates."
   },
   {
    "id": "north_carolina/evt/007",
@@ -1811,7 +1830,7 @@
     "crnc7"
    ],
    "verification": "read_in_source",
-   "evidence": "a body of men in arms from four to five hundred move towards the house, A detachment of sixty men came down the avenue, and the main body drew up in front in sight and within three hundred yards of the house. Mr Harnett a representative in the Assembly for Wilmington, came at the head of the detachment and sent a message to speak with Mr Pennington.",
+   "evidence": "Friday the 21\" February 1766 [...] a body of men in arms from four to five hundred move towards the house, A detachment of sixty men came down the avenue, and the main body drew up in front in sight and within three hundred yards of the house. Mr Harnett a representative in the Assembly for Wilmington, came at the head of the detachment and sent a message to speak with Mr Pennington.",
    "recalled_part": "The cause of the dispute, given in nearby letters."
   },
   {
@@ -1847,7 +1866,7 @@
     "crnc10"
    ],
    "verification": "read_in_source",
-   "evidence": "Our troops actually engaged in the battle numbered about 1,000 men. The enemy were variously reported to be from 1,500 to 3,000 in number.",
+   "evidence": "culminated in the battle of INIoore's Creek on the 27th February [...] Our troops actually engaged in the battle numbered about 1,000 men. The enemy were variously reported to be from 1,500 to 3,000 in number.",
    "recalled_part": "Who the loyalists were and where they were going."
   },
   {
@@ -1859,7 +1878,7 @@
     "crnc10"
    ],
    "verification": "read_in_source",
-   "evidence": "the delegates for this colony in the Continental Congi'ess be empowered to concur with the delegates of the other colonies in declaring Independency, and forming foreign alliances",
+   "evidence": "the 12th, the committee reported that in their opinion tlio House should enter into the following resolve, to-wit : \"Resolved, That the delegates for this colony in the Continental Congi'ess be empowered to concur with the delegates of the other colonies in declaring Independency, and forming foreign alliances",
    "recalled_part": "That it was the first."
   },
   {
@@ -1871,7 +1890,7 @@
     "laws24"
    ],
    "verification": "read_in_source",
-   "evidence": "the evil and pernicious Practice of freeing Slaves in this State, ought at this alarming and critical Time to be guarded against by every friend and Wellwisher to his Country: II. Be it therefore enacted by the General Assembly of the State of North Carolina, and by the Authority of the same, That no Negro or Mulatto Slave shall hereafter be set free, except for meritorious Services, to be adjudged of and allowed by the County Court"
+   "evidence": "the evil and pernicious Practice of freeing Slaves in this State, ought at this alarming and critical Time to be guarded against by every friend and Wellwisher to his Country: II. Be it therefore enacted by the General Assembly of the State of North Carolina, and by the Authority of the same, That no Negro or Mulatto Slave shall hereafter be set free, except for meritorious Services, to be adjudged of and allowed by the County Court [...] And when any Slave is or shall be set free by his or her Master or Owner otherwise than is herein before directed, it shall and may be lawful for any Free holder in this State, to apprehend and take up such Slave, and deliver him or her to the Sheriff of the County, who, on receiving such Slave, shall give such Freeholder a Receipt for the same; and the Sheriff shall com- mit all such Slaves to the Gaol of the County, there to remain until the next Court to be held for such County; and the Court of the County shall order all such confined slaves to be sold during the Term to the highest Bidder"
   },
   {
    "id": "north_carolina/evt/015",
@@ -2125,13 +2144,13 @@
   }
  ],
  "disputes": [
-  "Population around 1730. Historical Statistics gives 30,000 people in 1730, 6,000 of them Black. Governor Burrington, on the spot in January 1733, reckoned 30,000 white people and 6,000 Black people, so 36,000. The later table may have taken his white figure for the total.",
+  "Population around 1730. Historical Statistics gives 30,000 people in 1730, 6,000 of them Black. In January 1733 Governor Burrington reckoned 30,000 white and 6,000 Black people, so 36,000. The two can both be right: the colony was filling fast, and steady growth to the table's 51,760 in 1740 passes through about 35,000 in January 1733. Both are estimates. The table may have taken his white figure for its total, but nothing we saw shows that.",
   "White population in the mid-1750s. A pamphlet Governor Dobbs was answering gave 45,000. Dobbs, multiplying white taxable men by four, said at least 72,000. Historical Statistics implies about 53,000 in 1750 and 77,000 in 1760, closer to Dobbs. The multiplier is a guess in every case.",
   "The death toll at Neoheroka. Moore's own tally adds up to 950 killed or captured; Pollock wrote of at least 800. Modern works repeat about 950, and some confuse the killed with the captured. Nobody counted those who died later or escaped.",
   "Native numbers in 1709. Lawson's 4,780 people rests on 1,200 Tuscarora fighting men, a figure he could not check. He assumed three fifths were women and children; a higher ratio would raise the total. He also thought five sixths of the earlier population had already gone.",
   "Lazy settlers or poor ones? Byrd's picture of idle Carolinians is satire by a rich Virginian. Lawson, who liked the place, also thought its easy living made men idle, but court, tax and export records show hard, varied work, much of it by women and enslaved people.",
   "What the Regulators wanted. The governor called them rebels against law. Their petitions ask for legal fees, ballots, taxes by wealth and payment in produce. Historians have read them as a class revolt, a sectional quarrel, or a religious movement for honest government.",
-  "Lumber volume. Dobbs's 30 million feet a year from 40 mills (1764) is three times what Tryon's 50 mills at 200,000 feet each would saw (1766)."
+  "Lumber volume. Governor Dobbs claimed that the Cape Fear exported over 30 million feet a year from 40 mills (1764). That would be 70 per cent of the 42,756,306 feet of boards that all the British mainland colonies shipped overseas in 1770. Governor Tryon gave what 50 mills could saw, not what was exported: 200,000 feet each in 1766, so 10 million, and 150,000 each in January 1767, so 7.5 million, part of it used in the province. Williamson's average for the whole state in 1785-88 is 5 million feet exported. It comes from twenty years later, but it is the only figure for exports of the whole colony or state. Real exports in the 1760s are not known."
  ],
  "gaps": [
   "No run of naval-stores exports by year was found; only one river in 1764 and an average for 1785-88. The customs ledgers (Customs 16/1, 1768-1772) and Harry Roy Merrens, Colonial North Carolina in the Eighteenth Century (1964), would settle it. Neither could be opened.",

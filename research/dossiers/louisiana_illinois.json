@@ -21,12 +21,13 @@
    "year": 1726,
    "unit": "persons",
    "scope": "Census of the whole colony",
-   "note": "From the same census summary as the 1726 total. It does not fit the 2,600 given for 1727. See disputes.",
-   "value": 1385,
+   "note": "Census dated 1 January 1726, copied in the Paris archives by Alcée Fortier. Another summary of a 1726 census has 1,385 (seen only as a search result). See disputes.",
+   "value": 1540,
+   "evidence": "A census of the colony on Jan. 1, 1726. copied from the archives at the ministry of the colonies in Paris by Prof. Fortier, reveals the following popu- lation: masters, 1952: hired men and servants, 276; negro slaves, 1,540: Indian slaves. 229",
    "source_ids": [
-    "nps_africans"
+    "fortier"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source"
   },
   {
    "id": "louisiana_illinois/obs/002",
@@ -35,7 +36,7 @@
    "year": 1727,
    "unit": "persons",
    "scope": "Whole colony, without independent Native nations",
-   "note": "Governor Périer's census. Whites \"hardly exceeded that number\". It does not fit the 1,385 given for 1726. See disputes.",
+   "note": "Governor Périer's census. Whites \"hardly exceeded that number\". The census of 1 January 1726 has 1,540. Much of the difference is people landed in 1726 and 1727: SlaveVoyages lists about 1,400. See disputes.",
    "value": 2600,
    "source_ids": [
     "gayarre1"
@@ -80,7 +81,7 @@
    "year": 1746,
    "unit": "persons",
    "scope": "Whole colony",
-   "note": "Surrey, from a 1746 memoir. Another official table of 1744-45 gives only 2,020.",
+   "note": "Surrey, from a 1746 memoir in the French colonial archives. Gayarré prints what seems to be the table of the same memoir with a total of 2,020, but probably misread 3,000 at New Orleans as 300. See disputes.",
    "value": 4730,
    "source_ids": [
     "surrey"
@@ -202,12 +203,15 @@
    "year": 1726,
    "unit": "persons",
    "scope": "Census of the whole colony",
-   "note": "Includes 245 indentured servants and 332 soldiers. From the same census summary as the 1726 total.",
-   "value": 2240,
+   "note": "1,952 \"masters\" and 276 hired men and servants, in the source's words. It does not say whether soldiers are counted. Another summary of a 1726 census has 2,240 whites, 332 soldiers among them (seen only as a search result).",
+   "value": 2228,
+   "derived": true,
+   "formula": "1,952 + 276",
+   "evidence": "A census of the colony on Jan. 1, 1726. copied from the archives at the ministry of the colonies in Paris by Prof. Fortier, reveals the following popu- lation: masters, 1952: hired men and servants, 276; negro slaves, 1,540: Indian slaves. 229",
    "source_ids": [
-    "nps_africans"
+    "fortier"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source"
   },
   {
    "id": "louisiana_illinois/obs/014",
@@ -216,15 +220,16 @@
    "year": 1744,
    "unit": "persons",
    "scope": "Whole colony, without troops",
-   "note": "1,700 men and 1,600 women and children. The scan is unclear at the printed total. Gayarré thought some posts were left out and put the figure at 3,500.",
-   "value": 3300,
+   "note": "1,700 men and about 1,500 women and children, printed as 3,200 in the French edition. One scan of the English edition misreads 1,500 as 1600. Gayarré thought some posts were left out and put the figure at 3,500. The table is probably from the memoir that Surrey dates to 1746.",
+   "value": 3200,
    "derived": true,
-   "formula": "1,700 + 1,600",
+   "formula": "1,700 + 1,500",
    "source_ids": [
+    "gayarre_fr",
     "gayarre2"
    ],
    "verification": "read_in_source",
-   "evidence": "Mobile, . - 160 200 1700 2020 Women and children about . . 1600 $200 Troops [...] putting down the colonial population at 3500, it shows a remarkable decrease"
+   "evidence": "Pascagoulas, . . . . . 10 . . . . . 60 Mobile, . . . . . . 150 . . . . . 200 1,700 Femmes et enfants environ, 1,500 3,200 Troupes, +. . . . . . 800 [...] putting down the colonial population at 3500, it shows a remarkable decrease"
   },
   {
    "id": "louisiana_illinois/obs/015",
@@ -396,12 +401,15 @@
    "year": 1726,
    "unit": "persons",
    "scope": "Census of the whole colony",
-   "note": "2,240 whites (including 245 indentured servants and 332 soldiers), 1,385 enslaved Black people and 159 enslaved Native people. Surrey reads 229 enslaved Native people in a 1726 inventory.",
-   "value": 3784,
+   "note": "2,228 whites (masters, hired men and servants), 1,540 enslaved Africans and 229 enslaved Native people. Another summary of a 1726 census has 3,784 in all, with 1,385 enslaved Africans and 159 enslaved Native people (seen only as a search result).",
+   "value": 3997,
+   "derived": true,
+   "formula": "1,952 + 276 + 1,540 + 229",
+   "evidence": "A census of the colony on Jan. 1, 1726. copied from the archives at the ministry of the colonies in Paris by Prof. Fortier, reveals the following popu- lation: masters, 1952: hired men and servants, 276; negro slaves, 1,540: Indian slaves. 229",
    "source_ids": [
-    "nps_africans"
+    "fortier"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source"
   },
   {
    "id": "louisiana_illinois/obs/026",
@@ -410,7 +418,7 @@
    "year": 1744,
    "unit": "persons",
    "scope": "New Orleans town, without soldiers or, as printed, women and children",
-   "note": "White 800, Black no more than 300. The source leaves out 200 soldiers and \"the women and children\", so this is not the town's population and should not be charted with later totals.",
+   "note": "White 800, Black 300, as Gayarré prints them. The 300 is probably a misreading of 3,000: with 3,000 the memoir's table adds up to exactly the 4,730 that Surrey reads, and its lines on New Orleans say one colonist held 500 people. The source also leaves out 200 soldiers and \"the women and children\". Do not chart this figure.",
    "value": 1100,
    "derived": true,
    "formula": "800 + 300",
@@ -590,7 +598,7 @@
    "year": 1726,
    "unit": "persons",
    "scope": "Whole colony",
-   "note": "Property inventory. The 1726 census summary gives 159.",
+   "note": "Property inventory. Fortier's copy of the 1726 census has the same number. Another summary of a 1726 census gives 159 (seen only as a search result).",
    "value": 229,
    "source_ids": [
     "surrey"
@@ -650,7 +658,7 @@
    "year": 1746,
    "unit": "livres",
    "scope": "Estimate covering 1743 to 1746 together",
-   "note": "Indigo 600,000, peltry 82,500, tobacco 29,750, goods sent by colonists on royal ships about 100,000. The source gives indigo as 200,000 \"quintals\" at 3 livres a quintal; pounds must be meant. This is not a yearly figure. Surrey calls the 100,000 livres sent on royal ships an annual sum, so the total mixes one year's goods with four years'.",
+   "note": "Indigo 600,000, peltry 82,500, tobacco 29,750, goods sent by colonists on royal ships about 100,000. The source gives indigo as 200,000 \"quintals\" at 3 livres a quintal; pounds must be meant. This is not a yearly figure. Surrey calls the 100,000 livres sent on royal ships an annual sum, so the total mixes one year's goods with four years'. Other writers of the time put peltry and tobacco much higher.",
    "value": 812250,
    "source_ids": [
     "surrey"
@@ -879,7 +887,7 @@
     "pittman"
    ],
    "verification": "read_in_source",
-   "evidence": "The forests are at present the chief and surest source of rev [...] The maiz, different sorts of beans, rice, and myrtle candles, are articles in constant demand at St. Do- mingo",
+   "evidence": "the forests are at present the chief and surest source of revenue for many habitans [...] The maiz, different sorts of beans, rice, and myrtle candles, are articles in constant demand at St. Do- mingo",
    "recalled_part": "Enslaved Africans cut the cypress and worked the fields."
   },
   {
@@ -1084,12 +1092,12 @@
    "id": "louisiana_illinois/life/014",
    "aspect": "work",
    "period": "c. 1800",
-   "text": "Alliot wrote that free men of colour had their sons taught a trade and gave their daughters a special education.",
+   "text": "Alliot wrote that free men of colour had their sons taught a trade and gave their daughters a special education, but rarely married them off. When the girls were thirteen or fourteen, Alliot said, their mothers usually placed them with white men. This is one visitor's claim, and we cannot say how common it was.",
    "source_ids": [
     "robertson1"
    ],
    "verification": "read_in_source",
-   "evidence": "All the men of color or free negroes '^ make their sons learn a trade, and give a special education to their daughters"
+   "evidence": "All the men of color or free negroes '^ make their sons learn a trade, and give a special education to their daughters whom they rarely marry off. When the girls attain the age of thirteen or fourteen, their mothers usually place them with white men"
   }
  ],
  "relations": [
@@ -1444,15 +1452,15 @@
    "from": 1701,
    "to": 1725,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for the region it calls the Gulf states.",
+   "text": "SlaveVoyages estimate for the region it calls the Gulf states. All the voyages it lists there in these years landed in French Louisiana.",
    "value": 2521,
    "source_ids": [
-    "slavevoyages"
+    "slavevoyages",
+    "sv_voyages"
    ],
    "verification": "read_in_source",
    "evidence": "1701-1725: 2,521 people landed in Gulf states (region group: Mainland North America",
-   "recalled_part": "Before 1800 this means mostly Louisiana.",
-   "note": "The dataset has no separate line for Florida, so Florida landings may be counted here. Do not add the landings listed in the Florida dossier."
+   "note": "The region takes in Florida as well as the Gulf coast. By our count the voyage file lists ten voyages to the Gulf coast in these years, with about 2,086 people landed, and none to Florida."
   },
   {
    "id": "louisiana_illinois/flw/002",
@@ -1462,33 +1470,35 @@
    "from": 1726,
    "to": 1750,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for the region it calls the Gulf states.",
+   "text": "SlaveVoyages estimate for the region it calls the Gulf states. All the voyages it lists there in these years landed in French Louisiana.",
    "value": 4694,
    "source_ids": [
-    "slavevoyages"
+    "slavevoyages",
+    "sv_voyages"
    ],
    "verification": "read_in_source",
    "evidence": "1726-1750: 4,694 people landed in Gulf states (region group: Mainland North America",
-   "recalled_part": "Before 1800 this means mostly Louisiana. Surrey counted close to 7,000 people landed by 1731, about as many as the first two periods here together.",
-   "note": "The dataset has no separate line for Florida, so Florida landings may be counted here. Do not add the landings listed in the Florida dossier."
+   "recalled_part": "Surrey counted close to 7,000 people landed by 1731, about as many as the first two periods here together.",
+   "note": "The region takes in Florida as well as the Gulf coast. By our count the voyage file lists 13 voyages to the Gulf coast in these years, with about 4,149 people landed, and none to Florida."
   },
   {
    "id": "louisiana_illinois/flw/003",
    "commodity": "enslaved people",
    "from_place": "african_origins",
-   "to_place": "louisiana_illinois",
+   "to_place": "florida",
    "from": 1751,
    "to": 1775,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for the region it calls the Gulf states.",
+   "text": "SlaveVoyages estimate for the region it calls the Gulf states. All the voyages it lists there in these years went to Florida, and none to Louisiana, so the figure is placed on Florida.",
    "value": 1590,
    "source_ids": [
-    "slavevoyages"
+    "slavevoyages",
+    "sv_voyages"
    ],
    "verification": "read_in_source",
    "evidence": "1751-1775: 1,590 people landed in Gulf states (region group: Mainland North America",
-   "recalled_part": "Before 1800 this means mostly Louisiana. People brought from the Caribbean islands are mostly not counted.",
-   "note": "The dataset has no separate line for Florida, so Florida landings may be counted here. Do not add the landings listed in the Florida dossier."
+   "recalled_part": "People brought to Louisiana from the Caribbean islands are mostly not counted.",
+   "note": "By our count the voyage file lists ten voyages to Florida in these years, with about 1,365 people landed, and none to the Gulf coast. The landings of 1767 and 1773 in the Florida dossier (florida/flw/003 and flw/004) are two of the ten. Do not add them, and do not count this figure for Louisiana."
   },
   {
    "id": "louisiana_illinois/flw/004",
@@ -1498,15 +1508,16 @@
    "from": 1776,
    "to": 1800,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for the region it calls the Gulf states.",
+   "text": "SlaveVoyages estimate for the region it calls the Gulf states. Its voyages in these years went to Louisiana, to the lower Mississippi, then under British rule, and to Florida.",
    "value": 2858,
    "source_ids": [
-    "slavevoyages"
+    "slavevoyages",
+    "sv_voyages"
    ],
    "verification": "read_in_source",
    "evidence": "1776-1800: 2,858 people landed in Gulf states (region group: Mainland North America",
-   "recalled_part": "Before 1800 this means mostly Louisiana. People brought from the Caribbean islands are mostly not counted, and that was probably the larger route.",
-   "note": "The dataset has no separate line for Florida, so Florida landings may be counted here. Do not add the landings listed in the Florida dossier."
+   "recalled_part": "People brought from the Caribbean islands are mostly not counted, and that was probably the larger route.",
+   "note": "Not Louisiana alone. By our count the voyage file lists about 2,478 people landed: 1,121 in Louisiana from 1784, 797 on the Mississippi in 1776 and 560 in Florida."
   },
   {
    "id": "louisiana_illinois/flw/005",
@@ -1551,9 +1562,11 @@
    "to_place": "france",
    "from": 1743,
    "to": 1746,
-   "unit": "pounds, four years together",
-   "text": "Worth 82,500 livres. Two other writers of the time put peltry at about 200,000 pounds. Choctaw hostility had disturbed the trade during the war.",
-   "value": 55000,
+   "unit": "pounds",
+   "text": "Estimates differ widely. One has 55,000 pounds for the four years together, worth 82,500 livres. Two other writers of the time each put peltry at about 200,000. Choctaw hostility had disturbed the trade during the war.",
+   "note": "Surrey does not say whether the two higher estimates cover the same four years.",
+   "low": 55000,
+   "high": 200000,
    "source_ids": [
     "surrey"
    ],
@@ -1567,9 +1580,11 @@
    "to_place": "france",
    "from": 1743,
    "to": 1746,
-   "unit": "pounds, four years together",
-   "text": "Worth 29,750 livres. Another writer of the time put tobacco at 450,000 pounds.",
-   "value": 170000,
+   "unit": "pounds",
+   "text": "Estimates differ widely. One has 170,000 pounds for the four years together, worth 29,750 livres. Another writer of the time put tobacco at 450,000.",
+   "note": "Surrey does not say whether the higher estimate covers the same four years. A third writer put \"the tobacco and indigo at 300,000\" pounds.",
+   "low": 170000,
+   "high": 450000,
    "source_ids": [
     "surrey"
    ],
@@ -2005,11 +2020,37 @@
    "citation": "Africans in French America (web copy of a U.S. government document), as quoted in search results. The search summary quoted the 1726 census, citing Hanger 2004a, without naming the page; this one ranked first",
    "type": "secondary",
    "url": "https://corpora.tika.apache.org/base/docs/govdocs1/095/095428.html"
+  },
+  {
+   "id": "fortier",
+   "citation": "Alcée Fortier, ed., Louisiana; comprising sketches of counties, towns, events, institutions, and persons, vol. 2 (Atlanta, 1909); prints the census of 1 January 1726 that Fortier copied in the Paris archives",
+   "type": "secondary",
+   "ref": "ia:louisianacompris02infort",
+   "url": "https://archive.org/details/louisianacompris02infort"
+  },
+  {
+   "id": "gayarre_fr",
+   "citation": "Charles Gayarré, Histoire de la Louisiane, vol. 2 (New Orleans, 1846-47), the French original, with the table of about 1744-46",
+   "type": "secondary",
+   "ref": "ia:cihm_45411",
+   "url": "https://archive.org/details/cihm_45411"
+  },
+  {
+   "id": "sv_voyages",
+   "citation": "SlaveVoyages, Trans-Atlantic Slave Trade Database, file of single voyages (2019 release), read with the 2022 codebook, which gives Florida and the Gulf coast separate codes; our own count of voyages by place of landing",
+   "type": "dataset",
+   "url": "https://www.slavevoyages.org/documents/download/tastdb-exp-2019.csv"
+  },
+  {
+   "id": "lsc1795",
+   "citation": "Louisiana Slave Conspiracies project, University of California, Berkeley, page on Pointe Coupée 1795, seen as a search result",
+   "type": "secondary",
+   "url": "https://lsc.berkeley.edu/1795"
   }
  ],
  "disputes": [
-  "Enslaved Africans about 1745: an official table drawn up in 1744-45 gives 2,020 (in Gayarré), while Surrey reads 4,730 in a 1746 memoir. We chart Surrey because that figure fits the 1731 count of 3,395 and the estimate of 6,000 for 1763.",
-  "White population in 1721 and 1731: Gayarré reports a computed 5,400 for 1721, then La Harpe's 1,700 for 1724. Gayarré and Martin say about 5,000 for 1731. A 1726 census gave 2,240, and the 1744-45 table in Gayarré gives about 3,300. The high figures look like estimates, not counts, so we do not chart them.",
+  "Enslaved Africans about 1745. Surrey reads 4,730 in a 1746 memoir. Gayarré prints a table from a memoir of 1744-46 with a total of 2,020. They are probably the same document. The posts in Gayarré's table add up to 2,030 with 300 Black people at New Orleans, and to exactly 4,730 with 3,000. The memoir's lines on New Orleans say that one colonist, Dubreuil, held 500. So we take the 300 as a misreading and chart 4,730. The manuscript would prove it (Archives nationales d'outre-mer, series C13A, volume 30, folio 256).",
+  "White population in 1721 and 1731: Gayarré reports a computed 5,400 for 1721, then La Harpe's 1,700 for 1724. Gayarré and Martin say about 5,000 for 1731. The census of 1 January 1726 gives 2,228, and the table of 1744-46 in Gayarré gives 3,200. The high figures look like estimates, not counts, so we do not chart them.",
   "Enslaved Africans in 1731: 2,000 (Martin), about 2,500 (Gayarré), 3,395 (Surrey, from census papers).",
   "Population in 1724: La Harpe has 1,700 whites and 3,300 Black people. The 1726 census has more whites than Black people. Both cannot be right.",
   "Colony total at the end of French rule: about 13,500 in 1769 (Martin's estimate). Carondelet wrote in the 1790s that it had 'scarcely reached 17,000' in 1762.",
@@ -2022,12 +2063,12 @@
   "Natchez sold in 1731: about 441 (Jesuit Relations editors) or 497 (Gayarré).",
   "Whether a 1731 African conspiracy existed is debated. The evidence is a threat made in anger, an official's eavesdropping, and confessions sought by torture.",
   "How far enslaved Africans in French Louisiana shared one Bambara or Senegambian culture is debated: Gwendolyn Midlo Hall argued for it, and Thomas Ingersoll and others have questioned it.",
-  "Enslaved Africans in 1726 and 1727: a census summary gives 1,385 for 1726 (seen only as a search result), and Périer's count in Gayarré gives 2,600 for 1727. Landings in one year cannot easily explain the gap, so they should not be joined as one line.",
-  "The first slave ships: Surrey says the Company landed no Africans before 1721. Martin has five hundred people landed at Pensacola soon after war broke out with Spain, and another five hundred before 1721. Modern scholarship also dates the first ships to 1719 (recalled, not checked).",
-  "Deaths after the Pointe Coupée conspiracy of 1795: Martin has twenty-five killed resisting arrest and twenty-five hanged. Modern work from the trial records gives twenty-three hanged (recalled, not checked)."
+  "Enslaved Africans in 1726 and 1727. The census of 1 January 1726, as Fortier copied it in Paris, has 1,540. Another summary of a 1726 census has 1,385 (seen only as a search result, source nps_africans). We chart Fortier, whose 229 enslaved Native people Surrey also reads. Périer's count in Gayarré gives 2,600 for 1727. Both can be right, because the SlaveVoyages voyage file lists about 1,400 people landed in 1726 and 1727. We do not know how many of them died.",
+  "The first slave ships: Surrey says the Company landed no Africans before 1721. Other sources disagree. Fortier has two ships landing 500 people at Dauphin Island in June 1719. Martin has five hundred landed at Pensacola soon after war broke out with Spain, and another five hundred before 1721. The SlaveVoyages voyage file lists the Aurore and the Duc du Maine in 1719, with 200 and 250 people landed. So the first ships came in 1719.",
+  "Deaths after the Pointe Coupée conspiracy of 1795: Martin has twenty-five killed resisting arrest and twenty-five hanged. The Louisiana Slave Conspiracies project at Berkeley, which publishes the trial records, says that 57 enslaved people and three whites were convicted and that 23 enslaved people were hanged (seen only as a search result, source lsc1795)."
  ],
  "gaps": [
-  "We did not open the French censuses of 1721 to 1737 themselves. The Archives nationales d'outre-mer (series G1, 464) and Charles Maduell's published transcriptions would settle most of the population disputes.",
+  "We did not open the French censuses of 1721 to 1737 themselves; for 1726 we use Fortier's copy. The Archives nationales d'outre-mer (series G1, 464) and Charles Maduell's published transcriptions would settle most of the population disputes.",
   "No full count of Native nations was found. Peter Wood's essay on the colonial Southeast, 1685-1790 (in Powhatan's Mantle), has tables for the Choctaw, Natchez and Louisiana that we could not open.",
   "The trade in enslaved people from the Caribbean under Spanish rule is missing. Notarial records in New Orleans and Hall's Louisiana slave database would show its size.",
   "Deerskin exports have no steady series. Surrey gives scattered shipments; the Mobile storehouse accounts in series C13A would fill it in.",

@@ -450,16 +450,20 @@
    "metric": "executed",
    "group": "other",
    "year": 1741,
-   "value": 34,
+   "value": 35,
    "unit": "people",
    "place_id": "new_york",
    "scope": "New York City, plot trials",
-   "note": "30 Black men and 4 white people. Seen only as a search result.",
+   "note": "Four white people and 31 enslaved people, 13 burned alive and 18 hanged. Another count, seen only as a search result, has 17 hanged, so 34 in all.",
    "source_ids": [
+    "apt",
     "new_york__wiki1741"
    ],
-   "verification": "search_snippet",
-   "see": "new_york#relations[13]"
+   "verification": "read_in_source",
+   "see": "new_york#relations[13]",
+   "derived": true,
+   "formula": "4 + 13 + 18 = 35",
+   "evidence": "Four whites, an inn-keeper, John Hughson, his wife, Sarah, a woman of unsavory reputation and various names, though usually referred to as Margaret Kerry, and a man held to be a Spanish priest,®^ John Ury, were executed, the slaves arrested, thirteen were burned alive, eighteen were hanged (two in chains), and seventy banished."
   },
   {
    "id": "rebellions_wars/obs/026",
@@ -1430,7 +1434,14 @@
      "to_power": "Spain",
      "year_effective": 1521,
      "instrument": "conquest",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "central_mexico__cortes2",
+       "evidence": "this lord having been made prisoner, the war immediately ceased, which God Our Lord was pleased to bring to its end on this day, the Feast of San Hipólito, which was the 13Ü1 of August in the year 1521. So that from the day when we laid the siege to the city, which was the 3oth of May of the said year, until it was taken, seventy-five days passed"
+      }
+     ],
+     "recalled_part": "The passage covers the island city. The lands that paid it tribute were taken over later, piece by piece."
     }
    ],
    "see": "central_mexico#relations[1]",
@@ -1517,7 +1528,18 @@
      "to_power": "Spain",
      "year_effective": 1533,
      "instrument": "conquest",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "prescott_peru",
+       "evidence": "early on the following day, November 15, 1533, Pizarro prepared for his entrance into the Peruvian capital"
+      },
+      {
+       "source_id": "prescott_peru",
+       "evidence": "on the twenty-fourth of March, 1534, in presence both of Spaniards and Peruvians, in the public square; as if the general were willing by this ceremony to intimate to the latter, that, while they retained the semblance of their ancient institutions, the real power was henceforth vested in their conquerors"
+      }
+     ],
+     "recalled_part": "Pizarro entered Cuzco on 15 November 1533. The town government of March 1534 was the open sign of Spanish rule. Fighting in the region went on for decades."
     }
    ],
    "see": "peru#relations[0]",
@@ -1768,7 +1790,7 @@
    "year": 1546,
    "date_start": "1546-11-09",
    "date": "9 November 1546",
-   "date_in_evidence": false,
+   "date_in_evidence": true,
    "title": "The great Maya rising",
    "text": "On 9 November the Maya of the Valladolid district rose. They killed eighteen Spaniards and six hundred Native servants of the Spaniards.",
    "category": "native_war",
@@ -1839,10 +1861,10 @@
   },
   {
    "id": "rebellions_wars/evt/024",
-   "year": 1552,
-   "date_start": "1552",
+   "year": 1553,
+   "date_start": "1553",
    "title": "King Miguel’s rising",
-   "text": "Miguel gathered up to 180 people from the mines. They honoured him as king.",
+   "text": "Miguel gathered up to 180 people from the mines. They honoured him as king. The rising began at the end of 1552 or in 1553.",
    "category": "slave_revolt",
    "site": "Buría gold mines",
    "place_ids": [
@@ -1855,11 +1877,24 @@
    ],
    "see": "maroons#events[0]",
    "see_title": "King Miguel, Venezuela",
+   "dating_or_source_note": "Aguado, quoted here, gives no year. Simón (vol. 1) puts the start at the end of 1552; Oviedo y Baños (vol. 1) says \"ya por el año de 53\"",
    "source_ids": [
-    "maroons__aguado1"
+    "maroons__aguado1",
+    "maroons__simon1",
+    "maroons__oviedo"
    ],
    "verification": "read_in_source",
-   "evidence": "hizo vna conpañia de hasta <jiento y ochenta personas, de las quales era tan aca- tado y rrevereuQiado y estimado este nuestro tirano, que determino de hazerse rrey, y puniéndolo por la obra hizo que todos aquellos de su conpañia le tuvie- sen y acatasen y nonbrasen como a tal, y dende en adelante no se decia menos del señor rrey Migel, que creo que fue el primero que deste nombre a abido en el mundo; y a vna negra, su mangeba, la rreyna Guiomar, y asi mesmo tenia vn hijo que fue llamado principe y jurado por tal"
+   "evidence": "hizo vna conpañia de hasta <jiento y ochenta personas, de las quales era tan aca- tado y rrevereuQiado y estimado este nuestro tirano, que determino de hazerse rrey, y puniéndolo por la obra hizo que todos aquellos de su conpañia le tuvie- sen y acatasen y nonbrasen como a tal, y dende en adelante no se decia menos del señor rrey Migel, que creo que fue el primero que deste nombre a abido en el mundo; y a vna negra, su mangeba, la rreyna Guiomar, y asi mesmo tenia vn hijo que fue llamado principe y jurado por tal",
+   "more_evidence": [
+    {
+     "source_id": "maroons__simon1",
+     "evidence": "A un año escaso de como so iban labrando (que eran ya los fines del de mil y quinientos y cincuenta y dos), queriendo castigar un minero de Pedro de los Barrios, vecino de Bari- quisimeto (de cuyo pueblo eran las minas, por estar eu sus términos) a un negro de los de la labor, llamado Miguel"
+    },
+    {
+     "source_id": "maroons__oviedo",
+     "evidence": "y como cierto día, ya por el año de 53 , uno de estos mineros quisiese castigar un negro llamado Miguel"
+    }
+   ]
   },
   {
    "id": "rebellions_wars/evt/025",
@@ -2090,7 +2125,17 @@
      "to_power": "Spain",
      "year_effective": 1572,
      "instrument": "conquest",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "bingham1922",
+       "evidence": "The viceroy himself says this important victory was due to Captain Garcia's skill and courage in storming the heights of Guaynapucará, \"on Saint John the Baptist's day, in 1572."
+      },
+      {
+       "source_id": "bingham1922",
+       "evidence": "1572. Expedition of General Martin Hurtado and Captain Garcia de Loyola. Execution of Tupac Amaru"
+      }
+     ]
     }
    ],
    "see": "andean_peoples#events[4]",
@@ -2524,7 +2569,17 @@
      "to_power": "Mapuche",
      "year_effective": 1604,
      "instrument": "war and evacuation",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "mapuche_southern__carvallo1",
+       "evidence": "Se apo- deraron de todo el territorio que hai entre los 37 i 42 grados, i des- truyeron todas sus poblaciones"
+      },
+      {
+       "source_id": "chile__ba3",
+       "evidence": "El 15 de marzo de 1604, los últimos pobladores de Osorno i los soldados que la guarnecían, dejando abandonadas las casas i fortines en que habian vivido aislados"
+      }
+     ]
     }
    ],
    "see": "chile#events[4]",
@@ -2939,7 +2994,19 @@
      "to_power": "Dutch Republic",
      "year_effective": 1630,
      "instrument": "conquest",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "Foi isto levado á execução no dia 15 de fevereiro"
+      },
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "No manhã seguinte, de 2 de março, depois de ter ainda disparado desde mui cedo, pehi volta dos nove horas, inçaram •) Não Esteu Calvi. como se lé nas Memorias; nem Estevão Calvi, como se diz na traducção portugueza. LIVRO SEGUNDO. 4o do forte uma bandeira branca"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The passages come from Varnhagen's account of the attack on Olinda and Recife. They give the landing on 15 February and the white flag over the fort on 2 March, but do not repeat the town names."
     }
    ],
    "see": "pernambuco#events[1]",
@@ -3113,7 +3180,14 @@
      "to_power": "Connecticut",
      "year_effective": 1638,
      "instrument": "war and Treaty of Hartford",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "connecticut__trum1",
+       "evidence": "the Pequots should never more in- habit their native country, nor be called Pequots, but Nar- ragansets and Moheagans. It was also further stipulated, That neither the Narragansets nor Moheagans should pos- sess any part of the Pequot country without the consent of the English"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "connecticut#events[2]",
@@ -3174,7 +3248,13 @@
      "to_power": "Kalinago",
      "year_effective": 1640,
      "instrument": "war",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "ceded_islands__breen1844",
+       "evidence": "the arrival of some English settlers in 1639. In August of 1640 a vessel of that nation having at- tempted to carry off some Caribs who visited her while she lay becalmed before Dominica, the news of this outrage was sufficient to rouse all the natural jealousy of these savage tribes : they fell upon the English settlers, massacred many of them, and drove the rest from the Island."
+      }
+     ]
     }
    ],
    "see": "ceded_islands#events[0]",
@@ -3211,8 +3291,18 @@
      "to_power": "Mapuche (recognised)",
      "year_effective": 1641,
      "instrument": "Peace of Quillín",
-     "basis": "recalled",
-     "confirms_earlier": "war of 1598 to 1604"
+     "basis": "evidence",
+     "confirms_earlier": "war of 1598 to 1604",
+     "sources": [
+      {
+       "source_id": "chile__ba4",
+       "evidence": "el 6 de enero de 1641, se hallaron reunidos en los llanos de Quillin, a orillas del rio del mismo nombre, uno de los afluentes del Cholchol, lugar ameno i i)intoresco al cual habían sido citados los indios que querían dar la paz"
+      },
+      {
+       "source_id": "chile__ba4",
+       "evidence": "Los indios conservarían su absoluta independen- cía ¡ libertad sin que nadie pudiera inquietarlos en su territorio, ni re- ducirlos a esclavitud"
+      }
+     ]
     }
    ],
    "see": "mapuche_southern#events[4]",
@@ -3277,7 +3367,15 @@
      "to_power": "Dutch Republic",
      "year_effective": 1641,
      "instrument": "conquest",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "Partiu Jol do Recife aos 30 de maio, e no dia 25 de Agosto, com perda apenas de três mortos e oito feridos, se assenhoreou daquella cidade, e no dia 11 de outubro seguinte conseguiu igualmente tomar a povoação ^) da ilha de S. Thomé"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "\"Daquella cidade\" is Luanda."
     },
     {
      "place_id": "west_central_africa",
@@ -3286,7 +3384,19 @@
      "to_power": "Portugal",
      "year_effective": 1648,
      "instrument": "reconquest from Rio",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "african_origins__battell",
+       "evidence": "early on August 15th he delivered an assault, which cost him one hundred and sixty three men, but led to the sur- render of a garrison numbering one thousand one hundred men"
+      },
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "o obrigou a capitular no dia 15 de Agosto"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The passages are about Luanda but do not repeat its name."
     }
    ],
    "see": "pernambuco#events[3]",
@@ -3403,7 +3513,17 @@
      "to_power": "Portugal",
      "year_effective": 1644,
      "instrument": "revolt",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "encravando toda a artilharia do forte, partiu no dia 28 de Fevereiro de 1644 em dois chavecos velhos"
+      },
+      {
+       "source_id": "southey_brazil2",
+       "evidence": "they embarked and evacuated Maranham, being still nearly five hundred in number, besides fourscore Indians. It was in vain to attempt to reach Recife, they therefore made for the Island of St. Christophers. The town was almost re- duced to ruins when they abandoned it"
+      }
+     ]
     }
    ],
    "see": "maranhao_para#events[3]",
@@ -3503,8 +3623,20 @@
      "to_power": "Dutch Republic (recognised)",
      "year_effective": 1648,
      "instrument": "Münster",
-     "basis": "recalled",
-     "confirms_earlier": "conquest of 1634"
+     "basis": "evidence",
+     "confirms_earlier": "conquest of 1634",
+     "sources": [
+      {
+       "source_id": "geodata_boundaries__davenport1",
+       "evidence": "3. Chascun demeurera saisi, et jouira efFectivement des pais, villes, places, terres, et seigneuries, qu'il tient et possede a present"
+      },
+      {
+       "source_id": "geodata_boundaries__davenport1",
+       "evidence": "respectivement demeureront en possession et jouiront de telles seigneuries, villes, chasteaux, forteresses, commerce et pais es Indes Orientales et Occidentales"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The treaty names no island: each side keeps what it holds. The Dutch had held Curaçao since 1634 (see that row). Their other holdings are general knowledge."
     }
    ],
    "source_ids": [
@@ -3563,7 +3695,19 @@
      "to_power": "Haudenosaunee (hunting ground)",
      "year_effective": 1649,
      "instrument": "war",
-     "basis": "recalled"
+     "basis": "evidence",
+     "note": "The first passage is the Jesuit report of 1649. The second is the Five Nations’ own statement, in the deed of 19 July 1701 that gave their beaver hunting ground to the king of England. The deed describes the land from Lake Ontario to Lake Huron and Lake Erie and does not name Wendake; the editor identifies the seven nations as the Hurons. Its “four score years agoe” would mean about 1621, so the year here follows the Jesuit report.",
+     "sources": [
+      {
+       "source_id": "great_lakes__jr34",
+       "evidence": "those who had left their former [87] dwellings having set fire to these themselves, fearing lest they should serve as retreat and fortresses to the Iroquois"
+      },
+      {
+       "source_id": "new_york__d4",
+       "evidence": "which said seaven nations our predecessors did four score years agoe totally conquer and subdue and drove them out of that country and had peaceable and quiet possession of the same to hunt beavers (which was the motive caused us to war for the same) for three score years"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "great_lakes#events[2]",
@@ -3673,7 +3817,18 @@
      "to_power": "Portugal",
      "year_effective": 1654,
      "instrument": "capitulation",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "capitulação foi assignada no dia 26 á noite"
+      },
+      {
+       "source_id": "pernambuco__netscher",
+       "evidence": "Les forts d*Itamaraca, Rio-Graade et Farahiba oil se trouvaient encore des garnisons , et File de Fernando de Noronha furent inclus dans la capitulation"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "pernambuco#events[6]",
@@ -3845,7 +4000,18 @@
      "to_power": "England",
      "year_effective": 1655,
      "instrument": "conquest",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "jamaica__hb",
+       "evidence": "Penn and Venables with 38 ships landed (May 10) with 8,000 troops. Spaniards capitulated (May 11)"
+      },
+      {
+       "source_id": "jamaica__long1",
+       "evidence": "On the rith they entered the town"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "jamaica#events[2]",
@@ -4088,7 +4254,7 @@
    "year": 1660,
    "date_start": "1660",
    "title": "Dominica and St Vincent left to the Kalinago",
-   "text": "France and England agreed that the two islands should be left to the Caribs as their property.",
+   "text": "In 1660 the French and the English of the islands agreed that Dominica and St Vincent should be left to the Caribs as their property.",
    "category": "imperial_treaty",
    "site": "Dominica and St Vincent",
    "place_ids": [
@@ -4096,8 +4262,8 @@
     "taino_kalinago"
    ],
    "parties": [
-    "France",
-    "England",
+    "French of the islands",
+    "English of the islands",
     "Kalinago"
    ],
    "changed_hands": [
@@ -4107,12 +4273,13 @@
      "from_power": "disputed",
      "to_power": "Kalinago (recognised)",
      "year_effective": 1660,
-     "instrument": "Anglo-French agreement",
+     "instrument": "agreement between the French and the English of the islands",
      "basis": "evidence"
     }
    ],
    "see": "ceded_islands#events[2]",
    "see_title": "Dominica and St Vincent left to the Kalinago",
+   "recalled_part": "The agreement was made between colonists and governors in the islands, with Kalinago leaders present. It was not a treaty between the two crowns.",
    "source_ids": [
     "ceded_islands__raynal1783"
    ],
@@ -4194,7 +4361,14 @@
      "to_power": "England",
      "year_effective": 1664,
      "instrument": "conquest",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "brodhead2",
+       "evidence": "The next morning Stuy vesant and his council, hav- f^g pg^pi'^ ing ratified the articles of capitulation, exchanged them with Nicolls, who, on his part, delivered the stipulated doc- 20 August. uments ; and thereupon New Amsterdam was surrendered"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "new_york#events[4]",
@@ -4379,8 +4553,16 @@
      "to_power": "England (confirmed)",
      "year_effective": 1667,
      "instrument": "Breda",
-     "basis": "recalled",
-     "confirms_earlier": "conquest of 1664"
+     "basis": "evidence",
+     "confirms_earlier": "conquest of 1664",
+     "sources": [
+      {
+       "source_id": "dav2",
+       "evidence": "conventum praeterea est ut utraque jam desig- natarum partium cum plenario jure summi imperii, proprietatis, et posses- sionis, omnes ejusmodi terras, insulas, urbes, munimenta, loca, et colonias teneat et possideat imposterum, quotquot, durante hoc bello aut ante hoc bellum ullis retro temporibus, vi et armis aut quoquo modo ab altera parte occupavit aut retinuit"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The treaty names no place: each side keeps what it has taken. England had held New Netherland since 1664 (see that row)."
     },
     {
      "place_id": "suriname",
@@ -4389,8 +4571,16 @@
      "to_power": "Dutch Republic (confirmed)",
      "year_effective": 1667,
      "instrument": "Breda",
-     "basis": "recalled",
-     "confirms_earlier": "conquest of the same year"
+     "basis": "evidence",
+     "confirms_earlier": "conquest of the same year",
+     "sources": [
+      {
+       "source_id": "dav2",
+       "evidence": "conventum praeterea est ut utraque jam desig- natarum partium cum plenario jure summi imperii, proprietatis, et posses- sionis, omnes ejusmodi terras, insulas, urbes, munimenta, loca, et colonias teneat et possideat imposterum, quotquot, durante hoc bello aut ante hoc bellum ullis retro temporibus, vi et armis aut quoquo modo ab altera parte occupavit aut retinuit"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The treaty names no place: each side keeps what it has taken. The Dutch had taken Suriname earlier in 1667 (see that row)."
     }
    ],
    "source_ids": [
@@ -4623,8 +4813,7 @@
    "year": 1674,
    "date_start": "1674",
    "title": "Reported killing of Thomas \"Indian\" Warner",
-   "text": "By one sworn account Colonel Warner’s men invited 60 or 70 Kalinago men, women and children to a feast, made them drunk and killed most or all of them.",
-   "recalled_part": "Others swore the opposite. Philip Warner was tried in Barbados in 1676 and cleared.",
+   "text": "By one sworn account Colonel Philip Warner invited Thomas Warner and his Kalinago people, 60 or 70 men, women and children, to a feast of thanks. He had them made very drunk with rum and killed. Seven of the officers certified that Thomas Warner was “slain in the throng among others”. A grand jury in Barbados cleared the colonel in 1676.",
    "category": "native_war",
    "site": "Dominica",
    "place_ids": [
@@ -4638,11 +4827,30 @@
    ],
    "see": "taino_kalinago#events[9]",
    "see_title": "Killing of Thomas 'Indian' Warner",
+   "dating_or_source_note": "William Hamlyn’s deposition (no. 439 i in the calendar) has the ships reach Dominica on Christmas Day 1674. The officers’ certificate (no. 902 ix) has them sail on 21 December 1674 and arrive four days later. The feast came after the fighting, so the killing fell at the end of December 1674 or in January 1675. A later royal warrant (no. 552) repeats the oath but misdates the expedition to 1673.",
    "source_ids": [
     "taino_kalinago__csp1675"
    ],
    "verification": "read_in_source",
-   "evidence": "invited said Thomas Warner and the Indians with him to the number of 60 or 70 men, women, and children to an entertainment of thanks for their good service, and having made them drunk, the English, upon signal from Col. Warner, fell upon Thomas Warner and his company and killed all or the greater part of them"
+   "evidence": "After the dispute was over, Col. Warner invited Thomas Warner and his Indians, to the number of 60 or 70 men, women, and children, to an entertainment of thanks, and having made them very drunk with rum, gave a signal, and some of the English fell upon and destroyed them.",
+   "more_evidence": [
+    {
+     "source_id": "taino_kalinago__csp1675",
+     "evidence": "In December last deponent was pressed by Col. Philip Warner, Deputy Governor of Antigua, to go with letters to Col. Stapleton at Nevis, and on his return was again pressed to carry 34 men in his sloop to Dominica, in company with two ships carrying in the whole 300 men, who arrived there on Xmas Day."
+    },
+    {
+     "source_id": "taino_kalinago__csp1675",
+     "evidence": "forces were raised in December 1674 under the conduct of Colonel Philip Warner, then Governor of Antigua, embarked 21st December, and four days after cxrived at"
+    },
+    {
+     "source_id": "taino_kalinago__csp1675",
+     "evidence": "and that to their knowledge said Indian Warner was slain in the throng among others, but by what particular hand no man knows"
+    },
+    {
+     "source_id": "taino_kalinago__csp1675",
+     "evidence": "on the 8th instant he was brought to a public trial. His judges were 25 gentlemen from the Leewards and this place, the jury from this island only. Great search to find evidence against him, but none found but to his advantage. Proved Hamlin a perjured rogue, so the grand jury acquitted Warner, and he was discharged by proclamation."
+    }
+   ]
   },
   {
    "id": "rebellions_wars/evt/121",
@@ -4675,7 +4883,15 @@
      "to_power": "New England colonies",
      "year_effective": 1676,
      "instrument": "war",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "massachusetts__plymouth5",
+       "evidence": "there are seuerall tracts of con- quered lands, doe thcrfore order, that Showmctt lands and Assonett shalbe sold to defray the ^sent debts"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The court order is Plymouth Colony's, of July 1677, on Wampanoag land. That Massachusetts and Connecticut took Nipmuc land is general knowledge."
     }
    ],
    "see": "massachusetts#events[4]",
@@ -4790,9 +5006,9 @@
    "year": 1677,
    "date_start": "1677-05-29",
    "date": "29 May 1677",
-   "date_in_evidence": false,
+   "date_in_evidence": true,
    "title": "Treaty of Middle Plantation",
-   "text": "Cockacoeske of the Pamunkey and other leaders signed a treaty with the Crown as tributaries.",
+   "text": "Native queens and kings signed articles of peace at Middle Plantation on 29 May 1677. They acknowledged their dependence on the king of England when they paid tribute to his governor.",
    "category": "native_treaty",
    "site": "Middle Plantation",
    "place_ids": [
@@ -4801,16 +5017,21 @@
    ],
    "parties": [
     "Pamunkey under Cockacoeske",
-    "Other Virginia nations",
+    "Weyanoke",
+    "Nottoway",
+    "Nansemond",
     "England"
    ],
    "see": "virginia#events[12]",
    "see_title": "Articles of Peace at Middle Plantation",
+   "note": "The printed list of signers has the queen of Pamunkey, for herself and the people under her, the queen of \"Waonoke\", the king of the \"Nottoways\" and the king of the \"Nancymond\". Article II says that they shall hold their lands by patent under the colony's seal.",
+   "recalled_part": "Cockacoeske, queen of the Pamunkey, was among the signers. Her name is not legible in the scan; it comes from a search result.",
    "source_ids": [
-    "virginia__ev_1677",
-    "virginia__lva_1677"
+    "articles1677",
+    "virginia__ev_1677"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "made aid concluded at the Camf at ' Middle Plantation the Twenty ninth day of May 1^7 7* … do from hence¬ forth acknowledge to have their immediate Dependen¬ cy on, and own all' Subjedlion to the Great King of England, our nowDread Sovereign, His Heirs and Suc- celfors, when they pay their Tribute to His Majefties Governour fox the time"
   },
   {
    "id": "rebellions_wars/evt/127",
@@ -4887,7 +5108,18 @@
      "to_power": "Pueblo peoples",
      "year_effective": 1680,
      "instrument": "war",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "new_mexico_texas__twitchell2",
+       "evidence": "the Taos, Picuries, and Tehuas, by order of the said Pope, broke out and attacked the convents and the houses of the Spaniards, carrying everything with blood and fire, before morning on the said tenth day of August"
+      },
+      {
+       "source_id": "new_mexico_texas__banc_nm",
+       "evidence": "It was decided on the 21st to abandon Santa Fe, or, as the original record puts it, to march to the relief of Isleta"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "new_mexico_texas#events[2]",
@@ -4981,9 +5213,19 @@
      "place": "Colônia do Sacramento",
      "from_power": "Spain",
      "to_power": "Portugal",
-     "year_effective": 1681,
-     "instrument": "restored by the crown of Spain",
-     "basis": "recalled"
+     "year_effective": 1683,
+     "instrument": "provisional treaty of 7 May 1681, handed over in 1683",
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "rio_sao_paulo_south__varnhagen",
+       "evidence": "foi assignado em 7 de maio de 1681"
+      },
+      {
+       "source_id": "rio_sao_paulo_south__varnhagen",
+       "evidence": "Entretanto a Colonia foi-nos entregue em 1683, tomando della posse Duarte Teixeira"
+      }
+     ]
     }
    ],
    "see": "rio_de_la_plata#events[6]",
@@ -5359,7 +5601,18 @@
      "to_power": "Spain",
      "year_effective": 1693,
      "instrument": "reconquest",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "new_mexico_texas__banc_nm",
+       "evidence": "This was on the 29th, and the conflict lasted all day"
+      },
+      {
+       "source_id": "new_mexico_texas__banc_nm",
+       "evidence": "Next morning the besieged sur- rendered, their losses being severe and their wounded governor having hanged himself Seventy surviving warriors — only nine having been killed in the fight- including Antonio Bolsas, their leading spirit, were immediately shot, after an exhortation to penitence by Father Alpuente. The women and children, 400 in number, were distributed as 'hostages,' to serve until the viceroy should decide their fate — that is, they were made slaves"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "new_mexico_texas#events[4]",
@@ -5608,7 +5861,14 @@
      "to_power": "France (in practice)",
      "year_effective": 1697,
      "instrument": "Ryswick, by silence",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "santo_domingo__moreau1",
+       "evidence": "1697. The peace of Ryfwick, declaring that the pofTefnons of the two powers fhall remain as they wtre before the war."
+      }
+     ],
+     "recalled_part": "The treaty does not mention Hispaniola. Moreau de Saint-Méry sums it up as each crown keeping what it held."
     }
    ],
    "source_ids": [
@@ -5880,7 +6140,18 @@
      "to_power": "no settled power (raided by Carolina and its allies)",
      "year_effective": 1704,
      "instrument": "war",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "florida__s_swanton",
+       "evidence": "The Apalachee have been entirely destroyed by the English and the savages, They made prisoners thirty-two Spaniards, who formed a garrison there, besides which they had seventeen burned, including three Franciscan fathers (Peres Cordelliers), and have killed and made prisoner six or seven thousand Apalachee, the tribe which inhabited this country"
+      },
+      {
+       "source_id": "south_carolina__crane",
+       "evidence": "the rich province with its flourishing missions was almost completely ravaged and subdued"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "florida#events[6]",
@@ -6198,7 +6469,24 @@
      "to_power": "North Carolina",
      "year_effective": 1713,
      "instrument": "war",
-     "basis": "recalled"
+     "basis": "evidence",
+     "note": "The first passage is Thomas Pollock’s letter of 25 June 1713. The other two are from the agreement of 5 June 1717 between Governor Eden and King Blount. It recalls that the articles of peace had limited the Tuscarora to one tract. It then gave Blount’s people land on the Morratock (Roanoke) instead, and he gave up any claim to other land on either side of that river.",
+     "sources": [
+      {
+       "source_id": "north_carolina__crnc2",
+       "evidence": "the Tuscarora Indians in that other Fort that was not taken, with most of the other Tuscaroras, as we are informed, are fled northerly, only Tom Blount, who hath but very few left with him, with whom we haye concluded a peace"
+      },
+      {
+       "source_id": "north_carolina__crnc2",
+       "evidence": "Whereas the Tuscarora Indians by their articles of peace with this Governm' were bounded and Limited for their future Settlement to a certain Tract of Land lying between Onion quits-tah Creek on Pamplico River and Nuse river to which settlement they were to repaire so soon as the Warr should be over"
+      },
+      {
+       "source_id": "north_carolina__crnc2",
+       "evidence": "They do hereby Give unto him the said Blount for his further and better support of himselfe and his Indyans all the Land lying between M Jones’s Lower land on the northside of the Mor- ratock river to Quitmak Swamp And the said King Blount doth hereby agree to remove all his Indyans from off the other Lands down to Roovosskee by Chrismas next And that they shall not molest nor dis- turb the Inhabitants nor their stocks in Hunting in any of the adjacent Grounds but that they shall take all the due Care therein they can and that they shall not nor will not Claim any Right or property to any Other Lands hereafter on Either side of Morratock River"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The passages do not say who took the land outside the tract."
     }
    ],
    "see": "north_carolina#events[3]",
@@ -6379,7 +6667,17 @@
      "to_power": "Portugal",
      "year_effective": 1716,
      "instrument": "Utrecht 1715",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "cantillo",
+       "evidence": "no solamente tolvcra a su Majestad portuguesa el territorio y colonia del Sacramento"
+      },
+      {
+       "source_id": "bermejo1920",
+       "evidence": "El 11 de Noviembre de 1716 entraban los portugueses en Colonia"
+      }
+     ]
     }
    ],
    "source_ids": [
@@ -6676,8 +6974,8 @@
   },
   {
    "id": "rebellions_wars/evt/193",
-   "year": 1728,
-   "date_start": "1728",
+   "year": 1727,
+   "date_start": "1727",
    "title": "Ajuricaba dies",
    "text": "Carried down river in chains, Ajuricaba and his men rose up in the canoe and tried to kill the soldiers.",
    "recalled_part": "He jumped into the river and was lost.",
@@ -6691,12 +6989,13 @@
     "Manao under Ajuricaba",
     "Portugal"
    ],
-   "dating_or_source_note": "maranhao_para gives 1727; the review of tupi_guarani_amazon found that the war party left only in 1728",
+   "dating_or_source_note": "1727 is firm. The governor reported the capture and the death to the king from Belem on 26 September 1727. Hemming says the war party left in 1728, but he quotes this same letter.",
    "see": "maranhao_para#events[6]",
    "see_title": "Ajuricaba dies",
    "source_ids": [
     "tupi_guarani_amazon__hemming",
-    "maranhao_para__sampaio"
+    "maranhao_para__sampaio",
+    "maranhao_para__gama1727"
    ],
    "verification": "read_in_source",
    "evidence": "rose up in the canoe in which they were coming in chains, and tried to kill the soldiers"
@@ -6730,7 +7029,18 @@
      "to_power": "France",
      "year_effective": 1731,
      "instrument": "war",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "louisiana_illinois__martin",
+       "evidence": "On the twenty-fifth, a white flag was hoisted on the fort"
+      },
+      {
+       "source_id": "louisiana_illinois__gayarre1",
+       "evidence": "he skips very lightly over the manner in which he made the Indian chiefs prisoners. He, no doubt, felt that it was a shameful breach of faith, the mention of which would make him blush, and provoke indignation. However, he was a man of no half-way measures, and at least. not over-scrupulous in his dealings with the Indians.. As soon as he reached New Orleans, he sent the Great Sun, the Little Sun, the forty-five other male prisoners and the four hundred and fifty women and children to St: Domingo, where they were sold:as slaves"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "louisiana_illinois#events[6]",
@@ -6969,7 +7279,6 @@
    "date_in_evidence": false,
    "title": "The Antigua conspiracy",
    "text": "Court, Tomboy and Hercules were broken on the wheel. Four more people were burned the same day.",
-   "recalled_part": "The killing went on into 1737. The only record of a plot comes from the judges.",
    "category": "alleged_plot",
    "site": "Antigua",
    "place_ids": [
@@ -6982,8 +7291,10 @@
    ],
    "see": "leeward_islands#events[8]",
    "see_title": "The Antigua conspiracy",
+   "note": "The killing went on into 1737. A list sent by the governor counts 88 people executed from 20 October 1736 to 18 February 1737: five broken on the wheel, six gibbeted alive and 77 burned. Another 36 were to be banished (Calendar of State Papers, 1737, no. 318 ii). The only record of a plot comes from the judges.",
    "source_ids": [
-    "leeward_islands__oliver1"
+    "leeward_islands__oliver1",
+    "leeward_islands__csp1737"
    ],
    "verification": "read_in_source",
    "evidence": "At last, about Noon, King Court was broke on the Wheel, as were Tomboy and Hercules ; Four more were burnt the same Day"
@@ -7014,7 +7325,19 @@
      "to_power": "Pennsylvania",
      "year_effective": 1737,
      "instrument": "Walking Purchase (fraud)",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "pennsylvania__thomson",
+       "evidence": "from thence back into the Woods as far as a Man could go in a Day and a half"
+      },
+      {
+       "source_id": "pennsylvania__thomson",
+       "evidence": "This peremptory Command the Delawares did not dare to difobey. They therefore im- mediately left the Council, and foon after re- moved from the Forks ; fome to Shamokin and Wyomen^ and fome to the Ohio"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The walk was made in September 1737. The order to leave came in 1742."
     }
    ],
    "see": "pennsylvania#events[6]",
@@ -7246,7 +7569,7 @@
    "date": "March to August 1741",
    "date_in_evidence": false,
    "title": "New York fires and trials",
-   "text": "After the trials 34 people were executed: 13 Black men burned, 17 Black men hanged, and four white people hanged.",
+   "text": "After the trials four white people were executed. Thirteen enslaved people were burned alive and 18 were hanged. Seventy were banished.",
    "category": "alleged_plot",
    "site": "New York City",
    "place_ids": [
@@ -7257,12 +7580,14 @@
     "Poor white New Yorkers",
     "New York court"
    ],
-   "dating_or_source_note": "the 1810 editor of the trial record (new_york#events[10]) says only the ringleaders were executed",
+   "dating_or_source_note": "Aptheker's count, 35 dead. Another count, seen only as a search result, has 17 Black men hanged instead of 18, so 34 dead. The 1810 editor of the trial record (new_york#events[10]) says only the ringleaders were executed. The printed lists in the trial record could not be read in the scans",
    "see": "new_york#relations[13]",
    "source_ids": [
+    "apt",
     "new_york__wiki1741"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Four whites, an inn-keeper, John Hughson, his wife, Sarah, a woman of unsavory reputation and various names, though usually referred to as Margaret Kerry, and a man held to be a Spanish priest,®^ John Ury, were executed, the slaves arrested, thirteen were burned alive, eighteen were hanged (two in chains), and seventy banished."
   },
   {
    "id": "rebellions_wars/evt/214",
@@ -7293,7 +7618,18 @@
      "to_power": "Asháninka and Yánesha",
      "year_effective": 1742,
      "instrument": "war",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "tupi_guarani_amazon__ocopa",
+       "evidence": "hubo tal moción en los ánimos de aquellos bárbaros, que todos del Pajonal fueron á darle la obediencia, dejando desier- sus pueblos. Lo mismo ejecutaron todos 'los indios délos eblos de las márgenes del rio Perene, Eneno, Metáro, Tadeo, Pichana, Nijandaris y Cerro de la Sal"
+      },
+      {
+       "source_id": "tupi_guarani_amazon__ocopa",
+       "evidence": "Y viendo el gobernador Troncoso que el fterte estaba perdido, y que era mucha la fuerza de los in- fieles, se retiró con buen orden"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "tupi_guarani_amazon#events[11]",
@@ -7406,7 +7742,15 @@
      "to_power": "Britain",
      "year_effective": 1745,
      "instrument": "conquest by New England",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "acadia_nova_scotia__murdoch2",
+       "evidence": "On the 17 June, the French garrison marched out with arms, music and standards"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The passage has 17 June, Old Style (28 June)."
     },
     {
      "place_id": "acadia_nova_scotia",
@@ -7559,8 +7903,19 @@
      "to_power": "Portugal (on paper)",
      "year_effective": 1750,
      "instrument": "Madrid; cancelled 1761",
-     "basis": "recalled",
-     "paper_only": "cancelled in 1761"
+     "basis": "evidence",
+     "paper_only": "cancelled in 1761",
+     "sources": [
+      {
+       "source_id": "cantillo",
+       "evidence": "bien cede todos y cualesquiera pueblos y estable- cimientos que se hayan hecho por parte de Es*-* pdfia en el angulo de tierras comprendido entre la riberasetentrional del rio Ibicui , y la orien- tal del Uruguay"
+      },
+      {
+       "source_id": "paraguay__dobr",
+       "evidence": "The towns at length evacuated, were offered by the Spanish Governour to the Portugueze, but not accepted"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "rio_de_la_plata",
@@ -7569,8 +7924,18 @@
      "to_power": "Spain (on paper)",
      "year_effective": 1750,
      "instrument": "Madrid; cancelled 1761",
-     "basis": "recalled",
-     "paper_only": "cancelled in 1761"
+     "basis": "evidence",
+     "paper_only": "cancelled in 1761",
+     "sources": [
+      {
+       "source_id": "cantillo",
+       "evidence": "cede para siempre a la corona de Espafia , la colonia del Sacramento y todo su territorio adyacente"
+      },
+      {
+       "source_id": "cantillo",
+       "evidence": "el 12 de febrero de 1761 se ce1ebr6 el nueve tratado del Pardo que anulo en todas sus partes el de 1750"
+      }
+     ]
     }
    ],
    "source_ids": [
@@ -7980,7 +8345,14 @@
      "to_power": "Britain",
      "year_effective": 1759,
      "instrument": "conquest",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "martinique_guadeloupe__boyer2",
+       "evidence": "La capitulation fut raufiée le t* mai; elle portait: qu'après trois mois de siége et d’une belle défense"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "martinique_guadeloupe",
@@ -7989,7 +8361,14 @@
      "to_power": "France",
      "year_effective": 1763,
      "instrument": "Paris",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "The King of Great Britain shall restore to France the islands of Guadaloupe, of Mariegalante, of Desirade, of Marti- nico, and of Belleisle ; and the fortresses of these islands shall be restored in the same condition they were in when they were con- quered by the British arms"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "martinique_guadeloupe#events[8]",
@@ -8060,7 +8439,7 @@
    "date": "8 September 1760",
    "date_in_evidence": false,
    "title": "Montreal surrenders",
-   "text": "The terms of surrender kept enslaved Black and Native people in the hands of their owners.",
+   "text": "The terms of surrender kept enslaved Black and Native people in the hands of their French and Canadian owners, who could go on selling them. The British excepted only those who had been made prisoners.",
    "category": "imperial_war",
    "site": "Montreal",
    "place_ids": [
@@ -8078,7 +8457,17 @@
      "to_power": "Britain",
      "year_effective": 1760,
      "instrument": "conquest",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "canada_new_france__shortt",
+       "evidence": "the British General shall cause the troops of his Britannic Majesty to take pos- session of the Gates of the town of Montreal"
+      },
+      {
+       "source_id": "canada_new_france__shortt",
+       "evidence": "Articles of Capitulation, Montreal, Sept. 8, 1760, English Translation"
+      }
+     ]
     }
    ],
    "see": "canada_new_france#events[11]",
@@ -8087,7 +8476,7 @@
     "canada_new_france__shortt"
    ],
    "verification": "read_in_source",
-   "evidence": "Granted, except those who shall have been made prisoners."
+   "evidence": "The Negroes and panis of both sexes shall remain, in their quality of slaves, in the possession of the French and Canadians to whom they belong; they shall be at liberty to keep them in their service in the colony or to sell them; and they may also continue to bring them up in the Roman Religion. — \"Granted, except those who shall have been made prisoners.\""
   },
   {
    "id": "rebellions_wars/evt/242",
@@ -8277,7 +8666,22 @@
      "to_power": "Spain",
      "year_effective": 1763,
      "instrument": "Paris, in exchange for Florida",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "The King of Great Britain shall restore to Spain all the territory which he has conquered in the island of Cuba, with the fortress of the Havana"
+      },
+      {
+       "source_id": "guiteras1856",
+       "evidence": "La mañana del 6 de julio en que debia hacerse la entrega de la Habana"
+      },
+      {
+       "source_id": "guiteras1856",
+       "evidence": "tomó el mando de la isla en nombre de S. M. C."
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "cuba#events[7]",
@@ -8438,7 +8842,14 @@
      "to_power": "Britain",
      "year_effective": 1763,
      "instrument": "Paris",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "canada_new_france__shortt",
+       "evidence": "shall be fixed irrevocably by a line drawn along the middle of the River Mississippi, from its source to the river Iberville, and from thence, by a line drawn along the middle of this river, and the lakes Maurepas and Pontchartrain to the sea; and for this purpose, the Most Christian King cedes in full right, and guaranties to his Britannick Majesty the river and port of the Mobile, and every thing which he possesses, or ought to possess, on the left side of the river Mississippi, except the town of New Orleans and the island in which it is situated, which shall remain"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "source_ids": [
@@ -8670,7 +9081,13 @@
      "to_power": "Britain (Georgia)",
      "year_effective": 1763,
      "instrument": "Augusta",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "georgia__mccall1",
+       "evidence": "accordingly the head men of the Ca- tabaws, Cherokees, Choctaws, Chickesaws and Creeks, were invited to a general treaty, to hQ held at Augusta ; which was attended by governors James V/right of Georgia, Thomas Boone of South-Carolina, Arthur Dobbs of North-Caro- lina, lieutenant-governor Francis Fauquier of Virginia, and captain John Steuart superinten- dent of Indian affairs, in the southern department. This treaty was concluded on the 10th of No- vember 1763 ; and it Vt'as agreed that a farther acquisition of territory should be annexed to Georgia ; the boundary to be settled by a line extending up Savannah and Little rivers, to the fork of the latter ; thence to the head spring or source of the Ogechee river"
+      }
+     ]
     }
    ],
    "see": "georgia#events[9]",
@@ -8781,7 +9198,15 @@
      "to_power": "Russian traders",
      "year_effective": 1766,
      "instrument": "war",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "russian_america__bancroft",
+       "evidence": "At the end of his crusade, Solovief, having suc- ceeded in subjugating the natives, estabHshed ' friendly intercourse' with them. A few of the chiefs of Una- laska tendered their submission"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "Bancroft writes of \"a few of the chiefs\", and says that people rose again that winter. Dating Russian control from 1766 is an inference."
     }
    ],
    "see": "russian_america#relations[4]",
@@ -8794,9 +9219,9 @@
   {
    "id": "rebellions_wars/evt/264",
    "year": 1764,
-   "date_start": "1764",
+   "date_start": "1764-03-07",
    "title": "Riobamba rises against the count",
-   "text": "Native people of Riobamba rose against a new count of tribute payers.",
+   "text": "Native people of Riobamba rose in March 1764 while an official was counting the province. He broke off the count.",
    "category": "native_war",
    "site": "Riobamba",
    "place_ids": [
@@ -8809,19 +9234,23 @@
    ],
    "see": "quito#events[5]",
    "see_title": "Riobamba rises against the head count",
+   "date": "7 March 1764",
+   "date_in_evidence": true,
+   "note": "The same book (pp. 50-51) tells how the rising began. On Ash Wednesday, 7 March, an order about labour grants and land was read out in the town. A man snatched the paper from the clerk and the crowd threw stones.",
    "source_ids": [
-    "quito__macias"
+    "moreno_yanez"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Concluidas éstas pasó al pueblo de Calpi, donde dio término a la visita el 7 de marzo de 1764 y, próximo a salir para Licán, acaeció la sublevación en la Villa, mo¬ tivo por el que suspendió la visita y numeración"
   },
   {
    "id": "rebellions_wars/evt/265",
    "year": 1765,
    "date_start": "1765-05",
    "date": "May 1765",
-   "date_in_evidence": false,
+   "date_in_evidence": true,
    "title": "Rebellion of the Barrios",
-   "text": "Quito's neighbourhoods rose in one of the largest city revolts of eighteenth-century Spanish America. It took a military expedition to restore royal authority fully.",
+   "text": "Quito's neighbourhoods rose in May 1765 against a royal monopoly and a higher sales tax. For the time being the government gave up both.",
    "category": "colonial_revolt",
    "site": "Quito",
    "place_ids": [
@@ -8833,10 +9262,14 @@
    ],
    "see": "quito#events[6]",
    "see_title": "Rebellion of the Barrios",
+   "note": "The same book says that President Zelaya came with troops to pacify the neighbourhoods. The abstract of McFarlane's article, not opened, calls the revolt one of the largest in a city of eighteenth-century Spanish America.",
+   "recalled_part": "The monopoly was on cane brandy.",
    "source_ids": [
+    "moreno_yanez",
     "quito__mcfarlane"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "comisionó en Quito a José Díaz Herrera, persona diligente, que estableció el estanco de manera tan arreglada que aumentó las entradas de la Real Hacienda y el descon¬ tento en los vecinos de la ciudad. Este motivo y el aumento en los derechos de alcabala exaltaron los ánimos y condujeron en mayo de 1765 al levantamiento de los barrios de Quito 5 , por lo que el gobierno colonial renunció por el momento a la introducción de es¬ tas medidas financieras"
   },
   {
    "id": "rebellions_wars/evt/266",
@@ -9067,7 +9500,22 @@
      "to_power": "Britain",
      "year_effective": 1768,
      "instrument": "Fort Stanwix (sold by the Haudenosaunee)",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "new_york__d8",
+       "evidence": "We the said Indians Have for us and our Heirs and Successors granted bargained sold released and confirmed"
+      },
+      {
+       "source_id": "new_york__d8",
+       "evidence": "beginning at the Mouth of Cherokee or Hogohege River where it emptys into the River Ohio"
+      },
+      {
+       "source_id": "new_york__d8",
+       "evidence": "We the Clieifs of tlie Confederacy have hereunto set our marks and Seals at Fort Stanwix the fifth day of November one Thousand seven hundred and sixty eight"
+      }
+     ],
+     "recalled_part": "The Six Nations sold the land. That the Shawnee and Cherokee used and claimed it is general knowledge."
     }
    ],
    "see": "new_york#events[12]",
@@ -9105,9 +9553,9 @@
   {
    "id": "rebellions_wars/evt/276",
    "year": 1768,
-   "date_start": "1768",
+   "date_start": "1768-04-25",
    "title": "Rising at San Ildefonso",
-   "text": "Native people of Pelileo rose at the San Ildefonso obraje.",
+   "text": "Native workers at the San Ildefonso workshop rose in April 1768. They had been given more work and refused advances. The administrator had also punished people, and they killed him.",
    "category": "native_war",
    "site": "San Ildefonso, Pelileo",
    "place_ids": [
@@ -9120,10 +9568,15 @@
    ],
    "see": "quito#events[8]",
    "see_title": "Rising at San Ildefonso",
+   "date": "25 April 1768",
+   "date_in_evidence": true,
+   "note": "The administrator had two brothers and their mother flogged, a hundred lashes each. The court at Quito passed sentence on 6 February 1770. Manuel Pombosa, the brothers Felipe and Romualdo Llagua and their mother, Bárbara Sinaylín, were hanged (same book, pp. 117-128).",
    "source_ids": [
+    "moreno_yanez",
     "quito__corr"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Marcela Tasi, también una de las castigadas por el Administrador, hirió el rostro a Gerónimo Ruiz con un cuchillo que llevaba atado en un palo, acción que animó a los tumultuados a asesinar al Admi¬ nistrador … Semanas antes de los sucesos del 25 de abril de 1768, provo¬ cóse una contienda motivada por el aumento de “tareas” en las de¬ pendencias de San Ildefonso y denegación de “socorros”"
   },
   {
    "id": "rebellions_wars/evt/277",
@@ -9362,11 +9815,11 @@
    "year": 1775,
    "date_start": "1775-11-07",
    "date": "7 November 1775",
-   "date_in_evidence": false,
+   "date_in_evidence": true,
    "title": "Dunmore’s Proclamation",
-   "text": "Dated 7 November, it promised freedom to servants and enslaved people of rebels who joined the king's forces.",
+   "text": "Governor Dunmore declared free all indentured servants and enslaved people of rebels who were able and willing to bear arms and joined the king's troops.",
    "category": "slavery_law",
-   "site": "Norfolk",
+   "site": "On board ship off Norfolk",
    "place_ids": [
     "virginia",
     "chesapeake"
@@ -9378,10 +9831,10 @@
    "see": "virginia#events[16]",
    "see_title": "Dunmore's Proclamation",
    "source_ids": [
-    "virginia__ev_dunmore",
-    "virginia__lva_dunmore"
+    "force_aa3"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "declare all indented servants, Negroes, or others, (:Ippertaining to Rebe]s,) free, tl!at are able and willinrr to bear arms, tbey joining His lVIaJesty's Troops, as soonoas may be … Given under my hand, on board tbe ShIp Wdlwm, off Norfolk, tbe 7th day of November"
   },
   {
    "id": "rebellions_wars/evt/287",
@@ -9555,7 +10008,18 @@
      "to_power": "United States (four states)",
      "year_effective": 1777,
      "instrument": "treaties of DeWitt’s Corner and Holston",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "southeast_nations__ramsey",
+       "evidence": "The one at Dewitt's Corner with Commissioners from South-Carolina and Georgia, by which large cessions of country on the Sa- vannah and Saluda Rivers were made."
+      },
+      {
+       "source_id": "southeast_nations__ramsey",
+       "evidence": "By this treaty Brown's line was established as the boundary line between the con- CHICKAMAUGAS REFUSE TO SIGN THE TREATY. 173 tracting parties, and thelndians relinquished their lands as low down Holston as the mouth of Cloud's Creek."
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "southeast_nations#events[12]",
@@ -9593,7 +10057,18 @@
      "to_power": "Spain",
      "year_effective": 1777,
      "instrument": "conquest, then San Ildefonso",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "bermejo1920",
+       "evidence": "El día 5 hizo Ceva- llos su entrada triunfal en Colonia"
+      },
+      {
+       "source_id": "cantillo",
+       "evidence": "inclusa la citada colonia del Sacramento y su territorio , la isla de San Gabriel"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "rio_sao_paulo_south",
@@ -9602,7 +10077,15 @@
      "to_power": "Portugal",
      "year_effective": 1778,
      "instrument": "San Ildefonso",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "cantillo",
+       "evidence": "ofrece resti- tuir y evacuar dentro de cuatro meses siguientes a la ratification de este tratado la isla de San- ta Catalina"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The treaty only promises the island back within four months of ratification. The day of return, 31 July 1778, was seen only as a search result."
     }
    ],
    "see": "rio_sao_paulo_south#events[11]",
@@ -9616,9 +10099,9 @@
   {
    "id": "rebellions_wars/evt/294",
    "year": 1777,
-   "date_start": "1777",
+   "date_start": "1777-11-09",
    "title": "Otavalo rising",
-   "text": "A much more violent rising shook Otavalo, aimed at the spread of the obrajes.",
+   "text": "On Sunday 9 November 1777 Native women in Cotacachi warned that a paper about the customs tax was to be read at mass and must be opposed. The rising spread to Otavalo, where three textile workshops were wrecked and looted.",
    "category": "native_war",
    "site": "Otavalo",
    "place_ids": [
@@ -9631,10 +10114,15 @@
    ],
    "see": "quito#events[9]",
    "see_title": "Otavalo rises",
+   "date": "9 November 1777",
+   "date_in_evidence": true,
+   "note": "The first passage is about Cotacachi. The paper was a church order to register everyone. Haciendas and 18 houses of Spaniards and mestizos were wrecked too (same book, pp. 157 and 172). A review abstract (Macías, 2025) links the rising to the spread of the obrajes.",
    "source_ids": [
+    "moreno_yanez",
     "quito__macias"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "mayor del domingo 9 de noviembre de 1777. Acudían a la celebración litúrgica no sólo los feligreses indí¬ genas, sino también los vecinos blancos del pueblo; aquéllos se reu¬ nieron, como de costumbre, antes de la misa en la doctrina, momen¬ tos que aprovecharon varias mujeres indígenas para divulgar entre los presentes la noticia de que durante la ceremonia religiosa se inten¬ taba leer un papel sobre la aduana, a lo que había que oponerse … Fueron destruidos y saquea¬ das sus pertenencias, sin exceptuar las casas de los sirvientes, los si¬ guientes obrajes: de Otavalo, cuyo propietario era el Marqués de Vi¬ lla Orellana; de Peguche, perteneciente a Miguel de Jijón y arrendado por el Marqués; y el de la Laguna, bajo la administración de Tempo¬ ralidades"
   },
   {
    "id": "rebellions_wars/evt/295",
@@ -10174,7 +10662,18 @@
      "to_power": "Quechan",
      "year_effective": 1781,
      "instrument": "war",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "california__bancroft1",
+       "evidence": "Early in the morning the lower vil- lage of San Pedro y San Pablo was attacked by the savages, who, meeting no resistance, killed the two priests, Diaz and Moreno, besides Sergeant Vega, and most of the soldiers and settlers"
+      },
+      {
+       "source_id": "california__bancroft1",
+       "evidence": "The nation remained independent of all Spanish control, and was always more or less hostile"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "california#events[6]",
@@ -10407,6 +10906,7 @@
    ],
    "see": "south_carolina#events[14]",
    "see_title": "British leave Charles Town",
+   "dating_or_source_note": "Ramsay prints the evacuation as 14 December 1783; the usual date is 1782",
    "source_ids": [
     "south_carolina__ramsay1858"
    ],
@@ -10484,8 +10984,20 @@
      "to_power": "United States (claim)",
      "year_effective": 1783,
      "instrument": "Paris",
-     "basis": "recalled",
-     "paper_only": "Native nations held the land"
+     "basis": "evidence",
+     "paper_only": "Native nations held the land",
+     "sources": [
+      {
+       "source_id": "murd3",
+       "evidence": "into Lake Erie, through the middle of said lake, until it arrives at the water communication between that lake and Lake Huron ; thence through the middle of said lake to the water communication be- tween that lake and Lake Superior; thence through Lake Superior northward of the Isles Royal and Phelipeaux to the long lake; thence through the middle of said long Lake and the water communication between it and the lake of the Woods, to the said lake of the Woods ; thence through the said lake to the most North-western point thereof, and from thence on a due West course to the river Mississippi"
+      },
+      {
+       "source_id": "murd3",
+       "evidence": "relinquishes all Claims to the Government, trope and Terri- torial Rights of the same, and every part thereof"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The passages give the king's renunciation and the boundary. They do not mention the Native nations who lived there."
     }
    ],
    "source_ids": [
@@ -10643,7 +11155,17 @@
      "to_power": "Russian company",
      "year_effective": 1784,
      "instrument": "conquest",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "russian_america__shelikhov",
+       "evidence": "I found myfelf neceffitated to oppofe them with fivé cannons of two-pound balls [...] We took upwards of 1000 Konzges prifoners; the reft, certainly not fewer than 3000, efcaped by flight: 400 of the prifoners we took with us to the harbour ; andthe others [ fet a liberty. Of thofe we retained I chefe one to be their leader, called in the konaegan language, Chafkak, to whom I afterwards gave full command over all the reft, prefenting them with bai- dars, baidarks*, nets, and other neceffary imple- ments; but at the fame time taking twenty of: their children as hoftages for fecuring their fidelity."
+      },
+      {
+       "source_id": "russian_america__bancroft",
+       "evidence": "The village of Three Saints, where, it will be remem- bered, Shelikof landed from a vessel of that name in 1784, and founded the pioneer colony in Russian America"
+      }
+     ]
     }
    ],
    "see": "russian_america#events[3]",
@@ -10684,7 +11206,17 @@
      "to_power": "United States",
      "year_effective": 1784,
      "instrument": "Fort Stanwix (forced)",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "haudenosaunee__treaties",
+       "evidence": "second day of October, one thousand seven hundred and eighty- four, between Oliver Wolcott"
+      },
+      {
+       "source_id": "haudenosaunee__treaties",
+       "evidence": "shall be the western boundary of the lands of the Six Nations ; so that the Six Nations shall and do yield to the United States, all claims to the country west of the said boundary"
+      }
+     ]
     }
    ],
    "see": "haudenosaunee#events[12]",
@@ -10772,11 +11304,11 @@
   {
    "id": "rebellions_wars/evt/332",
    "year": 1786,
-   "date_start": "1786-02",
-   "date": "February 1786",
-   "date_in_evidence": false,
+   "date_start": "1786-02-28",
+   "date": "28 February 1786",
+   "date_in_evidence": true,
    "title": "Comanche peace",
-   "text": "Ecueracapa and Anza sealed peace at Pecos. Trade replaced war on New Mexico's eastern side for a generation.",
+   "text": "At Pecos Governor Anza accepted Ecueracapa's terms for the time being: a lasting peace, leave for the Comanches to move closer to New Mexico, free trade at Pecos, and war together against the Apaches.",
    "category": "native_treaty",
    "site": "Pecos",
    "place_ids": [
@@ -10789,10 +11321,13 @@
    ],
    "see": "new_mexico_texas#events[11]",
    "see_title": "Comanche peace",
+   "note": "Only Cuchanec Comanches were at Pecos. The commandant general later approved the terms largely as drafted (same page).",
+   "recalled_part": "The peace held on New Mexico's eastern side for a generation.",
    "source_ids": [
-    "new_mexico_texas__unl_treaty"
+    "kessell1979"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "The governor now affirmed tentatively, pending the commandant general's approval, the five points presented in Santa Fe by Ecueracapa: 1) a new and lasting peace; 2) permission for the Comanches to move closer to New Mexico; 3) access to Santa Fe through Pecos and free trade at the latter place; 4) an alliance and redoubled war against the Apaches … he approved the pact essentially as it was drafted at Pecos on February 28, 1786"
   },
   {
    "id": "rebellions_wars/evt/333",
@@ -10822,8 +11357,19 @@
      "to_power": "Spain (on paper; Miskito in control)",
      "year_effective": 1787,
      "instrument": "Convention of London, 1786",
-     "basis": "recalled",
-     "paper_only": "the Miskito held the land"
+     "basis": "evidence",
+     "paper_only": "the Miskito held the land",
+     "sources": [
+      {
+       "source_id": "cantillo",
+       "evidence": "evacuaran los paises de Mosquitos, igualmente que elcontinente en general y las islas adyacentes"
+      },
+      {
+       "source_id": "central_america__floyd",
+       "evidence": "Hervias took formal posses- sion of the English town and forts"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "central_america#events[13]",
@@ -10837,11 +11383,11 @@
   {
    "id": "rebellions_wars/evt/334",
    "year": 1789,
-   "date_start": "1789-08",
-   "date": "August 1789",
-   "date_in_evidence": false,
+   "date_start": "1789-08-31",
+   "date": "31 August 1789",
+   "date_in_evidence": true,
    "title": "Rising at Saint-Pierre",
-   "text": "In August 1789 enslaved people in Saint-Pierre, believing the king had freed them, tried to raise the plantations around the town. The movement was quickly crushed. It came two years before the rising in Saint-Domingue.",
+   "text": "Enslaved people said that the new governor had brought an order from the king to free them all. On 31 August they gathered at the Rivière des Pères and went armed from plantation to plantation calling for revolt. The next day several gangs refused to work.",
    "category": "slave_revolt",
    "site": "Saint-Pierre",
    "place_ids": [
@@ -10853,10 +11399,14 @@
    ],
    "see": "martinique_guadeloupe#events[10]",
    "see_title": "Rising at Saint-Pierre",
+   "recalled_part": "It came two years before the rising in Saint-Domingue.",
+   "note": "The same page says that letters in the name of the enslaved reached the commander at Saint-Pierre on 28 August and the governor on 29 August. The island's armed forces hunted the rebels down, and the courts condemned the leaders. The only account read is by a colonial deputy who blamed the abolitionists.",
    "source_ids": [
+    "moreau1791",
     "martinique_guadeloupe__bnf_revolts"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Les nègres difoient qu'il apportoit un ordre du roi pour les déclarer tous libres … Le 31 les nèoTesfor- mèrent à la rivière des Père … F on difperra ; maïs les attroupés fe répandirent enarme^ fur les habitations pour prêcher la révolte. Dès le len- demain premier feptembre 5 plufieurs atteliers reflifè- rent de travailler"
   },
   {
    "id": "rebellions_wars/evt/335",
@@ -11095,9 +11645,9 @@
    "year": 1794,
    "date_start": "1794-02-04",
    "date": "4 February 1794",
-   "date_in_evidence": false,
+   "date_in_evidence": true,
    "title": "France abolishes slavery",
-   "text": "On 4 February the Convention abolished slavery in all French colonies. It confirmed what the fighting in Saint-Domingue had already brought about.",
+   "text": "On 4 February 1794 the Convention rose as one, and its president proclaimed the abolition of slavery in the French colonies.",
    "category": "slavery_law",
    "site": "Paris",
    "place_ids": [
@@ -11113,8 +11663,13 @@
    ],
    "see": "saint_domingue#events[11]",
    "see_title": "France ratifies abolition",
-   "source_ids": [],
-   "verification": "recalled"
+   "note": "Lacour, who disapproved, tells how the deputy Dufay from Saint-Domingue asked the Convention to confirm what Sonthonax had already done there (same chapter).",
+   "recalled_part": "The fighting in Saint-Domingue had already brought freedom about. The decree was not carried out in every colony.",
+   "source_ids": [
+    "martinique_guadeloupe__lacour2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "l'assemblée se leva toute entière , et Vadier, son président, au milieu de bruyantes acclamations, proclama l'abolition de l'esclavage … le décret du 4 février 1794, portant abolition de l’esclavage dans les colonies françaises"
   },
   {
    "id": "rebellions_wars/evt/345",
@@ -11410,7 +11965,17 @@
      "to_power": "United States",
      "year_effective": 1795,
      "instrument": "Greenville",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "haudenosaunee__treaties",
+       "evidence": "Done at Greenville, in the territory of the United States north- west of the river Ohio, on the third day of August, one thou- sand seven hundred and ninety-five."
+      },
+      {
+       "source_id": "haudenosaunee__treaties",
+       "evidence": "the said Indian tribes do hereby cede and relinquish forever, all their claims to the lands lying eastwardly and southwardly of the general boundary line now described"
+      }
+     ]
     }
    ],
    "see": "great_lakes#events[14]",
@@ -11852,9 +12417,9 @@
    "year": 1799,
    "date_start": "1799-11-08",
    "date": "8 November 1799",
-   "date_in_evidence": false,
-   "title": "Four men hanged in Salvador",
-   "text": "Luís Gonzaga das Virgens, Lucas Dantas, Manuel Faustino and João de Deus were hanged and quartered in the Praça da Piedade on 8 November 1799.",
+   "date_in_evidence": true,
+   "title": "Four men executed in Salvador",
+   "text": "Three men named as leaders, and Manuel Faustino dos Santos Lira, were put to death on 8 November 1799 on a scaffold built in the Praça da Piedade. Others were sent to prison or exile.",
    "category": "colonial_revolt",
    "site": "Salvador",
    "place_ids": [
@@ -11866,10 +12431,14 @@
    ],
    "see": "bahia#events[13]",
    "see_title": "Four men hanged",
+   "note": "The same book names João de Deus do Nascimento, Luís Gonzaga das Virgens and Lucas Dantas as the leaders.",
+   "recalled_part": "They were hanged and quartered.",
    "source_ids": [
+    "accioli1",
     "bahia__conj_snip"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "sentenciados à pena ultima os tres primeiros cabeças mencionados , e Manoel Faustino dos Santos Lira , soffrerão esta pena em o dia 8 de novem- bro de 1799 no patíbulo, para esse fim levantado na praça da Piedade, sendo outros sentenciados a prtzão, e degredo."
   },
   {
    "id": "rebellions_wars/evt/372",
@@ -12130,12 +12699,12 @@
   },
   {
    "id": "rebellions_wars/evt/379",
-   "year": 1801,
-   "date_start": "1801",
-   "date": "1800 to 1801",
-   "date_in_evidence": false,
+   "year": 1800,
+   "date_start": "1800-04-07",
+   "date": "7 April 1800",
+   "date_in_evidence": true,
    "title": "El Cobre freed",
-   "text": "The royal slaves of the copper village obtained an edict of freedom.",
+   "text": "A royal decree of 7 April declared the people of El Cobre free. The Council of the Indies had reported on their long case the October before.",
    "category": "slavery_law",
    "site": "El Cobre",
    "place_ids": [
@@ -12147,10 +12716,13 @@
    ],
    "see": "cuba#events[12]",
    "see_title": "El Cobre freed",
+   "dating_or_source_note": "The scan prints the year of the report, 1799, as \"4799\" and dates the decree to April \"of the following year\". Other accounts, seen only as search results, put the freedom in 1801",
    "source_ids": [
+    "pezuela_dic2",
     "cuba__elcobre_ucsc"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "en 34 de octubre de 4799 elevó al rey un razonado in- forme, cuyas proposiciones, análogas á la civilización y espíritu de la época, fueron aprobadas por real cédula de 7 de abril del siguiente' ario.-^Desde su inmediata publicación, quedaron declarados libres los cobreños y con- tinuaron avecindados en el pueblo."
   },
   {
    "id": "rebellions_wars/evt/380",
@@ -12220,7 +12792,14 @@
      "to_power": "Britain",
      "year_effective": 1794,
      "instrument": "conquest",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "southey_wi3",
+       "evidence": "Monsieur Rochambeau did not lose a moment in requesting that commissioners might be appointed to consider of terms of surrender; and the general and I named Commodore Thompson, Colonel Symes, and Captain Conyngham, to meet three persons named by him, at Dillon’s plantation, at nine o’clock on the 21st, and on the 22d the terms were concluded."
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "martinique_guadeloupe",
@@ -12229,7 +12808,13 @@
      "to_power": "France",
      "year_effective": 1802,
      "instrument": "Amiens",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "boyer3",
+       "evidence": "L'anural Villaret de Joyeuse, nommé capitaine- général de cette colonie et de Sainte-Lucie, resti= tuées à la France par le traité d'Amiens, en avait pris possession, le 26 fructidor an 10 (15 septembre 1802.)"
+      }
+     ]
     },
     {
      "place_id": "suriname",
@@ -12238,7 +12823,18 @@
      "to_power": "Batavian Republic",
      "year_effective": 1802,
      "instrument": "Amiens",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "suriname__wolbers",
+       "evidence": "Den 2den December werd er door den Engelschen Commandant A. Campbell eene publicatie uitgevaardigd, waarbij de autoriteiten en ingezetenen van den eed van getrouwheid aan Z. B. M. gedaan, werden ontslagen. Blois van Treslong ging aan het inventariseren der forten enz. en den volgenden dag werd bepaald om de Bataafsche vlag te hijschen."
+      },
+      {
+       "source_id": "dav4",
+       "evidence": "His Britannic Majesty restores to the French Republic and her allies, namely his Catholic Majesty and the Batavian Republic, all the possessions and colonies which belonged to them respectively, and which had been occupied or conquered by the British forces in the course of the war, with the exception of the island of Trinidad and the Dutch possessions in the island of Ceylon."
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "guianas",
@@ -12247,7 +12843,17 @@
      "to_power": "Batavian Republic",
      "year_effective": 1802,
      "instrument": "Amiens",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "guianas__netscher",
+       "evidence": "de comman- danten op denzelfden dag (3 December 1802) in de beide koloniën de Britsche vlag lieten neerhalen en de Bataafsche driekleur ophijschen"
+      },
+      {
+       "source_id": "dav4",
+       "evidence": "His Britannic Majesty restores to the French Republic and her allies, namely his Catholic Majesty and the Batavian Republic, all the possessions and colonies which belonged to them respectively, and which had been occupied or conquered by the British forces in the course of the war, with the exception of the island of Trinidad and the Dutch possessions in the island of Ceylon."
+      }
+     ]
     }
    ],
    "source_ids": [
@@ -12447,7 +13053,22 @@
      "to_power": "United States",
      "year_effective": 1803,
      "instrument": "Louisiana Purchase; handed over 20 December 1803",
-     "basis": "recalled"
+     "basis": "evidence",
+     "sources": [
+      {
+       "source_id": "louisiana_illinois__martin",
+       "evidence": "On Monday, the twentieth, the tri-colored flag was displayed at the top jof the staff in the middle of the public square, at sunrise."
+      },
+      {
+       "source_id": "louisiana_illinois__martin",
+       "evidence": "the prefect gave them formal possession of the province by the delivery of the keys of the city."
+      },
+      {
+       "source_id": "louisiana_illinois__martin",
+       "evidence": "the United States engaged to pay sixty millions of francs to France, and discharge certain claims of their citizens"
+      }
+     ],
+     "year_in_passage": false
     }
    ],
    "see": "louisiana_illinois#events[14]",
@@ -12535,9 +13156,9 @@
    "year": 1804,
    "date_start": "1804-01-01",
    "date": "1 January 1804",
-   "date_in_evidence": false,
+   "date_in_evidence": true,
    "title": "Haiti independent",
-   "text": "The independence of Saint-Domingue was proclaimed.",
+   "text": "At Gonaïves Dessalines and his generals swore to renounce France for ever, and signed the act of independence.",
    "recalled_part": "It was the first state founded by people who had freed themselves from slavery.",
    "category": "independence",
    "site": "Gonaïves",
@@ -12551,11 +13172,10 @@
    "see": "saint_domingue#events[16]",
    "see_title": "Haiti independent",
    "source_ids": [
-    "saint_domingue__rainsford"
+    "saint_domingue__linstant1"
    ],
    "verification": "read_in_source",
-   "evidence": "THE Independence of St. Domingo is proclaimed. Restored to our primitive dignity",
-   "dating_or_source_note": "The quoted words come from an earlier proclamation (29 November 1803, date recalled), not from the act of 1 January 1804, which was not read"
+   "evidence": "a demandé que chacun des généraux assemblés prononcát le serment de renoncer á jamáis k la France, de mourir plutót que de vivre sous sa domination, et de combattre jusqu'au dernier sou- pir pour l'indépendance … Fait aux Gonaives, le l\"^\"\" janvier 1804, et le i\" jour de l'indépendance d'Haíti."
   },
   {
    "id": "rebellions_wars/evt/392",
@@ -12692,7 +13312,7 @@
  ],
  "tables": {
   "changed_hands": {
-   "note": "Every transfer attached to an event, in date order. basis \"evidence\" means the quoted passage of that event states the transfer; \"recalled\" means general knowledge that still needs a source. Powers marked \"(claim)\" or \"(on paper)\" did not hold the land in practice. Rows with no event are recalled captures and returns, added so that the island sequences read correctly. Not a full list of every raid or brief occupation. A conquest and the treaty that later confirmed it are separate rows. \"confirms_earlier\" marks the second one and \"paper_only\" marks claims that moved no land: leave both out when counting how often land changed hands.",
+   "note": "Every transfer attached to an event, in date order. basis \"evidence\" means that quoted passages show the transfer: the passage of the event itself or, where a row has \"sources\", the passages given there. Where they show only part of it, \"recalled_part\" says what they leave out. \"note\" explains where or when a passage was written if that is not plain. On rows with \"sources\", \"year_in_passage\" is false when the passages do not give the year, in figures or in words; it then comes from the pages around them or from general knowledge. Rows without \"sources\" carry no such flag, and their passage may not give the year either. Powers marked \"(claim)\" or \"(on paper)\" did not hold the land in practice. Rows with no event are captures and returns added so that the island sequences read correctly; each has its own passages. Not a full list of every raid or brief occupation. A conquest and the treaty that later confirmed it are separate rows. \"confirms_earlier\" marks the second one and \"paper_only\" marks claims that moved no land: leave both out when counting how often land changed hands.",
    "rows": [
     {
      "place_id": "central_mexico",
@@ -12701,10 +13321,17 @@
      "to_power": "Spain",
      "year_effective": 1521,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1521,
      "event": "Siege of Tenochtitlan",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "central_mexico__cortes2",
+       "evidence": "this lord having been made prisoner, the war immediately ceased, which God Our Lord was pleased to bring to its end on this day, the Feast of San Hipólito, which was the 13Ü1 of August in the year 1521. So that from the day when we laid the siege to the city, which was the 3oth of May of the said year, until it was taken, seventy-five days passed"
+      }
+     ],
+     "recalled_part": "The passage covers the island city. The lands that paid it tribute were taken over later, piece by piece."
     },
     {
      "place_id": "peru",
@@ -12713,10 +13340,21 @@
      "to_power": "Spain",
      "year_effective": 1533,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1532,
      "event": "Atahualpa held for ransom",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "prescott_peru",
+       "evidence": "early on the following day, November 15, 1533, Pizarro prepared for his entrance into the Peruvian capital"
+      },
+      {
+       "source_id": "prescott_peru",
+       "evidence": "on the twenty-fourth of March, 1534, in presence both of Spaniards and Peruvians, in the public square; as if the general were willing by this ceremony to intimate to the latter, that, while they retained the semblance of their ancient institutions, the real power was henceforth vested in their conquerors"
+      }
+     ],
+     "recalled_part": "Pizarro entered Cuzco on 15 November 1533. The town government of March 1534 was the open sign of Spanish rule. Fighting in the region went on for decades."
     },
     {
      "place_id": "florida",
@@ -12737,10 +13375,21 @@
      "to_power": "Portugal",
      "year_effective": 1567,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "southey_brazil1",
+       "evidence": "attack till that auspicious morning, and then assault Uracumiri, CHAP. the strong hold of the French. The place was stormed: not yj^^j one of the Tamoyos escaped; two Frenchmen were killed, and 156*7. five being; made prisoners, were hung;"
+      },
+      {
+       "source_id": "southey_brazil1",
+       "evidence": "after their allies were thus totally defeated, they sailed to Pernambuco"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "peru",
@@ -12749,10 +13398,20 @@
      "to_power": "Spain",
      "year_effective": 1572,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1572,
      "event": "Túpac Amaru I beheaded",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "bingham1922",
+       "evidence": "The viceroy himself says this important victory was due to Captain Garcia's skill and courage in storming the heights of Guaynapucará, \"on Saint John the Baptist's day, in 1572."
+      },
+      {
+       "source_id": "bingham1922",
+       "evidence": "1572. Expedition of General Martin Hurtado and Captain Garcia de Loyola. Execution of Tupac Amaru"
+      }
+     ]
     },
     {
      "place_id": "mapuche_southern",
@@ -12761,10 +13420,20 @@
      "to_power": "Mapuche",
      "year_effective": 1604,
      "instrument": "war and evacuation",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1604,
      "event": "Osorno abandoned",
-     "kind": "crown_to_native_nation"
+     "kind": "crown_to_native_nation",
+     "sources": [
+      {
+       "source_id": "mapuche_southern__carvallo1",
+       "evidence": "Se apo- deraron de todo el territorio que hai entre los 37 i 42 grados, i des- truyeron todas sus poblaciones"
+      },
+      {
+       "source_id": "chile__ba3",
+       "evidence": "El 15 de marzo de 1604, los últimos pobladores de Osorno i los soldados que la guarnecían, dejando abandonadas las casas i fortines en que habian vivido aislados"
+      }
+     ]
     },
     {
      "place_id": "maranhao_para",
@@ -12773,10 +13442,21 @@
      "to_power": "Portugal",
      "year_effective": 1615,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "maranhao_para__eras",
+       "evidence": "Fortaleza de Sao Luiz, que os. Fran: uezes entregárao cm dous de Novembro do úilo ano"
+      },
+      {
+       "source_id": "southey_brazil1",
+       "evidence": "consented to surrender the fort immediately and unconditionally"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "bahia",
@@ -12821,10 +13501,22 @@
      "to_power": "Dutch Republic",
      "year_effective": 1630,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1630,
      "event": "The Dutch take Olinda and Recife",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "Foi isto levado á execução no dia 15 de fevereiro"
+      },
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "No manhã seguinte, de 2 de março, depois de ter ainda disparado desde mui cedo, pehi volta dos nove horas, inçaram •) Não Esteu Calvi. como se lé nas Memorias; nem Estevão Calvi, como se diz na traducção portugueza. LIVRO SEGUNDO. 4o do forte uma bandeira branca"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The passages come from Varnhagen's account of the attack on Olinda and Recife. They give the landing on 15 February and the white flag over the fort on 2 March, but do not repeat the town names."
     },
     {
      "place_id": "acadia_nova_scotia",
@@ -12869,10 +13561,17 @@
      "to_power": "Connecticut",
      "year_effective": 1638,
      "instrument": "war and Treaty of Hartford",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1638,
      "event": "Treaty of Hartford",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "connecticut__trum1",
+       "evidence": "the Pequots should never more in- habit their native country, nor be called Pequots, but Nar- ragansets and Moheagans. It was also further stipulated, That neither the Narragansets nor Moheagans should pos- sess any part of the Pequot country without the consent of the English"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "ceded_islands",
@@ -12881,10 +13580,16 @@
      "to_power": "Kalinago",
      "year_effective": 1640,
      "instrument": "war",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1640,
      "event": "Kalinago retake St Lucia",
-     "kind": "crown_to_native_nation"
+     "kind": "crown_to_native_nation",
+     "sources": [
+      {
+       "source_id": "ceded_islands__breen1844",
+       "evidence": "the arrival of some English settlers in 1639. In August of 1640 a vessel of that nation having at- tempted to carry off some Caribs who visited her while she lay becalmed before Dominica, the news of this outrage was sufficient to rouse all the natural jealousy of these savage tribes : they fell upon the English settlers, massacred many of them, and drove the rest from the Island."
+      }
+     ]
     },
     {
      "place_id": "mapuche_southern",
@@ -12893,11 +13598,21 @@
      "to_power": "Mapuche (recognised)",
      "year_effective": 1641,
      "instrument": "Peace of Quillín",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1641,
      "event": "Peace of Quillín",
      "kind": "crown_to_native_nation",
-     "confirms_earlier": "war of 1598 to 1604"
+     "confirms_earlier": "war of 1598 to 1604",
+     "sources": [
+      {
+       "source_id": "chile__ba4",
+       "evidence": "el 6 de enero de 1641, se hallaron reunidos en los llanos de Quillin, a orillas del rio del mismo nombre, uno de los afluentes del Cholchol, lugar ameno i i)intoresco al cual habían sido citados los indios que querían dar la paz"
+      },
+      {
+       "source_id": "chile__ba4",
+       "evidence": "Los indios conservarían su absoluta independen- cía ¡ libertad sin que nadie pudiera inquietarlos en su territorio, ni re- ducirlos a esclavitud"
+      }
+     ]
     },
     {
      "place_id": "maranhao_para",
@@ -12906,10 +13621,22 @@
      "to_power": "Dutch Republic",
      "year_effective": 1641,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "Aos 25 de novembro se apresentou a esquadra, sem bandeira, diante do porto"
+      },
+      {
+       "source_id": "southey_brazil2",
+       "evidence": "the gates were opened to him, and Maciel delivered him the keys"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The passages come from the accounts of the attack on Maranhão and do not name São Luís. Maciel was its Portuguese governor."
     },
     {
      "place_id": "west_central_africa",
@@ -12918,10 +13645,18 @@
      "to_power": "Dutch Republic",
      "year_effective": 1641,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1641,
      "event": "The Dutch take Luanda",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "Partiu Jol do Recife aos 30 de maio, e no dia 25 de Agosto, com perda apenas de três mortos e oito feridos, se assenhoreou daquella cidade, e no dia 11 de outubro seguinte conseguiu igualmente tomar a povoação ^) da ilha de S. Thomé"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "\"Daquella cidade\" is Luanda."
     },
     {
      "place_id": "maranhao_para",
@@ -12930,10 +13665,20 @@
      "to_power": "Portugal",
      "year_effective": 1644,
      "instrument": "revolt",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1644,
      "event": "The Dutch driven from Maranhão",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "encravando toda a artilharia do forte, partiu no dia 28 de Fevereiro de 1644 em dois chavecos velhos"
+      },
+      {
+       "source_id": "southey_brazil2",
+       "evidence": "they embarked and evacuated Maranham, being still nearly five hundred in number, besides fourscore Indians. It was in vain to attempt to reach Recife, they therefore made for the Island of St. Christophers. The town was almost re- duced to ruins when they abandoned it"
+      }
+     ]
     },
     {
      "place_id": "virginia",
@@ -12954,11 +13699,23 @@
      "to_power": "Dutch Republic (recognised)",
      "year_effective": 1648,
      "instrument": "Münster",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1648,
      "event": "Peace of Münster",
      "kind": "crown_to_crown",
-     "confirms_earlier": "conquest of 1634"
+     "confirms_earlier": "conquest of 1634",
+     "sources": [
+      {
+       "source_id": "geodata_boundaries__davenport1",
+       "evidence": "3. Chascun demeurera saisi, et jouira efFectivement des pais, villes, places, terres, et seigneuries, qu'il tient et possede a present"
+      },
+      {
+       "source_id": "geodata_boundaries__davenport1",
+       "evidence": "respectivement demeureront en possession et jouiront de telles seigneuries, villes, chasteaux, forteresses, commerce et pais es Indes Orientales et Occidentales"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The treaty names no island: each side keeps what it holds. The Dutch had held Curaçao since 1634 (see that row). Their other holdings are general knowledge."
     },
     {
      "place_id": "west_central_africa",
@@ -12967,10 +13724,22 @@
      "to_power": "Portugal",
      "year_effective": 1648,
      "instrument": "reconquest from Rio",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1641,
      "event": "The Dutch take Luanda",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "african_origins__battell",
+       "evidence": "early on August 15th he delivered an assault, which cost him one hundred and sixty three men, but led to the sur- render of a garrison numbering one thousand one hundred men"
+      },
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "o obrigou a capitular no dia 15 de Agosto"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The passages are about Luanda but do not repeat its name."
     },
     {
      "place_id": "great_lakes",
@@ -12979,10 +13748,22 @@
      "to_power": "Haudenosaunee (hunting ground)",
      "year_effective": 1649,
      "instrument": "war",
-     "basis": "recalled",
+     "basis": "evidence",
+     "note": "The first passage is the Jesuit report of 1649. The second is the Five Nations’ own statement, in the deed of 19 July 1701 that gave their beaver hunting ground to the king of England. The deed describes the land from Lake Ontario to Lake Huron and Lake Erie and does not name Wendake; the editor identifies the seven nations as the Hurons. Its “four score years agoe” would mean about 1621, so the year here follows the Jesuit report.",
      "event_year": 1649,
      "event": "Wendat homeland abandoned",
-     "kind": "native_nation_to_native_nation"
+     "kind": "native_nation_to_native_nation",
+     "sources": [
+      {
+       "source_id": "great_lakes__jr34",
+       "evidence": "those who had left their former [87] dwellings having set fire to these themselves, fearing lest they should serve as retreat and fortresses to the Iroquois"
+      },
+      {
+       "source_id": "new_york__d4",
+       "evidence": "which said seaven nations our predecessors did four score years agoe totally conquer and subdue and drove them out of that country and had peaceable and quiet possession of the same to hunt beavers (which was the motive caused us to war for the same) for three score years"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "acadia_nova_scotia",
@@ -13003,10 +13784,21 @@
      "to_power": "Portugal",
      "year_effective": 1654,
      "instrument": "capitulation",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1654,
      "event": "The Dutch surrender Recife",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "pernambuco__varnhagen",
+       "evidence": "capitulação foi assignada no dia 26 á noite"
+      },
+      {
+       "source_id": "pernambuco__netscher",
+       "evidence": "Les forts d*Itamaraca, Rio-Graade et Farahiba oil se trouvaient encore des garnisons , et File de Fernando de Noronha furent inclus dans la capitulation"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "delaware",
@@ -13027,10 +13819,21 @@
      "to_power": "England",
      "year_effective": 1655,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1655,
      "event": "England takes Jamaica",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "jamaica__hb",
+       "evidence": "Penn and Venables with 38 ships landed (May 10) with 8,000 troops. Spaniards capitulated (May 11)"
+      },
+      {
+       "source_id": "jamaica__long1",
+       "evidence": "On the rith they entered the town"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "martinique_guadeloupe",
@@ -13050,7 +13853,7 @@
      "from_power": "disputed",
      "to_power": "Kalinago (recognised)",
      "year_effective": 1660,
-     "instrument": "Anglo-French agreement",
+     "instrument": "agreement between the French and the English of the islands",
      "basis": "evidence",
      "event_year": 1660,
      "event": "Dominica and St Vincent left to the Kalinago",
@@ -13075,10 +13878,17 @@
      "to_power": "France",
      "year_effective": 1664,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "first to Cayenne, which was surrendered to him without opposition by the Dutch Governor, Guerin Spranger, on the 15th of May"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "new_york",
@@ -13087,10 +13897,17 @@
      "to_power": "England",
      "year_effective": 1664,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1664,
      "event": "England takes New Netherland",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "brodhead2",
+       "evidence": "The next morning Stuy vesant and his council, hav- f^g pg^pi'^ ing ratified the articles of capitulation, exchanged them with Nicolls, who, on his part, delivered the stipulated doc- 20 August. uments ; and thereupon New Amsterdam was surrendered"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "leeward_islands",
@@ -13099,10 +13916,17 @@
      "to_power": "France",
      "year_effective": 1666,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "The next morning, St. Laurent took possession of Fort Charles, and of a large ship then in the roads, on board of which the inhabitants had embarked their property, and more than 400 Negroes"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "leeward_islands",
@@ -13123,11 +13947,19 @@
      "to_power": "England (confirmed)",
      "year_effective": 1667,
      "instrument": "Breda",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1667,
      "event": "Treaty of Breda, Dutch and English",
      "kind": "crown_to_crown",
-     "confirms_earlier": "conquest of 1664"
+     "confirms_earlier": "conquest of 1664",
+     "sources": [
+      {
+       "source_id": "dav2",
+       "evidence": "conventum praeterea est ut utraque jam desig- natarum partium cum plenario jure summi imperii, proprietatis, et posses- sionis, omnes ejusmodi terras, insulas, urbes, munimenta, loca, et colonias teneat et possideat imposterum, quotquot, durante hoc bello aut ante hoc bellum ullis retro temporibus, vi et armis aut quoquo modo ab altera parte occupavit aut retinuit"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The treaty names no place: each side keeps what it has taken. England had held New Netherland since 1664 (see that row)."
     },
     {
      "place_id": "suriname",
@@ -13148,11 +13980,19 @@
      "to_power": "Dutch Republic (confirmed)",
      "year_effective": 1667,
      "instrument": "Breda",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1667,
      "event": "Treaty of Breda, Dutch and English",
      "kind": "crown_to_crown",
-     "confirms_earlier": "conquest of the same year"
+     "confirms_earlier": "conquest of the same year",
+     "sources": [
+      {
+       "source_id": "dav2",
+       "evidence": "conventum praeterea est ut utraque jam desig- natarum partium cum plenario jure summi imperii, proprietatis, et posses- sionis, omnes ejusmodi terras, insulas, urbes, munimenta, loca, et colonias teneat et possideat imposterum, quotquot, durante hoc bello aut ante hoc bellum ullis retro temporibus, vi et armis aut quoquo modo ab altera parte occupavit aut retinuit"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The treaty names no place: each side keeps what it has taken. The Dutch had taken Suriname earlier in 1667 (see that row)."
     },
     {
      "place_id": "acadia_nova_scotia",
@@ -13186,10 +14026,17 @@
      "to_power": "Dutch Republic",
      "year_effective": 1673,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "brodhead2",
+       "evidence": "Their reconquest anniliilated British sovereignty over ancient New Netherland, and ex- tinguished the duke's proprietary government in New York, with that of his grantees in New Jersey."
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "new_york",
@@ -13210,10 +14057,18 @@
      "to_power": "Dutch Republic",
      "year_effective": 1676,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "He arrrived there the 4th of May, and with 000 men carried the castle by assault. The governor, M. Lesi, with two priests, were sent prisoners to Holland."
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "\"There\" is Cayenne."
     },
     {
      "place_id": "massachusetts",
@@ -13222,22 +14077,37 @@
      "to_power": "New England colonies",
      "year_effective": 1676,
      "instrument": "war",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1675,
      "event": "King Philip’s War begins",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "massachusetts__plymouth5",
+       "evidence": "there are seuerall tracts of con- quered lands, doe thcrfore order, that Showmctt lands and Assonett shalbe sold to defray the ^sent debts"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The court order is Plymouth Colony's, of July 1677, on Wampanoag land. That Massachusetts and Connecticut took Nipmuc land is general knowledge."
     },
     {
      "place_id": "guianas",
      "place": "Cayenne",
      "from_power": "Dutch Republic",
      "to_power": "France",
-     "year_effective": 1677,
-     "instrument": "reconquest (December 1676 to January 1677)",
-     "basis": "recalled",
+     "year_effective": 1676,
+     "instrument": "reconquest (stormed on the night after 19 December 1676)",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "The 19th of December, D'Estrees sent M. de Lesi, the former governor, to demand the surrender of the castle : the garrison refused. The following night, the castle was stormed at seven different parts at the same time, and carried, after a loss to the Dutch of thirty-eight killed and several wounded."
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "new_mexico_texas",
@@ -13246,10 +14116,21 @@
      "to_power": "Pueblo peoples",
      "year_effective": 1680,
      "instrument": "war",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1680,
      "event": "Pueblo Revolt",
-     "kind": "crown_to_native_nation"
+     "kind": "crown_to_native_nation",
+     "sources": [
+      {
+       "source_id": "new_mexico_texas__twitchell2",
+       "evidence": "the Taos, Picuries, and Tehuas, by order of the said Pope, broke out and attacked the convents and the houses of the Spaniards, carrying everything with blood and fire, before morning on the said tenth day of August"
+      },
+      {
+       "source_id": "new_mexico_texas__banc_nm",
+       "evidence": "It was decided on the 21st to abandon Santa Fe, or, as the original record puts it, to march to the relief of Isleta"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "rio_de_la_plata",
@@ -13268,12 +14149,22 @@
      "place": "Colônia do Sacramento",
      "from_power": "Spain",
      "to_power": "Portugal",
-     "year_effective": 1681,
-     "instrument": "restored by the crown of Spain",
-     "basis": "recalled",
+     "year_effective": 1683,
+     "instrument": "provisional treaty of 7 May 1681, handed over in 1683",
+     "basis": "evidence",
      "event_year": 1680,
      "event": "Portugal settles Colônia, Spain seizes it",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "rio_sao_paulo_south__varnhagen",
+       "evidence": "foi assignado em 7 de maio de 1681"
+      },
+      {
+       "source_id": "rio_sao_paulo_south__varnhagen",
+       "evidence": "Entretanto a Colonia foi-nos entregue em 1683, tomando della posse Duarte Teixeira"
+      }
+     ]
     },
     {
      "place_id": "hudsons_bay",
@@ -13294,10 +14185,17 @@
      "to_power": "England",
      "year_effective": 1690,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "On Monday the 14th of July, the fort was surrendered, upon the same terms that it was before delivered up to the French. After the enemy marched out the English flag was hoisted"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "new_mexico_texas",
@@ -13306,10 +14204,21 @@
      "to_power": "Spain",
      "year_effective": 1693,
      "instrument": "reconquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1693,
      "event": "Vargas retakes Santa Fe",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "new_mexico_texas__banc_nm",
+       "evidence": "This was on the 29th, and the conflict lasted all day"
+      },
+      {
+       "source_id": "new_mexico_texas__banc_nm",
+       "evidence": "Next morning the besieged sur- rendered, their losses being severe and their wounded governor having hanged himself Seventy surviving warriors — only nine having been killed in the fight- including Antonio Bolsas, their leading spirit, were immediately shot, after an exhortation to penitence by Father Alpuente. The women and children, 400 in number, were distributed as 'hostages,' to serve until the viceroy should decide their fate — that is, they were made slaves"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "hudsons_bay",
@@ -13330,11 +14239,18 @@
      "to_power": "France",
      "year_effective": 1697,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
      "kind": "crown_to_crown",
-     "note": "England had retaken the fort in 1696 (recalled); that step has no row here."
+     "note": "England had retaken the fort in 1696 (recalled); that step has no row here.",
+     "sources": [
+      {
+       "source_id": "hudsons_bay__morton",
+       "evidence": "On 3rd September the fort surrendered, Henry Kelsey being again the go- between. Peace came a week after York Fort was captured and became once more Fort Bourbon."
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "saint_domingue",
@@ -13343,10 +14259,17 @@
      "to_power": "France (in practice)",
      "year_effective": 1697,
      "instrument": "Ryswick, by silence",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1697,
      "event": "Treaty of Ryswick",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "santo_domingo__moreau1",
+       "evidence": "1697. The peace of Ryfwick, declaring that the pofTefnons of the two powers fhall remain as they wtre before the war."
+      }
+     ],
+     "recalled_part": "The treaty does not mention Hispaniola. Moreau de Saint-Méry sums it up as each crown keeping what it held."
     },
     {
      "place_id": "yucatan",
@@ -13365,12 +14288,23 @@
      "place": "French parts of St Kitts",
      "from_power": "England",
      "to_power": "France",
-     "year_effective": 1698,
-     "instrument": "Ryswick",
-     "basis": "recalled",
+     "year_effective": 1699,
+     "instrument": "Ryswick 1697, handed over 13 January 1699 (1698 by the English calendar of the time)",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "chal1",
+       "evidence": "the King of Great Britain fhall reftore to the moft Chriftian King all countries, iflands, forts, and colonies, wherefoever fituated, which the French did poflefs before the faid declaration of war"
+      },
+      {
+       "source_id": "newfoundland__csp1699",
+       "evidence": "The island was surrendered up to the Marquis D’Amblimont, Jan. 13, and gave a discharge for the same"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "leeward_islands",
@@ -13379,10 +14313,22 @@
      "to_power": "England",
      "year_effective": 1702,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "had orders from the Queen of England to summon him to deliver up the French possessions in St. Chris- topher's, and that he would be allowed two hours to consider of the proposal"
+      },
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "July the 16th, the English took possession of Basse Terre"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "Basse Terre is the French town on St Kitts, not the one on Guadeloupe."
     },
     {
      "place_id": "florida",
@@ -13391,10 +14337,21 @@
      "to_power": "no settled power (raided by Carolina and its allies)",
      "year_effective": 1704,
      "instrument": "war",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1704,
      "event": "Apalachee missions destroyed",
-     "kind": "native_nation_to_contested"
+     "kind": "native_nation_to_contested",
+     "sources": [
+      {
+       "source_id": "florida__s_swanton",
+       "evidence": "The Apalachee have been entirely destroyed by the English and the savages, They made prisoners thirty-two Spaniards, who formed a garrison there, besides which they had seventeen burned, including three Franciscan fathers (Peres Cordelliers), and have killed and made prisoner six or seven thousand Apalachee, the tribe which inhabited this country"
+      },
+      {
+       "source_id": "south_carolina__crane",
+       "evidence": "the rich province with its flourishing missions was almost completely ravaged and subdued"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "rio_de_la_plata",
@@ -13402,11 +14359,17 @@
      "from_power": "Portugal",
      "to_power": "Spain",
      "year_effective": 1705,
-     "instrument": "conquest",
-     "basis": "recalled",
+     "instrument": "siege and evacuation",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "bermejo1920",
+       "evidence": "incendió algunos edificios, y abandonó la plaza para embarcarse camino del Brasil con más de 500 hom- bres válidos, dejando en poder de los españoles todas las fortificaciones y artillería de la Colonia. Ocurrió tan fausto suceso en Marzo de 1705"
+      }
+     ]
     },
     {
      "place_id": "acadia_nova_scotia",
@@ -13415,10 +14378,21 @@
      "to_power": "Britain",
      "year_effective": 1710,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "acadia_nova_scotia__murdoch1",
+       "evidence": "16 October, the garrison came out of the fort, to the number of 156 men, according to Charlevoix, (v. 4, p. 65), but according to Douglas, (p. 309), 258 men, all in a miserable condition, délabrés, in rags and tatters, with their arms and baggage, and all the honors of war"
+      },
+      {
+       "source_id": "acadia_nova_scotia__murdoch1",
+       "evidence": "Articles of capitulation agreed upon the surrender of the fort at Port Royal, &c. betwixt Francis Nicholson, esq : general and commander-in-chief of all the forces of her sacred majesty Anne, queen of Great Britain, &c., and monsieur Subercase"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "acadia_nova_scotia",
@@ -13465,10 +14439,27 @@
      "to_power": "North Carolina",
      "year_effective": 1713,
      "instrument": "war",
-     "basis": "recalled",
+     "basis": "evidence",
+     "note": "The first passage is Thomas Pollock’s letter of 25 June 1713. The other two are from the agreement of 5 June 1717 between Governor Eden and King Blount. It recalls that the articles of peace had limited the Tuscarora to one tract. It then gave Blount’s people land on the Morratock (Roanoke) instead, and he gave up any claim to other land on either side of that river.",
      "event_year": 1713,
      "event": "Neoheroka",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "north_carolina__crnc2",
+       "evidence": "the Tuscarora Indians in that other Fort that was not taken, with most of the other Tuscaroras, as we are informed, are fled northerly, only Tom Blount, who hath but very few left with him, with whom we haye concluded a peace"
+      },
+      {
+       "source_id": "north_carolina__crnc2",
+       "evidence": "Whereas the Tuscarora Indians by their articles of peace with this Governm' were bounded and Limited for their future Settlement to a certain Tract of Land lying between Onion quits-tah Creek on Pamplico River and Nuse river to which settlement they were to repaire so soon as the Warr should be over"
+      },
+      {
+       "source_id": "north_carolina__crnc2",
+       "evidence": "They do hereby Give unto him the said Blount for his further and better support of himselfe and his Indyans all the Land lying between M Jones’s Lower land on the northside of the Mor- ratock river to Quitmak Swamp And the said King Blount doth hereby agree to remove all his Indyans from off the other Lands down to Roovosskee by Chrismas next And that they shall not molest nor dis- turb the Inhabitants nor their stocks in Hunting in any of the adjacent Grounds but that they shall take all the due Care therein they can and that they shall not nor will not Claim any Right or property to any Other Lands hereafter on Either side of Morratock River"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The passages do not say who took the land outside the tract."
     },
     {
      "place_id": "hudsons_bay",
@@ -13489,10 +14480,20 @@
      "to_power": "Portugal",
      "year_effective": 1716,
      "instrument": "Utrecht 1715",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1715,
      "event": "Treaty of Utrecht, Portugal and Spain",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "cantillo",
+       "evidence": "no solamente tolvcra a su Majestad portuguesa el territorio y colonia del Sacramento"
+      },
+      {
+       "source_id": "bermejo1920",
+       "evidence": "El 11 de Noviembre de 1716 entraban los portugueses en Colonia"
+      }
+     ]
     },
     {
      "place_id": "louisiana_illinois",
@@ -13501,10 +14502,21 @@
      "to_power": "France",
      "year_effective": 1731,
      "instrument": "war",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1729,
      "event": "Natchez rise against the French",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "louisiana_illinois__martin",
+       "evidence": "On the twenty-fifth, a white flag was hoisted on the fort"
+      },
+      {
+       "source_id": "louisiana_illinois__gayarre1",
+       "evidence": "he skips very lightly over the manner in which he made the Indian chiefs prisoners. He, no doubt, felt that it was a shameful breach of faith, the mention of which would make him blush, and provoke indignation. However, he was a man of no half-way measures, and at least. not over-scrupulous in his dealings with the Indians.. As soon as he reached New Orleans, he sent the Great Sun, the Little Sun, the forty-five other male prisoners and the four hundred and fifty women and children to St: Domingo, where they were sold:as slaves"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "danish_west_indies",
@@ -13525,10 +14537,22 @@
      "to_power": "Pennsylvania",
      "year_effective": 1737,
      "instrument": "Walking Purchase (fraud)",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1737,
      "event": "The Walking Purchase",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "pennsylvania__thomson",
+       "evidence": "from thence back into the Woods as far as a Man could go in a Day and a half"
+      },
+      {
+       "source_id": "pennsylvania__thomson",
+       "evidence": "This peremptory Command the Delawares did not dare to difobey. They therefore im- mediately left the Council, and foon after re- moved from the Forks ; fome to Shamokin and Wyomen^ and fome to the Ohio"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The walk was made in September 1737. The order to leave came in 1742."
     },
     {
      "place_id": "peru",
@@ -13537,10 +14561,21 @@
      "to_power": "Asháninka and Yánesha",
      "year_effective": 1742,
      "instrument": "war",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1742,
      "event": "Rising of Juan Santos Atahualpa",
-     "kind": "crown_to_native_nation"
+     "kind": "crown_to_native_nation",
+     "sources": [
+      {
+       "source_id": "tupi_guarani_amazon__ocopa",
+       "evidence": "hubo tal moción en los ánimos de aquellos bárbaros, que todos del Pajonal fueron á darle la obediencia, dejando desier- sus pueblos. Lo mismo ejecutaron todos 'los indios délos eblos de las márgenes del rio Perene, Eneno, Metáro, Tadeo, Pichana, Nijandaris y Cerro de la Sal"
+      },
+      {
+       "source_id": "tupi_guarani_amazon__ocopa",
+       "evidence": "Y viendo el gobernador Troncoso que el fterte estaba perdido, y que era mucha la fuerza de los in- fieles, se retiró con buen orden"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "acadia_nova_scotia",
@@ -13549,10 +14584,18 @@
      "to_power": "Britain",
      "year_effective": 1745,
      "instrument": "conquest by New England",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1748,
      "event": "Peace of Aix-la-Chapelle",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "acadia_nova_scotia__murdoch2",
+       "evidence": "On the 17 June, the French garrison marched out with arms, music and standards"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The passage has 17 June, Old Style (28 June)."
     },
     {
      "place_id": "acadia_nova_scotia",
@@ -13573,11 +14616,22 @@
      "to_power": "Portugal (on paper)",
      "year_effective": 1750,
      "instrument": "Madrid; cancelled 1761",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1750,
      "event": "Treaty of Madrid (limits)",
      "kind": "crown_to_crown",
-     "paper_only": "cancelled in 1761"
+     "paper_only": "cancelled in 1761",
+     "sources": [
+      {
+       "source_id": "cantillo",
+       "evidence": "bien cede todos y cualesquiera pueblos y estable- cimientos que se hayan hecho por parte de Es*-* pdfia en el angulo de tierras comprendido entre la riberasetentrional del rio Ibicui , y la orien- tal del Uruguay"
+      },
+      {
+       "source_id": "paraguay__dobr",
+       "evidence": "The towns at length evacuated, were offered by the Spanish Governour to the Portugueze, but not accepted"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "rio_de_la_plata",
@@ -13586,11 +14640,21 @@
      "to_power": "Spain (on paper)",
      "year_effective": 1750,
      "instrument": "Madrid; cancelled 1761",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1750,
      "event": "Treaty of Madrid (limits)",
      "kind": "crown_to_crown",
-     "paper_only": "cancelled in 1761"
+     "paper_only": "cancelled in 1761",
+     "sources": [
+      {
+       "source_id": "cantillo",
+       "evidence": "cede para siempre a la corona de Espafia , la colonia del Sacramento y todo su territorio adyacente"
+      },
+      {
+       "source_id": "cantillo",
+       "evidence": "el 12 de febrero de 1761 se ce1ebr6 el nueve tratado del Pardo que anulo en todas sus partes el de 1750"
+      }
+     ]
     },
     {
      "place_id": "acadia_nova_scotia",
@@ -13611,10 +14675,17 @@
      "to_power": "Britain",
      "year_effective": 1759,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1759,
      "event": "Britain takes Guadeloupe",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "martinique_guadeloupe__boyer2",
+       "evidence": "La capitulation fut raufiée le t* mai; elle portait: qu'après trois mois de siége et d’une belle défense"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "canada_new_france",
@@ -13623,10 +14694,20 @@
      "to_power": "Britain",
      "year_effective": 1760,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1760,
      "event": "Montreal surrenders",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "canada_new_france__shortt",
+       "evidence": "the British General shall cause the troops of his Britannic Majesty to take pos- session of the Gates of the town of Montreal"
+      },
+      {
+       "source_id": "canada_new_france__shortt",
+       "evidence": "Articles of Capitulation, Montreal, Sept. 8, 1760, English Translation"
+      }
+     ]
     },
     {
      "place_id": "ceded_islands",
@@ -13635,10 +14716,17 @@
      "to_power": "Britain",
      "year_effective": 1762,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "Commodore Swanton, with a small squadron, sailed for Grenada, the inhabitants of which island refused to surrender upon being summoned. The arrival of a body of troops, under Brigadier-General Walsh, induced them to alter their deter- mination; and in February, the same terms were granted them which had been granted to the people of Martinico. The Grenadillas were included"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "cuba",
@@ -13671,10 +14759,17 @@
      "to_power": "Britain",
      "year_effective": 1762,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "martinique_guadeloupe__daney3",
+       "evidence": "Les deux chefs anglais., Monkton, et Rod- ney, après quelques difficultés, acceptèrent cette capitulation avec de légères modifications aux- quelles le Général français souscrivit. Elle fut si- gnée le 13, et le 15 les Anglais furent mis en po"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "rio_de_la_plata",
@@ -13683,10 +14778,17 @@
      "to_power": "Spain",
      "year_effective": 1762,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "bermejo1920",
+       "evidence": "el 29 quedó firmada la capitulación, procediendo a entregar la plaza el 2 de Noviembre"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "acadia_nova_scotia",
@@ -13758,10 +14860,25 @@
      "to_power": "Spain",
      "year_effective": 1763,
      "instrument": "Paris, in exchange for Florida",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1762,
      "event": "Britain takes Havana",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "The King of Great Britain shall restore to Spain all the territory which he has conquered in the island of Cuba, with the fortress of the Havana"
+      },
+      {
+       "source_id": "guiteras1856",
+       "evidence": "La mañana del 6 de julio en que debia hacerse la entrega de la Habana"
+      },
+      {
+       "source_id": "guiteras1856",
+       "evidence": "tomó el mando de la isla en nombre de S. M. C."
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "florida",
@@ -13782,10 +14899,16 @@
      "to_power": "Britain (Georgia)",
      "year_effective": 1763,
      "instrument": "Augusta",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1763,
      "event": "Congress of Augusta",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "georgia__mccall1",
+       "evidence": "accordingly the head men of the Ca- tabaws, Cherokees, Choctaws, Chickesaws and Creeks, were invited to a general treaty, to hQ held at Augusta ; which was attended by governors James V/right of Georgia, Thomas Boone of South-Carolina, Arthur Dobbs of North-Caro- lina, lieutenant-governor Francis Fauquier of Virginia, and captain John Steuart superinten- dent of Indian affairs, in the southern department. This treaty was concluded on the 10th of No- vember 1763 ; and it Vt'as agreed that a farther acquisition of territory should be annexed to Georgia ; the boundary to be settled by a line extending up Savannah and Little rivers, to the fork of the latter ; thence to the head spring or source of the Ogechee river"
+      }
+     ]
     },
     {
      "place_id": "louisiana_illinois",
@@ -13794,10 +14917,17 @@
      "to_power": "Britain",
      "year_effective": 1763,
      "instrument": "Paris",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1763,
      "event": "Treaty of Paris",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "canada_new_france__shortt",
+       "evidence": "shall be fixed irrevocably by a line drawn along the middle of the River Mississippi, from its source to the river Iberville, and from thence, by a line drawn along the middle of this river, and the lakes Maurepas and Pontchartrain to the sea; and for this purpose, the Most Christian King cedes in full right, and guaranties to his Britannick Majesty the river and port of the Mobile, and every thing which he possesses, or ought to possess, on the left side of the river Mississippi, except the town of New Orleans and the island in which it is situated, which shall remain"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "martinique_guadeloupe",
@@ -13806,10 +14936,17 @@
      "to_power": "France",
      "year_effective": 1763,
      "instrument": "Paris",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1759,
      "event": "Britain takes Guadeloupe",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "The King of Great Britain shall restore to France the islands of Guadaloupe, of Mariegalante, of Desirade, of Marti- nico, and of Belleisle ; and the fortresses of these islands shall be restored in the same condition they were in when they were con- quered by the British arms"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "newfoundland",
@@ -13818,10 +14955,17 @@
      "to_power": "France",
      "year_effective": 1763,
      "instrument": "Paris",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "canada_new_france__shortt",
+       "evidence": "VL The King of Great Britain cedes the islands of St. Pierre and Macquelon, in full right, to his Most Christian Majesty, to serve as a shelter to the French fishermen"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "rio_de_la_plata",
@@ -13830,10 +14974,20 @@
      "to_power": "Portugal",
      "year_effective": 1763,
      "instrument": "Paris",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "cantillo",
+       "evidence": "si hubiese sucedido en ellas alguna mu- danza , se volvera todo a poner en el mismo pie en que estaba"
+      },
+      {
+       "source_id": "bermejo1920",
+       "evidence": "entrando en ella de nuevo los Lusitanos en 24 de Diciembre de 1763"
+      }
+     ]
     },
     {
      "place_id": "russian_america",
@@ -13842,10 +14996,18 @@
      "to_power": "Russian traders",
      "year_effective": 1766,
      "instrument": "war",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1764,
      "event": "Solovyov’s reprisals",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "russian_america__bancroft",
+       "evidence": "At the end of his crusade, Solovief, having suc- ceeded in subjugating the natives, estabHshed ' friendly intercourse' with them. A few of the chiefs of Una- laska tendered their submission"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "Bancroft writes of \"a few of the chiefs\", and says that people rose again that winter. Dating Russian control from 1766 is an inference."
     },
     {
      "place_id": "kentucky",
@@ -13854,10 +15016,25 @@
      "to_power": "Britain",
      "year_effective": 1768,
      "instrument": "Fort Stanwix (sold by the Haudenosaunee)",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1768,
      "event": "Treaty of Fort Stanwix",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "new_york__d8",
+       "evidence": "We the said Indians Have for us and our Heirs and Successors granted bargained sold released and confirmed"
+      },
+      {
+       "source_id": "new_york__d8",
+       "evidence": "beginning at the Mouth of Cherokee or Hogohege River where it emptys into the River Ohio"
+      },
+      {
+       "source_id": "new_york__d8",
+       "evidence": "We the Clieifs of tlie Confederacy have hereunto set our marks and Seals at Fort Stanwix the fifth day of November one Thousand seven hundred and sixty eight"
+      }
+     ],
+     "recalled_part": "The Six Nations sold the land. That the Shawnee and Cherokee used and claimed it is general knowledge."
     },
     {
      "place_id": "rio_de_la_plata",
@@ -13866,10 +15043,21 @@
      "to_power": "Spain",
      "year_effective": 1777,
      "instrument": "conquest, then San Ildefonso",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1777,
      "event": "Treaty of Santo Ildefonso",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "bermejo1920",
+       "evidence": "El día 5 hizo Ceva- llos su entrada triunfal en Colonia"
+      },
+      {
+       "source_id": "cantillo",
+       "evidence": "inclusa la citada colonia del Sacramento y su territorio , la isla de San Gabriel"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "rio_sao_paulo_south",
@@ -13878,10 +15066,20 @@
      "to_power": "Spain",
      "year_effective": 1777,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "southey_brazil3",
+       "evidence": "he capitulated and surrendered to the King 1777- of Spain, not the island alone, but all its dependencies upon the continent"
+      },
+      {
+       "source_id": "southey_brazil3",
+       "evidence": "This scandalous capitulation was signed on Lady Day"
+      }
+     ]
     },
     {
      "place_id": "saint_domingue",
@@ -13903,10 +15101,21 @@
      "to_power": "United States (four states)",
      "year_effective": 1777,
      "instrument": "treaties of DeWitt’s Corner and Holston",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1777,
      "event": "Treaty at the Long Island of Holston",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "southeast_nations__ramsey",
+       "evidence": "The one at Dewitt's Corner with Commissioners from South-Carolina and Georgia, by which large cessions of country on the Sa- vannah and Saluda Rivers were made."
+      },
+      {
+       "source_id": "southeast_nations__ramsey",
+       "evidence": "By this treaty Brown's line was established as the boundary line between the con- CHICKAMAUGAS REFUSE TO SIGN THE TREATY. 173 tracting parties, and thelndians relinquished their lands as low down Holston as the mouth of Cloud's Creek."
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "ceded_islands",
@@ -13927,10 +15136,17 @@
      "to_power": "Britain",
      "year_effective": 1778,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__breen1844",
+       "evidence": "The Chevalier de Micoud was now bereft of all hope, and accordingly, before the squadron of Count d'Estaing was out of sight, he surrendered the colony to the British commanders"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "rio_sao_paulo_south",
@@ -13939,10 +15155,18 @@
      "to_power": "Portugal",
      "year_effective": 1778,
      "instrument": "San Ildefonso",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1777,
      "event": "Treaty of Santo Ildefonso",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "cantillo",
+       "evidence": "ofrece resti- tuir y evacuar dentro de cuatro meses siguientes a la ratification de este tratado la isla de San- ta Catalina"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The treaty only promises the island back within four months of ratification. The day of return, 31 July 1778, was seen only as a search result."
     },
     {
      "place_id": "ceded_islands",
@@ -13951,10 +15175,20 @@
      "to_power": "France",
      "year_effective": 1779,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "Government-House, St. Vincent's, \" June 18th, 1779"
+      },
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "surrendered the island without firing a shot ! The capitulation was favourable to the inhabitants, and was signed by Governor Morris and the French lieutenant"
+      }
+     ]
     },
     {
      "place_id": "ceded_islands",
@@ -13963,10 +15197,21 @@
      "to_power": "France",
      "year_effective": 1779,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "Lord Macartney, the governor, with the remains of his garrison, retired into the old fort at the mouth of the harbour, which was com- manded by the guns on the Hospital Hill battery. All offers of capitulation were rejected, and such terms proposed that Lord Macartne}' preferred to surrender at discretion"
+      },
+      {
+       "source_id": "leeward_islands__oliver1",
+       "evidence": "July 2-5. Grenada has capitulated to the French"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "california",
@@ -13975,10 +15220,21 @@
      "to_power": "Quechan",
      "year_effective": 1781,
      "instrument": "war",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1781,
      "event": "The Quechan close the Colorado road",
-     "kind": "crown_to_native_nation"
+     "kind": "crown_to_native_nation",
+     "sources": [
+      {
+       "source_id": "california__bancroft1",
+       "evidence": "Early in the morning the lower vil- lage of San Pedro y San Pablo was attacked by the savages, who, meeting no resistance, killed the two priests, Diaz and Moreno, besides Sergeant Vega, and most of the soldiers and settlers"
+      },
+      {
+       "source_id": "california__bancroft1",
+       "evidence": "The nation remained independent of all Spanish control, and was always more or less hostile"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "ceded_islands",
@@ -13987,10 +15243,16 @@
      "to_power": "France",
      "year_effective": 1781,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__woodcock1867",
+       "evidence": "This capitulation bears date at Tobago the 2d June, 1781"
+      }
+     ]
     },
     {
      "place_id": "dutch_antilles",
@@ -14035,10 +15297,24 @@
      "to_power": "Britain",
      "year_effective": 1781,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "guianas__netscher",
+       "evidence": "Den 24en Februari 1781 gaf van Schuylenburg, na raad- pleging met zijne Raden, de kolonie Demerary aan de Engel- schen over"
+      },
+      {
+       "source_id": "guianas__netscher",
+       "evidence": "werd men den 6en Maart overvallen door 2 Engelsche kapers. Deze maakten zich zonder moeite meester van St. Andries, dat zij verbrandden, en zeilden op tot fort Nassau, waar zij Koppiers tot capitu- leeren’ noodzaakten"
+      },
+      {
+       "source_id": "guianas__netscher",
+       "evidence": "Den 8en Maart werd ook met hem eene capitulatie onderteekend"
+      }
+     ]
     },
     {
      "place_id": "bermuda_bahamas",
@@ -14047,10 +15323,21 @@
      "to_power": "Spain",
      "year_effective": 1782,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "Don Juan de Cagigal, governor-general of Cuba, with above 5000 men, including army and navy, appeared before Providence, and summoned the governor to surrender within six hours"
+      },
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "granted, upon the 8th of May, as favourable terms, both to the garrison and inhabitants, as they could have wished for"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "guianas",
@@ -14083,10 +15370,21 @@
      "to_power": "France",
      "year_effective": 1782,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "Nevis and Montserrat followed the fortune of St. Christopher's"
+      },
+      {
+       "source_id": "martinique_guadeloupe__daney4",
+       "evidence": "Nièves et Montserrat reçurent aussi le pavillon français"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "bermuda_bahamas",
@@ -14095,10 +15393,21 @@
      "to_power": "Britain",
      "year_effective": 1783,
      "instrument": "reconquest and Versailles",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "At daylight on the 18th, my batteries being complete, the English colours were hoisted on each of them, which were within musket shot of their grand fortress. His excel- lency finding his shot and shells of no effect, thought proper to capitulate, as you will see by the inclosed articles"
+      },
+      {
+       "source_id": "ceded_islands__southey2",
+       "evidence": "His Catholic Majesty shall restore to Great Britain the islands of Providence and the Bahamas, without exception, in the same condition they were in when they were conquered by the arms of the King of Spain"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "british_north_america",
@@ -14168,11 +15477,23 @@
      "to_power": "United States (claim)",
      "year_effective": 1783,
      "instrument": "Paris",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1783,
      "event": "Treaty of Paris, Britain and the United States",
      "kind": "crown_to_crown",
-     "paper_only": "Native nations held the land"
+     "paper_only": "Native nations held the land",
+     "sources": [
+      {
+       "source_id": "murd3",
+       "evidence": "into Lake Erie, through the middle of said lake, until it arrives at the water communication between that lake and Lake Huron ; thence through the middle of said lake to the water communication be- tween that lake and Lake Superior; thence through Lake Superior northward of the Isles Royal and Phelipeaux to the long lake; thence through the middle of said long Lake and the water communication between it and the lake of the Woods, to the said lake of the Woods ; thence through the said lake to the most North-western point thereof, and from thence on a due West course to the river Mississippi"
+      },
+      {
+       "source_id": "murd3",
+       "evidence": "relinquishes all Claims to the Government, trope and Terri- torial Rights of the same, and every part thereof"
+      }
+     ],
+     "year_in_passage": false,
+     "recalled_part": "The passages give the king's renunciation and the boundary. They do not mention the Native nations who lived there."
     },
     {
      "place_id": "leeward_islands",
@@ -14193,10 +15514,20 @@
      "to_power": "Dutch Republic",
      "year_effective": 1784,
      "instrument": "peace settlement",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "dutch_antilles__hartog_boven",
+       "evidence": "Bij de vrede van Versailles in 1783 kende Frankrijk de eilanden aan Nederland toe."
+      },
+      {
+       "source_id": "dutch_antilles__hartog_boven",
+       "evidence": "Op 7 februari 1784 geschiedde zulks met Sint Eustatius en vermoedelijk met Saba; de 11e met Sint Maarten."
+      }
+     ]
     },
     {
      "place_id": "guianas",
@@ -14205,10 +15536,20 @@
      "to_power": "Dutch Republic",
      "year_effective": 1784,
      "instrument": "peace settlement",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "guianas__netscher",
+       "evidence": "Toen de Franschen in Maart 1784 de koloniën Essequebo en Demerary verlieten, gaven zij het beheer der zaken over aan de oudste leden of Raden van de Hoven van Politie en Justitie"
+      },
+      {
+       "source_id": "guianas__netscher",
+       "evidence": "had de voldoening van den 20en Februari 1784 de kolonie weder over te nemen van dezelfde Fransche bevelhebbers"
+      }
+     ]
     },
     {
      "place_id": "haudenosaunee",
@@ -14217,10 +15558,20 @@
      "to_power": "United States",
      "year_effective": 1784,
      "instrument": "Fort Stanwix (forced)",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1784,
      "event": "Fort Stanwix and the Grand River",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "haudenosaunee__treaties",
+       "evidence": "second day of October, one thousand seven hundred and eighty- four, between Oliver Wolcott"
+      },
+      {
+       "source_id": "haudenosaunee__treaties",
+       "evidence": "shall be the western boundary of the lands of the Six Nations ; so that the Six Nations shall and do yield to the United States, all claims to the country west of the said boundary"
+      }
+     ]
     },
     {
      "place_id": "russian_america",
@@ -14229,10 +15580,20 @@
      "to_power": "Russian company",
      "year_effective": 1784,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1784,
      "event": "The killing at Awa’uq (Refuge Rock)",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "russian_america__shelikhov",
+       "evidence": "I found myfelf neceffitated to oppofe them with fivé cannons of two-pound balls [...] We took upwards of 1000 Konzges prifoners; the reft, certainly not fewer than 3000, efcaped by flight: 400 of the prifoners we took with us to the harbour ; andthe others [ fet a liberty. Of thofe we retained I chefe one to be their leader, called in the konaegan language, Chafkak, to whom I afterwards gave full command over all the reft, prefenting them with bai- dars, baidarks*, nets, and other neceffary imple- ments; but at the fame time taking twenty of: their children as hoftages for fecuring their fidelity."
+      },
+      {
+       "source_id": "russian_america__bancroft",
+       "evidence": "The village of Three Saints, where, it will be remem- bered, Shelikof landed from a vessel of that name in 1784, and founded the pioneer colony in Russian America"
+      }
+     ]
     },
     {
      "place_id": "central_america",
@@ -14241,11 +15602,22 @@
      "to_power": "Spain (on paper; Miskito in control)",
      "year_effective": 1787,
      "instrument": "Convention of London, 1786",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1787,
      "event": "Britain leaves the Mosquito Shore",
      "kind": "crown_to_crown",
-     "paper_only": "the Miskito held the land"
+     "paper_only": "the Miskito held the land",
+     "sources": [
+      {
+       "source_id": "cantillo",
+       "evidence": "evacuaran los paises de Mosquitos, igualmente que elcontinente en general y las islas adyacentes"
+      },
+      {
+       "source_id": "central_america__floyd",
+       "evidence": "Hervias took formal posses- sion of the English town and forts"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "ceded_islands",
@@ -14254,10 +15626,17 @@
      "to_power": "Britain",
      "year_effective": 1793,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__southey3",
+       "evidence": "The island of Tobago was captured by the English: it surren- dered without any great struggle, on the 15th of April"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "ceded_islands",
@@ -14266,10 +15645,17 @@
      "to_power": "Britain",
      "year_effective": 1794,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__breen1844",
+       "evidence": "on the 4th April His Royal Highness Prince Edward,* after a fatiguing marclf of fourteen hours from the landing place, hoisted the British Colours on its. chief fortress> Morne Fortun6— the garrison, consisting of 300 men, having surrendered"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "martinique_guadeloupe",
@@ -14278,10 +15664,17 @@
      "to_power": "Britain",
      "year_effective": 1794,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1802,
      "event": "Peace of Amiens",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "southey_wi3",
+       "evidence": "Monsieur Rochambeau did not lose a moment in requesting that commissioners might be appointed to consider of terms of surrender; and the general and I named Commodore Thompson, Colonel Symes, and Captain Conyngham, to meet three persons named by him, at Dillon’s plantation, at nine o’clock on the 21st, and on the 22d the terms were concluded."
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "martinique_guadeloupe",
@@ -14290,10 +15683,20 @@
      "to_power": "Britain",
      "year_effective": 1794,
      "instrument": "conquest (April)",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "martinique_guadeloupe__lacour2",
+       "evidence": "La garnison du fort Saint-Charles « sortira de cette forteresse à huit heures du matin, le 22 de « ce mois. Les troupes anglaises COURAGE. les postes du fort: « Saint-Charles ce soir. « Les îles de Marie-Galante, de la Désirade et toutes les « dépendances de ce gouvernement sont comprises dans la « présente capitulation. « Donné à la Basse-Terre, le 20 avril 1794."
+      },
+      {
+       "source_id": "southey_wi3",
+       "evidence": "On the 21st the French governor capitulated, upon the same terms as the other island."
+      }
+     ]
     },
     {
      "place_id": "martinique_guadeloupe",
@@ -14302,10 +15705,17 @@
      "to_power": "France",
      "year_effective": 1794,
      "instrument": "reconquest (December)",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "southey_wi3",
+       "evidence": "General Prescott sustained a siege from the 14th of October until the 10th of December, when the fort being no longer tenable, and his garrison reduced, he silently evacu- ated it."
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "saint_domingue",
@@ -14314,10 +15724,25 @@
      "to_power": "Britain",
      "year_effective": 1794,
      "instrument": "occupation, 1793 to 1794",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "southey_wi3",
+       "evidence": "arrived at Jeremie, and the troops were landed the ensuing morning; as the terms of capitulation had been previously arranged Soirées Bermudiennes, pp. 233. 235. 239. Steele’s Chronologist. Coke’s West Indies, vol. iii. p. 462, F3 70 CHRONOLOGICAL HISTORY (1793. with the council of public safety of that part of the island, they took possession of the town, forts, and harbour, without the least opposition, and the inhabitants took the oaths of allegiance."
+      },
+      {
+       "source_id": "southey_wi3",
+       "evidence": "he sailed for Cape St. Nicholas Mole, which surrendered on similar terms on the 22d September. ‘The parishes of St. Mare and Gonaives | surrendered to Major Grant, commandant at St. Nicholas Mole, in December"
+      },
+      {
+       "source_id": "saint_domingue__rainsford",
+       "evidence": "The capture of Bizotton determined the fate of Port-au-Prince. The party remained in the fort till joined by the main body of the army from L'Arcahaye, which, one part by land, and the other by sea, made its approach on the side next the rich plain of Cul de Sac. On the 4th of June they arrived within three miles of the town, and, at ten in the morning, the detachment of Colonel Spencer marched to occupy a post on the heights behind the capital. When they had advanced about half way they were met by a mulatto woman, who acquainted them, to their surprize, with its evacuation."
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "ceded_islands",
@@ -14326,10 +15751,21 @@
      "to_power": "France",
      "year_effective": 1795,
      "instrument": "reconquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__breen1844",
+       "evidence": "the Gene- ral determined to withdraw his troops. This determination was hastily carried into effect on ST. LUCIA. 85 the evening of the 18th"
+      },
+      {
+       "source_id": "ceded_islands__breen1844",
+       "evidence": "withdrew undisturbed to the ships ; and thus the whole island reverted to the Republican controul"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "great_lakes",
@@ -14338,10 +15774,20 @@
      "to_power": "United States",
      "year_effective": 1795,
      "instrument": "Greenville",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1795,
      "event": "Treaty of Greenville",
-     "kind": "native_nation_to_crown"
+     "kind": "native_nation_to_crown",
+     "sources": [
+      {
+       "source_id": "haudenosaunee__treaties",
+       "evidence": "Done at Greenville, in the territory of the United States north- west of the river Ohio, on the third day of August, one thou- sand seven hundred and ninety-five."
+      },
+      {
+       "source_id": "haudenosaunee__treaties",
+       "evidence": "the said Indian tribes do hereby cede and relinquish forever, all their claims to the lands lying eastwardly and southwardly of the general boundary line now described"
+      }
+     ]
     },
     {
      "place_id": "santo_domingo",
@@ -14374,10 +15820,21 @@
      "to_power": "Britain",
      "year_effective": 1796,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__breen1844",
+       "evidence": "On the 26th May 2,000 men, chiefly Negroes and people of colour, laid down their arms, and marched out prisoners of war"
+      },
+      {
+       "source_id": "ceded_islands__breen1844",
+       "evidence": "Although the regular military operations ceased on the surrender of Morne Fortune, the rest of the island remained unsubdued"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "guianas",
@@ -14410,10 +15867,29 @@
      "to_power": "France (Toussaint Louverture)",
      "year_effective": 1798,
      "instrument": "withdrawal",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "southey_wi3",
+       "evidence": "I ordered the parish of L’Arcahaye to be evacuated, which was accordingly done on the 7th at noon. On the 8th, at two o’clock in the morning, I withdrew the whole of the force"
+      },
+      {
+       "source_id": "saint_domingue__stoddard",
+       "evidence": "the English general signed an agreement with Toussaint for the evacuation of Port-au-Prince and all the other posts in the West."
+      },
+      {
+       "source_id": "madiou1",
+       "evidence": "l'évacuërent le 22 Août, et appareïilérent pour le Môie qui de- vint” le seul point où flottât le pavillon anglais. Le colonel Dartiguena- ve, à la tête d’un des régiments du Sud, prit possession de Jérémie."
+      },
+      {
+       "source_id": "saint_domingue__stoddard",
+       "evidence": "he presently offered to surrender the Mdle to the French representative, then acceded to Toussaint’s protest and delivered the fortress to the black leader."
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "suriname",
@@ -14483,10 +15959,20 @@
      "to_power": "France",
      "year_effective": 1802,
      "instrument": "Amiens",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__breen1844",
+       "evidence": "the belligerent powers had concluded a treaty of peace at Amiens on the 25th March, whereby St. Lucia was once more restored to France. He continued, how- ever, in command until the 29th September, when Admiral Villaret-Joyeuse, Captain-General of the French Antilles, took over the island"
+      },
+      {
+       "source_id": "ceded_islands__woodcock1867",
+       "evidence": "by the third article of the treaty, or rather truce, of Ameins, the colonists found themselves in 1802 once more delivered up to the French"
+      }
+     ]
     },
     {
      "place_id": "danish_west_indies",
@@ -14507,10 +15993,20 @@
      "to_power": "Batavian Republic",
      "year_effective": 1802,
      "instrument": "Amiens",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1802,
      "event": "Peace of Amiens",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "guianas__netscher",
+       "evidence": "de comman- danten op denzelfden dag (3 December 1802) in de beide koloniën de Britsche vlag lieten neerhalen en de Bataafsche driekleur ophijschen"
+      },
+      {
+       "source_id": "dav4",
+       "evidence": "His Britannic Majesty restores to the French Republic and her allies, namely his Catholic Majesty and the Batavian Republic, all the possessions and colonies which belonged to them respectively, and which had been occupied or conquered by the British forces in the course of the war, with the exception of the island of Trinidad and the Dutch possessions in the island of Ceylon."
+      }
+     ]
     },
     {
      "place_id": "martinique_guadeloupe",
@@ -14519,10 +16015,16 @@
      "to_power": "France",
      "year_effective": 1802,
      "instrument": "Amiens",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1802,
      "event": "Peace of Amiens",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "boyer3",
+       "evidence": "L'anural Villaret de Joyeuse, nommé capitaine- général de cette colonie et de Sainte-Lucie, resti= tuées à la France par le traité d'Amiens, en avait pris possession, le 26 fructidor an 10 (15 septembre 1802.)"
+      }
+     ]
     },
     {
      "place_id": "puerto_rico_trinidad",
@@ -14556,10 +16058,21 @@
      "to_power": "Batavian Republic",
      "year_effective": 1802,
      "instrument": "Amiens",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1802,
      "event": "Peace of Amiens",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "suriname__wolbers",
+       "evidence": "Den 2den December werd er door den Engelschen Commandant A. Campbell eene publicatie uitgevaardigd, waarbij de autoriteiten en ingezetenen van den eed van getrouwheid aan Z. B. M. gedaan, werden ontslagen. Blois van Treslong ging aan het inventariseren der forten enz. en den volgenden dag werd bepaald om de Bataafsche vlag te hijschen."
+      },
+      {
+       "source_id": "dav4",
+       "evidence": "His Britannic Majesty restores to the French Republic and her allies, namely his Catholic Majesty and the Batavian Republic, all the possessions and colonies which belonged to them respectively, and which had been occupied or conquered by the British forces in the course of the war, with the exception of the island of Trinidad and the Dutch possessions in the island of Ceylon."
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "ceded_islands",
@@ -14568,10 +16081,25 @@
      "to_power": "Britain",
      "year_effective": 1803,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "ceded_islands__breen1844",
+       "evidence": "On the 21st the squadron anchored in Choc bay ; and in a few hours the whole of the troops were disembarked without opposition"
+      },
+      {
+       "source_id": "ceded_islands__southey3",
+       "evidence": "the Morne Fortunée should be stormed the following morning at four o'clock, which was accordingly done, and the place carried in about half an hour"
+      },
+      {
+       "source_id": "ceded_islands__southey3",
+       "evidence": "From St. Lucia, the British commanders proceeded to Tobago, where they arrived upon the 30th of June. The French general, Berthier, being apprised of the numbers of the British, and of what had happened at St. Lucia, agreed to capitulate the same day"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "dutch_antilles",
@@ -14616,10 +16144,25 @@
      "to_power": "United States",
      "year_effective": 1803,
      "instrument": "Louisiana Purchase; handed over 20 December 1803",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": 1803,
      "event": "Louisiana sold to the United States",
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "louisiana_illinois__martin",
+       "evidence": "On Monday, the twentieth, the tri-colored flag was displayed at the top jof the staff in the middle of the public square, at sunrise."
+      },
+      {
+       "source_id": "louisiana_illinois__martin",
+       "evidence": "the prefect gave them formal possession of the province by the delivery of the keys of the city."
+      },
+      {
+       "source_id": "louisiana_illinois__martin",
+       "evidence": "the United States engaged to pay sixty millions of francs to France, and discharge certain claims of their citizens"
+      }
+     ],
+     "year_in_passage": false
     },
     {
      "place_id": "saint_domingue",
@@ -14652,10 +16195,20 @@
      "to_power": "Britain",
      "year_effective": 1804,
      "instrument": "conquest",
-     "basis": "recalled",
+     "basis": "evidence",
      "event_year": null,
      "event": null,
-     "kind": "crown_to_crown"
+     "kind": "crown_to_crown",
+     "sources": [
+      {
+       "source_id": "southey_wi3",
+       "evidence": "Head-quarters, Fort New Amsterdam, May 4, 1804."
+      },
+      {
+       "source_id": "suriname__wolbers",
+       "evidence": "Suriname was intusschen voor Nederland verloren en de Engelschen hadden op nieuw bezit er van genomen"
+      }
+     ]
     }
    ]
   },
@@ -15495,12 +17048,6 @@
    "url": "https://encyclopediavirginia.org/primary-documents/articles-of-peace-1677/"
   },
   {
-   "id": "virginia__lva_1677",
-   "citation": "Library of Virginia, Document Bank of Virginia, Articles of Peace 1677 (search result only)",
-   "type": "secondary",
-   "url": "https://edu.lva.virginia.gov/dbva/items/show/329"
-  },
-  {
    "id": "north_carolina__crnc1",
    "citation": "William L. Saunders, ed., The Colonial Records of North Carolina, vol. 1, 1662-1712 (1886)",
    "type": "primary",
@@ -16261,18 +17808,6 @@
    "url": "https://archive.org/details/missionsmissiona02enge"
   },
   {
-   "id": "virginia__ev_dunmore",
-   "citation": "Encyclopedia Virginia, Lord Dunmore's Proclamation (search result only)",
-   "type": "secondary",
-   "url": "https://encyclopediavirginia.org/entries/lord-dunmores-proclamation/"
-  },
-  {
-   "id": "virginia__lva_dunmore",
-   "citation": "Library of Virginia, Document Bank of Virginia, Lord Dunmore's Proclamation (search result only)",
-   "type": "secondary",
-   "url": "https://edu.lva.virginia.gov/dbva/items/show/268"
-  },
-  {
    "id": "north_carolina__crnc10",
    "citation": "William L. Saunders, ed., The Colonial Records of North Carolina, vol. 10, 1775-1776 (1890)",
    "type": "primary",
@@ -16427,7 +17962,7 @@
   },
   {
    "id": "econus",
-   "citation": "A school economic history of the United States, digitised by Google (title page not checked): passage on the end of the war",
+   "citation": "Thurman W. Van Metre, Economic History of the United States (New York: Henry Holt, 1921): passage on the end of the war",
    "type": "secondary",
    "ref": "ia:economichistory02metrgoog",
    "url": "https://archive.org/details/economichistory02metrgoog"
@@ -16747,6 +18282,279 @@
    "type": "primary",
    "ref": "ia:descripcion-del-reyno-de-santa-fe-de-bogota",
    "url": "https://archive.org/details/descripcion-del-reyno-de-santa-fe-de-bogota"
+  },
+  {
+   "id": "prescott_peru",
+   "citation": "William H. Prescott, History of the Conquest of Peru (1847)",
+   "type": "secondary",
+   "ref": "gut:1209",
+   "url": "https://www.gutenberg.org/ebooks/1209"
+  },
+  {
+   "id": "southey_brazil1",
+   "citation": "Robert Southey, History of Brazil, part 1 (London, 1810)",
+   "type": "secondary",
+   "ref": "ia:historyofbrazil01sout",
+   "url": "https://archive.org/details/historyofbrazil01sout"
+  },
+  {
+   "id": "bingham1922",
+   "citation": "Hiram Bingham, Inca Land: Explorations in the Highlands of Peru (1922); quotes the viceroy's report and lists the last Inca rulers",
+   "type": "secondary",
+   "ref": "gut:10772",
+   "url": "https://www.gutenberg.org/ebooks/10772"
+  },
+  {
+   "id": "connecticut__trum1",
+   "citation": "Benjamin Trumbull, A Complete History of Connecticut, vol. 1",
+   "type": "secondary",
+   "ref": "ia:completehistoryo01trum",
+   "url": "https://archive.org/details/completehistoryo01trum"
+  },
+  {
+   "id": "southey_brazil2",
+   "citation": "Robert Southey, History of Brazil, part 2 (London, 1817)",
+   "type": "secondary",
+   "ref": "ia:historyofbrazil02sout",
+   "url": "https://archive.org/details/historyofbrazil02sout"
+  },
+  {
+   "id": "geodata_boundaries__davenport1",
+   "citation": "Frances G. Davenport, ed., European Treaties Bearing on the History of the United States and Its Dependencies, vol. 1, to 1648 (Carnegie Institution, 1917)",
+   "type": "primary",
+   "ref": "ia:europeantreaties01daveuoft",
+   "url": "https://archive.org/details/europeantreaties01daveuoft"
+  },
+  {
+   "id": "african_origins__battell",
+   "citation": "The Strange Adventures of Andrew Battell of Leigh, in Angola and the Adjoining Regions, ed. E. G. Ravenstein (Hakluyt Society, 1901). Battell and Purchas are the primary text; the Kongo and Angola history is Ravenstein's appendix.",
+   "type": "primary",
+   "ref": "ia:strangeadventure00battrich",
+   "url": "https://archive.org/details/strangeadventure00battrich"
+  },
+  {
+   "id": "jamaica__hb",
+   "citation": "The Handbook of Jamaica for 1925 (Kingston, 1925), population chapter and chronology edited by Frank Cundall",
+   "type": "secondary",
+   "ref": "ia:hndbk-jamaica-1925",
+   "url": "https://archive.org/details/hndbk-jamaica-1925"
+  },
+  {
+   "id": "jamaica__long1",
+   "citation": "Edward Long, The History of Jamaica, vol. 1 (London, 1774)",
+   "type": "primary",
+   "ref": "ia:historyofjamaica01long",
+   "url": "https://archive.org/details/historyofjamaica01long"
+  },
+  {
+   "id": "ceded_islands__southey2",
+   "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
+   "type": "secondary",
+   "ref": "ia:chronologicalhis02sout",
+   "url": "https://archive.org/details/chronologicalhis02sout"
+  },
+  {
+   "id": "brodhead2",
+   "citation": "John Romeyn Brodhead, History of the State of New York, vol. 2, 1664-1691 (New York, 1871)",
+   "type": "secondary",
+   "ref": "ia:historyofstateof00brod",
+   "url": "https://archive.org/details/historyofstateof00brod"
+  },
+  {
+   "id": "massachusetts__plymouth5",
+   "citation": "Records of the Colony of New Plymouth, vol. 5, Court Orders",
+   "type": "primary",
+   "ref": "ia:recordsofcolonyo05newp",
+   "url": "https://archive.org/details/recordsofcolonyo05newp"
+  },
+  {
+   "id": "new_mexico_texas__twitchell2",
+   "citation": "Ralph E. Twitchell, The Spanish Archives of New Mexico, vol. II, 1914 (calendar of documents, with a translation of Fray Silvestre Velez de Escalante's letter to Morfi).",
+   "type": "primary",
+   "ref": "ia:spanisharchiveso02twituoft",
+   "url": "https://archive.org/details/spanisharchiveso02twituoft"
+  },
+  {
+   "id": "rio_sao_paulo_south__varnhagen",
+   "citation": "F. A. de Varnhagen, Historia Geral do Brazil, 2nd ed., vol. 2 (1877)",
+   "type": "secondary",
+   "ref": "ia:varnhagen-historia-geral-do-brazil-t.-2-1877",
+   "url": "https://archive.org/details/varnhagen-historia-geral-do-brazil-t.-2-1877"
+  },
+  {
+   "id": "newfoundland__csp1699",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1699",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1699",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1699"
+  },
+  {
+   "id": "bermejo1920",
+   "citation": "Antonio Bermejo de la Rica, La Colonia del Sacramento (Toledo, 1920)",
+   "type": "secondary",
+   "ref": "ia:lacoloniadelsacr00berm",
+   "url": "https://archive.org/details/lacoloniadelsacr00berm"
+  },
+  {
+   "id": "north_carolina__crnc2",
+   "citation": "William L. Saunders, ed., The Colonial Records of North Carolina, vol. 2, 1713-1728 (1886)",
+   "type": "primary",
+   "ref": "ia:state-records-north-carolina_1713-1728_2",
+   "url": "https://archive.org/details/state-records-north-carolina_1713-1728_2"
+  },
+  {
+   "id": "cantillo",
+   "citation": "Alejandro del Cantillo, Tratados, convenios y declaraciones de paz y de comercio (Madrid, 1843)",
+   "type": "primary",
+   "ref": "ia:tratadosconveni00cantgoog",
+   "url": "https://archive.org/details/tratadosconveni00cantgoog"
+  },
+  {
+   "id": "martinique_guadeloupe__boyer2",
+   "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 2 (Paris, 1823)",
+   "type": "secondary",
+   "ref": "ia:lesantillesfranc02boye",
+   "url": "https://archive.org/details/lesantillesfranc02boye"
+  },
+  {
+   "id": "guiteras1856",
+   "citation": "Pedro José Guiteras, Historia de la conquista de la Habana (1762) (Philadelphia, 1856)",
+   "type": "secondary",
+   "ref": "gut:45151",
+   "url": "https://www.gutenberg.org/ebooks/45151"
+  },
+  {
+   "id": "southey_brazil3",
+   "citation": "Robert Southey, History of Brazil, part 3 (London, 1819)",
+   "type": "secondary",
+   "ref": "ia:historyofbrazil03sout",
+   "url": "https://archive.org/details/historyofbrazil03sout"
+  },
+  {
+   "id": "southeast_nations__ramsey",
+   "citation": "J. G. M. Ramsey, The Annals of Tennessee to the End of the Eighteenth Century (1853). Prints Old Tassel's talk of 1785.",
+   "type": "primary",
+   "ref": "ia:annalsoftennesse00rams",
+   "url": "https://archive.org/details/annalsoftennesse00rams"
+  },
+  {
+   "id": "martinique_guadeloupe__daney4",
+   "citation": "Sidney Daney, Histoire de la Martinique, vol. 4 (Fort-Royal, 1846)",
+   "type": "secondary",
+   "ref": "ia:histoiredelamar00marcgoog",
+   "url": "https://archive.org/details/histoiredelamar00marcgoog"
+  },
+  {
+   "id": "dutch_antilles__hartog_boven",
+   "citation": "J. Hartog, De Bovenwindse Eilanden (1964)",
+   "type": "secondary",
+   "ref": "ia:BNA-DIG-HARTOG-BOVENWINDS",
+   "url": "https://archive.org/details/BNA-DIG-HARTOG-BOVENWINDS"
+  },
+  {
+   "id": "southey_wi3",
+   "citation": "Thomas Southey, Chronological History of the West Indies, vol. 3 (London, 1827), second scan",
+   "type": "secondary",
+   "ref": "ia:chronologicalhis03sout_0",
+   "url": "https://archive.org/details/chronologicalhis03sout_0"
+  },
+  {
+   "id": "madiou1",
+   "citation": "Thomas Madiou, Histoire d'Haïti, vol. 1 (Port-au-Prince, 1847)",
+   "type": "secondary",
+   "ref": "ia:histoiredhaiti01madi",
+   "url": "https://archive.org/details/histoiredhaiti01madi"
+  },
+  {
+   "id": "boyer3",
+   "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 3 (Paris, 1823)",
+   "type": "secondary",
+   "ref": "ia:lesantillesfranc03boye",
+   "url": "https://archive.org/details/lesantillesfranc03boye"
+  },
+  {
+   "id": "moreno_yanez",
+   "citation": "Segundo E. Moreno Yánez, Sublevaciones indígenas en la Audiencia de Quito, 3rd ed. (Quito, 1985); written from the trial records in the national archive at Quito",
+   "type": "secondary",
+   "ref": "ia:sublevaciones-indigenas-en-la-audiencia-de-quito",
+   "url": "https://archive.org/details/sublevaciones-indigenas-en-la-audiencia-de-quito"
+  },
+  {
+   "id": "maroons__simon1",
+   "citation": "Fray Pedro Simón, Noticias historiales de las conquistas de Tierra Firme, vol. 1 (written in the 1620s; Bogotá, 1882). King Miguel is on p. 235",
+   "type": "primary",
+   "ref": "ia:tierrafirmeindias01simbrich",
+   "url": "https://archive.org/details/tierrafirmeindias01simbrich"
+  },
+  {
+   "id": "maroons__oviedo",
+   "citation": "José de Oviedo y Baños, Historia de la conquista y población de la provincia de Venezuela, vol. 1 (1723; ed. Cesáreo Fernández Duro, Madrid, 1885). King Miguel is on p. 218",
+   "type": "secondary",
+   "ref": "ia:jose_de_oviedo_y_banos_historia_de_la_conquista_y_poblacion_de_la_provincia_de_venezuela_tomo_1_MOREL",
+   "url": "https://archive.org/details/jose_de_oviedo_y_banos_historia_de_la_conquista_y_poblacion_de_la_provincia_de_venezuela_tomo_1_MOREL"
+  },
+  {
+   "id": "leeward_islands__csp1737",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, vol. 43, 1737 (London, 1963), no. 20 iii (the judges' report on the Antigua conspiracy, 30 December 1736) and no. 318 ii (list of people executed, sent by Governor Mathew in 1737)",
+   "type": "primary",
+   "ref": "ia:1963colonialrecordsc43greauoft",
+   "url": "https://archive.org/details/1963colonialrecordsc43greauoft"
+  },
+  {
+   "id": "saint_domingue__linstant1",
+   "citation": "S. Linstant, ed., Recueil général des lois et actes du gouvernement d'Haïti, vol. 1, 1804-1808 (Paris, 1851), no. 1, act of independence",
+   "type": "primary",
+   "ref": "ia:recueilgnral07hait",
+   "url": "https://archive.org/details/recueilgnral07hait"
+  },
+  {
+   "id": "articles1677",
+   "citation": "Articles of Peace between Charles II and several Indian Kings and Queens, concluded 29 May 1677 (London, 1677), the printed treaty",
+   "type": "primary",
+   "ref": "ia:articlesofpeaceb00engl",
+   "url": "https://archive.org/details/articlesofpeaceb00engl"
+  },
+  {
+   "id": "force_aa3",
+   "citation": "Peter Force, ed., American Archives, 4th series, vol. 3 (Washington, 1840), copy of the proclamation printed at Williamsburg, 23 November 1775",
+   "type": "primary",
+   "ref": "ia:AmericanArchives-FourthSeriesVolume3peterForce",
+   "url": "https://archive.org/details/AmericanArchives-FourthSeriesVolume3peterForce"
+  },
+  {
+   "id": "kessell1979",
+   "citation": "John L. Kessell, Kiva, Cross, and Crown: The Pecos Indians and New Mexico, 1540-1840 (Washington: National Park Service, 1979)",
+   "type": "secondary",
+   "ref": "ia:kivacrosscrown00kess",
+   "url": "https://archive.org/details/kivacrosscrown00kess"
+  },
+  {
+   "id": "moreau1791",
+   "citation": "M. L. E. Moreau de Saint-Méry, Considérations présentées aux vrais amis du repos et du bonheur de la France (Paris, 1791). The author was a deputy of Martinique and wrote against the abolitionists",
+   "type": "primary",
+   "ref": "ia:considrationsp7882more",
+   "url": "https://archive.org/details/considrationsp7882more"
+  },
+  {
+   "id": "accioli1",
+   "citation": "Ignacio Accioli de Cerqueira e Silva, Memorias historicas e politicas da provincia da Bahia, vol. 1 (Bahia: Correio Mercantil, 1830s), first edition",
+   "type": "secondary",
+   "ref": "ia:MemoriasHistoricasEPoliticasDeProvi_201312",
+   "url": "https://archive.org/details/MemoriasHistoricasEPoliticasDeProvi_201312"
+  },
+  {
+   "id": "pezuela_dic2",
+   "citation": "Jacobo de la Pezuela, Diccionario geográfico, estadístico, histórico de la isla de Cuba, vol. 2 (Madrid, 1863), article Cobre",
+   "type": "secondary",
+   "ref": "ia:diccionariogeog00pezugoog",
+   "url": "https://archive.org/details/diccionariogeog00pezugoog"
+  },
+  {
+   "id": "maranhao_para__gama1727",
+   "citation": "Joao da Maia da Gama, governor of Maranhao, letter to the king, Belem, 26 September 1727, no. 30 in Limites entre le Bresil et la Guyane anglaise, Annexes du premier memoire du Bresil, vol. 1, Documents d'origine portugaise (1903), pp. 36-38",
+   "type": "primary",
+   "ref": "ia:annexesdupremie00baragoog",
+   "url": "https://archive.org/details/annexesdupremie00baragoog"
   }
  ],
  "disputes": [
@@ -16755,10 +18563,10 @@
   "Unangax dead, 1764 to 1766. Davydov wrote 3,000; Berg, following Lapin, wrote \"only\" 200. The records of the traders themselves cannot settle it.",
   "Awa’uq, 1784. Shelikhov claimed four thousand people on the rock. An Alutiiq chief told Lisiansky that there were barely four hundred.",
   "Garifuna, 1796 to 1797. British returns count 4,633 people who surrendered, but only 2,248 were shipped to Roatán. Most of the gap is deaths from disease on Baliceaux; some people were sent back or escaped (recalled).",
-  "New York, 1741. A modern count seen in search results gives 34 executions. The 1810 editor of the trial record says only the ringleaders were executed. Whether there was one plot, several, or none is still argued.",
+  "New York, 1741. Aptheker counts 35 people executed: 4 white people, 13 enslaved people burned and 18 hanged. Another count, seen only as a search result, has 17 hanged and 34 in all. The 1810 editor of the trial record says only the ringleaders were executed. Whether there was one plot, several, or none is still argued.",
   "Plots that never broke out. For Mexico 1537, Bermuda 1661, Barbados 1675 and 1692, Minas 1719, New Orleans 1731, Antigua 1736, New York 1741, Lima 1750, Le Cap 1758, Pointe Coupée 1795, Richmond 1800 and Tobago 1801 the record comes from judges, officials or slaveholders, sometimes after torture. The file marks them alleged_plot and does not count them as risings. Two are not about enslaved people: Lima 1750, and the Irish side of Bermuda 1661.",
   "Dates that move. Oviedo puts the rising on Diego Colón’s estate in 1522 because he counts the year from Christmas; it was 26 December 1521. The Chilean source puts Tucapel in 1554, usually 25 December 1553. Alvord dates Fallen Timbers 18 August 1794, usually 20 August. The passage on Hispaniola’s ports gives 1606 for an order first carried out in 1605.",
-  "Thomas \"Indian\" Warner, 1674. The massacre at a feast on Dominica rests on one ship commander’s oath. Others swore the opposite, and a Barbados jury cleared Philip Warner in 1676.",
+  "Thomas \"Indian\" Warner, late December 1674 or January 1675. The massacre at a feast on Dominica rests on the oath of William Hamlyn, commander of a sloop. Seven officers of the expedition certified that Warner was “slain in the throng among others”. Philip Warner’s own petition says that 14 days passed between drinking with the Indians and killing them. A grand jury in Barbados cleared him in 1676, but Governor Atkins of Barbados still called the matter of fact “most evident”, though perhaps not in every circumstance.",
   "Tamoio of Cabo Frio, 1575. Hemming gives 2,000 killed and 4,000 enslaved. Soares de Sousa wrote of countless dead and eight or ten thousand captives.",
   "Yanga. The town of San Lorenzo is dated about 1618 by Alegre. The war and the talks with the viceroy are usually dated 1609.",
   "Morgan at Portobelo. The usual date is July 1668. Anderson’s history gives 1669.",
@@ -16766,15 +18574,18 @@
   "Apalachee, 1704. Bienville wrote that six or seven thousand were killed or captured. Crane’s town-by-town account from Carolina letters gives smaller numbers of captives.",
   "Gabriel’s conspiracy, 1800. Aptheker thinks at least thirty-five people were hanged. More recent work usually says about twenty-six (recalled, not checked).",
   "Western Hispaniola, 1697. Many maps say that Ryswick ceded it to France. The treaty texts read here have no such article. Spain accepted a French colony in practice, and a border only in 1777.",
-  "Saint-Domingue, 1791. The common totals (100,000 people in arms, 2,000 whites and more than 10,000 rebels dead in two months) come from Bryan Edwards, a planter who opposed the rising."
+  "Saint-Domingue, 1791. The common totals (100,000 people in arms, 2,000 whites and more than 10,000 rebels dead in two months) come from Bryan Edwards, a planter who opposed the rising.",
+  "El Cobre. Pezuela dates the decree of freedom 7 April 1800. Other accounts, seen only as search results, say 1801.",
+  "King Miguel. Simón puts the start of the rising at the end of 1552, Oviedo y Baños in 1553. Aguado gives no year."
  ],
  "gaps": [
   "Rebels’ own words are rare. Most accounts of slave revolts and Native wars were written by the people who put them down. Coffy’s letters, the Mi’kmaw letter, Titu Cusi’s narrative and Delgrès’s proclamation are exceptions.",
   "Small and local risings are missing. Village riots in New Spain and the Andes, revolts on slave ships and short plantation strikes ran to hundreds. Counts in this file must not be read as a rate of resistance.",
   "Deaths among the losing side are mostly unknown, above all for Native nations and enslaved people. An empty number here means that nobody counted, not that few died.",
-  "Thin or missing entries: the Quijos rising of 1578, the Chichimeca peace treaties, the Tepehuan and Tarahumara wars after 1616, the Calchaquí wars (the only scan read is very poor), the Rio revolt of 1660, Tehuantepec 1660, the Guamote rising of 1803 and the Quito risings of 1764 to 1777 (search results only).",
-  "Exact handover days for many places are recalled, not read. The rows marked \"recalled\" in tables.changed_hands need a source before the atlas shows a day.",
+  "Thin or missing entries: the Quijos rising of 1578, the Chichimeca peace treaties, the Tepehuan and Tarahumara wars after 1616, the Calchaquí wars (the only scan read is very poor), the Rio revolt of 1660, Tehuantepec 1660 and the Guamote rising of 1803.",
+  "Handover days are still thin. Every row of tables.changed_hands rests on quoted passages, but some show only part of the transfer (recalled_part says what they leave out), many do not give the year, and the table gives no days.",
   "Few treaties with Native nations were read in full. Most entries rest on one passage, so what the Native signers understood is known only where a speech survives.",
-  "Map points are not given. The site names (Mystic, Mabila, Quillín, Mbororé and others) need coordinates from a gazetteer. Mabila and San Miguel de Gualdape have never been found."
+  "Map points are not given. The site names (Mystic, Mabila, Quillín, Mbororé and others) need coordinates from a gazetteer. Mabila and San Miguel de Gualdape have never been found.",
+  "Still seen only as search results: the 2,248 Garifuna shipped to Roatán in 1797 and the strike and treaty at Engenho Santana in 1789. The voyage record in the British National Archives (used by Nancie Gonzalez) and Schwartz’s article of 1977 would settle them; neither could be opened."
  ]
 }

@@ -1,7 +1,7 @@
 {
  "id": "rio_de_la_plata",
  "id_counter": {
-  "obs": 48,
+  "obs": 53,
   "eco": 6,
   "life": 15,
   "rel": 14,
@@ -54,7 +54,7 @@
    "value": 2000,
    "unit": "persons",
    "scope": "city of Buenos Aires",
-   "note": "Moses (1919) names no source for it here. It fits badly with the 500 estimated for 1602. Treat as doubtful.",
+   "note": "Doubtful. Moses (1919) names no source. An 1887 study puts the settlers' households at about 500 people in 1602, and a governor's count of 1622 comes to about 1,000 settlers, or 2,400 people with Black and Native people added. So 2,000 in 1608 looks too high. Do not chart.",
    "source_ids": [
     "moses"
    ],
@@ -544,12 +544,14 @@
    "value": 1400000,
    "unit": "hides",
    "scope": "Rio de la Plata, registered for export",
-   "note": "A peak at the end of a war, when stocks had piled up. Azara denied that exports ever passed 800,000 a year.",
+   "note": "Parish's figure, about 30 percent too high. A study that uses customs books has 1,069,578 hides for 1783. Parish names no register. In his edition of 1852 he calls the number extraordinary, ties it to the peace with England, and puts ordinary years at 700,000 to 800,000. Do not chart.",
    "source_ids": [
-    "parish"
+    "parish",
+    "parish2",
+    "biangardi"
    ],
    "verification": "read_in_source",
-   "evidence": "In 1783 no less than 1,400,000 hides were officially registered for exportation, besides a vast number clandestinely shipped"
+   "evidence": "In 1783 no less than 1,400,000 hides were officially registered for exportation, besides a vast number clandestinely shipped [...] Afterwards they rose to from 700,000 to 800,000 ; in one year, 1783, upon the conclusion of the peace with England, the extraordinary number of 1,400,000 were shipped for Europe."
   },
   {
    "id": "rio_de_la_plata/obs/035",
@@ -574,11 +576,13 @@
    "value": 800000,
    "unit": "hides a year, never exceeded",
    "scope": "Rio de la Plata",
-   "note": "Azara's ceiling, writing in 1801. It contradicts the 1,400,000 that Parish gives for 1783. The number is in words in the source. Wilcocke also breaks it: 825,609 hides to Spain in 1792 and 874,593 ox hides in 1796.",
+   "note": "Azara's ceiling, writing in 1801. It is too low. Studies that use customs books have 1,069,578 hides for 1783, and Wilcocke has 825,609 to Spain in 1792 and 874,593 ox hides in 1796. The number is in words in the source.",
    "derived": true,
    "formula": "'ochocientos mil cueros al ano' written as 800000",
    "source_ids": [
-    "azara_m"
+    "azara_m",
+    "biangardi",
+    "wilcocke"
    ],
    "verification": "read_in_source",
    "evidence": "mas se han estraido, aun con el comercio Ubre, arriba (le ochocientos mil cueros al año"
@@ -722,9 +726,10 @@
    "value": 25000,
    "unit": "people, first half of the 17th century",
    "scope": "Buenos Aires",
-   "note": "The article is said to leave out outright smuggling for want of data. The figure is many times the 699 direct landings in SlaveVoyages for 1626-50. A total for about fifty years, pinned to one year. Do not chart as a point.",
+   "note": "The article is said to leave out outright smuggling for want of data. Later work puts the number higher: Borucki has 44,047 for 1585-1640. A total for about fifty years, pinned to one year. Do not chart as a point.",
    "source_ids": [
-    "anuario_unr"
+    "anuario_unr",
+    "borucki2015"
    ],
    "verification": "search_snippet"
   },
@@ -737,9 +742,10 @@
    "high": 72082,
    "unit": "people, 1777-1812",
    "scope": "Rio de la Plata (Buenos Aires and Montevideo)",
-   "note": "One review in the search results gives 70,000, about 40 percent straight from Africa and the rest by way of Brazil. A Spanish article by Borucki gives 72,082. The summary did not tie either figure to one link. A total for 36 years, pinned to one year. It overlaps both the 200,000 total and the SlaveVoyages rows, so do not add.",
+   "note": "Borucki's 2011 article gives nearly 70,000, about 40 percent of them straight from Africa and the rest by way of Brazil. His 2021 article gives 72,082: 29,591 from Africa, 41,891 from Brazil and 600 not placed. A total for 36 years, pinned to one year. It is part of the 202,723 and overlaps the SlaveVoyages rows, so do not add.",
    "source_ids": [
-    "borucki2011"
+    "borucki2011",
+    "borucki2015"
    ],
    "verification": "search_snippet"
   },
@@ -748,12 +754,13 @@
    "metric": "slaves_landed",
    "group": "african_enslaved",
    "year": 1710,
-   "value": 200000,
-   "unit": "people, 1585-1835, at least",
+   "value": 202723,
+   "unit": "people, 1585-1835",
    "scope": "Rio de la Plata",
-   "note": "Borucki's minimum for the whole trade, from Africa and Brazil together. The year is only the middle of the period. It contains the 25,000, the 70,000 to 72,082 and the SlaveVoyages landings. Do not add them.",
+   "note": "Borucki's table of 2021: 91,853 straight from Africa, 57,483 recorded from Brazil, 4,787 of unknown origin and 48,600 estimated through Colonia. We matched the columns to their headings by their sums. As a check, SlaveVoyages' 67,241 from Africa and the 128,354 by sea from Brazil that Borucki, Eltis and Wheat estimate make 195,595. The year is only the middle of the period. It contains every other figure for slave arrivals here. Do not add them.",
    "source_ids": [
-    "borucki2015"
+    "borucki2015",
+    "bew_notes"
    ],
    "verification": "search_snippet"
   },
@@ -769,6 +776,79 @@
    "note": "Enslaved people were the main thing the port bought in its first sixty years.",
    "source_ids": [
     "dialnet929"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "rio_de_la_plata/obs/049",
+   "metric": "population",
+   "group": "total",
+   "year": 1622,
+   "value": 2400,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "About 1,000 settlers and 1,400 Black and Native people. A governor's count that year listed 212 householders, or about 1,060 people at five to a house.",
+   "source_ids": [
+    "rosal",
+    "gongora1622"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "rio_de_la_plata/obs/050",
+   "metric": "population",
+   "group": "total",
+   "year": 1633,
+   "value": 3300,
+   "unit": "persons",
+   "scope": "city of Buenos Aires",
+   "note": "About 1,500 settlers and 1,800 Black and Native people.",
+   "source_ids": [
+    "rosal"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "rio_de_la_plata/obs/051",
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1783,
+   "value": 1069578,
+   "unit": "hides",
+   "scope": "Rio de la Plata, all recorded exports",
+   "note": "A record year. Peace came, and shipments made up for those lost during the war. 10,567 of the hides came from Maldonado. The library record of Garavaglia's thesis of 1970 has 1,064,978.",
+   "source_ids": [
+    "biangardi",
+    "camarda",
+    "garavaglia1970"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "rio_de_la_plata/obs/052",
+   "metric": "hides_exported",
+   "group": "n/a",
+   "year": 1785,
+   "value": 316348,
+   "unit": "hides",
+   "scope": "Rio de la Plata, all recorded exports",
+   "note": "From the same table as the figure for 1783. It shows how far trade swung after the peak.",
+   "source_ids": [
+    "biangardi"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "rio_de_la_plata/obs/053",
+   "metric": "slaves_landed",
+   "group": "african_enslaved",
+   "year": 1612,
+   "value": 44047,
+   "unit": "people, 1585-1640",
+   "scope": "Buenos Aires",
+   "note": "Borucki's table of 2021: 27,196 straight from Africa, 12,847 declared from Brazil and 4,004 of unknown origin. SlaveVoyages estimates no direct landings before 1626 and only 699 in 1626-50. A total for 56 years, pinned to one year. Do not chart as a point.",
+   "source_ids": [
+    "borucki2015"
    ],
    "verification": "search_snippet"
   }
@@ -1258,14 +1338,18 @@
     "Portugal"
    ],
    "nature": "alliance",
-   "text": "At the storming of the Portuguese fort at Colonia, 3,000 men from the Guarani mission towns stood beside 300 Spaniards and 4,000 Black, mulatto and encomienda Native men. About 200 Portuguese were killed.",
+   "text": "About 3,000 men from the Guarani mission towns made up nearly the whole army that stormed the Portuguese fort at Colonia. Some 280 Spaniards fought beside them. 31 Native men, 5 Spaniards and 125 of the defenders were killed.",
+   "note": "Wilcocke (1807) adds 4,000 Black, mulatto and encomienda Native men. He seems to have misread Charlevoix, who says that was all the governor could raise and that most were on other duty. See disputes.",
    "from": 1680,
    "to": 1680,
    "source_ids": [
+    "azarola",
+    "bauza1",
+    "charlevoix2",
     "wilcocke"
    ],
    "verification": "read_in_source",
-   "evidence": "three hundred Spaniards, four thousand negroes, mulattoes, and encomiendas Indians, and a body of three thousand neophytes from the Parana and Uraguay reductions; and Don Antonio de Vera Mu:?ica, who had tli^ command of the siege, did not find much difficulty in surprising and storm- ing the fort, with the loss of about thirty-six men. The Portuguese had about two hundred killed"
+   "evidence": "superior de los jesuítas, con tres mil indios de sus reducciones [...] las tropas de choque contaban con doscientos ochenta españoles y tres mil cincuenta indígenas [...] las fuerzas hispanoguaraníes ciento cincuenta y una bajas: cinco españoles muertos y once heridos; treinta y un indios muertos y ciento cuatro heridos. En el campo portugués la masacre ascendió a casi la mitad de los defensores, ciento veinticinco hombres, quedando ciento cincuenta prisioneros"
   }
  ],
  "mother_country": [
@@ -1388,7 +1472,8 @@
    ],
    "verification": "read_in_source",
    "evidence": "1626-1650: 699 people landed in Rio de la Plata",
-   "recalled_part": "People brought by way of Brazil, probably the greater number, are not in it."
+   "recalled_part": "Many more came by way of Brazil and are not in it.",
+   "note": "Too low for the early years. SlaveVoyages estimates no landings here before 1626, but Borucki counts 27,196 people straight from Africa in 1585-1640. People brought from Brazil are in flow_slave_trade/flw/008 to flw/011."
   },
   {
    "id": "rio_de_la_plata/flw/002",
@@ -1609,13 +1694,13 @@
    "id": "rio_de_la_plata/evt/003",
    "year": 1604,
    "title": "487 enslaved Africans baptised",
-   "text": "One church baptised 487 enslaved Black people in a single year. The whole town had perhaps 500 to 2,000 people.",
+   "text": "One church baptised 487 enslaved Black people in a single year. That is about as many as all the settlers' households of 1602, which an 1887 study puts at 500 people.",
    "recalled_part": "Most of them were on their way inland, above all to Potosi.",
    "source_ids": [
     "censo1887"
    ],
    "verification": "read_in_source",
-   "evidence": "En el solo año de 1604 se bautizaron 487 negros esclavos"
+   "evidence": "En el solo año de 1604 se bautizaron 487 negros esclavos [...] la totalidad de los vecinos nombrados asciende á 84, á los que hay que agregar cinco per- sonas por familia ó sean 420, más otras personas que no fueron objeto de la gracia real, 500 habitantes más ó menos"
   },
   {
    "id": "rio_de_la_plata/evt/004",
@@ -1947,15 +2032,15 @@
   },
   {
    "id": "borucki2015",
-   "citation": "Alex Borucki, article on the slave trade to the Rio de la Plata, Claves. Revista de Historia (Montevideo, 2015). Seen only as a search result.",
+   "citation": "Alex Borucki, '250 anos de trafico de esclavos hacia el Rio de la Plata', on 1585-1835, Claves. Revista de Historia (Montevideo) 7:12 (2021), pp. 255-290, doi 10.25032/crh.v7i12.11. Seen only in search results. The source id carries an earlier, wrong year.",
    "type": "secondary",
    "url": "https://ojs.fhce.edu.uy/index.php/claves/article/download/834/1438/4322"
   },
   {
    "id": "borucki2011",
-   "citation": "Alex Borucki, 'The Slave Trade to the Rio de la Plata, 1777-1812: Trans-Imperial Networks and Atlantic Warfare', Colonial Latin American Review 20:1 (2011). Not opened; the link is one of the results of the search for its title.",
+   "citation": "Alex Borucki, 'The Slave Trade to the Rio de la Plata, 1777-1812: Trans-Imperial Networks and Atlantic Warfare', Colonial Latin American Review 20:1 (2011), pp. 81-107, doi 10.1080/10609164.2011.552550. Seen only in search results",
    "type": "secondary",
-   "url": "https://core.ac.uk/download/480688554.pdf"
+   "url": "https://escholarship.org/uc/item/4f06s936"
   },
   {
    "id": "anuario_unr",
@@ -1975,25 +2060,90 @@
    "citation": "Article on the slave trade of Buenos Aires, 1580-1640. Seen only as a search result.",
    "type": "secondary",
    "url": "https://dialnet.unirioja.es/descarga/articulo/9295370.pdf"
+  },
+  {
+   "id": "parish2",
+   "citation": "Woodbine Parish, Buenos Ayres and the Provinces of the Rio de la Plata, 2nd edition (London, 1852), p. 69",
+   "type": "secondary",
+   "ref": "ia:ajl5931.0001.001.umich.edu",
+   "url": "https://archive.org/details/ajl5931.0001.001.umich.edu"
+  },
+  {
+   "id": "azarola",
+   "citation": "Luis Enrique Azarola Gil, Historia de Colonia del Sacramento, 1680-1828 (Montevideo, Barreiro y Ramos), pp. 34-41",
+   "type": "secondary",
+   "ref": "ia:AzarolaGilLHistoriadeColoniaElSacramento",
+   "url": "https://archive.org/details/AzarolaGilLHistoriadeColoniaElSacramento"
+  },
+  {
+   "id": "charlevoix2",
+   "citation": "Pierre Francois-Xavier de Charlevoix, The History of Paraguay, vol. II (Dublin, 1769), pp. 83-86",
+   "type": "secondary",
+   "ref": "ia:historyofparagua02char",
+   "url": "https://archive.org/details/historyofparagua02char"
+  },
+  {
+   "id": "biangardi",
+   "citation": "Nicolas Biangardi, 'Una nueva area para la region. Poblamiento y crecimiento economico en Maldonado (1755-1814)', Revista Uruguaya de Historia Economica 3:4 (2013), pp. 11-30, with a table after Juan Carlos Garavaglia (1987). Seen only as a search result",
+   "type": "secondary",
+   "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/4295/CONICET_Digital_Nro.4556_A.pdf?sequence=2&isAllowed=y"
+  },
+  {
+   "id": "camarda",
+   "citation": "Maximiliano Camarda, article on the merchants of the Rio de la Plata region, Historia Caribe 14:35 (2019), pp. 247-270. More than a million hides in 1783 and almost 700,000 in 1784. Seen only as a search result",
+   "type": "secondary",
+   "url": "https://www.redalyc.org/journal/937/93764708010/"
+  },
+  {
+   "id": "rosal",
+   "citation": "Miguel Angel Rosal, 'Manumisiones de esclavos en Buenos Aires (1600-1670)', Estudios Historicos 11. Seen only as a search result",
+   "type": "secondary",
+   "url": "https://estudioshistoricos.org/11/art.13%20-Manumisiones%20de%20esclavos%20en%20Buenos%20Aires%20(1600-1670)%20MIGUEL%20ROSAL.pdf"
+  },
+  {
+   "id": "gongora1622",
+   "citation": "Study of the growth of the province of Buenos Aires, citing the count of householders by Governor Diego de Gongora, 1622. Seen only as a search result",
+   "type": "secondary",
+   "url": "http://www.historiaparroquias.com.ar/document/la_evolucion_de_pba.pdf"
+  },
+  {
+   "id": "bew_notes",
+   "citation": "Alex Borucki, David Eltis and David Wheat, 'Notes on the Estimates of the Intra-American Slave Trade to the Spanish Americas', supplement to their article in American Historical Review 120 (2015). Read in full from the site, but not through the project's text checker",
+   "type": "secondary",
+   "url": "https://www.slavevoyages.org/documents/download/Notes_IntraAmerican_trade.docx"
+  },
+  {
+   "id": "bauza1",
+   "citation": "Francisco Bauza, Historia de la dominacion espanola en el Uruguay, vol. 1 (Montevideo, 1895), pp. 399-401",
+   "type": "secondary",
+   "ref": "ia:FranciscoBauzaHistoriaDeLaDominacionEspanolaEnElUruguay.Tomo1",
+   "url": "https://archive.org/details/FranciscoBauzaHistoriaDeLaDominacionEspanolaEnElUruguay.Tomo1"
+  },
+  {
+   "id": "garavaglia1970",
+   "citation": "Juan Carlos Garavaglia, El comercio virreinal, 1779-1784, thesis, Universidad de Buenos Aires, 1970, from the customs books of Buenos Aires and Montevideo. Library record seen only as a search result",
+   "type": "secondary",
+   "url": "https://repositoriosdigitales.mincyt.gob.ar/vufind/Record/Filo_7dd3b72a3364369e3f25ff575e9d4b4b"
   }
  ],
  "disputes": [
   "How much of the trade was hides? Travellers saw hides. Azara's customs averages for the 1790s put silver and gold at about 83 percent of the value sent to Spain. The common picture of a hide colony fits the land, not the ledger.",
-  "Hide exports. Parish reports 1,400,000 registered in 1783. Azara, who was there, says no year of free trade passed 800,000. One possible reason, not tested here, is that hides held back by the war were all registered at once in 1783. Wilcocke gives 825,609 to Spain in 1792 and 874,593 ox hides in 1796, so Azara's ceiling is slightly too low even for ordinary years.",
+  "Hide exports. Parish reports 1,400,000 registered in 1783. Azara, who was there, says no year of free trade passed 800,000. Both look wrong. Studies that use customs books have 1,069,578 for 1783, a peak that made up for the war years, and almost 700,000 for 1784. The library record of Garavaglia's thesis of 1970 has 1,064,978 for 1783. Wilcocke gives 825,609 to Spain in 1792 and 874,593 ox hides in 1796. We saw the customs figures only in search results.",
   "The 1744 census of the city gives 10,056 (Ravignani), 10,223 (the older printed total) or 11,118 (Trelles, with additions). Jesuit visitors about 1730 guessed 16,000 and 24,000, which the 1887 study rejects.",
   "Population in 1664: V. F. Lopez said 8,000. The 1887 study, from burials, says 4,000.",
   "Is Azara's trade table yearly? He says it is an average of five peace years. Moses (1919), using the same 47 ships and similar totals, read it as covering three years, 1792-95. Moses looks wrong. Parish prints an official average of 2,606,754 dollars of imports for 1792-96. Wilcocke lists 63 ships from Spain, with 2,853,944 piastres of goods, and 874,593 ox hides sent out, in the single year 1796.",
-  "The slave trade. SlaveVoyages counts 67,241 direct landings from Africa in all periods. Borucki puts all arrivals from 1585 to 1835 at 200,000 or more, because most came through Brazil.",
+  "The slave trade. SlaveVoyages estimates 67,241 people landed straight from Africa in all periods. Borucki, Eltis and Wheat (2015) add 128,354 brought by sea from Brazil, which makes 195,595. Borucki's table of 2021 reaches 202,723 for 1585-1835, with 91,853 straight from Africa. The widest gap is early: he counts 27,196 from Africa in 1585-1640, where SlaveVoyages has 699.",
   "How slaves were treated. Azara and Gillespie call it mild. Azara compares it with other nations' colonies and Gillespie with the West Indies, and Azara held slaves. Mass baptism without teaching, deaths in epidemics and flight to the Pampas are the other side.",
   "Who began the war of 1740? The cabildo blamed the Serranos. Falkner, a Jesuit who knew their chiefs, says Spanish militia first murdered peaceful and allied groups.",
   "The first founding is remembered through its enemies. Parish ties the place name La Matanza to Garay's battle of 1580. The editor of Schmidt ties it to the fight with the Querandi in 1536.",
-  "How many hides did the foreign ships of 1658 load? Acarete says 22 ships took 13,000 or 14,000 each, about 300,000 in all. He then values them at a little over 300,000 livres, or £33,500, at 7 or 8 reales a hide, which by our arithmetic fits well under 200,000."
+  "How many hides did the foreign ships of 1658 load? Acarete says 22 ships took 13,000 or 14,000 each, about 300,000 in all. He then values them at a little over 300,000 livres, or £33,500, at 7 or 8 reales a hide, which by our arithmetic fits well under 200,000.",
+  "The army that took Colonia in 1680. Azarola Gil counts 280 Spaniards and 3,050 Native men, almost all Guarani from the missions, with 4,000 horses. Bauza has 260 Spaniards and 3,000 Guarani. Wilcocke adds 4,000 Black, mulatto and encomienda Native men. Charlevoix, whom he seems to follow, says the governor could raise no more than 4,000 men, these groups included, and that most were on other duty. Wilcocke gives about 200 Portuguese dead, Azarola Gil 125."
  ],
  "gaps": [
   "No reliable count exists of the independent nations of the Pampas and the east bank at any date. Azara's 400 fighting men each for the Pampas and Charrua are guesses made after smallpox and war.",
   "A yearly series of hides from 1700 to 1778 was not found. Register-ship cargoes in the Archivo de Indias, and the tables in Moutoukias and in recent Argentine studies, would supply it.",
   "The amount of silver smuggled out before 1776 is unknown here. Zacarias Moutoukias, Contrabando y control colonial en el siglo XVII, is the study to open.",
-  "Elena de Studer, La trata de negros en el Rio de la Plata (1958), and Borucki's 2011 article could not be opened. They would replace the search-result figures for slave arrivals through Brazil.",
+  "Elena de Studer, La trata de negros en el Rio de la Plata (1958), and Borucki's articles of 2011 and 2021 could not be opened. The table in the 2021 article would replace the search-result figures for slave arrivals.",
   "Free Black people are not separated from the enslaved in the city census of 1778 as printed by Parish. The manuscript lists in Buenos Aires show status.",
   "Taxes collected at Buenos Aires and the yearly silver sent down from Potosi to pay the government were not found in a source we could open. The treasury accounts published by TePaske and Klein would settle it."
  ]

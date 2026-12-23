@@ -1,7 +1,7 @@
 {
  "id": "venezuela",
  "id_counter": {
-  "obs": 51,
+  "obs": 55,
   "eco": 10,
   "life": 15,
   "rel": 15,
@@ -491,9 +491,10 @@
    "value": 16000,
    "unit": "persons",
    "scope": "Caracas region",
-   "note": "A claim by Bishop Gonzalez de Acuna, not a count. Reported by Ferry. Do not chart it beside later figures.",
+   "note": "A claim by Bishop Gonzalez de Acuna, not a count, and by Ferry's account the only estimate there is. Seen only in search results. Do not chart it beside later figures.",
    "source_ids": [
-    "ferry"
+    "ferry",
+    "ferry1981"
    ],
    "verification": "search_snippet"
   },
@@ -505,9 +506,11 @@
    "value": 434850,
    "unit": "trees",
    "scope": "owned by Caracas residents, 1684 census",
-   "note": "On 167 haciendas. Other reports of the same census give 373,250 or 437,850.",
+   "note": "On 167 haciendas owned by people of the city, not the whole province. Ferry's book prints 434,850. For the same census his article of 1981 has 373,250 and Pinero's of 1988 has 437,850. Seen only in search results.",
    "source_ids": [
-    "ferry"
+    "ferry",
+    "ferry1981",
+    "pinero1988"
    ],
    "verification": "search_snippet"
   },
@@ -789,6 +792,71 @@
    ],
    "verification": "read_in_source",
    "evidence": "V. Trape or La Guayra, in 1797. A. Exports, value : 1,113,695 piastres Namely :— : INDIGO, |COTTON,| CACAO, | COFFEE, |TOBACCO|SUGAR,|HIDES,|CoPrER, Pounds. | Pounds. | Fanegas. | Pounds. | Pounds. | Cases. | Pieces.| Pounds. For Spain -]| 61,785} 50,285} 46,075 | 153,699|. .... bate 2,000 For the United States - - 2,256 | +00 4,024 FortheForeign W.L. Islands} 56,894] 57,711) 20,733 | 155,813 | 175,719 120,935 ' 107,996 1 70,832 | 309,512 1175,719 11,376"
+  },
+  {
+   "id": "venezuela/obs/052",
+   "metric": "people landed straight from Africa, documented voyages, to 1800",
+   "group": "african_enslaved",
+   "year": 1551,
+   "to": 1800,
+   "value": 27666,
+   "unit": "people in the period",
+   "scope": "all Venezuelan ports, Margarita included",
+   "note": "SlaveVoyages Trans-Atlantic database, read on the live site 2026-12-23. Only voyages with a surviving record, so a floor. Where a record gives no head count, the database fills in an average. With 1801-25 the total is 28,415: La Guaira 13,744, Caracas 6,356, Margarita 5,065, other places 3,250. Do not add to the legal entries or to anyone's estimate.",
+   "derived": true,
+   "formula": "188 + 4764 + 5577 + 4111 + 1103 + 3461 + 2854 + 829 + 182 + 4597 (25-year periods from 1551, all Venezuelan places added)",
+   "source_ids": [
+    "sv_ta"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "venezuela/obs/053",
+   "metric": "people landed from other American ports, documented voyages, to 1800",
+   "group": "african_enslaved",
+   "year": 1526,
+   "to": 1800,
+   "value": 20396,
+   "unit": "people in the period",
+   "scope": "all Venezuelan ports, Margarita included",
+   "note": "SlaveVoyages Intra-American database, read on the live site 2026-12-23. Only voyages with a surviving record, so a floor. Where a record gives no head count, the database fills in an average. With 1801-25 the total is 22,073, of which La Guaira had 15,793. Do not add to the legal entries or to anyone's estimate.",
+   "derived": true,
+   "formula": "80 + 243 + 92 + 186 + 332 + 76 + 1785 + 3216 + 6189 + 590 + 7607 (25-year periods from 1526, all Venezuelan places added)",
+   "source_ids": [
+    "sv_ia"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "venezuela/obs/054",
+   "metric": "people landed by all routes, estimate",
+   "group": "african_enslaved",
+   "year": 1526,
+   "to": 1811,
+   "value": 101000,
+   "unit": "people in the period, approximate",
+   "scope": "Venezuela",
+   "note": "Borucki's estimate of 2012, from the abstract. It was made when the database held only 11,500 landings straight from Africa; it now holds 28,415. No newer estimate was found.",
+   "source_ids": [
+    "borucki"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "venezuela/obs/055",
+   "metric": "enslaved Africans brought in legally, estimate",
+   "group": "african_enslaved",
+   "year": 1500,
+   "to": 1800,
+   "value": 50841,
+   "unit": "people in the period",
+   "scope": "Venezuelan provinces",
+   "note": "Brito Figueroa's own estimate, from licences and contracts: 6,595 in the sixteenth century, 10,147 in the seventeenth and 34,099 in the eighteenth. He thought smuggling, and runaways from foreign islands, could raise it to 190,000. Do not add to the database totals.",
+   "source_ids": [
+    "brito1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "entraron legalmente al territorio venezolano en el siglo XvI, 6.595 negros esclavos; en el siglo xvI1, 10.147, y en el siglo xvii, 34.099 negros. En to- tal, las comarcas venezolanas recibirían por vía de las licencias debidamente registradas y los asientos, 50.841 negros"
   }
  ],
  "economy": [
@@ -847,13 +915,14 @@
    "rank": 1,
    "labour": "enslaved Africans, after Native encomienda workers",
    "destination": "New Spain, then Spain; much smuggled",
-   "text": "An official estimate put the harvest of the province of Caracas at 135,000 fanegas: 33,000 eaten at home, 10,000 to other Spanish colonies, 77,000 to Spain and 15,000 smuggled to foreign colonies.",
-   "recalled_part": "Humboldt gives no date for the paper; it probably belongs to the 1790s. Mexico was the main buyer in the seventeenth century.",
+   "text": "An official report of 1797 put the harvest of the province of Caracas at 135,000 fanegas: 33,000 eaten at home, 10,000 to other Spanish colonies, 77,000 to Spain and 15,000 smuggled to foreign colonies.",
+   "recalled_part": "Mexico was the main buyer in the seventeenth century.",
    "source_ids": [
+    "humboldt4",
     "humboldt2"
    ],
    "verification": "read_in_source",
-   "evidence": "In an official document, taken from the papers of the minister of finance, the annual produce (la cosecha) of the province of Caracas is estimated at a hundred and thirty-five thousand fanegas of cacao; thirty-three thousand of which are for home consumption, ten thousand for other Spanish colonies, seventy-seven thousand for the mother-country, fifteen thousand for the illicit commerce with the French, English, Dutch, and Danish colonies"
+   "evidence": "the annual pro- duce (la cosecha) of the-province of Caraccas is estimated at a hundred and thirty-five thousand fanegas of cacao ; thirty-three thousand of which are for home consumption; ten thousand for other Spanish colonies ; seventy-seven thousand for the mother-country ; fifteen thousand for the illicit commerce with the French, English, Dutch, and Danish colonies. [...] Report (MS. ) of the Count of Casa Valencia, counsellor in the Department of the Indies, to Don Pedro Varela, minister of Real Hacienda, on the commerce of Caraccas, the 13th June, 1797 (fol. 46)."
   },
   {
    "id": "venezuela/eco/005",
@@ -1222,18 +1291,22 @@
   {
    "id": "venezuela/rel/007",
    "parties": [
-    "Native communities of the Caracas valleys",
+    "Native communities of the Venezuelan provinces",
     "Spanish encomenderos",
     "enslaved Africans"
    ],
    "from": 1580,
    "to": 1690,
    "nature": "forced_labour",
-   "text": "Cacao drove a change in the seventeenth century from Native encomienda labour to African slavery in the province of Caracas.",
+   "text": "Across the Venezuelan provinces African slavery gradually overtook Native labour as the main workforce, but did not end it. In Caracas in 1687 encomenderos fighting a ban on Native personal service said that their haciendas ran on it, and that many owners could not afford to buy enslaved people.",
+   "note": "Brito Figueroa writes of the whole country and gives no date. The change in Caracas province itself, its seventeenth-century date and the part cacao played are Ferry's, seen only in search results. The years 1580 to 1690 are a rough span, not dates found in a source.",
    "source_ids": [
+    "brito1",
     "ferry"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "La mano de obra esclava —en el caso del territorio venezo- lano— sustituye progresivamente y en términos cualitativos la mano de obra de los indígenas, que no desaparece, subsiste, pero no como la fuerza productiva fundamental, sino como un com- plemento del trabajo de los esclavos",
+   "evidence_2": "chos encomendcros beneficiaban sus haciendas con el servicio que tributaban los indios sus encomendados, de cuya falta re- sultará el perderse muchas de dichas haciendas por no tener sus dueños posibles para comprar esclavos"
   },
   {
    "id": "venezuela/rel/008",
@@ -1521,12 +1594,14 @@
    "to": 1793,
    "value": 77719,
    "unit": "fanegas per year, average",
-   "text": "Cacao from Caracas landed in Spain. Written in words.",
+   "text": "Cacao from Caracas landed in Spain.",
+   "note": "By year: 78,406 fanegas in 1789, 74,089 in 1790, 71,500 in 1791, 87,656 in 1792 and 76,983 in 1793. These average 77,727; Humboldt prints 77,719. The port of La Guaira recorded more cacao leaving; see disputes. The same figure is flow_cacao_coffee_cotton_hides/flw/005: draw one.",
    "source_ids": [
+    "humboldt4",
     "humboldt2"
    ],
    "verification": "read_in_source",
-   "evidence": "From 1789 to 1793, the importation of cacao from Caracas into Spain was, on an average, seventy-seven thousand seven hundred and nineteen fanegas a-year"
+   "evidence": "Accerding to the registers of the ports of Spain, the importation of cacao from Caraccas into the peninsula was in 1789 78,406 fanegas 88lbs. 1790 74,089 3 1791 71,500 43 1792 87,656 34 1793 — 76,983 — 4 Annual average 77,719 fanegas."
   },
   {
    "id": "venezuela/flw/005",
@@ -1688,13 +1763,19 @@
    "id": "venezuela/evt/003",
    "year": 1541,
    "title": "Nueva Cadiz destroyed",
-   "text": "An earthquake and storm wrecked Nueva Cadiz on Cubagua.",
-   "recalled_part": "The pearl beds were already spent. The accepted date is December 1541. Rojas, the source used, prints 1543.",
+   "text": "A great storm of rain and wind at Christmas 1541 levelled Nueva Cadiz on Cubagua. No stone house was left standing, and the people moved to Margarita.",
+   "note": "Reported by the royal court at Santo Domingo on 22 March 1542. The poet Castellanos, who lived through it, puts it about 1543 and says the island shook before and during the storm; Rojas repeats both. The court's letter mentions only rain and wind. French corsairs burned what was left in July 1543.",
+   "recalled_part": "The pearl beds were already nearly spent.",
    "source_ids": [
+    "nectario",
+    "castellanos",
     "rojas"
    ],
    "verification": "read_in_source",
-   "evidence": "En cierta mañana de 1543, Nueva Cádiz es víctima, no de los hombres, sino de las fuerzas de 1 Las Canas — Historia de las Indias. ORÍGENES VENEZOLANOS '31 la naturaleza. Estremécese Cubagua, y tras estola azo- ta el huracán"
+   "evidence": "De la isla de Cu- bagua tenemos nueva que esta Navidad pasada sobrevino una gran tempestad de aguas y vientos que la asoló toda, que no dejó casa de piedra en ella, de manera que, constreñidos de necesidad, se pa- saron a la isla de la Margarita",
+   "evidence_2": "Los corsarios franceses, en julio de 1543, destruyeron y quemaron lo que el ciclón del 25 de diciembre de 1541 había dejado de Cubagua",
+   "evidence_3": "Seria por el año de cuarenta Y tres con el millar y los quinientos, Cuando cierta señal nos representa Dravos y furiosos movimientos : Siguióse después desto tal tormenta Que hizo despertar los soñolientos",
+   "evidence_4": "Lo mejor y lo mas fortalecido Con la gran tempestad viene cayendo, La trabazón del techo mas asido Con fuerza del temblor se va rompiendo"
   },
   {
    "id": "venezuela/evt/004",
@@ -2072,22 +2153,80 @@
    "url": "https://publishing.cdlib.org/ucpressebooks/view?docId=ft5r29n9wb"
   },
   {
+   "id": "ferry1981",
+   "citation": "Robert J. Ferry, \"Encomienda, African Slavery, and Agriculture in Seventeenth-Century Caracas\", Hispanic American Historical Review 61:4 (1981). Seen as a search result only",
+   "type": "secondary",
+   "url": "https://read.dukeupress.edu/hahr/article/61/4/609/149282/Encomienda-African-Slavery-and-Agriculture-in"
+  },
+  {
+   "id": "pinero1988",
+   "citation": "Eugenio Pinero, \"The Cacao Economy of the Eighteenth-Century Province of Caracas and the Spanish Cacao Market\", Hispanic American Historical Review 68:1 (1988). Seen as a search result only",
+   "type": "secondary",
+   "url": "https://read.dukeupress.edu/hahr/article/68/1/75/147493/The-Cacao-Economy-of-the-Eighteenth-Century"
+  },
+  {
    "id": "borucki",
    "citation": "Alex Borucki, \"Trans-imperial History in the Making of the Slave Trade to Venezuela, 1526-1811\", Itinerario (2012). Seen as a search result only",
    "type": "secondary",
    "url": "https://escholarship.org/uc/item/5621s1qc"
   },
   {
+   "id": "borucki2024",
+   "citation": "Alex Borucki, \"Apuntes sobre el trafico de africanos y afrodescendientes esclavizados hacia Venezuela, 1526-1811\", Boletin de la Academia Nacional de la Historia 426 (Caracas, 2024). Seen as a search result only",
+   "type": "secondary",
+   "url": "https://escholarship.org/uc/item/8f97d1mm"
+  },
+  {
+   "id": "sv_ta",
+   "citation": "SlaveVoyages, Trans-Atlantic Slave Trade Database, people landed by place and 25-year period, summary tables viewed on the live site 2026-12-23",
+   "type": "dataset",
+   "url": "https://www.slavevoyages.org/voyage/database"
+  },
+  {
+   "id": "sv_ia",
+   "citation": "SlaveVoyages, Intra-American Slave Trade Database, people landed by place and 25-year period, summary tables viewed on the live site 2026-12-23",
+   "type": "dataset",
+   "url": "https://www.slavevoyages.org/american/database"
+  },
+  {
    "id": "corodiss",
    "citation": "UCLA dissertation on the Coro rising. Seen as a search result only",
    "type": "secondary",
    "url": "https://escholarship.org/uc/item/89g7p14s"
+  },
+  {
+   "id": "brito1",
+   "citation": "Federico Brito Figueroa, Historia economica y social de Venezuela, vol. 1 (Caracas: Universidad Central de Venezuela, 4th edition, 1979), pp. 83, 97",
+   "type": "secondary",
+   "ref": "ia:federico-brito-figueroa-historia-economica-y-social-de-venezuela-vol-I",
+   "url": "https://archive.org/details/federico-brito-figueroa-historia-economica-y-social-de-venezuela-vol-I"
+  },
+  {
+   "id": "nectario",
+   "citation": "Hermano Nectario Maria, Un gran santuario mariano de Venezuela: la Virgen del Valle de Margarita (1960), pp. 40-41 and 54, quoting letters in the Archive of the Indies",
+   "type": "secondary",
+   "ref": "ia:ungransantuariom00nect",
+   "url": "https://archive.org/details/ungransantuariom00nect"
+  },
+  {
+   "id": "castellanos",
+   "citation": "Juan de Castellanos, Elegias de varones ilustres de Indias, part 1, elegy 13 (written in the later sixteenth century; Madrid, 1857)",
+   "type": "primary",
+   "ref": "ia:elegias-de-varones-ilustres-de-indias-1",
+   "url": "https://archive.org/details/elegias-de-varones-ilustres-de-indias-1"
+  },
+  {
+   "id": "humboldt4",
+   "citation": "Humboldt, Personal Narrative, trans. Helen Maria Williams, vol. 4 (London, 1819), pp. 238-241 on the cacao trade of Caracas",
+   "type": "primary",
+   "ref": "ia:personalnarrati4humb",
+   "url": "https://archive.org/details/personalnarrati4humb"
   }
  ],
  "disputes": [
   "How many people were enslaved around 1800? Depons says 218,400. Humboldt calls that almost four times too great, and local experts in 1812 put it at no more than 62,000. Depons took a flat three tenths of the total, so the lower figure looks sounder.",
   "Total population around 1800: Depons 728,000; Humboldt 785,000 to 800,000. A later breakdown seen only in a search result reaches 975,000. All rest on church returns that missed people.",
-  "How many Africans were brought in? Search results for Borucki (2012) give about 11,500 landed directly from Africa in the Voyages database, but his own estimate is about 101,000 by all routes, much of it through Curacao and other colonies. The Company certificates count only legal entries.",
+  "How many Africans were brought in? Documented voyages alone show about 28,400 people landed straight from Africa and 22,100 from other American ports up to 1825 (SlaveVoyages, read in December 2026). In 2012 Borucki put all routes together at about 101,000, when the database held only 11,500 direct landings. A search result for his article of 2024 cites at least 62,310 people in the databases about 2022, a count and not a new estimate. That is more than the two database totals given here, and we did not find out why. Brito Figueroa has 50,841 legal entries and up to 190,000 with smuggling. The Company certificates count only legal entries. These overlap, so none can be added to another.",
   "The epidemic of about 1580: the relacion printed for Caracas says it took a third of the Native people; Oviedo y Banos (1723) says more than half.",
   "Was the Caracas Company good for the province? Its own book of 1765, Depons and Gil Fortoul credit it with growth. Rojas and the 1749 protesters saw a monopoly that paid growers too little. Depons adds that the Company itself smuggled with Curacao.",
   "Cacao exports before the Company: the certificates average about 21,400 fanegas a year for 1701-1730, while Humboldt says scarcely 30,000. For the Company years, 858,978 fanegas is cacao sent to Spain by the Company in 1730-48, and 869,247 is all registered exports in 1731-48.",
@@ -2097,17 +2236,20 @@
   "Guayana count of 1780: the parts sum to 20,616, but the printed total is 19,616.",
   "Pimentel's relacion is headed 1585 in the edition used, but is usually dated 1578.",
   "End of the Company: Gil Fortoul gives 1781 and Rojas 1775. It lost its monopoly in the early 1780s and merged into the Philippines Company in 1785 (recalled).",
-  "Worth of the pearls. Humboldt's average of over 800,000 piastres a year does not fit his own figure for the king's fifth, 15,000 ducats. A fifth of that size implies pearls worth about 75,000 ducats, unless most were smuggled. Do not chart the 800,000."
+  "Worth of the pearls. Humboldt's average of over 800,000 piastres a year does not fit his own figure for the king's fifth, 15,000 ducats. A fifth of that size implies pearls worth about 75,000 ducats, unless most were smuggled. Do not chart the 800,000.",
+  "When was Nueva Cadiz destroyed, and by what? The royal court at Santo Domingo wrote in March 1542 that a storm of rain and wind had levelled it the Christmas before. Castellanos, a survivor writing long afterwards, says about 1543, and that the island shook before and during the storm. Rojas repeats both. The court's letter, as printed, does not mention an earthquake, so in the sources read that part rests on the poet alone. French corsairs burned the ruins in July 1543, which may be how the dates were mixed up (our guess).",
+  "Cacao landed in Spain, or shipped from La Guaira? Humboldt prints both from customs registers. The ports of Spain counted 78,406 fanegas from Caracas in 1789 and 87,656 in 1792. The one port of La Guaira counted 103,855 leaving in 1789, destination not stated (another volume prints 103,655), and 100,592 leaving for Spain in 1792. Humboldt saw the mismatch himself and gave no cause. Cargo still at sea when the year ended may be part of it, but that is our guess. Do not put the two on one line."
  ],
  "gaps": [
   "No full census by colour and status was reached. John Lombardi, People and Places in Colonial Venezuela (1976), prints parish counts from 1771, and Bishop Marti's visita of 1771-84 would add more.",
   "Cacao exports for the seventeenth century, when Mexico was the main buyer. Eduardo Arcila Farias, Comercio entre Venezuela y Mexico (1950), and Ferry's study of Veracruz would settle them.",
   "The size of smuggling, in cacao and in people. By nature it is not in the registers. Dutch West India Company records for Curacao, used by Klooster and Borucki, are the best check.",
-  "SlaveVoyages has no separate Venezuela row in the tables used here, only the wider Spanish Caribbean mainland, so no regional African origins can be given.",
+  "The SlaveVoyages estimates have no separate row for Venezuela, only the wider Spanish Caribbean mainland. Its voyage databases do name Venezuelan ports and give the totals used here, but we did not break them down by African region, so no regional origins can be given.",
   "Encomienda and tribute numbers by nation. A search result cites 3,310 tributaries in 100 encomiendas but its date was not clear. Ferry's HAHR article (1981) would settle it.",
   "Native population in the sixteenth century outside the Caracas valleys. Only a wide modern range was found.",
   "Women's lives are thin here: the sources read were written by men, mostly officials and travellers. Marti's visita and court cases on slavery would help.",
   "Words of the rebels themselves, at Coro or in 1749. What was read comes from officials. The Coro trial papers in the Archivo General de Indias are the place to look.",
-  "Yearly cacao figures for 1749-64 exist in the Company's 1765 book, but the scan is too damaged to copy safely. The page images would fix this."
+  "Yearly cacao figures for 1749-64 exist in the Company's 1765 book, but the scan is too damaged to copy safely. The page images would fix this.",
+  "Seventeenth-century Caracas rests on Robert Ferry's work, which could not be opened. His book of 1989 and article of 1981 would show the bishop's letter behind the 16,000 enslaved people of 1674, and which total for the cacao trees of 1684 is right."
  ]
 }

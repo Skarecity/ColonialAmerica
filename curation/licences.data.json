@@ -835,7 +835,7 @@
     "corpus_items lists dossier items that rest on the marked or cross-referenced part of each table, matched by series, subject and year. It is a working list, not a guarantee that no other item uses them.",
     "Whether a bare historical figure can be under copyright is a legal question this check does not answer. The rule above is caution, not legal advice.",
     "The PDF files on www2.census.gov could not be opened from here, so the wording comes from the archive.org scans. Spacing from the scan has been normalised.",
-    "The table list was made in two steps. First we searched the source notes to chapter Z for \"copyright\", in two separate scans that gave the same 17 tables. Then we followed the cross-references in those notes (\"cited above\", \"see source for series\") and every other mention of the marked works. That added the 8 entries with linked_by, which quotes the wording that leads to the marked work.",
+    "The table list was made in two steps. First we searched the source notes to chapter Z for \"copyright\", in two separate scans that gave the same 17 tables: https://archive.org/details/historicalstatis00unit_0 and https://archive.org/details/HistoricalStatisticsOfTheUnitedStatesColonialTimesTo1970. Then we followed the cross-references in those notes (\"cited above\", \"see source for series\") and every other mention of the marked works. That added the 8 entries with linked_by, which quotes the wording that leads to the marked work.",
     "Population (Z 1-19) is not listed, and its source note has no copyright mark. It does say the table was compiled by Stella H. Sutherland \"chiefly from\" eight works, and two of those, Donnan's Documents and Sutherland's own Population Distribution, are marked elsewhere in the chapter. We read the table as new estimates made for this volume."
    ],
    "copyright_tables": [
@@ -854,6 +854,7 @@
      "series": "Z 146-149",
      "table": "Slave trade in Virginia, 1619-1767",
      "marked_source": "Donnan, Documents Illustrative of the History of the Slave Trade to America, vol. IV (1935). The mark follows the citation for 1619-1699. The figures for 1700-1767 cite the same volume without the mark, for 1727-1767 together with naval office lists.",
+     "applies_to": "All years",
      "corpus_items": [
       "virginia/obs/104",
       "virginia/obs/105",
@@ -949,6 +950,7 @@
      "series": "Z 432-435",
      "table": "Indigo and silk exported from South Carolina and Georgia, 1747-1788",
      "marked_source": "Z 432-434 for 1747-1775, except 1766 and 1768-1772: Gray, History of Agriculture in the Southern United States to 1860, vol. II (1933)",
+     "note": "Z 435 (silk) comes from Gray, vol. I, p. 187, cited above without a mark of its own. That makes it less certain, but treat it the same way.",
      "corpus_items": [
       "flow_rice_indigo_cochineal/obs/017",
       "flow_rice_indigo_cochineal/obs/018",

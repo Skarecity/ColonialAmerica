@@ -1,12 +1,12 @@
 {
  "id": "cuba",
  "id_counter": {
-  "obs": 47,
+  "obs": 51,
   "eco": 10,
-  "life": 15,
-  "rel": 15,
-  "moc": 10,
-  "flw": 12,
+  "life": 16,
+  "rel": 19,
+  "moc": 11,
+  "flw": 16,
   "evt": 14,
   "quo": 5
  },
@@ -419,7 +419,7 @@
    "value": 271,
    "unit": "persons",
    "scope": "El Cobre copper-mining village",
-   "note": "The Crown took over the mine and its slaves in the 1670s. The 1775 figure below counts the community, not all of it enslaved in the same way.",
+   "note": "The Crown took over the mine and its slaves in the 1670s, or perhaps in 1663; see the disputes. The 1775 figure below counts the community, not all of it enslaved in the same way.",
    "source_ids": [
     "diaz_review"
    ],
@@ -725,6 +725,66 @@
    ],
    "verification": "read_in_source",
    "evidence": "1777...Í..**... 1.027.213 1778 885,358"
+  },
+  {
+   "id": "cuba/obs/048",
+   "metric": "sugar shipped from Havana",
+   "group": "n/a",
+   "year": 1769,
+   "value": 30487,
+   "unit": "boxes (cajas)",
+   "scope": "port of Havana",
+   "note": "From loose papers Sagra found; the customs house kept no yearly record before 1786. He also gives 34,374 boxes for 1770 and 31,703 for 1771. The last digit of 1771 differs between scans.",
+   "source_ids": [
+    "gapb_sagra1831"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La Aduana conserva la nota de las esportaciones anuales de azúcar, he- chas por este puerto desde el año de 1786 (10). Las estracciones anteriores á esta época no son conocidas mas que de un modo vago. He hallado en pa- peles sueltos que en el ano de 1769 se estrageron 30.487 cajas; en 1770 34.374 y en 1771 31.703"
+  },
+  {
+   "id": "cuba/obs/049",
+   "metric": "population",
+   "group": "total",
+   "year": 1755,
+   "value": 150000,
+   "unit": "persons",
+   "scope": "whole island",
+   "note": "Round number, \"more or less\". A church historian gives it as one reason Bishop Morell asked for a second deputy. He does not say who counted. The passage gives no date; it stands between events of 1755 and early 1756. Most people lived in the west, especially in Havana.",
+   "source_ids": [
+    "gapc_leiseca"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ya la población de Cuba se elevaba más o menos a 150.000 habitantes, la mayor parte residente en la región occidental y especialmente en la Habana"
+  },
+  {
+   "id": "cuba/obs/050",
+   "metric": "population",
+   "group": "total",
+   "year": 1745,
+   "value": 12403,
+   "unit": "persons",
+   "scope": "Puerto Príncipe (now Camagüey)",
+   "note": "From the local register of souls, copied onto a plan of the town drawn in 1747. The source does not say whether the country around the town is counted. Free and enslaved are not separated.",
+   "source_ids": [
+    "gapc_callejas"
+   ],
+   "verification": "read_in_source",
+   "evidence": "tenia el Puerto del Principe, segin su padron, 12,403 almas"
+  },
+  {
+   "id": "cuba/obs/051",
+   "metric": "enslaved people",
+   "group": "african_enslaved",
+   "year": 1639,
+   "value": 269,
+   "unit": "people",
+   "scope": "El Cobre copper mines",
+   "note": "Men and women taken over by Francisco Salazar with the mines. The scan prints the year as “4639”.",
+   "source_ids": [
+    "gape_pezueladicc2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "tomó las minas en adminis- traeion en 4639. obligándose á pagar al fisco los 35,400 ducados que le debía la sucesión de Eguiluz. Posesionó- sele entonces de 269 esclavos de ambos sexos"
   }
  ],
  "economy": [
@@ -978,7 +1038,7 @@
    "id": "cuba/life/009",
    "aspect": "law",
    "period": "late 18th and 19th century",
-   "text": "Coartación: an enslaved person could have a price fixed and pay it off in parts. Turnbull describes buying a sixth of oneself, and with it one free day a week. He was told the people who managed it were few.",
+   "text": "Coartación: an enslaved person could have a price fixed and pay it off in parts. Turnbull, who visited in 1839, describes buying a sixth of oneself, and with it one free day a week. The British consul told him that the people who managed it were few.",
    "recalled_part": "This is a description from the late 1830s of a custom that is recorded in Cuba from the 16th century. Turnbull was an abolitionist.",
    "source_ids": [
     "turnbull"
@@ -1050,6 +1110,18 @@
    ],
    "verification": "read_in_source",
    "evidence": "The returns were now near 5000 men unfit for duty, and officers more in com- parifon ; and the fleet, I am told, had above 3000"
+  },
+  {
+   "id": "cuba/life/016",
+   "aspect": "towns",
+   "period": "before 1658",
+   "text": "El Caney, or San Luis, in the east was a Native town with its own chief and its own militia. The first chief was baptised Alonso Rodríguez. The last, Marcos Rodríguez, was a captain of the militia when he died in 1658.",
+   "source_ids": [
+    "gape_bachiller"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en la parte oriental todavía hasta nnestros dias se conservaban sus descendientes en el Caney ó San Luis de los Ca- neyes y en Jiguanú En Guaisaba ó Caneyes Abajo también sub- sistían por la protección de las leyes. Tenían milicias de las cua- les eran jefes sus principales vecinos. El Caney ó sea San Luis, 22 — 258 — se fundó en 1514 por los indios de Cuba para que vivieran civili- zados y con policía. Su casique se bautizó con el nombre de D. Alonso Rodríguez, y estaba casado con Da María Ma Cuba. El último casique fué Marcos Rodríguez, que era capitán de las Mi- licias y falleció en 1658",
+   "recalled_part": "Bachiller, writing in 1883, says the town was founded in 1514 but cites no document for it. He gives the first chief's wife as María Ma-Cuba, a name kept by local tradition."
   }
  ],
  "relations": [
@@ -1244,9 +1316,10 @@
     "Great Britain"
    ],
    "nature": "war",
-   "text": "On 29 June 1762 about 600 men came by boat to burn the British guns. Some 220 were killed, wounded or taken. The British officer noted that they were mostly 'Mulatos and Negros'.",
+   "text": "On 29 June 1762 about 600 men came by boat to burn the British guns. Some 220 were killed, wounded or taken. The British officer noted that they were mostly 'Mulatos and Negros'. He does not say who was free and who enslaved.",
    "from": 1762,
    "to": 1762,
+   "recalled_part": "That both free militiamen and enslaved men fought for the city is general knowledge.",
    "source_ids": [
     "journal1762"
    ],
@@ -1279,7 +1352,7 @@
    "nature": "resistance",
    "text": "The royal slaves of El Cobre had their own town council, and after a century of petitions and flight they won a royal edict of freedom.",
    "from": 1670,
-   "to": 1801,
+   "to": 1800,
    "recalled_part": "Sources date the edict to 1800 or 1801 (see disputes).",
    "source_ids": [
     "elcobre_ucsc"
@@ -1302,6 +1375,73 @@
    ],
    "verification": "read_in_source",
    "evidence": "A large number of the inhabit- ants who managed to escape came to Cuba, settled in the plains south-east of Habana, in the vicinity of Matanzas, in the hills of Santiago, and in the fields of Baracoa,^ and added a very indus- trious and intelligent element to the population. They suffered terribly in the uprising of 1808 against the French, and many went to New Orleans"
+  },
+  {
+   "id": "cuba/rel/016",
+   "parties": [
+    "Mining community of El Cobre",
+    "Spain"
+   ],
+   "from": 1663,
+   "to": 1700,
+   "nature": "resistance",
+   "text": "In 1663 a judge was sent to sell the copper mines of El Cobre. No buyer came, and the enslaved miners passed to the crown. “But in truth they belonged to no one from then on,” wrote the historian Pezuela. The mines were abandoned. The people paid only a small head tax, and their town, which had its own church, grew.",
+   "note": "Pezuela gives this order of events in his Diccionario. His Historia puts the crown's claim in the 1670s; see disputes.",
+   "source_ids": [
+    "gape_pezueladicc2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en 4 8 de abril 4663 se comisionó al juez de la Habana don Antonio Ortiz Ma- tienzo para que reconociera • el estado de las minas y las vendiera en póblica subasta. No se presentaron com- pradores; y aquellos esclavos pasaron al dominio de la Real Hacienda, acreedora de Saiazar por mas de su \\alor. Pero en realidad no lo fueron de nadie desde entonces; y volvieron á quedar las minas abandonadas y á cegarse sus escavaciones y sus pozos. Los cobreños descendientes de los esclavos de Efíui luz, no ((uedarou sujetos mas queá un moderado triouto de capitación desde la edad de 48 años hasta la de 50; y con su reproducción fueron aumen- tando el vecindario, dotado con una iglesia parroquial",
+   "recalled_part": "In the 1670s officials tried to sell the miners or move them away, and the miners answered with flight and petitions."
+  },
+  {
+   "id": "cuba/rel/017",
+   "parties": [
+    "Native towns of Guanabacoa and Jiguaní",
+    "Spanish officials in Cuba"
+   ],
+   "from": 1600,
+   "to": 1800,
+   "nature": "resistance",
+   "text": "Officials in Cuba dismissed Native towns such as Guanabacoa again and again as frauds. The towns went to court, and in defending their rights made and remade what it meant to be Native.",
+   "source_ids": [
+    "gape_paniagua"
+   ],
+   "verification": "search_snippet",
+   "recalled_part": "Jiguaní was settled only in 1701, according to Bachiller, so before then only Guanabacoa is meant."
+  },
+  {
+   "id": "cuba/rel/018",
+   "parties": [
+    "Free Black women of Havana",
+    "City officials of Havana",
+    "Spain"
+   ],
+   "from": 1623,
+   "to": 1623,
+   "nature": "law",
+   "text": "In 1623 free Black people of Havana petitioned the king about Corpus Christi. Married women were being made to go out and dance, and were fined if they refused. They were honourable women, the petition said, and not used to such things. It asked that neither they nor unmarried women living quietly at home be forced or fined. The king told the governor only to do what was fitting.",
+   "source_ids": [
+    "gape_konetzke2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Por parte de los more- nos horros de esa ciudad se me ha hecho relación que en las fiestas públicas que se hacen en ella, como son los días del Corpus y otras de solemnidad que se celebran, mandan a las morenas casadas que salgan por fuerza a las danzas y bailes, siendo como son mujeres honradas y no habituadas a cosas semejantes, y que cuando se ex- cusan de hacerlo, las llevan penas pecuniarias, sin incurrir en otro delito, habiendo gente soltera que lo pueda hacer, suplicándome fuese servido de mandar que las casadas y doncellas recogidas que no quieren hallarse en semejantes fiestas, no les obliguen a ello, ni las penen en cosa alguna, supuesto que de hallarse en ellas, sólo sir- ve de los inconvenientes y daños que se dejan considerar. Y ha- biéndose visto en mi Real Consejo de las Indias, he tenido por bien de dar la presente, por la cual os mando proveáis en lo aquí referido lo que convenga"
+  },
+  {
+   "id": "cuba/rel/019",
+   "parties": [
+    "Francisco José de Jaca and Epifanio de Moirans, Capuchins",
+    "Church and slave owners of Havana"
+   ],
+   "from": 1681,
+   "to": 1681,
+   "nature": "resistance",
+   "text": "In 1681 officials deported two Capuchin friars, Francisco José de Jaca and Epifanio de Moirans, from Cartagena and Cumaná to Cuba. In Havana they preached against slavery and refused absolution to slave owners and their wives. Each wrote a treatise against it. They were imprisoned, and Moirans was later tried and deported to Spain.",
+   "source_ids": [
+    "gape_sunshine2010",
+    "gape_lenhart1946"
+   ],
+   "verification": "search_snippet"
   }
  ],
  "mother_country": [
@@ -1422,6 +1562,19 @@
    ],
    "verification": "read_in_source",
    "evidence": "estado de insurrección del reino de Nueva-España impidió hacer, no solo el comercio reciproco, sino que privó ab- solutamente á la Habana.de los situados"
+  },
+  {
+   "id": "cuba/moc/011",
+   "from": 1784,
+   "to": 1799,
+   "text": "The silver Mexico sent to Havana was not all for Cuba. Sagra lists what it came to, one year with another, as 3,536,074 pesos. Cuba's own lines are tobacco bought for the Crown, the navy, and the garrisons and forts of Havana and Santiago: about 1.8 million pesos. The rest went to Puerto Rico, Santo Domingo, Florida, Louisiana, Pensacola, the Mosquito coast and business in Philadelphia.",
+   "recalled_part": "The dates are approximate: Sagra writes of the last years of the 18th century.",
+   "note": "The lines add up exactly to this total. An earlier reading from a poorer scan had 200,000 for the Havana garrison and a total of 3,636,074; the clearer scan has 290,000, which Humboldt also gives, and 3,536,074.",
+   "source_ids": [
+    "sagra2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "quedar reducida la situación, un año con otro, á lo siguiente: Para todas las atenciones de la plaza asi comunes como estraordinarías. 290.000 Para las fortificaciones y el aumento por 6 años 179.407 Para tabacos, por consignación antigua, 500.0CO Para la Marina 700.000 Para suplementos á las posesiones de Mosquitos.., 80.00& 1 Para la negociación de Filadelfia 50.000 Parala plaza de Cuba , 145.978 Para Puerto-Rico • 276.896 A la misma con destino á obras...... 100.000 Para Sto. Domingo por consignación antigua............ 274.893 Para la Florida, desde la paz de Versalles 66.666, pero desde 8 de agosto de 1794 se aumentó á 151.031 Para la Luisiana, incluso el fuerte de la Movila. 537.869 A la misma para compras de tabacos que se remitian á Europa.. 210.000 •> Para Panzacola 40.000 Total #3.536.074"
   }
  ],
  "flows": [
@@ -1547,14 +1700,15 @@
    "to_place": "cuba",
    "value": 10700,
    "unit": "people brought in, as Aimes reports",
-   "text": "Aimes's figure for five months. Later historians put it much lower (see disputes). Do not add it to the SlaveVoyages figure for 1751-75, which covers the same months.",
+   "text": "Aimes's claim for the first five months. He cites a letter that the Crown attorney at Havana wrote on 21 April 1763.",
+   "note": "Kept as a record of the older claim: do not draw it, and do not add it to anything. Modern historians, seen only in search results, put the sales at about a third of this for the whole ten months, and one says the number rests on a faulty calculation. See flw/013 and disputes.",
    "from": 1762,
    "to": 1763,
    "source_ids": [
     "aimes"
    ],
    "verification": "read_in_source",
-   "evidence": "In the first five months the English brought in 10,700 bozales, or negroes fresh from Africa, seUing them pubUcly to citizens for use on the haciendas at ninety- pesos each"
+   "evidence": "In the first five months the English brought in 10,700 bozales, or negroes fresh from Africa, seUing them pubUcly to citizens for use on the haciendas at ninety- pesos each [...] MS., Arch, de Ind., Est. 84, Caj. 7, Leg. 13. Habana, 21 Abril, 1763. El Fiscal Dn. Juan Ldpez Gamarra da cuenta de la Introduc- cion de negros"
   },
   {
    "id": "cuba/flw/009",
@@ -1563,15 +1717,16 @@
    "to_place": "cuba",
    "value": 21598828,
    "unit": "pesos in the period",
-   "text": "Sums entered at Havana. Sagra complained that the money from Mexico never came complete. ",
+   "text": "All the Mexican subsidy money entered at Havana, not Cuba's own income. Sagra says it also paid for other provinces attached to the Havana government. He complained that it never came complete.",
+   "note": "For the most part the same money as flow_silver_gold/flw/009, which gives what Veracruz shipped to Havana, Puerto Rico and Louisiana in 1766-78. Draw one of the two and never add them. Do not add subsidies of Puerto Rico, Santo Domingo, Florida or Louisiana from other dossiers either: Sagra's total already includes money for other provinces.",
    "from": 1766,
    "to": 1774,
-   "recalled_part": "Part of it was passed on to the navy and to other garrisons such as Florida and Puerto Rico, so it is not all Cuban income.",
+   "recalled_part": "Those other provinces included Florida and Puerto Rico.",
    "source_ids": [
     "sagra"
    ],
    "verification": "read_in_source",
-   "evidence": "Desde 1766 á 1774 $21.598.828 Desde 1775 í 1788 36.140.518 57.739.346"
+   "evidence": "Desde 1766 á 1774 $21.598.828 Desde 1775 í 1788 36.140.518 57.739.346 [...] los capitales que recibía de Méjico bajo el nombre de situados, para cubrir sus atencionei^ propias y proveer á las de otras provincias que eran anexas á su Gobierno"
   },
   {
    "id": "cuba/flw/010",
@@ -1580,15 +1735,17 @@
    "to_place": "cuba",
    "value": 36140518,
    "unit": "pesos in the period",
-   "text": "Sums entered at Havana. Sagra complained that the money from Mexico never came complete. The peak was 8,468,973 pesos in 1783, during the war against Britain. The yearly column as scanned adds up to about 600,000 pesos less than this printed total.",
+   "text": "All the Mexican subsidy money entered at Havana, not Cuba's own income. The peak was 8,468,973 pesos in 1783, during the war against Britain. Sagra says most of the great sums of 1779-84 paid for the expeditions of Bernardo de Gálvez and other generals.",
+   "note": "The fourteen yearly figures add up exactly to 36,140,641, the total printed under them, when two scans are read together; the summary below prints 36,140,518. Overlaps flow_silver_gold/flw/009 (1766-78) and flw/010 (1779-91), which give what Veracruz shipped to Havana, Puerto Rico and Louisiana. They are much larger for these years; the silver dossier's disputes compare them. Draw one source or the other and never add them. Do not add subsidies of Puerto Rico, Santo Domingo, Florida or Louisiana from other dossiers either, such as puerto_rico_trinidad/flw/006 (1778): Sagra's total already includes money for other provinces.",
    "from": 1775,
    "to": 1788,
-   "recalled_part": "Part of it was passed on to the navy and to other garrisons.",
+   "recalled_part": "Gálvez's campaigns took British West Florida.",
    "source_ids": [
-    "sagra"
+    "sagra",
+    "sagra2"
    ],
    "verification": "read_in_source",
-   "evidence": "Desde 1766 á 1774 $21.598.828 Desde 1775 í 1788 36.140.518 57.739.346"
+   "evidence": "Desde 1766 á 1774 $21.598.828 Desde 1775 í 1788 36.140.518 57.739.346 [...] Las grandes remesas que dejo mencionadas desde 1779 á 1784 se destinaron [...] en 8tt mayor p^e^ i costear v&rias espediciones qoe hizo D. Bernardo de Galveí^, Gobernador de Nueva-Orleans y otros generales"
   },
   {
    "id": "cuba/flw/011",
@@ -1597,7 +1754,8 @@
    "to_place": "cuba",
    "value": 49845661,
    "unit": "pesos in the period",
-   "text": "Entered at Havana from July 1788 to May 1799. Sagra adds only 565,497 pesos for 1799 to January 1807, which makes his printed total of 50,411,158. So the money almost dried up after 1799. A statement printed in 1804 gave far more for 1799-1804, but Sagra did not accept it. The half year July-December 1788 may also be in the row for 1775-88.",
+   "text": "All the Mexican subsidy money entered at Havana from July 1788 to May 1799, not Cuba's own income. Sagra adds only 565,497 pesos for 1799 to January 1807, which makes his printed total of 50,411,158. So the money almost dried up after 1799. A statement printed in 1804 gave far more for 1799-1804, but Sagra did not accept it. The half year July-December 1788 may also be in the row for 1775-88.",
+   "note": "Largely the same money as flow_silver_gold/flw/011 and central_mexico/flw/004 (Cuba alone, 1788-92 and about 1791), as the subsidies of Puerto Rico, Santo Domingo, Florida and Louisiana in flow_silver_gold/flw/012 to flw/015, and, for 1788-91, as flow_silver_gold/flw/010. Not to be drawn or added together with any of them. See disputes. Sagra's list of what the money was for is in cuba/moc/011.",
    "from": 1788,
    "to": 1799,
    "source_ids": [
@@ -1622,6 +1780,78 @@
    ],
    "verification": "read_in_source",
    "evidence": "Tabaco en tama y polvo remitido por la Factoría á las administra* cienes de Earopa* d^sde el año de 1761 hasta fin de 1612; consignación que ha entrado anualmente en su tesorería; principal y costos de su elaboración; valor que se supone habrá producido su venta en Europa, graduando á 40 rs. vn* Ubra, y utilidad liquida que habrá producido á la Real Hacienda. Costos de fabrica' Productot de la Utilidad líquida á Arrohaa remitidas^ eionr vento, la Real Hacienda* Consignación. X^ ' J •^\" 3.986.522"
+  },
+  {
+   "id": "cuba/flw/013",
+   "commodity": "enslaved people sold during the British occupation",
+   "from_place": "african_origins",
+   "to_place": "cuba",
+   "low": 3100,
+   "high": 3500,
+   "unit": "people brought in over ten months",
+   "text": "Modern estimates for the whole occupation. Borucki, Eltis and Wheat gave 3,500 in 2015 and 3,100 in 2020. Elena Schneider takes up a Cuban historian's 3,200 and rounds it to about 3,500.",
+   "note": "Seen only in search results. How many came straight from Africa and how many by way of Jamaica is not known, so the mapped origin is a stand-in. Do not add this to flw/008, which counts the same sales, or to flw/003, which may include some of the same people.",
+   "from": 1762,
+   "to": 1763,
+   "source_ids": [
+    "borucki2015",
+    "borucki2020",
+    "schneider2020"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "cuba/flw/014",
+   "commodity": "sugar",
+   "from_place": "cuba",
+   "to_place": "spain",
+   "from": 1748,
+   "to": 1753,
+   "value": 173800,
+   "unit": "quintals a year",
+   "text": "A table of what Cuba sent Spain each year. Sugar was worth 7,994,786 livres in Europe, six times the king’s tobacco. This is far more than any other source we read allows for the years before 1762. See the disputes.",
+   "source_ids": [
+    "gapb_raynal1780v6t"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Des Produéhions , de l'Or @ de l’Argent envoyés chaque année, depuis 1748 jufqu'en 1753; par l'Ifle de Cuba à l'Efpagne ; leur valeur dans le lieu … 18,750 Tabac. 862,380 344,952 80,848 92397 9 | semrcenssnre| errorerenrs 13293 | rss 1,382,052 1,293,57C 173,800 Sucre. 3,907:393 1,998,696 | runs [rene $93961114,990| 7,994. 6,079,034| 7:994,786"
+  },
+  {
+   "id": "cuba/flw/015",
+   "commodity": "sugar, half white and half raw",
+   "from_place": "cuba",
+   "to_place": "spain",
+   "from": 1775,
+   "to": 1780,
+   "low": 200000,
+   "high": 250000,
+   "unit": "quintals a year",
+   "text": "By the late 1770s, says Raynal, Spain drew this much from Cuba every year and still had to buy from foreigners.",
+   "note": "The source gives the numbers in words. The years are our reading of \"now\" in a book of 1780 that uses figures up to 1777.",
+   "source_ids": [
+    "gapb_raynal1780v6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La métropole en reçoit annuellement depuis deux cens jufqu'à deux cens cinquante mille quintaux , moitié blanc & moitié brut. Ce n'eft pas tout ce que fes habitans en peuvent confommer : mais ils feront difpenfés de re- courir aux marchés étrangers"
+  },
+  {
+   "id": "cuba/flw/016",
+   "commodity": "sugar",
+   "from_place": "havana",
+   "to_place": "spain",
+   "from": 1740,
+   "to": 1760,
+   "value": 5250,
+   "unit": "arrobas a year (upper limit)",
+   "text": "Under the monopoly of the Royal Company of Havana, three ships a year came from Spain. In any four years they carried away less than 21,000 arrobas of sugar.",
+   "note": "The source gives the numbers in words. Sagra says the Company lasted 14 years; his source for its founding is an order of December 1740. The span here follows Aimes, already in this dossier, who gives 1740 to 1760.",
+   "derived": true,
+   "formula": "less than 21,000 arrobas in four years; 21,000 / 4 = 5,250 a year",
+   "source_ids": [
+    "gapb_sagra1831"
+   ],
+   "verification": "read_in_source",
+   "evidence": "no ofreció en los 14 años de su existencia ventaja alguna al pais. Por sus registros y otros documentos consta, que en su miserable época, solo venían de España para la provisión de la Isla, tres em- barcaciones por año; que la esíraccion de azúcar no llegaba en un cuatrienio, á veinte y un mil arrobas"
   }
  ],
  "events": [
@@ -1764,14 +1994,17 @@
   },
   {
    "id": "cuba/evt/013",
-   "year": 1801,
+   "year": 1800,
+   "date": "7 April 1800",
    "title": "El Cobre freed",
-   "text": "The royal slaves of the copper village obtained an edict of freedom.",
-   "recalled_part": "The university page says 1800; other accounts date the decree to 1801.",
+   "text": "A royal decree of 7 April declared the people of El Cobre free. The Council of the Indies had reported on their long case the October before.",
+   "recalled_part": "Other accounts, seen only as search results, date the decree to 1801.",
    "source_ids": [
+    "pezuela_dic2",
     "elcobre_ucsc"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "en 34 de octubre de 4799 elevó al rey un razonado in- forme, cuyas proposiciones, análogas á la civilización y espíritu de la época, fueron aprobadas por real cédula de 7 de abril del siguiente' ario.-^Desde su inmediata publicación, quedaron declarados libres los cobreños y con- tinuaron avecindados en el pueblo."
   },
   {
    "id": "cuba/evt/014",
@@ -1976,28 +2209,152 @@
    "citation": "64 Parishes (Louisiana Endowment for the Humanities), Refugee Revolution",
    "type": "secondary",
    "url": "https://64parishes.org/refugee-revolution"
+  },
+  {
+   "id": "borucki2015",
+   "citation": "Alex Borucki, David Eltis and David Wheat, \"Atlantic History and the Slave Trade to Spanish America\", American Historical Review 120 (2015). Seen only as a search result",
+   "type": "secondary",
+   "url": "https://www.institutomora.edu.mx/Documentos_RHITMO/Atlantic-History-and-the-Slave-Trade-to-Spanish-America.pdf"
+  },
+  {
+   "id": "borucki2020",
+   "citation": "Alex Borucki, David Eltis and David Wheat (eds), From the Galleons to the Highlands: Slave Trade Routes in the Spanish Americas (2020). Seen only as a search result",
+   "type": "secondary",
+   "url": "https://caseriodelosnegros.org/wp-content/uploads/2024/09/Borucki-Eltis-y-Wheat-2020.pdf"
+  },
+  {
+   "id": "schneider2020",
+   "citation": "Elena Schneider, \"Routes into Eighteenth-Century Cuban Slavery\", in From the Galleons to the Highlands (2020), pp. 249-274, citing López Mesa (Rábida 19, 2000). Seen only as a search result",
+   "type": "secondary",
+   "url": "https://history.berkeley.edu/sites/default/files/schneider_routes_into_18c_cuban_slavery_published.pdf"
+  },
+  {
+   "id": "cushion2013",
+   "citation": "Stephen Cushion, paper of 2013 on the slave trade during the British occupation of Havana, School of Advanced Study, University of London. Abstract seen only as a search result; used in disputes",
+   "type": "secondary",
+   "url": "https://sas-space.sas.ac.uk/4913"
+  },
+  {
+   "id": "gapb_raynal1780v6",
+   "citation": "Guillaume-Thomas Raynal, Histoire philosophique et politique des établissemens et du commerce des Européens dans les deux Indes, vol. 6 (Geneva: Pellet, 1780).",
+   "type": "primary",
+   "ref": "ia:histoirephilosop06raynuoft",
+   "url": "https://archive.org/details/histoirephilosop06raynuoft"
+  },
+  {
+   "id": "gapb_raynal1780v6t",
+   "citation": "Guillaume-Thomas Raynal, Histoire philosophique et politique des établissemens et du commerce des Européens dans les deux Indes, vol. 6 (Geneva: Pellet, 1780), a copy bound with its folding tables.",
+   "type": "primary",
+   "ref": "ia:histoirephilosop06rayn_7",
+   "url": "https://archive.org/details/histoirephilosop06rayn_7"
+  },
+  {
+   "id": "gapb_sagra1831",
+   "citation": "Ramón de la Sagra, Historia económico-política y estadística de la isla de Cuba (Havana, 1831), a clearer scan of the same edition.",
+   "type": "secondary",
+   "ref": "ia:historiaeconomic00sagr",
+   "url": "https://archive.org/details/historiaeconomic00sagr"
+  },
+  {
+   "id": "gapc_leiseca",
+   "citation": "Juan Martín Leiseca, Apuntes para la historia eclesiástica de Cuba (Havana, 1938)",
+   "type": "secondary",
+   "ref": "ia:apuntesparalahis00leis",
+   "url": "https://archive.org/details/apuntesparalahis00leis"
+  },
+  {
+   "id": "gapc_callejas",
+   "citation": "José María Callejas, Historia de Santiago de Cuba (manuscripts of 1823, ed. Fernando Ortiz, Havana, 1911)",
+   "type": "secondary",
+   "ref": "ia:historiadesantia0000jose",
+   "url": "https://archive.org/details/historiadesantia0000jose"
+  },
+  {
+   "id": "gape_pezueladicc2",
+   "citation": "Jacobo de la Pezuela, Diccionario geográfico, estadístico, histórico de la isla de Cuba, vol. 2. Madrid, 1863.",
+   "type": "secondary",
+   "ref": "ia:diccionariogeog00pezugoog",
+   "url": "https://archive.org/details/diccionariogeog00pezugoog"
+  },
+  {
+   "id": "gape_bachiller",
+   "citation": "Antonio Bachiller y Morales, Cuba primitiva: origen, lenguas, tradiciones e historia de los indios de las Antillas Mayores y las Lucayas. 2nd ed. Havana, 1883.",
+   "type": "secondary",
+   "ref": "ia:cubaprimitivaori00bach",
+   "url": "https://archive.org/details/cubaprimitivaori00bach"
+  },
+  {
+   "id": "gape_paniagua",
+   "citation": "John Paul Paniagua, \"Contesting Indigeneity in Colonial Cuba\", William and Mary Quarterly 81:3 (2024), 531-566. Abstract only.",
+   "type": "secondary",
+   "url": "https://doi.org/10.1353/wmq.2024.a933654"
+  },
+  {
+   "id": "gape_konetzke2",
+   "citation": "Richard Konetzke, ed., Colección de documentos para la historia de la formación social de Hispanoamérica, 1493-1810, vol. 2 (1593-1690). Madrid, 1958.",
+   "type": "primary",
+   "ref": "ia:konetzke-r.-comp.-coleccion-de-documentos-para-la-historia-de-la-formacion-socia_202308",
+   "url": "https://archive.org/details/konetzke-r.-comp.-coleccion-de-documentos-para-la-historia-de-la-formacion-socia_202308"
+  },
+  {
+   "id": "gape_bacardi1",
+   "citation": "Emilio Bacardí y Moreau, Crónicas de Santiago de Cuba, vol. 1. Used in disputes",
+   "type": "secondary",
+   "ref": "ia:EmilioBacardiCronicasDeSantiagoDeCubaTI",
+   "url": "https://archive.org/details/EmilioBacardiCronicasDeSantiagoDeCubaTI"
+  },
+  {
+   "id": "gape_sunshine2010",
+   "citation": "Edward R. Sunshine, review of Epifanio de Moirans, Siervos libres: una propuesta antiesclavista a finales del siglo XVII, ed. Miguel Anxo Pena González (2007), Hispanic American Historical Review (2010). Text seen in an index record.",
+   "type": "secondary",
+   "url": "https://doi.org/10.1215/00182168-2010-006"
+  },
+  {
+   "id": "gape_lenhart1946",
+   "citation": "John M. Lenhart, \"Capuchin Champions of Negro Emancipation in Cuba (1681-1685)\", Franciscan Studies (1946). Opening lines only, seen in an index record.",
+   "type": "secondary",
+   "url": "https://consensus.app/papers/details/w:c43721ee-a15a-4cd1-bf8f-7143ae21e0b6/"
+  },
+  {
+   "id": "sagra2",
+   "citation": "Ramón de la Sagra, Historia económico-política y estadística de la isla de Cuba (Havana, 1831), second scan, which reads more clearly",
+   "type": "primary",
+   "ref": "ia:historiaeconomic00sagr",
+   "url": "https://archive.org/details/historiaeconomic00sagr"
+  },
+  {
+   "id": "pezuela_dic2",
+   "citation": "Jacobo de la Pezuela, Diccionario geográfico, estadístico, histórico de la isla de Cuba, vol. 2 (Madrid, 1863), article Cobre",
+   "type": "secondary",
+   "ref": "ia:diccionariogeog00pezugoog",
+   "url": "https://archive.org/details/diccionariogeog00pezugoog"
   }
  ],
  "disputes": [
   "The 1774 census. Aimes and Sagra give classes that add up to 171,620. Humboldt prints 170,370 in one table (from Raynal, dated 1775) and 170,862 in another, and says he cannot answer for it.",
   "How complete the censuses were. The 1791-92 census counted about 272,000. Humboldt thought the truth could not be less than 362,700, and for 1804 put the island at 432,080 or more. The 1811 estimate of 600,000 is above the 1817 census of 553,033. A chart should show census counts and estimates differently.",
-  "Population around 1600. Nineteenth-century writers give nearly 16,000 for 1580 and 50,000 for 1602 (Turnbull) and over 20,000 for about 1610 (Pezuela). Aimes thought such figures at least double the truth, since a count of about 1620 found 6,974. A modern estimate for 1608 is about 10,000.",
+  "Population around 1600. Turnbull gives nearly 16,000 for 1580 and 50,000 for 1602, not counting Native Cubans, and Pezuela gives over 20,000 for about 1610. Aimes thought such figures at least double the truth, since a count of about 1620 found 6,974. A modern estimate for 1608 is about 10,000.",
   "What the British occupation did. An old story says it woke Cuba up. Aimes already rejected this in 1907: 'the real development of Cuba began much earlier'. Recent work (Elena Schneider, The Occupation of Havana) stresses Black defenders and the slave trade that Spain itself expanded afterwards.",
-  "How many Africans the British sold in Havana in 1762-63. Aimes says 10,700. Later historians, from memory, give figures of about 3,000 to 4,000. We could not check these. SlaveVoyages finds only 8,388 people landed in Cuba straight from Africa in the whole of 1751-75, which also makes 10,700 in five months look high unless most came by way of other islands.",
+  "How many Africans the British sold in Havana in 1762-63. Aimes (1907) says 10,700 in five months. Modern historians, seen only in search results, say 3,100 to 3,500 over the whole ten months: Borucki, Eltis and Wheat (3,500 in 2015, 3,100 in 2020) and Elena Schneider, who builds on López Mesa's 3,200. Stephen Cushion also doubts the old number: the British commander licensed one Liverpool trader, John Kennion, to bring in 2,000 people. SlaveVoyages finds only 8,388 people landed straight from Africa in the whole of 1751-75. We use the modern range.",
   "The size of the slave trade before 1790. SlaveVoyages counts only ships straight from Africa (8,388 landed in 1751-75). Humboldt's Havana figures and Aimes add people brought from Jamaica and by contract, about 30,900 for 1763-89 without the British sales. The two measure different things.",
   "How open the road to freedom was. Spanish law and custom let people buy themselves by instalments, and Humboldt and Arango call this mild. But Humboldt himself says such laws were often evaded, and Turnbull was told the number of coartados was insignificant.",
-  "When El Cobre was freed. The University of California page says a royal edict in 1800; other accounts give a decree of 1801.",
+  "When El Cobre was freed. Pezuela dates the decree 7 April 1800, and the University of California page also says 1800; other accounts give 1801.",
   "Humboldt in English. Thrasher's 1856 translation, made for American readers who wanted to annex Cuba, left out the chapter on slavery. Humboldt protested in public (from memory). Use the Spanish or French text for anything on slavery.",
-  "Island total in the 1750s. A search result says the 35,286 people of the Santiago district were 20.1% of Cuba at Bishop Morell's visit of 1755-57, which would mean about 175,600. That is more than the 1774 census found (171,620). We could not open the paper, so the figure is not entered.",
-  "The Mexican subsidy. Sagra's sums for 1788-99 come to about 4.6 million pesos a year. A Mexican treasury account of about 1791 (see the central Mexico dossier) allots Cuba 1,285,978 a year for navy, army and forts. Sagra says the money also paid for the tobacco monopoly and for 'other points of America', which may explain part of the gap. Do not add Havana's sums to the subsidies of Santo Domingo, Puerto Rico or Florida: some of that money passed through Havana."
+  "How many people Cuba had in the 1750s. Leiseca says about 150,000. A search result says the 35,286 people of the Santiago district were 20.1% of the island at Bishop Morell's visit of 1755-57, which would mean about 175,600. We could not open the paper. Humboldt says the island \"did not contain over 200,000 inhabitants, in 1762\". The first full census, of 1774, found 171,620, which makes 175,600 for the 1750s look high. None of the figures for the 1750s is a printed count. A range of 150,000 to 175,000 is as close as we can get.",
+  "The Mexican subsidy. Four figures measure different things. A Mexican treasury account of about 1791 gives Cuba 1,285,978 pesos a year for navy, army and forts (central Mexico dossier). Humboldt's 1,826,000 for 1788-92 (silver dossier) is that sum plus 500,000 for tobacco sent to Spain and 40,000 for ships on the Mosquito coast. Sagra's 3,536,074 a year adds what Havana passed on to Puerto Rico, Santo Domingo, Florida, Louisiana and others. What Havana really took in from July 1788 to May 1799 averages about 4.6 million a year. That last gap, about a million a year, is not explained in the sources we read; war fleets may be part of it. Draw one figure only.",
+  "Cuban sugar before 1762. The sources disagree more than tenfold. Sagra, from the papers of the Royal Company of Havana, has less than 21,000 arrobas in four years, so about 5,250 a year at most. Aimes has 21,000 a year, perhaps from the same papers misread. Pezuela has under 20,000 a year in 1760, from more than a hundred mills, and took it as proof that most of the crop went to foreigners. Humboldt’s 13,000 boxes a year for 1760-63 come to about 208,000 arrobas at 16 to the box. Raynal’s 173,800 quintals a year for 1748-53 come to about 695,000. The low figures may count only the Company’s own cargoes. None of them counts smuggling.",
+  "Havana around 1770. Sagra’s loose papers have 30,487 boxes in 1769, 34,374 in 1770 and about 31,700 in 1771. Humboldt has an average of 50,000 for 1770-78. The two fit only if exports rose sharply after 1771.",
+  "Who marched on Santiago from El Cobre, and when? Pezuela's Historia (vol. 2) says it was Governor Villalobos. Driven out by a judge named Roa, he gathered more than nine hundred men there, half of them from Bayamo, and took the city back. Bacardí's Crónicas (vol. 1) has Roa come from El Cobre with some 300 men, among them Black people, mulattoes and Native men of El Caney. Both agree that Villalobos got the city back with men from Bayamo and sent Roa to Seville as a prisoner. Pezuela's Diccionario reads as if this began in December 1690; Bacardí puts it under 1692. Pezuela used the officials' letters in Seville; Bacardí names no source.",
+  "When did the crown take over the people of El Cobre? Pezuela's two books differ. His Diccionario has the enslaved miners pass to the royal treasury when no one bid for the mines, after April 1663. His Historia (vol. 2) says that 275 people, of every age and both sexes, were declared slaves of the king to recover a bond under Governor Magaña, who took office in May 1670. A review of María Elena Díaz's book in the Journal of Caribbean History says that the crown confiscated the mine in 1670. She worked from court, notary and census records, so 1670 is the safer date."
  ],
  "gaps": [
-  "No reliable island-wide count between the partial count of about 1620 and Bishop Morell's visit of 1755-57. The full text of the visit (La visita eclesiástica, ed. García del Pino) would settle mid-century totals by class.",
+  "No reliable island-wide count was found between the partial count of about 1620 and the census of 1774. For the 1750s there is no split into white, enslaved, free and Native people. Bishop Morell's report of 1755-57 lists each parish, but only pieces of it were seen; the full text (La visita eclesiástica, ed. García del Pino) would settle it. For Native people we have one town: a search extract of an article on Jiguaní (eumed.net, 2014) gives 588 people in 102 houses there in 1756, without saying how many were Native.",
   "How many people lived in Cuba before 1511. No source we could open gives a defensible number; archaeology and Las Casas would have to be weighed.",
   "How many people bought or were given freedom, year by year. Notarial records in Havana (Archivo Nacional de Cuba) and the studies of Alejandro de la Fuente and Ariela Gross would settle it. We only have a snippet of 82 cases for Havana in 1601-10.",
   "Smuggled tobacco, hides and enslaved people. By nature uncounted. Leví Marrero, Cuba: economía y sociedad, gathers the evidence.",
-  "Sugar before 1760 in one unit. Manuel Moreno Fraginals, El ingenio, has yearly tables; we could not open it.",
+  "Sugar before 1760 in one unit. Manuel Moreno Fraginals, El ingenio, has yearly tables; we could not open it. The Royal Company of Havana's own accounts, 1740-60, would show how much sugar it really sent to Spain. They are probably in the Archivo General de Indias in Seville.",
   "Voices of enslaved and Native people in their own words. The petitions of El Cobre (Archive of the Indies, used by María Elena Díaz) are the best place to look.",
-  "Daily life of women, free and enslaved, is thin here. Parish registers and wills in the Ecclesiastical and Secular Sources for Slave Societies archive would help."
+  "Daily life of women, free and enslaved, is thin here. Parish registers and wills in the Ecclesiastical and Secular Sources for Slave Societies archive would help.",
+  "Guanabacoa, El Caney and El Cobre in the seventeenth century are known here mostly from nineteenth-century histories and from abstracts. María Elena Díaz's book on El Cobre, Paniagua's article and the town papers in the Archive of the Indies (Santo Domingo) would give people's own words. We could not open them, nor Lilyam Padrón Reyes's studies of the Native militias of eastern Cuba (Temas Americanistas 43, 2019)."
  ]
 }

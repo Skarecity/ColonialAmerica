@@ -1,7 +1,7 @@
 {
  "id": "rio_sao_paulo_south",
  "id_counter": {
-  "obs": 40,
+  "obs": 49,
   "eco": 8,
   "life": 13,
   "rel": 12,
@@ -370,7 +370,7 @@
    "value": 60000,
    "unit": "people",
    "scope": "Rio Grande do Sul",
-   "note": "Probably too high; see disputes.",
+   "note": "A round figure, written in words, from a history of 1819. Two totals are reported for 1803: 59,142 and 36,721. They seem to count different things, so this one is neither confirmed nor ruled out. See disputes.",
    "derived": true,
    "formula": "sixty thousand",
    "source_ids": [
@@ -380,64 +380,145 @@
    "evidence": "whole population of this province was about sixty-thou-— Jwetige. 820d in 1801"
   },
   {
+   "id": "rio_sao_paulo_south/obs/041",
+   "metric": "population",
+   "group": "total",
+   "year": 1803,
+   "value": 59142,
+   "unit": "people",
+   "scope": "Rio Grande do Sul captaincy",
+   "note": "Disputed. A book of 1922 reports this as a count made under Governor Silva Gama. The governor's own letter gives 36,721 for a count of the same year. We do not know what the larger figure takes in. See disputes.",
+   "source_ids": [
+    "census1920"
+   ],
+   "verification": "read_in_source",
+   "evidence": "arrolamento levado a effeito, em 1803, na administração do governador chefe de esquadra Paulo José da Silva Gama, Visto como o referido censo accusou a existência de 59.142 habitantes no terri- tório da Capitania"
+  },
+  {
+   "id": "rio_sao_paulo_south/obs/049",
+   "metric": "population",
+   "group": "total",
+   "year": 1803,
+   "value": 36721,
+   "unit": "people",
+   "scope": "Rio Grande do Sul captaincy: people on the registers of 14 parishes, without infants under one or line troops",
+   "note": "From Governor Silva Gama's own letter and table. He added that more than 4,000 men moved about the country from one beef-salting works to another, with no fixed home. He reckoned the whole at over 40,000. The Missions, taken from Spain in 1801, are not among the 14 parishes. The table is headed 1803. The letter, as printed, is dated 5 December 1804.",
+   "source_ids": [
+    "fee1981",
+    "mulhall"
+   ],
+   "verification": "read_in_source",
+   "evidence": "mappa da popu- lação d'esta capitania em que V.Ex. vera o total de 36721 habitantes de ambos os sexos, não entrando n'este numero a tropa de linha e os que não chegão a anno de idade; este mappa & tirado pelos assentos das freguezias, porem os melhores praticos d'esta campanha me assegurão haver para cima de quatro mil homens que andão no campo pelas xarqueadas, e sem domicilio certo, e que por este motivo não tem assento em freguezia alguma, pelo que se póde julgar haver mais de quarenta mil habitantes n'esta capitania"
+  },
+  {
+   "id": "rio_sao_paulo_south/obs/042",
+   "metric": "population",
+   "group": "total",
+   "year": 1814,
+   "value": 70656,
+   "unit": "people",
+   "scope": "Rio Grande do Sul captaincy",
+   "note": "A count, with the seven Missions. It includes 3,691 infants under one, who are not split by group. Mulhall (1873) prints the same total and its parts.",
+   "source_ids": [
+    "census1920",
+    "mulhall"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Em 1814, no primeiro anno do governo de D. Diogo m Souza, effectuou-se um novo inquérito da população de S. Pedro do Rio Grande do Sul, subindo a 70.656 o numero de habitantes recenseados"
+  },
+  {
+   "id": "rio_sao_paulo_south/obs/043",
+   "metric": "population",
+   "group": "total",
+   "year": 1819,
+   "value": 92180,
+   "unit": "people",
+   "scope": "Rio Grande do Sul captaincy",
+   "note": "An estimate by Antônio Rodrigues Veloso de Oliveira, raised by up to a quarter for people the lists left out. The lists themselves had 73,095 in 1818.",
+   "source_ids": [
+    "census1920"
+   ],
+   "verification": "read_in_source",
+   "evidence": "estimativa do conselheiro Vel- r,oso, segundo o qual a cifra da população deveria attingir a 92.180 habitantes, dos quaes 63.927 livres e 28.253 escravos"
+  },
+  {
+   "id": "rio_sao_paulo_south/obs/044",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1819,
+   "value": 28253,
+   "unit": "people",
+   "scope": "Rio Grande do Sul captaincy",
+   "note": "From the same estimate: 31 percent of the total.",
+   "source_ids": [
+    "census1920"
+   ],
+   "verification": "read_in_source",
+   "evidence": "estimativa do conselheiro Vel- r,oso, segundo o qual a cifra da população deveria attingir a 92.180 habitantes, dos quaes 63.927 livres e 28.253 escravos"
+  },
+  {
    "id": "rio_sao_paulo_south/obs/025",
    "metric": "population",
    "group": "european",
-   "year": 1820,
-   "value": 32000,
+   "year": 1814,
+   "value": 32300,
    "unit": "people",
    "scope": "Rio Grande do Sul captaincy, with the Missions",
-   "note": "Reported to Saint-Hilaire in July 1820 by the customs inspector. The figures may describe an earlier count, about 1814. The source's words are 'free men of colour' and 'enslaved men of colour'.",
+   "note": "From the census of 1814. Infants under one, 3,691 in all, were counted apart, so this is a little low. In 1820 a customs inspector gave Saint-Hilaire the same census as if it were current, with whites rounded to 32,000.",
    "source_ids": [
+    "mulhall",
     "sthilaire"
    ],
    "verification": "read_in_source",
-   "evidence": "população se ele- va a 32.000 brancos, 5.399 homens de cor livres, 20.611 homens de cor escravizados, e 8.655 índios"
+   "evidence": "In 1814 the population was found to be 70,656, made up in this manner : — Whites .... . 32,300 Slaves .... . 20,611 Indians .... . 8,655 Free coloured people . . 5,399 Infants under a year . . 3,691 70,656 [...] 32.000 brancos, 5.399 homens de cor livres, 20.611 homens de cor escravizados, e 8.655 índios. Nas Missões, em particular, contam-se 6.395 índios e 824 brancos"
   },
   {
    "id": "rio_sao_paulo_south/obs/026",
    "metric": "population",
    "group": "african_free",
-   "year": 1820,
+   "year": 1814,
    "value": 5399,
    "unit": "people",
    "scope": "Rio Grande do Sul captaincy, with the Missions",
-   "note": "Reported to Saint-Hilaire in July 1820 by the customs inspector. The figures may describe an earlier count, about 1814. The source's words are 'free men of colour' and 'enslaved men of colour'.",
+   "note": "From the census of 1814. Infants under one, 3,691 in all, were counted apart, so this is a little low. The source's words are 'free coloured people'. In 1820 a customs inspector gave Saint-Hilaire this figure as if it were current.",
    "source_ids": [
+    "mulhall",
     "sthilaire"
    ],
    "verification": "read_in_source",
-   "evidence": "população se ele- va a 32.000 brancos, 5.399 homens de cor livres, 20.611 homens de cor escravizados, e 8.655 índios"
+   "evidence": "In 1814 the population was found to be 70,656, made up in this manner : — Whites .... . 32,300 Slaves .... . 20,611 Indians .... . 8,655 Free coloured people . . 5,399 Infants under a year . . 3,691 70,656 [...] 32.000 brancos, 5.399 homens de cor livres, 20.611 homens de cor escravizados, e 8.655 índios. Nas Missões, em particular, contam-se 6.395 índios e 824 brancos"
   },
   {
    "id": "rio_sao_paulo_south/obs/027",
    "metric": "population",
    "group": "african_enslaved",
-   "year": 1820,
+   "year": 1814,
    "value": 20611,
    "unit": "people",
    "scope": "Rio Grande do Sul captaincy, with the Missions",
-   "note": "Reported to Saint-Hilaire in July 1820 by the customs inspector. The figures may describe an earlier count, about 1814. The source's words are 'free men of colour' and 'enslaved men of colour'.",
+   "note": "From the census of 1814. Infants under one, 3,691 in all, were counted apart, so this is a little low. In 1820 a customs inspector gave Saint-Hilaire this figure as if it were current.",
    "source_ids": [
+    "mulhall",
     "sthilaire"
    ],
    "verification": "read_in_source",
-   "evidence": "população se ele- va a 32.000 brancos, 5.399 homens de cor livres, 20.611 homens de cor escravizados, e 8.655 índios"
+   "evidence": "In 1814 the population was found to be 70,656, made up in this manner : — Whites .... . 32,300 Slaves .... . 20,611 Indians .... . 8,655 Free coloured people . . 5,399 Infants under a year . . 3,691 70,656 [...] 32.000 brancos, 5.399 homens de cor livres, 20.611 homens de cor escravizados, e 8.655 índios. Nas Missões, em particular, contam-se 6.395 índios e 824 brancos"
   },
   {
    "id": "rio_sao_paulo_south/obs/028",
    "metric": "population",
    "group": "indigenous",
-   "year": 1820,
+   "year": 1814,
    "value": 8655,
    "unit": "people",
    "scope": "Rio Grande do Sul captaincy, with the Missions",
-   "note": "Reported to Saint-Hilaire in July 1820 by the customs inspector. The figures may describe an earlier count, about 1814. The source's words are 'free men of colour' and 'enslaved men of colour'.",
+   "note": "From the census of 1814. Infants under one, 3,691 in all, were counted apart, so this is a little low. Of these, 6,395 lived in the seven Missions. In 1820 a customs inspector gave Saint-Hilaire both figures as if they were current.",
    "source_ids": [
+    "mulhall",
     "sthilaire"
    ],
    "verification": "read_in_source",
-   "evidence": "população se ele- va a 32.000 brancos, 5.399 homens de cor livres, 20.611 homens de cor escravizados, e 8.655 índios"
+   "evidence": "In 1814 the population was found to be 70,656, made up in this manner : — Whites .... . 32,300 Slaves .... . 20,611 Indians .... . 8,655 Free coloured people . . 5,399 Infants under a year . . 3,691 70,656 [...] 32.000 brancos, 5.399 homens de cor livres, 20.611 homens de cor escravizados, e 8.655 índios. Nas Missões, em particular, contam-se 6.395 índios e 824 brancos"
   },
   {
    "id": "rio_sao_paulo_south/obs/029",
@@ -481,7 +562,7 @@
    "value": 45656,
    "unit": "people",
    "scope": "São Paulo captaincy, without the capital",
-   "note": "Too low. It left out almost all enslaved people and some free ones. Do not join it to the later points.",
+   "note": "Too low. It left out almost all enslaved people and some free ones. Do not join it to the later points. The capital is missing too.",
    "source_ids": [
     "marcilio_web"
    ],
@@ -496,7 +577,7 @@
    "value": 141041,
    "unit": "people",
    "scope": "São Paulo captaincy, without the capital",
-   "note": "22,751 households, 6.2 people each.",
+   "note": "22,751 households, 6.2 people each. Do not join it to the whole-captaincy totals.",
    "source_ids": [
     "marcilio_web"
    ],
@@ -511,12 +592,75 @@
    "value": 170754,
    "unit": "people",
    "scope": "São Paulo captaincy, without the capital",
-   "note": "27,633 households, 6.1 people each.",
+   "note": "27,633 households, 6.1 people each. Do not join it to the whole-captaincy totals.",
    "source_ids": [
     "marcilio_web"
    ],
    "verification": "search_snippet",
    "evidence": "1808 170.754 27.633 6.1"
+  },
+  {
+   "id": "rio_sao_paulo_south/obs/045",
+   "metric": "population",
+   "group": "total",
+   "year": 1777,
+   "value": 116975,
+   "unit": "people",
+   "scope": "São Paulo captaincy, whole",
+   "note": "Written in words. The captaincy then took in what is now Paraná.",
+   "derived": true,
+   "formula": "one hundred and sixteen thousand nine hundred and seventy-five",
+   "source_ids": [
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1777, the population of the Captaincy [...] amounted to one hundred and sixteen thousand nine hundred Raarites and seventy-five; in 1811, it had reached to two hundred thousand four hundred and eight; in 1812, two hundred and five thousand six hundred and sixty-seven; in 1813“, two hundred and nine thousand two hundred and eighteen"
+  },
+  {
+   "id": "rio_sao_paulo_south/obs/046",
+   "metric": "population",
+   "group": "total",
+   "year": 1805,
+   "value": 193729,
+   "unit": "people",
+   "scope": "São Paulo captaincy, whole",
+   "note": "Given by Senator Nicolau Vergueiro, as reported in 1922. The captaincy then took in what is now Paraná.",
+   "source_ids": [
+    "census1920"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Segundo o senador Nicolau Pereira de Campos Vergueiro (i), contava S. Paulo, em 1805, o total de 193.729 habitantes"
+  },
+  {
+   "id": "rio_sao_paulo_south/obs/047",
+   "metric": "population",
+   "group": "total",
+   "year": 1813,
+   "value": 209218,
+   "unit": "people",
+   "scope": "São Paulo captaincy, whole",
+   "note": "Southey dates it 1813, the year it was printed. The history of 1922 thinks the count was probably made in 1811.",
+   "source_ids": [
+    "census1920",
+    "southey3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A população total da Capitania era de 209.218 habitantes, dos quaes 160.968 livres e 48.250 escravos"
+  },
+  {
+   "id": "rio_sao_paulo_south/obs/048",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1813,
+   "value": 48250,
+   "unit": "people",
+   "scope": "São Paulo captaincy, whole",
+   "note": "From the same count: 23 percent of the total.",
+   "source_ids": [
+    "census1920"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A população total da Capitania era de 209.218 habitantes, dos quaes 160.968 livres e 48.250 escravos"
   },
   {
    "id": "rio_sao_paulo_south/obs/034",
@@ -1337,10 +1481,11 @@
    "from_place": "paraguay",
    "to_place": "rio_sao_paulo_south",
    "from": 1628,
-   "to": 1639,
+   "to": 1632,
    "value": 30000,
    "unit": "people, minimum, whole period",
    "text": "The Spanish king said Paulistas had carried off more than 30,000 people from Guairá alone. The figure rests on Jesuit complaints.",
+   "note": "1639 is the year of the king's edict that repeats this figure, not of the raids, which emptied Guairá in 1628-1632. The same people are in flow_native_enslavement/flw/002 (30,000-60,000), tupi_guarani_amazon/flw/005 and paraguay/flw/009 (15,000 in 1629). Count once.",
    "derived": true,
    "formula": "thirty thousand",
    "source_ids": [
@@ -1595,13 +1740,13 @@
    "id": "rio_sao_paulo_south/evt/014",
    "year": 1807,
    "title": "Rio Grande becomes a full captaincy",
-   "text": "Varnhagen says a decree of 25 February 1807 raised Rio Grande do Sul to a captaincy general. Its capital, Porto Alegre, then had only 6,035 people.",
+   "text": "A decree of 25 February 1807 raised Rio Grande do Sul from a dependent government to a captaincy general. The first governor's commission, which repeats the decree, is dated 19 September 1807. That may be why some books give September. Its capital, Porto Alegre, then had only 6,035 people.",
    "source_ids": [
+    "pinheiro1839",
     "varnhagen"
    ],
    "verification": "read_in_source",
-   "evidence": "por decreto de 25 de fevereiro de 1807, elevára todo o districto á cathegoria de capitania geral, com o titulo de Capitania de S. Pedro [...] A capital passou a ser em Porto-Alegre, povoação apenas então de 6.035 almas",
-   "recalled_part": "Other accounts date the change to September 1807."
+   "evidence": "decreto de 25 de Fevereiro de 1807 , que de governo subalterno o elevou a capitania geral [...] copia da patente , na qual se achão inseridas as forças do Decreto da creaçAo da capitania , com o vencimento do soldo de quinze mil cruzados em cada hum anno , datada de 19 de Septembro de 1807 [...] A capital passou a ser em Porto-Alegre, povoação apenas então de 6.035 almas"
   },
   {
    "id": "rio_sao_paulo_south/evt/015",
@@ -1775,11 +1920,39 @@
    "url": "https://archive.org/details/10220531bsb"
   },
   {
+   "id": "pinheiro1839",
+   "citation": "José Feliciano Fernandes Pinheiro, Visconde de S. Leopoldo, Annaes da Provincia de S. Pedro, 2nd ed. (Paris, 1839), pp. 261-262 and 286-287",
+   "type": "secondary",
+   "ref": "ia:annaesdaprovinc00pinhgoog",
+   "url": "https://archive.org/details/annaesdaprovinc00pinhgoog"
+  },
+  {
    "id": "varnhagen",
    "citation": "F. A. de Varnhagen, Historia Geral do Brazil, 2nd ed., vol. 2 (1877)",
    "type": "secondary",
    "ref": "ia:varnhagen-historia-geral-do-brazil-t.-2-1877",
    "url": "https://archive.org/details/varnhagen-historia-geral-do-brazil-t.-2-1877"
+  },
+  {
+   "id": "census1920",
+   "citation": "Directoria Geral de Estatística, Recenseamento do Brazil realizado em 1 de Setembro de 1920, vol. 1, Introducção (Rio de Janeiro, 1922). Its history of earlier counts, province by province",
+   "type": "secondary",
+   "ref": "ia:recenseamento1920intro",
+   "url": "https://archive.org/details/recenseamento1920intro"
+  },
+  {
+   "id": "fee1981",
+   "citation": "Fundação de Economia e Estatística, De Província de São Pedro a Estado do Rio Grande do Sul: Censos do RS 1803-1950 (Porto Alegre, 1981), section 1.1 (1803-62), printing Governor Silva Gama's letter and his parish table for 1803",
+   "type": "secondary",
+   "ref": "ia:de-provincia-ide-sao-pedro-a-estado-do-rs-vol-1-1981",
+   "url": "https://archive.org/details/de-provincia-ide-sao-pedro-a-estado-do-rs-vol-1-1981"
+  },
+  {
+   "id": "mulhall",
+   "citation": "Michael G. Mulhall, Rio Grande do Sul and its German Colonies (London: Longmans, Green, 1873), pp. 27-29, giving the counts of 1803 and 1814",
+   "type": "secondary",
+   "ref": "ia:riograndedosulit00mulhuoft",
+   "url": "https://archive.org/details/riograndedosulit00mulhuoft"
   },
   {
    "id": "capistrano",
@@ -1826,16 +1999,18 @@
   "How big was Rio in 1808? Luccock counted houses and reached 60,000. He had been told 80,000. Mawe reports 100,000, and Southey repeats it. An encyclopedia figure of about 43,000 for 1799 makes the lowest estimate the most likely.",
   "How many people did the raiders take from Guairá? Southey says one nine-month expedition brought back 1,500. The king's edict speaks of more than 30,000 in all. The first may count only one party, and the second rests on Jesuit complaints. Neither is a register.",
   "How big was the 1628 army? Governor Céspedes said 900 Paulistas and 3,000 Tupi, and Southey says about 2,000 Tupi. Montoya said there were fewer than 250 Paulistas, and that Céspedes had inflated the number to scare the missions out of resisting.",
-  "Rio Grande do Sul's population: Southey gives 60,000 for 1801 and 40,000 Black people alone in 1808. The customs inspector's detailed figures, passed on in 1820, add up to only 66,665, with 20,611 enslaved. Southey's numbers look too high.",
+  "How many people lived in Rio Grande do Sul about 1803? Southey says about 60,000 in 1801, and a book of 1922 reports 59,142 from a count of 1803. But Governor Silva Gama's own letter gives 36,721, in a table by parish that adds up. It leaves out infants under one, line troops and over 4,000 men with no fixed home, and he put the whole at more than 40,000. It does not list the Missions, taken from Spain in 1801, where Fernandes Pinheiro, the province's first historian, thought there were 14,000 people at most. With the roving men and the Missions added, the sum comes near 55,000. So the two totals may simply count different things. That is our inference: the book of 1922 does not say what its figure takes in.",
+  "Southey says there were 40,000 Black people in Rio Grande do Sul in the year the court moved to Brazil. That looks too high. The census of 1814 has 20,611 enslaved people and 5,399 free people of colour, and an estimate for 1819 has 28,253 enslaved.",
   "Southey says gold registered at Rio in 1792 weighed 360,000 pounds. That is impossible. He probably misread a value in pounds sterling. We leave it out and use the almanac's figure for 1798.",
-  "Household counts for 1585 differ between two Jesuits writing in the same year. Anchieta gives São Vicente 50 and Santos 100. Cardim gives each 80."
+  "Household counts for 1585 differ between two Jesuits writing in the same year. Anchieta gives São Vicente 50 and Santos 100. Cardim gives each 80.",
+  "São Paulo about 1810. Southey gives 200,408 people for 1811. The history of 1922 cites 200,478 for 1808, from Warden and from Spix and Martius. This looks like one count, miscopied and given two dates. We use neither."
  ],
  "gaps": [
   "No count of Native people held in São Paulo in the 1600s, when they were the main workforce. The printed Inventarios e testamentos, used by John Monteiro in Negros da Terra (1994), would give numbers per estate and prices.",
   "No full table of Rio city or captaincy by colour and legal status. The parish returns of 1779 and 1799, printed in the journal of the Instituto Histórico e Geográfico Brasileiro, would settle it.",
-  "The São Paulo captaincy series leaves out the capital and was seen only in search results. Marcílio's Crescimento demografico e evolucao agraria paulista (2000) has the full tables.",
+  "Marcílio's São Paulo series for 1765, 1798 and 1808 leaves out the capital and was seen only in search results. Whole-captaincy totals for 1777, 1805 and 1813 are here from older books. Her Crescimento demográfico e evolução agrária paulista (2000) has the full tables.",
   "No yearly series of gold passing through Rio in the 1700s. Virgílio Noya Pinto and Michel Morineau worked from fleet manifests and consular reports.",
-  "No early southern census was reached. Dario Scott's 2017 study of the Rio Grande population maps of 1780-1810 would replace Southey's round figure.",
+  "The first southern counts are thin. That of 1803 is here by total, not by colour or status, and we could not trace how the rival figure of 59,142 was reached. That of 1814 is here only for the whole captaincy: the book of 1981 prints it by parish, but the scan loses the numbers. Dario Scott's 2017 study of the Rio Grande population maps of 1780-1810 should help with the first.",
   "The voices of the Tamoio, Guarani and Africans here come through Jesuits, travellers and officials. Letters the Guarani wrote during the war of the 1750s survive and should be added."
  ]
 }

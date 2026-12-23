@@ -1,7 +1,7 @@
 {
  "id": "delaware",
  "id_counter": {
-  "obs": 38,
+  "obs": 46,
   "eco": 10,
   "life": 15,
   "rel": 14,
@@ -277,7 +277,7 @@
    "value": 700,
    "unit": "people",
    "scope": "Delaware; enslaved and free together",
-   "note": "Historical Statistics series Z 12: scholars' estimate of \"Negro\" people, enslaved and free, in the table's wording. The scan scrambles the table; the column was reconciled against printed totals in research/data/us_population_z1_19.csv. The series falls to 478 in 1730 while the colony grows, which is an artefact of the estimates.",
+   "note": "Historical Statistics series Z 12: scholars' estimate of \"Negro\" people, enslaved and free, in the table's wording. The scan scrambles the table; the column was reconciled against printed totals in research/data/us_population_z1_19.csv. The series falls to 478 in 1730 while the colony grows, which is an artefact of the estimates: in 1728 Sussex County alone had 241 Black people by a local count.",
    "source_ids": [
     "hs_z"
    ],
@@ -292,7 +292,7 @@
    "value": 1035,
    "unit": "people",
    "scope": "Delaware; enslaved and free together",
-   "note": "Historical Statistics series Z 12: scholars' estimate of \"Negro\" people, enslaved and free, in the table's wording. The scan scrambles the table; the column was reconciled against printed totals in research/data/us_population_z1_19.csv. Almost certainly far too low: the 1790 census found 12,786 Black people in Delaware, against 2,996 here for 1780.",
+   "note": "Historical Statistics series Z 12: scholars' estimate of \"Negro\" people, enslaved and free, in the table's wording. The scan scrambles the table; the column was reconciled against printed totals in research/data/us_population_z1_19.csv. Almost certainly far too low: the 1790 census found 12,786 Black people in Delaware, against 2,996 here for 1780. Do not draw it. Patience Essah's later estimates are among these observations.",
    "source_ids": [
     "hs_z"
    ],
@@ -307,7 +307,7 @@
    "value": 1733,
    "unit": "people",
    "scope": "Delaware; enslaved and free together",
-   "note": "Historical Statistics series Z 12: scholars' estimate of \"Negro\" people, enslaved and free, in the table's wording. The scan scrambles the table; the column was reconciled against printed totals in research/data/us_population_z1_19.csv. Almost certainly far too low: the 1790 census found 12,786 Black people in Delaware, against 2,996 here for 1780.",
+   "note": "Historical Statistics series Z 12: scholars' estimate of \"Negro\" people, enslaved and free, in the table's wording. The scan scrambles the table; the column was reconciled against printed totals in research/data/us_population_z1_19.csv. Almost certainly far too low: the 1790 census found 12,786 Black people in Delaware, against 2,996 here for 1780. Do not draw it. Patience Essah's later estimates are among these observations.",
    "source_ids": [
     "hs_z"
    ],
@@ -322,7 +322,7 @@
    "value": 2996,
    "unit": "people",
    "scope": "Delaware; enslaved and free together",
-   "note": "Historical Statistics series Z 12: scholars' estimate of \"Negro\" people, enslaved and free, in the table's wording. The scan scrambles the table; the column was reconciled against printed totals in research/data/us_population_z1_19.csv. Almost certainly far too low: the 1790 census found 12,786 Black people in Delaware, against 2,996 here for 1780.",
+   "note": "Historical Statistics series Z 12: scholars' estimate of \"Negro\" people, enslaved and free, in the table's wording. The scan scrambles the table; the column was reconciled against printed totals in research/data/us_population_z1_19.csv. Almost certainly far too low: the 1790 census found 12,786 Black people in Delaware, against 2,996 here for 1780. Do not draw it. Patience Essah's later estimates are among these observations.",
    "source_ids": [
     "hs_z"
    ],
@@ -604,6 +604,168 @@
    ],
    "verification": "read_in_source",
    "evidence": "They largely ruin our trade with the Minques, especially Scarborough who gives them 7 to 8 lbs. of powder for one beaver, where we are accustomed to give at the highest from 3 to 4 lbs. and cannot give over 5 lbs. except at a loss"
+  },
+  {
+   "id": "delaware/obs/039",
+   "metric": "population_revised_estimate",
+   "group": "african_all",
+   "year": 1730,
+   "value": 1834,
+   "unit": "people, estimated",
+   "scope": "Delaware; enslaved and free together",
+   "note": "Patience Essah's estimate (1996). She takes a flat 20 percent of the Historical Statistics total, because Black people made up 19 to 25 percent of the state from 1790 to 1860. It is a rule of thumb, not a count. Historical Statistics has 478. In 1728 a local count for Sussex County came to about 14 percent, so 20 may be too high this early.",
+   "source_ids": [
+    "essah1996"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1730 9,170 478 1,834",
+   "more_evidence": [
+    {
+     "source_id": "essah1996",
+     "evidence": "a suggested low median of 20 percent of the state population seems not unreasonable an estimate of the black population"
+    }
+   ]
+  },
+  {
+   "id": "delaware/obs/040",
+   "metric": "population_revised_estimate",
+   "group": "african_all",
+   "year": 1740,
+   "value": 3974,
+   "unit": "people, estimated",
+   "scope": "Delaware; enslaved and free together",
+   "note": "Patience Essah's estimate (1996). She takes a flat 20 percent of the Historical Statistics total, because Black people made up 19 to 25 percent of the state from 1790 to 1860. It is a rule of thumb, not a count. Historical Statistics has 1,035.",
+   "source_ids": [
+    "essah1996"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1740 19,870 1,035 3,974",
+   "more_evidence": [
+    {
+     "source_id": "essah1996",
+     "evidence": "a suggested low median of 20 percent of the state population seems not unreasonable an estimate of the black population"
+    }
+   ]
+  },
+  {
+   "id": "delaware/obs/041",
+   "metric": "population_revised_estimate",
+   "group": "african_all",
+   "year": 1750,
+   "value": 5741,
+   "unit": "people, estimated",
+   "scope": "Delaware; enslaved and free together",
+   "note": "Patience Essah's estimate (1996). She takes a flat 20 percent of the Historical Statistics total, because Black people made up 19 to 25 percent of the state from 1790 to 1860. It is a rule of thumb, not a count. Historical Statistics has 1,496.",
+   "source_ids": [
+    "essah1996"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1750 28,704 1,496 5,741",
+   "more_evidence": [
+    {
+     "source_id": "essah1996",
+     "evidence": "a suggested low median of 20 percent of the state population seems not unreasonable an estimate of the black population"
+    }
+   ]
+  },
+  {
+   "id": "delaware/obs/042",
+   "metric": "population_revised_estimate",
+   "group": "african_all",
+   "year": 1760,
+   "value": 6650,
+   "unit": "people, estimated",
+   "scope": "Delaware; enslaved and free together",
+   "note": "Patience Essah's estimate (1996). She takes a flat 20 percent of the Historical Statistics total, because Black people made up 19 to 25 percent of the state from 1790 to 1860. It is a rule of thumb, not a count. Historical Statistics has 1,733.",
+   "source_ids": [
+    "essah1996"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1760 33,250 1,733 6,650",
+   "more_evidence": [
+    {
+     "source_id": "essah1996",
+     "evidence": "a suggested low median of 20 percent of the state population seems not unreasonable an estimate of the black population"
+    }
+   ]
+  },
+  {
+   "id": "delaware/obs/043",
+   "metric": "population_revised_estimate",
+   "group": "african_all",
+   "year": 1770,
+   "value": 7099,
+   "unit": "people, estimated",
+   "scope": "Delaware; enslaved and free together",
+   "note": "Patience Essah's estimate (1996). She takes a flat 20 percent of the Historical Statistics total, because Black people made up 19 to 25 percent of the state from 1790 to 1860. It is a rule of thumb, not a count. Historical Statistics has 1,836.",
+   "source_ids": [
+    "essah1996"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1770 35,496 1,836 7,099",
+   "more_evidence": [
+    {
+     "source_id": "essah1996",
+     "evidence": "a suggested low median of 20 percent of the state population seems not unreasonable an estimate of the black population"
+    }
+   ]
+  },
+  {
+   "id": "delaware/obs/044",
+   "metric": "population_revised_estimate",
+   "group": "african_all",
+   "year": 1780,
+   "value": 9077,
+   "unit": "people, estimated",
+   "scope": "Delaware; enslaved and free together",
+   "note": "Patience Essah's estimate (1996). She takes a flat 20 percent of the Historical Statistics total, because Black people made up 19 to 25 percent of the state from 1790 to 1860. It is a rule of thumb, not a count. Historical Statistics has 2,996.",
+   "source_ids": [
+    "essah1996"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1780 45,385 2,996 9,077",
+   "more_evidence": [
+    {
+     "source_id": "essah1996",
+     "evidence": "a suggested low median of 20 percent of the state population seems not unreasonable an estimate of the black population"
+    }
+   ]
+  },
+  {
+   "id": "delaware/obs/045",
+   "metric": "county_population",
+   "group": "african_all",
+   "year": 1728,
+   "value": 241,
+   "unit": "people",
+   "scope": "Sussex County, free and enslaved; the county was then much smaller than it is now",
+   "note": "Counted for the Rev. William Becket of Lewes, from a list made by someone in each hundred. It is about 14 percent of the sheriff's estimate of 1,750 people that year, or 12 percent if his 1,750 leaves them out, which is not clear (our sums). Historical Statistics gives only 478 Black people for all three counties in 1730.",
+   "source_ids": [
+    "turner1909"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The number of negros (Freemen & Slaves) in this county are 241 according to the exactest calculations that I can get having procured a, particular list of them from a person in each hundred",
+   "more_evidence": [
+    {
+     "source_id": "turner1909",
+     "evidence": "Previous to the settlement of the dispute between Lord Baltimore and Penn Sussex County was only 30 miles long and 12 miles wide."
+    }
+   ]
+  },
+  {
+   "id": "delaware/obs/046",
+   "metric": "county_population",
+   "group": "total",
+   "year": 1728,
+   "value": 1750,
+   "unit": "people, estimated",
+   "scope": "Sussex County; the county was then much smaller than it is now",
+   "note": "Sheriff Ryves Holt's estimate of July 1728: 350 families at five people each. He made no poll. It is not clear whether enslaved people are inside the 1,750.",
+   "source_ids": [
+    "turner1909"
+   ],
+   "verification": "read_in_source",
+   "evidence": "allowing 5 persons to each family the number of souls will be 1750. The above is as near the truth as I can possibly come, without a strict Poll"
   }
  ],
  "economy": [
@@ -1347,12 +1509,32 @@
    "to": 1643,
    "value": 675,
    "unit": "skins",
-   "text": "Bought from the Black Minquas, who came to Christina in June 1643, for 1,771 yards of wampum. This is one deal, not the year's trade. The Black Minquas were neighbours of the Haudenosaunee, not members of their League.",
+   "text": "Bought from the Black Minquas, who came to Christina in June 1643, for 1,771 yards of wampum. This is one deal, not the year's trade. The Black Minquas spoke an Iroquoian language but were not members of the Haudenosaunee League, and in 1662 they were expected to help its enemies. An editor of the Swedish reports puts their home in western Pennsylvania, on the Allegheny River.",
    "source_ids": [
-    "johnson1911"
+    "johnson1911",
+    "myers1912"
    ],
    "verification": "read_in_source",
-   "evidence": "communications were established with the Black Min- quas and a supply of peltries was soon brought to Christina. On June 3, 50 knives, 6 axes and 100 lbs. of corals were pre- sented to the savages. At the same time 675 beavers were bought for 1,771 yds. of sewant"
+   "evidence": "communications were established with the Black Min- quas and a supply of peltries was soon brought to Christina. On June 3, 50 knives, 6 axes and 100 lbs. of corals were pre- sented to the savages. At the same time 675 beavers were bought for 1,771 yds. of sewant",
+   "more_evidence": [
+    {
+     "source_id": "myers1912",
+     "evidence": "These Indians were by race and language of Iroquoian stock."
+    },
+    {
+     "source_id": "myers1912",
+     "evidence": "had their general habitat in western Penn¬ sylvania, in the beaver region of the Allegheny River and its affluents, be¬ tween Lake Erie ‘and the Allegheny Mountains."
+    },
+    {
+     "source_id": "myers1912",
+     "evidence": "as late as 1662 the White Mmquas were expecting the assistance against the Iroquois, of “800 black Min- quas, 200 of this nation” having already arrived."
+    },
+    {
+     "source_id": "johnson1911",
+     "evidence": "The Black Minquas are even as difficult to identify or more so."
+    }
+   ],
+   "note": "Myers says they were believed to be the ancient Erie. Johnson finds that unproved. On a map, name the starting point Black Minquas, not Haudenosaunee."
   },
   {
    "id": "delaware/flw/007",
@@ -1765,10 +1947,23 @@
    "citation": "\"Delaware Constitution of 1776\", Wikipedia (seen as a search result).",
    "type": "secondary",
    "url": "https://www.wikipedia.com/wiki/Delaware_Constitution_of_1776"
+  },
+  {
+   "id": "essah1996",
+   "citation": "Patience Essah, A House Divided: Slavery and Emancipation in Delaware, 1638-1865 (Charlottesville: University Press of Virginia, 1996), pp. 23-26, with table 3. In copyright.",
+   "type": "secondary",
+   "ref": "ia:delaware-slavery"
+  },
+  {
+   "id": "turner1909",
+   "citation": "C. H. B. Turner, comp., Some Records of Sussex County, Delaware (Philadelphia, 1909), pp. 219-226: letter of the Rev. William Becket, missionary at Lewes, 11 October 1728.",
+   "type": "primary",
+   "ref": "ia:somerecordsofsus00turn",
+   "url": "https://archive.org/details/somerecordsofsus00turn"
   }
  ],
  "disputes": [
-  "How many Black people lived in colonial Delaware. Historical Statistics gives 1,836 in 1770 and 2,996 in 1780, about 5 to 7 percent. The 1790 census counted 12,786 (8,887 enslaved, 3,899 free), over 21 percent, and a search summary of later writing puts the enslaved share before the Revolution at 20 to 25 percent. Trust the census and treat the earlier column as a serious undercount.",
+  "How many Black people lived in colonial Delaware. Historical Statistics gives 1,836 in 1770 and 2,996 in 1780, about 5 to 7 percent. The 1790 census counted 12,786 (8,887 enslaved, 3,899 free), over 21 percent. Patience Essah (1996) says the fault lies with the older estimates. She uses a flat 20 percent instead: 1,834 in 1730, 7,099 in 1770 and 9,077 in 1780. That too is a rule of thumb. The only earlier count we found is for Sussex County in 1728: 241 Black people, free and enslaved. That is about 14 percent of the sheriff's estimate of 1,750 people, or 12 percent if his 1,750 leaves them out, which is not clear. A publisher's summary of William H. Williams's book, seen only as a search result, says a quarter of the people were enslaved in the 1760s. Trust the census, and treat the Historical Statistics column as a serious undercount from 1730.",
   "New Sweden's size in 1654. Rising wrote that only seventy Swedes were there when he came; the 1912 editor says fewer than a hundred. The 370 after his landing included Dutch settlers under Swedish rule.",
   "The 1644 fur cargo is 2,142 pieces in that year's report and 2,136 in the report of 1647.",
   "What the land deeds of 1638 to 1684 meant. Europeans wrote them as sales. Many scholars hold that Lenape leaders were granting shared use, which would explain why the same land was granted more than once.",
@@ -1776,7 +1971,7 @@
  ],
  "gaps": [
   "No customs series separates Delaware's exports from Philadelphia's, so wheat, corn and flour cannot be charted. The CO 16/1 customs ledger, 1768-1772, and Philadelphia port records might allow an estimate.",
-  "Enslaved and free Black numbers before 1790. Kent and Sussex tax lists and probate inventories at the Delaware Public Archives, and the work of Patience Essah and William H. Williams, would settle much of it.",
+  "Enslaved and free Black numbers before 1790. We found one county count, Sussex in 1728. Kent and Sussex tax lists and probate inventories at the Delaware Public Archives, and William H. Williams, Slavery and Freedom in Delaware (1996), which we could not open, would settle more of it.",
   "Lenape and Nanticoke numbers at any date. The figure of 120 for Sussex in 1722 is one parson's guess. Maryland council records on the Nanticoke towns would help.",
   "Barrels of flour ground on the Brandywine before 1783. Peter C. Welsh's articles on the Brandywine mills and the Hagley Library's mill accounts are the places to look.",
   "The exact dates of the slave-trial act of Governor Gordon's time and of the main act on servants and slaves, usually given as 1740. The scan is unclear.",

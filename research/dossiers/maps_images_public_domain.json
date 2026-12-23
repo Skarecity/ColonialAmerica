@@ -1,7 +1,7 @@
 {
  "id": "maps_images_public_domain",
  "id_counter": {
-  "obs": 21,
+  "obs": 22,
   "eco": 3,
   "life": 7,
   "rel": 5,
@@ -218,11 +218,10 @@
    "year": 1644,
    "unit": "oil paintings",
    "scope": "Frans Post, painted in Brazil",
-   "note": "Made, not surviving. CODART counts eighteen painted in Brazil and given to Louis XIV in 1679. Only six or seven are known today: the Thyssen museum says six, Wikipedia's list and a magazine say seven. CODART puts eight of the eighteen in the Louvre, so the count of survivors is unsettled.",
+   "note": "Made, not surviving. CODART counts eighteen painted in Brazil and given to Louis XIV in 1679. Only seven are known today: see maps_images_public_domain/obs/022.",
    "source_ids": [
     "louvre_post",
-    "dailyart_post",
-    "wiki_post"
+    "fapesp_post"
    ],
    "verification": "search_snippet",
    "snippet": "eighteen of these paintings ... were offered by Prince Johan Maurits of Nassau to Louis XIV in 1679",
@@ -230,21 +229,45 @@
    "value": 18
   },
   {
+   "id": "maps_images_public_domain/obs/022",
+   "metric": "paintings_made_in_brazil_known_today",
+   "group": "n/a",
+   "year": 2004,
+   "value": 7,
+   "unit": "oil paintings",
+   "scope": "Frans Post, painted in Brazil and still known",
+   "note": "Four in the Louvre, plus three that came to light in 1880, 1930 and 1990, by the count of Pedro Corrêa do Lago, who catalogued Post's work. Eleven of the eighteen are missing. The Thyssen museum still says six, perhaps from before the last find (our guess). CODART's eight in the Louvre are all its Posts from the gift of 1679: the museum dates four of them to about 1650-1655 or even later, after his return. Its records say the prince's agent, Jacob Cohen, bought those in 1678 to fill out the gift.",
+   "source_ids": [
+    "fapesp_post",
+    "louvre_records",
+    "louvre_post",
+    "dailyart_post",
+    "wiki_post",
+    "thyssen_post"
+   ],
+   "verification": "search_snippet",
+   "snippet": "there are only four canvasses in the Louvre ... three more were found, respectively in 1880, in 1930 and in 1990 | Louvre records: acquis en 1678 par Jacob Cohen, l'agent financier du prince Jean-Maurice de Nassau-Siegen",
+   "region_id": "pernambuco"
+  },
+  {
    "id": "maps_images_public_domain/obs/014",
    "metric": "paintings_in_gift",
    "group": "n/a",
    "year": 1654,
-   "low": 24,
-   "high": 26,
+   "value": 26,
    "unit": "paintings",
    "scope": "Johan Maurits's gift to the king of Denmark",
-   "note": "Sources give 24 or 26 for the whole gift. CODART counts 21 by Eckhout. Includes eight large figures dated 1641.",
+   "note": "Twenty-six were given in 1654. The king's cabinet held 24 of them by its inventory of 1674: eight large figures, three smaller ones, twelve still lifes and one dance. Two were lost before 1794. That probably explains why other sources say 24. CODART's 21 by Eckhout fits the eight figures, the twelve still lifes and the dance (our sum); three portraits linked to a Kongo envoy were long credited to him by mistake.",
    "source_ids": [
+    "gundestrup2004",
+    "gundestrup_web2004",
     "smarthistory_eckhout",
-    "natmus_eckhout"
+    "natmus_eckhout",
+    "codart_eckhout",
+    "wiki_castro"
    ],
    "verification": "search_snippet",
-   "snippet": "series is 26 Brazilian paintings; these twenty-four paintings have resided in Copenhagen since 1654",
+   "snippet": "presented a gift consisting of 26 paintings to the Danish king ... Two of the paintings were lost before 1794",
    "region_id": "pernambuco"
   },
   {
@@ -529,12 +552,13 @@
    "from": 1721,
    "to": 1724,
    "nature": "trade",
-   "text": "A map drawn on deerskin showed the nations north-west of South Carolina. The skin is lost. Governor Nicholson had two copies made and sent to London, and those survive.",
+   "text": "A Native leader drew a map on deerskin of the nations north-west of South Carolina and gave it to the governor, Francis Nicholson. An English copy is in the British Library.",
    "source_ids": [
     "loc_catawba"
    ],
    "verification": "search_snippet",
-   "recalled_part": "Circles stand for nations and lines for paths. Which nation's hand drew it is debated: Catawba is the usual answer."
+   "recalled_part": "The skin itself is lost. A second copy is in the National Archives at Kew. Circles stand for nations and lines for paths. Which nation's hand drew it is debated: Catawba is the usual answer.",
+   "snippet": "coppyed [sic] from a draught drawn & painted on a deer skin by an Indian Cacique and presented to Francis Nicholson Esqr. Governor of South Carolina"
   },
   {
    "id": "maps_images_public_domain/rel/003",
@@ -564,9 +588,11 @@
    "nature": "treaty",
    "text": "The Quito painter Andrés Sánchez Gallque painted Don Francisco de Arobe and his sons, of Esmeraldas, in 1599. A Quito judge, Juan del Barrio de Sepúlveda, ordered the canvas for Philip III.",
    "source_ids": [
+    "cummins2013",
     "gallque1599"
    ],
-   "verification": "search_snippet",
+   "verification": "read_in_source",
+   "evidence": "The portrait was painted in 1599 in Quito, a major colonial city and seat of an audiencia (regional court) in the vast Viceroyalty of Peru. It was commissioned by Juan del Barrio y Sepúlveda, a judge in that court, and it was painted by the native Quiteño artist Andrés Sánchez Galque.° It depicts in three-quarter-length three mulatto gentlemen from the coastal province of Esmeraldas: Don Francisco de Arobe and his two sons, Don Pedro and Don Domingo, who had come to the highland city of Quito in 1599 (Fig. 4.1, Plate 3). Once finished, it was sent to the court of Philip III",
    "recalled_part": "The three men were leaders of a free community of African and Native descent that had just made terms with the Crown."
   },
   {
@@ -1451,12 +1477,12 @@
    "citation": "Library of Congress, Geography and Map Division: 1755 map record with rights statement",
    "type": "dataset",
    "url": "https://www.loc.gov/item/74693174",
-   "basis": "search result only",
+   "basis": "library record opened, not the pictures",
    "kind_of_item": "map collection",
    "holder": "Library of Congress",
-   "coverage": "very large; includes Mitchell 1755 in many printings",
+   "coverage": "very large; includes Mitchell 1755 in many printings. The record opened is a third impression of the first edition, 136 x 195 cm.",
    "units": [],
-   "licence_as_stated": "Digitized collections of the Geography and Map Division are free to use and reuse unless a Rights Advisory statement on the record says otherwise.",
+   "licence_as_stated": "\"The content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise.\" The Mitchell record has no such advisory.",
    "tier": "open",
    "access": "free high-resolution download; credit line requested"
   },
@@ -1477,17 +1503,17 @@
    "id": "loc_wdl_florentine",
    "citation": "Florentine Codex, in the World Digital Library Collection, Library of Congress",
    "type": "primary",
-   "url": "https://www.loc.gov/item/2021667849",
-   "basis": "search result only",
-   "kind_of_item": "pictorial manuscript, 12 books",
+   "url": "https://www.loc.gov/item/2021667837/",
+   "basis": "library record opened, not the pictures",
+   "kind_of_item": "pictorial manuscript, 12 books in 3 volumes",
    "holder": "Original: Biblioteca Medicea Laurenziana, Florence. Scans: Library of Congress",
-   "coverage": "Nahua life, nature, trades, the conquest; finished in the 1570s (date from general knowledge)",
+   "coverage": "Nahua life, nature, trades, the conquest; dated 1577 in the record. This record covers the whole codex. Each book also has its own, numbered 2021667846 (Book I) to 2021667857 (Book XII, the conquest).",
    "units": [
     "nahua_maya",
     "central_mexico",
     "voices_native_mesoamerica"
    ],
-   "licence_as_stated": "\"The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection. Absent any such restrictions, these materials are free to use and reuse.\"",
+   "licence_as_stated": "\"The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection. Absent any such restrictions, these materials are free to use and reuse.\" Credit line: the original source, then World Digital Library. The Library asks for respect for the people shown.",
    "tier": "open",
    "access": "free download",
    "caution": "Italian institutions still ask for permission for images supplied through them (see getty_florentine)."
@@ -1668,7 +1694,7 @@
    "url": "https://www.codart.nl/?p=48759",
    "basis": "search result only",
    "holder": "Louvre and others",
-   "coverage": "paintings made in Brazil, 1637-1644",
+   "coverage": "the gift of 1679: eighteen paintings made in Brazil and nine later ones; eight of the gift are in the Louvre",
    "units": [
     "pernambuco"
    ],
@@ -1949,20 +1975,21 @@
   },
   {
    "id": "wdl_trujillo",
-   "citation": "Baltasar Jaime Martínez Compañón, Trujillo del Perú, World Digital Library copy",
+   "citation": "Baltasar Jaime Martínez Compañón, Codex Trujillo del Perú, volume 1, World Digital Library copy",
    "type": "primary",
    "url": "https://www.loc.gov/item/2021667799/",
-   "basis": "search result only",
-   "kind_of_item": "nine volumes of watercolours",
-   "holder": "Original: library of the Royal Palace, Madrid. Record: Library of Congress",
-   "coverage": "northern Peru, 1780s: people, work, dress, dances, plants, plans, music",
+   "basis": "library record opened, not the pictures",
+   "kind_of_item": "one volume of watercolours, maps and tables, from a set of nine",
+   "holder": "Original of this volume: National Library of Colombia. Record and scans: Library of Congress",
+   "coverage": "northern Peru, 1782-1789: maps, city plans, tables of Native languages, and portraits of clergy and officials. Not the scenes of Native life and healing, which the record places in volume 2.",
    "units": [
     "peru",
     "andean_peoples"
    ],
-   "licence_as_stated": "The record repeats the World Digital Library line that, absent restrictions, \"these materials are free to use and reuse\". Commercial agencies also sell these pictures.",
+   "licence_as_stated": "\"The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection. Absent any such restrictions, these materials are free to use and reuse.\" Commercial agencies also sell pictures from the set (search result).",
    "tier": "open",
-   "access": "free download; how many of the nine volumes are there was not checked"
+   "access": "free download of volume 1 only",
+   "caution": "A search of the World Digital Library Collection found no other volume. The full set is in the library of the Royal Palace, Madrid (search result); its terms were not seen."
   },
   {
    "id": "wiki_trujillo",
@@ -2031,18 +2058,18 @@
    "citation": "Map of the several nations of Indians to the Northwest of South Carolina (Catawba deerskin map), Library of Congress photocopy of 1929",
    "type": "primary",
    "url": "https://www.loc.gov/item/2005625337/",
-   "basis": "search result only",
+   "basis": "library record opened, not the pictures",
    "kind_of_item": "Native-made map, surviving as copies",
-   "holder": "Copies: British Library Add. MS 4723 and the National Archives, London; photocopy: Library of Congress",
-   "coverage": "nations of the Carolina interior about 1721, with paths to Charles Town and Virginia",
+   "holder": "Photocopy: Library of Congress. The record names the original as British Library Add. MS 4723. A second copy is in the National Archives, London (search result)",
+   "coverage": "nations of the Carolina interior, with paths to Charles Town and Virginia; the record dates it 1724",
    "units": [
     "southeast_nations",
     "south_carolina",
     "north_carolina"
    ],
-   "licence_as_stated": "The Library of Congress photocopy: free to use and reuse unless stated otherwise. The British Library picture is licensed through Bridgeman.",
+   "licence_as_stated": "The Library of Congress photocopy: free to use and reuse unless a rights advisory says otherwise, and its record has none. The British Library picture is licensed through Bridgeman (search result).",
    "tier": "open",
-   "access": "free download of the photocopy",
+   "access": "free download of the photocopy, 79 x 117 cm; some lines are marked in red on this copy",
    "caution": "Talk to the Catawba Nation before making it a centrepiece."
   },
   {
@@ -2050,16 +2077,16 @@
    "citation": "Codex Quetzalecatzin and Oztoticpac Lands Map, Library of Congress",
    "type": "primary",
    "url": "https://www.loc.gov/item/88690436/",
-   "basis": "search result only",
+   "basis": "library record opened, not the pictures",
    "kind_of_item": "Nahua land and family maps",
    "holder": "Library of Congress",
-   "coverage": "Puebla and Texcoco, 1500s",
+   "coverage": "Oztoticpac Lands Map: Texcoco, about 1540, 76 x 84 cm. Codex Quetzalecatzin: southern Puebla, land and family of the de Leon line, 1593, 90 x 73 cm; its own record is loc.gov/item/2017590521.",
    "units": [
     "nahua_maya",
     "central_mexico"
    ],
-   "licence_as_stated": "Rights text did not show in search results.",
-   "tier": "unclear",
+   "licence_as_stated": "Lands map: \"in the public domain and are free to use and reuse\". Codex: free to use and reuse unless a rights advisory says otherwise, and its record has none.",
+   "tier": "open",
    "access": "online images; IIIF for the lands map"
   },
   {
@@ -2298,21 +2325,133 @@
    "licence_as_stated": "not checked",
    "tier": "unclear",
    "access": "open web"
+  },
+  {
+   "id": "fapesp_post",
+   "citation": "Revista Pesquisa FAPESP, Frans Post, on the research of Pedro and Bia Corrêa do Lago (June 2004)",
+   "type": "secondary",
+   "url": "https://revistapesquisa.fapesp.br/en/frans-post/",
+   "basis": "search result only",
+   "holder": "São Paulo Research Foundation",
+   "coverage": "how many Brazil paintings survive and where",
+   "units": [
+    "pernambuco"
+   ],
+   "licence_as_stated": "not checked",
+   "tier": "unclear",
+   "access": "open web"
+  },
+  {
+   "id": "louvre_records",
+   "citation": "Louvre, collection records for eight paintings by Frans Post, INV 1722 to 1729",
+   "type": "dataset",
+   "url": "https://collections.louvre.fr/en/ark:/53355/cl010062010",
+   "basis": "search result only",
+   "holder": "Louvre, Paris",
+   "coverage": "INV 1722-1725, dated about 1650-1655, or much later (about 1661-1669) following Corrêa do Lago, and bought in 1678 for the gift; INV 1726-1729, small views from the prince's own share, two of them dated 1638",
+   "units": [
+    "pernambuco"
+   ],
+   "licence_as_stated": "not checked",
+   "tier": "unclear",
+   "access": "open web"
+  },
+  {
+   "id": "thyssen_post",
+   "citation": "Museo Nacional Thyssen-Bornemisza, View of the Ruins of Olinda, Brazil, by Frans Post (1665)",
+   "type": "secondary",
+   "url": "https://www.museothyssen.org/en/collection/artists/post-frans-jansz/view-ruins-olinda-brazil",
+   "basis": "search result only",
+   "holder": "Museo Nacional Thyssen-Bornemisza, Madrid",
+   "coverage": "says six paintings made in Brazil survive",
+   "units": [
+    "pernambuco"
+   ],
+   "licence_as_stated": "not checked",
+   "tier": "unclear",
+   "access": "open web"
+  },
+  {
+   "id": "gundestrup2004",
+   "citation": "Bente Gundestrup, 'Kunstkammeret og Albert Eckhouts malerier', Nordisk Museologi 2004, no. 1, p. 43",
+   "type": "secondary",
+   "url": "https://doi.org/10.5617/nm.3357",
+   "basis": "abstract read through OpenAlex, article not opened",
+   "holder": "Nordisk Museologi",
+   "coverage": "the gift of 1654, how it was hung and what was lost",
+   "units": [
+    "pernambuco"
+   ],
+   "licence_as_stated": "CC BY-NC-ND by the OpenAlex record",
+   "tier": "unclear",
+   "access": "open web"
+  },
+  {
+   "id": "gundestrup_web2004",
+   "citation": "Gundestrup and Wanning, The King's Kunstkammer, papers of Museums and the Web 2004",
+   "type": "secondary",
+   "url": "https://www.archimuse.com/mw2004/papers/gundestrup/gundestrup.html",
+   "basis": "search result only",
+   "holder": "Museums and the Web",
+   "coverage": "the inventory of 1674, with 24 Brazilian paintings",
+   "units": [
+    "pernambuco"
+   ],
+   "licence_as_stated": "not checked",
+   "tier": "unclear",
+   "access": "open web"
+  },
+  {
+   "id": "codart_eckhout",
+   "citation": "CODART notice, Albert Eckhout (1610-1666)",
+   "type": "secondary",
+   "url": "https://www.codart.nl/guide/agenda/albert-eckhout-1610-1666/",
+   "basis": "search result only",
+   "holder": "CODART",
+   "coverage": "counts a set of 21 paintings",
+   "units": [
+    "pernambuco"
+   ],
+   "licence_as_stated": "not checked",
+   "tier": "unclear",
+   "access": "open web"
+  },
+  {
+   "id": "wiki_castro",
+   "citation": "Wikipedia, Portrait of Dom Miguel de Castro, Emissary of Congo",
+   "type": "secondary",
+   "url": "https://en.wikipedia.org/wiki/Portrait_of_Dom_Miguel_de_Castro,_Emissary_of_Congo",
+   "basis": "search result only",
+   "holder": "Wikipedia",
+   "coverage": "three portraits that came with the gift and were wrongly credited to Eckhout",
+   "units": [
+    "pernambuco"
+   ],
+   "licence_as_stated": "not checked",
+   "tier": "unclear",
+   "access": "open web"
+  },
+  {
+   "id": "cummins2013",
+   "citation": "Tom Cummins, \"Three Gentlemen from Esmeraldas: A Portrait Fit for a King\", in Agnes Lugo-Ortiz and Angela Rosenthal, eds., Slave Portraiture in the Atlantic World (Cambridge, 2013)",
+   "type": "secondary",
+   "ref": "ia:lugo-ortiz-agnes-j-slave-portraiture-in-the-atlantic-2016",
+   "url": "https://archive.org/details/lugo-ortiz-agnes-j-slave-portraiture-in-the-atlantic-2016"
   }
  ],
  "disputes": [
   "Can a photograph of an old picture be owned? A United States court held in 1999 (Bridgeman v. Corel) that an exact copy of a flat public-domain work has no copyright. A British museums' group called that ruling not binding in Britain and doubtful even in America. Article 14 of the European Union's 2019 directive says faithful copies of public-domain visual art are not protected unless original. Creative Commons reads a 2023 British appeal, THJ v. Sheridan, the same way, but that case was about software charts. A library can still set terms by contract. This is not legal advice.",
-  "Florentine Codex: the Library of Congress says its copy is free to use. Images through Getty and Florence carry a permission line. We suggest the Library of Congress files, with credit to Florence.",
+  "Florentine Codex: the Library of Congress says its copy is free to use. That line was read on the record itself. Images through Getty and Florence carry a permission line. We suggest the Library of Congress files, with credit to Florence.",
   "Uploaders' labels on archive.org are not the holders' terms. A Popple map is labelled CC BY 3.0 there while the Rumsey collection states CC BY-NC-SA 3.0. The French library sets terms for a codex that an uploader marks as public domain.",
   "John Carter Brown Library: its present page says CC BY 4.0 for every item. An older page names no version.",
   "Were casta paintings made for Spain or for Mexico? The Los Angeles brochure says largely for Europe. Katzew's book argues that this alone does not explain them. Neither treats them as a record of how people lived.",
-  "Who painted the Brazilian pictures in Denmark? In 1849 Driesen would not believe it was Eckhout and gave them to Post. Museums now credit Eckhout. Driesen was writing of seven large canvases once in Berlin, which he guessed were those now in Denmark. Counts of the gift differ: 24 or 26 in all, 21 by Eckhout in one count.",
-  "Counts that differ: Guaman Poma 398 drawings (library) or 400 (andean_peoples dossier, from memory); de Bry's Virginia 23 numbered items (his table) or map plus 28 plates (a dealer); Blaeu 593 or 594 maps; Relaciones Geográficas maps at Austin 37 (26 is the number of replies with maps, and 81 in one finding list is unexplained); Post's Brazil paintings 18 made, six or seven thought to survive.",
+  "Who painted the Brazilian pictures in Denmark? In 1849 Driesen would not believe it was Eckhout and gave them to Post. Museums now credit Eckhout. Driesen was writing of seven large canvases once in Berlin, which he guessed were those now in Denmark. The counts of the gift fit together: 26 given in 1654, 24 in the king's cabinet by 1674, 21 of those the usual Eckhout set (our reading of the lists).",
+  "Counts that differ: Guaman Poma 398 drawings (library) or 400 (andean_peoples dossier, from memory); de Bry's Virginia 23 numbered items (his table) or map plus 28 plates (a dealer); Blaeu 593 or 594 maps; Relaciones Geográficas maps at Austin 37 (26 is the number of replies with maps, and 81 in one finding list is unexplained); Post's Brazil paintings, 18 made and seven known, though the Thyssen museum says six. The gift to Louis XIV in 1679 also held nine later Posts, so the Louvre's eight were not all painted in Brazil.",
   "Dates that differ: Valkenburg's Suriname gathering, 1706 to 1709; The Old Plantation, from 1785 to 1800; the deerskin map, 1721 or 1724."
  ],
  "gaps": [
   "No picture was opened or downloaded. We read texts and catalogue records only. Someone must look at each file for size, cropping and colour before it is used.",
-  "All museum and library terms, except those on archive.org records, were seen only in search results. Open each object page and save the rights line with its date before publishing.",
+  "Most museum and library terms were seen only in search results. The exceptions are archive.org records and five Library of Congress entries, which were opened. The other holders' sites could not be reached from here. Open each object page and save the rights line with its date before publishing.",
   "No terms were found for the Museo de América, the Prado, the Gilcrease, Colonial Williamsburg, the national libraries of Brazil and Canada, the New Mexico History Museum or the Benson Collection. A short letter to each would settle it.",
   "Known works not researched here: Lienzo de Tlaxcala, Huexotzinco Codex, Codex Azcatitlan, Villalpando's view of Mexico City's main square, Cuzco school painting, wampum belts, Plains hides, quilts and carved objects.",
   "Almost every picture of enslaved Africans here was made by or for Europeans. We found no surviving self-portrait of an enslaved person in this search. The voices dossiers must carry that side.",
@@ -2332,7 +2471,7 @@
    "source_id": "loc_gmd",
    "use": "opening map for eastern North America: Mitchell, 1755",
    "tier": "open",
-   "basis": "search result only"
+   "basis": "library record opened, not the pictures"
   },
   {
    "source_id": "leventhal_blaeu",
@@ -2356,7 +2495,7 @@
    "source_id": "loc_catawba",
    "use": "a Native map of the south-east",
    "tier": "open",
-   "basis": "search result only"
+   "basis": "library record opened, not the pictures"
   },
   {
    "source_id": "hariot1590",
@@ -2368,13 +2507,13 @@
    "source_id": "loc_wdl_florentine",
    "use": "Nahua life and the conquest",
    "tier": "open",
-   "basis": "search result only"
+   "basis": "library record opened, not the pictures"
   },
   {
    "source_id": "wdl_trujillo",
-   "use": "northern Peru at work",
+   "use": "maps, city plans and portraits of northern Peru; the scenes of Native life are in volume 2, which is not in this copy",
    "tier": "open",
-   "basis": "search result only"
+   "basis": "library record opened, not the pictures"
   },
   {
    "source_id": "lacma_cabrera",
@@ -2431,7 +2570,7 @@
    "basis": "archive.org record opened, not the pictures"
   }
  ],
- "reading_notes": "basis on each source says how far we got: text opened, archive.org record opened, or search result only. Text in \"snippet\" fields comes from search results and may be paraphrased by the search tool; it is not a checked quotation. The same goes for licence wording, even in quotation marks, on every source whose basis is a search result.",
+ "reading_notes": "basis on each source says how far we got: text opened, library or archive.org record opened, abstract read, or search result only. Text in \"snippet\" fields comes from search results and may be paraphrased by the search tool; it is not a checked quotation. The same goes for licence wording, even in quotation marks, on every source whose basis is a search result.",
  "units_without_a_picture_here": [
   "maryland",
   "rhode_island",

@@ -1,10 +1,10 @@
 {
  "id": "maroons",
  "id_counter": {
-  "obs": 42,
+  "obs": 46,
   "eco": 7,
   "life": 15,
-  "rel": 15,
+  "rel": 23,
   "moc": 3,
   "flw": 3,
   "evt": 15,
@@ -33,13 +33,15 @@
    "id": "maroons/obs/002",
    "metric": "population",
    "group": "mixed",
-   "year": 1552,
+   "year": 1553,
    "value": 180,
    "unit": "persons",
    "scope": "Venezuela: King Miguel’s followers at the Buría mines",
-   "note": "Up to 180, written in words. The company included Black and Native mine workers, some of whom Aguado says were forced to join. Year approximate.",
+   "note": "Up to 180, written in words. The company included Black and Native mine workers, some of whom Aguado says were forced to join. Aguado gives no year. Simón dates the rising to the end of 1552, Oviedo y Baños to 1553.",
    "source_ids": [
-    "aguado1"
+    "aguado1",
+    "simon1",
+    "oviedo"
    ],
    "verification": "read_in_source",
    "evidence": "hizo vna conpañia de hasta <jiento y ochenta personas, de las quales era tan aca- tado y rrevereuQiado y estimado este nuestro tirano, que determino de hazerse rrey, y puniéndolo por la obra hizo que todos aquellos de su conpañia le tuvie- sen y acatasen y nonbrasen como a tal, y dende en adelante no se decia menos del señor rrey Migel, que creo que fue el primero que deste nombre a abido en el mundo; y a vna negra, su mangeba, la rreyna Guiomar, y asi mesmo tenia vn hijo que fue llamado principe y jurado por tal"
@@ -67,12 +69,12 @@
    "value": 300,
    "unit": "persons per year, or more",
    "scope": "Panama: out of a thousand Africans who landed each year",
-   "note": "The bishop’s claim, made to argue against landing more captives. The scan reads \"390. Gr more\"; we read \"300 or more\".",
+   "note": "The bishop’s claim, in a letter of 15 March 1571 that argues against landing more captives. One scan garbles the number; a second scan of the same page prints \"300 or more\".",
    "source_ids": [
-    "wright"
+    "wright_b"
    ],
    "verification": "read_in_source",
-   "evidence": "of a thousand negroes who arrive annually, 390. Gr more escape.to the wilds"
+   "evidence": "of a thousand negroes who arrive annually, 300 or more escape to the wilds"
   },
   {
    "id": "maroons/obs/005",
@@ -104,6 +106,21 @@
    ],
    "verification": "read_in_source",
    "evidence": "Their King dwelt in a Citie within sixteene leagues South- east of Panama, which is able to make one thousand seven hundred fighting men"
+  },
+  {
+   "id": "maroons/obs/046",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1575,
+   "value": 2500,
+   "unit": "persons, or more",
+   "scope": "Panama: Maroons in the bush",
+   "note": "\"More than\" 2,500: a Spanish judge's figure for people he could not count. The same number is panama_cartagena/obs/054: draw one.",
+   "source_ids": [
+    "criado1575"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los n^ros y n^;ras cimarrones que andan en el monte passan de dos mili y quinientos 2. 500"
   },
   {
    "id": "maroons/obs/007",
@@ -188,7 +205,7 @@
    "value": 36612,
    "unit": "pesos of eight reales",
    "scope": "Cartagena: war on Bioho’s people",
-   "note": "In words: 36,612 pesos and 3 reales, most of it spent by 1606. The parts, as the scan prints them, add to about 32,612, so one figure may be misprinted. It counts army costs, goods taken and the price put on people the Maroons led away, but not the price of the Maroons themselves.",
+   "note": "In words: 36,612 pesos and 3 reales, most of it spent by 1606. The three parts Simón lists (17,681, 9,931 and 5,000 pesos) add to 32,612, exactly 4,000 short. The print is clear, so the slip is in the 1892 edition or in the manuscript behind it. The total counts army costs, goods taken and the price put on people the Maroons led away, but not the price of the Maroons themselves.",
    "source_ids": [
     "simon"
    ],
@@ -385,11 +402,12 @@
    "value": 940,
    "unit": "persons, about",
    "scope": "Jamaica: all Maroons who made peace",
-   "note": "The governor’s letter of 30 June 1739: the Windward captain counted 470 with notches on a stick, and a register showed \"about the same number\" of Leeward people. Dallas, writing in 1803, says fewer than 600.",
+   "note": "The governor’s letter of 30 June 1739: the Windward captain counted 470 with notches on a stick, and a register showed \"about the same number\" of Leeward people. Small bands of ten or twelve were still out and are not counted. Dallas, writing in 1803, says fewer than 600.",
    "derived": true,
    "formula": "470 + about 470 = about 940",
    "source_ids": [
-    "csp1739"
+    "csp1739",
+    "dallas1"
    ],
    "verification": "read_in_source",
    "evidence": "by the account their captain gave me by notches on a stick, amount to 470 persons, men, women and children. Those to the leeward by a register taken of them are about the same number"
@@ -402,12 +420,13 @@
    "value": 664,
    "unit": "persons",
    "scope": "Jamaica: four treaty towns",
-   "note": "Long’s table, adding men, women, boys and girls. Lower than the governor’s count of 1739; we do not know why.",
+   "note": "Long’s table, adding men, women, boys and girls. Writing in 1774 and giving no dates, he says the Maroons were \"diminished in their number by deaths, and cohabitation with slaves on the plantations\". Scott’s Hall and Furry’s Town have no figures because they were \"not then formed\". The scan quoted here reads 79 for Moore Town, but the total of 664 requires 70.",
    "source_ids": [
+    "long2b",
     "long2"
    ],
    "verification": "read_in_source",
-   "evidence": "276 Tielav^'ny Tawn, St. James, 112 8^ 40 ^g 85 Accompong's, St. Elizabeth, 31 2: 13 16 i}3 Crawford, or Charles Town, St. George, 102 80 26 2C 70 Nanny, or Moore Town, Portland, 28 21 o i ; 664 j::?';\"'\\\".^\\;"
+   "evidence": "276 Trelawny Town, St. James, 112 85 40 39 85 Accompong’s, St. Elizabeth, 31 25 13 16 233 Crawford, or Charles Town, St. George, 102 80 26 Phy 79 Nanny, or Moore Town, Portland, 28 2 9 12 664 f e Scot’s Hall, in St. Mary, } not then formed.” 273 244 88 Q2"
   },
   {
    "id": "maroons/obs/027",
@@ -432,14 +451,13 @@
    "value": 233,
    "unit": "persons",
    "scope": "Jamaica: Crawford or Charles Town",
-   "note": "The scan garbles the total. We read 233, which fits the row (102 men, 80 women, 26 boys, 25 girls).",
-   "derived": true,
-   "formula": "664 - 276 - 85 - 70 = 233; and 102 + 80 + 26 + 25 = 233",
+   "note": "Long’s table: 102 men, 80 women, 26 boys and 25 girls. A second copy prints the 233 clearly. The 25 is damaged in the copies we read, but the total of 233 fixes it.",
    "source_ids": [
+    "long2b",
     "long2"
    ],
    "verification": "read_in_source",
-   "evidence": "276 Tielav^'ny Tawn, St. James, 112 8^ 40 ^g 85 Accompong's, St. Elizabeth, 31 2: 13 16 i}3 Crawford, or Charles Town, St. George, 102 80 26 2C 70 Nanny, or Moore Town, Portland, 28 21"
+   "evidence": "276 Trelawny Town, St. James, 112 85 40 39 85 Accompong’s, St. Elizabeth, 31 25 13 16 233 Crawford, or Charles Town, St. George, 102 80 26 Phy"
   },
   {
    "id": "maroons/obs/029",
@@ -464,9 +482,10 @@
    "value": 70,
    "unit": "persons",
    "scope": "Jamaica: Nanny or Moore Town",
-   "note": "Long’s table.",
+   "note": "Long’s table: 28 men, 21 women, 9 boys and 12 girls. The scan of a second copy reads 79, but the row and the total of 664 for the four towns both require 70.",
    "source_ids": [
-    "long2"
+    "long2",
+    "long2b"
    ],
    "verification": "read_in_source",
    "evidence": "276 Tielav^'ny Tawn, St. James, 112 8^ 40 ^g 85 Accompong's, St. Elizabeth, 31 2: 13 16 i}3 Crawford, or Charles Town, St. George, 102 80 26 2C 70 Nanny, or Moore Town, Portland, 28 21"
@@ -509,9 +528,11 @@
    "value": 1400,
    "unit": "persons",
    "scope": "Jamaica: all treaty Maroons",
-   "note": "\"About 1400\".",
+   "note": "\"About 1400\". Dallas wrote in 1803 and names no count. Bryan Edwards had already printed about 1,400 for 1791. Jamaica’s Assembly wrote of about 1,300 in November 1788; see the disputes.",
    "source_ids": [
-    "dallas1"
+    "dallas1",
+    "report1789",
+    "edwards1"
    ],
    "verification": "read_in_source",
    "evidence": "did not amount to 600; in 1770 they confifted of 885, men, women and children; in the year 1773 they were 1028; and in the year 1788 had increafed to about 1400"
@@ -525,9 +546,10 @@
    "high": 1600,
    "unit": "persons",
    "scope": "Suriname: Ndyuka, eight villages",
-   "note": "In words. Hartsinck adds that they were shrinking for want of women. He gives no year. Wolbers takes the figure as earlier than the runaways of 1749 and 1757, so it may be several years too late here.",
+   "note": "In words (\"koppen\", heads). Hartsinck gives no year. He tells it just after the Tempati rising of February 1757, and adds that they were shrinking for want of women. Wolbers reads it as the number already there when the 1757 runaways arrived. Placing it at 1757 is our choice.",
    "source_ids": [
-    "hart"
+    "hart",
+    "wolbers"
    ],
    "verification": "read_in_source",
    "evidence": "zynde omtrent vyftien of zes- tienhonderd Koppen fterk, doch van Jaar tot Jaar door gebrek van Vrou- wen verminderende"
@@ -541,7 +563,7 @@
    "high": 9000,
    "unit": "persons",
    "scope": "Suriname: Ndyuka and Saramaka together",
-   "note": "The authors reckon about 1,000 armed men at most, times five or six, or nearly 6,000 people (the scan garbles this number). They then add a third \"if one likes\" to reach 8,000 or 9,000, so the top figure is deliberate padding.",
+   "note": "The authors reckon about 1,000 armed men at most, times five or six, or nearly 6,000 people. The scan garbles that number, but the sum fixes it: six times 1,000 is 6,000, and a third more is 8,000. They add that third \"if one likes\" to reach 8,000 or 9,000, so the top figure is deliberate padding.",
    "source_ids": [
     "essai"
    ],
@@ -654,6 +676,53 @@
    ],
    "verification": "read_in_source",
    "evidence": "Les nègres étaient au nombre de 130 , dont 125 français ou defcendans de nègres français. On convint que Santyague , leur chef, quoiqu'efpagnol , fe rendrait, avec les 125, furie territoire français ; que tous les établifl^emens de ces nègres feraient anéantis"
+  },
+  {
+   "id": "maroons/obs/043",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1787,
+   "value": 1300,
+   "unit": "persons, about",
+   "scope": "Jamaica: all treaty Maroons",
+   "note": "A committee of Jamaica’s Assembly, in a report of 12 November 1788, sets this beside its count of enslaved people for the end of 1787. It says \"by the last Returns\", without their date.",
+   "source_ids": [
+    "report1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "to the Number of 240,000 Negroes actually living in the Id on the 31ſt of December 1787, as before ſtated, mult be added the People called the Maroon amounting, by the laſt Returns, to about 1300"
+  },
+  {
+   "id": "maroons/obs/044",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1686,
+   "low": 40,
+   "high": 100,
+   "unit": "persons",
+   "scope": "Maroons of the mountains of eastern Jamaica",
+   "note": "The governor's report of September 1686; the numbers are “variously reported”. The evidence gives them in words.",
+   "source_ids": [
+    "gapd_csp1685"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The numbers of these rebel negroes is variously reported at from forty to one hundred"
+  },
+  {
+   "id": "maroons/obs/045",
+   "metric": "enslaved people who had run away or been carried off",
+   "group": "african_all",
+   "year": 1679,
+   "low": 700,
+   "high": 800,
+   "unit": "persons",
+   "scope": "Suriname, during the war between the Caribs and the colony",
+   "note": "Governor Heinsius's estimate, late in 1679, as quoted by the linguist Jacques Arends. He gives it twice: from Voorhoeve (1961) as people who had escaped, and from Buve (1962) as people who had “run away or been kidnapped by the Indians”. Another 60 to 70 fled Jewish plantations early in 1680.",
+   "source_ids": [
+    "gapd_arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1679, Governor Heinsius estimated that by that time al- ready some 700 to 800 slaves had escaped as a result of the Indian War (Voorhoeve 1961: 4 ... already some seven to eight hundred slaves had run away or been kidnapped by the Indians"
   }
  ],
  "economy": [
@@ -940,12 +1009,13 @@
    "id": "maroons/life/015",
    "aspect": "dress",
    "period": "1599",
-   "text": "Don Francisco de Arobe and his two sons were painted in Quito in 1599, in a portrait made for the king of Spain.",
-   "recalled_part": "They wear Spanish cloth and ruffs, gold nose and ear ornaments, and carry spears. It is often called one of the earliest signed and dated paintings from South America.",
+   "text": "In their portrait by Andrés Sánchez Galque, Don Francisco de Arobe and his sons wear brocades and silks that had been given to them, with gold earrings, nose rings, lip plugs and shell necklaces. The judge who ordered it wanted to show the king something extraordinary.",
+   "recalled_part": "From other pages of the same chapter: the three were leaders in Esmeraldas who came to Quito in 1599. The judge, Juan del Barrio y Sepúlveda, sent the picture to Philip III. They also have ruffs and spears. The painter was a Native artist, and it is the oldest surviving signed portrait from South America.",
    "source_ids": [
-    "esm_portrait"
+    "cummins"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Sánchez Galque, of course, depicts all of the luxuriousness of the brocades and silks that had been given to Don Francisco and his sons to wear. He also carefully and beautifully delineates their gold earrings, nose rings, lip plugs, and shell necklaces that del Barrio repeatedly describes. Here, then, he is able to render in the portrait del Barrio y Sepúlveda's desire to show his king some- thing extraordinary (“cosa extraordinaria”)"
   }
  ],
  "relations": [
@@ -1203,6 +1273,154 @@
    ],
    "verification": "read_in_source",
    "evidence": "In Augustus 1792 tastte zijn zoon Agouroe het dorp der Aucaners, Anderblaauw, aan en nam o. a. de beide blanke soldaten, die aldaar de post van bijleggers vervulden, als gevangenen mede [827]. Nu echter had hij zich de Aucaners tot geslagen vijanden gemaakt en weldra boden 72 strijdbare mannen onder hen aan, om eene expeditie naar het dorp van Bonni te ondernemen. Gaarne nam het Gouvernement die krachtige hulp aan en in Februarij 1792 trokken zij onder aanvoering van hun opperhoofd Bambi op weg, om Bonni te overvallen [828]. Die expeditie bereikte volkomen het voorgestelde doel. Bonni werd overrompeld en daar hij zich moedig verdedigde, door Bambi gedood. Het zelfde lot onderging zijne onderbevelhebbers Cormantijn Cojo, Paedje en nog tien andere negers; zes en dertig zoo vrouwen als kinderen werden levend gevangen"
+  },
+  {
+   "id": "maroons/rel/016",
+   "parties": [
+    "Runaways of Providence Island",
+    "Providence Island Company",
+    "English settlers"
+   ],
+   "from": 1635,
+   "to": 1639,
+   "nature": "resistance",
+   "text": "People escaped from slavery on the Puritan colony of Providence Island by 1635. The Company in London blamed Mr Rishworth, who seems to have held that Christians could not lawfully own slaves. In 1638 some still held out. In 1639 the Company gave thanks for “deliverance from the negro rebellion” and told the governor to work people harder.",
+   "recalled_part": "Providence Island is today's Providencia, in the western Caribbean. The rising of 1638 is usually called the first in an English colony. Samuel Rishworth was a councillor there.",
+   "source_ids": [
+    "gapd_csp1574"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Condemn Mr. Rishworth's behaviour concerning the ne- groes who ran away, as indiscreet (\"arising, as it seems, from a groundless opinion that Christians may not lawfully keep such persons in a state of servitude, during their strangeness from Chris- tianity\") and injurious to themselves ... Recommend fair means being used to bring in those negroes who still stand out ... Congratulations on the colony's deliverance from the negro rebellion. Direct him to be more watchful, and keep them harder at work"
+  },
+  {
+   "id": "maroons/rel/017",
+   "parties": [
+    "Varmahaly Maroons of Jamaica",
+    "Jamaica government"
+   ],
+   "from": 1665,
+   "to": 1665,
+   "nature": "war",
+   "text": "In 1665 Jamaica put prices on the Maroons it called the Varmahaly: £30 for their Sergeant-Major, £20 for an officer and £10 for anyone else. A servant or slave who killed or took one would go free. Whoever found their town could keep the women and children.",
+   "recalled_part": "They descended from people the Spaniards had enslaved, and stayed in the hills when Juan de Bolas made peace. The name was also written Vermahalles.",
+   "source_ids": [
+    "gapd_csp1661"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whereas the Varmahaly negroes daily treacherously beguile and murder hunters and others; and for an encouragement to surprise and kill those sneaking and treacherous rogues, whoever shall bring to the Governor that Varmahaly negro commonly called the Sergeant-Major, dead or alive, shall have 30/. reward, 201. reward for any other negro officer, and 101. for any of the common negroes of that gang. Any servant or slave killing or bringing in one of those negroes shall be free ; any Varmahaly negro bringing in one of his fellows shall be pardoned and set free; and any persons finding out the pallenque of said negroes, shall have and enjoy to their uses all the women, children, and plunder for their reward"
+  },
+  {
+   "id": "maroons/rel/018",
+   "parties": [
+    "Varmahaly Maroons of Jamaica",
+    "Domingo Henriques",
+    "John Paul",
+    "Jamaica government"
+   ],
+   "from": 1668,
+   "to": 1670,
+   "nature": "treaty",
+   "text": "In 1668 the island pardoned Domingo Henriques and sent him and others with a charter of freedom for all the Varmahaly. John Paul reported back. They had killed five English hunters for stealing their women, and wished to live away from the Black people about town. Peace did not last: by 1670 the council was again accusing them of murder and robbery.",
+   "source_ids": [
+    "gapd_csp1661",
+    "gapd_csp1669"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the Varmahaly negro Domingo Henriques be pardoned all his crimes and have a charter of freedom for himself, wife, and two children, having taken the oath of allegiance, and that he with Paul and Domingo, two other negroes, carry a charter of pardon and freedom to all the Varmahaly negroes on their submission to his Majesty ... Examination of John Paul, who was sent to the Varmahaly negroes by the Governor and Council :—how they came to kill the five English hunters for stealing away their women ; that they would be obedient to this Government, and thankfully accepted the charter of pardon and liberty, promising to do any service that should be desired of them, and that they wished to be settled away from the negroes about town, with whom they should. never well agree ... the outlying negroes, commonly called the Vermahaly Negroes, have committed murders, robberies, and other outrages"
+  },
+  {
+   "id": "maroons/rel/019",
+   "parties": [
+    "Maroons of eastern Jamaica",
+    "Settlers of St George",
+    "Jamaica government"
+   ],
+   "from": 1670,
+   "to": 1687,
+   "nature": "flight",
+   "text": "A governor's report of 1686 traces the Maroons of eastern Jamaica to Africans who got ashore from a shipwreck sixteen or seventeen years before. Other runaways joined them, and they planted in the mountains. Poor settlers of St George were ready to leave. In 1687 soldiers destroyed their gardens, huts and hog snares, and they split into smaller bands.",
+   "recalled_part": "These are the forerunners of the Windward Maroons, whom Nanny later led. The shipwreck story is what officials had heard.",
+   "source_ids": [
+    "gapd_csp1685"
+   ],
+   "verification": "read_in_source",
+   "evidence": "are supposed to have been formed first by negroes saved from a shipwreck on the easternmost part of the Island sixteen or seventeen years ago, who, having associated with themselves other runaways, have made themselves plantations in the mountains from which they descend into the plains in great numbers for provisions ... those of St. George’s, unless relieved, are prepared to desert their settle- ments ... destroying their provisions, grounds, and huts, and cutting the springes that they set for wila hogs, which (as was confessed by two prisoners) had reduced them to great distress and made them very sickly. They seemed to be dispersed into smaller gangs"
+  },
+  {
+   "id": "maroons/rel/020",
+   "parties": [
+    "Maroons of Jamaica",
+    "Jamaica government"
+   ],
+   "from": 1694,
+   "to": 1695,
+   "nature": "war",
+   "text": "In December 1694 Jamaica's council gave runaways a month to return, ordered a list of all free Black people, and offered forty shillings for each dead rebel's head. In January 1695 the Maroons fought Captain Hanger's party, killed one of his men and wounded another. He asked for more soldiers.",
+   "recalled_part": "A French force had raided the island that summer and carried off many enslaved people.",
+   "source_ids": [
+    "gapd_csp1693"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In view of the rebellion of negroes, ordered that parties go out against them, that a list of free negroes be made, and that all negroes now out shall be reputed rebels unless they come home in a month ... Order for forty shillings to be paid to the parties out against the rebel negroes for every head of a dead rebel sent in ... reporting a fight with the rebellious negroes, in which the negroes had shown themselves very resolute and had killed one of his men and wounded another, whereupon he desired to be reinforced"
+  },
+  {
+   "id": "maroons/rel/021",
+   "parties": [
+    "Maroons of Suriname",
+    "Jermes",
+    "English planters of Suriname"
+   ],
+   "from": 1651,
+   "to": 1667,
+   "nature": "flight",
+   "text": "Hartsinck, writing in 1770, traced the Saramaka Maroons back to people who ran away under English rule. Some, he says, were bold enough even then to fortify themselves in the Para district under a chief named Jermes, a “Cormantyn”, and to harry the plantations near by.",
+   "recalled_part": "English rule ran from 1650 or 1651 to 1667. The Dutch used “Cormantyn” for people shipped from the Gold Coast.",
+   "note": "No record of Jermes made at the time has been found. Runaways themselves are on record earlier: Jacques Arends, citing Schaafsma (1966), dates the first mention of them to 1655, between the Suriname, Coppename and Para rivers.",
+   "source_ids": [
+    "hart",
+    "gapd_arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De Saramecaanfche Negers \\ Marons zyn oorfpronkelyk van de ten tyde der Engelfche weggeloopene Ne- ger-Slaaven, en hebben, langs de Rivieren van Suriname, Sarameca en Copename, boven in de Bofchachtige Landftreeken zich nedergezet, en aldaar een foort van Gemeenebeft opgerecht: eenigen derzelven hadden reeds moed genoeg toen de ‘Engelfchen nog in de bezitting van deeze Colonie waren, van zich in Para te verfchanffen » Onder een Opperhoofd Jermes genaamd, zynde een Cormantyn - Neger; van daar de bygelegene Plantagiën ontruftende ... the first mention of marronage, referring to the area between the Suriname, Coppename and Para rivers, dates from 1655"
+  },
+  {
+   "id": "maroons/rel/022",
+   "parties": [
+    "Caribs (Kalina) of Suriname",
+    "Maroons of the Coppename",
+    "Dutch colonists"
+   ],
+   "from": 1678,
+   "to": 1686,
+   "nature": "alliance",
+   "text": "In the war of 1678 the Caribs at first treated enslaved Africans as enemies. That changed when many ran away to join them. By 1680, the historian Raymond Buve judged, they were the core of the resistance. Some settled with Caribs on the Coppename and took up their language. Hartsinck, writing in 1770, says Governor van Sommelsdijck also made peace with the Coppename Maroons.",
+   "recalled_part": "If it was made, this peace came some seventy-five years before the well-known treaties with the Ndyuka (1760) and the Saramaka (1762).",
+   "note": "Whether there was such a treaty, and when, is in doubt: see the disputes.",
+   "source_ids": [
+    "gapd_arends",
+    "hart"
+   ],
+   "verification": "read_in_source",
+   "evidence": "While at first the Caribs tended to regard the slaves as enemies, this situation changed when many slaves ran away to join them in their fight against the Whites ... The role of the Maroons in the war became so important that by 1680 they formed the actual nucleus of the resistance (Buve 1966:24) ... at least some of them mixed with Caribs living in the Coppename region. Rather than continuing to speak their own (creole?) language, they adopted the language of the Caribs, Kari'na ... Naderhand floot hy ook een Vrede met de Bofchnegers van Copename"
+  },
+  {
+   "id": "maroons/rel/023",
+   "parties": [
+    "Enslaved people of the Machado plantation",
+    "Jewish planters of Suriname",
+    "Governor van Scharphuizen of Suriname"
+   ],
+   "from": 1690,
+   "to": 1690,
+   "nature": "resistance",
+   "text": "The Essai historique of 1788 says that in 1690 people enslaved on Immanuel Machado's plantation, on a creek it calls Cassewine, killed him and fled, taking everything with them. The governor left the Jewish planters to avenge him alone. They killed many of the rebels and took a few, who were put to death on the spot. No other written source for the rising is known.",
+   "note": "The Essai, written by leaders of the Jewish community, cites a letter of the governor of 18 February 1690. Saramaka tradition tells of an undated raid on a plantation. Richard Price made the link between the two; see the disputes.",
+   "source_ids": [
+    "essai",
+    "gapd_arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "une révolte fur une Plantation fituée dans la crique de Casfewine, derrière la favane, appartenant à un Juif nommé Imahuël Machado, ou après avoir tué leur maître, ils s'énfuirent, emportant tout ce qu'il y avoit , avec eux ... il laisfa le foin de réparer ce malheur aux Juifs feuls, & il leur avertit par une lettre datée du 18 Février I690 ... dans une courfe qu'ils firent contre les rebelles, ils en tuèrent beau» coup & en emmenèrent quelques uns qui furent punis de mort fur le lieu même ... Price admits that it is the only written source in Suriname's entire historiography to refer to the Machado escape"
   }
  ],
  "mother_country": [
@@ -1253,12 +1471,12 @@
    "to": 1571,
    "value": 300,
    "unit": "people per year, or more",
-   "text": "The bishop of Panama said that of a thousand Africans landed each year, three hundred or more fled to the forest. The scan garbles the number; \"300\" is our reading.",
+   "text": "The bishop of Panama wrote that of a thousand Africans landed each year, three hundred or more escaped to the wilds.",
    "source_ids": [
-    "wright"
+    "wright_b"
    ],
    "verification": "read_in_source",
-   "evidence": "of a thousand negroes who arrive annually, 390. Gr more escape.to the wilds"
+   "evidence": "of a thousand negroes who arrive annually, 300 or more escape to the wilds"
   },
   {
    "id": "maroons/flw/002",
@@ -1296,12 +1514,14 @@
  "events": [
   {
    "id": "maroons/evt/001",
-   "year": 1552,
+   "year": 1553,
    "title": "King Miguel, Venezuela",
    "text": "Miguel, enslaved at the Buría gold mines, refused a flogging and led a rising. His people honoured him as king, Guiomar as queen and their son as prince.",
-   "recalled_part": "The refusal is told a few lines earlier. The year is approximate.",
+   "recalled_part": "The refusal is told a few lines earlier. Aguado gives no year. Simón dates the rising to the end of 1552, Oviedo y Baños to 1553.",
    "source_ids": [
-    "aguado1"
+    "aguado1",
+    "simon1",
+    "oviedo"
    ],
    "verification": "read_in_source",
    "evidence": "hizo vna conpañia de hasta <jiento y ochenta personas, de las quales era tan aca- tado y rrevereuQiado y estimado este nuestro tirano, que determino de hazerse rrey, y puniéndolo por la obra hizo que todos aquellos de su conpañia le tuvie- sen y acatasen y nonbrasen como a tal, y dende en adelante no se decia menos del señor rrey Migel, que creo que fue el primero que deste nombre a abido en el mundo; y a vna negra, su mangeba, la rreyna Guiomar, y asi mesmo tenia vn hijo que fue llamado principe y jurado por tal"
@@ -1322,8 +1542,7 @@
    "id": "maroons/evt/003",
    "year": 1586,
    "title": "A letter from Esmeraldas",
-   "text": "The royal court of Quito received a letter from an African leader of Esmeraldas who had escaped slavery, written with the help of a travelling Spanish missionary.",
-   "recalled_part": "The leader was Alonso de Illescas.",
+   "text": "The royal court at Quito received a letter from Alonso de Illescas, an African who had escaped slavery and led a Maroon community in Esmeraldas. He asked it to keep an earlier promise to give him authority there, and to drop plans for Spanish settlers. A travelling Spanish missionary helped him write it.",
    "source_ids": [
     "esm_americas"
    ],
@@ -1381,11 +1600,14 @@
    "id": "maroons/evt/008",
    "year": 1693,
    "title": "Matudere destroyed",
-   "text": "Spanish forces destroyed Matudere, a palenque near Cartagena led by Domingo Padilla and his wife Juana. He was executed; she was flogged and exiled.",
+   "text": "Spanish forces attacked Matudere, a palenque near Cartagena, by night and destroyed it. It held 250 people, 40 of them women and 49 children. The governor’s company took the prisoners to the city. Thirteen leaders, among them Domingo Padilla, were put to death and quartered, and his head was set on a city gate. Juana, aged about 60, was sentenced to 200 lashes and exile for life.",
+   "recalled_part": "From other pages of the same chapter: Domingo and his wife Juana said they had founded Matudere in 1681, and its people had earlier beaten a Spanish squad of 60. The historian María Cristina Navarrete is reported to date the founding to the mid-1670s. We saw that only in a search summary of her article.",
    "source_ids": [
+    "landers",
     "matudere"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "cuando lo destruyeron los españoles, Matuderé contaba con 250 personas, incluidas 40 mujeres y 49 niños ... Para calmar la histeria, el gobernador Martín de Cevallos lanzó una expedición en retaliación contra Matuderé ... las fuerzas españolas iniciaron el ataque de noche ... El gobernador y su compañía llevaron a los presos a Cartagena, los interrogaron y condenaron. La virreina Juana, que tenía unos 60 años, fue condenada a 200 azotes y exilio perpetuo; muchos de los demás reci- bieron 100 azotes. Los oficiales de Cartagena ahogaron y descuartizaron a 13 de los jefes de Matuderé, incluido Domingo Padilla. Los castigos fueron ejecutados públicamente en la plaza central de Matadero. Decapi- taron a Domingo Padilla y pusieron su cabeza en la puerta de Media Luna"
   },
   {
    "id": "maroons/evt/009",
@@ -1565,6 +1787,13 @@
    "url": "https://archive.org/details/dli.ministry.01751"
   },
   {
+   "id": "wright_b",
+   "citation": "Irene A. Wright (ed.), Documents concerning English Voyages to the Spanish Main, 1569-1580 (Hakluyt Society, London, 1932), second scan, used where the first is unreadable",
+   "type": "primary",
+   "ref": "ia:in.ernet.dli.2015.100080",
+   "url": "https://archive.org/details/in.ernet.dli.2015.100080"
+  },
+  {
    "id": "aguado2",
    "citation": "Fray Pedro de Aguado, Historia de Venezuela, vol. 2 (written c. 1581; Madrid, 1918-19). The chapters on King Bayano of Panama",
    "type": "primary",
@@ -1577,6 +1806,20 @@
    "type": "primary",
    "ref": "ia:historiadevenezu01agua",
    "url": "https://archive.org/details/historiadevenezu01agua"
+  },
+  {
+   "id": "simon1",
+   "citation": "Fray Pedro Simón, Noticias historiales de las conquistas de Tierra Firme, vol. 1 (written in the 1620s; Bogotá, 1882). King Miguel is on p. 235",
+   "type": "primary",
+   "ref": "ia:tierrafirmeindias01simbrich",
+   "url": "https://archive.org/details/tierrafirmeindias01simbrich"
+  },
+  {
+   "id": "oviedo",
+   "citation": "José de Oviedo y Baños, Historia de la conquista y población de la provincia de Venezuela, vol. 1 (1723; ed. Cesáreo Fernández Duro, Madrid, 1885). King Miguel is on p. 218",
+   "type": "secondary",
+   "ref": "ia:jose_de_oviedo_y_banos_historia_de_la_conquista_y_poblacion_de_la_provincia_de_venezuela_tomo_1_MOREL",
+   "url": "https://archive.org/details/jose_de_oviedo_y_banos_historia_de_la_conquista_y_poblacion_de_la_provincia_de_venezuela_tomo_1_MOREL"
   },
   {
    "id": "alegre",
@@ -1677,6 +1920,20 @@
    "url": "https://archive.org/details/historyofjamaica02long"
   },
   {
+   "id": "long2b",
+   "citation": "Edward Long, The History of Jamaica, vols 2-3 (London, 1774), second scan, used where the first is unreadable",
+   "type": "primary",
+   "ref": "ia:McGillLibrary-rbsc_history-jamaica_QUARTO-6222-v2-3-25282",
+   "url": "https://archive.org/details/McGillLibrary-rbsc_history-jamaica_QUARTO-6222-v2-3-25282"
+  },
+  {
+   "id": "edwards1",
+   "citation": "Bryan Edwards, The History, Civil and Commercial, of the British Colonies in the West Indies, vol. 1 (3rd edition, London, 1801). The table for 1791 is on p. 284",
+   "type": "primary",
+   "ref": "ia:historycivilcomm01edwa_0",
+   "url": "https://archive.org/details/historycivilcomm01edwa_0"
+  },
+  {
    "id": "dallas1",
    "citation": "R. C. Dallas, The History of the Maroons, vol. 1 (London, 1803)",
    "type": "primary",
@@ -1689,6 +1946,13 @@
    "type": "primary",
    "ref": "ia:cihm_44229",
    "url": "https://archive.org/details/cihm_44229"
+  },
+  {
+   "id": "report1789",
+   "citation": "Report of the Lords of the Committee of Council … concerning the Present State of the Trade to Africa (London, 1789), part III, Jamaica. Prints the Assembly committee’s report of 12 November 1788 and a return of the Maroons for 1770",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789",
+   "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
   },
   {
    "id": "hart",
@@ -1741,34 +2005,95 @@
   },
   {
    "id": "esm_americas",
-   "citation": "\"Caught between Rivals: The Spanish-African Maroon Competition for Captive Indian Labor in the Region of Esmeraldas during the Late Sixteenth and Early Seventeenth Centuries\", The Americas (search summary only; article not opened)",
+   "citation": "Charles Beatty-Medina, \"Caught between Rivals: The Spanish-African Maroon Competition for Captive Indian Labor in the Region of Esmeraldas during the Late Sixteenth and Early Seventeenth Centuries\", The Americas 63 (2006), pp. 113-136 (abstract read; article not opened)",
    "type": "secondary",
    "url": "https://www.cambridge.org/core/journals/americas/article/caught-between-rivals-the-spanishafrican-maroon-competition-for-captive-indian-labor-in-the-region-of-esmeraldas-during-the-late-sixteenth-and-early-seventeenth-centuries1/1992FDA3B91E84D2806CE65535408BB2"
   },
   {
-   "id": "esm_portrait",
-   "citation": "\"The Mulattos of Esmeraldas\", on the painting by Andrés Sánchez Gallque, 1599, Museo de América, Madrid (search summary only)",
+   "id": "cummins",
+   "citation": "Tom Cummins, \"Three Gentlemen from Esmeraldas: A Portrait Fit for a King\", in Agnes Lugo-Ortiz and Angela Rosenthal (eds.), Slave Portraiture in the Atlantic World (Cambridge, 2013)",
    "type": "secondary",
-   "url": "https://en.wikipedia.org/wiki/The_Mulattos_of_Esmeraldas"
+   "ref": "ia:lugo-ortiz-agnes-j-slave-portraiture-in-the-atlantic-2016",
+   "url": "https://archive.org/details/lugo-ortiz-agnes-j-slave-portraiture-in-the-atlantic-2016"
   },
   {
    "id": "matudere",
-   "citation": "Article on the palenque of Matudere, Historia Caribe, Universidad del Atlántico (search summary only)",
+   "citation": "María Cristina Navarrete, \"“Por haber todos concebido ser general la libertad para los de su color”: construyendo el pasado del palenque de Matudere\", Historia Caribe 5, no. 13 (2008), pp. 7-44 (abstract read; article not opened)",
    "type": "secondary",
    "url": "https://investigaciones.uniatlantico.edu.co/revistas/index.php/Historia_Caribe/article/download/79/44"
+  },
+  {
+   "id": "landers",
+   "citation": "Jane Landers, \"Conspiradores esclavizados en Cartagena en el siglo XVII\", in Claudia Mosquera, Mauricio Pardo and Odile Hoffmann (eds.), Afrodescendientes en las Américas (Bogotá, 2002), from the governor’s papers in the Archive of the Indies",
+   "type": "secondary",
+   "ref": "ia:afrodescendientes-en-las-americas-150-an-os-de-la-abolicion-de-la-esclavitud-en-",
+   "url": "https://archive.org/details/afrodescendientes-en-las-americas-150-an-os-de-la-abolicion-de-la-esclavitud-en-"
+  },
+  {
+   "id": "gapd_csp1574",
+   "citation": "W. N. Sainsbury (ed.), Calendar of State Papers, Colonial Series, 1574-1660 (London, 1860). Short summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:colonialrecordsc01greauoft",
+   "url": "https://archive.org/details/colonialrecordsc01greauoft"
+  },
+  {
+   "id": "gapd_csp1661",
+   "citation": "W. N. Sainsbury (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1661-1668 (London, 1880). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1661-1668",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1661-1668"
+  },
+  {
+   "id": "gapd_csp1669",
+   "citation": "W. N. Sainsbury (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1669-1674 (London, 1889). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1669-1674",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1669-1674"
+  },
+  {
+   "id": "gapd_csp1685",
+   "citation": "J. W. Fortescue (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1685-1688 (London, 1899). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1685-1688",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1685-1688"
+  },
+  {
+   "id": "gapd_csp1693",
+   "citation": "J. W. Fortescue (ed.), Calendar of State Papers, Colonial Series: America and West Indies, January 1693 - 14 May 1696 (London, 1903). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:colonialrecordsc14greauoft",
+   "url": "https://archive.org/details/colonialrecordsc14greauoft"
+  },
+  {
+   "id": "gapd_arends",
+   "citation": "Jacques Arends, Language and Slavery: A Social and Linguistic History of the Suriname Creoles (Amsterdam: John Benjamins, 2017)",
+   "type": "secondary",
+   "ref": "ia:oapen-20.500.12657-46547",
+   "url": "https://archive.org/details/oapen-20.500.12657-46547"
+  },
+  {
+   "id": "criado1575",
+   "citation": "Alonso Criado de Castilla, Sumaria descripción del Reyno de Tierra-Firme, llamado Castilla del Oro (Nombre de Dios, 7 May 1575); in Manuel M. de Peralta, ed., Costa-Rica, Nicaragua y Panamá en el siglo XVI (Madrid, 1883), pp. 530 and 533, and the table on pp. 535-536",
+   "type": "primary",
+   "ref": "ia:costaricanicara00peragoog",
+   "url": "https://archive.org/details/costaricanicara00peragoog"
   }
  ],
  "disputes": [
   "Size of Palmares. A Dutch column in 1645 guessed 1,500 people in one town of 220 houses. Barlaeus and Nieuhof wrote of 5,000 and 8,000 in the 1640s. A Portuguese report of the 1670s gives 1,500 houses in Macaco alone. Rocha Pita claimed more than 20,000 in 1694. The historian Stuart Schwartz is said to prefer about 11,000 (search summary only). Palmares was many towns, so the figures do not all count the same thing.",
-  "How many Maroons there were in Jamaica. A promoter’s scheme of 1731 said 10,000. A prisoner in 1733 gave 500 fighting men in two eastern towns. The governor wrote in June 1739 that 470 Windward people had made peace, by their captain’s own count, and about as many Leeward people. Dallas, sixty years later, says fewer than 600 in all, and Long’s table has 664 in 1749. The governor’s letter is the closest to the event. Dallas’s picture of steady growth from 600 is not safe.",
-  "The date of the 1,400 figure for Jamaica. Dallas gives it for 1788. The Jamaica dossier has 1,400 for 1791, from Edwards.",
+  "How many Maroons there were in Jamaica, and whether they fell after 1739. A promoter’s scheme of 1731 said 10,000. A prisoner in 1733 gave 500 fighting men in two eastern towns. The governor wrote in June 1739 that 470 Windward people had made peace, by their captain’s own count, and about as many Leeward people. Dallas, sixty years later, says fewer than 600 in all, and Long’s table has 664 in 1749. No source we read explains the difference. Long, writing in 1774 and giving no dates, says only that they were \"diminished in their number by deaths, and cohabitation with slaves on the plantations\". The Windward treaty made them give up people who had joined in the last three years; that this lowered the count is only our guess. The governor’s letter is the closest to the event. Dallas’s picture of steady growth from 600 is not safe for the early years. His 885 for 1770 is sound: an official return of 20 October 1770, printed in 1789, has the same total. Long does not fit it. He says that by \"a late return\" Moore Town had grown to 200, but that the number in all the towns was \"not augmented much beyond\" his 1749 list.",
+  "About 1,300 or about 1,400 Maroons in Jamaica in the late 1780s. A committee of Jamaica’s Assembly wrote in November 1788 of about 1,300, by the last returns. Bryan Edwards, who used that same report for his count of enslaved people, printed about 1,400 for 1791. Dallas, writing in 1803, gives about 1,400 for 1788. Neither names a count, so the two are probably one figure and not two.",
   "When the Ndyuka made peace. A one-year truce began on 14 October 1759, and the full treaty was signed in October 1760. Hartsinck (1770) dates the second embassy and the signing to 1761. The Essai historique of 1788 corrects him by name, and Wolbers, using the council’s papers, also gives October 1760. We follow them.",
   "When Panama’s Maroons made peace. One group settled in 1579. A Spanish letter of June 1580 shows that the Vallano group had asked for peace in January 1579, then broken off, and that the war went on.",
   "How King Bayano was taken. Short accounts say he was captured and sent to Spain. Aguado, no friend of his, says he was seized at a feast held under truce, where his men were given poisoned wine. His dates, about 1553 to 1556, are uncertain.",
   "When Domingo Bioho was hanged. Simón, writing within a few years, says 1619. Modern works say 16 March 1621.",
   "Whether Domingo Bioho founded San Basilio. Local memory says he did. Simón puts his people in the marshes of Matuna around 1600. Bishop Peredo describes a different palenque, in the hills of María, which made peace in the early 1700s. No source read here joins the two.",
   "The date of the Windward treaty in Jamaica. Long says 1740. The governor’s own letter of 30 June 1739 says the Windward people submitted \"on the 23rd inst\".",
-  "Whether treaty Maroons betrayed other enslaved people. They did return runaways and fight rebels, as the treaties required. They signed under siege and hunger, and Boston protested at the clause. Both facts should be shown together."
+  "Whether treaty Maroons betrayed other enslaved people. They did return runaways and fight rebels, as the treaties required. They signed under siege and hunger, and Boston protested at the clause. Both facts should be shown together.",
+  "When King Miguel’s rising began. Simón puts it at the end of 1552, and Oviedo y Baños in 1553. Aguado gives no year. He says only that it came a year or a little more after Nueva Segovia (Barquisimeto) was first settled, which was in 1552. We use 1553.",
+  "When Matudere was founded, and how many of its leaders died. Domingo Padilla and Juana said they had founded it in 1681; María Cristina Navarrete is reported to say the mid-1670s. Jane Landers counts thirteen leaders put to death, Domingo among them. Another article is reported as saying that he and thirteen others were executed, which makes fourteen. We saw the mid-1670s and the fourteen only in search results.",
+  "Where Suriname's Maroon peoples came from. Hartsinck (1770) says Jermes held Para under the English, and some historians link the Coppename Maroons to him. Arends finds no document for that and dates the Coppename group to the war of 1678-86. Richard Price ties an undated Saramaka story of a raid to the Machado rising of 1690, partly because Matjau and Machado sound alike. Arends calls this an inference, not a fact. The Essai of 1788 is the only written source for the rising. Price searched the colony's papers of 1689-90 and found nothing more, and Machado is not among the plantation owners on the map of 1686. The Essai does say that it drew on the Jewish community's own archives.",
+  "Was there a peace with the Coppename Maroons in the 1680s? Hartsinck (1770) says Governor van Sommelsdijck made one after his peace with the Native nations, and Wolbers (1861) puts it in 1684-85. Arends (2017) makes it part of the treaty with the Native nations, which he dates to 1684. But he adds that, according to Van der Meiden (1987), there is no archival evidence for this treaty."
  ],
  "gaps": [
   "No archive written by Maroons was opened. The letters that Boston wrote in English, the letter of Alonso de Illescas of 1586, and the testimonies of three captured Maroon women at Cartagena in 1634 (Kathryn Joy McKnight, Colonial Latin American Historical Review, 2003) are known to exist but were not read.",
@@ -1777,7 +2102,8 @@
   "Only the men’s towns that fought or signed treaties left numbers. Small camps, and people who stayed away for weeks or months, are almost uncounted.",
   "Esmeraldas has no population figure here. The late 1500s agreements with Quito were seen only in search summaries.",
   "Left out for space: the Great Dismal Swamp, Louisiana, Cuba, Dominica, French Guiana, Minas Gerais and the Seminole towns. Some are in the colony dossiers.",
-  "The scans are rough. Several numbers (the bishop’s \"300\" in 1571, the 233 of Charles Town, the \"6,000\" in the Essai) are our reading of damaged print and should be checked against the page.",
-  "The two portraits most useful for an atlas were not checked for rights: Don Francisco de Arobe and his sons (Andrés Sánchez Gallque, 1599) and the engraving of Leonard Parkinson, a Maroon captain (1796)."
+  "The scans are rough, and we could not open page images. Second scans confirm the bishop’s \"300\" of 1571 and the 233 of Charles Town. The Essai’s \"6,000\" rests on the sum around it, because the scan garbles the number itself. The cost of the war on Bioho does not add up in the 1892 print; Simón’s manuscript or a modern edition would show where the slip lies.",
+  "The two portraits most useful for an atlas were not checked for rights: Don Francisco de Arobe and his sons (Andrés Sánchez Gallque, 1599) and the engraving of Leonard Parkinson, a Maroon captain (1796).",
+  "No text or terms were found for the peace with the Coppename Maroons in the 1680s, and it may not have existed. It is known here from one sentence each in Hartsinck (1770) and Wolbers (1861), and from Arends (2017). He reports that Van der Meiden (1987) found no archival evidence for the treaty; that book was not opened. The papers of the Society of Suriname in the National Archives at The Hague are the place to look."
  ]
 }

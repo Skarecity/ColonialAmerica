@@ -1,18 +1,18 @@
 {
  "id": "suriname",
  "id_counter": {
-  "obs": 50,
+  "obs": 91,
   "eco": 7,
   "life": 14,
-  "rel": 14,
+  "rel": 16,
   "moc": 7,
-  "flw": 10,
+  "flw": 12,
   "evt": 14,
   "quo": 5
  },
  "name": "Suriname",
  "kind": "colony",
- "summary": "Suriname was a plantation colony at the edge of a forest its enslaved people could reach. English settlers sent by Lord Willoughby of Barbados founded it around 1650, on land where Native nations far outnumbered them. The Dutch took it in 1667. From 1683 it belonged to a chartered society of three owners, one of them the city of Amsterdam. Sugar came first. Coffee joined it after 1724, and from the 1750s Amsterdam lenders paid for more, until credit collapsed around 1773. By 1788 about four estates in five were owned from Holland. Portuguese Jews had full freedom of worship here, their own town, and at one time more than a quarter of the plantations. An estimate for 1791 has about 53,000 of 58,000 people enslaved, leaving out Maroons and Native people. Courts and planters punished with great cruelty, and thousands of people escaped. Two nations of these Maroons, the Ndyuka and the Saramaka, fought the colony until it signed treaties in 1760 and 1762 that recognised them as free. Newer bands under Boni fought on. In 1799 the colony passed under British protection.",
+ "summary": "Suriname was a plantation colony at the edge of a forest its enslaved people could reach. English settlers sent by Lord Willoughby of Barbados founded it around 1650, on land where Native nations far outnumbered them. The Dutch took it in 1667. A Kalina war nearly ended it around 1680. From 1683 a chartered society of three owners, one of them the city of Amsterdam, held it. Sugar came first. Coffee joined it after 1724, and from the 1750s Amsterdam lenders paid for more, until credit collapsed around 1773. By 1788 about four estates in five were owned from Holland. Portuguese Jews had freedom of worship, their own town and at one time over a quarter of the plantations. An estimate for 1791 has about 53,000 of 58,000 people enslaved, leaving out Maroons and Native people. Courts and planters punished with great cruelty, and thousands escaped. Two Maroon nations, the Ndyuka and the Saramaka, fought until treaties of 1760 and 1762 recognised them as free. Newer bands under Boni fought on. In 1799 the colony passed under British protection.",
  "observations": [
   {
    "id": "suriname/obs/001",
@@ -95,14 +95,165 @@
    "metric": "population",
    "group": "african_enslaved",
    "year": 1684,
-   "value": 4000,
+   "value": 3844,
+   "unit": "persons",
+   "scope": "whole colony, 31 December 1684",
+   "note": "Africans only: 1,842 men, 1,384 women and 618 children under 12. The same count lists 742 white people and 134 enslaved Native people. Arends also prints 3,326 Blacks and 652 whites for 1684, from Postma. The 652 is exactly this count's white men and women without the 90 children, so his 3,326 probably leaves out children too. The African men and women here come to 3,226.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1684 3,326% 65236 Postma 1990: 185 head tax data … Christians + Jews 4679 185 90 742 African slaves 1,842 1,384 618 3,844 Amerindian slaves 39 67 28 134"
+  },
+  {
+   "id": "suriname/obs/051",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1684,
+   "value": 134,
+   "unit": "persons",
+   "scope": "Native people held as slaves, whole colony, 31 December 1684",
+   "note": "39 men, 67 women and 28 children under 12. Free Native people were not counted.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Christians + Jews 4679 185 90 742 African slaves 1,842 1,384 618 3,844 Amerindian slaves 39 67 28 134"
+  },
+  {
+   "id": "suriname/obs/052",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1695,
+   "value": 4618,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "\"About four thousand\" in a search digest of the thesis, which draws on the colony’s tax records. By the same digest, colonists holding more than 30 enslaved people rose from 47 in 1684 to 148 in 1713. The thesis itself was not opened.",
+   "note": "From the head-tax lists, which miss people.",
    "source_ids": [
-    "fatah"
+    "arends"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "1695 4,618 379 Postma 1990: 185 head tax data 1700 8,926 745 Postma 1990: 185 head tax data 1705 9,763 733 Postma 1990: 185 head tax data 1710 12,109 845 Postma 1990: 185 head tax data"
+  },
+  {
+   "id": "suriname/obs/053",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1700,
+   "value": 8926,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "From the head-tax lists, which miss people.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1695 4,618 379 Postma 1990: 185 head tax data 1700 8,926 745 Postma 1990: 185 head tax data 1705 9,763 733 Postma 1990: 185 head tax data 1710 12,109 845 Postma 1990: 185 head tax data"
+  },
+  {
+   "id": "suriname/obs/054",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1710,
+   "value": 12109,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "From the head-tax lists, which miss people.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1695 4,618 379 Postma 1990: 185 head tax data 1700 8,926 745 Postma 1990: 185 head tax data 1705 9,763 733 Postma 1990: 185 head tax data 1710 12,109 845 Postma 1990: 185 head tax data"
+  },
+  {
+   "id": "suriname/obs/055",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1720,
+   "value": 13604,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "From the head-tax lists, which miss people.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1720 13,604 933 Postma 1990: 185 head tax data 1725 14,327 947 Postma 1990: 185 head tax data 1730 18,190 1,085 Postma 1990: 185 head tax data"
+  },
+  {
+   "id": "suriname/obs/056",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1730,
+   "value": 18190,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "From the head-tax lists, which miss people.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1720 13,604 933 Postma 1990: 185 head tax data 1725 14,327 947 Postma 1990: 185 head tax data 1730 18,190 1,085 Postma 1990: 185 head tax data"
+  },
+  {
+   "id": "suriname/obs/057",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1744,
+   "value": 25135,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "From the head-tax lists, which miss people.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1735 22,196 1,266 Postma 1990: 185 head tax data 1744 25,135 1,217 Postma 1990: 185 head tax data"
+  },
+  {
+   "id": "suriname/obs/058",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1752,
+   "value": 37835,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "Van Stipriaan’s corrected total, built from the head-tax lists and other records. Postma’s uncorrected list for 1754 has 33,423.",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1752 19008 16.029 = 534 2.264 37.835 1774 16.584 37.179 - 3.071 3.089 59.923"
+  },
+  {
+   "id": "suriname/obs/059",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1774,
+   "value": 59923,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "Van Stipriaan’s corrected total, built from the head-tax lists and other records. He finds that the number never went much above 60,000.",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1774 16.584 37.179 - 3.071 3.089 59.923 1795 12232 26.710 4.209 2.204 (2.800) 48.155"
+  },
+  {
+   "id": "suriname/obs/060",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1795,
+   "value": 48155,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "Van Stipriaan’s corrected total, built from the head-tax lists and other records.",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1774 16.584 37.179 - 3.071 3.089 59.923 1795 12232 26.710 4.209 2.204 (2.800) 48.155"
   },
   {
    "id": "suriname/obs/007",
@@ -161,13 +312,13 @@
    "year": 1788,
    "value": 650,
    "unit": "persons",
-   "scope": "free people of mixed and African descent, town and plantations",
-   "note": "The source’s words are \"Mulâtres\" and \"Nègres libres\". It includes about 100 who were Jewish, and leaves out the militia of freed men. Maroons are not counted.",
+   "scope": "free people of mixed and African descent in the town of Paramaribo; the militia of freed men left out",
+   "note": "The Essai gives this as its count for the town, “without the militia of freed Negroes”. It then uses the same 650, about 100 Jewish people of colour among them, as the figure for the whole colony. Free people of colour on the plantations are never added, and the corps of freed men had about 200 men. So 650 is too low for the colony. Maroons are not counted.",
    "source_ids": [
     "essai"
    ],
    "verification": "read_in_source",
-   "evidence": "entre Mulâtres & Nègres libres le nombre de presque 650"
+   "evidence": "Outre ceh il y aura encore (fans comp. ter la milice des Nègres affranchis) entre Mulâtres & Nègres libres le nombre de presque 650"
   },
   {
    "id": "suriname/obs/011",
@@ -210,12 +361,27 @@
    "value": 1760,
    "unit": "persons",
    "scope": "free people of colour, whole colony",
-   "note": "The source’s category is \"Mulatten en vrije negers\": people of mixed descent and free Black people together. Maroons are not counted. Filed under the same group as the 1788 row, which has the same kind of category; see disputes for the jump between them.",
+   "note": "Wolbers’s category is \"Mulatten en vrije negers\": people of mixed descent and free Black people together. It is part of an estimate for the whole colony, not a count. Maroons are left out. It covers more people than the 1788 row, which is the town without the militia: do not join the two with a line. See disputes.",
    "source_ids": [
     "wolbers"
    ],
    "verification": "read_in_source",
    "evidence": "Christenen, Blanken op de plantaadjes 1,080 Blanken te Paramaribo 950 Portugesche Joden, op de plantaadjes en Joden Savane 250 in de stad Paramaribo 620 Hoogduitsche Joden, op de plantaadjes 30 in de stad Paramaribo 430 Mulatten en vrije negers 1,760 Slaven, op de plantaadjes 45,000 in de stad Paramaribo 8,000"
+  },
+  {
+   "id": "suriname/obs/061",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1801,
+   "value": 1888,
+   "unit": "persons",
+   "scope": "free people of colour, whole colony",
+   "note": "From a head-tax list. It supports the higher figure of 1791 rather than the 650 of 1788.",
+   "source_ids": [
+    "branashute"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1787 49,000 (b) 650 (c) 3,360 (d) 1.3 16.2 1791 55,829 (b) 58,120 (i) 1,760 (i) 2,020 (i) 3.0 46.6 1801 57,892 (h) 1,888 (h) 2,200 (h) 3.3 46.2"
   },
   {
    "id": "suriname/obs/014",
@@ -255,14 +421,15 @@
    "id": "suriname/obs/016",
    "metric": "population",
    "group": "african_free",
-   "year": 1749,
+   "year": 1757,
    "low": 1500,
    "high": 1600,
    "unit": "persons",
    "scope": "Ndyuka Maroons, eight villages near the Marowijne",
-   "note": "Wolbers’s figure for the villages before the runaways of 1749 and 1757 joined them. The year is approximate. \"African_free\" here means self-freed Maroons.",
+   "note": "Wolbers’s figure for the eight villages when the runaways of the 1757 Tempati rising arrived. Hartsinck (vol. 2, p. 779) has the same number, gives no year, and tells it just after that rising. Placing it at 1757 is our choice. \"African_free\" here means self-freed Maroons.",
    "source_ids": [
-    "wolbers"
+    "wolbers",
+    "hart"
    ],
    "verification": "read_in_source",
    "evidence": "zich acht boschnegers-dorpen, wier eerste stichters weggeloopen slaven van de Joden en van zekeren heer Selmers [170] waren; hier bevond zich reeds eene bevolking van 15 à 1600 man"
@@ -272,11 +439,11 @@
    "metric": "population",
    "group": "african_free",
    "year": 1760,
-   "low": 8000,
+   "low": 6000,
    "high": 9000,
    "unit": "persons",
-   "scope": "Ndyuka and Saramaka Maroons together",
-   "note": "The upper bound in the 1788 Essai, built from 900 to 1,000 fighting men and their families. The authors think even this generous.",
+   "scope": "Suriname: Ndyuka and Saramaka Maroons together",
+   "note": "The authors reckon about 1,000 armed men at most, times five or six, or nearly 6,000 people. The scan garbles that number, but the sum fixes it: six times 1,000 is 6,000, and a third more is 8,000. They add that third \"if one likes\" to reach 8,000 or 9,000, so the top figure is deliberate padding.",
    "source_ids": [
     "essai"
    ],
@@ -440,16 +607,16 @@
    "id": "suriname/obs/028",
    "metric": "exports, sugar",
    "group": "n/a",
-   "year": 1721,
+   "year": 1722,
    "value": 29866,
    "unit": "hogsheads (barriques)",
    "scope": "whole colony",
-   "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight.",
+   "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight. The scan garbles the last digit of the year, but the line stands between 1721 and 1723. The second scan had lost a line and set this number beside 1721; see the disputes.",
    "source_ids": [
-    "essaib"
+    "essai"
    ],
    "verification": "read_in_source",
-   "evidence": "1721 29866!"
+   "evidence": "1721 258481 •180 13* 172» 29866! 1242 650 I72S 207H"
   },
   {
    "id": "suriname/obs/029",
@@ -744,12 +911,268 @@
    "value": 13012,
    "unit": "persons, 12 August 1731 to 24 August 1738",
    "scope": "landed by the West India Company",
-   "note": "The Company had promised 2,500 a year, or 17,500, and fell 4,488 short. These people are also inside the SlaveVoyages estimate for 1726-1750; do not add.",
+   "note": "The Company had promised 2,500 a year, or 17,500, and fell 4,488 short. These people are also inside Arends’s total of 18,603 for 1730-1739 and the SlaveVoyages estimate for 1726-1750; do not add.",
    "source_ids": [
     "wolbers"
    ],
    "verification": "read_in_source",
    "evidence": "toen er van 12 Augustus 1731 tot 24 Augustus 1738 door haar slechts 13,012 negerslaven, in plaats van 17,500 en dus 4488 minder dan waartoe zij zich verbonden had"
+  },
+  {
+   "id": "suriname/obs/062",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1680,
+   "to": 1689,
+   "value": 9850,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s decade total, from Postma’s list of voyages. The figure before it in the quoted row is the enslaved population at the start of the decade. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1680-89 1,500 9,850 6.6: 1 1690-99 6,000 7,345 1.2:1 1700-09 8,926 7,773 0.9:1"
+  },
+  {
+   "id": "suriname/obs/063",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1690,
+   "to": 1699,
+   "value": 7345,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s decade total, from Postma’s list of voyages. The figure before it in the quoted row is the enslaved population at the start of the decade. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1680-89 1,500 9,850 6.6: 1 1690-99 6,000 7,345 1.2:1 1700-09 8,926 7,773 0.9:1"
+  },
+  {
+   "id": "suriname/obs/064",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1700,
+   "to": 1709,
+   "value": 7773,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s decade total, from Postma’s list of voyages. The figure before it in the quoted row is the enslaved population at the start of the decade. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1680-89 1,500 9,850 6.6: 1 1690-99 6,000 7,345 1.2:1 1700-09 8,926 7,773 0.9:1"
+  },
+  {
+   "id": "suriname/obs/065",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1710,
+   "to": 1719,
+   "value": 7617,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s decade total, from Postma’s list of voyages. The figure before it in the quoted row is the enslaved population at the start of the decade. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1710-19 12,109 7,617 0.6:1 1720-29 13,604 10,538 0.8:1 1730-39 18,190 18,603 1:1"
+  },
+  {
+   "id": "suriname/obs/066",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1720,
+   "to": 1729,
+   "value": 10538,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s decade total, from Postma’s list of voyages. The figure before it in the quoted row is the enslaved population at the start of the decade. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1710-19 12,109 7,617 0.6:1 1720-29 13,604 10,538 0.8:1 1730-39 18,190 18,603 1:1"
+  },
+  {
+   "id": "suriname/obs/067",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1730,
+   "to": 1739,
+   "value": 18603,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s decade total, from Postma’s list of voyages. The figure before it in the quoted row is the enslaved population at the start of the decade. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1710-19 12,109 7,617 0.6:1 1720-29 13,604 10,538 0.8:1 1730-39 18,190 18,603 1:1"
+  },
+  {
+   "id": "suriname/obs/068",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1740,
+   "to": 1749,
+   "value": 22734,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s decade total, from Postma’s list of voyages. The figure before it in the quoted row is the enslaved population at the start of the decade. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1740-49 23,666 22,734 1:1] 1750-59 29,818 26,412 0.9:1 1760-69 45,000 34,443 0.8:1"
+  },
+  {
+   "id": "suriname/obs/069",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1750,
+   "to": 1759,
+   "value": 26412,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s decade total, from Postma’s list of voyages. The figure before it in the quoted row is the enslaved population at the start of the decade. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1740-49 23,666 22,734 1:1] 1750-59 29,818 26,412 0.9:1 1760-69 45,000 34,443 0.8:1"
+  },
+  {
+   "id": "suriname/obs/070",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1760,
+   "to": 1769,
+   "value": 34443,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s decade total, from Postma’s list of voyages. The figure before it in the quoted row is the enslaved population at the start of the decade. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1740-49 23,666 22,734 1:1] 1750-59 29,818 26,412 0.9:1 1760-69 45,000 34,443 0.8:1"
+  },
+  {
+   "id": "suriname/obs/071",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1770,
+   "to": 1779,
+   "value": 25206,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s decade total, from Postma’s list of voyages. The figure before it in the quoted row is the enslaved population at the start of the decade. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1770-79 55,000 25,206 0:5:1 1780-89 50,000 4,690 0.1:1 1790-99 50,000 3,943 0.1:1"
+  },
+  {
+   "id": "suriname/obs/072",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1780,
+   "to": 1789,
+   "value": 4690,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s decade total, from Postma’s list of voyages. The figure before it in the quoted row is the enslaved population at the start of the decade. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1770-79 55,000 25,206 0:5:1 1780-89 50,000 4,690 0.1:1 1790-99 50,000 3,943 0.1:1"
+  },
+  {
+   "id": "suriname/obs/073",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1790,
+   "to": 1799,
+   "value": 3943,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s decade total, from Postma’s list of voyages. The figure before it in the quoted row is the enslaved population at the start of the decade. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1770-79 55,000 25,206 0:5:1 1780-89 50,000 4,690 0.1:1 1790-99 50,000 3,943 0.1:1"
+  },
+  {
+   "id": "suriname/obs/074",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1668,
+   "to": 1803,
+   "value": 185000,
+   "unit": "persons landed in the period",
+   "scope": "Suriname alone",
+   "note": "“Almost 185,000”, Arends’s report of Postma’s later total. Van Stipriaan prints 185,443 for 1668-1795, from Postma’s 1990 book, and adds about 16,000 of his own estimate for 1796-1808. SlaveVoyages has 269,295 for all the Dutch Guianas from 1651 to 1800. This total covers the same people as the decade rows.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The total number of slaves imported into Suriname between 1668 and 1803 is now calculated at almost 185,000 (Postma 2003, Table 11.5)."
+  },
+  {
+   "id": "suriname/obs/075",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1651,
+   "to": 1659,
+   "value": 200,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s own estimate from Postma’s yearly figures, weaker than his rows from 1680 on. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1651-59 - 200 n.a. 1660-69 2,000 2,800 14:1 1670-79 2,000 3,500 1.8: 1"
+  },
+  {
+   "id": "suriname/obs/076",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1660,
+   "to": 1669,
+   "value": 2800,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s own estimate from Postma’s yearly figures, weaker than his rows from 1680 on. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1651-59 - 200 n.a. 1660-69 2,000 2,800 14:1 1670-79 2,000 3,500 1.8: 1"
+  },
+  {
+   "id": "suriname/obs/077",
+   "metric": "slave landings",
+   "group": "african_enslaved",
+   "year": 1670,
+   "to": 1679,
+   "value": 3500,
+   "unit": "persons landed in the decade",
+   "scope": "Suriname alone",
+   "note": "Arends’s own estimate from Postma’s yearly figures, weaker than his rows from 1680 on. These people are also inside the SlaveVoyages flows for all the Dutch Guianas: do not add them.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1651-59 - 200 n.a. 1660-69 2,000 2,800 14:1 1670-79 2,000 3,500 1.8: 1"
   },
   {
    "id": "suriname/obs/049",
@@ -780,6 +1203,235 @@
    ],
    "verification": "read_in_source",
    "evidence": "Zoo werd dan de kolonie Suriname in korten tijd beladen met eene schuld van 50 millioen gulden aan Hollandsche kooplieden"
+  },
+  {
+   "id": "suriname/obs/078",
+   "metric": "sugar exported, ten-year average",
+   "group": "n/a",
+   "year": 1705,
+   "value": 4322670,
+   "unit": "kilograms a year",
+   "scope": "whole colony, 1700-1709",
+   "note": "The printed figure for 1706, 484,523, has a slipped decimal. It is one tenth of 14,682½ hogsheads at 330 kg, and every other year in the decade is a whole or quarter number of hogsheads at that weight. We use 4,845,225. Van Stipriaan turned hogsheads into weight as loaded in Suriname; about 15 percent was lost at sea.",
+   "derived": true,
+   "formula": "ten yearly figures, with 1706 corrected from 484,523 to 14,682.5 x 330 = 4,845,225, add up to 43,226,701; divided by 10",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "3.465.000 3.481.500 3.488.760 3.531.000 3.993.000 4.243.800 484.523 6.104.753 4.001.333 6.072.330"
+  },
+  {
+   "id": "suriname/obs/079",
+   "metric": "sugar exported, ten-year average",
+   "group": "n/a",
+   "year": 1715,
+   "value": 5873192,
+   "unit": "kilograms a year",
+   "scope": "whole colony, 1710-1719",
+   "note": "Includes the French raid of 1712. Van Stipriaan turned hogsheads into weight as loaded in Suriname; about 15 percent was lost at sea.",
+   "derived": true,
+   "formula": "ten yearly figures add up to 58,731,917; divided by 10",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5.168.130 7.110.263 7.489.515 4.807.605 7.269.405 6.445.643 5.820.953 4.802.325 4.103.715 5.714.363"
+  },
+  {
+   "id": "suriname/obs/080",
+   "metric": "sugar exported, ten-year average",
+   "group": "n/a",
+   "year": 1725,
+   "value": 8168020,
+   "unit": "kilograms a year",
+   "scope": "whole colony, 1720-1729",
+   "note": "The highest ten-year average before 1780. Van Stipriaan turned hogsheads into weight as loaded in Suriname; about 15 percent was lost at sea.",
+   "derived": true,
+   "formula": "ten yearly figures add up to 81,680,199; divided by 10",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6.428.483 8.530.005 9.855.945 6.842.220 8.519.940 7.322.783 8.194.973 8.797.965 8.525.880 8.662.005"
+  },
+  {
+   "id": "suriname/obs/081",
+   "metric": "sugar exported, ten-year average",
+   "group": "n/a",
+   "year": 1735,
+   "value": 7490225,
+   "unit": "kilograms a year",
+   "scope": "whole colony, 1730-1739",
+   "note": "Van Stipriaan turned hogsheads into weight as loaded in Suriname; about 15 percent was lost at sea.",
+   "derived": true,
+   "formula": "ten yearly figures add up to 74,902,247; divided by 10",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "8.943.000 7.669.695 9.027.480 6.849.645 7.421.040 … 5.666.018 8.423.333 7.114.883 7.473.923 6.313.230"
+  },
+  {
+   "id": "suriname/obs/082",
+   "metric": "sugar exported, ten-year average",
+   "group": "n/a",
+   "year": 1745,
+   "value": 7453116,
+   "unit": "kilograms a year",
+   "scope": "whole colony, 1740-1749",
+   "note": "War years, yet output held. Van Stipriaan turned hogsheads into weight as loaded in Suriname; about 15 percent was lost at sea.",
+   "derived": true,
+   "formula": "ten yearly figures add up to 74,531,160; divided by 10",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "7.995.240 8.369.790 10.128.690 6.513.540 7.372.860 7.541.490 6.498.030 5.984.220 6.622.770 7.504.530"
+  },
+  {
+   "id": "suriname/obs/083",
+   "metric": "sugar exported, ten-year average",
+   "group": "n/a",
+   "year": 1755,
+   "value": 7016427,
+   "unit": "kilograms a year",
+   "scope": "whole colony, 1750-1759",
+   "note": "The best year of the decade was 1750, with 10,148,820 kg; 1758 gave less than half of that. Van Stipriaan turned hogsheads into weight as loaded in Suriname; about 15 percent was lost at sea.",
+   "derived": true,
+   "formula": "ten yearly figures add up to 70,164,270; divided by 10",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "10.148.820 9.290.820 9.346.920 5.042.400 6.363.720 5.417.940 7.425.330 5.995.770 4.949.340 6.183.210"
+  },
+  {
+   "id": "suriname/obs/084",
+   "metric": "sugar exported, ten-year average",
+   "group": "n/a",
+   "year": 1765,
+   "value": 7089324,
+   "unit": "kilograms a year",
+   "scope": "whole colony, 1760-1769",
+   "note": "Still below the average of the 1720s. Van Stipriaan turned hogsheads into weight as loaded in Suriname; about 15 percent was lost at sea.",
+   "derived": true,
+   "formula": "ten yearly figures add up to 70,893,240; divided by 10",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6.934.620 7.317.420 7.247.130 7.217.100 6.807.900 6.639.930 7.141.860 7.006.230 7.185.420 7.395.630"
+  },
+  {
+   "id": "suriname/obs/085",
+   "metric": "sugar exported, ten-year average",
+   "group": "n/a",
+   "year": 1775,
+   "value": 6882120,
+   "unit": "kilograms a year",
+   "scope": "whole colony, 1770-1779",
+   "note": "Coffee, only 0.7 million kg in 1735, passed 10 million in 1775. Van Stipriaan turned hogsheads into weight as loaded in Suriname; about 15 percent was lost at sea.",
+   "derived": true,
+   "formula": "ten yearly figures add up to 68,821,200; divided by 10",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6.171.480 8.017.560 7.477.200 6.633.360 5.802.480 7.708.320 6.318.720 6.367.320 7.628.040 6.696.720 … koffie (kg) 688.168 … 6.715.893 10.115.970"
+  },
+  {
+   "id": "suriname/obs/086",
+   "metric": "sugar exported",
+   "group": "n/a",
+   "year": 1722,
+   "value": 9855945,
+   "unit": "kilograms",
+   "scope": "whole colony",
+   "note": "The record of the early boom. It equals the 29,866 hogsheads of the Essai historique at 330 kg each. See the disputes.",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6.428.483 8.530.005 9.855.945"
+  },
+  {
+   "id": "suriname/obs/087",
+   "metric": "net weight of a hogshead of sugar",
+   "group": "n/a",
+   "year": 1755,
+   "value": 330,
+   "unit": "kilograms, when loaded in Suriname",
+   "scope": "Suriname, 1740-1769",
+   "note": "The same hogshead weighed 275 kg on arrival, because the sugar lost moisture on the voyage. In the 1770s the standard rose to 360 and 300 kg. Taken from plantation papers and rounded to 5 kg.",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "omdat tijdens het transport de suiker door vochtverlies 14 a 15% in gewicht afnam. De standaard ziet er als volgt uit (afgerond op 5 kg): Standaard nettogewicht van een oxhoofd/vat suiker periode in Suriname in Nederland 1740-49 330 kg 275 kg 1750-59 330 275 1760-69 330 275 1770-79 360 300"
+  },
+  {
+   "id": "suriname/obs/088",
+   "metric": "net weight of a hogshead of sugar",
+   "group": "n/a",
+   "year": 1712,
+   "value": 650,
+   "unit": "Amsterdam pounds",
+   "scope": "Suriname, ransom account paid to Jacques Cassard",
+   "note": "About 320 kg. The ransom was fixed at one year’s income, counted as 15,000 hogsheads at 12 duiten (one and a half stuivers) a pound. The scan garbles 650, but only 650 makes the account add up: 15,000 x 650 x 1.5 stuivers is 731,250 guilders, and with the other entries of 16,100 it gives the known total of 747,350.",
+   "source_ids": [
+    "hart"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Dat de voornoemde Inwooners zullen betaalen voor Contributie een’ Jaar revenu, dat vaftgefteld is op vyftien duizend Oxhoofden Suiker, waar van de Prys is gereguleerd tegens twaalf-Duitén het Pond … Voor rsooo Oxhoofden Suikera óso B nettò het Oxhoofd à 14 ftui- ver het"
+  },
+  {
+   "id": "suriname/obs/089",
+   "metric": "population",
+   "group": "european",
+   "year": 1744,
+   "value": 1217,
+   "unit": "persons",
+   "scope": "whole colony, whites on the head-tax list",
+   "note": "1,028 people over twelve and 189 children under twelve. Settlers paid no head tax for their first ten years, so newcomers are missing. Arends says it is unclear whether soldiers are included.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1744 25,135 1,217 Postma 1990: 185 head tax data 1749 c30,000 c1,500 Van der Meiden 1987:14?? estimate by planter S. du Plessis in Recueil 1752 (vol.1:271) 1752 37,835 ? Van Stipriaan 1993:311 head tax data 1754 33,423 1441 Postma 1990:185 head tax data",
+   "evidence_2": "1744 20,707 4,428 17.6 1,028 189 15:5 id. 1754 27,533 5,890 17.6 1,275 166 11.7 id."
+  },
+  {
+   "id": "suriname/obs/090",
+   "metric": "population",
+   "group": "european",
+   "year": 1754,
+   "value": 1441,
+   "unit": "persons",
+   "scope": "whole colony, whites on the head-tax list",
+   "note": "1,275 people over twelve and 166 children under twelve. Settlers paid no head tax for their first ten years, so newcomers are missing. Arends says it is unclear whether soldiers are included. A planter's round 1,500 for 1749 leaves out minors, by a note to the table, so do not set it beside this number.",
+   "source_ids": [
+    "arends"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1744 25,135 1,217 Postma 1990: 185 head tax data 1749 c30,000 c1,500 Van der Meiden 1987:14?? estimate by planter S. du Plessis in Recueil 1752 (vol.1:271) 1752 37,835 ? Van Stipriaan 1993:311 head tax data 1754 33,423 1441 Postma 1990:185 head tax data",
+   "evidence_2": "1744 20,707 4,428 17.6 1,028 189 15:5 id. 1754 27,533 5,890 17.6 1,275 166 11.7 id."
+  },
+  {
+   "id": "suriname/obs/091",
+   "metric": "population",
+   "group": "other",
+   "year": 1752,
+   "value": 2062,
+   "unit": "persons",
+   "scope": "whole colony: all free people, white and of colour, without soldiers, Native people and Maroons",
+   "note": "1,062 on the plantations and about 1,000 in Paramaribo. About 720 soldiers come on top. White people and free people of colour are not separated; Van Stipriaan says only that most free townspeople were of European descent in the eighteenth century. The head-tax list of 1754 has 1,441 whites, but it leaves out newcomers, so the gap between the two is not a number of free people of colour.",
+   "source_ids": [
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1752 1.062 ca. 1.000 (2.062) ca. 720",
+   "evidence_2": "Gedurende de achttiende eeuw was de meerderheid van de vrije stads- bewoners van Europese origine en vormden zwarten een minderheid"
   }
  ],
  "economy": [
@@ -921,7 +1573,7 @@
    "id": "suriname/life/003",
    "aspect": "family",
    "period": "1699-1701",
-   "text": "Maria Sibylla Merian was told by enslaved women that they used the seeds of a flowering shrub to end pregnancies, so that their children would not be born into slavery. Some took their own lives, believing they would be reborn free in their own country.",
+   "text": "Maria Sibylla Merian wrote that Native women who were badly treated in Dutch service used the seeds of a flowering shrub to end pregnancies, so that their children would not be slaves. Enslaved women from Guinea and Angola, she went on, wanted no children in slavery either. Some took their own lives, believing they would be born again free among friends in their own country. They had told her this themselves.",
    "source_ids": [
     "merian"
    ],
@@ -944,7 +1596,7 @@
    "id": "suriname/life/005",
    "aspect": "towns",
    "period": "1712-1750",
-   "text": "Paramaribo grew from a huddle of taverns into a wooden town of streets, canals and squares, with orange trees along the waterfront. It had no walls or gates.",
+   "text": "Paramaribo grew from a huddle of taverns into a wooden town of streets, canals and squares, with orange trees along the waterfront. It had no gates.",
    "source_ids": [
     "wolbers"
    ],
@@ -1013,7 +1665,7 @@
    "id": "suriname/life/011",
    "aspect": "religion",
    "period": "1770s",
-   "text": "The winti dance was banned, with severe penalties, because its priestesses sometimes told people to rise or run away. It went on in private, and was common among the Ndyuka and Saramaka.",
+   "text": "Stedman says the winti dance was banned, on pain of harsh punishment, because its priestesses often told people to kill their masters or flee to the woods. It went on in private, and was common among the Ndyuka and Saramaka.",
    "source_ids": [
     "sted2"
    ],
@@ -1037,24 +1689,25 @@
    "id": "suriname/life/013",
    "aspect": "work",
    "period": "1770s",
-   "text": "Skilled work was done by enslaved and free people of colour. Boys of mixed descent were apprenticed as cabinet-makers, silversmiths and jewellers, and girls learned sewing and embroidery.",
+   "text": "Stedman says enslaved boys of mixed descent were usually apprenticed to a trade, as cabinet-makers, silversmiths or jewellers. Girls worked as waiting-women and learned sewing, knitting and embroidery.",
    "source_ids": [
     "sted1"
    ],
    "verification": "read_in_source",
-   "evidence": "Thefe boys are generally placed out to fome good trade;, . fuch as cabinet-makers, filverfmiths, or jewellers; whilft the girls are employed as waiting-women, and taught the arts of fewing, knitting, and embroidery, to perfection"
+   "evidence": "Thefe boys are generally placed out to fome good trade;, . fuch as cabinet-makers, filverfmiths, or jewellers; whilft the girls are employed as waiting-women, and taught the arts of fewing, knitting, and embroidery, to perfection",
+   "recalled_part": "He is writing of people the colony classed as 'quaderoons'. General knowledge, not in the cited passage: free people of colour did much of the skilled work in town."
   },
   {
    "id": "suriname/life/014",
    "aspect": "dress",
-   "period": "1750s-1770s",
-   "text": "In town, women of colour wore a silk skirt under flowered gauze, a short tight jacket of Indian chintz laced in front, and a beaver hat with a feather or gold button.",
+   "period": "1740s-1750s",
+   "text": "In town, women of mixed descent wore a silk skirt under flowered gauze, a short tight jacket of Indian chintz or silk laced in front, and a beaver hat with a feather or a gold button.",
    "source_ids": [
     "wolbers"
    ],
    "verification": "read_in_source",
    "evidence": "Zij bestond gewoonlijk uit een zijden rok waarover een van gebloemd gaas en een engsluitend kort jakje van Oost-Indische chits of zijde, van voren geregen; tusschen dit jakje en den rok kwam een handbreed fijn linnen te voorschijn; het haar min of meer gekroesd, werd door een zwarten of witten beverhoed, die met een veder of een gouden knoop of lis versierd was",
-   "recalled_part": "Wolbers is describing the town around the 1740s and 1750s."
+   "recalled_part": "The period is our reading: Wolbers places this in his account of the town under Governor Mauricius."
   }
  ],
  "relations": [
@@ -1083,13 +1736,13 @@
    "from": 1651,
    "to": 1667,
    "nature": "trade",
-   "text": "Aphra Behn wrote that the English kept on good terms because they had to. Native people brought most of the fish and game, and far outnumbered the settlers.",
+   "text": "Aphra Behn wrote that the English kept on good terms with Native people because they had to. They traded with them for fish and game, and were far outnumbered.",
    "source_ids": [
     "behn"
    ],
    "verification": "read_in_source",
    "evidence": "So that they being on all Occasions very useful to us, we find it absolutely necessary to caress 'em as Friends, and not to treat 'em as Slaves; nor dare we do otherwise, their Numbers so far surpassing ours in that Continent",
-   "recalled_part": "Behn is thought to have been in Suriname in 1663-64. Oroonoko is a novel."
+   "recalled_part": "The trade in fish and venison is told earlier in the book. Behn is thought to have been in Suriname in 1663-64. Oroonoko is a novel."
   },
   {
    "id": "suriname/rel/003",
@@ -1295,6 +1948,42 @@
    "verification": "read_in_source",
    "evidence": "trachtte men hen tegen Bonni op te hitsen, en vorderde als een bewijs hunner goede gezindheid, dat zij onze troepen zouden ondersteunen [...] In Augustus 1792 tastte zijn zoon Agouroe het dorp der Aucaners, Anderblaauw, aan en nam o. a. de beide blanke soldaten, die aldaar de post van bijleggers vervulden, als gevangenen mede [827]. Nu echter had hij zich de Aucaners tot geslagen vijanden gemaakt en weldra boden 72 strijdbare mannen onder hen aan, om eene expeditie naar het dorp van Bonni te ondernemen. Gaarne nam het Gouvernement die krachtige hulp aan en in Februarij 1792 trokken zij onder aanvoering van hun opperhoofd Bambi op weg, om Bonni te overvallen [828]. Die expeditie bereikte volkomen het voorgestelde doel. Bonni werd overrompeld en daar hij zich moedig verdedigde, door Bambi gedood",
    "recalled_part": "Wolbers prints February 1792 for the attack, but puts it after August 1792; it is usually dated February 1793."
+  },
+  {
+   "id": "suriname/rel/015",
+   "parties": [
+    "Caribs (Kalina) and other Native nations",
+    "Dutch colonists",
+    "English of Barbados"
+   ],
+   "from": 1679,
+   "to": 1679,
+   "nature": "war",
+   "text": "In 1679 the Dutch governor of Suriname told Barbados that Native attacks had killed many colonists and driven the rest from their plantations. If no help came within ten months, he would hand the colony and its people to the English king. Charles II forbade his governor to accept.",
+   "source_ids": [
+    "gapd_csp1677"
+   ],
+   "verification": "read_in_source",
+   "evidence": "message from the Governor of Surinam that they are in great misery through the Indians, who had most barbarously killed many of their men, women, and children, and destroyed their plantations and works, so that the people were forced to quit them and are ready to starve ; and if some speedy course be not taken for their relief they must abandon the place. The overture was made to him that if he would lend men to help defend them, they should be well paid, and if in ten months they were not relieved they would deliver the place and people to His Majesty ... the Governor of Barbadoes makes no compact or agreement with the Dutch for the surrender of Surinam to His Ma‘esty upon any account whatsoever"
+  },
+  {
+   "id": "suriname/rel/016",
+   "parties": [
+    "Governor van Sommelsdijck",
+    "Dutch planters",
+    "Enslaved Africans"
+   ],
+   "from": 1684,
+   "to": 1688,
+   "nature": "law",
+   "text": "Hartsinck, writing in 1770, says Governor van Sommelsdijck banned marriage and sex between whites and Black people. The governor also forbade owners to maim or kill enslaved people on their own authority. Such cases had to go to the colony's court.",
+   "recalled_part": "Soldiers killed van Sommelsdijck in 1688. The first ban was widely ignored.",
+   "note": "Hartsinck gives no date for either order. He lists them after the council and court the governor set up early in 1684.",
+   "source_ids": [
+    "hart"
+   ],
+   "verification": "read_in_source",
+   "evidence": "{telde in * begin van 1684, tot groot genoegen van de Ingezetenen , een Raad van Politie en Juftitie in ... verfcheidene nutte Wetten, om’ deeze Volkplanting in-een- bloeijenden {taat te brengen ... Hy verbood de Huwelyken en gemeenfchappen met de Zwarten: gelyk hy mede de Wreedheid die fommigen aan hunne Slaaven pleegden; bedwong door vaft te ftellen dat niemand voortaan zyne Slaaven zoude mogen: verminken ‚of met den: dood {trafen , maar zodaanigen, des verdiend hebbende, aan den’ Raad van Juftitie moeten overleveren"
   }
  ],
  "mother_country": [
@@ -1390,7 +2079,7 @@
    "to": 1675,
    "value": 13953,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for all the Dutch Guianas. Berbice, Demerara and Essequibo are included, so this overstates Suriname. Do not count it again under the Guianas.",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. It is placed on Suriname only because no smaller place fits, and it overstates Suriname. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
    "source_ids": [
     "sv"
    ],
@@ -1407,7 +2096,7 @@
    "to": 1700,
    "value": 26175,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for all the Dutch Guianas. Berbice, Demerara and Essequibo are included, so this overstates Suriname. Do not count it again under the Guianas.",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. It is placed on Suriname only because no smaller place fits, and it overstates Suriname. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
    "source_ids": [
     "sv"
    ],
@@ -1424,7 +2113,7 @@
    "to": 1725,
    "value": 24244,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for all the Dutch Guianas. Berbice, Demerara and Essequibo are included, so this overstates Suriname. Do not count it again under the Guianas.",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. It is placed on Suriname only because no smaller place fits, and it overstates Suriname. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
    "source_ids": [
     "sv"
    ],
@@ -1441,7 +2130,7 @@
    "to": 1750,
    "value": 60089,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for all the Dutch Guianas. Berbice, Demerara and Essequibo are included, so this overstates Suriname. Do not count it again under the Guianas.",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. It is placed on Suriname only because no smaller place fits, and it overstates Suriname. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
    "source_ids": [
     "sv"
    ],
@@ -1458,7 +2147,7 @@
    "to": 1775,
    "value": 101932,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for all the Dutch Guianas. Berbice, Demerara and Essequibo are included, so this overstates Suriname. Do not count it again under the Guianas.",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. It is placed on Suriname only because no smaller place fits, and it overstates Suriname. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
    "source_ids": [
     "sv"
    ],
@@ -1475,7 +2164,7 @@
    "to": 1800,
    "value": 42902,
    "unit": "people landed alive in the period",
-   "text": "SlaveVoyages estimate for all the Dutch Guianas. Berbice, Demerara and Essequibo are included, so this overstates Suriname. Do not count it again under the Guianas.",
+   "text": "SlaveVoyages estimate for all the Dutch Guianas together: Suriname, Berbice, Demerara and Essequibo. It is placed on Suriname only because no smaller place fits, and it overstates Suriname. Counts for Suriname alone are under “slave landings”. They are the same people, so do not add the two, and do not count this line again under the Guianas.",
    "source_ids": [
     "sv"
    ],
@@ -1546,6 +2235,42 @@
    ],
    "verification": "read_in_source",
    "evidence": "1,600,650 livres de"
+  },
+  {
+   "id": "suriname/flw/011",
+   "commodity": "sugar",
+   "from_place": "suriname",
+   "to_place": "amsterdam",
+   "from": 1730,
+   "to": 1739,
+   "value": 12500000,
+   "unit": "pounds a year",
+   "text": "People with a stake in the trade gave this figure when they asked the city council for help. They said about 35 ships a year sailed to Suriname and back.",
+   "note": "This may be a little high. If these are Amsterdam pounds of about 0.494 kg, it is about 6,175 tonnes. Van Stipriaan’s average for the decade is 7,490 tonnes leaving Suriname (74,902 over ten years). After the loss at sea that is about 6,240 (330 kg down to 275) to 6,370 (15 percent). Almost nothing would be left for other Dutch ports, yet Rotterdam took a good deal in 1750-74 (flw/007).",
+   "source_ids": [
+    "gapb_dac",
+    "stipriaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "by stakeholders from the 1730s, in which the City Council was asked for support. The authors of the document did this by demonstrating which benefits Amsterdam reaped from the trade relationship with Suriname. Every year, about 35 ships sailed from Amsterdam to Suriname and back, supplying the city with 12.5 million pounds of sugar … 8.943.000 7.669.695 9.027.480 6.849.645 7.421.040 … 5.666.018 8.423.333 7.114.883 7.473.923 6.313.230"
+  },
+  {
+   "id": "suriname/flw/012",
+   "commodity": "molasses (syrup)",
+   "from_place": "suriname",
+   "to_place": "british_north_america",
+   "from": 1775,
+   "to": 1775,
+   "value": 560000,
+   "unit": "gallons",
+   "text": "Handed over to North America, along with 166,000 gallons of rum, instead of going to Europe.",
+   "note": "The source gives the numbers in words.",
+   "source_ids": [
+    "gapb_raynal1780v6"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fe feroit accru , ii les cinq; cens foixante raille gallons de lirop , û les cent foixante-iix mille gallons de rum livrés à l'Amérique Septentrionale avoient pris la foute de TEurope",
+   "recalled_part": "The year is that of the crop figures just before this passage. The buyers were mostly New Englanders; that is general knowledge."
   }
  ],
  "events": [
@@ -1728,7 +2453,7 @@
    "author": "Maria Sibylla Merian",
    "work": "Metamorphosis insectorum Surinamensium, plate 45",
    "year": 1705,
-   "context": "On the seeds of the peacock flower, from what enslaved Native and African women told her.",
+   "context": "On the seeds of the peacock flower. The words are about Native women badly treated in Dutch service. Merian turns next to enslaved women from Guinea and Angola, who told her they wanted no children in slavery.",
    "source_ids": [
     "merian"
    ],
@@ -1870,35 +2595,81 @@
    "url": "https://www.gutenberg.org/ebooks/56257"
   },
   {
-   "id": "fatah",
-   "citation": "Karwan J. Fatah-Black, Suriname and the Atlantic World, 1650-1800 (doctoral thesis, Leiden University, 2013), seen only through a search result",
-   "type": "secondary",
-   "url": "https://scholarlypublications.universiteitleiden.nl/access/item%3A2931384/view"
-  },
-  {
    "id": "sv",
    "citation": "SlaveVoyages, Trans-Atlantic Slave Trade Estimates: people landed, by region and 25-year period",
    "type": "dataset",
    "ref": "local:slavevoyages_estimates",
    "url": "https://www.slavevoyages.org/assessment/estimates"
+  },
+  {
+   "id": "arends",
+   "citation": "Jacques Arends, Language and Slavery: A social and linguistic history of the Suriname creoles (Amsterdam, 2017), chapter 3. Its tables rest on Johannes Postma's count of slave voyages and of the head-tax lists.",
+   "type": "secondary",
+   "ref": "ia:oapen-20.500.12657-46547",
+   "url": "https://archive.org/details/oapen-20.500.12657-46547"
+  },
+  {
+   "id": "stipriaan",
+   "citation": "Alex van Stipriaan, Surinaams contrast: Roofbouw en overleven in een Caraïbische plantagekolonie, 1750-1863 (Leiden, 1993)",
+   "type": "secondary",
+   "ref": "ia:oapen-20.500.12657-34669",
+   "url": "https://archive.org/details/oapen-20.500.12657-34669"
+  },
+  {
+   "id": "branashute",
+   "citation": "Rosemary Brana-Shute, The Manumission of Slaves in Suriname, 1760-1828 (PhD dissertation, University of Florida, 1985)",
+   "type": "secondary",
+   "ref": "ia:manumissionofsla00bran",
+   "url": "https://archive.org/details/manumissionofsla00bran"
+  },
+  {
+   "id": "gapb_dac",
+   "citation": "Gert Oostindie and Jessica V. Roitman (eds.), Dutch Atlantic Connections, 1680-1800: Linking Empires, Bridging Borders (Leiden: Brill, 2014).",
+   "type": "secondary",
+   "ref": "ia:oapen-20.500.12657-32183",
+   "url": "https://archive.org/details/oapen-20.500.12657-32183"
+  },
+  {
+   "id": "gapb_raynal1780v6",
+   "citation": "Guillaume-Thomas Raynal, Histoire philosophique et politique des établissemens et du commerce des Européens dans les deux Indes, vol. 6 (Geneva: Pellet, 1780).",
+   "type": "primary",
+   "ref": "ia:histoirephilosop06raynuoft",
+   "url": "https://archive.org/details/histoirephilosop06raynuoft"
+  },
+  {
+   "id": "gapd_csp1677",
+   "citation": "W. N. Sainsbury and J. W. Fortescue (eds.), Calendar of State Papers, Colonial Series: America and West Indies, 1677-1680 (London, 1896). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1677-1680",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1677-1680"
   }
  ],
  "disputes": [
-  "How many were enslaved in the 1770s and 1780s: Stedman (1796) says about 75,000 on 800 plantations. The Essai historique (1788) says 45,000 to 50,000 on 591, and an estimate for 1791 says 53,000. The Essai’s authors lived there and give their working, and Stedman’s 800 is a round guess, so the lower figures are used.",
-  "Enslaved people on Jewish estates about 1690: the Essai says more than 9,000 on 40 plantations. That would be 225 or more to an estate. A Leiden thesis (seen only in a search result) has about 4,000 in the whole colony in 1684, so 9,000 on Jewish estates alone six years later is hard to believe. It is left out of the figures.",
+  "How many were enslaved in the 1770s and 1780s: Stedman (1796) says about 75,000 on 800 plantations. The Essai historique (1788) says 45,000 to 50,000 on 591, and an estimate for 1791 says 53,000. Van Stipriaan, working from the head-tax lists, finds 59,923 in 1774 and 48,155 in 1795. That supports the lower figures, and Stedman’s is not used.",
+  "Enslaved people on Jewish estates about 1690: the Essai says more than 9,000 on 40 plantations. That would be 225 or more to an estate. A count of 31 December 1684 has 3,844 enslaved Africans in the whole colony, and the head-tax list of 1695 has 4,618, so 9,000 on Jewish estates alone is hard to believe. It is left out of the figures.",
   "White population in 1683: the French geographer Bellin claimed 600 families, or 3,000 people. The authors of the Essai could find only 300 to 350 families about 1690.",
-  "Maroon numbers: at the peace treaties the Dutch and Stedman heard anything from 3,000 to 20,000. The Essai’s authors, after asking Maroon allies, thought 8,000 to 9,000 the most possible for both nations in 1760, and 5,000 to 6,000 in 1788.",
+  "Maroon numbers: at the peace treaties the Dutch and Stedman heard anything from 3,000 to 20,000. The Essai’s authors, after asking Maroon allies, reckoned nearly 6,000 for both nations in 1760, and 8,000 to 9,000 at the very most. For 1788 they put them at 5,000 to 6,000. For earlier years Arends lists two estimates by different historians, 6,000 for 1738 and 3,000 for 1749. They do not fit together.",
   "English left in 1674: a London report says 300, with 1,100 to 1,200 slaves. Governor Lynch of Jamaica was told there were not above 40, the climate and ill usage having killed the rest.",
   "Exports: Fermin (1778) and the Essai (1788) disagree by year, and not in one direction. For 1773 Fermin has 15,427,298 pounds of coffee and the Essai 16,315,138; for 1761 Fermin has 15,679,956 and the Essai only 10,899,749. Fermin says he counts Amsterdam alone, so his 1761 figure should not be the larger. Do not mix the two series.",
   "Stedman’s printed book was rewritten by his publisher, and his 1790 manuscript is harsher on slavery in places, as modern editors have shown. Only the 1796 text was read here.",
-  "Free people of colour: the Essai has about 650 for 1788 and Wolbers prints 1,760 for 1791. The Essai leaves out the militia of freed men, but that does not clearly explain the gap. Do not read it as growth in three years."
+  "Free people of colour: the Essai has about 650 for 1788 and Wolbers prints 1,760 for 1791. They do not cover the same people. The Essai counts the town of Paramaribo without the militia of freed men, then reuses that number for the whole colony. Wolbers gives an estimate for the whole colony. Manumission cannot explain the gap: Brana-Shute finds 87 people freed in 1787 and 36 in 1790. Later lists, 1,888 in 1801 and 1,196 in 1804, also swing widely. We trust 1,760 more, and it is not growth in three years.",
+  "Suriname’s share of the slave trade: Arends and van Stipriaan, both following Postma, have about 185,000 people landed in Suriname between 1668 and about 1800. SlaveVoyages has 269,295 for all the Dutch Guianas from 1651 to 1800. The difference, some 84,000, is not a count for Berbice, Demerara and Essequibo, because the two estimates were made in different ways.",
+  "Enslaved people in the 1750s: Postma’s head-tax list for 1754 has 33,423. Van Stipriaan’s corrected total for 1752 is 37,835. The lists before 1750 have not been corrected in this way, so they run low beside his figures.",
+  "29,866 hogsheads: 1722, not 1721. This table first had the number under 1721, because one scan of the Essai historique had lost a line. The other scan has about 25,848 for 1721 and 29,866 for 1722, and van Stipriaan's series agrees.",
+  "How heavy the crop was. Prinsen Geerligs (1912) has 12,302 tons for 1750; van Stipriaan (1993) has 10,149. Both start from 30,754 hogsheads. For other years Prinsen Geerligs counts a hogshead as 500 kg, van Stipriaan as 330. Van Stipriaan’s weights come from plantation papers, so we use his.",
+  "The boom of the 1720s. Pitman’s summary of what merchants told the Board of Trade in 1724 has Suriname sending Holland 36,000 to 50,000 hogsheads that year, against 4,000 to 6,000 in 1700. The colony’s own count is about 10,500 in 1700 and 25,800 in 1724. The merchants were explaining why England had lost its foreign sugar trade, and they seem to have overstated the change.",
+  "After 1765 the two Suriname series part. Up to then van Stipriaan’s weights are the hogsheads of the Essai historique times 330 kg. From 1766 his figures are mostly higher. For 1770 the Essai has 14,730 hogsheads, about 5,300 tonnes at his 360 kg; he has 6,171 tonnes. For 1771 it is 10,314 hogsheads, about 3,700 tonnes, against 8,018. He cites other archives as well as the Essai, which may explain it. Do not mix the two series on one line.",
+  "1775. Raynal (1780) has 24.3 million pounds of raw sugar on 70 ships, about 12,000 tonnes. Van Stipriaan has 7,708 tonnes. We prefer van Stipriaan, who worked from archives.",
+  "The free population \"in 1738\". Brana-Shute, following Van Lier, prints 598 free people of colour, 2,133 whites and more than 50,000 enslaved people for 1738. Arends says the year is a printing error for 1783 in Van Hogendorp's book of 1801, which later writers copied. He credits Beeldsnijder (1991) with proving it, and his own tables put the 598 freed people, the 2,133 whites and 51,096 enslaved people under 1783. The tax list of 1735 has only 22,196 enslaved people. Do not use these figures for the time around 1750."
  ],
  "gaps": [
-  "No count of the enslaved between 1684 and 1788 was found, though these are the years when coffee and the slave trade peaked. J. M. Postma’s The Dutch in the Atlantic Slave Trade (1990) and Alex van Stipriaan’s Surinaams contrast (1993) print series from the poll-tax lists; both are the obvious next step.",
-  "No count of Native people was found for any year. The sources say only that they far outnumbered settlers in the 1660s and had been pushed back by the eighteenth century.",
+  "The enslaved population from 1695 to 1744 is known here only from uncorrected head-tax lists, as printed by Arends. J. M. Postma’s The Dutch in the Atlantic Slave Trade (1990), their source, was not opened.",
+  "No count of Native people was found for any year. The sources say only that they far outnumbered settlers in the 1660s and had been pushed back by the eighteenth century. Van Stipriaan says no reliable numbers exist for them or for the Maroons in the 1750s.",
   "The Maroon side is heard only through Dutch and English writers. Richard Price’s First-Time (1983) and Alabi’s World (1990) set Saramaka oral history beside the archives and would settle much of this.",
-  "The SlaveVoyages figures lump Suriname with Berbice, Demerara and Essequibo. The voyage database, searched by port of landing, would separate them.",
-  "The scans garble many rows of the Essai’s export table, so only years readable in one or both copies are used. A clean copy would give every year from 1700 to 1787.",
-  "Prices for sugar and coffee, death rates by estate, and the number of people freed each year were not found in a usable form."
+  "The SlaveVoyages figures lump Suriname with Berbice, Demerara and Essequibo. Suriname alone is now known by decade from Arends’s table, but Berbice, Demerara and Essequibo have no such count here. The voyage database, searched by port of landing, would give one.",
+  "The scans garble many rows of the Essai’s export table, so only years readable in one or both copies are used. For sugar, van Stipriaan’s yearly weights fill the hole, and we chart them as ten-year averages for 1700-1779. For the other crops a clean copy would give every year from 1700 to 1787.",
+  "Prices for sugar and coffee and death rates by estate were not found in a usable form. Rosemary Brana-Shute’s dissertation of 1985 counts the people freed in sample years, but its tables have not been taken in.",
+  "Free people of colour in the 1750s. They are hidden inside the total of 2,062 free people. The poll-tax and militia lists in the Suriname archives (Nationaal Archief) might separate them.",
+  "No Kalina account of the war of 1678-86 was found. Everything here comes from Dutch and English officials, or from histories built on their papers. Raymond Buve’s study of the war (1966) was not opened, and Kalina oral tradition has not been searched."
  ]
 }

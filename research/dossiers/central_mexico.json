@@ -1,12 +1,12 @@
 {
  "id": "central_mexico",
  "id_counter": {
-  "obs": 50,
+  "obs": 53,
   "eco": 10,
   "life": 15,
   "rel": 15,
   "moc": 7,
-  "flw": 9,
+  "flw": 10,
   "evt": 15,
   "quo": 5
  },
@@ -141,7 +141,7 @@
    "year": 1519,
    "unit": "people",
    "scope": "all of New Spain, a far larger area than central Mexico",
-   "note": "Aguirre Beltrán's own estimate. Do not join to the Cook and Borah series.",
+   "note": "Aguirre Beltrán's own estimate. First point of his line, with 1570 and 1646 for the same area. Do not join to the Cook and Borah series.",
    "value": 4500000,
    "source_ids": [
     "aguirre"
@@ -603,16 +603,26 @@
    "id": "central_mexico/obs/039",
    "metric": "Crown tribute",
    "group": "n/a",
-   "year": 1789,
+   "year": 1787,
    "unit": "pesos per year",
    "scope": "New Spain, without Nueva Vizcaya, Sonora and other districts the source leaves out",
-   "note": "Average year of a five-year run in the late 1780s; year is approximate. Gross; collection cost 28,820. Includes tribute from free people of African descent.",
+   "note": "Average of the five years 1785-89, as printed. Gross; the salaries and costs of collecting it were 28,820. Includes tribute from free people of African descent. The run contains 1786 and 1787, when tribute fell to 551,227 and 644,887. Humboldt's 1,057,715 is the average of 1788-92, after it recovered (imperial_systems/obs/017). The yearly figures (imperial_systems/obs/051 to obs/055) average 815,428, because of a slip in the print for 1786.",
    "value": 815437,
    "source_ids": [
     "fonseca"
    ],
    "verification": "read_in_source",
-   "evidence": "regulados sus rendimientos por un año común, llegan á 815,437"
+   "evidence": "regulados sus rendimientos por un año común, llegan á 815,437",
+   "more_evidence": [
+    {
+     "source_id": "fonseca",
+     "evidence": "En el discurso de los cinco años últimos, desde el de 1/85 á 89 inclusive"
+    },
+    {
+     "source_id": "fonseca",
+     "evidence": "producen en el quinquenio 4.077>185 ps."
+    }
+   ]
   },
   {
    "id": "central_mexico/obs/040",
@@ -778,6 +788,52 @@
    ],
    "verification": "read_in_source",
    "evidence": "Maize or Turkey wheat, cargas of three fanegas . 1 1 7,22 4"
+  },
+  {
+   "id": "central_mexico/obs/051",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1570,
+   "unit": "people",
+   "scope": "all of New Spain, a far larger area than central Mexico",
+   "note": "Second point of Aguirre Beltrán's line. Adds up his diocese figures, from Mexico to Yucatan and Chiapas, worked out from López de Velasco. Do not add it to them, or join it to the Cook and Borah series.",
+   "value": 3336860,
+   "source_ids": [
+    "aguirre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A 1269607 individuos había quedado reducida la población in- dígena que en 1519 hemos calculado en 4500000 y en 1570 eu 3336860"
+  },
+  {
+   "id": "central_mexico/obs/052",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1646,
+   "unit": "people",
+   "scope": "all of New Spain, a far larger area than central Mexico",
+   "note": "Third point of Aguirre Beltrán's line, and in his view the lowest. He worked out Michoacán, Nueva Galicia, Tabasco and Chiapas by proportion. Do not add it to the diocese figures.",
+   "value": 1269607,
+   "source_ids": [
+    "aguirre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "A 1269607 individuos había quedado reducida la población in- dígena que en 1519 hemos calculado en 4500000 y en 1570 eu 3336860"
+  },
+  {
+   "id": "central_mexico/obs/053",
+   "metric": "people taxed on landing",
+   "group": "african_enslaved",
+   "year": 1604,
+   "to": 1640,
+   "unit": "people, whole period",
+   "scope": "port of Veracruz",
+   "note": "Port tax accounts only, with no figure for six of the 37 years. Smuggled people are left out. Vila Vilar thinks at least twice as many landed. The book prints each year: the peak is 3,362 in 1621.",
+   "value": 25087,
+   "source_ids": [
+    "vilavilar"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1619 1.814 1638 692 1620 1.713 1639 755 1621 3.362 1640 180 1622 1.183 Sin fecha 482 Total: 25.087"
   }
  ],
  "economy": [
@@ -1459,7 +1515,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "que dan un tota] de 132574 negros introducidos a América, Si consideramos de esta suma las dos terceras partes, aparecen introducidos a México en los referidos 45 años, la cantidad de 88 383 esclavos",
-   "note": "A 1946 estimate. Do not add it to SlaveVoyages' 'Spanish Circum-Caribbean' landings, which already include Mexico."
+   "note": "A 1946 estimate, now thought too high: Vila Vilar rejects the two-thirds share and has just under 70,000. Do not add it to SlaveVoyages' 'Spanish Circum-Caribbean' landings, which already include Mexico."
   },
   {
    "id": "central_mexico/flw/002",
@@ -1500,6 +1556,7 @@
    "to_place": "cuba",
    "unit": "pesos per year",
    "text": "Year approximate (accounts of about 1789-91).",
+   "note": "Leaves out 500,000 pesos a year for tobacco and 40,000 for ships on the Mosquito Coast. With them it comes to Humboldt's 1,826,000. The same money as flow_silver_gold/flw/011: draw one of the two.",
    "from": 1791,
    "to": 1791,
    "value": 1285978,
@@ -1517,17 +1574,18 @@
    "from_place": "new_spain",
    "to_place": "puerto_rico_trinidad",
    "unit": "pesos per year",
-   "text": "376,896 for Puerto Rico and 20,000 for Trinidad. Year approximate.",
+   "text": "376,896 for Puerto Rico and 200,000 for Trinidad. Year approximate.",
+   "note": "The 1845 print says 20,000 for Trinidad, but its own total of 3,011,664 needs 200,000, and Humboldt prints 200,000. The same money as flow_silver_gold/flw/013: draw one of the two.",
    "from": 1791,
    "to": 1791,
-   "value": 396896,
+   "value": 576896,
    "derived": true,
-   "formula": "376896 + 20000",
+   "formula": "376896 + 200000",
    "source_ids": [
     "fonseca"
    ],
    "verification": "read_in_source",
-   "evidence": "La de 376,896 ps. de situado anual á la isla de Puerto Rico para sus gastos de justicia, hacienda y guerra. La de 274,893 ps. á la isla española de Santo Domingo para los mismos objetos. La de 20,000 ps. que están consignados á la isla de la Trinidad"
+   "evidence": "es de 3.011,664 ps. que de sus fondos debe remitirse anualmente á destinos [...] La de 376,896 ps. de situado anual á la isla de Puerto Rico para sus gastos de justicia, hacienda y guerra. La de 274,893 ps. á la isla española de Santo Domingo para los mismos objetos. La de 20,000 ps. que están consignados á la isla de la Trinidad"
   },
   {
    "id": "central_mexico/flw/006",
@@ -1536,6 +1594,7 @@
    "to_place": "santo_domingo",
    "unit": "pesos per year",
    "text": "For law courts, treasury and war. Year approximate.",
+   "note": "The same money as flow_silver_gold/flw/014 (274,000): draw one of the two.",
    "from": 1791,
    "to": 1791,
    "value": 274893,
@@ -1552,6 +1611,7 @@
    "to_place": "florida",
    "unit": "pesos per year",
    "text": "Part payment; 150,000 was thought necessary. Fractions dropped. Year approximate.",
+   "note": "The same money as flow_silver_gold/flw/015, where Humboldt has 151,000 for 1788-92, near the 150,000 thought necessary. Draw one of the two.",
    "from": 1791,
    "to": 1791,
    "value": 66666,
@@ -1568,6 +1628,7 @@
    "to_place": "louisiana_illinois",
    "unit": "pesos per year",
    "text": "Fixed yearly payment; fractions dropped. Year approximate.",
+   "note": "The same money as flow_silver_gold/flw/012 (557,000): draw one of the two.",
    "from": 1791,
    "to": 1791,
    "value": 537869,
@@ -1583,14 +1644,33 @@
    "from_place": "central_mexico",
    "to_place": "northern_new_spain",
    "unit": "families",
-   "text": "Sent to found towns among the Chichimeca nations. One study counts 1,591 people.",
+   "text": "Four hundred families were sent to found towns among the Chichimeca nations.",
+   "note": "Headcounts differ. Sugawara's study (1990) lists 932 people: 690 married, 187 children and 55 single or widowed. Another account, credited to Alessio Robles, has 1,591 people; that repeats the digits of the year, so treat it with care.",
    "from": 1591,
    "to": 1591,
    "value": 400,
    "source_ids": [
-    "tlax_snip"
+    "tlax_snip",
+    "tlax_count"
    ],
    "verification": "search_snippet"
+  },
+  {
+   "id": "central_mexico/flw/010",
+   "commodity": "enslaved Africans",
+   "from_place": "african_origins",
+   "to_place": "new_spain",
+   "unit": "people landed, whole period",
+   "text": "Vila Vilar's estimate for Veracruz: just under 70,000. It doubles the numbers in the tax records to allow for smuggling.",
+   "note": "A rival to Aguirre Beltrán's 88,383, not an addition. She says most ships went to Cartagena instead. Do not add it to SlaveVoyages' 'Spanish Circum-Caribbean' landings, which already include Mexico.",
+   "from": 1596,
+   "to": 1640,
+   "value": 70000,
+   "source_ids": [
+    "vilavilar"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Pero creemos que habría que sur poner que llegaron por lo menos, el doble de los esclavos con- tabilizados. [...] se puede deducir que desde 1601 a 1640 llegaron a Veracruz unos 65.000 negros que suma- dos a los 4.560 de los años 1596 a 1601 arrojan un total de poco menos de 70.000"
   }
  ],
  "events": [
@@ -1641,7 +1721,7 @@
    "year": 1545,
    "title": "Great epidemic",
    "text": "A disease the Nahuas called cocoliztli swept New Spain. Sahagún says he buried more than ten thousand people at Tlatelolco and then fell ill himself.",
-   "recalled_part": "The Nahuatl name is from general knowledge.",
+   "recalled_part": "Sahagún's text as quoted does not name the disease. The Nahuatl name appears in the notes to the 1990 edition.",
    "source_ids": [
     "sahagun1990"
    ],
@@ -1697,7 +1777,7 @@
    "year": 1692,
    "title": "Maize riot",
    "text": "After a failed harvest, a crowd of the city's poor burned the viceroy's palace.",
-   "recalled_part": "The failed harvest of 1691 and the mixed crowd come from a search result (Exbalin).",
+   "recalled_part": "A failed harvest and a mixed crowd come from a search result (Exbalin). That the harvest failed in 1691 is from general knowledge.",
    "source_ids": [
     "humboldt2",
     "exbalin"
@@ -1720,8 +1800,8 @@
    "id": "central_mexico/evt/012",
    "year": 1764,
    "title": "Tobacco monopoly",
-   "text": "The Crown took over the tobacco trade and later built large factories.",
-   "recalled_part": "The factories are from general knowledge and a search result (Deans-Smith).",
+   "text": "The Crown took over the tobacco trade.",
+   "recalled_part": "The monopoly later made its cigars and cigarettes in six state factories, the largest in Mexico City (Deans-Smith, seen in a search extract).",
    "source_ids": [
     "humboldt3",
     "deans"
@@ -1848,6 +1928,13 @@
    "type": "secondary",
    "ref": "ia:aguirre-beltran-la-poblacion-negra-de-mexico",
    "url": "https://archive.org/details/aguirre-beltran-la-poblacion-negra-de-mexico"
+  },
+  {
+   "id": "vilavilar",
+   "citation": "Enriqueta Vila Vilar, Hispanoamérica y el comercio de esclavos (Seville, 1977).",
+   "type": "secondary",
+   "ref": "ia:vila-vilar-e.-hispanoamerica-y-el-comercio-de-esclavos-ocr-1977",
+   "url": "https://archive.org/details/vila-vilar-e.-hispanoamerica-y-el-comercio-de-esclavos-ocr-1977"
   },
   {
    "id": "navarro",
@@ -1982,6 +2069,12 @@
    "url": "https://novohispana.historicas.unam.mx/index.php/ehn/article/download/3530/3085/3481"
   },
   {
+   "id": "tlax_count",
+   "citation": "'Los indios de Tlaxcala... caminan ya', La Jornada de Oriente, quoting M. Sugawara's 1990 count of the caravan (seen as a search result).",
+   "type": "secondary",
+   "url": "https://www.lajornadadeoriente.com.mx/disonancias/los-indios-de-tlaxcala-caminan-ya/"
+  },
+  {
    "id": "mccaa",
    "citation": "Robert McCaa, table comparing estimates of sixteenth-century Mexican population (seen as a search result).",
    "type": "secondary",
@@ -2012,21 +2105,22 @@
   }
  ],
  "disputes": [
-  "Population in 1519: Cook and Borah estimate 25.2 million for central Mexico alone. Aguirre Beltrán puts all New Spain at 4.5 million, close to Rosenblat. Both work back from later tribute records with different multipliers. They agree that the fall was catastrophic, but not on its size.",
+  "Population in 1519: Cook and Borah estimate 25.2 million for central Mexico alone. Aguirre Beltrán puts all New Spain at 4.5 million. Rosenblat attacked the high figure and kept to about 4 million (epidemics_demography/obs/023). Farriss reports that Sanders put the area of the high figure at about 12.5 million. She adds that Cook and Borah's totals for 1548, 1580 and 1608 are more widely accepted than their total for 1519. All work back from later records. They agree that the fall was catastrophic, but not on its size.",
   "The low point: Cook and Borah find 730,000 Indigenous people in all central Mexico in 1620-25. Aguirre Beltrán's figures for 1646 give 600,000 in the archdiocese of Mexico plus 250,000 in Puebla-Tlaxcala. The areas and multipliers differ, so the two series must not be joined.",
   "Total around 1800-1810: Humboldt thought New Spain had nearly 2.5 million Indigenous people. Navarro y Noriega calculated 3,676,281 for 1810 and criticised Humboldt's numbers.",
   "People of African descent: Humboldt counted only a few thousand Africans and said slavery was almost nothing. Navarro thought about half a million people had African ancestry. The gap comes from casta labels; most were counted as mulattoes, mestizos or even Spaniards.",
   "Mexico City in 1790: the census gave 112,926. Humboldt thought this one-sixth too low and preferred about 137,000 for 1803.",
   "Villaseñor (1746) says Spanish families in Mexico City exceeded 50,000. That cannot be squared with a census total of 112,926 people in 1790; he may have meant persons.",
   "End of the farm labour draft: sources seen only as search results give 1632 or 1633, with mines exempt. The order itself was not read.",
-  "The 1692 rising: Humboldt blames 'the Indians, from want of maize'. Recent work sees a mixed crowd of the poor and causes beyond hunger."
+  "The 1692 rising: Humboldt blames 'the Indians, from want of maize'. Recent work sees a mixed crowd of the poor and causes beyond hunger.",
+  "Africans landed in Mexico, about 1595-1640: Aguirre Beltrán gives 88,383 by assuming that two-thirds of the legal trade went there. Vila Vilar, working from the Veracruz tax accounts, says his share is far too large and gives just under 70,000, smuggling included. The accounts themselves list 25,087 people for 1604-40."
  ],
  "gaps": [
   "Charles Gibson's The Aztecs under Spanish Rule could not be opened. His Valley of Mexico tributary series would give one consistent area from 1570 to 1800.",
   "Enrique Florescano's maize prices for Mexico City, 1708-1810 (Colmex, 1969), were not reachable. They would make the best chart of hunger years.",
-  "No yearly count of Africans landed at Veracruz was found. Borucki, Eltis and Wheat, and SlaveVoyages, should supply it for the slave-trade dossier.",
+  "Africans landed at Veracruz are known year by year only for 1604-40, from tax accounts printed by Vila Vilar (p. 200). No yearly count was found for other years. Borucki, Eltis and Wheat, and SlaveVoyages, should help the slave-trade dossier.",
   "No death toll was found for the matlazahuatl of 1736-39 that could be read in a source.",
-  "No steady yearly series of tribute income: the figures for 1560, 1570, 1789 and 1794 cover different areas and recipients.",
+  "Yearly tribute income for 1765-1789 is printed in Fonseca and Urrutia, vol. 1, p. 451. The years 1779-89 are in the imperial_systems dossier. The years 1765-78 are readable too, but are not entered. The figures here for 1560, 1570 and 1794 cover other areas and recipients.",
   "Indigenous voices are thin. Chimalpahin's annals, the Codex Mendoza and Nahuatl wills, council minutes and petitions were not readable here.",
   "Women's work is nearly missing. Deans-Smith's figures on women in the tobacco factories and records of market sellers would help.",
   "Hacienda wages, debts and resident workers need estate accounts; only official and traveller statements were found."

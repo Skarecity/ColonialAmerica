@@ -1,7 +1,7 @@
 {
  "id": "new_jersey",
  "id_counter": {
-  "obs": 50,
+  "obs": 52,
   "eco": 10,
   "life": 15,
   "rel": 15,
@@ -492,18 +492,44 @@
   },
   {
    "id": "new_jersey/obs/031",
-   "metric": "population_census",
+   "metric": "population_partly_counted",
    "group": "total",
    "year": 1772,
    "value": 122003,
-   "unit": "people",
+   "unit": "people, probably partly estimated",
    "scope": "whole colony",
-   "note": "Count made at the time by colonial officers, as printed in Historical Statistics. White and Black people were separated for only eight counties.",
+   "text": "New Jersey's people in 1772. The figure seems to be part count and part estimate. It comes from Stella H. Sutherland, Population Distribution in Colonial America (1936). Historical Statistics of the United States reprints it.",
+   "note": "Not a full count. The return of 1771-72 covers eight of the thirteen counties, 71,023 people in all. Bergen, Essex, Somerset, Middlesex and Monmouth sent nothing, so the other 51,000 or so must be an estimate (our inference). We have not seen how Sutherland made it. Governor Franklin thought the total was about 120,000.",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "sutherland1936",
+    "nja10",
+    "nja10b"
    ],
    "verification": "read_in_source",
-   "evidence": "149,435 122,003 61,403 2° 10,501 « 56,797"
+   "evidence": "149,435 122,003 61,403 2° 10,501 « 56,797",
+   "more_evidence": [
+    {
+     "source_id": "hs_z",
+     "evidence": "1772 New Jersey Archives, 1st Series, X, pp. 452-453. From Stella H. Sutherland, Population Distribution in Colonial America, Columbia University Press, New York, 1936; reprinted AMS Press, Inc., New York, 1966, pp. 98-99. Separate figures for whites and Negroes available for only 8 counties."
+    },
+    {
+     "source_id": "nja10",
+     "evidence": "AN ACCOUNT of the Dwelling Houses and Inhabitants of Part"
+    },
+    {
+     "source_id": "nja10",
+     "evidence": "Essex ] Somerset Wanting | Middlesex ( No Returns j Monmouth"
+    },
+    {
+     "source_id": "nja10b",
+     "evidence": "as it was no Part of the Duty enjoined them by Law, many of them refused."
+    },
+    {
+     "source_id": "nja10b",
+     "evidence": "Calculation which can be made, thought to be about 120,000."
+    }
+   ]
   },
   {
    "id": "new_jersey/obs/032",
@@ -575,13 +601,22 @@
    "group": "indigenous",
    "year": 1600,
    "value": 8000,
-   "unit": "people (at least)",
-   "scope": "all Lenape country on both sides of the Delaware, not New Jersey alone",
-   "note": "A scholar's estimate, seen only in a search result. The snippet says at least 8,000. The Pennsylvania dossier carries the same figure for the same homeland. Count it once.",
+   "unit": "people, estimated",
+   "scope": "all Lenape and Munsee country on both sides of the Delaware, not New Jersey alone",
+   "note": "James Mooney's estimate for the Lenape (Delaware) and Munsee, printed in 1928 with his own question mark. Nobody counted. Jean Soderlund writes \"at least 8,000\" (seen only as a search result). Other estimates, seen only as search results, mostly run from about 7,500 to 12,000. A museum page has upwards of 20,000, and one encyclopedia only 250 to 500, for a narrower group. The Pennsylvania dossier names them. The Pennsylvania dossier carries the same figure for the same homeland. Count it once.",
    "source_ids": [
+    "swanton1952",
+    "mooney1928",
     "soderlund"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Mooney (1928) estimates that there were 8,000 Delaware in 1600 not including the Canarsee of Long Island",
+   "more_evidence": [
+    {
+     "source_id": "mooney1928",
+     "evidence": "New JERSEY AND PENNSYLVANIA Melawaneaandie Vitnseeee meee rnin (?) 8,000 1,850"
+    }
+   ]
   },
   {
    "id": "new_jersey/obs/037",
@@ -591,9 +626,10 @@
    "value": 3000,
    "unit": "people (about)",
    "scope": "all Lenape country on both sides of the Delaware, not New Jersey alone",
-   "note": "A scholar's estimate, seen only in a search result. The Pennsylvania dossier carries the same figure for the same homeland. Count it once.",
+   "note": "Jean Soderlund's estimate, seen only in search results, in Friends Journal and in the Encyclopedia of Greater Philadelphia. The Pennsylvania dossier carries it too, for the same homeland. Count it once.",
    "source_ids": [
-    "soderlund"
+    "soderlund",
+    "philaenc"
    ],
    "verification": "search_snippet"
   },
@@ -798,6 +834,74 @@
    ],
    "verification": "read_in_source",
    "evidence": "an account of what negroes appears by the custom house books to be imported into the eastern division of this Province\" since 1698.3 The report states that, from 1698 to 1717 none were imported, and from 1718 to 1726 only 115"
+  },
+  {
+   "id": "new_jersey/obs/051",
+   "metric": "population_census_partial",
+   "group": "total",
+   "year": 1772,
+   "value": 71023,
+   "unit": "people counted",
+   "scope": "eight of thirteen counties: Sussex, Hunterdon, Burlington, Gloucester (one township missing), Salem, Cumberland, Cape May and Morris",
+   "note": "Governor Franklin's return for 1 July 1771 to 1 July 1772, added up by us: 67,710 white and 3,313 Black. The scan is poor, so each county was checked against its men and women. Morris, unreadable in the scan, is 5,944 + 5,224. Cumberland is printed as 4,947 white people, though its columns give 4,949.",
+   "source_ids": [
+    "nja10b",
+    "nja10"
+   ],
+   "verification": "read_in_source",
+   "evidence": "8944 14510 12393 8438 5662 4947 1648",
+   "derived": true,
+   "formula": "white 8,944 + 14,510 + 12,393 + 8,438 + 5,662 + 4,947 + 1,648 + 11,168 = 67,710; Black 285 + 1,095 + 731 + 316 + 298 + 110 + 111 + 367 = 3,313; 67,710 + 3,313",
+   "more_evidence": [
+    {
+     "source_id": "nja10",
+     "evidence": "Morris 1693 3015 9W 114 10 5944 2738 2142 886 g 5224 iiies 71 900 148 357"
+    },
+    {
+     "source_id": "nja10b",
+     "evidence": "285 1095 731 316"
+    },
+    {
+     "source_id": "nja10b",
+     "evidence": "169 66 59 60 69 19 25 18 34 129 44 52 298 110 111"
+    },
+    {
+     "source_id": "nja10b",
+     "evidence": "89 122 211 67, 89 156 367"
+    }
+   ]
+  },
+  {
+   "id": "new_jersey/obs/052",
+   "metric": "population_census_partial",
+   "group": "african_all",
+   "year": 1772,
+   "value": 3313,
+   "unit": "people counted",
+   "scope": "eight of thirteen counties: Sussex, Hunterdon, Burlington, Gloucester (one township missing), Salem, Cumberland, Cape May and Morris",
+   "note": "The heading is \"Negroes in the Province\" and does not say who was enslaved. About 5 percent of the people counted. Bergen is among the five missing counties, and almost one person in five there was enslaved in 1738, so this share does not stand for the whole colony.",
+   "source_ids": [
+    "nja10b",
+    "nja10"
+   ],
+   "verification": "read_in_source",
+   "evidence": "169 66 59 60 69 19 25 18 34 129 44 52 298 110 111",
+   "derived": true,
+   "formula": "285 + 1,095 + 731 + 316 + 298 + 110 + 111 + 367",
+   "more_evidence": [
+    {
+     "source_id": "nja10b",
+     "evidence": "285 1095 731 316"
+    },
+    {
+     "source_id": "nja10b",
+     "evidence": "89 122 211 67, 89 156 367"
+    },
+    {
+     "source_id": "nja10",
+     "evidence": "Essex ] Somerset Wanting | Middlesex ( No Returns j Monmouth"
+    }
+   ]
   }
  ],
  "economy": [
@@ -1984,24 +2088,51 @@
    "citation": "Jean R. Soderlund, essay on the Lenape and Quakers, Friends Journal (August 2024). Seen only as a search result, not opened; the exact page address is not confirmed",
    "type": "secondary",
    "url": "https://friendsjournal.org/?p=3069999"
+  },
+  {
+   "id": "mooney1928",
+   "citation": "James Mooney, The Aboriginal Population of America North of Mexico, Smithsonian Miscellaneous Collections, vol. 80, no. 7 (Washington, 1928), p. 4",
+   "type": "secondary",
+   "ref": "ia:smithsonianmisce801928smit",
+   "url": "https://archive.org/details/smithsonianmisce801928smit"
+  },
+  {
+   "id": "swanton1952",
+   "citation": "John R. Swanton, The Indian Tribes of North America, Bureau of American Ethnology Bulletin 145 (Washington, 1952), pp. 54-55",
+   "type": "secondary",
+   "ref": "ia:bulletin1451952smit",
+   "url": "https://archive.org/details/bulletin1451952smit"
+  },
+  {
+   "id": "sutherland1936",
+   "citation": "Stella H. Sutherland, Population Distribution in Colonial America (New York: Columbia University Press, 1936; reprinted 1966), pp. 98-99. Not opened: the archive.org copy can only be borrowed. Known here through Historical Statistics.",
+   "type": "secondary",
+   "url": "https://archive.org/details/populationdistri0000stel"
+  },
+  {
+   "id": "philaenc",
+   "citation": "Jean R. Soderlund, \"Native Peoples to 1680\", Encyclopedia of Greater Philadelphia (seen as a search result only)",
+   "type": "secondary",
+   "url": "https://philadelphiaencyclopedia.org/essays/native-peoples-to-1680/"
   }
  ],
  "disputes": [
   "Population in 1738: Historical Statistics gives 46,676 after correcting the arithmetic. Samuel Smith gives 47,369 and Cooley, from Gordon, 47,402.",
   "Population in 1745: 61,403 in Historical Statistics and Smith, 61,383 in Cooley.",
   "Population around 1760: Burnaby heard about 70,000. The modern estimate is 93,813, so his figure looks too low.",
-  "Population around 1774: Governor Franklin guessed about 120,000. The 1772 count gives 122,003, but he said many assessors refused to take part.",
+  "Population around 1772: Historical Statistics prints 122,003, from Stella Sutherland's book of 1936. The return behind it covers only eight of the thirteen counties, 71,023 people, because many assessors refused to take part. Governor Franklin guessed about 120,000 in 1774.",
   "Hackensack fires of 1741: a Boston newspaper said three Black men were burned to death. The editor of the New Jersey Archives found two, Jack and Ben, in the county records. Cooley also says two.",
   "The 1738 total of 3,981: Cooley prints it as slaves, Historical Statistics as Negro, and the original heading was Negroes and other slaves.",
   "Slave imports: the customs books at Perth Amboy count 115 people for East Jersey from 1718 to 1726. The whole colony's Black population is thought to have grown by about 1,700 between 1710 and 1730, and Cooley did not trust the report.",
   "Worth of exports: Belcher put them at 30,000 pounds sterling in 1749. The customs books show only 2,532 in 1769. Goods sent through New York and Philadelphia, which the customs books missed, probably explain most of the gap.",
-  "Why Native people left: colonists liked to say they had sold up and moved west. Kalm wrote that most had died of war, smallpox and drink."
+  "Why Native people left: colonists liked to say they had sold up and moved west. Kalm wrote that most had died of war, smallpox and drink.",
+  "Lenape numbers in 1600. James Mooney's 8,000 (1928), printed with a question mark, covers the whole homeland, not New Jersey alone. Other estimates, seen only as search results, mostly run from about 7,500 to 12,000, with outliers at upwards of 20,000 and at 250 to 500. The Pennsylvania dossier sets them out."
  ],
  "gaps": [
   "Nobody recorded how much New Jersey produce went through New York and Philadelphia, so the colony's real exports cannot be charted. The Perth Amboy account does not say where its goods went.",
   "There is no count of Lenape people in New Jersey at contact or around 1700. The figures found cover all Lenape country.",
   "Free Black people are not counted apart from enslaved people before 1790.",
-  "The 1772 count by county is too damaged in the scan to use.",
+  "Five eastern counties (Bergen, Essex, Somerset, Middlesex and Monmouth) sent no return in 1772, so there is no full count of the colony between 1745 and 1784. Stella Sutherland's Population Distribution in Colonial America (1936), pp. 98-99, should show how she filled the gap.",
   "The Slave Voyages database has no separate total for New Jersey landings.",
   "No Revolutionary War source was opened for this file. The one war entry for 1776 is from memory.",
   "The report on slave imports of 1726 names ships and islands, but the scan cannot be read well enough to count people by origin.",

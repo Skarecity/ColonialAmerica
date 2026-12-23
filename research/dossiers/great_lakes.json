@@ -1,7 +1,7 @@
 {
  "id": "great_lakes",
  "id_counter": {
-  "obs": 37,
+  "obs": 38,
   "eco": 8,
   "life": 15,
   "rel": 15,
@@ -12,7 +12,7 @@
  },
  "name": "Wendat, Anishinaabeg and the Great Lakes peoples",
  "kind": "nation",
- "summary": "The Great Lakes were Native country throughout the colonial period. Europeans were guests, traders and a few small garrisons. In 1615 the Wendat (French: Hurons), about 30,000 farming people near Georgian Bay, fed and supplied a wide trading world. Epidemics from 1634 killed more than half of them. In 1649 and 1650 Haudenosaunee armies and famine drove them from their homeland. They were scattered, not destroyed: descendants live as Wendat and Wyandot today. The Anishinaabeg (Odawa, Ojibwe, Potawatomi) and their neighbours then led the trade. They tied the French to them with marriage, gifts and the calumet, a ceremonial pipe that made strangers kin. Alliance had limits: allied nations and the French nearly destroyed the Meskwaki and sold captives as slaves. When Britain took the French posts in 1760 it claimed land that nobody here had sold. The nations fought in 1763 and forced a return to diplomacy. Large land losses to Britain and the United States began with treaties of the 1780s and 1790s.",
+ "summary": "The Great Lakes were Native country throughout the colonial period. Europeans were guests, traders and a few small garrisons. In 1615 the Wendat (French: Hurons), some 20,000 to 30,000 farming people near Georgian Bay, fed and supplied a wide trading world. Epidemics from 1634 killed at least half of them. In 1649 and 1650 Haudenosaunee armies and famine drove them from their homeland. They were scattered, not destroyed: descendants live as Wendat and Wyandot today. The Anishinaabeg (Odawa, Ojibwe, Potawatomi) and their neighbours then led the trade. They tied the French to them with marriage, gifts and the calumet, a ceremonial pipe that made strangers kin. Alliance had limits: allied nations and the French nearly destroyed the Meskwaki and sold captives as slaves. When Britain took the French posts in 1760 it claimed land that nobody here had sold. The nations fought in 1763 and forced a return to diplomacy. Large land losses to Britain and the United States began with treaties of the 1780s and 1790s.",
  "sources": [
   {
    "id": "sagard",
@@ -269,6 +269,13 @@
    "citation": "'Treaty of Niagara, 1764', The Canadian Encyclopedia",
    "type": "secondary",
    "url": "https://thecanadianencyclopedia.ca/en/article/treaty-of-niagara-1764"
+  },
+  {
+   "id": "jones",
+   "citation": "Eric E. Jones and Sharon N. DeWitte, 'Using spatial analysis to estimate depopulation for Native American populations', Journal of Anthropological Archaeology 31 (2012), 83-92, Table 2",
+   "type": "secondary",
+   "ref": "ia:using-spatial-analysis-to-estimate-depopulation-for-native-american-populations-",
+   "url": "https://archive.org/details/using-spatial-analysis-to-estimate-depopulation-for-native-american-populations-"
   }
  ],
  "observations": [
@@ -279,7 +286,7 @@
    "year": 1615,
    "unit": "persons",
    "scope": "Wendat country, near Georgian Bay",
-   "note": "Champlain's estimate, as summarised by a modern anthropologist. Made before the great epidemics.",
+   "note": "Champlain's estimate, as summarised by a modern anthropologist. Made before the great epidemics. It is for the Wendat alone; modern estimates for them are nearer 20,000.",
    "source_ids": [
     "tooker"
    ],
@@ -327,13 +334,20 @@
    "year": 1635,
    "unit": "persons",
    "scope": "Wendat country, twenty towns",
-   "note": "Brebeuf's estimate, made just as the first epidemic passed.",
+   "note": "Brebeuf's estimate, made just as the first epidemic passed. It is for the twenty Wendat towns alone. The modern figure of 30,000 counts the Petun too, so the two only look alike.",
    "source_ids": [
-    "jr8"
+    "jr8",
+    "jr10"
    ],
    "verification": "read_in_source",
    "value": 30000,
-   "evidence": "There are twenty Towns, which indicate about 30,000 souls speaking the same tongue"
+   "evidence": "There are twenty Towns, which indicate about 30,000 souls speaking the same tongue",
+   "more_evidence": [
+    {
+     "source_id": "jr10",
+     "evidence": "I made mention last year of twelve Nations, all being sedentary and populous and who understand the tongue of our Hurons; and our Hurons make, in twenty Villages, about thirty thousand souls."
+    }
+   ]
   },
   {
    "id": "great_lakes/obs/005",
@@ -342,7 +356,7 @@
    "year": 1634,
    "unit": "persons",
    "scope": "Wendat and Petun together",
-   "note": "Modern estimate from archaeology. The study finds no sign of European epidemics here before 1634.",
+   "note": "Modern estimate from archaeology, for both peoples. The study finds no sign of European epidemics here before 1634. Compare it with the 12,000 of 1640, which also counts both, and not with the 10,000.",
    "source_ids": [
     "warrick"
    ],
@@ -356,7 +370,7 @@
    "year": 1640,
    "unit": "persons",
    "scope": "Wendat and Petun, 32 settlements",
-   "note": "The Jesuits' house-by-house count after the epidemics. That it includes the Petun is from general knowledge.",
+   "note": "The Jesuits' house-by-house count after the epidemics. It covers five missions, one of them to the Petun (Khionontateronons). The volume's editor gives nine of the 32 villages to the Petun (Tobacco Nation). The Canada dossier has the same count: use one.",
    "source_ids": [
     "jr19"
    ],
@@ -364,7 +378,17 @@
    "value": 12000,
    "evidence": "there are thirty-two hamlets and straggling villages, which comprise in all about seven hundred cabins, about two thousand fires, and about twelve thousand persons.",
    "derived": true,
-   "formula": "number written in words in the source"
+   "formula": "number written in words in the source",
+   "more_evidence": [
+    {
+     "source_id": "jr19",
+     "evidence": "into five missions, — to wit, from sainte Marie, to the Ataronchronons ; from saint Joseph, to the Attinguenongnahac ; from la Conception, to the Attignaouentan ; from St. Jean Baptiste, to the Ahrendaronons ; and, from the one to which we have given the name of \" the Apostles,\" [37] to the Khionontateronons."
+    },
+    {
+     "source_id": "jr19",
+     "evidence": "The thirty-two villages here mentioned, are thus reck- oned: Attignawantan (Bear clan), thirteen; Ataronchronons, four; Arendaronons, three; Attignenongnac, three; Tobacco Nation, nine."
+    }
+   ]
   },
   {
    "id": "great_lakes/obs/007",
@@ -373,7 +397,7 @@
    "year": 1640,
    "unit": "longhouses, about",
    "scope": "Wendat and Petun, 32 settlements",
-   "note": "The same count found about 2,000 hearths, each normally shared by two families.",
+   "note": "The same count found about 2,000 hearths, each normally shared by two families. Nine of the 32 villages were Petun.",
    "source_ids": [
     "jr19"
    ],
@@ -381,7 +405,13 @@
    "value": 700,
    "evidence": "there are thirty-two hamlets and straggling villages, which comprise in all about seven hundred cabins, about two thousand fires, and about twelve thousand persons.",
    "derived": true,
-   "formula": "number written in words in the source"
+   "formula": "number written in words in the source",
+   "more_evidence": [
+    {
+     "source_id": "jr19",
+     "evidence": "The thirty-two villages here mentioned, are thus reck- oned: Attignawantan (Bear clan), thirteen; Ataronchronons, four; Arendaronons, three; Attignenongnac, three; Tobacco Nation, nine."
+    }
+   ]
   },
   {
    "id": "great_lakes/obs/008",
@@ -389,14 +419,25 @@
    "group": "indigenous",
    "year": 1640,
    "unit": "persons",
-   "scope": "Wendat",
-   "note": "A modern anthropologist's reading of the same Jesuit reports, for the Wendat only.",
+   "scope": "Wendat, as a modern anthropologist reads the Jesuit letters",
+   "note": "The letters behind this figure say the priests preached to more than 10,000 people in five missions, and one of the five was to the Petun. So it may not leave the Petun out. A Jesuit letter of 28 March 1640 also gives ten thousand, and says there had been thirty thousand less than ten years earlier.",
    "source_ids": [
-    "tooker"
+    "tooker",
+    "jr17"
    ],
    "verification": "read_in_source",
    "value": 10000,
-   "evidence": "By 1640, however, the population had been reduced to 10,000 (JR 17: 221-293, 227; 19: 77, 127)."
+   "evidence": "By 1640, however, the population had been reduced to 10,000 (JR 17: 221-293, 227; 19: 77, 127).",
+   "more_evidence": [
+    {
+     "source_id": "jr17",
+     "evidence": "in less than ten years they have become reduced from thirty thousand souls to ten thousand"
+    },
+    {
+     "source_id": "jr17",
+     "evidence": "WE have had 5 Missions in these regions of the Hurons, — preaching the Gospel to more than 10,000 barbarians, and that to their several families."
+    }
+   ]
   },
   {
    "id": "great_lakes/obs/009",
@@ -634,7 +675,9 @@
    ],
    "verification": "read_in_source",
    "value": 50,
-   "evidence": "there remained only Fifty of them in all: (Forty Warriors and 10 Boys from twelve to thirteen years of age)"
+   "evidence": "there remained only Fifty of them in all: (Forty Warriors and 10 Boys from twelve to thirteen years of age)",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "id": "great_lakes/obs/023",
@@ -697,7 +740,13 @@
    "high": 180,
    "evidence": "The Pouteouatamis have a village there of one hundred and eighty men.* They bear for device the Golden Carp, the Frog, the Crab, the Tortoise.",
    "derived": true,
-   "formula": "text says 180; its footnote says 'only 100 men must be counted'"
+   "formula": "text says 180; its footnote says 'only 100 men must be counted'",
+   "more_evidence": [
+    {
+     "source_id": "nycd9",
+     "evidence": "Instead of 180, only 100 men must be counted."
+    }
+   ]
   },
   {
    "id": "great_lakes/obs/027",
@@ -800,7 +849,7 @@
    "year": 1761,
    "unit": "sols per pound of beaver",
    "scope": "Michilimackinac",
-   "note": "French money of account. Otter was six livres a skin and marten thirty sols.",
+   "note": "French money of account. Otter was six livres a skin and marten thirty sols. Henry says these rates were only half the furs' real value.",
    "source_ids": [
     "henry"
    ],
@@ -808,7 +857,13 @@
    "value": 60,
    "evidence": "a pound of beaver-skin is reckoned . ® at sixty sols ; an otter-skin, at six livres ; and mar ten-skins, at thirty sols, each.",
    "derived": true,
-   "formula": "number written in words in the source"
+   "formula": "number written in words in the source",
+   "more_evidence": [
+    {
+     "source_id": "henry",
+     "evidence": "This is only one _ half of the real value of the furs"
+    }
+   ]
   },
   {
    "id": "great_lakes/obs/034",
@@ -877,6 +932,27 @@
    "evidence": "1st. To the Wyandots, the amount of one thousand dollars.",
    "derived": true,
    "formula": "number written in words in the source"
+  },
+  {
+   "id": "great_lakes/obs/038",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1639,
+   "unit": "persons",
+   "scope": "Wendat, read here as without the Petun, before the epidemic losses of the 1630s",
+   "note": "Modern estimate, not a count made in 1639. The study files the whole loss of the 1630s under that year: 20,000 before it and 10,000 after. The table's row is headed Wendat. The study's text calls the same data the \"Wendat-Tionontaté\" numbers and gives no separate figure for the Petun (Tionontaté). We read it as the Wendat alone, because other estimates for them are close (18,000 to 25,000, seen in search results only).",
+   "source_ids": [
+    "jones"
+   ],
+   "verification": "read_in_source",
+   "value": 20000,
+   "evidence": "Wendat 1639 20,000 10,000 50 Heidenreich (1976), Trigger (1976, pp. 588-589), and Warrick (2008)",
+   "more_evidence": [
+    {
+     "source_id": "jones",
+     "evidence": "The most accurate numbers are those of the included Haudenosaunee cultures (i.e. Mohawk, Oneida, Onondaga, and Seneca) and the Wendat-Tionontaté."
+    }
+   ]
   }
  ],
  "economy": [
@@ -1988,8 +2064,8 @@
   }
  ],
  "disputes": [
-  "Wendat numbers before the epidemics: Champlain and Brebeuf say about 30,000 and Sagard says 30,000 to 40,000. Warrick's archaeology supports about 30,000, but for the Wendat and Petun together.",
-  "Wendat numbers in 1640: the Jesuit count is 12,000 people. Tooker reads the reports as 10,000 for the Wendat. The difference is probably the Petun.",
+  "Wendat numbers before the epidemics. Champlain and the Jesuits say about 30,000 and Sagard says 30,000 to 40,000, all for the Wendat alone. Modern estimates are lower: 20,000 in Jones and DeWitte (2012), 18,000 in Trigger (search result only, https://journals.mcmaster.ca/nexus/article/view/101/69) and 20,000 to 25,000 in the Canadian Encyclopedia (search result only, https://www.thecanadianencyclopedia.ca/en/article/huron). The table in Jones and DeWitte is headed Wendat, but their text calls the same data the \"Wendat-Tionontaté\" numbers and they give no separate Petun figure. We read their 20,000 as the Wendat alone because it is close to the other two and well below Warrick's 30,000, which is for the Wendat and Petun together. Warrick's figure therefore does not support the Jesuit one.",
+  "Wendat numbers in 1640. The Jesuit count of about 12,000 takes in the Petun: it covers five missions, one of them theirs, with nine of the 32 villages. Tooker gives 10,000 for the Wendat, but the Jesuit letters she cites speak of preaching to more than 10,000 people in five missions, so her figure may not leave the Petun out. Jones and DeWitte also end at 10,000. Compare like with like: 20,000 with 10,000 (both from Jones and DeWitte), or 30,000 with 12,000 for the two peoples together. A fall from 30,000 to 10,000 is the Jesuits' own claim.",
   "Size of the Haudenosaunee army in 1649: Ragueneau, on the spot, says about 1,000. The Canada dossier has a source giving 1,200.",
   "Was 1649 a destruction? Jesuits and older histories say the nation was destroyed. Labelle and Wendat people today say it was dispersed: leaders kept governing, and communities survived at Wendake and among the Wyandot.",
   "Why the Haudenosaunee attacked: older books say to seize the fur trade. More recent work stresses taking captives to replace the dead. Both appear in the record. (From general knowledge.)",
@@ -2005,9 +2081,10 @@
   "No total population for the whole region at any date. After 1650 almost every count is of fighting men. This dossier does not convert them to people; the usual multipliers of four or five are guesses.",
   "Native speech before the 1800s survives almost only in French or English reports. The Ojibwe, Odawa and Wyandot authors used here (Copway, Warren, Clarke, Blackbird) wrote between about 1850 and 1887.",
   "Women are thinly recorded. Their farming, skin-dressing, marriages to traders and part in choosing leaders are mentioned but seldom counted, and few are named.",
-  "The nation-by-nation figures in William Johnson's 1763 list are unreadable in every scan tried, so they are left out.",
+  "William Johnson's 1763 list gives men for each nation of the lakes. One scan, used in the Haudenosaunee dossier, can mostly be read, but its lines for the Menominee, Ho-Chunk, Sauk and Meskwaki are garbled. Its figures are not entered here.",
   "No total was found for Meskwaki and other captives sold into Canada from the lakes. The Canada dossier has local counts.",
   "Fur figures from different years use packs, pounds, canoes or livres. They cannot be joined into one series.",
-  "The Wabash and Ohio nations, the Neutral, the Erie and the Dakota are only touched on here."
+  "The Wabash and Ohio nations, the Neutral, the Erie and the Dakota are only touched on here.",
+  "Whether the modern 20,000 for the Wendat leaves out the Petun is not stated in the study we read. Trigger (1976) and Warrick (2008), which it cites, would settle it. No open copy of either was found."
  ]
 }

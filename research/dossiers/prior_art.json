@@ -124,14 +124,15 @@
    "year": 1932,
    "unit": "maps",
    "scope": "Paullin and Wright, Atlas of the Historical Geography of the United States",
-   "text": "The digital edition says it reproduces nearly 700 maps.",
-   "value": 700,
-   "note": "\"Nearly 700\" in the source.",
+   "text": "688 maps on 166 plates, as registered for copyright. The digital edition says it reproduces nearly 700.",
+   "value": 688,
+   "note": "The copyright office's entry describes the printed book. The digital edition's \"nearly 700\" is a search result and fits it.",
    "source_ids": [
+    "cce1933",
     "dsl_paullin"
    ],
-   "verification": "search_snippet",
-   "evidence": "This digital edition reproduces all of the atlas's nearly 700 maps."
+   "verification": "read_in_source",
+   "evidence": "688  maps  (part  col.)  on  166  pl."
   },
   {
    "id": "prior_art/obs/008",
@@ -1030,7 +1031,7 @@
    "url": "https://archive.org/details/atlasofhistorica00paul",
    "seen": "opened: text read, plates not viewed",
    "coverage": "The area of the United States, 1492 to 1930",
-   "licence": "Title page: copyright 1932 by the Carnegie Institution. A forum comment says it was not renewed; not checked.",
+   "licence": "Title page: copyright 1932 by the Carnegie Institution. No renewal was found in the printed copyright catalogues for books and maps, 1959 to 1961, so the United States copyright appears to have ended in October 1960. This was a search of scanned pages; details in the geodata_boundaries dossier.",
    "access": "Free scan on Internet Archive; digital edition listed separately",
    "shows_well": "Sources and limits printed for every map. Themes repeated at fixed dates so change can be read.",
    "misses": "Stops at the modern US border. Slavery is mapped from 1790 only.",
@@ -1044,7 +1045,7 @@
    "url": "https://archive.org/details/in.ernet.dli.2015.89793",
    "seen": "opened: text read, plates not viewed",
    "coverage": "The area of the United States, 1492 to 1912",
-   "licence": "Copyright 1943, all rights reserved by the publisher. Renewal not checked.",
+   "licence": "Still in copyright in the United States. Registered 17 May 1943 (A 173856) and renewed by Charles Scribner's Sons on 25 November 1970 (R 495703). At 95 years from publication it runs to the end of 2038. Do not trace or copy its plates.",
    "access": "Scan on Internet Archive",
    "shows_well": "Exact places at exact dates. 64 historians supervised the plates.",
    "misses": "Refused graphs and diagrams on principle, so it shows where but not how much.",
@@ -1058,7 +1059,7 @@
    "url": "https://dsl.richmond.edu/historicalatlas",
    "seen": "search results only",
    "coverage": "As Paullin and Wright 1932",
-   "licence": "No licence statement found",
+   "licence": "No licence statement found. The 1932 plates themselves appear to be free in the United States, but the site's own work may not be.",
    "access": "Free website",
    "shows_well": "Animated or clickable versions of most plates, laid over a modern map, with the printed plate one click away.",
    "misses": "Keeps the 1932 choices about what to map.",
@@ -1580,6 +1581,28 @@
    "shows_well": "Tested rules for drawing arrows of trade.",
    "misses": "Abstract and extracts only.",
    "role": "supporting reference"
+  },
+  {
+   "id": "cce1933",
+   "citation": "Library of Congress, Copyright Office, Catalog of Copyright Entries, Part 1, Group 1, Books, new series, vol. 30 (1933), entry 6493",
+   "type": "primary",
+   "url": "https://archive.org/details/catalogofcopyrig301libr",
+   "seen": "opened: text searched",
+   "licence": "United States government publication, public domain.",
+   "access": "Scan on Internet Archive",
+   "ref": "ia:catalogofcopyrig301libr",
+   "role": "supporting reference"
+  },
+  {
+   "id": "cce1970",
+   "citation": "Library of Congress, Copyright Office, Catalog of Copyright Entries, third series, Books, July to December 1970, renewal list, R495703",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/11842",
+   "seen": "opened: text searched",
+   "licence": "United States government publication, public domain.",
+   "access": "Text on Project Gutenberg",
+   "ref": "gut:11842",
+   "role": "supporting reference"
   }
  ],
  "disputes": [
@@ -1597,7 +1620,7 @@
   "We could not open any digital project except SlaveVoyages, and there we read only the interface text. Everything else digital comes from search results. Someone should use each site by hand before copying or rejecting its design.",
   "Printed atlases were read as scanned text. We did not look at the plates, so we say nothing about colour, legibility or beauty.",
   "The claim that no work joins all these subjects is ours. It rests on this survey and one search aimed at finding a rival. A wider search in Spanish, Portuguese, French and Dutch could overturn it.",
-  "Licences not found or not confirmed: the Richmond edition of Paullin, HGIS de las Indias, Atlas Digital da América Lusa, Atlas of Mutual Heritage, Stolen Relations, Invasion of America, Two Plantations and Slave Revolt in Jamaica. Their own terms pages or a letter would settle it.",
+  "Licences not found or not confirmed: the Richmond edition of Paullin, HGIS de las Indias, Atlas Digital da América Lusa, Atlas of Mutual Heritage, Stolen Relations, Invasion of America, Two Plantations and Slave Revolt in Jamaica. Their own terms pages or a letter would settle it. The copyright of the two United States atlases was checked in the printed renewal lists: Paullin (1932) appears to be free, Adams (1943) is not.",
   "We did not see the contents of Cappon (1976) or Lombardi (1983), or full reviews of either. Journal reviews would show how each treats Native and Black history.",
   "No printed atlas in Spanish or Portuguese is listed. Our searches returned mostly English-language work. The national libraries of Spain, Mexico and Brazil are the place to start.",
   "No study was found that tests how general readers use interactive historical maps. The evidence on animation and arrows comes from other kinds of data.",

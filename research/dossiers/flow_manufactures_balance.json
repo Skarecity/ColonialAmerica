@@ -12,7 +12,7 @@
  },
  "name": "European goods and the balance of trade",
  "kind": "flow",
- "summary": "Europe sold cloth, tools, guns and fine goods to the Americas, and the colonies had to find a way to pay. England's customs books show two opposite patterns. The mainland colonies bought more than they sold: in 1771-74 about £3.0 million of goods a year against £1.3 million sent back. They covered the gap by selling fish, flour and timber to the West Indies and southern Europe, by shipping, and on credit. The sugar islands, worked by enslaved Africans, did the reverse. In 1773 they sent England more than twice what they bought. Spanish America paid mainly in silver, and much of its cloth was never Spanish: a French report of 1691 gives Spain about one part in fourteen of the fleets' cargo. Smugglers filled in where law raised prices. In the Andes, governors forced people to buy goods at several times their cost. Cherokee leaders argued over the price of a shirt. Customs values were fixed early in the century, so they measure quantity better than money, and nearly all the books miss smuggling.",
+ "summary": "Europe sold cloth, tools, guns and fine goods to the Americas, and the colonies had to find a way to pay. England's customs books show two opposite patterns. The mainland colonies bought more than they sold: in 1771-74 just under £3 million of goods a year against £1.3 million sent back. They covered the gap by selling fish, flour and timber to the West Indies and southern Europe, by shipping, and on credit. The sugar islands, worked by enslaved Africans, did the reverse. In 1773 they sent England more than twice what they bought. Spanish America paid mainly in silver, and much of its cloth was never Spanish: a French report of 1691 gives Spain about one part in fourteen of the fleets' cargo. Smugglers filled in where law raised prices. In the Andes, governors forced people to buy goods at several times their cost. Cherokee leaders argued over the price of a shirt. Customs values were fixed early in the century, so they measure quantity better than money, and nearly all the books miss smuggling.",
  "observations": [
   {
    "id": "flow_manufactures_balance/obs/001",
@@ -253,18 +253,20 @@
    "metric": "English and re-exported goods bought by the colonies, yearly average",
    "group": "n/a",
    "year": 1772,
-   "value": 2971239,
+   "low": 2946239,
+   "high": 2971239,
    "unit": "pounds sterling a year, official values",
    "scope": "the 13 mainland colonies, England only (not Scotland)",
-   "note": "Average of 1771-74. 1773 is disputed by 100,000. With the lower figure the average is 2,946,239.",
+   "note": "Average of 1771-74. The range comes from a disputed figure for Virginia and Maryland in 1773: see disputes.",
    "series": "mainland_buys_from_england",
    "derived": true,
-   "formula": "(4,202,472 + 3,012,635 + 2,079,412 + 2,590,437) / 4",
+   "formula": "low: (4,202,472 + 3,012,635 + 1,979,412 + 2,590,437) / 4; high: (4,202,472 + 3,012,635 + 2,079,412 + 2,590,437) / 4. The two totals for 1773 differ by 428,904 - 328,904",
    "source_ids": [
-    "hs_z"
+    "hs_z",
+    "macp3"
    ],
    "verification": "read_in_source",
-   "evidence": "2,590,437 *2 ,079, 412 3,012,635 4,202,472"
+   "evidence": "2,590,437 *2 ,079, 412 3,012,635 4,202,472 [...] Virginia and Mar)'land 589,803 14 5 328,904 15 8"
   },
   {
    "id": "flow_manufactures_balance/obs/015",
@@ -335,17 +337,16 @@
    "metric": "goods bought from England in one year",
    "group": "n/a",
    "year": 1784,
-   "low": 3418400,
-   "high": 3418409,
+   "value": 3418407,
    "unit": "pounds sterling, official values",
    "scope": "the former 13 colonies, England only",
-   "note": "First full year of peace. The last digit is unreadable in the scan.",
+   "note": "First full year of peace. The six regions add up to this total.",
    "series": "mainland_buys_yearly",
    "source_ids": [
-    "hs_z"
+    "hs_z2"
    ],
    "verification": "read_in_source",
-   "evidence": "38 2,306,529 1,709,928 1,794,214 1,431,255 2,078,744 3,418,40' 1,435,229 256,325 847,883 825,431 349,797 33,986 57,295 55,415 196,162 2,590,437 *2 ,079, 412 3,"
+   "evidence": "1784 701,190 3,418,407 49,831 521,743 43,360 653,508"
   },
   {
    "id": "flow_manufactures_balance/obs/020",
@@ -371,19 +372,20 @@
    "metric": "share of England's exports going to the mainland colonies",
    "group": "n/a",
    "year": 1773,
-   "value": 14.0,
+   "low": 13.4,
+   "high": 14.0,
    "unit": "percent of value",
    "scope": "the 13 mainland colonies",
-   "note": "Historical Statistics adds 100,000 to Virginia and Maryland for 1773, so we add it to England's total too. With both printed figures left alone the share is 13.4. In 1774 it was 16.3.",
+   "note": "The range comes from a disputed figure for Virginia and Maryland in 1773: see disputes. In 1774 the share was 16.3.",
    "series": "share_of_english_exports",
    "derived": true,
-   "formula": "2,079,412 / (14,763,253 + 100,000) x 100",
+   "formula": "low, as printed: 1,979,412 / 14,763,253 x 100; high, with the correction of 100,000 added to both: 2,079,412 / 14,863,253 x 100",
    "source_ids": [
     "macp3",
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "Imp. .nnd exp. of P-ngland 1 ,406,84 1 3 8 14,763,253 2 4 Imp. and exp. of Scotland 1,115,802"
+   "evidence": "Virginia and Mar)'land 589,803 14 5 328,904 15 8 [...] Imp. .nnd exp. of P-ngland 1 ,406,84 1 3 8 14,763,253 2 4 Imp. and exp. of Scotland 1,115,802"
   },
   {
    "id": "flow_manufactures_balance/obs/022",
@@ -426,19 +428,19 @@
    "metric": "sugar-island goods bought by England",
    "group": "n/a",
    "year": 1773,
-   "value": 2715052,
+   "value": 2714052,
    "unit": "pounds sterling, official values",
    "scope": "Antigua, Barbados, Dominica, Grenada, Jamaica, Montserrat, Nevis, St Kitts, St Vincent, Tobago, Tortola, England only",
-   "note": "Eleven islands. This scan prints Jamaica as 1,266,888. Whitworth's table for the same year prints 1,286,888.",
+   "note": "Eleven islands. This scan prints Jamaica as 1,266,888. Whitworth's table for the same year prints 1,286,888. The same scan reads 49,000 for Tortola. Whitworth's own balance needs 48,000: 26,927 sent out and an excess of 21,073.",
    "series": "islands_sell_to_england",
    "derived": true,
-   "formula": "112,779 + 168,682 + 248,868 + 445,041 + 1,286,888 + 47,911 + 39,299 + 150,512 + 145,619 + 20,453 + 49,000",
+   "formula": "112,779 + 168,682 + 248,868 + 445,041 + 1,286,888 + 47,911 + 39,299 + 150,512 + 145,619 + 20,453 + 48,000",
    "source_ids": [
     "macp3",
     "whitworth"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4 [...] Jamaica, | -11-1,286,888\\16| 6 683,451 810 603, 437 71 8 — | -'= | Montſerrat, 7 i 47,911112| 81] 14,974 6| 10 32,937 6] 7 —— | 8 f Nevis, oy 39,299} 7| 6 95181714 8"
+   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4 [...] Jamaica, | -11-1,286,888\\16| 6 683,451 810 603, 437 71 8 — | -'= | Montſerrat, 7 i 47,911112| 81] 14,974 6| 10 32,937 6] 7 —— | 8 f Nevis, oy 39,299} 7| 6 95181714 8 [...] Tortola, — 48, 00 5| 2] 26,927 3 30 21,073"
   },
   {
    "id": "flow_manufactures_balance/obs/025",
@@ -499,7 +501,8 @@
    "value": 3487,
    "unit": "thousand pounds sterling, market values",
    "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with all overseas areas",
-   "note": "A modern estimate at real prices (Shepherd and Walton), unlike the customs series.",
+   "text": "Goods exported. Estimate by James F. Shepherd and Gary M. Walton, Shipping, Maritime Trade, and the Economic Development of Colonial North America (1972), as printed in Historical Statistics.",
+   "note": "A modern estimate at real prices, unlike the customs series.",
    "series": "all_trade_exports",
    "source_ids": [
     "hs_z"
@@ -515,6 +518,7 @@
    "value": 5128,
    "unit": "thousand pounds sterling, market values",
    "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with all overseas areas",
+   "text": "Goods imported. Estimate by James F. Shepherd and Gary M. Walton, Shipping, Maritime Trade, and the Economic Development of Colonial North America (1972), as printed in Historical Statistics.",
    "note": "Includes freight and charges to the American port. 4,080 came from Great Britain and Ireland.",
    "series": "all_trade_imports",
    "source_ids": [
@@ -531,6 +535,7 @@
    "value": 643,
    "unit": "thousand pounds sterling, market values",
    "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with all overseas areas",
+   "text": "Earned by colonial ships. Estimate by James F. Shepherd and Gary M. Walton, Shipping, Maritime Trade, and the Economic Development of Colonial North America (1972), as printed in Historical Statistics.",
    "note": "Freight. New England earned 354 of it.",
    "series": "all_trade_payments",
    "source_ids": [
@@ -547,6 +552,7 @@
    "value": 261,
    "unit": "thousand pounds sterling, market values",
    "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with all overseas areas",
+   "text": "Earned by insurance, commissions and other services. Estimate by James F. Shepherd and Gary M. Walton, Shipping, Maritime Trade, and the Economic Development of Colonial North America (1972), as printed in Historical Statistics.",
    "note": "",
    "series": "all_trade_payments",
    "source_ids": [
@@ -563,6 +569,7 @@
    "value": 737,
    "unit": "thousand pounds sterling, market values",
    "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with all overseas areas",
+   "text": "The gap left after goods, freight and services. Our sum, from estimates by James F. Shepherd and Gary M. Walton, Shipping, Maritime Trade, and the Economic Development of Colonial North America (1972), as printed in Historical Statistics.",
    "note": "Enslaved people brought in would widen it.",
    "series": "all_trade_payments",
    "derived": true,
@@ -581,14 +588,16 @@
    "year": 1772,
    "value": 592,
    "unit": "thousand pounds sterling, market values",
-   "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with all overseas areas",
-   "note": "Only 84 came back in goods. The rest paid bills in Britain.",
+   "scope": "British North America, Newfoundland to Florida, with the Bahamas and Bermuda; trade with southern Europe and the wine islands only",
+   "text": "Goods sold to southern Europe and the wine islands. Estimate by James F. Shepherd and Gary M. Walton, Shipping, Maritime Trade, and the Economic Development of Colonial North America (1972), as printed in Historical Statistics.",
+   "note": "Only 84 thousand pounds of goods came back.",
    "series": "all_trade_by_partner",
    "source_ids": [
-    "hs_z"
+    "hs_z2"
    ],
    "verification": "read_in_source",
-   "evidence": "592 168 59 237 96 32 964 21 34"
+   "evidence": "Southern Europe and Southern Europe and 592 84 116 54",
+   "recalled_part": "The surplus helped to pay bills in Britain."
   },
   {
    "id": "flow_manufactures_balance/obs/034",
@@ -652,7 +661,7 @@
    "value": 62908,
    "unit": "pounds sterling a year, official values",
    "scope": "New York, England only",
-   "note": "Average of 1761-70. The scan prints 1763 as 153,989. The total for the year fits only 53,989.",
+   "note": "Average of 1761-70. The figure for 1763 is 53,989, marked in Historical Statistics as corrected since the 1957 edition. One scan runs the footnote mark into it and reads 153,989.",
    "series": "sells_by_region",
    "derived": true,
    "formula": "mean of the ten yearly totals 1761-70",
@@ -1909,7 +1918,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "1,925,571 1,336,122 2,157,218 1,900,923 1,804,333 1,944,114 2,249,710 1,631,997 1,377,160 1,652,078",
-   "note": "The same goods as the six regional flows in the English customs table dossier. Show one set, not both."
+   "note": "The same goods as the six regional flows in the English customs table dossier, which average 1765-74. Show one set, not both."
   },
   {
    "id": "flow_manufactures_balance/flw/002",
@@ -1928,7 +1937,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "1,015,535 1,060,206 1,251,454 1,096,079 1,043,958 1,151,698 I, 110,572 II, 106,161 742,632 847,892",
-   "note": "The same goods as the six regional flows in the English customs table dossier. Show one set, not both."
+   "note": "The same goods as the six regional flows in the English customs table dossier, which average 1765-74. Show one set, not both."
   },
   {
    "id": "flow_manufactures_balance/flw/003",
@@ -1989,16 +1998,17 @@
    "to_place": "england",
    "from": 1773,
    "to": 1773,
-   "value": 2715052,
+   "value": 2714052,
    "unit": "pounds sterling, official values",
    "derived": true,
    "formula": "sum of eleven islands, listed in the observation for 1773",
    "text": "More than twice the value of goods sent out. Overlaps with the sugar dossier.",
    "source_ids": [
-    "macp3"
+    "macp3",
+    "whitworth"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4"
+   "evidence": "Antigua 112,779 0 10 93,323 1 3 Barbados 168,682 6 ] 148,817 9 3 Bermuda 509 10 0 10,051 18 9 Dominica 248,868 16 5 43,679 12 7 Grenada 445,041 0 9 102,761 1 6 Jamaica 1,266,888 16 6 083,451 8 10 Montserrat 47,911 12 8 1-1,974 6 1 Nevis 39,299 7 6 9,161 14 8 St. Christophers 150,512 5 5 62,607 19 10 St. Vincents 145,619 0 2 38,444 4 5 Tobago 20,453 19 2 30,049 2 0 Ibrtola 49,000 5 2 26,927 3 3 New-Providence 3,379 11 4 2,132 16 4 [...] Jamaica, | -11-1,286,888\\16| 6 683,451 810 603, 437 71 8 — | -'= | Montſerrat, 7 i 47,911112| 81] 14,974 6| 10 32,937 6] 7 —— | 8 f Nevis, oy 39,299} 7| 6 95181714 8 [...] Tortola, — 48, 00 5| 2] 26,927 3 30 21,073"
   },
   {
    "id": "flow_manufactures_balance/flw/007",
@@ -2026,13 +2036,13 @@
    "to": 1772,
    "value": 592,
    "unit": "thousand pounds sterling, market values",
-   "text": "To southern Europe and the wine islands. It helped to pay for British goods.",
-   "recalled_part": "The goods are general knowledge.",
+   "text": "To southern Europe and the wine islands. Estimate by James F. Shepherd and Gary M. Walton, Shipping, Maritime Trade, and the Economic Development of Colonial North America (1972), as printed in Historical Statistics.",
+   "recalled_part": "The goods are general knowledge. So is the use of the surplus to pay for British goods.",
    "source_ids": [
-    "hs_z"
+    "hs_z2"
    ],
    "verification": "read_in_source",
-   "evidence": "592 168 59 237 96 32 964 21 34"
+   "evidence": "Southern Europe and Southern Europe and 592 84 116 54"
   },
   {
    "id": "flow_manufactures_balance/flw/009",
@@ -2425,6 +2435,13 @@
    "ref": "local:hist_stats_chapter_Z"
   },
   {
+   "id": "hs_z2",
+   "citation": "The same volume, a second scan with rows in order and footnote marks legible: trade with England Z 213-226, all overseas trade Z 286-290 (from James F. Shepherd and Gary M. Walton, Shipping, Maritime Trade, and the Economic Development of Colonial North America, 1972, table 1), and the source notes",
+   "type": "dataset",
+   "ref": "ia:historicalstatis00unit_0",
+   "url": "https://archive.org/details/historicalstatis00unit_0"
+  },
+  {
    "id": "macp3",
    "citation": "David Macpherson, Annals of Commerce, vol. 3 (London, 1805), with yearly customs tables by country",
    "type": "primary",
@@ -2547,7 +2564,7 @@
  "disputes": [
   "Scotland's table has its headings the wrong way round. Historical Statistics calls £374,472 (1771) the colonies' exports to Scotland and £606,464 their imports. Macpherson's table for 1773 has Scotland importing £525,000 from America and exporting £241,000, which matches the table only if the columns are swapped. The figures for New York under British occupation point the same way. This dossier swaps them.",
   "Customs values are not market values. The books give England's sales to the mainland colonies in 1772 as £3.01 million. Shepherd and Walton put imports from all of Great Britain and Ireland, over a wider area, at £4.08 million at market prices, freight included. The two series should never share one axis.",
-  "Virginia and Maryland in 1773. Macpherson and Whitworth print imports from England of £328,904, and England's printed total for the year adds up only with that. Historical Statistics corrects it to £428,904, and its own colony total adds up with that. The corrected figure is used here. If it is wrong, the colonies bought £1.98 million that year, not £2.08 million.",
+  "Virginia and Maryland in 1773. Whitworth (1776) and Macpherson (1805) print imports from England of £328,904. England's printed total for the year fits only that. Historical Statistics prints £428,904 and marks it as a correction. It cites John McCusker's article of 1971 (William and Mary Quarterly, p. 612, note 8), which we could not open. The early books may all copy one slip in the customs office, so they do not settle it. The customs ledger for 1773 (Customs 3, National Archives, London) would. We give both: the colonies bought either £1.98 million or £2.08 million that year. Our dossier of the customs table does the same.",
   "Spanish goods sold through smuggling. Bourgoing says the English made 20 million pesos a year from it after 1763. Humboldt says that sum, added to the silver registered at Cadiz, is more than the mines produced, and he puts smuggling at no more than a quarter of imports in peacetime. Edwards' figure of £1.5 million a year about 1700 is also hard to square with the £120,778 of goods England shipped to Jamaica in 1698.",
   "Smuggling into the mainland colonies. Historical Statistics says it was not a material factor in the English series. For tea it was: Schlesinger reckons over nine tenths was smuggled in 1771. Both can be true, since the tea came from the Dutch and others and never touched English books.",
   "New Granada and Peru. The colony dossiers give legal imports of about 2.3 million pesos a year for New Granada (1784-88) and 8.4 million, then 5.8 million, for Peru (1785-94). Humboldt's 5.7 million for New Granada with Quito and 11.5 million for Peru with Chile cover wider areas, later years and smuggled goods.",

@@ -1,13 +1,13 @@
 {
  "id": "leeward_islands",
  "id_counter": {
-  "obs": 51,
+  "obs": 103,
   "eco": 8,
   "life": 15,
-  "rel": 14,
+  "rel": 30,
   "moc": 5,
-  "flw": 12,
-  "evt": 14,
+  "flw": 17,
+  "evt": 15,
   "quo": 6
  },
  "name": "Leeward Islands (St Kitts, Nevis, Antigua, Montserrat)",
@@ -139,11 +139,13 @@
    "value": 10626,
    "unit": "persons",
    "scope": "St Kitts, Nevis, Antigua and Montserrat together",
-   "note": "Columns run: white men, women, children, then enslaved. The scan garbles several figures (it reads 3,281 as \"35281\"). The columns add up to their printed totals if Nevis men are 373, not 473. Pitman's copy of the same count has 1,124 white children on Antigua where the report has 1,655, so the white total may be about 500 too high.",
+   "note": "Columns run: white men, women, children, then enslaved. The scan garbles several figures (it reads 3,281 as \"35281\"). The columns add up to their printed totals if Nevis men are 373, not 473, and a second scan prints the total, 10,626. Pitman's own table has the same 4,088 whites on Antigua as the report; the 1,124 children in his appendix leaves about 500 out. The one real difference is Montserrat; see disputes.",
    "derived": true,
    "formula": "3,281 men + 2,794 women + 4,551 children",
    "source_ids": [
-    "report1789"
+    "report1789",
+    "report1789b",
+    "pitman"
    ],
    "verification": "read_in_source",
    "evidence": "1,117 994 1,586 14,663 Nevis} —\" 473 390 533 53646 Antigua 15337 1,096 1,655 22,611 Montferrat 4.54 314 777 5,616 Fae Se —— -—— 35281 2,794 = 4,551 48,536"
@@ -171,7 +173,7 @@
    "value": 7889,
    "unit": "persons",
    "scope": "St Kitts, Nevis, Antigua and Montserrat together",
-   "note": "Columns run: whites, enslaved, militia. The scan sets the St Kitts and Nevis lines side by side.",
+   "note": "Columns run: whites, enslaved, militia. The scan sets the St Kitts and Nevis lines side by side. The militia may have been left out of the 7,889 whites; see the disputes.",
    "derived": true,
    "formula": "3,538 Antigua + 2,377 St Kitts + 857 Nevis + 1,117 Montserrat",
    "source_ids": [
@@ -762,12 +764,19 @@
    "value": 12000,
    "unit": "hogsheads",
    "scope": "Antigua, yearly average over seven years",
-   "note": "Hogsheads were not a fixed weight.",
+   "note": "Governor Hart's round figure for \"seven years past\", in a report of 10 July 1724. He names neither the years nor his source. It is about twice the 6,145 hogsheads a year in the customs officer's account for 1721-1729 (obs/089), which lists tierces and barrels apart. Do not put the two on one line; see the disputes. Hogsheads were not a fixed weight.",
    "source_ids": [
-    "oliver1"
+    "oliver1",
+    "csp1724"
    ],
    "verification": "read_in_source",
-   "evidence": "The annual produce for export calculated on the mean for 7 years is 12,000 hhds. sugar, 4000 of rum, 850 hhds. molasses, 200,000 lbs. cotton, 200,000 lbs. ginger, no indigo"
+   "evidence": "The annual produce for export calculated on the mean for 7 years is 12,000 hhds. sugar, 4000 of rum, 850 hhds. molasses, 200,000 lbs. cotton, 200,000 lbs. ginger, no indigo",
+   "more_evidence": [
+    {
+     "source_id": "csp1724",
+     "evidence": "The annual produce of these Islands for exportation at a medium of seven years past, of which no true value can be made, because the porte depends upon a forreign market is vizt. hhds. hhds. hhds. Ib. Ib. Ib. sugar rum molasses cotton ginger indigo Antegoa -. 12,000 4,000 850 200,000 200,000"
+    }
+   ]
   },
   {
    "id": "leeward_islands/obs/050",
@@ -800,6 +809,1117 @@
    ],
    "verification": "read_in_source",
    "evidence": "The number of slaves delivered into Antigua, from December 25, 1720, to December 25, 1729, was 12,278 or 1362 per annum"
+  },
+  {
+   "id": "leeward_islands/obs/052",
+   "metric": "people_executed_after_the_1736_conspiracy",
+   "group": "african_enslaved",
+   "year": 1737,
+   "value": 88,
+   "unit": "persons",
+   "scope": "Antigua, 20 October 1736 to 18 February 1737",
+   "note": "Five were broken on the wheel, six hung alive in chains and 77 burned. From the list the governor sent to London. Counts of 47 and 69 are earlier stages of the same killings.",
+   "source_ids": [
+    "csp1737"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total executed, 20 October 1736-18 February 1737: 88, vizt. broken on wheel, 5 ; gibbetted alive, 6; burnt, 77. A list of negroes to be banished: total 36."
+  },
+  {
+   "id": "leeward_islands/obs/053",
+   "metric": "people_listed_for_banishment_after_the_1736_conspiracy",
+   "group": "african_enslaved",
+   "year": 1737,
+   "value": 36,
+   "unit": "persons",
+   "scope": "Antigua",
+   "note": "From the same papers as the list of people executed. The judges had recommended 42 in December 1736.",
+   "source_ids": [
+    "csp1737"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Total executed, 20 October 1736-18 February 1737: 88, vizt. broken on wheel, 5 ; gibbetted alive, 6; burnt, 77. A list of negroes to be banished: total 36."
+  },
+  {
+   "id": "leeward_islands/obs/054",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1722,
+   "value": 80067,
+   "unit": "hundredweight",
+   "scope": "Antigua, imported into England",
+   "place": "antigua",
+   "note": "English customs figure, by weight. The start of the earliest yearly run by island we found. Pitman warns that some Leeward sugar in the customs books was really French.",
+   "normalized": {
+    "value": 4068,
+    "unit": "tonnes",
+    "formula": "80,067 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730",
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Antigua, cwt. 80,067. 0. 9 ; 149,361. 1. 6 ; 119,367. 2. 8. ; 149,421. 2. 5. ; 67,678. 0. 22. ; 96,112. 0. 25. Average, 121,324.",
+   "more_evidence": [
+    {
+     "source_id": "pitman",
+     "evidence": "The deceptive feature about most official sta- tistics of exports from Barbadoes and the Leeward Islands is that they include so much sugar that was really of foreign origin but was smuggled into England as of the growth of Barbadoes."
+    }
+   ]
+  },
+  {
+   "id": "leeward_islands/obs/055",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1723,
+   "value": 149361,
+   "unit": "hundredweight",
+   "scope": "Antigua, imported into England",
+   "place": "antigua",
+   "note": "English customs figure, by weight. Nearly double the year before. Governor Hart wrote in 1722 that four very dry years had just ended in plentiful showers.",
+   "normalized": {
+    "value": 7588,
+    "unit": "tonnes",
+    "formula": "149,361 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730",
+    "gapa_csp1722"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Antigua, cwt. 80,067. 0. 9 ; 149,361. 1. 6 ; 119,367. 2. 8. ; 149,421. 2. 5. ; 67,678. 0. 22. ; 96,112. 0. 25. Average, 121,324.",
+   "more_evidence": [
+    {
+     "source_id": "gapa_csp1722",
+     "evidence": "The Leeward Islands for these four years past have suffer’d very much from the allmost continued dry weather during that time; I have now the pleasure to acquaint your Lordships, that since my arrival there has fallen such seasonable and plentifull showers, that they are all in a flourishing condition"
+    }
+   ]
+  },
+  {
+   "id": "leeward_islands/obs/056",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1724,
+   "value": 119367,
+   "unit": "hundredweight",
+   "scope": "Antigua, imported into England",
+   "place": "antigua",
+   "note": "English customs figure, by weight. The calendar prints six Antigua figures for seven years. The missing one is 1728. With 187,260 from a later account of the same office, the printed average of 121,324 comes out exactly.",
+   "normalized": {
+    "value": 6064,
+    "unit": "tonnes",
+    "formula": "119,367 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730",
+    "gapa_csp1732b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Antigua, cwt. 80,067. 0. 9 ; 149,361. 1. 6 ; 119,367. 2. 8. ; 149,421. 2. 5. ; 67,678. 0. 22. ; 96,112. 0. 25. Average, 121,324.",
+   "more_evidence": [
+    {
+     "source_id": "gapa_csp1732b",
+     "evidence": "Antigua 96112 25 | 187260 1 2) 205532 2 25"
+    }
+   ]
+  },
+  {
+   "id": "leeward_islands/obs/057",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1725,
+   "value": 149421,
+   "unit": "hundredweight",
+   "scope": "Antigua, imported into England",
+   "place": "antigua",
+   "note": "English customs figure, by weight. The best year of the five, just before the drought.",
+   "normalized": {
+    "value": 7591,
+    "unit": "tonnes",
+    "formula": "149,421 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Antigua, cwt. 80,067. 0. 9 ; 149,361. 1. 6 ; 119,367. 2. 8. ; 149,421. 2. 5. ; 67,678. 0. 22. ; 96,112. 0. 25. Average, 121,324."
+  },
+  {
+   "id": "leeward_islands/obs/058",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1726,
+   "value": 67678,
+   "unit": "hundredweight",
+   "scope": "Antigua, imported into England",
+   "place": "antigua",
+   "note": "English customs figure, by weight. Less than half of 1725. Governor Hart wrote that no rain had fallen for eight months and the crop was lost.",
+   "normalized": {
+    "value": 3438,
+    "unit": "tonnes",
+    "formula": "67,678 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730",
+    "gapa_csp1726"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Antigua, cwt. 80,067. 0. 9 ; 149,361. 1. 6 ; 119,367. 2. 8. ; 149,421. 2. 5. ; 67,678. 0. 22. ; 96,112. 0. 25. Average, 121,324.",
+   "more_evidence": [
+    {
+     "source_id": "gapa_csp1726",
+     "evidence": "That Island is in a most deplorable condition from the dry weather, which has continued for eight months past; there having been no rain fallen there, till within this three days. So that they have not only lost their crop for this year and the next; but have been obliged to bring all their water, from Guardeloupe and Mountserrat ; which was sold at 15s. a hogshead, which has occasioned the loss of many of their cattle and negroes. Nevis is in the same condition as to their crops. But St. Christophers and Mountserrat have had better fortune as to weather."
+    }
+   ]
+  },
+  {
+   "id": "leeward_islands/obs/059",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1722,
+   "value": 114035,
+   "unit": "hundredweight",
+   "scope": "St Kitts, imported into England",
+   "place": "st_kitts",
+   "note": "English customs figure, by weight. Well ahead of Antigua this year, though Antigua led in the next three.",
+   "normalized": {
+    "value": 5793,
+    "unit": "tonnes",
+    "formula": "114,035 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... St. Christophers, 114,035. 1. 6. ; 122,101. 1. 27. ; 95,495. 2. 5. ; 128,746. 3. 26. ; 127,168. 1. 16. ; 141,366. 1. 10. ; 165,642. 2. 7. Average, 127,793."
+  },
+  {
+   "id": "leeward_islands/obs/060",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1723,
+   "value": 122101,
+   "unit": "hundredweight",
+   "scope": "St Kitts, imported into England",
+   "place": "st_kitts",
+   "note": "English customs figure, by weight. More than Nevis and Montserrat together.",
+   "normalized": {
+    "value": 6203,
+    "unit": "tonnes",
+    "formula": "122,101 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... St. Christophers, 114,035. 1. 6. ; 122,101. 1. 27. ; 95,495. 2. 5. ; 128,746. 3. 26. ; 127,168. 1. 16. ; 141,366. 1. 10. ; 165,642. 2. 7. Average, 127,793."
+  },
+  {
+   "id": "leeward_islands/obs/061",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1724,
+   "value": 95495,
+   "unit": "hundredweight",
+   "scope": "St Kitts, imported into England",
+   "place": "st_kitts",
+   "note": "English customs figure, by weight. A fall of about a fifth in one year. The cause was not found.",
+   "normalized": {
+    "value": 4851,
+    "unit": "tonnes",
+    "formula": "95,495 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... St. Christophers, 114,035. 1. 6. ; 122,101. 1. 27. ; 95,495. 2. 5. ; 128,746. 3. 26. ; 127,168. 1. 16. ; 141,366. 1. 10. ; 165,642. 2. 7. Average, 127,793."
+  },
+  {
+   "id": "leeward_islands/obs/062",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1725,
+   "value": 128746,
+   "unit": "hundredweight",
+   "scope": "St Kitts, imported into England",
+   "place": "st_kitts",
+   "note": "English customs figure, by weight. The seven printed figures give the printed average of 127,793.",
+   "normalized": {
+    "value": 6541,
+    "unit": "tonnes",
+    "formula": "128,746 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... St. Christophers, 114,035. 1. 6. ; 122,101. 1. 27. ; 95,495. 2. 5. ; 128,746. 3. 26. ; 127,168. 1. 16. ; 141,366. 1. 10. ; 165,642. 2. 7. Average, 127,793."
+  },
+  {
+   "id": "leeward_islands/obs/063",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1726,
+   "value": 127168,
+   "unit": "hundredweight",
+   "scope": "St Kitts, imported into England",
+   "place": "st_kitts",
+   "note": "English customs figure, by weight. Hardly touched by the drought that ruined Antigua and Nevis. In this year St Kitts sent nearly twice as much as Antigua.",
+   "normalized": {
+    "value": 6460,
+    "unit": "tonnes",
+    "formula": "127,168 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730",
+    "gapa_csp1726"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... St. Christophers, 114,035. 1. 6. ; 122,101. 1. 27. ; 95,495. 2. 5. ; 128,746. 3. 26. ; 127,168. 1. 16. ; 141,366. 1. 10. ; 165,642. 2. 7. Average, 127,793.",
+   "more_evidence": [
+    {
+     "source_id": "gapa_csp1726",
+     "evidence": "That Island is in a most deplorable condition from the dry weather, which has continued for eight months past; there having been no rain fallen there, till within this three days. So that they have not only lost their crop for this year and the next; but have been obliged to bring all their water, from Guardeloupe and Mountserrat ; which was sold at 15s. a hogshead, which has occasioned the loss of many of their cattle and negroes. Nevis is in the same condition as to their crops. But St. Christophers and Mountserrat have had better fortune as to weather."
+    }
+   ]
+  },
+  {
+   "id": "leeward_islands/obs/064",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1722,
+   "value": 58724,
+   "unit": "hundredweight",
+   "scope": "Nevis, imported into England",
+   "place": "nevis",
+   "note": "English customs figure, by weight. About half the St Kitts figure.",
+   "normalized": {
+    "value": 2983,
+    "unit": "tonnes",
+    "formula": "58,724 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Nevis, 58,724. 1. 8. ; 56,489. 0. 18. ; 52,939. 0. 1. ; 59,402. 2. 18. ; 25,856. 1. 18. ; 30,233. 2. 22. ; 50,293. 3. 9. Average, 47,701."
+  },
+  {
+   "id": "leeward_islands/obs/065",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1723,
+   "value": 56489,
+   "unit": "hundredweight",
+   "scope": "Nevis, imported into England",
+   "place": "nevis",
+   "note": "English customs figure, by weight. The printed average of 47,701 is a slip for 47,705. The yearly figures are sound: with the other three islands they give the printed total of 327,893.",
+   "normalized": {
+    "value": 2870,
+    "unit": "tonnes",
+    "formula": "56,489 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Nevis, 58,724. 1. 8. ; 56,489. 0. 18. ; 52,939. 0. 1. ; 59,402. 2. 18. ; 25,856. 1. 18. ; 30,233. 2. 22. ; 50,293. 3. 9. Average, 47,701."
+  },
+  {
+   "id": "leeward_islands/obs/066",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1724,
+   "value": 52939,
+   "unit": "hundredweight",
+   "scope": "Nevis, imported into England",
+   "place": "nevis",
+   "note": "English customs figure, by weight. Steady at between 50,000 and 60,000 cwt until the drought.",
+   "normalized": {
+    "value": 2689,
+    "unit": "tonnes",
+    "formula": "52,939 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Nevis, 58,724. 1. 8. ; 56,489. 0. 18. ; 52,939. 0. 1. ; 59,402. 2. 18. ; 25,856. 1. 18. ; 30,233. 2. 22. ; 50,293. 3. 9. Average, 47,701."
+  },
+  {
+   "id": "leeward_islands/obs/067",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1725,
+   "value": 59402,
+   "unit": "hundredweight",
+   "scope": "Nevis, imported into England",
+   "place": "nevis",
+   "note": "English customs figure, by weight. The last full crop before two poor years.",
+   "normalized": {
+    "value": 3018,
+    "unit": "tonnes",
+    "formula": "59,402 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Nevis, 58,724. 1. 8. ; 56,489. 0. 18. ; 52,939. 0. 1. ; 59,402. 2. 18. ; 25,856. 1. 18. ; 30,233. 2. 22. ; 50,293. 3. 9. Average, 47,701."
+  },
+  {
+   "id": "leeward_islands/obs/068",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1726,
+   "value": 25856,
+   "unit": "hundredweight",
+   "scope": "Nevis, imported into England",
+   "place": "nevis",
+   "note": "English customs figure, by weight. Down by more than half. Governor Hart said Nevis was in the same state as Antigua.",
+   "normalized": {
+    "value": 1314,
+    "unit": "tonnes",
+    "formula": "25,856 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730",
+    "gapa_csp1726"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Nevis, 58,724. 1. 8. ; 56,489. 0. 18. ; 52,939. 0. 1. ; 59,402. 2. 18. ; 25,856. 1. 18. ; 30,233. 2. 22. ; 50,293. 3. 9. Average, 47,701.",
+   "more_evidence": [
+    {
+     "source_id": "gapa_csp1726",
+     "evidence": "That Island is in a most deplorable condition from the dry weather, which has continued for eight months past; there having been no rain fallen there, till within this three days. So that they have not only lost their crop for this year and the next; but have been obliged to bring all their water, from Guardeloupe and Mountserrat ; which was sold at 15s. a hogshead, which has occasioned the loss of many of their cattle and negroes. Nevis is in the same condition as to their crops. But St. Christophers and Mountserrat have had better fortune as to weather."
+    }
+   ]
+  },
+  {
+   "id": "leeward_islands/obs/069",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1722,
+   "value": 28872,
+   "unit": "hundredweight",
+   "scope": "Montserrat, imported into England",
+   "place": "montserrat",
+   "note": "English customs figure, by weight. The smallest of the four sugar islands.",
+   "normalized": {
+    "value": 1467,
+    "unit": "tonnes",
+    "formula": "28,872 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Mountserrat, 28,872. 2. 15. ; 30,900. 0. 4. ; 18,455. 0. 20. ; 29,889. 3. 27. ; 26,047. 1. 7. ; 32,689. 3. 19. ; 50,635. 3. 7. Average, 31,070."
+  },
+  {
+   "id": "leeward_islands/obs/070",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1723,
+   "value": 30900,
+   "unit": "hundredweight",
+   "scope": "Montserrat, imported into England",
+   "place": "montserrat",
+   "note": "English customs figure, by weight. The seven printed figures give the printed average of 31,070.",
+   "normalized": {
+    "value": 1570,
+    "unit": "tonnes",
+    "formula": "30,900 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Mountserrat, 28,872. 2. 15. ; 30,900. 0. 4. ; 18,455. 0. 20. ; 29,889. 3. 27. ; 26,047. 1. 7. ; 32,689. 3. 19. ; 50,635. 3. 7. Average, 31,070."
+  },
+  {
+   "id": "leeward_islands/obs/071",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1724,
+   "value": 18455,
+   "unit": "hundredweight",
+   "scope": "Montserrat, imported into England",
+   "place": "montserrat",
+   "note": "English customs figure, by weight. The worst of the seven years for Montserrat, not 1726. The cause was not found.",
+   "normalized": {
+    "value": 938,
+    "unit": "tonnes",
+    "formula": "18,455 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Mountserrat, 28,872. 2. 15. ; 30,900. 0. 4. ; 18,455. 0. 20. ; 29,889. 3. 27. ; 26,047. 1. 7. ; 32,689. 3. 19. ; 50,635. 3. 7. Average, 31,070."
+  },
+  {
+   "id": "leeward_islands/obs/072",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1725,
+   "value": 29889,
+   "unit": "hundredweight",
+   "scope": "Montserrat, imported into England",
+   "place": "montserrat",
+   "note": "English customs figure, by weight. One cwt in twelve of what the four islands sent.",
+   "normalized": {
+    "value": 1518,
+    "unit": "tonnes",
+    "formula": "29,889 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Mountserrat, 28,872. 2. 15. ; 30,900. 0. 4. ; 18,455. 0. 20. ; 29,889. 3. 27. ; 26,047. 1. 7. ; 32,689. 3. 19. ; 50,635. 3. 7. Average, 31,070."
+  },
+  {
+   "id": "leeward_islands/obs/073",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1726,
+   "value": 26047,
+   "unit": "hundredweight",
+   "scope": "Montserrat, imported into England",
+   "place": "montserrat",
+   "note": "English customs figure, by weight. A small fall. The drought was milder here, and Montserrat sold water to Antigua.",
+   "normalized": {
+    "value": 1323,
+    "unit": "tonnes",
+    "formula": "26,047 cwt x 0.0508023 t"
+   },
+   "series": "leeward_customs_1722_1728",
+   "source_ids": [
+    "gapa_csp1730",
+    "gapa_csp1726"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Mountserrat, 28,872. 2. 15. ; 30,900. 0. 4. ; 18,455. 0. 20. ; 29,889. 3. 27. ; 26,047. 1. 7. ; 32,689. 3. 19. ; 50,635. 3. 7. Average, 31,070.",
+   "more_evidence": [
+    {
+     "source_id": "gapa_csp1726",
+     "evidence": "That Island is in a most deplorable condition from the dry weather, which has continued for eight months past; there having been no rain fallen there, till within this three days. So that they have not only lost their crop for this year and the next; but have been obliged to bring all their water, from Guardeloupe and Mountserrat ; which was sold at 15s. a hogshead, which has occasioned the loss of many of their cattle and negroes. Nevis is in the same condition as to their crops. But St. Christophers and Mountserrat have had better fortune as to weather."
+    }
+   ]
+  },
+  {
+   "id": "leeward_islands/obs/074",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1730,
+   "value": 60059,
+   "unit": "hundredweight",
+   "scope": "Nevis, imported into England",
+   "place": "nevis",
+   "note": "Pitman's copy of this account has 66,059. The calendar has 60,059, and only that figure makes the column add up to its printed total of 1,020,770.",
+   "normalized": {
+    "value": 3051,
+    "unit": "tonnes",
+    "formula": "60,059 cwt x 0.0508023 t"
+   },
+   "source_ids": [
+    "gapa_csp1732b",
+    "gapa_csp1732"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of sugar imported from the British Sugar Islands, 1727-1730. 1727. 1728. cwt. rs. lb. cwt. rs. lb. wt. . Antigua 96112 25 | 187260 1 2) 205532 2 25 182277 Barbados 164013. 2 10 238664 0 18 22 250075 Jamaica 176230 23 , 271665 10 3546 q 319456 Mountserat 32689 19 50635 3 7 5316 25 44751 Nevis | 30233 22 , 50293 9 60059 St. Christo- | phers | 141366 1 10 | 165642 7 26 | 162407 West Indies in general 2485 1 90 4397 22 | : 3 1742 Totals | 643131 1 25 | 968499 19 | 0 11 | 1,020,770"
+  },
+  {
+   "id": "leeward_islands/obs/075",
+   "metric": "sugar output",
+   "group": "n/a",
+   "year": 1720,
+   "value": 11943772,
+   "unit": "pounds weight",
+   "scope": "Antigua, 25 June 1719 to 25 June 1720",
+   "place": "antigua",
+   "note": "The crop by weight, not exports. The same account has 243,964 gallons of rum and 262,710 lb of cotton. Governor Hamilton was reporting severe droughts at the time.",
+   "normalized": {
+    "value": 5418,
+    "unit": "tonnes",
+    "formula": "11,943,772 lb x 0.000453592 t"
+   },
+   "source_ids": [
+    "gapa_csp1720"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of the growth and produce of Antigua, 25th June, 1719-1720. Lime juice, 1425 galls. Sugar, 11943772 lb. Cotton, 262710 lb. Ginger, 85980 lb. Lignum vite, 4710 lb. Fustick, 12000 lb. Rum, 243964 galls. Melasses, 140656 galls."
+  },
+  {
+   "id": "leeward_islands/obs/076",
+   "metric": "sugar output",
+   "group": "n/a",
+   "year": 1720,
+   "value": 8239138,
+   "unit": "pounds weight",
+   "scope": "St Kitts, 25 June 1719 to 25 June 1720",
+   "place": "st_kitts",
+   "note": "The crop by weight, not exports. St Kitts was then behind Antigua. It sent England more in 1722, but Antigua led again from 1723 to 1725.",
+   "normalized": {
+    "value": 3737,
+    "unit": "tonnes",
+    "formula": "8,239,138 lb x 0.000453592 t"
+   },
+   "source_ids": [
+    "gapa_csp1720"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of growth and produce of St. Christophers, 25th June, 1719-1720. Sugar, 8239138 lb. Cotton, 25901 lb. Melasses, 14491 galls."
+  },
+  {
+   "id": "leeward_islands/obs/077",
+   "metric": "sugar output",
+   "group": "n/a",
+   "year": 1720,
+   "value": 5305086,
+   "unit": "pounds weight",
+   "scope": "Nevis, 25 June 1719 to 25 June 1720",
+   "place": "nevis",
+   "note": "The crop by weight, not exports. Governor Hamilton, sending it, called Nevis a once flourishing island brought very low by enemy attack, storms and drought.",
+   "normalized": {
+    "value": 2406,
+    "unit": "tonnes",
+    "formula": "5,305,086 lb x 0.000453592 t"
+   },
+   "source_ids": [
+    "gapa_csp1720"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of the growth and produce of Nevis, June 25th, 1719-1720. Sugar, 5305086 lb. Cotton, 2045 lb. Rum, 794 galls. Melasses, 25954 galls.",
+   "more_evidence": [
+    {
+     "source_id": "gapa_csp1720",
+     "evidence": "the misfortunes that have since at several times befallen them by storms and severe droughts have reduced that once flourishing Island to a very deplorable condition."
+    }
+   ]
+  },
+  {
+   "id": "leeward_islands/obs/078",
+   "metric": "sugar output",
+   "group": "n/a",
+   "year": 1720,
+   "value": 2846356,
+   "unit": "pounds weight",
+   "scope": "Montserrat, 25 June 1719 to 25 June 1720",
+   "place": "montserrat",
+   "note": "The crop by weight, not exports. Montserrat still grew 14,069 lb of indigo.",
+   "normalized": {
+    "value": 1291,
+    "unit": "tonnes",
+    "formula": "2,846,356 lb x 0.000453592 t"
+   },
+   "source_ids": [
+    "gapa_csp1720"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of the growth and produce of Montserrat, 25th June, 1719-1720. Sugar, 2846356 lb. Indigo, 14069 lb. Cotton, 11789 lb. Pemento, 690 lb. Rum, 5735 galls. Melasses, 64956 galls."
+  },
+  {
+   "id": "leeward_islands/obs/079",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1733,
+   "value": 12010,
+   "unit": "hogsheads",
+   "scope": "Antigua, all destinations",
+   "place": "antigua",
+   "note": "Brown sugar. 5,102 tierces and 3,811 barrels went as well. Governor Mathew blamed a disease of the cane called the blast, and too few enslaved workers: 24,408 on 58,342 taxed acres.",
+   "source_ids": [
+    "gapa_csp1734"
+   ],
+   "verification": "read_in_source",
+   "evidence": "by the last return there were upon it but twenty four thousand four hundred and eight ... spreading down very fast among the other three sugar Islands of this Government, gaining ground even upon the provisions, both roots and vege- tables above ground ; for this no remedy has yet been found. 'Tis a publick calamity the Almighty Power that permitts it to afflict us can only releive us from. The exports from this Island the last year 1733 were as follows, vizt. Brown Sugar 12,010 hhds. 5102 terces. 3811 blls. 2nd White Sugar, 10 hhds. 4 terces. 20 blls. Cotton wool, 418 baggs. 786 pockets. Black ginger, 725 bags. 195 blls. Rum, 50 buts, 4161 hhds. 3374 terces, 631 blls."
+  },
+  {
+   "id": "leeward_islands/obs/080",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1733,
+   "value": 16869,
+   "unit": "tierces",
+   "scope": "St Kitts, all destinations",
+   "place": "st_kitts",
+   "note": "The governor called it a very great crop and said a St Kitts tierce weighed rather more than an Antigua hogshead. Five years before it was 12,562 tierces. The number of enslaved people had risen by nearly 2,500 in the same five years, to 17,035.",
+   "source_ids": [
+    "gapa_csp1734"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There are now seventeen thousand and thirty five slaves on this Island, an encrease of near five and twenty hundred in five years. ... Brown Sugar, 16,869 tierces ; Rum, 26,222 gallons ; Melasses, 240,088 gallons ; Cotton, 8,888 pounds. This is a very great crop, for the tierces of sugar at St. Christophers rather exceed in weight the Antigua hogsheads. In the year 1728 the exports from this Island were but as follows, vizt. Brown Sugar, 12,562 tierces"
+  },
+  {
+   "id": "leeward_islands/obs/081",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1733,
+   "value": 5691,
+   "unit": "hogsheads",
+   "scope": "Nevis, all destinations",
+   "place": "nevis",
+   "note": "The governor called it a usual crop. In 1728 it was 5,551. By 1770 Nevis sent Britain only 2,329.",
+   "source_ids": [
+    "gapa_csp1734"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Brown Sugar, 5,691 hhds ; Melasses, 20,655 gallons ; Rum, 760 gall ; Lime juice. 100 gallons ; Cotton wool, 639 pound. This is a usual crop. The produce in the year 1728 was as follows, vizt. : — Brown Sugar, 5,551 hhds."
+  },
+  {
+   "id": "leeward_islands/obs/082",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1733,
+   "value": 2299,
+   "unit": "hogsheads",
+   "scope": "Montserrat, all destinations",
+   "place": "montserrat",
+   "note": "1,586 tierces, 72 barrels and 311 kilderkins (small casks) went as well. Montserrat grew later: it sent Britain 4,338 hogsheads in 1770.",
+   "source_ids": [
+    "gapa_csp1734"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Brown Sugar, 2299 hhds. 1586 trs. 72 blls, 311 kkns : Cotton wool, 113 bgs, 82 pockets: Rum, 308 hhds. 53 trs., 17 blls."
+  },
+  {
+   "id": "leeward_islands/obs/083",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1773,
+   "value": 83965,
+   "unit": "hundredweight",
+   "scope": "Antigua, imported into Great Britain",
+   "place": "antigua",
+   "note": "Customs weight, Christmas 1772 to Christmas 1773. 80,885 cwt came into England and 3,080 into Scotland. That is less than half of 1729. Edwards wrote that drought left Antigua no crop at all in 1773, which cannot be quite right.",
+   "normalized": {
+    "value": 4266,
+    "unit": "tonnes",
+    "formula": "83,965 cwt x 0.0508023 t"
+   },
+   "derived": true,
+   "formula": "80,885 (England) + 3,080 (Scotland)",
+   "source_ids": [
+    "gapa_sheffield1784",
+    "gapa_sheffield1784b",
+    "edwards1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antigua - = - | 80885 1 25 _ 7080",
+   "ocr": "The scan has 7080 for the Scottish figure. A second scan has 3080, and only that makes the Scottish column add up.",
+   "more_evidence": [
+    {
+     "source_id": "gapa_sheffield1784b",
+     "evidence": "80885 1 25 — | 3080 23"
+    },
+    {
+     "source_id": "edwards1",
+     "evidence": "and in the years 1770, 1773, and 1778, there were no crops of any kind ; all the canes being de- fhroyed by a long continuance of dry weather"
+    }
+   ]
+  },
+  {
+   "id": "leeward_islands/obs/084",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1773,
+   "value": 110657,
+   "unit": "hundredweight",
+   "scope": "St Kitts, imported into Great Britain",
+   "place": "st_kitts",
+   "note": "Customs weight, Christmas 1772 to Christmas 1773. 106,368 cwt came into England and 4,289 into Scotland. That is more than Antigua sent in a dry year, and level with Barbados.",
+   "normalized": {
+    "value": 5622,
+    "unit": "tonnes",
+    "formula": "110,657 cwt x 0.0508023 t"
+   },
+   "derived": true,
+   "formula": "106,368 (England) + 4,289 (Scotland)",
+   "source_ids": [
+    "gapa_sheffield1784"
+   ],
+   "verification": "read_in_source",
+   "evidence": "St. Kitts - - (106368 1 18 _ 4289 1:13"
+  },
+  {
+   "id": "leeward_islands/obs/085",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1773,
+   "value": 30369,
+   "unit": "hundredweight",
+   "scope": "Nevis, imported into Great Britain",
+   "place": "nevis",
+   "note": "Customs weight, Christmas 1772 to Christmas 1773. 27,430 cwt came into England and 2,939 into Scotland. That is half of what came in 1730.",
+   "normalized": {
+    "value": 1543,
+    "unit": "tonnes",
+    "formula": "30,369 cwt x 0.0508023 t"
+   },
+   "derived": true,
+   "formula": "27,430 (England) + 2,939 (Scotland)",
+   "source_ids": [
+    "gapa_sheffield1784"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Nevis - - - | 27430 141 _ 2939 9"
+  },
+  {
+   "id": "leeward_islands/obs/086",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1773,
+   "value": 33776,
+   "unit": "hundredweight",
+   "scope": "Montserrat, imported into Great Britain",
+   "place": "montserrat",
+   "note": "Customs weight, Christmas 1772 to Christmas 1773. All of it came into England. Slightly more than Nevis sent.",
+   "normalized": {
+    "value": 1716,
+    "unit": "tonnes",
+    "formula": "33,776 cwt x 0.0508023 t"
+   },
+   "source_ids": [
+    "gapa_sheffield1784"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Monferrat =~ - | 33776 = 25"
+  },
+  {
+   "id": "leeward_islands/obs/087",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1773,
+   "value": 30126,
+   "unit": "hundredweight",
+   "scope": "Tortola, imported into Great Britain",
+   "place": "tortola",
+   "note": "Customs weight, Christmas 1772 to Christmas 1773. All of it came into England. The planters of this small island in the Virgin Islands now sent as much sugar as Nevis.",
+   "normalized": {
+    "value": 1530,
+    "unit": "tonnes",
+    "formula": "30,126 cwt x 0.0508023 t"
+   },
+   "source_ids": [
+    "gapa_sheffield1784d"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tortola - = — 30126 3 24]. 1 | 66412"
+  },
+  {
+   "id": "leeward_islands/obs/088",
+   "metric": "duty paid on sugar sent to North America",
+   "group": "n/a",
+   "year": 1748,
+   "value": 2177,
+   "unit": "pounds sterling, seven years together",
+   "scope": "four islands together, years ending at Christmas 1745-1751",
+   "place": "leeward_islands",
+   "note": "After costs: Antigua £1,206, St Kitts £746, Nevis £122 and Montserrat £103. Barbados alone paid £4,508. By year from 1745 Antigua paid £211, 191, 50, 203, 121, 182 and 248, St Kitts £136, 70, 75, 136, 66, 131 and 132, Nevis £48, 7, 8, 15, 9, 19 and 16, and Montserrat £15, 14, 8, 25, 8, 17 and 16. The weight of sugar is not printed.",
+   "from": 1745,
+   "to": 1751,
+   "derived": true,
+   "formula": "1,206 + 746 + 122 + 103",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The net produce of the duty of Is. 6d. per cwt. on brown and 5s. on white sugar collected (by 25 Car. II, c. 7) in the West Indies on its export to North America for the years 1745-1751 was as follows (shillings and pence omitted, hence apparent discrepancies in addition) : St. Year 1745 Jamaica £ 389 Barbadoes £ 507 Antigua £ 211 Christopher £136 Nevis £ 48 Montserrat £ 15 Total £1307 1746 1747 373 311 529 417 191 50 70 75 7 8 14 8 1184 870 1748 1749 344 205 675 507 203 121 136 66 15 9 25 8 1398 915 1750 736 955 182 131 19 17 2040 1751 847 918 248 132 16 16 2179 £3205 £4508 £1206 £746 £122 £103 £9891"
+  },
+  {
+   "id": "leeward_islands/obs/089",
+   "metric": "sugar_exports",
+   "group": "n/a",
+   "year": 1725,
+   "value": 6145,
+   "unit": "hogsheads a year, average",
+   "scope": "Antigua, all destinations, yearly average 1721-1729",
+   "place": "antigua",
+   "note": "Raw sugar, with 5,656 tierces and 3,540 barrels a year. Each year starts on 25 December before. Hogsheads, tierces and barrels year by year: 1721 1,460, 2,619, 2,190; 1722 4,459, 5,243, 2,904; 1723 6,279, 7,005, 4,140; 1724 5,395, 5,527, 4,018; 1725 7,575, 7,185, 4,718; 1726 2,365, 3,699, 2,717; 1727 4,953, 5,090, 2,832; 1728 12,351, 8,252, 4,099; 1729 10,470, 6,284, 4,244. The drought of 1726 cut the hogsheads to under a third. Governor Mathew repeated the 1728 figures in 1734. Governor Hart reported 12,000 hogsheads a year in 1724 (obs/049), about twice as many; see the disputes. Chart this account, and say that the tierces and barrels come on top.",
+   "derived": true,
+   "formula": "(1,460 + 4,459 + 6,279 + 5,395 + 7,575 + 2,365 + 4,953 + 12,351 + 10,470) / 9",
+   "from": 1721,
+   "to": 1729,
+   "source_ids": [
+    "gapa_csp1730",
+    "gapa_csp1734"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of Exports from Antigua, 25th Dec, 1720 — 1729 :— White Sugar 2d White Sugar Brown Sugar Tierces Barrels Hhds. Tierces Barrels Hhds. Tierces Barrels 1720-1721 . — — — — — 1460 2619 2190 1721-1722 . — — — — — 4459 5243 2904 1722-1723 . — — — — 6279 7005 4140 1723-1724 . \" — — — — 5395 5527 4018 1724-1725 . — — 12 16 14 7575 7185 4718 1725-1726 . '.'. 21 4 24 129 64 2365 3699 2717 1726-1727 . — — 16 — 4953 5090 2832 1727-1728 . [_ 6 — 14 12351 8252 4099 1728-1729 . — — — 27 — 10470 6284 4244",
+   "ocr": "A second scan of the same calendar gives the same 27 figures."
+  },
+  {
+   "id": "leeward_islands/obs/090",
+   "metric": "sugar exported, worked out from the 4½ per cent duty",
+   "group": "n/a",
+   "year": 1724,
+   "value": 253768,
+   "unit": "hundredweight a year",
+   "scope": "four islands together, yearly average, Christmas 1713 to Christmas 1734",
+   "place": "leeward_islands",
+   "note": "Worked out from a tax of 4½ per cent on exports. The accounts show almost all of it taken in sugar. By island: Antigua 95,096, St Kitts 84,749, Nevis 44,900, Montserrat 29,023 cwt a year. Probably too low. Ashley says planters in all the islands had always been allowed to pass sugar at 20 to 30 per cent under its real weight, and English customs averaged 327,893 cwt a year from these four in 1722-1728. He also says collectors took money and booked ginger, cotton and white sugar as raw sugar, but he describes that for Barbados. We do not know whether it was done here.",
+   "derived": true,
+   "formula": "(26,805,650 lb in kind + 53,181 lb paid in money) / 0.045 / 21 years / 112 lb",
+   "normalized": {
+    "value": 12892,
+    "unit": "tonnes",
+    "formula": "253,768 cwt x 0.0508023 t"
+   },
+   "from": 1714,
+   "to": 1734,
+   "source_ids": [
+    "gapa_ashley1743"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Quantity in Quantity Kind. for which ing the faid Duties Money has in thefe Elands. From 1 71 3 to 1 734. been paid. Sterling, /. s. d. Antigua - . 10,01 1,789! 53> 181 4 15,049 19 10 St. Chrifophers - - - 8,969,863! - - - - 8,491 19 6! Nevis ------- 4,752,1891 \" - - ' 9,281 2 6! Mountferrat - - - - 3,071,807! - - - - 4,873 7 6 Leeward Ifands - - - 26,805,650! 5 3, 1 8 1 37,696 9 5 Barbados ------ 15,568,416! - - - - 43,782 9 IO! Total . 42,374,066! 53>i8i4 81,478 I9 3!",
+   "more_evidence": [
+    {
+     "source_id": "gapa_ashley1743",
+     "evidence": "found it to have been the general Practice in all the faid Iflands, ever fince laying the Duty of 4-f pr Cent ; for f many Confiderations, to fuffer the Planters and Traders to pafs their Sugar and other Goods, at about 20 to 30 pr Cent . lefs than they a&ually weighed or gauged, upon fhipping"
+    },
+    {
+     "source_id": "gapa_ashley1743",
+     "evidence": "The principal Caufe of this Reduction and Infufficiency, is apparently owing to the before-mentioned Cuftom of receiving Money for Duty, and commuting all the Species received, except Rum and Molafles, at certain fixed Prices into Mufcovado Sugar, at 12 s. 6d. per Hundred"
+    }
+   ]
+  },
+  {
+   "id": "leeward_islands/obs/091",
+   "metric": "population",
+   "group": "european",
+   "year": 1734,
+   "value": 3772,
+   "unit": "persons",
+   "scope": "Antigua",
+   "place": "antigua",
+   "note": "Governor Mathew's list: men, women and children, set beside the enslaved. Free people of colour may be among them. Five companies of the king's soldiers are not counted.",
+   "derived": true,
+   "formula": "1,242 men + 1,336 women + 1,194 children",
+   "source_ids": [
+    "gapa_csp1734"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The whole number of inhabitants on Antigua are this year, 1734, vizt. : men, 1242 : women, 1336 : children, 1194 : slaves, 24,408"
+  },
+  {
+   "id": "leeward_islands/obs/092",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1734,
+   "value": 24408,
+   "unit": "persons",
+   "scope": "Antigua",
+   "place": "antigua",
+   "note": "Governor Mathew's list, sent to London on 31 August 1734. The report of 1789 has the same number. Pitman read it as acres; see the disputes.",
+   "source_ids": [
+    "gapa_csp1734"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The whole number of inhabitants on Antigua are this year, 1734, vizt. : men, 1242 : women, 1336 : children, 1194 : slaves, 24,408"
+  },
+  {
+   "id": "leeward_islands/obs/093",
+   "metric": "population",
+   "group": "european",
+   "year": 1753,
+   "value": 3461,
+   "unit": "persons",
+   "scope": "Antigua",
+   "note": "Men 1,433, women 1,123, boys 439, girls 466. Pitman heads this table \"all free persons and white servants\", so free people of colour may be in it, though the report of 1789 calls the same table's numbers for 1756 white. On page 58 Pitman prints 3,261 whites for 1753, which does not fit the parts and looks like a slip.",
+   "derived": true,
+   "formula": "1,433 + 1,123 + 439 + 466 = 3,461",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "NUMBEK OF ALL FREE PEESONS AND WHITE SERVANTS IN ANTIGUA Slaves Militia Year Men Women Boys Girls 1729*1 1337 1096 563 561 175342 1433 1123 439 466",
+   "evidence_2": "1753 3261 1734 3881 17335"
+  },
+  {
+   "id": "leeward_islands/obs/094",
+   "metric": "population",
+   "group": "european",
+   "year": 1756,
+   "value": 2713,
+   "unit": "persons",
+   "scope": "St Kitts",
+   "note": "Men 922, women 1,253, boys 265, girls 273. Pitman's table on page 58 has the same total. Do not draw a trend from 1745: see the dispute on that return.",
+   "derived": true,
+   "formula": "922 + 1,253 + 265 + 273 = 2,713",
+   "source_ids": [
+    "report1789b",
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "8 Kitt's — 922 1,253 — 265 — 273 — 21,891",
+   "evidence_2": "1744 1755 3222 2713 19174 21891 1755 1118 8380"
+  },
+  {
+   "id": "leeward_islands/obs/095",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1756,
+   "value": 21891,
+   "unit": "persons",
+   "scope": "St Kitts",
+   "note": "The list does not name free people of colour. In 1745 there were 19,174 enslaved people.",
+   "source_ids": [
+    "report1789b",
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "8 Kitt's — 922 1,253 — 265 — 273 — 21,891",
+   "evidence_2": "Antigua 3538 27892 1417 St. Christopher Nevis 2377 857 19174 6511 845 309 Montserrat 1117 5945 411"
+  },
+  {
+   "id": "leeward_islands/obs/096",
+   "metric": "population",
+   "group": "european",
+   "year": 1756,
+   "value": 1118,
+   "unit": "persons",
+   "scope": "Nevis",
+   "note": "Men 394, women 369, boys 178, girls 177. Do not draw a trend from 1745: see the dispute on that return.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "175651 394 369 355 178 177 1118 8380"
+  },
+  {
+   "id": "leeward_islands/obs/097",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1756,
+   "value": 8380,
+   "unit": "persons",
+   "scope": "Nevis",
+   "note": "In 1745 there were 6,511 enslaved people, and the island treasurer's account has 7,701 for 1750.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "175651 394 369 355 178 177 1118 8380",
+   "evidence_2": "In 1750, there were 7701 slaves and in 1751, 7772"
+  },
+  {
+   "id": "leeward_islands/obs/098",
+   "metric": "population",
+   "group": "european",
+   "year": 1756,
+   "value": 1430,
+   "unit": "persons",
+   "scope": "Montserrat",
+   "note": "Men 480, women 412, boys 268, girls 270. Do not draw a trend from 1745: see the dispute on that return.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "17565r 480 412 268 270 538 1430 8853"
+  },
+  {
+   "id": "leeward_islands/obs/099",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1756,
+   "value": 8853,
+   "unit": "persons",
+   "scope": "Montserrat",
+   "note": "Up from 5,945 in 1745, the fastest growth of the four main islands.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "17565r 480 412 268 270 538 1430 8853",
+   "evidence_2": "Antigua 3538 27892 1417 St. Christopher Nevis 2377 857 19174 6511 845 309 Montserrat 1117 5945 411"
+  },
+  {
+   "id": "leeward_islands/obs/100",
+   "metric": "population",
+   "group": "european",
+   "year": 1756,
+   "low": 1184,
+   "high": 1263,
+   "unit": "persons",
+   "scope": "Virgin Islands under Britain, together (Tortola, Virgin Gorda, Jost Van Dyke and smaller islands)",
+   "note": "Low: Pitman, from the Colonial Office papers, with 401 men, 314 women and 469 children. The eight rows of his table add up to these numbers, so we prefer it. High: the report of 1789, with 481 men, 314 women, 240 boys and 228 girls. In Pitman's table about 465 of these people lived on Tortola and 396 on Virgin Gorda, then called Spanish Town.",
+   "derived": true,
+   "formula": "low 401 + 314 + 469 = 1,184; high 481 + 314 + 240 + 228 = 1,263",
+   "source_ids": [
+    "gapc_pitman_b",
+    "report1789b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Virgin Islands 401 314 469 6121",
+   "evidence_2": "Virgin Iſlands — 481 314 — 240 — 228 — 6,121"
+  },
+  {
+   "id": "leeward_islands/obs/101",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1756,
+   "value": 6121,
+   "unit": "persons",
+   "scope": "Virgin Islands under Britain, together (Tortola, Virgin Gorda, Jost Van Dyke and smaller islands)",
+   "note": "Of these, 3,864 lived on Tortola and 1,204 on Virgin Gorda.",
+   "source_ids": [
+    "gapc_pitman_b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Virgin Islands 401 314 469 6121",
+   "evidence_2": "Tortola 181 138 146 3864 157 58 122 40 Spanish Town 127 95 174 1204 62 8 100 12"
+  },
+  {
+   "id": "leeward_islands/obs/102",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1751,
+   "value": 8000,
+   "unit": "persons",
+   "scope": "Anguilla, Virgin Gorda and Tortola together",
+   "note": "Round number. Only two figures near 1750 take in Anguilla, and both lump it with the other two islands: this one, and 3,000 enslaved people in 1743.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1743, An- guilla, Spanish Town, and Tortola, with 3000 slaves, made about 1000 hogsheads of sugar and 1,000,000 lbs. of cotton.\" In 1751, they were making the same amount of sugar with about 8000 slaves in all"
+  },
+  {
+   "id": "leeward_islands/obs/103",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1746,
+   "value": 172,
+   "unit": "persons",
+   "scope": "Barbuda",
+   "note": "From the abstract of a thesis on the years when the Codrington family held the island. It rises to 503 by 1831, by births and not by new arrivals.",
+   "source_ids": [
+    "gapc_barbuda_thesis"
+   ],
+   "verification": "search_snippet"
   }
  ],
  "economy": [
@@ -1191,18 +2311,26 @@
   {
    "id": "leeward_islands/rel/006",
    "parties": [
-    "Kalinago of Dominica",
+    "Kalinago of St Vincent and Dominica",
     "Governor William Stapleton"
    ],
    "from": 1683,
    "to": 1683,
    "nature": "war",
-   "text": "Governor Stapleton came back from what the record calls \"Indian-hunting\" on Dominica. He reported 46 large canoes taken and 300 houses burned.",
+   "text": "Governor Stapleton attacked the Kalinago of St Vincent and Dominica on what he called his \"Indian hunting\". He reported 46 large canoes taken and destroyed, 35 at St Vincent and 11 at Dominica, and more than 300 houses burned.",
+   "note": "From his letter of 15 June 1683. The Ceded Islands dossier tells the same expedition at more length (ceded_islands/rel/019); do not count the canoes and houses twice. Oliver's short abstract of the letter names only Dominica; see the disputes.",
    "source_ids": [
+    "gapd_csp1681",
     "oliver1"
    ],
    "verification": "read_in_source",
-   "evidence": "We took 46 large Ixvi THE HISTORY OP ANTIGUA. periagoes & quenous & burned 300 houses"
+   "evidence": "I thought it my duty to give you an account of my Indian hunting, being forced to return earlier than I wished by the rains and the want of provisions ... We took forty-six large periagoes and canoes, which were split and burned, thirty-five at St. Vincent (where but five or six are left) and eleven at Dominica ... We burned upwards of three hundred houses",
+   "more_evidence": [
+    {
+     "source_id": "oliver1",
+     "evidence": "We took 46 large Ixvi THE HISTORY OP ANTIGUA. periagoes & quenous & burned 300 houses"
+    }
+   ]
   },
   {
    "id": "leeward_islands/rel/007",
@@ -1294,16 +2422,23 @@
     "Runaways in the Antigua mountains",
     "Antigua assembly"
    ],
-   "from": 1685,
+   "from": 1687,
    "to": 1723,
    "nature": "flight",
-   "text": "Armed bands of runaways lived in Antigua's hills. In 1723 the assembly offered £3 for each one killed and £6 for each taken alive.",
-   "recalled_part": "The start date rests on a separate order of 1685-86 against 40 or 50 runaways, also in Oliver.",
+   "text": "People who had escaped slavery held out in Antigua's hills. In February 1687 the council ordered two or three parties of men after them under Captain Carden. By 1723 armed bands were coming down to raid the plantations, and a law offered £3 for each runaway killed and £6 for each taken alive.",
+   "note": "The dates mark the two orders; we do not know that bands held out in every year between. The order to Captain Carden is under 14 February 1687 in the Calendar of State Papers. Oliver prints it under 14 February 1685-86, against 40 or 50 people, which looks a year too early. The events of 1687 are told in rel/021.",
    "source_ids": [
-    "oliver1"
+    "oliver1",
+    "gapd_csp1685"
    ],
    "verification": "read_in_source",
-   "evidence": "Great numbers of slaves having taken advantage of the lenity of the laws & fled to the mountains, whence they issued in armed bands to damage the plantations, an Act was passed on 9 Dec. 1723 for their better government. Their ring-leaders were attainted of felony & a reward of £3 ■was payable for each runaway killed & £6 if captured alive"
+   "evidence": "Great numbers of slaves having taken advantage of the lenity of the laws & fled to the mountains, whence they issued in armed bands to damage the plantations, an Act was passed on 9 Dec. 1723 for their better government. Their ring-leaders were attainted of felony & a reward of £3 ■was payable for each runaway killed & £6 if captured alive",
+   "more_evidence": [
+    {
+     "source_id": "gapd_csp1685",
+     "evidence": "Order for an inquiry into an alleged conspiracv of negroes, Colonel Rowland Williams, Captains John Frv and Henry Simes, and Mr. Henry Winthrop to be commissioners for the purpose. Order for pursuit of the remaining negroes by two or three parties of men under Captain Carden ... Order for a file of men from each company to pursue the runaway negroes, said to be forty or fifty strong and armed with guns, in the mountains, and take them dead or alive ... Report of collision of the troops with the runaway negroes, where Captain Carden and some of his men were wounded"
+    }
+   ]
   },
   {
    "id": "leeward_islands/rel/013",
@@ -1315,9 +2450,10 @@
    "to": 1737,
    "nature": "resistance",
    "text": "Officials believed that Court, a Coromantee man, had been crowned king before more than 2,000 people as part of an island-wide rising. The record comes from the judges who had the accused killed.",
-   "recalled_part": "Court's origin and the creole leadership of Tomboy are from David Barry Gaspar's study, Bondmen and Rebels, not opened here.",
+   "recalled_part": "Not in the quoted passage: Court's Gold Coast birth, and Tomboy's lead among the island-born, are from the judges' report of 30 December 1736.",
    "source_ids": [
-    "oliver1"
+    "oliver1",
+    "csp1737"
    ],
    "verification": "read_in_source",
    "evidence": "The slaves used to meet at night in the woods, and over 2000 of them were present when one of their number was crowned king"
@@ -1337,6 +2473,288 @@
    ],
    "verification": "read_in_source",
    "evidence": "Between 1721 and 1723, Governor Hart stated that at least one thousand slaves were thus imported into St. Chris- topher"
+  },
+  {
+   "id": "leeward_islands/rel/015",
+   "parties": [
+    "English settlers of Antigua",
+    "Native people",
+    "Africans"
+   ],
+   "from": 1644,
+   "to": 1644,
+   "nature": "law",
+   "text": "An act of Antigua, dated 20 November, was “against carnal copulation between Christian and heathen”. Only the title is given here. In its words, at least, the line it drew was religion and not colour.",
+   "recalled_part": "The act is dated 1644. It is one of the island's earliest surviving laws, and is usually read as aimed at both Africans and Native people.",
+   "source_ids": [
+    "gapd_csp1675"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Eight Acts passed by the Governor, Council, and Assembly of Antigua, viz. :—November 20, against carnal copulation between 1650. May 24. May 27. Nov. 27. 1651. Sept. 13. 1652. Jan. 11. AMERICA AND WEST INDIES. Christian and heathen"
+  },
+  {
+   "id": "leeward_islands/rel/016",
+   "parties": [
+    "English settlers",
+    "Scottish settlers",
+    "Irish settlers"
+   ],
+   "from": 1668,
+   "to": 1668,
+   "nature": "law",
+   "text": "Montserrat made it a breach of the peace in 1668 to call a neighbour “English Dog”, “Scots Dog”, “Irish Dog”, Tory, Cavalier or Roundhead. The act said such words led to quarrels that put many lives at risk.",
+   "source_ids": [
+    "gapd_mont1740"
+   ],
+   "verification": "read_in_source",
+   "evidence": "certain Words of Diſtin&tion do ariſe between his Majeſty's Subjects of the faid Three Na- tions, as Enghſh Dog, Scott's Dog, Tory, Iriſh Dog, Cavalier, and Round- head, and many other opprobrious, ſcandalous, and diſgraceful Terms, to the Breach of his Majeſty's Peace, &c, and by certain Quarrels that may ariſe by reaſon of ſuch ill Language by the ſeveral Natives of the faid Three Nations, to the endangering the Loſs of the Lives of many of his Majeſty's good Subjects ... ſhall be proceeded againſt as Violaters Penalty on 7 a and Breakers of his Majeſty's Peace in this Iſland"
+  },
+  {
+   "id": "leeward_islands/rel/017",
+   "parties": [
+    "Enslaved Africans",
+    "Indentured servants",
+    "Freemen of Montserrat"
+   ],
+   "from": 1670,
+   "to": 1670,
+   "nature": "flight",
+   "text": "Montserrat's act of 1670 says many freemen and Christian servants were in the habit of joining with enslaved people to run away from the island. A freeman caught paid 1,000 pounds of sugar or served a year. A servant's time was doubled. An enslaved person who sheltered a runaway or a “loiterer” from another plantation got forty lashes.",
+   "source_ids": [
+    "gapd_mont1740"
+   ],
+   "verification": "read_in_source",
+   "evidence": "many Freemen and Chriſtian Servants are accu- ſtomed to combine with Negroes in running away from the ſaid Iſland ... any ſuch loitering or runaway TE TD © cho | Slave, ... all ſuch Negro or Negroes, or Slaves, as ſhall conceal, harbour, 1670. entertain, relieve, or ſuccour any ſuch Loiterer or Loiterers ... the Puniſhment of Forty Laſhes upon him or them that ſhall ſo con- ... One thouſand Pounds of good Muſ- Owners; covado Sugar, or in lieu thereof ſerve Twelve Months ... guilty of the like Offence ſhall double his or Life ante Or au , guilty of the their Time or Times that they or any of them ſhall have to ſerve"
+  },
+  {
+   "id": "leeward_islands/rel/018",
+   "parties": [
+    "Kalinago",
+    "A Kalinago leader once enslaved on Antigua",
+    "English settlers of Antigua"
+   ],
+   "from": 1674,
+   "to": 1674,
+   "nature": "war",
+   "text": "On 23 November 1674 Robert Jones wrote from Guadeloupe that twenty Kalinago canoes were making ready there to attack Antigua with poisoned arrows. Their leader spoke good English. He had been a slave on Antigua, Jones said, “and will never give over till he has them in keeping that kept him”.",
+   "recalled_part": "Philip Warner's attack on the Kalinago of Dominica followed within weeks. “Grandterre” is the eastern half of Guadeloupe.",
+   "note": "The date and place are in the calendar's margin. Jones had the news from a M. Bovine of St Christopher's, who had tried to hire one of the canoes.",
+   "source_ids": [
+    "gapd_csp1669v7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Nov. 23. 1391. Robert Jones to . M. Bovine, of St. Guadaloupe. Christopher's, told him yesterday of a design the Indians have ... M. Bovine had occasion to hire a periago of Indians on Grandterre, but they said they could not stay because they must go with the rest of the periagoes, to the number of 20, to war against Antigua ... making ready and poisoning their arrows, and says they are Warner's Indians ... The rogue that does all this has been a slave on Antigua, and will never give over till he has them in keeping that kept him. He speaks good English"
+  },
+  {
+   "id": "leeward_islands/rel/019",
+   "parties": [
+    "Kalinago of St Vincent and Dominica",
+    "English settlers of Barbuda"
+   ],
+   "from": 1681,
+   "to": 1684,
+   "nature": "war",
+   "text": "Kalinago warriors attacked Barbuda in July 1681 and killed eight of the English there. Governor Stapleton judged that about 240 men had come, in six canoes. One, called Captain Peter, spoke good English and had lived in Barbados. A Frenchman warned Stapleton that fifty canoes meant to attack Antigua in two months' time. In 1684 a boy who had survived identified four Dominica men as killers of an English captain. They were executed as pirates and murderers.",
+   "note": "The raid was on 4 July. Reports gave Stapleton three hundred men; 240 is his own figure, in a letter of 16 August. In his first letter, of 27 July, he took the fifty canoes to carry forty bowmen each, two thousand men. That is a guess at the force said to threaten Antigua, not at the one that raided Barbuda. The Frenchman, Lapoterie, had met the raiders on their way back and wrote as if they belonged to the larger fleet, which he said came from the mainland, St Vincent and Dominica. The captain is called Nathan in 1681 and Malham in 1684; the calendar's editor thought they were the same man.",
+   "source_ids": [
+    "gapd_csp1681"
+   ],
+   "verification": "read_in_source",
+   "evidence": "there is a party of fifty Carib periagos from the Main, St. Vincent and Dominica which has a design for a descent on Antigua, and that in two months ... reporting the murder of the King’s subjects at Barbuda, which happened on 4th July last at three in the afternoon. Forty Indians came up to the house, wherein there were only three men, two women, and two children ... It is reported that they were three hundred men, or, as I judge, two hundred and forty, in six periagos ... one of them, who spoke good English (called Captain Peter, who lived formerly at Barbados with Colonel Morris), staved his brains out with his own axe ... They killed in all eight ... Indians of Dominica were brought here and identified by the boy save'l from Barbuda as the murderers of Captain Malham [? Nathan]. All four were executed as pirates and murderers"
+  },
+  {
+   "id": "leeward_islands/rel/020",
+   "parties": [
+    "Coopers of Nevis",
+    "Enslaved craftsmen",
+    "Nevis Assembly"
+   ],
+   "from": 1682,
+   "to": 1682,
+   "nature": "law",
+   "text": "Coopers on Nevis put in a petition in 1682. It was granted on condition that no more enslaved people be taught the trade, and the Assembly agreed.",
+   "recalled_part": "The petitioners were presumably white.",
+   "note": "The minute does not say what the coopers had asked for.",
+   "source_ids": [
+    "gapd_csp1681"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The coopers’ petition granted, on condition that no more negroes or slaves be taught the trade. The Assembly concurred"
+  },
+  {
+   "id": "leeward_islands/rel/021",
+   "parties": [
+    "Runaways in the hills of Antigua",
+    "George, an enslaved man",
+    "Antigua Council"
+   ],
+   "from": 1687,
+   "to": 1687,
+   "nature": "resistance",
+   "text": "In February 1687 Antigua's council ordered an inquiry into a suspected plot and banned drumming on estates. In March forty or fifty armed runaways were said to be in the mountains, and some of the troops sent after them were wounded. The council ordered that a man shown to be in touch with them, and expected to join them, should lose a leg. A week later it ordered George, accused of repeated mutinous behaviour, burned to ashes.",
+   "note": "Council minutes of 14 February and of 9, 17 and 24 March 1687. They give the orders and do not say whether they were carried out. The calendar refers from George's case back to the minute of 17 March, so he may have been one of the prisoners taken then. Oliver's History of Antigua prints an order to Captain Carden against them under 14 February 1685-86, which looks a year too early.",
+   "source_ids": [
+    "gapd_csp1685"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Order for an inquiry into an alleged conspiracv of negroes ... allow no drumming or noise therein ... the runaway negroes, said to be forty or fifty strong and armed with guns, in the mountains ... Report of collision of the troops with the runaway negroes, where Captain Carden and some of his men were wounded. Order for fresh parties to pursue. The negroes brought in, among them one who was proved to have been in correspondence with the runaways, and was expected to run away and join them. Ordered that his leg be cut off ... Depositions taken against the negro George (see Vo. 1,189), proving mutinous behav- iour on several occasions ... Ordered that the negro George be burned to ashes"
+  },
+  {
+   "id": "leeward_islands/rel/022",
+   "parties": [
+    "Runaways in the hills of Antigua",
+    "An enslaved woman who joined them",
+    "White inhabitants who sheltered runaways",
+    "Antigua Council"
+   ],
+   "from": 1687,
+   "to": 1687,
+   "nature": "flight",
+   "text": "In late March twenty-two were still free. The council declared that any white owner who sheltered them would be judged an enemy of the country, and it pardoned a Black guide for good service. A Black woman who had also promised to act as a guide ran to the fugitives instead. The council declared her worthy of death as soon as she was caught.",
+   "note": "Council minutes of 24 and 31 March 1687. They do not say whether she was caught.",
+   "source_ids": [
+    "gapd_csp1685"
+   ],
+   "verification": "read_in_source",
+   "evidence": "List of the negroes still in the mountains, twenty-two in all ... Ordered that another negro who has done good service as a guide be pardoned ... All white owners of the fugitives who entertain or receive them shall be judged enemies of the country ... a negro woman, who promised to act as a guide against the runaway negroes and herself ran to them, that she is worthy of death as soon as captured"
+  },
+  {
+   "id": "leeward_islands/rel/023",
+   "parties": [
+    "Irish Catholics of St Kitts",
+    "French settlers of St Kitts",
+    "English settlers of St Kitts"
+   ],
+   "from": 1689,
+   "to": 1689,
+   "nature": "war",
+   "text": "On 25 June 1689 the Irish Catholics of St Kitts threw off English rule and marched into the French half of the island. With French help they burned and sacked the English windward district. The English put the loss at £150,000. French officials claimed to be doing no more than protecting fellow Catholics.",
+   "recalled_part": "News had come that the Catholic King James had lost his throne to William and Mary. A French fleet took the English fort in August, and English forces won the island back in 1690.",
+   "source_ids": [
+    "gapd_csp1689"
+   ],
+   "verification": "read_in_source",
+   "evidence": "They then invaded the windward district, and have burned, sacked, and utterly destroyed the same to the value of £150,000 sterling ... On the 25th June the Irish Papists in St. Christophers threw off all authority and marched into French territory. Several French joined them, but though they took part in the subsequent ravages of the Irish the French authorities pretended to know nothing of it and declared that they gave the Irish protection on the score of religion. This shewed that they were preparing for more open hostility though not yet in readiness for it, so most of the women, children and goods of the English were sent to Nevis"
+  },
+  {
+   "id": "leeward_islands/rel/024",
+   "parties": [
+    "Irish settlers of Montserrat and Antigua",
+    "English settlers",
+    "Enslaved Africans"
+   ],
+   "from": 1689,
+   "to": 1689,
+   "nature": "war",
+   "text": "Christopher Codrington then disarmed the Irish Catholics of Antigua, about three hundred, and of Montserrat, where they were over eight hundred to fewer than three hundred English. He wrote that he would rather trust Montserrat's defence to the few English “and their slaves” than to Irish loyalty.",
+   "source_ids": [
+    "gapd_csp1689"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In Antigua we have disarmed all our Irish Papists, about three hundred in all, and confined them to their respective plantations ... The English are scarce three hundred, and the Irish Papists upwards of eight hundred, men who have of late been very turbulent and rebellious ... the Irish at Montserrat were all disarmed a fortnight ago ... we preferred to trust the defence of the Island to the few English and their slaves than rely on their doubtful fidelity"
+  },
+  {
+   "id": "leeward_islands/rel/025",
+   "parties": [
+    "Enslaved Africans",
+    "White inhabitants of Nevis",
+    "Nevis Assembly"
+   ],
+   "from": 1700,
+   "to": 1701,
+   "nature": "law",
+   "text": "In 1700-01 Nevis passed a slave act whose title included a ban on any white person talking or keeping company with enslaved people. The printed laws give only the title.",
+   "recalled_part": "The ban suggests that such company was common.",
+   "source_ids": [
+    "gapd_nevis1740"
+   ],
+   "verification": "read_in_source",
+   "evidence": "preventing any white Perſon to converſe or keep Company with them for the future"
+  },
+  {
+   "id": "leeward_islands/rel/026",
+   "parties": [
+    "Enslaved Africans of the French quarter",
+    "French of Saint-Christophe",
+    "English of St Kitts"
+   ],
+   "from": 1635,
+   "to": 1635,
+   "nature": "war",
+   "text": "In a quarrel over the border, the French armed five or six hundred enslaved Africans, sent them to the edge of the English plantations with blades and torches, and gave them hope of freedom if they fought well. The English gave way without a battle. Du Tertre says it was the terror these fighters spread that forced them to.",
+   "source_ids": [
+    "dutertre1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Les Negres Efclaves qui eftoient bien au nombre de cinq ou fix cens, conduits par des Officiers François, gagnerent le haut des Montagnes, borderent les lizieres des bois, quure- gardoient les habitations des Anglois, &parurent aufli cffroÿa. bles que des demons avec leurs ferpes luifantes & leurs flam- beaux allumez, menaçant de mettrele feu par tout, & de maf- facrer ceux qu'ils verroient s'enfuir , pour éviter les flammes. On les avoit encouragez à bien combattre, fous«l’efperance de leur donner la liberté, pour reconnnoiffance du bon fervice qu'ilsrendroient à la Colonie dans cette rencontre, où il s'agif- {oit de fon eftabliflement ou de fa ruine. Sat H 1 [li pl | Ill LU | | rl D NNEN WI En LIEN | Lai ai El AA [ELU 62 . Effablifement des François Cependant Monfieur d'Enambuc pour ne rien oublier des formalités de la guerre, envoya fommer le Capitaine V vaër- nard qu'il eut à rendre aux François, fans differer, les rerres que ceux de fa nation avoient empicté fur eux. Îl tint con- feil, & il eft à croire que la genereufe refolution des noftres l'épouvanta, parce quil dépefcha aufli-toft le Miniftre Iachon & quelques Officiers à Monfieur d'Enambuc, pour traitéravec luy d’accommodement. Monfieur d’E nambuc refufa de les en- tendre, & leur fit dire que fi leur Capitaine General vouloit venir en perfonne fous le Figuier , dont il eftoit queftion, il écoutcroit fes propofitions, & qu'à moins qu'il y vint en per- {onne, fes Compagnons &luy eftoient prefts à donner. À ces menaces, qui euflent infailliblement efté fuivies de leur effet, le Capitaine V vaërnard fe rendit fous le Figuier, accompagné des principaux de fa nation & de fes Oficiers. Monfieur d'Enambuc falüa ce Gouverneur avec une fierté qui témoignoit le reffentiment qu'ilavoit de cét outrage, puis paf- fant du cofté des Anglois, il ficha dans terre une groffe can- ne quil cenoit à fa main, & monftrant fon alignement versla Montagne, il luy dit, par le corbleu, c'eftoit fa façon de jurer, l'en veux avoir parla, ce qui luy fut accordé fans conteftarion. Les Anglois font trop fiers pour ceder fi facilement leurs pre- tentions, mais ils furent forcez à cela par la terreur que les Negres jetterent dans l’efprit du petit peuple & des femmes Angloifes, quifurent tellement effrayéesde l'abord de cesEf claves, qu'on n'entendoit par tout chez les Anglois, que cris & que lamentations, tout y eftoit en larmes & en defordre, & le Capitaine Vvaërnard ne vit point d'autre expedient de rafleurer ces femmes & fes foldats, qu’en accordant fans delay aMonfieur d’Enambuc tout ce quil demandoit",
+   "recalled_part": "The year is approximate. Du Tertre does not say that anyone was freed."
+  },
+  {
+   "id": "leeward_islands/rel/027",
+   "parties": [
+    "Maroons of the Capesterre",
+    "French of Saint-Christophe"
+   ],
+   "from": 1639,
+   "to": 1639,
+   "nature": "resistance",
+   "text": "In November 1639 more than sixty enslaved people of the French quarter, with their wives and children, left for the mountain above Pointe de Sable and built a house on a height that was hard to reach. Du Tertre says they came down every day to rob and shoot arrows at settlers on the road. Governor Poincy sent five hundred men. Some escaped. Many were burned alive in their houses, and those captured were quartered.",
+   "source_ids": [
+    "dutertre1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fe rendirent Marons, | cefta dire, fugitifs ,avec leurs femmes &.Jeurs enfans, dans les bois de a Montagne. de la: ponéte de Sable, d'où ils defcen-. doient tous les jours, pour.:exercer impunément toute forté de brigandage & de violence furles habitans qui pafloient,, juf. . ques à les tirer à coups de flêches dans le chemin. Les affaflinats qu'ils y commirent, obligerent M. le Gene- ral de Poincy d’arrefter ce mal dez fon. commencement, pour: céc cffet il comimanda cinq cens.hommes pour leur donner h: chaffe ;. mais comme ces. miferables fe doutoient-bien qu'on ne lairroit: pas leurs crimes impunis ,; & qu'infailliblementon . courreroit apres eux, pour.les reprendre, ils baftirent une cafe au plus haut de la montagne; en un lieu tres-propre à fe bien: defendre; d’un cofté ils eftoient deffendus par un precipice épouvantable, & de l’autre il n’y avoit devant eux qu'un paf. fge fort eftroit pour y aborder, Îls s'y defféndirenc. affez long. I Partie, V.. . V mois de Novembte.de l’année 1639. plus «de 60. Ne. \"Agres du quartier de la Capftérre laffez de leur fervitude, . Le — rc - Late = = = es æ . Ses e _. éd CS & cree à AC RE rs A — = Se a RE — = = à RE = a — = es — zh a ae É<. ee <- SR z PR == és PRE Sr er — SE Es L PE RE SERRE 2. ue Lt, $ LE PE 2 Le Er es. = FRÉRRREEs 5 1e PRE Pen er - + EE rs va : ù PR RES - 10 ve $ FS | AE 1e al I 1 #48 fi LAN Fa: = ee he + ni ce ge 7 0\" 1 mener 54 Effablifement des François témps en gens .defefperez ; mais eftant trop foibles en nom bre, ils y furent forcez; quelques-uns fe fauverent par la fui ce; plufieurs furent brülez cout vifs dans leurs cafes aufquelles on avoit mis le feu, & les autres furent pris & conduits au Fort, où quelques jours apres ils furent écartelez & leurs membres expolez fur des picüx afin de donner de la terreur aux au- cs, Negres & de les empefcher de fe rendre Marors"
+  },
+  {
+   "id": "leeward_islands/rel/028",
+   "parties": [
+    "Kalinago of St Kitts",
+    "English settlers"
+   ],
+   "nature": "alliance",
+   "text": "The first English colony in the islands began with a Kalinago king's leave. Tegreman let Thomas Warner's party settle in about 1623, close to his own house. He saw them build a fort and asked what the loopholes were for. They told him they were for watching their chickens.",
+   "note": "From John Hilton, storekeeper of Nevis, writing in 1675 what settlers remembered. Other books give Warner's arrival as January 1624.",
+   "source_ids": [
+    "harlow"
+   ],
+   "verification": "read_in_source",
+   "evidence": "with licence of King Tegreeman, they did settle 1 Egerton MSS. 2395, folios 503-5098. (British Museum.) In this and all subsequent MSS, the punctuation has been modernised. * Warner took part in Capt. Roger North’s expedition to the Amazon ‘in 1620. While thus engaged, he learnt from his friend, Capt. Painton (himself one of the last to give up hope of settling a colony on the - Amazon) of the attractions of St. Christophers. Accordingly, Warner ‘and a large party of settlers transferred their activities thither. 2. “STs SHS Toran SEyIS AND. BARBADOS* ; eles betwixt ye two rivers neare to ye. Kings houée, where he did live & began to build theire houses, & alsoe a fort of pallesadoes with flanckers, & loopeholes for theiré defence. The King viewing theire workes, did aske what. theire loopeholes and fianckers were for. And they told:. him it was made-that they might looke after those fowles they had about theire houses",
+   "from": 1623,
+   "to": 1626
+  },
+  {
+   "id": "leeward_islands/rel/029",
+   "parties": [
+    "Kalinago of St Kitts",
+    "Thomas Warner's settlers"
+   ],
+   "from": 1626,
+   "to": 1626,
+   "nature": "war",
+   "text": "By the settlers' own story an old Kalinago woman, fond of the English, warned them that an attack was being planned. Warner struck first, by night, while the Kalinago were drunk after a feast. His men ran King Tegreman through with rapiers in his hammock.",
+   "note": "The killing of King Tegreman, in the night attack described in leeward_islands/evt/002. Hilton gives no year; 1626 follows this dossier's date for the massacre. The claim of a Kalinago plot comes only from the people who did the killing.",
+   "source_ids": [
+    "harlow"
+   ],
+   "verification": "read_in_source",
+   "evidence": "By an old Indian woman that did often frequent : amongst ye English, who it seemes they had used cour=\" teously, soe that She had taken a great affecion to them.\" ‘How did she make it knowne. She came to Capt. Warner, & told him ye King & ye ‘rest’ had made theire drinking as it is theire custome to make” a drinking 3 or 4 dayes, and to be druncke before they goe_ vpon theire designes, And that ye King did intend to kill: them all, And that he should gett into his Cannoes and, begonn. What did Capt. Warner when he understood this fact ye woman. . Like a wise. man and a good Souldier he tooke ye advantage of theire being druncke and fell upon them by’ night & did kill & slay a great many of them. Amongst’ ye rest they slew King Tegreeman in his hammacco &. runing him with theire rapiers thorough ye hammacco"
+  },
+  {
+   "id": "leeward_islands/rel/030",
+   "parties": [
+    "Kalinago of St Kitts",
+    "English settlers"
+   ],
+   "nature": "war",
+   "text": "After the Kalinago were driven off St Kitts, King Tegreman's young son was taken to England by the merchant Ralph Merifield, who raised him among his own children.",
+   "note": "John Smith calls the boy Tegramund and says his parents had been killed or had fled. He does not call the boy a slave. We found nothing more about his life.",
+   "source_ids": [
+    "gapf_smith1630"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Tegramwnd, a little childe the Kings ſonne, his parents being {laine, or fled, was by great chance ſaved, and carctully broughe to England dy Maſter Merifield,who brought him from thence, and brin- eth him up as his owne children",
+   "from": 1626,
+   "to": 1629
   }
  ],
  "mother_country": [
@@ -1610,6 +3028,109 @@
    ],
    "verification": "read_in_source",
    "evidence": "not only compelled the French inhabitants to fur- render, but actually tranfported eighteen hundred of them to Martinico and Hifpaniola"
+  },
+  {
+   "id": "leeward_islands/flw/013",
+   "commodity": "sugar",
+   "from_place": "antigua",
+   "to_place": "england",
+   "from": 1770,
+   "to": 1770,
+   "value": 20116,
+   "unit": "hogsheads",
+   "text": "To Great Britain, with 72 tierces. The largest shipment from the Leeward Islands that year. Edwards, writing in 1793, says Antigua had no crop at all in 1770, so see the disputes.",
+   "source_ids": [
+    "gapa_campbell1774b",
+    "gapa_campbell1774"
+   ],
+   "verification": "read_in_source",
+   "evidence": "To Ireland 6,492 Hogtheads of do. 64,9201. 20,116 Hogfheads, -]Z Tierces of Sugar 352,8941. in all to Great Britain and Ireland 430,210 1.",
+   "note": "Digits checked: casks times price gives Campbell's printed value."
+  },
+  {
+   "id": "leeward_islands/flw/014",
+   "commodity": "sugar",
+   "from_place": "st_kitts",
+   "to_place": "england",
+   "from": 1770,
+   "to": 1770,
+   "value": 17964,
+   "unit": "hogsheads",
+   "text": "To Great Britain, with 1,814 tierces and 648 barrels. Of these, 335 hogsheads and 360 tierces had come from other islands. Goods worth £59,794 went to North America, against £367,074 to Britain and Ireland. Casks times price comes out £20 above Campbell's printed value, so one cask figure may be slightly off.",
+   "source_ids": [
+    "gapa_campbell1774"
+   ],
+   "verification": "read_in_source",
+   "evidence": "17,964 Hogfheads, 1814 Tierces, 648 Barrels of Sugar, of which 335 Hogfheads and 360 Tierces were re-exported from other Iflands, 338,7091. 10 s. In all 367,074 1. 2s. To - North America to the Amount of 59,794 1."
+  },
+  {
+   "id": "leeward_islands/flw/015",
+   "commodity": "sugar",
+   "from_place": "nevis",
+   "to_place": "england",
+   "from": 1770,
+   "to": 1770,
+   "value": 2329,
+   "unit": "hogsheads",
+   "text": "To Great Britain. Less than half of what Nevis had shipped in 1733.",
+   "source_ids": [
+    "gapa_campbell1774"
+   ],
+   "verification": "read_in_source",
+   "evidence": "They exported to Great Britain A, D. 1770. 236 Bags of Cotton amounting to 2,360 b 71 Hogfheadsof Rum, 710 1. 2329 Hogrheads of Sugar, 40,757 1. 10 s. In the Whole 43,827!. 10 s.",
+   "note": "Digits checked: casks times price gives Campbell's printed value."
+  },
+  {
+   "id": "leeward_islands/flw/016",
+   "commodity": "sugar",
+   "from_place": "montserrat",
+   "to_place": "england",
+   "from": 1770,
+   "to": 1770,
+   "value": 4338,
+   "unit": "hogsheads",
+   "text": "To Great Britain, with 232 tierces and 202 barrels. Nearly twice as much as Nevis, which had led it in the early 1720s.",
+   "source_ids": [
+    "gapa_campbell1774"
+   ],
+   "verification": "read_in_source",
+   "evidence": "To Ireland 133 ditto, 1330 1. 4338 Hogfheads, 232 Tierces, 20a Barrels of Sugar, 79,5071. in the Whole, 89,9071. To North America, 12,6331.",
+   "note": "Digits checked: casks times price gives Campbell's printed value."
+  },
+  {
+   "id": "leeward_islands/flw/017",
+   "commodity": "sugar",
+   "from_place": "leeward_islands",
+   "to_place": "british_north_america",
+   "from": 1726,
+   "to": 1730,
+   "value": 568558,
+   "unit": "pounds weight a year, four-year average",
+   "text": "Antigua, Nevis, St Kitts and Montserrat together, from Lady Day 1726 to Lady Day 1730. About 5,000 cwt a year, against some 419,000 cwt a year to England. The customs office made up this account from the books of the 4½ per cent export duty, so it shows declared sugar only.",
+   "derived": true,
+   "formula": "(182,076 + 180,673 + 487,853 + 204,431 + 19,850 + 79,350 + 131,300 + 81,029 + 170,627 + 222,409 + 333,144 + 61,890 + 19,200 + 52,850 + 28,550 + 19,000) / 4",
+   "normalized": {
+    "value": 258,
+    "unit": "tonnes",
+    "formula": "568,558 lb x 0.000453592 t"
+   },
+   "source_ids": [
+    "gapa_csp1732",
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Antego 182,076 180,673 487,853 204,431 Nevis. 19,850 79,350 131,300 81,029 St. ( 'liristoplier 170,627 222,409 333,144 61,890 Mout- serrat. 19,200 52,850 28,550 19.000",
+   "more_evidence": [
+    {
+     "source_id": "gapa_csp1732",
+     "evidence": "The ac(;(nint of Barbados and the Leeward Islands was prepared from the accounts of the 4j p.c."
+    },
+    {
+     "source_id": "pitman",
+     "evidence": "2742729 1055034 311529 788070 119600"
+    }
+   ],
+   "note": "Pitman prints 204,432 for Antigua's last year, one pound more than the calendar. His column adds up to its total."
   }
  ],
  "events": [
@@ -1712,9 +3233,10 @@
    "year": 1736,
    "title": "The Antigua conspiracy",
    "text": "Court, Tomboy and Hercules were broken on the wheel for planning to seize the island. Four more people were burned the same day, and the killing went on into 1737.",
-   "recalled_part": "That it went on into 1737 comes from later passages in the same book. Counts of the dead differ; see disputes.",
+   "recalled_part": "Not in the quoted passage: the killing went on into 1737, and the governor's list has 88 people executed by 18 February (see the observations).",
    "source_ids": [
-    "oliver1"
+    "oliver1",
+    "csp1737"
    ],
    "verification": "read_in_source",
    "evidence": "At last, about Noon, King Court was broke on the Wheel, as were Tomboy and Hercules ; Four more were burnt the same Day"
@@ -1768,6 +3290,28 @@
    "text": "Parliament banned the trade by British ships from 1807-08. Slavery itself went on in the Leewards until 1834.",
    "source_ids": [],
    "verification": "recalled"
+  },
+  {
+   "id": "leeward_islands/evt/015",
+   "year": 1726,
+   "title": "Drought halves two islands' sugar",
+   "text": "No rain fell on Antigua for eight months. Water was shipped in from Guadeloupe and Montserrat at 15 shillings a hogshead, and Governor Hart wrote that many cattle and enslaved people died. Nevis lost its crops too. St Kitts and Montserrat had better weather. English customs show the result: Antigua fell from 149,421 cwt in 1725 to 67,678 in 1726, and Nevis from 59,402 to 25,856.",
+   "source_ids": [
+    "gapa_csp1726",
+    "gapa_csp1730"
+   ],
+   "verification": "read_in_source",
+   "evidence": "That Island is in a most deplorable condition from the dry weather, which has continued for eight months past; there having been no rain fallen there, till within this three days. So that they have not only lost their crop for this year and the next; but have been obliged to bring all their water, from Guardeloupe and Mountserrat ; which was sold at 15s. a hogshead, which has occasioned the loss of many of their cattle and negroes. Nevis is in the same condition as to their crops. But St. Christophers and Mountserrat have had better fortune as to weather.",
+   "more_evidence": [
+    {
+     "source_id": "gapa_csp1730",
+     "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Antigua, cwt. 80,067. 0. 9 ; 149,361. 1. 6 ; 119,367. 2. 8. ; 149,421. 2. 5. ; 67,678. 0. 22. ; 96,112. 0. 25. Average, 121,324."
+    },
+    {
+     "source_id": "gapa_csp1730",
+     "evidence": "Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728. ... Nevis, 58,724. 1. 8. ; 56,489. 0. 18. ; 52,939. 0. 1. ; 59,402. 2. 18. ; 25,856. 1. 18. ; 30,233. 2. 22. ; 50,293. 3. 9. Average, 47,701."
+    }
+   ]
   }
  ],
  "primary_quotes": [
@@ -1860,11 +3404,25 @@
    "url": "https://archive.org/details/british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-2_202507"
   },
   {
+   "id": "report1789b",
+   "citation": "Report of the Lords of the Committee of Council … concerning the Present State of the Trade to Africa (London, 1789), second scan",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789",
+   "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
+  },
+  {
    "id": "csp1677",
    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1677-1680, no. 741 (Stapleton's census of 1678)",
    "type": "primary",
    "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1677-1680",
    "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1677-1680"
+  },
+  {
+   "id": "csp1737",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, vol. 43, 1737 (London, 1963), no. 20 iii (the judges' report on the Antigua conspiracy, 30 December 1736) and no. 318 ii (list of people executed, sent by Governor Mathew in 1737)",
+   "type": "primary",
+   "ref": "ia:1963colonialrecordsc43greauoft",
+   "url": "https://archive.org/details/1963colonialrecordsc43greauoft"
   },
   {
    "id": "oliver1",
@@ -1949,25 +3507,209 @@
    "type": "dataset",
    "ref": "local:slavevoyages_estimates",
    "url": "https://www.slavevoyages.org/assessment/estimates"
+  },
+  {
+   "id": "gapa_csp1722",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1722-1723, no. 125: Governor John Hart to the Board of Trade, received July 1722 [C.O. 152/14]",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1722-1723",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1722-1723"
+  },
+  {
+   "id": "gapa_csp1730",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1730, no. 176: \"Account of sugar imported into England from the Leeward Islands yearly from Christmas 1721-1728\", signed by John Oxenford, Assistant Inspector General of Customs [C.O. 152/17]; no. 326 ix: \"Account of Exports from Antigua, 25th Dec., 1720-1729\"",
+   "type": "primary",
+   "ref": "ia:calendarofstatep1730grea",
+   "url": "https://archive.org/details/calendarofstatep1730grea"
+  },
+  {
+   "id": "gapa_csp1732",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1732, no. 76 i (sugar imported into England by island, 1727-1730) and no. 98 i-ii (sugar, rum and molasses shipped to the northern colonies, 1726-1730)",
+   "type": "primary",
+   "ref": "ia:calendarofstatep1732grea",
+   "url": "https://archive.org/details/calendarofstatep1732grea"
+  },
+  {
+   "id": "gapa_csp1732b",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1732, no. 76 i and no. 98 i-ii, second scan",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1732",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1732"
+  },
+  {
+   "id": "gapa_csp1720",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, March 1720 to December 1721, no. 204 xxxix-xlii: accounts of the growth and produce of Antigua, St Kitts, Nevis and Montserrat, sent by Governor Hamilton",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_march-1720-december-1721",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_march-1720-december-1721"
+  },
+  {
+   "id": "gapa_csp1734",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1734-1735, no. 314 ii: Governor William Mathew, \"A State of H.M. Leeward Carribee Islands in America\", 31 August 1734",
+   "type": "primary",
+   "ref": "ia:1953colonialrecordsc41greauoft",
+   "url": "https://archive.org/details/1953colonialrecordsc41greauoft"
+  },
+  {
+   "id": "gapa_csp1726",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1726-1727, no. 151: Governor John Hart to the Board of Trade, 20 May 1726 [C.O. 152/15]",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1726-1727",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1726-1727"
+  },
+  {
+   "id": "gapa_campbell1774",
+   "citation": "John Campbell, A Political Survey of Britain, vol. 2 (London, 1774), pp. 666-690, notes giving the exports of each island in 1770",
+   "type": "primary",
+   "ref": "ia:b30413552_0002",
+   "url": "https://archive.org/details/b30413552_0002"
+  },
+  {
+   "id": "gapa_campbell1774b",
+   "citation": "John Campbell, A Political Survey of Britain, vol. 2 (London, 1774), second scan",
+   "type": "primary",
+   "ref": "ia:politicalsurveyo02camp",
+   "url": "https://archive.org/details/politicalsurveyo02camp"
+  },
+  {
+   "id": "gapa_sheffield1784",
+   "citation": "John Lord Sheffield, Observations on the Commerce of the American States (Dublin: P. Byrne, 1784), appendix: account of all sugar, rum and coffee imported into and exported from Great Britain, Christmas 1772 to Christmas 1773, by country, signed by John Tomkyns and Richard Gardner of the custom houses in London and Edinburgh",
+   "type": "primary",
+   "ref": "ia:cihm_41941",
+   "url": "https://archive.org/details/cihm_41941"
+  },
+  {
+   "id": "gapa_sheffield1784b",
+   "citation": "John Lord Sheffield, Observations on the Commerce of the American States (London: J. Debrett, 1784), the same account",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784_0",
+   "url": "https://archive.org/details/bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784_0"
+  },
+  {
+   "id": "gapa_sheffield1784d",
+   "citation": "John Lord Sheffield, Observations on the Commerce of the American States (1784), another scan of the same account",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784_2",
+   "url": "https://archive.org/details/bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784_2"
+  },
+  {
+   "id": "gapa_ashley1743",
+   "citation": "John Ashley, Memoirs and Considerations concerning the Trade and Revenues of the British Colonies in America, Part II (London, 1743), pp. 38-45, 53, 60 and 64-66, and Appendix VIII, p. 123",
+   "type": "primary",
+   "ref": "ia:memoirsconsidera02ashl",
+   "url": "https://archive.org/details/memoirsconsidera02ashl"
+  },
+  {
+   "id": "gapc_pitman_b",
+   "citation": "The same book as pitman, another scan, with a more legible text of the Virgin Islands table (Appendix I, p. 383)",
+   "type": "secondary",
+   "ref": "ia:developmentbrit01pitmgoog",
+   "url": "https://archive.org/details/developmentbrit01pitmgoog"
+  },
+  {
+   "id": "gapc_barbuda_thesis",
+   "citation": "Margaret T. Tweedy, A history of Barbuda under the Codringtons, 1738-1833 (M.Litt. thesis, University of Birmingham, 1981), abstract (read in a scholarly index record; the thesis was not opened)",
+   "type": "secondary",
+   "url": "https://etheses.bham.ac.uk/id/eprint/5356/"
+  },
+  {
+   "id": "gapd_csp1675",
+   "citation": "W. N. Sainsbury (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1675-1676, also Addenda 1574-1674 (London, 1893). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1675-1676",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1675-1676"
+  },
+  {
+   "id": "gapd_mont1740",
+   "citation": "Acts of Assembly, Passed in the Island of Montserrat, from 1668 to 1740, inclusive (London, 1740)",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_laws-etc-acts-of-as_montserrat_1740",
+   "url": "https://archive.org/details/bim_eighteenth-century_laws-etc-acts-of-as_montserrat_1740"
+  },
+  {
+   "id": "gapd_csp1669v7",
+   "citation": "W. N. Sainsbury (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1669-1674 (London, 1889). Summaries of the original papers. The Toronto scan, used here because its margin dates are legible",
+   "type": "primary",
+   "ref": "ia:colonialrecordsc07greauoft",
+   "url": "https://archive.org/details/colonialrecordsc07greauoft"
+  },
+  {
+   "id": "gapd_csp1681",
+   "citation": "J. W. Fortescue (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1681-1685 (London, 1898). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1681-1685",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1681-1685"
+  },
+  {
+   "id": "gapd_csp1685",
+   "citation": "J. W. Fortescue (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1685-1688 (London, 1899). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1685-1688",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1685-1688"
+  },
+  {
+   "id": "gapd_csp1689",
+   "citation": "J. W. Fortescue (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1689-1692 (London, 1901). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1689-1692",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1689-1692"
+  },
+  {
+   "id": "gapd_nevis1740",
+   "citation": "Acts of Assembly, Passed in the Island of Nevis, from 1664 to 1739, inclusive (London, 1740)",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_acts-of-assembly-passed_nevis_1740",
+   "url": "https://archive.org/details/bim_eighteenth-century_acts-of-assembly-passed_nevis_1740"
+  },
+  {
+   "id": "gapf_smith1630",
+   "citation": "John Smith, The True Travels, Adventures, and Observations of Captaine John Smith (London, 1630), chapters on St Christopher",
+   "type": "primary",
+   "ref": "ia:bim_early-english-books-1475-1640_the-true-travels-advent_smith-john-governor-of_1629",
+   "url": "https://archive.org/details/bim_early-english-books-1475-1640_the-true-travels-advent_smith-john-governor-of_1629"
+  },
+  {
+   "id": "csp1724",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1724-1725 (London, 1936), no. 260 viii: Governor John Hart's replies to the queries of the Board of Trade, 10 July 1724",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1724-1725",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1724-1725"
   }
  ],
  "disputes": [
   "Who struck first on St Kitts in 1626? Du Tertre and the settler John Hilton say the Kalinago planned to kill the colonists and that a Native woman gave warning. Bryan Edwards, writing from the same sources, thought the settlers had seized land and imagined the plot. No Kalinago account survives. All agree that the settlers killed them by night.",
-  "Executions after the 1736 Antigua conspiracy: a letter of 15 January 1737 in the Gentleman's Magazine says 69; Oliver, from the council minutes, says 47 executed and 37 banished by 24 January. David Barry Gaspar's modern count, recalled and not opened here, is 88 executed. Historians also differ on how far the plot was real, since the evidence came from terrified prisoners.",
+  "Executions after the 1736 Antigua conspiracy. The counts rise with the date. The judges' report of 30 December 1736 has 47 (12, then 35 more), and Oliver, from the council minutes, repeats 47 up to 24 January. A letter of 15 January 1737 in the Gentleman's Magazine has 69. The governor's list, which runs to 18 February, has 88. We use 88 as the full count. The same papers list 42 and then 36 people to be banished; Oliver has 37. Historians also differ on how far the plot was real, since the evidence came from terrified prisoners.",
   "Philip Warner on Dominica, 1674-75: one deposition says he murdered his Kalinago allies at a feast; others, gathered by his friends, say \"Indian\" Warner died in open fight. They also disagree on whether the two men were half-brothers.",
   "St Kitts about 1790: the 1788 official return gives 1,912 whites and 20,435 enslaved. Edwards says about 4,000 whites and taxes on 26,000 enslaved. We chart the return.",
   "Nevis about 1790: the 1788 return gives 1,514 whites and 8,420 enslaved; Edwards says no more than 600 whites and about 10,000 enslaved. His 600 may count only men, but he does not say so.",
   "The 1707-08 lists: the 1789 report gives St Kitts 1,416 whites and 2,861 enslaved; Higham, from the manuscripts, gives 1,670 and 3,258. The scan of the report is unreadable for Antigua, so we use the 1706 tax list instead.",
-  "Montserrat in 1729: 5,616 enslaved in the 1789 report, 5,855 in Pitman and Higham. The report's total of 48,536 needs the lower figure.",
-  "Antigua in 1734: the 1789 report gives 24,408 enslaved people. Pitman quotes Governor Mathew giving 24,408 as acres under cane. One of the two is a copying mistake, so we do not chart 1734."
+  "Montserrat in 1729: the 1789 report has 1,545 whites and 5,616 enslaved people. Pitman has 1,053 whites and 5,855 enslaved, and Higham puts the same 5,855 under 1727, with 1,143 whites, so Pitman's figures probably come from another list. The report's island totals, 10,626 whites and 48,536 enslaved, need its own figures, and we use them.",
+  "Antigua in 1734, settled: Governor Mathew's own report gives 58,342 taxed acres and lists \"slaves, 24,408\" beside 1,242 men, 1,336 women and 1,194 children. The 24,408 are people, as the 1789 report says, not acres as Pitman read it.",
+  "Nevis sugar in 1730: Pitman (1917) prints 66,059 cwt. The Calendar of State Papers prints the same account with 60,059, and only that makes the column add up to its total. We use 60,059.",
+  "Antigua in 1770 and 1773: Bryan Edwards says there were \"no crops of any kind\" in 1770, 1773 and 1778 because of drought. Campbell, printing an account of 1770 a few years later, has 20,116 hogsheads shipped to Great Britain. British customs weighed 83,965 cwt from Antigua in 1773, less than half a good year but far from nothing. Young said in 1807 that Edwards's statement \"must certainly admit of qualification\". We use Campbell and the customs.",
+  "Weight or casks: customs counted hundredweight, island officers counted casks, and the two cannot be joined safely. For 1728 the governor reports 12,351 hogsheads, 8,252 tierces and 4,099 barrels of brown sugar from Antigua, and English customs 187,260 cwt. That points to casks much lighter than the 16 cwt hogshead of the 1780s.",
+  "Antigua's sugar in the early 1720s: 12,000 hogsheads a year, or about 6,000. In July 1724 Governor Hart wrote that Antigua sent out 12,000 hogsheads a year \"at a medium of seven years past\". The customs officer's account for 1721-1729 averages 6,145, and its first four years are 1,460, 4,459, 6,279 and 5,395. That account also lists 5,656 tierces and 3,540 barrels a year. Our guess is that Hart turned every cask into hogsheads. If a tierce held two thirds of a hogshead and a barrel half (sizes from general knowledge, not read in a source), the account comes to about 11,700 a year. This does not close the whole gap: 1721-1724 alone come to about 9,500, and we do not know which seven years Hart meant. We chart the yearly account, and do not put Hart's figure on the same line.",
+  "Whites in the return of 1745. Pitman prints it twice. In his appendix the whites are 3,538 on Antigua, 2,377 on St Kitts, 857 on Nevis and 1,117 on Montserrat, 7,889 in all, with the militia in a column beside them. On page 58, under 1744, he has 4,955, 3,222, 1,166 and 1,528, or 10,871. Each of these is the first number plus the militia. If the militia was left out of the first list, white numbers fell on all four islands by 1756. If it was already in, they rose on every island but Antigua. Pitman took the first view: he wrote that whites \"either remained stationary or actually declined\". The report of 1789 also has the governor saying in 1756 that whites had decreased since the last accounts. We could not see the original (C.O. 152:25, Y 154). Until someone does, show 7,889 to 10,871 for 1745.",
+  "Whites in the Virgin Islands in 1756. The report of 1789 prints 481 men and carries that number through its total of white men (3,669) and its total of whites (9,959). That makes 1,263 whites. Pitman, from the Colonial Office papers, prints 401 men, and the eight rows of his table add up to 401. That makes 1,184. One of the two miscopied a digit. The rows by island make us prefer 1,184, but only the original (C.O. 152:28) can settle it.",
+  "White men on St Kitts in 1756. Pitman's appendix prints 992, the report of 1789 prints 922. With 922 the report's column of men adds up to its printed total. The 2,713 whites in Pitman's own table on page 58 also need 922. So 992 is a slip.",
+  "Barbuda in the 1740s. Southey, writing in 1827, says the population \"was estimated at 1200 souls\" in 1745. A modern thesis built on the Codrington papers has 172 enslaved people in 1746. The estate records are the better source, and the 1,200 should not be charted.",
+  "Where Stapleton burned the Kalinago canoes in 1683. Oliver's short abstract of his letter of 15 June names only Dominica, with 46 large canoes taken and 300 houses burned. The fuller abstract of the letter in the Calendar of State Papers divides the canoes: thirty-five at St Vincent and eleven at Dominica. We follow the fuller one.",
+  "What became of King Tegreman's family. John Smith (1630) names the king's little son Tegramund, saved and taken to England. Hilton (1675) names the king Tegreman and does not mention a son. The two names may be one name passed from father to son, or Smith may have given the child his father's name."
  ],
  "gaps": [
   "No Antigua census for 1788 and no full set of returns for 1800-1807 was found. The slave registers that start in 1817 (National Archives, Kew, T 71) would show how the period ended.",
-  "There is no yearly run of sugar exports by island. We have single years in tons, hogsheads and hundredweight, which cannot be joined safely. The Naval Officer returns (CO 157) and Customs 3 at Kew would settle it.",
+  "The weight of sugar each island sent to Britain is known year by year for 1722-1730, and again for 1773. That yearly weight is what is missing for 1731-1772 and 1774-1775. For those years we have only casks (1733 and 1770), averages from the 4½ per cent duty up to 1734, and the duty on sugar sent to North America in 1745-1751. The Inspector General's ledgers (Customs 3) and the Naval Officers' lists (C.O. 157) at Kew should hold it.",
   "How many Kalinago lived on these islands in 1624 is unknown. The sources give only a count of the dead at St Kitts.",
   "Almost everything about enslaved people was written by owners, officials or visitors. Equiano is the one exception opened here. The 1736 trial record (CO 9/10-11) holds testimony, but given under threat of death.",
   "The people carried off from Nevis in 1706 and the Montserrat plan of 1768 were not found in an opened source. Both are marked as recalled. CO 152 and CO 243 at Kew should hold the papers.",
   "Births and deaths among the enslaved were not registered, so the gap between arrivals and survivors cannot be split into deaths and resale to other colonies.",
-  "David Barry Gaspar, Bondmen and Rebels; Richard Sheridan, Sugar and Slavery; and Natalie Zacek, Settler Society in the English Leeward Islands, are the main modern studies. None could be opened."
+  "David Barry Gaspar, Bondmen and Rebels; Richard Sheridan, Sugar and Slavery; and Natalie Zacek, Settler Society in the English Leeward Islands, are the main modern studies. None could be opened.",
+  "The printed calendars also have single quarters from Naval Officers' lists: Nevis from April to December 1705, Montserrat in 1704-05, Antigua in 1704 and 1712. They miss parts of the year, so we do not chart them.",
+  "Antigua's casks by year (1721-1729) overlap the customs weights (1722-1729). Together they could give the weight of a cask year by year. This was not worked out.",
+  "Anguilla near 1750. It is missing from the returns of 1745 and 1756. We found only two round numbers that lump it with Tortola and Virgin Gorda (3,000 enslaved in 1743, about 8,000 in 1751). S. B. Jones, Annals of Anguilla, could only be borrowed, not read. C.O. 152 at Kew is the place to look.",
+  "Free people of colour in the Leeward Islands in 1745 and 1756. The returns count whites and enslaved people only. The headings of the last four columns of the Virgin Islands table of 1756 could not be read in either scan; one of them may be free people.",
+  "The text of Antigua's act of 1644 against sex between “Christian and heathen”, and its penalties, were not found. The original is in Colonial Entry Book 49 at Kew. An online collection of slave laws at the University of New Brunswick could not be reached.",
+  "What became of the 22 people still free in Antigua's hills in March 1687 was not found, nor whether the council's orders of that month were carried out. The Antigua council minutes at Kew (CO 155) should tell.",
+  "We found no source that says whether any of the Africans armed by the French on St Kitts about 1635 were freed. Du Tertre is silent."
  ]
 }

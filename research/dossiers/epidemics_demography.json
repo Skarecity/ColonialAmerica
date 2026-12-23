@@ -1,7 +1,7 @@
 {
  "id": "epidemics_demography",
  "id_counter": {
-  "obs": 52,
+  "obs": 54,
   "eco": 2,
   "life": 12,
   "rel": 10,
@@ -719,7 +719,7 @@
    "unit": "per cent",
    "scope": "Wendat",
    "basis": "model",
-   "note": "Jones and DeWitte, 2012, from archaeology and early reports. From 20,000 to 10,000.",
+   "note": "Jones and DeWitte, 2012, from archaeology and early reports. From 20,000 to 10,000. Headed Wendat in the table; read here as the Wendat alone (see great_lakes/obs/038). The study files the whole loss of the 1630s under 1639.",
    "source_ids": [
     "jones"
    ],
@@ -873,6 +873,39 @@
    ],
    "verification": "read_in_source",
    "evidence": "If they did indeed experience 30 percent mortality, 25,149 died in the epidemic."
+  },
+  {
+   "id": "epidemics_demography/obs/053",
+   "metric": "population lost by the smallpox of 1633 to 1635",
+   "group": "indigenous",
+   "year": 1633,
+   "value": 78,
+   "unit": "per cent",
+   "scope": "Mohawk (Haudenosaunee), Jones and DeWitte",
+   "basis": "model",
+   "note": "Jones and DeWitte, 2012, from archaeology and early reports. From 8,000 to 1,750. They cite Snow's work of 1995 among others. Dean Snow's own figures give a smaller loss, 63 per cent: show both.",
+   "source_ids": [
+    "jones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Mohawk 1633 8000 1750 78 Snow (1995a, 1995b), Jones (2010a), and Snow and Lanphear (1988, p. 24)"
+  },
+  {
+   "id": "epidemics_demography/obs/054",
+   "metric": "population lost by the smallpox of 1633 to 1635",
+   "group": "indigenous",
+   "year": 1633,
+   "value": 63,
+   "unit": "per cent",
+   "scope": "Mohawk (Haudenosaunee), Snow",
+   "basis": "model",
+   "note": "Dean Snow, 1996, from archaeology. From 7,740 in 1633 to 2,835 in 1635. Seen only as a search result; the article was not opened. haudenosaunee holds the two figures. William Starna has argued for a higher number before the epidemic.",
+   "source_ids": [
+    "snow1996"
+   ],
+   "verification": "search_snippet",
+   "derived": true,
+   "formula": "(7,740 - 2,835) / 7,740 = 63 per cent"
   }
  ],
  "economy": [
@@ -1331,13 +1364,14 @@
    "id": "epidemics_demography/evt/006",
    "year": 1563,
    "title": "Smallpox in the Bahia missions",
-   "text": "Smallpox killed at least 30,000 Tupi people in new Jesuit villages near Salvador. Gathering people into missions helped it spread.",
-   "recalled_part": "The name Tupi and the link with crowding are from general knowledge.",
+   "text": "Smallpox spread through the new Jesuit villages near Salvador. A modern history says at least 30,000 people died. A Jesuit in Bahia wrote in 1564 that two epidemics had struck within about a year and a half.",
+   "recalled_part": "Crowding in the missions probably helped it spread. The first of the two epidemics was a fever.",
    "source_ids": [
-    "sanchez"
+    "sanchez",
+    "cartas"
    ],
    "verification": "read_in_source",
-   "evidence": "In 1563, smallpox claimed the lives of no less than thirty thousand people in the recently formed Jesuit settlements in the vicinity of Salvador (Bahia) in Brazil"
+   "evidence": "In 1563, smallpox claimed the lives of no less than thirty thousand people in the recently formed Jesuit settlements in the vicinity of Salvador (Bahia) in Brazil [...] havendo precedido quasi que como duas epidemias no espaço de ánno e meio entre estes Gentios"
   },
   {
    "id": "epidemics_demography/evt/007",
@@ -1740,6 +1774,19 @@
    "citation": "Brendan O'Fallon and Lars Fehren-Schmitz, on a population contraction in Native American DNA, PNAS (2011). Abstract read through PubMed.",
    "type": "secondary",
    "url": "https://doi.org/10.1073/pnas.1112563108"
+  },
+  {
+   "id": "snow1996",
+   "citation": "Dean R. Snow, 'Mohawk demography and the effects of exogenous epidemics on American Indian populations', Journal of Anthropological Archaeology 15 (1996), as quoted in web search results; not opened",
+   "type": "secondary",
+   "url": "https://www.usdeadlyevents.com/?p=135"
+  },
+  {
+   "id": "cartas",
+   "citation": "Cartas avulsas, 1550-1568 (letters of Jesuits in Brazil, with editor's notes)",
+   "type": "primary",
+   "ref": "ia:cartas-avulsas-cartas-jesuitas",
+   "url": "https://archive.org/details/cartas-avulsas-cartas-jesuitas"
   }
  ],
  "disputes": [
@@ -1748,11 +1795,13 @@
   "Disease or conquest? Mellafe and Dobyns put epidemics first. Livi Bacci argues that disease alone cannot explain why losses differed so much, and points to seized labour, uprooting, war and fewer births. Our reading: the causes worked together, and their mix differed by region.",
   "What was cocoliztli? DNA from Oaxaca points to a Salmonella fever for 1545-50 (Vågene and others). Acuña-Soto and colleagues argue for a native haemorrhagic fever spread by rodents in drought years. They put the 1545-48 dead at 5 to 15 million (PubMed, doi.org/10.3201/eid0804.010175), against 800,000 in Torquemada and 200,000 in a report written during the epidemic (nahua_maya dossier).",
   "Deaths in 1576: Torquemada, citing the viceroy's inquiry, says more than two million. Mendieta guessed more than 500,000 (central_mexico dossier). Cook and Borah's totals fall only from 2.65 million in 1568 to 1.9 million in 1585, so two million deaths in central Mexico cannot easily fit beside them.",
-  "Peru: N. D. Cook's 1970 thesis gives 1,264,530 people in 1570 and 589,033 in 1620. The peru and andean_peoples dossiers use his 1981 book, with 1,290,680 and 671,505. For 1754 this dossier has 401,111, peru has 370,216 and andean_peoples has 612,780, because each covers a different area.",
-  "Tunja: Friede's series here (232,407 in 1537; 168,444 in 1564; 44,691 in 1636) differs from Colmenares's in the new_granada dossier (196,800 in 1551; 39,605 in 1635). Both show a loss of about four in five.",
-  "Smaller clashes with other dossiers: Mexico City's dead in 1779 (Fenn 18,000; Humboldt 9,000 in central_mexico); the Mohawk loss of 1633-35 (8,000 to 1,750 in Jones and DeWitte; 7,740 to 2,835 in haudenosaunee); and the Wendat (20,000 to 10,000 here; about 30,000 to 12,000 in great_lakes, which includes the Petun).",
+  "Peru: N. D. Cook's 1970 thesis gives 1,264,530 people in 1570 and 589,033 in 1620. The peru and andean_peoples dossiers use his 1981 book, with 1,290,680 and 671,505. For 1754 the dossiers cut one and the same table in different ways: 612,780 with Charcas (andean_peoples), 401,111 here, and 370,216 for five dioceses (peru). The 401,111 is the 370,216 plus Chucuito (22,336) and Paucarcolla (8,559). On the ground of the 1790s census it is 343,061.",
+  "Tunja: Friede's series here (232,407 in 1537; 168,444 in 1564; 44,691 in 1636) differs from Colmenares's in the new_granada dossier (196,800 in 1551; 39,605 in 1635). Both show a loss of about four in five. J. M. Francis finds a smaller start: about 36,400 tributary men in 1562-63 and 10,144 in 1635-36, a loss of 72 per cent. He says Colmenares's base of 61,500 tributaries in 1551 is largely a reconstruction: it rests on one number, the chronicler Aguado's 41,000 married men, to which Colmenares added 20,500 (Francis seen only as search results; see the new_granada dossier).",
+  "How many Mohawk died in the smallpox of 1633 to 1635. Jones and DeWitte (2012) have 8,000 people falling to 1,750, a loss of 78 per cent. Snow (1996, seen only as a search result) has 7,740 falling to 2,835, a loss of 63 per cent. Both are models from archaeology, and Jones and DeWitte cite Snow's earlier work, so they are not independent. Show both and do not average them.",
+  "Smaller clashes with other dossiers: Mexico City's dead in 1779 (Fenn 18,000; Humboldt 9,000 in central_mexico) and the Wendat. The figures here, 20,000 to 10,000, come from a table row headed Wendat and are read as the Wendat alone (see great_lakes/obs/038). With the Petun they are about 30,000 to 12,000. The Jesuits claimed 30,000 for the Wendat alone.",
   "New Spain in 1550: Molina gives 3 million people, Cook and Borah 6.3 million for central Mexico alone in 1548. By 1600 they nearly agree: 1.3 million, against 1.375 million in 1595 and 1.075 million in 1605. The gap closes as the records improve.",
-  "Did disease run ahead of Europeans? Dobyns assumed that it did across the continent, which gave him 18 million people north of Mexico. Archaeologists such as Milner and Chaplin find 1.2 to 6.1 million. In several well-studied regions the great losses came long after first contact: the 1630s among the Wendat, about 1780 on the Plains."
+  "Did disease run ahead of Europeans? Dobyns assumed that it did across the continent, which gave him 18 million people north of Mexico. Archaeologists such as Milner and Chaplin find 1.2 to 6.1 million. In several well-studied regions the great losses came long after first contact: the 1630s among the Wendat, about 1780 on the Plains.",
+  "The 30,000 dead in Bahia in 1562-1563 is hearsay, not a count. The Jesuit report nearest the event says 'se dizia' (people said) and means enslaved and free Indians in 1562. A Jesuit writing a century later repeats the number for 1563. It is one figure; the bahia dossier has it too (bahia/obs/004)."
  ],
  "gaps": [
   "Apart from fragments read from Inka knotted cords, we know of no count made before the conquest that survives. Every figure for 1492 is worked back from later records, from land use or from archaeology.",

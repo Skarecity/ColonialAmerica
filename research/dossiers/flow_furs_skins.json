@@ -12,7 +12,7 @@
  },
  "name": "Furs and deerskins",
  "kind": "flow",
- "summary": "Furs and deerskins were the main goods that the Native peoples of eastern and northern North America sold to Europeans. They hunted, dressed and often carried them. Beaver went to hatters. New France sent about 45 tonnes in 1677 and 108 tonnes in 1733. The London sales of the Hudson's Bay Company ran at about 26 tonnes a year around 1740. Deerskins went to leather workers and weighed far more: about 360 tonnes left the British mainland colonies in 1770. By customs value furs were small. British North America sent England 53,709 pounds' worth in 1775, probably two thirds of it from conquered Canada. The trade still shaped wars and alliances, because it brought guns, cloth and debt. In the South it was tied to the sale of captives. In Alaska, Russian companies forced Unangax and Alutiiq hunters to take sea otter for China. Weights here are our conversions. Smuggled furs are missing from every series.",
+ "summary": "Furs and deerskins were the main goods that the Native peoples of eastern and northern North America sold to Europeans. They hunted, dressed and often carried them. Beaver went to hatters. New France sent about 45 tonnes in 1677 and 108 tonnes in 1733. The London sales of the Hudson's Bay Company ran at about 26 tonnes a year around 1740. Deerskins went to leather workers and weighed far more: about 360 tonnes left the British mainland colonies in 1770. By customs value furs were small. The British colonies sent England 53,709 pounds' worth in 1775, nearly two thirds of it, by our reading, from conquered Canada. The trade still shaped wars and alliances, because it brought guns, cloth and debt. In the South it was tied to the sale of captives. In Alaska, Russian companies forced Unangax and Alutiiq hunters to take sea otter for China. Weights here are our conversions. Smuggled furs are missing from every series.",
  "observations": [
   {
    "id": "flow_furs_skins/obs/001",
@@ -376,7 +376,7 @@
    "unit": "skins",
    "value": 7258,
    "scope": "West India Company",
-   "note": "A Dutch letter of 1626 gives 7,246 for one ship's cargo.",
+   "note": "A Dutch letter of November 1626 gives 7,246 beavers and about 850 otters for one ship's cargo. De Laet's 7,258 beavers and 857 otters for the year are almost certainly the same cargo (our inference). Do not add the two.",
    "normalized": {
     "value": 4.8,
     "unit": "tonnes per year",
@@ -479,7 +479,7 @@
    "unit": "pounds weight",
    "value": 63941,
    "scope": "London sales, year to Michaelmas",
-   "note": "The report prices this per pound, so it is a weight. Later books and our Hudson's Bay entry call it skins.",
+   "note": "The report prices this per pound, so it is a weight. Umfreville's reprint of 1790 has 69,911 for this year, the same as for 1740, and Innis and MacKay also have it. Prices do not settle which is right. Disputed; do not draw it without saying so.",
    "normalized": {
     "value": 29.0,
     "unit": "tonnes per year",
@@ -500,7 +500,7 @@
    "unit": "pounds weight",
    "value": 69911,
    "scope": "London sales, year to Michaelmas",
-   "note": "The report prices this per pound, so it is a weight. Later books and our Hudson's Bay entry call it skins.",
+   "note": "The report prices this per pound, so it is a weight. Umfreville's reprint of 1790 prices the same figure per skin.",
    "normalized": {
     "value": 31.7,
     "unit": "tonnes per year",
@@ -521,7 +521,7 @@
    "unit": "pounds weight",
    "value": 39505,
    "scope": "London sales, year to Michaelmas",
-   "note": "The report prices this per pound, so it is a weight. Later books and our Hudson's Bay entry call it skins.",
+   "note": "The report prices this per pound, so it is a weight. Umfreville's reprint of 1790 prices the same figure per skin.",
    "normalized": {
     "value": 17.9,
     "unit": "tonnes per year",
@@ -562,6 +562,7 @@
    "unit": "skins",
    "value": 64488,
    "scope": "year from Christmas 1698",
+   "note": "Crane's table of imports into Great Britain from Carolina, from customs returns. North and South Carolina are not separated.",
    "normalized": {
     "value": 65.8,
     "unit": "tonnes per year",
@@ -602,7 +603,7 @@
    "unit": "skins",
    "value": 121355,
    "scope": "year from Christmas 1706",
-   "note": "The highest year in the table.",
+   "note": "The highest year in the table. Crane's table of imports into Great Britain from Carolina, from customs returns. North and South Carolina are not separated.",
    "normalized": {
     "value": 123.9,
     "unit": "tonnes per year",
@@ -617,13 +618,13 @@
   },
   {
    "id": "flow_furs_skins/obs/030",
-   "metric": "deerskins sent to England from Carolina",
+   "metric": "deerskins exported from South Carolina",
    "group": "n/a",
    "year": 1716,
    "unit": "skins",
    "value": 4702,
-   "scope": "South Carolina",
-   "note": "The Yamasee War ruined the trade.",
+   "scope": "South Carolina, year from Christmas 1715",
+   "note": "The Yamasee War ruined the trade. This comes from Crane's table of exports from South Carolina, not his table of English imports from Carolina for 1699-1715. His text calls the figure an importation. The table does not name the destination.",
    "normalized": {
     "value": 4.8,
     "unit": "tonnes per year",
@@ -633,17 +634,18 @@
     "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "In 1716 the ruin of the trade as a result of the Yamasee War was revealed by the importation of only 4,702 skins. Under the public tradin",
-   "series": "carolina_deerskins_skins"
+   "evidence": "Exports of deerskins from South Carolina, Christmas, 1715, to Christmas, 1724.1 Deerskins (number) From Christmas, 1715, to Christmas, 1716, . 4702 [...] In 1716 the ruin of the trade as a result of the Yamasee War was revealed by the importation of only 4,702 skins",
+   "series": "south_carolina_deerskins_skins"
   },
   {
    "id": "flow_furs_skins/obs/031",
-   "metric": "deerskins sent to England from Carolina",
+   "metric": "deerskins exported from South Carolina",
    "group": "n/a",
    "year": 1724,
    "unit": "skins",
    "value": 61124,
    "scope": "South Carolina, year from Christmas 1723",
+   "note": "The last year in Crane's table of exports from South Carolina. It is not his table of English imports from Carolina for 1699-1715. The table does not name the destination.",
    "normalized": {
     "value": 62.4,
     "unit": "tonnes per year",
@@ -654,7 +656,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "721 ” ” 1722 . 59827 2 ” ” 1722 ” ” 1723 . 64315 ” ” 1723 ” ” 1724 . 61124 ton 1 From table",
-   "series": "carolina_deerskins_skins"
+   "series": "south_carolina_deerskins_skins"
   },
   {
    "id": "flow_furs_skins/obs/032",
@@ -733,19 +735,22 @@
    "unit": "pounds weight",
    "value": 355207,
    "scope": "year from Christmas to Christmas",
-   "note": "Do not chart. Read from an upside-down page. It implies 583 pounds to a hogshead, when the other years give about 510. Kept out of the series.",
+   "note": "Crane's Table IV is upside down in two scans and on its side in another (southernfrontier01cran). Both upside-down scans give this figure, and the one on its side bears out all but the last digit. It makes 583 pounds to a hogshead, when Crane says 500 to 515 was usual. Other years in the table also fall outside that range, so the odd weight does not point to a misreading. We have not seen a clean page image.",
    "normalized": {
     "value": 161.1,
     "unit": "tonnes per year",
     "formula": "355207 lb x 0.45359 kg / 1000"
    },
    "derived": true,
-   "formula": "Scanned upside down: digits turned the right way up by hand and read the same way in two scans. Check: 355,207 lb / 609 hogsheads = 583 lb each, heavier than usual, so this reading is less certain",
+   "formula": "Digits turned the right way up by hand and read the same way in two scans; the scan on its side (southernfrontier01cran) bears out the first five digits (it does not tell 5 from 6) and loses the last. Check: 355,207 lb / 609 hogsheads = 583 lb each",
    "source_ids": [
-    "crane2"
+    "crane2",
+    "crane3",
+    "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "T LCS 6SLT = 8SLT 609 LOCSSE 6SLT = 8SLI z ["
+   "evidence": "T LCS 6SLT = 8SLT 609 LOCSSE 6SLT = 8SLI z [",
+   "series": "charles_town_deerskins_lb"
   },
   {
    "id": "flow_furs_skins/obs/036",
@@ -815,8 +820,9 @@
    "year": 1700,
    "unit": "pounds sterling (official values)",
    "value": 16284,
-   "scope": "British mainland colonies",
-   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices.",
+   "scope": "all British colonies in the table, mainland and others",
+   "text": "Furs sent to England from all the British colonies, from Murray G. Lawson, Fur: A Study in English Mercantilism, 1700-1775 (1943), as printed in Historical Statistics.",
+   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices. The total takes in Newfoundland and, it seems, Hudson Bay: that row has lost its name in the scan.",
    "source_ids": [
     "hsus"
    ],
@@ -831,13 +837,14 @@
    "year": 1710,
    "unit": "pounds sterling (official values)",
    "value": 7840,
-   "scope": "British mainland colonies",
-   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices.",
+   "scope": "all British colonies in the table, mainland and others",
+   "text": "Furs sent to England from all the British colonies, from Murray G. Lawson, Fur: A Study in English Mercantilism, 1700-1775 (1943), as printed in Historical Statistics.",
+   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices. The total takes in Newfoundland. The row that seems to be Hudson Bay is blank this year: the named rows alone add up to the printed total for the continental colonies, 5,165. That is part of why the total is so low. In 1700 the row held 2,360 pounds.",
    "source_ids": [
-    "hsus"
+    "hsus2"
    ],
    "verification": "read_in_source",
-   "evidence": "53,709 47,758 49,293 19,985 22,817 25,196 22,348 23,541 19,377 7,840 16,284 51,058 34,486 128 108 63 5,640",
+   "evidence": "Total 53,709 47,758 49,293 19,985 22,817 25, 196 22,348 23.541 19,377 7,840 16,284 419 Continental Colonies __ 51,058 44,394 45,925 14,637 17,491 22 , 536 19,804 21,903 19,128 5,165 13,712 [...] 424 5,640 9,213 9,770 8,321 8,143 13,452 12,335 11.180 9,839 2,360 425 New England",
    "series": "england_fur_imports_sterling"
   },
   {
@@ -847,8 +854,9 @@
    "year": 1725,
    "unit": "pounds sterling (official values)",
    "value": 23541,
-   "scope": "British mainland colonies",
-   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices.",
+   "scope": "all British colonies in the table, mainland and others",
+   "text": "Furs sent to England from all the British colonies, from Murray G. Lawson, Fur: A Study in English Mercantilism, 1700-1775 (1943), as printed in Historical Statistics.",
+   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices. The total takes in Newfoundland and, it seems, Hudson Bay: that row has lost its name in the scan.",
    "source_ids": [
     "hsus"
    ],
@@ -863,8 +871,9 @@
    "year": 1739,
    "unit": "pounds sterling (official values)",
    "value": 25196,
-   "scope": "British mainland colonies",
-   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices.",
+   "scope": "all British colonies in the table, mainland and others",
+   "text": "Furs sent to England from all the British colonies, from Murray G. Lawson, Fur: A Study in English Mercantilism, 1700-1775 (1943), as printed in Historical Statistics.",
+   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices. The total takes in Newfoundland and, it seems, Hudson Bay: that row has lost its name in the scan.",
    "source_ids": [
     "hsus"
    ],
@@ -879,8 +888,9 @@
    "year": 1750,
    "unit": "pounds sterling (official values)",
    "value": 22817,
-   "scope": "British mainland colonies",
-   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices.",
+   "scope": "all British colonies in the table, mainland and others",
+   "text": "Furs sent to England from all the British colonies, from Murray G. Lawson, Fur: A Study in English Mercantilism, 1700-1775 (1943), as printed in Historical Statistics.",
+   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices. The total takes in Newfoundland and, it seems, Hudson Bay: that row has lost its name in the scan.",
    "source_ids": [
     "hsus"
    ],
@@ -895,13 +905,14 @@
    "year": 1765,
    "unit": "pounds sterling (official values)",
    "value": 49293,
-   "scope": "British mainland colonies, Canada probably included",
-   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices. 24,512 of this is one entry that first appears in 1765. It is almost certainly Canada, taken in 1760. The older colonies did not grow.",
+   "scope": "all British colonies in the table, mainland and others",
+   "text": "Furs sent to England from all the British colonies, from Murray G. Lawson, Fur: A Study in English Mercantilism, 1700-1775 (1943), as printed in Historical Statistics.",
+   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices. The total takes in Newfoundland and, it seems, Hudson Bay: that row has lost its name in the scan. 24,512 of this came from Canada, by our reading (see the item for Canada). That row first appears in 1760. The older colonies did not grow.",
    "source_ids": [
-    "hsus"
+    "hsus2"
    ],
    "verification": "read_in_source",
-   "evidence": "53,709 47,758 49,293 19,985 22,817 25,196 22,348 23,541 19,377 7,840 16,284 51,058 34,486 128 108 63 5,640",
+   "evidence": "Total 53,709 47,758 49,293 19,985 22,817 25, 196 22,348 23.541 19,377 7,840 16,284 [...] 420 34,486 28,433 24,512 1,930 421 Carolina",
    "series": "england_fur_imports_sterling"
   },
   {
@@ -911,29 +922,32 @@
    "year": 1775,
    "unit": "pounds sterling (official values)",
    "value": 53709,
-   "scope": "British mainland colonies, Canada probably included",
-   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices. 34,486 of this is one entry that first appears in 1765. It is almost certainly Canada, taken in 1760. The older colonies did not grow.",
+   "scope": "all British colonies in the table, mainland and others",
+   "text": "Furs sent to England from all the British colonies, from Murray G. Lawson, Fur: A Study in English Mercantilism, 1700-1775 (1943), as printed in Historical Statistics.",
+   "note": "The columns run from 1775 back to 1700. We checked each total against its two parts. Customs values were fixed rates, not market prices. The total takes in Newfoundland and, it seems, Hudson Bay: that row has lost its name in the scan. 34,486 of this came from Canada, by our reading (see the item for Canada). That row first appears in 1760. The older colonies did not grow.",
    "source_ids": [
-    "hsus"
+    "hsus2"
    ],
    "verification": "read_in_source",
-   "evidence": "53,709 47,758 49,293 19,985 22,817 25,196 22,348 23,541 19,377 7,840 16,284 51,058 34,486 128 108 63 5,640",
+   "evidence": "Total 53,709 47,758 49,293 19,985 22,817 25, 196 22,348 23.541 19,377 7,840 16,284 [...] 420 34,486 28,433 24,512 1,930 421 Carolina",
    "series": "england_fur_imports_sterling"
   },
   {
    "id": "flow_furs_skins/obs/046",
-   "metric": "furs sent to England from the largest single colony, customs value",
+   "metric": "furs sent to England from Canada, customs value",
    "group": "n/a",
    "year": 1775,
    "unit": "pounds sterling (official values)",
    "value": 34486,
-   "scope": "probably Quebec",
-   "note": "The scan lost the colony names. Quebec is our inference: the row is far larger than any other and is large only after the conquest of 1760.",
+   "scope": "Canada (Quebec)",
+   "text": "Canada's furs alone, from Murray G. Lawson, Fur: A Study in English Mercantilism, 1700-1775 (1943), as printed in Historical Statistics.",
+   "note": "Both scans lose the name of this row, so it is our reading. The row stands above Carolina in an alphabetical list and begins in 1760. In 1765 it holds 24,512 pounds. That year England took 39,034 pounds of all goods from Quebec, and no other colony whose name is missing sold it that much except Georgia, which comes after Carolina.",
    "source_ids": [
-    "hsus"
+    "hsus2",
+    "macp3"
    ],
    "verification": "read_in_source",
-   "evidence": "51,058 34,486 128 108 63 5,640 1,642 1,913 3,939 210 2,866 63"
+   "evidence": "420 34,486 28,433 24,512 1,930 421 Carolina [...] Quebec 39,034 4 2 213,509 14 9"
   },
   {
    "id": "flow_furs_skins/obs/047",
@@ -1663,6 +1677,7 @@
    "to": 1748,
    "unit": "pounds weight per year, average",
    "text": "Ten years of London sales, as Parliament printed them in 1749.",
+   "note": "The 1739 figure is disputed (63,941 or 69,911). Using the higher one would raise the average by about 600 pounds.",
    "value": 56700,
    "normalized": {
     "value": 25.7,
@@ -1835,15 +1850,15 @@
    "to_place": "france",
    "from": 1743,
    "to": 1746,
-   "unit": "pounds weight, four years together",
-   "text": "One estimate is 55,000 pounds. Two other writers of the time put it at about 200,000.",
+   "unit": "pounds weight",
+   "text": "One estimate is 55,000 pounds for the four years together. Two other writers of the time put it at about 200,000; Surrey does not say whether they meant the same four years.",
    "low": 55000,
    "high": 200000,
    "normalized": {
     "low": 6.7,
     "high": 24.5,
     "unit": "tonnes per year",
-    "formula": "pounds x 0.4895 kg / 1000 / 4 years"
+    "formula": "pounds x 0.4895 kg / 1000 / 4 years, if the higher estimates also cover four years"
    },
    "source_ids": [
     "surrey"
@@ -1993,12 +2008,12 @@
    "id": "flow_furs_skins/evt/005",
    "year": 1716,
    "title": "The Yamasee War wrecks the deerskin trade",
-   "text": "Only 4,702 skins reached England from Carolina, against 121,355 in the best year.",
+   "text": "South Carolina shipped only 4,702 deerskins in the year to Christmas 1716. In the best year before the war, to Christmas 1707, England took 121,355 from Carolina.",
    "source_ids": [
     "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "was 121,355 skins from Christmas, 1706, to Christmas, 1707. In 1716 the ruin of the trade as a result of the Yamasee War was revealed by the importation of only 4,702 skins. Under the public trading"
+   "evidence": "The greatest number purchased by the English merchants in one year of this period [...] was 121,355 skins from Christmas, 1706, to Christmas, 1707. In 1716 the ruin of the trade as a result of the Yamasee War was revealed by the importation of only 4,702 skins. [...] Exports of deerskins from South Carolina, Christmas, 1715, to Christmas, 1724.1 Deerskins (number) From Christmas, 1715, to Christmas, 1716, . 4702"
   },
   {
    "id": "flow_furs_skins/evt/006",
@@ -2242,8 +2257,22 @@
    "ref": "local:hist_stats_chapter_Z"
   },
   {
+   "id": "hsus2",
+   "citation": "The same volume, a second scan with rows in order, used for series Z 418-431: value of furs sent to England, 1700-1775, taken from Murray G. Lawson, Fur: A Study in English Mercantilism, 1700-1775 (Toronto, 1943), pp. 108-109",
+   "type": "dataset",
+   "ref": "ia:historicalstatis00unit_0",
+   "url": "https://archive.org/details/historicalstatis00unit_0"
+  },
+  {
+   "id": "macp3",
+   "citation": "David Macpherson, Annals of Commerce, vol. 3 (London, 1805), with yearly customs tables by country",
+   "type": "primary",
+   "ref": "ia:annalsofcommerce03macp",
+   "url": "https://archive.org/details/annalsofcommerce03macp"
+  },
+  {
    "id": "crane",
-   "citation": "Verner W. Crane, The Southern Frontier, 1670-1732 (Durham, 1928), text and Appendix A, from customs returns",
+   "citation": "Verner W. Crane, The Southern Frontier, 1670-1732 (Durham, 1928), text and Appendix A, from customs returns. Table IV is on its side in this scan",
    "type": "secondary",
    "ref": "ia:southernfrontier01cran",
    "url": "https://archive.org/details/southernfrontier01cran"
@@ -2254,6 +2283,13 @@
    "type": "secondary",
    "ref": "ia:southernfrontier0000vern",
    "url": "https://archive.org/details/southernfrontier0000vern"
+  },
+  {
+   "id": "crane3",
+   "citation": "Verner W. Crane, The Southern Frontier, 1670-1732 (printing dated 1929), third scan, in which Table IV is also upside down",
+   "type": "secondary",
+   "ref": "ia:IA41547323_0003",
+   "url": "https://archive.org/details/IA41547323_0003"
   },
   {
    "id": "rivers",
@@ -2406,9 +2442,9 @@
   }
  ],
  "disputes": [
-  "Skins or pounds. Our Hudson's Bay entry gives the Company's London beaver for 1739 to 1748 as numbers of skins. The report Parliament printed in 1749 prices the same numbers per pound, and Innis calls them pounds. We treat them as weight.",
-  "Which year. The 1749 report gives 63,941 pounds of beaver for the year to Michaelmas 1739 and 69,911 for 1740. Our Hudson's Bay entry agrees on 1740. Innis puts 69,911 in the season of 1738 to 1739, one year earlier. Umfreville's reprint of 1790 also differs in 1743 (64,954 against 64,594) and in 1746.",
-  "New Netherland in 1626. De Laet has 7,258 beavers. The Dutch letter used in our New York entry has 7,246. The letter lists one ship's cargo, so the two may not count the same thing.",
+  "Skins or pounds. The report Parliament printed in 1749 prices the Company's London beaver by the pound, and Innis calls the figures pounds. Umfreville's reprint of 1790 prices the same figures by the skin. We treat them as weight, here and in our Hudson's Bay entry.",
+  "Which year. The 1749 report gives 63,941 pounds of beaver for the year to Michaelmas 1739 and 69,911 for 1740. Umfreville's reprint of 1790 has 69,911 for both years, and Innis and MacKay also have it for 1739. It may be the 1740 number printed twice. Our Hudson's Bay entry leaves 1739 out. Umfreville also differs in 1743 (64,954 against 64,594) and in 1746 (55,271 against 55,974).",
+  "New Netherland in 1626. De Laet has 7,258 beavers. The Dutch letter used in our New York entry has 7,246. The letter lists one ship's cargo. Its otter skins, about 850, are also close to De Laet's 857, so the two figures are almost certainly the same cargo (our inference).",
   "The Dutch peak. Governor Bellomont was told in 1700 that 66,000 beavers left New York in one Dutch year. That is hearsay. The best counted year we found is 34,840 from Fort Orange in 1656.",
   "Charles Town in 1748. Crane's text has over 700 hogsheads, about 160,000 skins. In his Table IV one column has 720 hogsheads, from a newspaper, for November to November. The customs column has 427 for Christmas to Christmas. Six weeks' difference in dates does not obviously explain so large a gap.",
   "Furs in 1770. Historical Statistics has 91,486 pounds sterling for furs. Timothy Pitkin has 119,224 for furs and peltry with Canada included. Pitkin probably counts deerskins, but does not say so.",
@@ -2418,8 +2454,8 @@
  ],
  "gaps": [
   "How much beaver was smuggled between Montreal and Albany. Contemporaries call it large and give no total. Jean Lunn's article of 1939 and Thomas Norton, The Fur Trade in Colonial New York (1974), would help. We could not open either.",
-  "Which colony each row of the English customs table belongs to. The scan of Historical Statistics Z 418-431 lost the names. A clean page image, Murray Lawson, Fur: A Study in English Mercantilism (1943), or the CUST 3 ledgers would settle it.",
-  "A clean copy of Crane's Table IV, Charles Town deerskins 1739 to 1765. We could read only some years from a page scanned upside down.",
+  "A page image of the English fur table (Historical Statistics Z 418-431). Both scans we read lose some row names. The order of the list and Macpherson's customs tables point to Canada for the row that begins in 1760, and to Hudson Bay for the row that is largest from 1720 to 1760. Three small rows, probably Florida, Georgia and Nova Scotia, stay unnamed. Two books would settle them, and we could open neither: Murray Lawson, Fur: A Study in English Mercantilism (1943), pp. 108-109, and Historical Statistics of the United States, Millennial Edition, Table Eg1013-1026, furs imported into England by origin, 1700-1775.",
+  "A clean page image of Crane's Table IV, Charles Town deerskins 1739 to 1765. All three scans we read have it upside down or on its side. We use 1740, 1744, 1756 and 1759. In some other years a digit stays doubtful.",
   "Women's work. We found no direct early account of women dressing beaver or deerskins in the texts we opened. The statements here that they did much of it are recalled from later scholarship. Kathryn Braund, Deerskins and Duffels (1993), is the place to start.",
   "How many animals died. The records count skins that reached a port. They leave out skins used at home, spoiled or smuggled.",
   "De Laet's full yearly list for New Netherland, 1624 to 1635. Only the first years are quoted in the text we read.",

@@ -8,6 +8,13 @@
 - `reviews/`: what the independent fact-checkers found, changed and left open
 - `data/`: reconciled tables
 - `tools/`: `src.py` fetches and searches public texts; `check.py` confirms that quoted evidence is in the cited text
+- `tools/stamp_ids.py` gives new items their ids
+- `tools/merge_additions.py` appends new items from a file to the dossiers; run `stamp_ids.py` afterwards
+- `tools/test_stamp_ids.py` holds the tests for `stamp_ids.py`
+
+**Item ids.** Every item has a permanent id, such as `barbados/obs/014`, and other files point to it. Never change or reuse
+one. Write new items without an `id`, then run `python3 research/tools/stamp_ids.py research/dossiers/<id>.json`. Never edit
+`id_counter`, which keeps the number of a deleted item from being used again.
 
 `verification` on each item means: `read_in_source` (passage found in an opened text), `search_snippet` (seen in a search
 result or abstract) or `recalled` (general knowledge, unchecked). `evidence` is raw scan text; show readers `text`.

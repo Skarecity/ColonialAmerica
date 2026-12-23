@@ -1,7 +1,7 @@
 {
  "id": "florida",
  "id_counter": {
-  "obs": 55,
+  "obs": 56,
   "eco": 10,
   "life": 14,
   "rel": 15,
@@ -13,7 +13,7 @@
  "name": "Florida (East and West)",
  "kind": "colony",
  "power": "Spain, Britain, Spain",
- "summary": "Florida was held to guard a sea route, not to make money. For two centuries St Augustine was a poor garrison town fed by a subsidy from Mexico City and by the labour of the Guale, Timucua and Apalachee. Franciscan missions ran across the north, and the Calusa and Ais kept the south for themselves. Epidemics cut the mission nations down. Between 1702 and 1708 raiders from Carolina and their Creek and Yamasee allies killed, enslaved or scattered most of those left. Florida then became a refuge. People escaping slavery in Carolina were freed there, and in the late 1730s they settled the free Black town of Mose. Britain took over in 1763, split Florida into East and West, and planted indigo with enslaved Africans. Loyalist refugees swelled East Florida to about 17,000 people in 1783, and most soon left. Spain returned but could not fill or hold the land. Creek migrants had become the Seminole, and Black communities lived beside them. The United States took the Floridas piece by piece, ending with the treaty of 1819.",
+ "summary": "Florida was held to guard a sea route, not to make money. For two centuries St Augustine was a poor garrison town fed by a subsidy from Mexico City and by the labour of the Guale, Timucua and Apalachee. Franciscan missions ran across the north, and the Calusa and Ais kept the south for themselves. Epidemics cut the mission nations down. Between 1702 and 1708 raiders from Carolina and their Creek and Yamasee allies killed, enslaved or scattered most of those left. Florida then became a refuge. People escaping slavery in Carolina were freed there, and in the late 1730s they settled the free Black town of Mose. Britain took over in 1763, split Florida into East and West, and planted indigo with enslaved Africans. Loyalist refugees swelled East Florida to about 16,000 or 17,000 people in 1783, and most soon left. Spain returned but could not fill or hold the land. Creek migrants had become the Seminole, and Black communities lived beside them. The United States took the Floridas piece by piece, ending with the treaty of 1819.",
  "observations": [
   {
    "id": "florida/obs/001",
@@ -247,11 +247,29 @@
    "value": 1350,
    "unit": "people",
    "scope": "All refugee villages around St Augustine: Timucua, Guale, Yamasee, Apalachee, Jororo and others",
-   "note": "A count of all refugees, so not comparable with the Timucua figures. The Timucua alone were put at 70 in the same year.",
+   "note": "From the Florida Museum timeline, seen only as a search result. It does not fit the Spanish governor's list of the same year, which adds up to about 280 with some children left out, or the 417 counted in 1736. Another web page gives 1,007 people in 13 villages for 1726 (search result). See disputes. The Timucua alone were put at 70 in 1728.",
    "source_ids": [
     "s_flmnh_menace"
    ],
    "verification": "search_snippet"
+  },
+  {
+   "id": "florida/obs/056",
+   "metric": "native_population",
+   "group": "indigenous",
+   "year": 1728,
+   "low": 275,
+   "high": 285,
+   "unit": "people",
+   "scope": "Seven refugee towns near St Augustine",
+   "note": "From a letter of Governor Dionisio de la Vega, 27 August 1728. A minimum: two towns have no number of children, and Swanton thinks women and children were undercounted. A Spanish list of 1736 has 417 people in eight towns (418 in Swanton's text). The Florida Museum gives 1,350 for 1728. See disputes.",
+   "derived": true,
+   "formula": "low: 115 men + 105 women + 55 children; high: 125 men + 105 women + 55 children",
+   "source_ids": [
+    "s_swanton"
+   ],
+   "evidence": "The first mentions seven settlements with an aggregate population of 115 to 125 men, 105 women, and upward of 55 children, the number of children in two towns not being given. The second list gives eight towns with 123 men capable of bearing arms and 295 women and children, a total of 418",
+   "verification": "read_in_source"
   },
   {
    "id": "florida/obs/017",
@@ -511,14 +529,16 @@
    "metric": "population",
    "group": "total",
    "year": 1783,
-   "value": 17375,
+   "low": 16000,
+   "high": 17375,
    "unit": "people",
    "scope": "East Florida at the peak of the loyalist refuge",
-   "note": "An estimate: refugees added to the earlier population. Most had left by 1785. The refugee figure in it is nearly double the 7,579 in the return of spring 1783. See disputes.",
+   "note": "Low: General McArthur's figure of May 1783. High: Mowat's reckoning, which adds an estimate of the refugees to the earlier population. A return of spring 1783 lists only 7,579 refugees and is a minimum. Most people had left by 1785. See disputes.",
    "source_ids": [
-    "s_mowat"
+    "s_mowat",
+    "s_siebert1913"
    ],
-   "evidence": "the total number of refugees has been esti- mated as 5,090 whites and 8,285 Negroes, altogether 13,375 persons. Assuming a previous population for the province of 1,000 whites and 3,000 Negroes, the total population of East Florida in 1783, before its own evacuation began, was 17,375",
+   "evidence": "the total number of refugees has been esti- mated as 5,090 whites and 8,285 Negroes, altogether 13,375 persons. Assuming a previous population for the province of 1,000 whites and 3,000 Negroes, the total population of East Florida in 1783, before its own evacuation began, was 17,375 [...] in May, 1783, his military colleague stated that the population was about 16,000, the proportion between the two races being nearly three blacks to two whites",
    "verification": "read_in_source"
   },
   {
@@ -529,7 +549,7 @@
    "value": 6090,
    "unit": "people",
    "scope": "East Florida at the peak of the loyalist refuge",
-   "note": "Computed from Mowat's parts. The refugee part is an estimate well above the return of spring 1783.",
+   "note": "Computed from Mowat's parts. The refugee part is an estimate well above the return of spring 1783. General McArthur's figures of May 1783, about 16,000 people and nearly three Black people to two white, would give about 6,400.",
    "derived": true,
    "formula": "5,090 white refugees + 1,000 white residents",
    "source_ids": [
@@ -546,7 +566,7 @@
    "value": 11285,
    "unit": "people",
    "scope": "East Florida at the peak of the loyalist refuge",
-   "note": "Computed from Mowat's parts. The source does not separate enslaved from free; most were probably held as slaves by the refugees. The refugee part is an estimate well above the return of spring 1783.",
+   "note": "Computed from Mowat's parts. The source does not separate enslaved from free; most were probably held as slaves by the refugees. The refugee part is an estimate well above the return of spring 1783. General McArthur's figures of May 1783, about 16,000 people and nearly three Black people to two white, would give about 9,600.",
    "derived": true,
    "formula": "8,285 Black refugees + 3,000 Black residents",
    "source_ids": [
@@ -758,9 +778,11 @@
    "value": 25638,
    "unit": "pounds sterling",
    "scope": "East and West Florida together",
-   "note": "Mowat, appendix table for 1776-1783. The scan prints the column without row labels. We matched rows by order and checked 1768, 1773 and 1778 against figures in Forbes (1821). Spain had taken Mobile and Pensacola by 1781 (recalled), so this is probably East Florida's trade alone.",
+   "note": "Mowat, appendix table for 1776-1783. The scan prints the column without row labels. We matched rows by order and checked 1768, 1773 and 1778 against figures in Forbes (1821). Spain took the fort at Mobile in March 1780 (Martin) and Pensacola in 1781 (Forbes, p. 178), so this is probably East Florida's trade alone.",
    "source_ids": [
-    "s_mowat"
+    "s_mowat",
+    "s_martin",
+    "s_forbes"
    ],
    "evidence": "£30,628 48,322 48,236 23,804 16,486 30,715 30,935 25,638",
    "verification": "read_in_source"
@@ -1389,13 +1411,17 @@
     "People escaping slavery"
    ],
    "from": 1790,
-   "to": 1790,
+   "to": 1791,
    "nature": "law",
-   "text": "In 1790 Spain ended the sanctuary. Jefferson told Georgia's governor that people held in slavery in the United States could no longer enter Florida as free persons.",
+   "text": "Spain ended the sanctuary in 1790. A minister in Madrid had said that people escaping slavery should be discouraged from coming, because of the bad example they might set. In March 1791 Jefferson thanked the governor of Florida for the king's order that people held in slavery in the United States were not to enter as free persons.",
+   "recalled_part": "The minister, Floridablanca, was the head of the Spanish government. Jefferson had passed the news to Georgia's governor in October 1790 (seen only in a search record).",
+   "evidence": "We have received with great satisfaction, notification of the orders of his Catholic Majesty, not to permit that persons, held in slavery within the United States, introduce themselves as free persons into the Province of Florida [...] Floridablanca’s observation in 1790, during a discussion of confidential instruc- tions to the governor of East Florida, to the effect that fugitive slaves should be discouraged from coming to that colony because of the bad example they might set",
    "source_ids": [
+    "s_jefferson5",
+    "s_whitaker",
     "s_founders"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source"
   },
   {
    "id": "florida/rel/015",
@@ -1560,11 +1586,12 @@
    "unit": "people landed",
    "text": "Reported as the first people ever brought to East Florida directly from Africa. Two thousand more were contracted for. The source writes the numbers in words.",
    "source_ids": [
-    "s_mowat"
+    "s_mowat",
+    "s_sv_voyages"
    ],
    "evidence": "It was re- ported in Charleston in November of that year that seventy Negroes from Africa, the first ever imported directly to East Florida, had re- cently arrived there, and that two thousand more were contracted for, to be brought next summer",
    "verification": "read_in_source",
-   "note": "May also be inside the SlaveVoyages 'Gulf states' estimate used in the Louisiana dossier. The dataset has no separate line for Florida."
+   "note": "Already inside the SlaveVoyages estimate for 1751-1775 shown as louisiana_illinois/flw/003: the voyage file lists this landing (voyage 77919). Do not add them."
   },
   {
    "id": "florida/flw/004",
@@ -1576,8 +1603,10 @@
    "value": 100,
    "unit": "people embarked",
    "text": "The Dover was wrecked south of New Smyrna on 18 November 1773. About eighty of the hundred captives on board died.",
+   "note": "The survivors are already inside the SlaveVoyages estimate for 1751-1775 shown as louisiana_illinois/flw/003. The voyage file calls the ship the Dove and has 20 people landed (voyage 24728). Do not add them.",
    "source_ids": [
-    "s_mowat"
+    "s_mowat",
+    "s_sv_voyages"
    ],
    "evidence": "the Dover from Africa, with about one hundred Negroes on board, was wrecked on the coast a league south of New Smyrna with the loss of two mariners and about eighty Negroes",
    "verification": "read_in_source"
@@ -1609,11 +1638,12 @@
    "unit": "pounds weight",
    "text": "About 22 per cent of the 569,443 pounds of indigo England imported in 1782 came from \"Florida\".",
    "source_ids": [
-    "s_mowat"
+    "s_mowat",
+    "s_forbes"
    ],
    "evidence": "In 1782 \"Florida\" contributed 125,533 pounds to England's total import of 569,443 pounds of indigo",
    "verification": "read_in_source",
-   "note": "The customs heading is \"Florida\". Spain held West Florida by then (recalled)."
+   "note": "The customs heading is \"Florida\". Spain held West Florida by then: Pensacola surrendered in 1781 (Forbes, p. 178)."
   },
   {
    "id": "florida/flw/007",
@@ -1663,7 +1693,7 @@
    ],
    "evidence": "over 3,200 went to the Bahamas and nearly as many to the United States, 281 to \"Europe\" (that is, to Great Britain), 880 to Nova Scotia, about 1,850 to Jamaica, Dominica, and elsewhere",
    "verification": "read_in_source",
-   "note": "Already inside the 6,000 to 7,000 people the Bermuda and Bahamas dossier shows arriving from June 1783 to April 1785. Do not add them."
+   "note": "Already inside the 6,000 to 7,000 people the Bermuda and Bahamas dossier shows arriving from June 1783 to April 1785. Do not add them. In April 1785 Governor Tonyn put everyone gone by ship at about 10,000, with over 4,000 more gone overland."
   },
   {
    "id": "florida/flw/010",
@@ -1693,6 +1723,7 @@
    "unit": "people",
    "text": "1,042 white and 1,956 Black refugees, by a return of spring 1783.",
    "recalled_part": "Most of the Black refugees were enslaved.",
+   "note": "A return of people listed, so a minimum. A later estimate of all refugees is nearly twice as high. See disputes.",
    "source_ids": [
     "s_mowat"
    ],
@@ -1710,6 +1741,7 @@
    "unit": "people",
    "text": "2,018 white and 2,563 Black refugees, by a return of spring 1783. Later estimates of all refugees are higher.",
    "recalled_part": "Most of the Black refugees were enslaved.",
+   "note": "A return of people listed, so a minimum. A later estimate of all refugees is nearly twice as high. See disputes.",
    "source_ids": [
     "s_mowat"
    ],
@@ -2129,9 +2161,9 @@
   },
   {
    "id": "s_flmnh_menace",
-   "citation": "Florida Museum, St. Augustine timeline: refugee villages (search record; the result may be the page Growth & Diversity)",
+   "citation": "Florida Museum, St. Augustine timeline, page Growth & Diversity: refugee villages (search record)",
    "type": "secondary",
-   "url": "https://www.floridamuseum.ufl.edu/staugustine/timeline/the-english-menace/"
+   "url": "https://www.floridamuseum.ufl.edu/staugustine/timeline/growth-diversity/"
   },
   {
    "id": "s_flmnh_mose",
@@ -2150,10 +2182,44 @@
    "citation": "Robert L. Gold, article on the 1763 evacuation, Florida Historical Quarterly 42, no. 3 (search record: 3,103 people)",
    "type": "secondary",
    "url": "https://stars.library.ucf.edu/fhq/vol42/iss3/4/"
+  },
+  {
+   "id": "s_siebert1913",
+   "citation": "Wilbur H. Siebert, The Legacy of the American Revolution to the British West Indies and Bahamas (Ohio State University, 1913)",
+   "type": "secondary",
+   "ref": "ia:legacyamrev00siebrich",
+   "url": "https://archive.org/details/legacyamrev00siebrich"
+  },
+  {
+   "id": "s_jefferson5",
+   "citation": "Paul L. Ford, ed., The Writings of Thomas Jefferson, vol. 5 (New York, 1895): to the Governor of Florida, 10 March 1791",
+   "type": "primary",
+   "ref": "ia:cu31924027055668",
+   "url": "https://archive.org/details/cu31924027055668"
+  },
+  {
+   "id": "s_swanton52",
+   "citation": "John R. Swanton, The Indian Tribes of North America, Bureau of American Ethnology Bulletin 145 (1952)",
+   "type": "secondary",
+   "ref": "ia:indiantribesofno00swan_1",
+   "url": "https://archive.org/details/indiantribesofno00swan_1"
+  },
+  {
+   "id": "s_martin",
+   "citation": "François-Xavier Martin, The History of Louisiana, from the Earliest Period (New Orleans, 1882 edition)",
+   "type": "secondary",
+   "ref": "ia:historyoflouisia00mart",
+   "url": "https://archive.org/details/historyoflouisia00mart"
+  },
+  {
+   "id": "s_sv_voyages",
+   "citation": "SlaveVoyages, Trans-Atlantic Slave Trade Database, file of single voyages (2019 release), read with the 2022 codebook; our own count of voyages by place of landing",
+   "type": "dataset",
+   "url": "https://www.slavevoyages.org/documents/download/tastdb-exp-2019.csv"
   }
  ],
  "disputes": [
-  "Contact population. Modern summaries give about 100,000 or about 350,000 people, and one park service page allows as many as three million. We saw all three only in search results. None rests on a count.",
+  "Contact population. Modern summaries give about 100,000 or about 350,000 people, and one park service page allows as many as three million. We saw all three only in search results. None rests on a count. Mooney's much lower figures, which Swanton (1952) prints, are for 1650, long after first contact: 13,000 Timucua, 7,000 Apalachee and 3,000 Calusa.",
   "Mission population. Friars claimed 30,000 Christians in 1635 and 26,000 in 1655. Bishop Calderon confirmed 13,152 people in 1675. Swanton thought the claim of 1635 far too high and doubted that the Apalachee ever numbered 16,000. The drop on a chart mixes real deaths with inflated early claims.",
   "How many were enslaved. Moore admitted to 100 slaves and 1,300 'free' captives in 1704. Bienville heard of six or seven thousand Apalachee killed or taken. The governor of Florida wrote of ten or twelve thousand people gone by 1708. No source counts them.",
   "St Augustine in 1763. The governor's census gives 3,046 people with the garrison. An account quoted by Fairbanks gives 5,700 with 2,500 soldiers. A modern article counts 3,103 people who left.",
@@ -2162,14 +2228,15 @@
   "Trade with England in 1776. Mowat's tables print the same figure, £30,628, for exports to Florida in 1775 and for imports from Florida in 1776. One may be a copying error, so we chart neither.",
   "The fight at Mose in 1740. Montiano reported 68 enemy dead and 34 prisoners. The South Carolina report counts about fifty killed and upwards of twenty taken, and says that at least as many Spaniards were killed.",
   "The founding of Pensacola. Shea gives 1696; modern histories give 1698.",
-  "Loyalist refugees in East Florida: a return of spring 1783 lists 7,579 people, and a later estimate used by Mowat reaches 13,375. The recorded departures add up to only about 9,400, and Mowat says others left overland. The 1783 total of 17,375 rests on the higher estimate."
+  "Loyalist refugees in East Florida. The figures measure different things and mostly fit together. A return of spring 1783 lists 7,579 refugees, which is a minimum. A later estimate used by Mowat reaches 13,375. General McArthur put the whole population at about 16,000 in May 1783, near the 17,375 that Mowat reckons from the higher estimate. The recorded departures by ship add up to about 9,400. In April 1785 Governor Tonyn wrote that about 10,000 people had left on the transports and over 4,000 had gone overland into the interior, about 14,000 in all.",
+  "Refugee villages near St Augustine in 1728. A Florida Museum page gives 1,350 people (seen only as a search result). Governor de la Vega's letter of that year, which Swanton prints, lists seven towns with 115 to 125 men, 105 women and at least 55 children. A Spanish list of 1736 has 417 people and calls them the remains of about thirty thousand. The higher figure may cover more villages or an earlier date. We trust the letter more, because we could read it."
  ],
  "gaps": [
   "The subsidy from Mexico year by year. The dossier on central Mexico has one part payment, 66,666 pesos around 1791. Amy Bushnell's The King's Coffer and John TePaske's treasury accounts would supply the series.",
   "The number of enslaved and free Black people in St Augustine before 1763. The parish registers and Jane Landers's Black Society in Spanish Florida would settle it.",
   "British West Florida's population and exports. Cecil Johnson and Robin Fabel have the figures; we could not open either book. The trade totals here join the two Floridas.",
   "Epidemics by date and nation. John Worth's Timucuan Chiefdoms of Spanish Florida and John Hann's mission studies would allow a proper decline curve between 1595 and 1702.",
-  "Africans landed in East Florida from 1784 to 1819. Our local slave trade dataset has no separate line for Florida. The East Florida Papers would help.",
+  "Africans landed in East Florida from 1784 to 1819. The SlaveVoyages estimates have no separate line for Florida, but its file of single voyages does name Florida ports. By our count it lists about 560 people landed in Florida in 1776-1800 and about 2,266 in 1801-1825, known voyages only. The East Florida Papers would help.",
   "The Spanish censuses of 1786, 1793 and 1814. They would show the free Black, enslaved and Minorcan shares more exactly.",
   "Seminole and Black Seminole numbers before 1821. No census exists; the 1823 return of 4,883 Seminole left out Black residents.",
   "The Calusa, Ais and Tequesta after 1600. Written sources are few, and archaeology would be the better guide."

@@ -1,12 +1,12 @@
 {
  "id": "rhode_island",
  "id_counter": {
-  "obs": 50,
+  "obs": 51,
   "eco": 10,
   "life": 15,
   "rel": 15,
   "moc": 11,
-  "flw": 11,
+  "flw": 12,
   "evt": 15,
   "quo": 6
  },
@@ -782,12 +782,28 @@
    "year": 1807,
    "value": 106544,
    "unit": "people",
-   "scope": "carried on Rhode Island ships to all American destinations, cumulative 1709-1807",
-   "note": "Modern estimate, from at least 934 voyages. Usually credited to Jay Coughtry, The Notorious Triangle (1981), which we could not open; most of these people were landed elsewhere, not in Rhode Island.",
+   "scope": "taken from Africa on voyages financed in Rhode Island, to all American destinations, cumulative 1709-1807",
+   "note": "Jay Coughtry's estimate, from at least 934 voyages: 59,067 people in 1709-1775 and 47,477 in 1784-1807. It counts people carried away from Africa, not people landed, and he expects that some voyages are missing. Of the 523 voyages whose market he could trace, two thirds sold in the West Indies and 9 per cent in Rhode Island, a share he thinks may be much too high.",
    "source_ids": [
-    "wiki_trade"
+    "coughtry"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Between 1709 and 1807, Rhode Island merchants sponsored at least 934 slaving voyages to the coast of Africa. Their ships carried an esti- mated 106,544 Africans from their homeland to the New World"
+  },
+  {
+   "id": "rhode_island/obs/051",
+   "metric": "slave_trade_carried_before_1776",
+   "group": "african_enslaved",
+   "year": 1775,
+   "value": 59067,
+   "unit": "people",
+   "scope": "taken from Africa on voyages financed in Rhode Island, to all American destinations, cumulative 1709-1775",
+   "note": "Jay Coughtry's estimate, from 513 voyages. It is the colonial part of his total of 106,544 for 1709-1807, so the two must not be added.",
+   "source_ids": [
+    "coughtry"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Altogether, the colony's African fleet made 513 trips to the coast, and carried away 59,067 slaves"
   }
  ],
  "economy": [
@@ -1510,12 +1526,31 @@
    "to": 1764,
    "value": 1800,
    "unit": "hogsheads per year",
-   "text": "The colony's own average for more than thirty years before 1764, carried in about eighteen vessels a year. Number in words.",
+   "text": "The Assembly's own claim, made in 1764 for more than thirty years past, with about eighteen vessels a year. Number in words. The historian Jay Coughtry calls it \"a substantially inflated estimate\" and thinks that clearances from Newport for Africa probably averaged nearer nine a year.",
    "source_ids": [
-    "ricr6"
+    "ricr6",
+    "coughtry"
    ],
    "verification": "read_in_source",
-   "evidence": "have annually sent about eighteen sail of vessels to the coast, which have carried about eighteen hundred hogsheads of rum"
+   "evidence": "have annually sent about eighteen sail of vessels to the coast, which have carried about eighteen hundred hogsheads of rum",
+   "evidence_2": "it is doubtful that annual African clearances numbered eighteen more than three or four times, prior to 1764. Partisan zeal had overridden the Assembly's collective reason, and resulted in a substantially inflated estimate.",
+   "evidence_3": "African clear- ances at the Newport Customhouse over the thirty-year span probably averaged nearer nine per year than eighteen"
+  },
+  {
+   "id": "rhode_island/flw/012",
+   "commodity": "all goods exported to Africa",
+   "from_place": "rhode_island",
+   "to_place": "west_africa",
+   "from": 1769,
+   "to": 1769,
+   "value": 7814,
+   "unit": "pounds sterling, official customs values",
+   "text": "£7,814 19s 8d of goods left for Africa in 1769. Macpherson warns that the official prices were well below the real ones. Two later books print this figure for Connecticut by mistake.",
+   "source_ids": [
+    "macpherson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1,440 11 0 123,394 0 65,206 13 6 2 9,801 9 10 7,814 19 8"
   },
   {
    "id": "rhode_island/flw/002",
@@ -2164,12 +2199,6 @@
    "ref": "local:hist_stats_chapter_Z"
   },
   {
-   "id": "wiki_trade",
-   "citation": "Wikipedia, \"Rhode Island slave trade\" (seen only as a search summary)",
-   "type": "secondary",
-   "url": "https://en.wikipedia.org/wiki/Rhode_Island_slave_trade"
-  },
-  {
    "id": "artsculture",
    "citation": "Rhode Island State Archives, \"First Rhode Island Regiment\" online story (seen only as a search summary)",
    "type": "secondary",
@@ -2181,14 +2210,28 @@
    "type": "dataset",
    "ref": "ia:historicalstatis00unit_0",
    "url": "https://archive.org/details/historicalstatis00unit_0"
+  },
+  {
+   "id": "coughtry",
+   "citation": "Jay Coughtry, The Notorious Triangle: Rhode Island and the African Slave Trade, 1700-1807 (Philadelphia: Temple University Press, 1981)",
+   "type": "secondary",
+   "ref": "ia:rhode-island",
+   "url": "https://archive.org/details/rhode-island"
+  },
+  {
+   "id": "macpherson",
+   "citation": "David Macpherson, Annals of Commerce, vol. 3 (London, 1805), p. 572: exports of each province in 1769, from customs returns",
+   "type": "primary",
+   "ref": "ia:annalsofcommerce03macpuoft",
+   "url": "https://archive.org/details/annalsofcommerce03macpuoft"
   }
  ],
  "disputes": [
   "The 1774 census has two sets of totals. The report the Assembly accepted, also printed in the Providence Gazette of 2 July 1774, gives 59,678 people (54,435 white, 3,761 Black, 1,482 Native). Historical Statistics, following Bartlett's 1858 edition with corrections, gives 59,607 (54,460, 3,668, 1,479).",
   "The standard '1770' estimate for Rhode Island is really the 1774 census. In Historical Statistics it is 58,196, exactly the 54,435 white plus 3,761 Black residents reported in 1774. The '1730' estimate of 16,950 is likewise the 1730 census without its 985 Native people. Growth between 1760 and 1770 is therefore overstated.",
   "The 1748 count: Douglass prints 32,773 and warns that four towns were estimated. Historical Statistics and Arnold give 34,128. Arnold's figure for Newport in 1748 (4,640) repeats the 1730 count; Douglass's columns give 6,508.",
-  "How much rum went to Africa? The Assembly's 1764 petition says about 1,800 hogsheads a year in eighteen vessels. A Newport newspaper report of September 1763 says upwards of twenty vessels, sent or about to be sent, carrying about 9,000 hogsheads. The petition was lobbying against a duty; the newspaper was describing a glut. Neither is a customs return.",
-  "When did Rhode Island slaving begin? Cranston said in 1708 that no captives had come to the colony from Africa since 1698, yet listed three vessels that left Newport for Africa in 1700. The modern count seen in a search summary starts in about 1709.",
+  "How much rum went to Africa? The Assembly's 1764 petition says about 1,800 hogsheads a year in eighteen vessels, for more than thirty years. Jay Coughtry (source coughtry) calls that \"a substantially inflated estimate\". He doubts that eighteen vessels cleared for Africa in more than three or four years before 1764, and thinks that Newport's average was nearer nine, though the records are thin. He finds the claim closer to the mark for the last years before 1764. A Newport newspaper report of September 1763 says upwards of twenty vessels, sent or about to be sent, carrying about 9,000 hogsheads. The petition was lobbying against a duty; the newspaper was describing a glut. Neither is a customs return.",
+  "When did Rhode Island slaving begin? Cranston said in 1708 that no captives had come to the colony from Africa since 1698, yet listed three vessels that left Newport for Africa in 1700. Jay Coughtry (source coughtry) does not count those three, because they belonged to Barbados and no Rhode Island merchants or seamen took part. His list starts with one voyage in 1709, and the trade is regular only from 1725.",
   "Narragansett numbers before 1675 rest on warrior estimates: 5,000 fighting men (Williams, through Callender), 4,000 promised for war (Hubbard) and 2,000 (the interpreter Stanton). Callender thought the first counted everyone under the great sachem and the last only the Narragansett proper. Search summaries of modern work give a population about 1600 of anywhere from 4,000 to 30,000.",
   "Deaths in the Great Swamp are not known. The figure of 700 warriors plus 300 dying of wounds comes from English writers. A modern summary seen in a search result gives at least 97 warriors and 300 to 1,000 others.",
   "Size of the regiment raised in 1778: Rider's tract (source rider10) counted 88 or 89 enslaved men from the treasurer's accounts. State Archives material seen in a search summary (source artsculture) says over 130 men. The difference may lie partly in whether free men and later recruits are counted."
@@ -2196,8 +2239,8 @@
  "gaps": [
   "No count separates free from enslaved Black residents before 1783 in anything we opened. The manuscript 1774 census lists households and would allow an estimate.",
   "The town table of the 1774 census is unreadable in the scan of the 1858 edition, so Newport's Black population that year is missing. A better copy of Bartlett's page 239 would settle it.",
-  "Jay Coughtry's The Notorious Triangle (1981) could not be opened. The totals of 934 voyages and 106,544 people come from a search summary and should be checked in the book or by a Rhode Island filter in the SlaveVoyages database. A year-by-year series of departures would make the best chart here.",
-  "The 1769 value of exports and imports for Rhode Island is printed in Historical Statistics (series Z 256), but the scan scrambles the columns and we did not guess.",
+  "Jay Coughtry's The Notorious Triangle (1981) has a table of voyages and people for each year (pp. 27-28), but the scan garbles many of the early years, so only his totals are used here. They have not been compared with the Rhode Island voyages in the SlaveVoyages database. A year-by-year series of departures would make the best chart here.",
+  "Rhode Island's own trade with Great Britain in 1769 is not known. The customs table (source macpherson, p. 572) gives its exports to southern Europe (£1,440), the West Indies (£65,206) and Africa (£7,814), but prints one British figure, £142,775, for New Hampshire, Massachusetts, Rhode Island and Connecticut together. Historical Statistics (series Z 256) does the same.",
   "Most Narragansett voices here come through English pens. Petitions in the state archives and the letters of Samson Occom and Joseph Johnson would give more direct ones. We found no figure for the acreage kept in 1709 or lost afterwards.",
   "The lives of enslaved people on Narragansett farms are seen through owners' papers. Probate inventories of the Hazard, Robinson and Champlin families would show how many people each held; family tradition inflates the size of the estates.",
   "The British occupation of Newport (1776-1779) and the town's collapse are thinly documented here. The 1776 and 1782 censuses would measure the flight by town."

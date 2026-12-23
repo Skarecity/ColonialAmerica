@@ -1,7 +1,7 @@
 {
  "id": "flow_cacao_coffee_cotton_hides",
  "id_counter": {
-  "obs": 88,
+  "obs": 89,
   "eco": 10,
   "life": 11,
   "rel": 11,
@@ -206,11 +206,11 @@
    "id": "flow_cacao_coffee_cotton_hides/obs/010",
    "metric": "cacao_production",
    "group": "n/a",
-   "year": 1795,
+   "year": 1797,
    "value": 135000,
    "unit": "fanegas a year",
    "scope": "province of Caracas, official estimate of the crop",
-   "note": "The paper is undated in Humboldt. D'Ascoli lists the same 135,000 under 1797. 33,000 fanegas were drunk at home.",
+   "note": "From a report by the Count of Casa Valencia, a counsellor for the Indies, dated 13 June 1797. D'Ascoli lists the same 135,000 under 1797. 33,000 fanegas were drunk at home. Humboldt thought such figures somewhat too low.",
    "normalized": {
     "value": 6750,
     "unit": "tonnes per year",
@@ -219,20 +219,21 @@
    "derived": true,
    "formula": "the source writes the number in words",
    "source_ids": [
+    "humboldt4",
     "humboldt2"
    ],
    "verification": "read_in_source",
-   "evidence": "In an official document, taken from the papers of the minister of finance, the annual produce (la cosecha) of the province of Caracas is estimated at a hundred and thirty-five thousand fanegas of cacao; thirty-three thousand of which are for home consumption, ten thousand for other Spanish colonies, seventy-seven thousand for the mother-country, fifteen thousand for the illicit commerce with the French, English, Dutch, and Danish colonies. From 1789 to 1793, the importation of cacao from Caracas into Spain was, on an average, seventy-seven thousand seven"
+   "evidence": "the annual pro- duce (la cosecha) of the-province of Caraccas is estimated at a hundred and thirty-five thousand fanegas of cacao ; thirty-three thousand of which are for home consumption; ten thousand for other Spanish colonies ; seventy-seven thousand for the mother-country ; fifteen thousand for the illicit commerce with the French, English, Dutch, and Danish colonies. [...] Report (MS. ) of the Count of Casa Valencia, counsellor in the Department of the Indies, to Don Pedro Varela, minister of Real Hacienda, on the commerce of Caraccas, the 13th June, 1797 (fol. 46)."
   },
   {
    "id": "flow_cacao_coffee_cotton_hides/obs/011",
    "metric": "cacao_smuggled",
    "group": "n/a",
-   "year": 1795,
+   "year": 1797,
    "value": 15000,
    "unit": "fanegas a year",
    "scope": "province of Caracas, official estimate",
-   "note": "Smuggled to French, English, Dutch and Danish colonies: 11 percent of the crop by the officials' own guess.",
+   "note": "From the same report of 13 June 1797. Smuggled to French, English, Dutch and Danish colonies: 11 percent of the crop by the officials' own guess.",
    "normalized": {
     "value": 750,
     "unit": "tonnes per year",
@@ -241,10 +242,11 @@
    "derived": true,
    "formula": "the source writes the number in words",
    "source_ids": [
+    "humboldt4",
     "humboldt2"
    ],
    "verification": "read_in_source",
-   "evidence": "In an official document, taken from the papers of the minister of finance, the annual produce (la cosecha) of the province of Caracas is estimated at a hundred and thirty-five thousand fanegas of cacao; thirty-three thousand of which are for home consumption, ten thousand for other Spanish colonies, seventy-seven thousand for the mother-country, fifteen thousand for the illicit commerce with the French, English, Dutch, and Danish colonies. From 1789 to 1793, the importation of cacao from Caracas into Spain was, on an average, seventy-seven thousand seven"
+   "evidence": "the annual pro- duce (la cosecha) of the-province of Caraccas is estimated at a hundred and thirty-five thousand fanegas of cacao ; thirty-three thousand of which are for home consumption; ten thousand for other Spanish colonies ; seventy-seven thousand for the mother-country ; fifteen thousand for the illicit commerce with the French, English, Dutch, and Danish colonies. [...] Report (MS. ) of the Count of Casa Valencia, counsellor in the Department of the Indies, to Don Pedro Varela, minister of Real Hacienda, on the commerce of Caraccas, the 13th June, 1797 (fol. 46)."
   },
   {
    "id": "flow_cacao_coffee_cotton_hides/obs/012",
@@ -1193,12 +1195,13 @@
    "value": 1400000,
    "unit": "hides in that year",
    "scope": "Río de la Plata",
-   "note": "Far above every other year. Probably cargoes held back by the war with Britain.",
+   "note": "Parish's figure, about 30 percent too high. A study that uses customs books, seen only in search results, has 1,069,578 hides for 1783 (rio_de_la_plata/obs/051). Parish names no register. In his edition of 1852 he calls the number extraordinary, ties it to the peace with England, and puts ordinary years at 700,000 to 800,000. Do not chart; see disputes.",
    "source_ids": [
-    "parish"
+    "parish",
+    "parish2"
    ],
    "verification": "read_in_source",
-   "evidence": "In 1783 no less than 1,400,000 hides were officially registered for exportation, besides a vast number clandestinely shipped"
+   "evidence": "In 1783 no less than 1,400,000 hides were officially registered for exportation, besides a vast number clandestinely shipped [...] Afterwards they rose to from 700,000 to 800,000 ; in one year, 1783, upon the conclusion of the peace with England, the extraordinary number of 1,400,000 were shipped for Europe."
   },
   {
    "id": "flow_cacao_coffee_cotton_hides/obs/060",
@@ -1753,6 +1756,30 @@
     "robins"
    ],
    "verification": "search_snippet"
+  },
+  {
+   "id": "flow_cacao_coffee_cotton_hides/obs/089",
+   "metric": "coffee_exports",
+   "group": "n/a",
+   "year": 1775,
+   "low": 13000000,
+   "high": 13900000,
+   "unit": "Dutch pounds",
+   "scope": "Suriname",
+   "note": "The scans print 13,?00,000: one digit cannot be read in either copy, so this is a range of readings, not an estimate. The year is garbled too; the row falls between 1774 and 1776. Raynal gives more for the same year; see disputes.",
+   "normalized": {
+    "low": 6422,
+    "high": 6867,
+    "unit": "tonnes per year",
+    "formula": "Dutch pounds x 0.494 kg"
+   },
+   "derived": true,
+   "formula": "13,?00,000 with any digit from 0 to 9 in the gap",
+   "source_ids": [
+    "essaib"
+   ],
+   "verification": "read_in_source",
+   "evidence": "I3>joo^ooo 733338"
   }
  ],
  "economy": [
@@ -1764,11 +1791,14 @@
    "rank": 1,
    "labour": "Native encomienda workers, then enslaved Africans",
    "destination": "Mexico first, then Spain; Curaçao by smuggling",
-   "text": "In the 17th century cacao moved the province from Native encomienda labour to African slavery.",
+   "text": "Across the Venezuelan provinces African slavery gradually overtook Native labour as the main workforce, but did not end it.",
+   "note": "Brito Figueroa writes of the whole country and gives no date. The change in Caracas province itself, its seventeenth-century date and the part cacao played are Ferry's, seen only in search results.",
    "source_ids": [
+    "brito1",
     "ferry"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "La mano de obra esclava —en el caso del territorio venezo- lano— sustituye progresivamente y en términos cualitativos la mano de obra de los indígenas, que no desaparece, subsiste, pero no como la fuerza productiva fundamental, sino como un com- plemento del trabajo de los esclavos"
   },
   {
    "id": "flow_cacao_coffee_cotton_hides/eco/002",
@@ -2391,30 +2421,30 @@
    "to": 1793,
    "value": 77719,
    "unit": "fanegas a year",
-   "text": "Cacao from Caracas landed in Spain, yearly average.",
+   "text": "Cacao from Caracas landed in Spain, yearly average, by the registers of the Spanish ports.",
+   "note": "By year: 78,406 fanegas in 1789, 74,089 in 1790, 71,500 in 1791, 87,656 in 1792 and 76,983 in 1793. Those average 77,727, not the printed 77,719, so one digit may be wrong in the book or the scan. The port of La Guaira recorded more cacao leaving; see disputes.",
    "normalized": {
     "value": 3886,
     "unit": "tonnes per year",
     "formula": "fanegas x 50 kg (Humboldt's weight; 110 Castilian lb)"
    },
-   "derived": true,
-   "formula": "the source writes the number in words",
    "source_ids": [
+    "humboldt4",
     "humboldt2"
    ],
    "verification": "read_in_source",
-   "evidence": "From 1789 to 1793, the importation of cacao from Caracas into Spain was, on an average, seventy-seven thousand seven hundred and nineteen fanegas a-year"
+   "evidence": "Accerding to the registers of the ports of Spain, the importation of cacao from Caraccas into the peninsula was in 1789 78,406 fanegas 88lbs. 1790 74,089 3 1791 71,500 43 1792 87,656 34 1793 — 76,983 — 4 Annual average 77,719 fanegas."
   },
   {
    "id": "flow_cacao_coffee_cotton_hides/flw/006",
    "commodity": "cacao (smuggled)",
    "from_place": "venezuela",
    "to_place": "dutch_antilles",
-   "from": 1795,
-   "to": 1795,
+   "from": 1797,
+   "to": 1797,
    "value": 15000,
    "unit": "fanegas a year",
-   "text": "An official guess at what was smuggled to French, English, Dutch and Danish colonies together. Drawn to the Dutch islands for the map only. The paper is undated.",
+   "text": "An official guess at what was smuggled to French, English, Dutch and Danish colonies together, from a report of 13 June 1797. Drawn to the Dutch islands for the map only.",
    "normalized": {
     "value": 750,
     "unit": "tonnes per year",
@@ -2423,10 +2453,11 @@
    "derived": true,
    "formula": "the source writes the number in words",
    "source_ids": [
+    "humboldt4",
     "humboldt2"
    ],
    "verification": "read_in_source",
-   "evidence": "In an official document, taken from the papers of the minister of finance, the annual produce (la cosecha) of the province of Caracas is estimated at a hundred and thirty-five thousand fanegas of cacao; thirty-three thousand of which are for home consumption, ten thousand for other Spanish colonies, seventy-seven thousand for the mother-country, fifteen thousand for the illicit commerce with the French, English, Dutch, and Danish colonies. From 1789 to 1793, the importation of cacao from Caracas into Spain was, on an average, seventy-seven thousand seven"
+   "evidence": "the annual pro- duce (la cosecha) of the-province of Caraccas is estimated at a hundred and thirty-five thousand fanegas of cacao ; thirty-three thousand of which are for home consumption; ten thousand for other Spanish colonies ; seventy-seven thousand for the mother-country ; fifteen thousand for the illicit commerce with the French, English, Dutch, and Danish colonies. [...] Report (MS. ) of the Count of Casa Valencia, counsellor in the Department of the Indies, to Don Pedro Varela, minister of Real Hacienda, on the commerce of Caraccas, the 13th June, 1797 (fol. 46)."
   },
   {
    "id": "flow_cacao_coffee_cotton_hides/flw/007",
@@ -2708,6 +2739,7 @@
    "value": 15387000,
    "unit": "French livres weight in that year",
    "text": "From 430 plantations. Sold in Holland for 8.6 million livres, a little more than their sugar.",
+   "note": "Raynal's figure. The colony's own export table gives less for 1775: between 13.0 and 13.9 million Dutch pounds, or 6,400 to 6,900 tonnes. See disputes.",
    "normalized": {
     "value": 7532,
     "unit": "tonnes per year",
@@ -2719,7 +2751,7 @@
     "raynal6"
    ],
    "verification": "read_in_source",
-   "evidence": "quinze mil- DES DEUX Indes: 403 lions trois cens quatre-vingt-fept mille livres pefant de café, qui furent ven"
+   "evidence": "quatre cens îiam & ré- trente plantations. En 1775, elles donnèrent tendue de . .... . . .., les dettes, vmgt-quatre millions trois cens vingt mule livres pefant de fucre brut, qui en Hollande furent vendues 8,333,400 livres i quinze mil- DES DEUX Indes: 403 lions trois cens quatre-vingt-fept mille livres pefant de café, qui furent vendues 8,580,934 iivres"
   },
   {
    "id": "flow_cacao_coffee_cotton_hides/flw/020",
@@ -2745,7 +2777,7 @@
   {
    "id": "flow_cacao_coffee_cotton_hides/flw/021",
    "commodity": "coffee (foreign, sold on)",
-   "from_place": "british_north_america",
+   "from_place": "united_states",
    "to_place": "europe",
    "from": 1796,
    "to": 1796,
@@ -3499,6 +3531,13 @@
    "url": "https://www.gutenberg.org/ebooks/7014"
   },
   {
+   "id": "humboldt4",
+   "citation": "Alexander von Humboldt and Aimé Bonpland, Personal Narrative, vol. 4, trans. Helen Maria Williams (London, 1819), pp. 238-241 on the cacao trade of Caracas",
+   "type": "primary",
+   "ref": "ia:personalnarrati4humb",
+   "url": "https://archive.org/details/personalnarrati4humb"
+  },
+  {
    "id": "humboldt_ns3",
    "citation": "Alexander von Humboldt, Political Essay on the Kingdom of New Spain, vol. 3, trans. John Black (London, 1811)",
    "type": "primary",
@@ -3802,6 +3841,31 @@
    "url": "https://www.gutenberg.org/ebooks/47169"
   },
   {
+   "id": "parish2",
+   "citation": "Woodbine Parish, Buenos Ayres and the Provinces of the Rio de la Plata, 2nd edition (London, 1852), p. 69",
+   "type": "secondary",
+   "ref": "ia:ajl5931.0001.001.umich.edu",
+   "url": "https://archive.org/details/ajl5931.0001.001.umich.edu"
+  },
+  {
+   "id": "biangardi",
+   "citation": "Nicolas Biangardi, 'Una nueva area para la region. Poblamiento y crecimiento economico en Maldonado (1755-1814)', Revista Uruguaya de Historia Economica 3:4 (2013), pp. 11-30, with a table after Juan Carlos Garavaglia (1987). Seen only as a search result",
+   "type": "secondary",
+   "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/4295/CONICET_Digital_Nro.4556_A.pdf?sequence=2&isAllowed=y"
+  },
+  {
+   "id": "camarda",
+   "citation": "Maximiliano Camarda, article on the merchants of the Rio de la Plata region, Historia Caribe 14:35 (2019), pp. 247-270. More than a million hides in 1783 and almost 700,000 in 1784. Seen only as a search result",
+   "type": "secondary",
+   "url": "https://www.redalyc.org/journal/937/93764708010/"
+  },
+  {
+   "id": "garavaglia1970",
+   "citation": "Juan Carlos Garavaglia, 'El comercio virreinal 1779-1784', thesis, Facultad de Filosofía y Letras, Universidad de Buenos Aires (1970), from the customs day books of Buenos Aires and Montevideo. Only its library record was seen, in search results",
+   "type": "secondary",
+   "url": "https://repositoriosdigitales.mincyt.gob.ar/vufind/Record/Filo_7dd3b72a3364369e3f25ff575e9d4b4b"
+  },
+  {
    "id": "azara_v",
    "citation": "Felix de Azara, Viajes por la America meridional, vol. II (Madrid, Calpe, 1923; Spanish translation of the French edition of 1809). Azara was in the region 1781-1801.",
    "type": "primary",
@@ -3893,7 +3957,7 @@
   },
   {
    "id": "ferry",
-   "citation": "Robert J. Ferry, The Colonial Elite of Early Caracas (Berkeley, 1989)",
+   "citation": "Robert J. Ferry, The Colonial Elite of Early Caracas (Berkeley, 1989). Seen as search results only",
    "type": "secondary",
    "url": "https://publishing.cdlib.org/ucpressebooks/view?docId=ft5r29n9wb"
   },
@@ -3945,20 +4009,28 @@
    "type": "primary",
    "ref": "ia:descripcionhist01azargoog",
    "url": "https://archive.org/details/descripcionhist01azargoog"
+  },
+  {
+   "id": "brito1",
+   "citation": "Federico Brito Figueroa, Historia economica y social de Venezuela, vol. 1 (Caracas: Universidad Central de Venezuela, 4th edition, 1979), pp. 83, 97",
+   "type": "secondary",
+   "ref": "ia:federico-brito-figueroa-historia-economica-y-social-de-venezuela-vol-I",
+   "url": "https://archive.org/details/federico-brito-figueroa-historia-economica-y-social-de-venezuela-vol-I"
   }
  ],
  "disputes": [
-  "Saint-Domingue coffee and cotton, 1788 or 1791. Edwards (1801) prints 68,151,180 lb of coffee and 6,286,126 lb of cotton as the exports of 1791, and the saint_domingue dossier follows him. The colony's own accounts, printed in Paris in 1790, give the same figures (68,151,181 and 6,286,126) for 1 January to 31 December 1788, with the same district rows. A book printed in 1790 cannot report 1791, so the 1791 label is wrong. It is wrong for the sugar and indigo in that table too. The flow_sugar dossier now uses 1788.",
+  "Saint-Domingue coffee and cotton, 1788 or 1791. Edwards (1801) prints 68,151,180 lb of coffee and 6,286,126 lb of cotton as the exports of 1791. The colony's own accounts, printed in Paris in 1790, give the same figures (68,151,181 and 6,286,126) for 1 January to 31 December 1788, with the same district rows. A book printed in 1790 cannot report 1791, so the 1791 label is wrong. It is wrong for the sugar and indigo in that table too. The flow_sugar and saint_domingue dossiers now use 1788.",
   "Saint-Domingue coffee in the 1770s. Hilliard put the 1774 crop at 29.7 million livres and called 48 million for 1775 far too high. Raynal lists 45.9 million landed in France in 1775, down to the pound. His figure reads like a customs count and is used here.",
   "Saint-Domingue coffee in 1788. Humboldt says 76.3 million livres were produced; the colony's accounts tax 68.2 million; the intendant's average for 1787-1789 is 71.7 million. Coffee was smuggled past the tax, so the lowest figure is a floor.",
   "Hides in the fleet of 1587. Acosta's English text gives 35,444 from Santo Domingo and 64,350 from New Spain. The central_mexico dossier has 64,340 (Humboldt quoting Acosta) and santo_domingo has 'more than 35,000' (Moreau). They are one source copied three ways.",
-  "Río de la Plata hides. Azara says exports never passed 800,000 a year. Wilcocke prints 825,609 to Spain alone in 1792, and Parish 1,400,000 registered in 1783. Azara's own average for 1792-1796 is 758,117. The 1783 figure is probably several years' cargo.",
-  "How much Caracas cacao was smuggled. For 1700-1728 D'Ascoli sets a crop of 59,100 fanegas against 19,090 legally exported, so up to two thirds left by other ways or was drunk at home. An official paper of about the 1790s guesses 15,000 of 135,000, or 11 percent. The Company's own book says smugglers and other traders took out more cacao than it did.",
+  "Río de la Plata hides in 1783. Parish says 1,400,000 were registered that year, an extraordinary number that he ties to the peace with England. Azara, who lived there, says exports never passed 800,000 a year. Neither fits the customs books. Studies that use them, seen only in search results, have 1,069,578 for 1783 (Biangardi, after Garavaglia) and almost 700,000 for 1784 (Camarda, who says the peak made up for shipments lost in the war). The library record of Garavaglia's own thesis gives 1,064,978 for 1783. So Parish is about 30 percent too high. Azara's limit is too low: Wilcocke also prints 825,609 to Spain alone in 1792. Azara's average for 1792-1796, 758,117, is the ordinary level.",
+  "How much Caracas cacao was smuggled. For 1700-1728 D'Ascoli sets a crop of 59,100 fanegas against 19,090 legally exported, so up to two thirds left by other ways or was drunk at home. An official report of 1797 guesses 15,000 of 135,000, or 11 percent. The Company's own book says smugglers and other traders took out more cacao than it did.",
   "Whether smuggling built the cacao trade. Humboldt says Dutch smugglers from Curaçao woke up cacao growing after 1650. Arcila Farías thought this wrong, because the treasury books show exports as early as 1607. D'Ascoli answers that those early exports were tiny.",
   "Caracas cacao in the 1600s. García Peláez says 15,000 to 25,000 fanegas a year. The treasury books in D'Ascoli show 1,224 in 1664, 792 in 1687 and 23,470 in the best year, 1683. The low years are either real or heavily smuggled.",
-  "Maranhão cotton about 1770. Gaioso says exports had grown to only 4,055 arrobas by 1771 (poor scan). The Company's records in Dias show 25,470 in 1769 and 15,542 in 1770. The Company figures are used here.",
+  "Maranhão cotton, 1760-1771. Gaioso has 651 arrobas for 1760. Dias prints 6,510, ten times as much, probably a slip: another table has 130 bags for that year, and a bag held about 5 arrobas. For 1771 Gaioso's 4,055 seems to be the cargo of the one ship he counts. Dias, from the Company's own papers, names three ships and has 12,015. He also has 25,470 for 1769 and 15,542 for 1770. Simonsen's 25,473 for 1771, seen only in a search result, may be a misplaced year. We use Gaioso for 1760 and Dias for 1769 to 1777. The full series and its doubts are in the maranhao_para dossier.",
   "Health at Almadén. Bowles (1775), writing for the Spanish government, said the convicts did light work and enjoyed 'robust health'. A search result gives 24 percent dead before release in 1566-1593. Bowles wrote about a later time, but his is an official defence.",
-  "Caracas cacao about 1789-1793. Humboldt's average landed in Spain is 77,719 fanegas a year. The La Guaira customs books, also printed by Humboldt and used in the venezuela dossier, show 103,855 fanegas leaving that one port in 1789 and 100,592 leaving for Spain in 1792. The gap is unexplained. Do not put the two on one line."
+  "Caracas cacao, 1789-1793: landed in Spain, or shipped from La Guaira? Humboldt prints both from customs registers. The ports of Spain counted 78,406 fanegas in 1789 and 87,656 in 1792, and 77,719 a year on average. The one port of La Guaira counted 103,855 leaving in 1789 (another volume prints 103,655) and 100,592 in 1792. The 1789 figure does not say where the cargoes went, so it proves little. The 1792 figure is for Spain alone, so about 13,000 fanegas, an eighth of what was shipped, do not appear on arrival that year. Humboldt saw the mismatch himself and gave no cause. Cargo still at sea when the year ended may be part of it, but that is our guess. Do not put the two on one line.",
+  "Suriname coffee in 1775. Raynal says the colony sent 15,387,000 French pounds to Holland, about 7,500 tonnes. The export table in the Essai historique, printed in the colony in 1788, has between 13.0 and 13.9 million Dutch pounds for that year, about 6,400 to 6,900 tonnes; one digit cannot be read in either scan. So Raynal is 10 to 17 percent higher. He also has more cacao (790,854 pounds against 733,338) and far more cotton (970,000 against about 144,000). The passages we read do not explain it. Use one source per line; the Essai is the only long series here."
  ],
  "gaps": [
   "No poundage for cacao shipped from Curaçao to Amsterdam. Wim Klooster's dataset of cacao ships, 1701-1755, was found but could not be opened. It would measure the largest smuggled flow here.",

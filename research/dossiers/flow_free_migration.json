@@ -12,7 +12,7 @@
  },
  "name": "European migration",
  "kind": "flow",
- "summary": "Between 1492 and about 1800, somewhere between 1.5 and 2.6 million Europeans crossed to the Americas. In the same three centuries about 7.3 million enslaved Africans were landed there. So the typical newcomer was an African captive, not a European settler. Europeans moved in very different ways. Spain licensed and screened its emigrants in Seville. Portugal used convicts and island families, then tried to stop a rush to the gold mines. England let private merchants sell the labour of indentured servants and convicts. French workers signed for three years, and many went home. Germans sailed on credit and were sold from the ship in Philadelphia. In the thirteen British colonies after 1700, about half of the Europeans arrived as servants or convicts. Their service was often brutal, but it ended, and their children were born free. Slavery had no end and passed to the children. Shipowners, recruiters and planters took most of the profit. The land the migrants were promised belonged to Native nations.",
+ "summary": "One estimate has about 1.5 million Europeans leaving for the Americas by 1800, but it leaves out Spain after 1650 and Portugal after 1700. Another has about 2.6 million by 1820. By 1800 about 7.3 million enslaved Africans had been landed there. So the typical newcomer was an African captive, not a European settler. Europeans moved in very different ways. Spain licensed and screened its emigrants in Seville. Portugal used convicts and island families, then tried to stop a rush to the gold mines. England let private merchants sell the labour of indentured servants and convicts. French workers signed for three years, and many went home. Germans sailed on credit and were sold from the ship in Philadelphia. In the thirteen British colonies after 1700, about half of the Europeans arrived as servants or convicts. Their service was often brutal, but it ended, and their children were born free. Slavery had no end and passed to the children. Shipowners, recruiters and planters took most of the profit. The land the migrants were promised belonged to Native nations.",
  "observations": [
   {
    "id": "flow_free_migration/obs/001",
@@ -233,7 +233,7 @@
    "value": 6787,
    "unit": "people",
    "scope": "pennsylvania",
-   "note": "Twenty-two ships: the peak year. Counted from the ship lists. It corrects the 7,049 and 12,000 in the Pennsylvania dossier.",
+   "note": "Twenty-two ships: the peak year. Counted from the ship lists. Older books give 25 ships and 7,049 or 12,000 people. The Pennsylvania dossier holds this same figure; do not add.",
    "source_ids": [
     "strass"
    ],
@@ -755,17 +755,19 @@
   },
   {
    "id": "flow_free_migration/obs/039",
-   "metric": "Europeans crossing to the Americas, low estimate",
+   "metric": "Europeans leaving for the Americas, low estimate",
    "group": "european",
    "year": 1800,
    "value": 1500000,
    "unit": "people, 1500-1800, about",
    "scope": "n/a",
-   "note": "Altman and Horn, 1991. Set it against the 2.6 million to 1820 in the other table; see disputes.",
+   "note": "Altman and Horn, 1991. Their table adds up to 1,410,000 emigrants for 1500-1783: Spain 437,000, Portugal 100,000, Britain 722,000, Germany 100,000 and France 51,000. It has no Spaniards after 1650 and no Portuguese after 1700, so it cannot be a full total. See disputes for the higher table.",
    "source_ids": [
-    "altman"
+    "altman",
+    "encyc_atl"
    ],
    "verification": "search_snippet",
+   "evidence": "Approximately one and a half million Europeans settled in the New World between 1500 and 1800. (See table 1.1.) [...] TABLE 1.1. Approximate Numbers of European Emigrants to America, 1500-1783. [Rows as given in search results: Spain 437,000, 1500-1650; Portugal 100,000, 1500-1700; Britain 400,000, 1607-1700, and 322,000, 1700-1780; France 51,000, 1608-1760; Germany 100,000, 1683-1783; total 1,410,000, 1500-1783]",
    "normalized": {
     "value": 4983,
     "unit": "people per year",
@@ -810,19 +812,19 @@
    "metric": "Europeans leaving for the Americas, all nations",
    "group": "european",
    "year": 1760,
-   "value": 1300000,
-   "unit": "people, 1640-1760, about",
+   "value": 1263000,
+   "unit": "people, 1640-1760",
    "scope": "n/a",
-   "note": "Great Britain 592,000. The rows for other nations were cut off in the search result.",
+   "note": "By nation: Great Britain 592,000, Portugal 300,000, Spain 160,000, Germany 97,000, France 96,000, Netherlands 18,000. Encyclopedia.com rounds the total to 1.3 million.",
    "source_ids": [
     "wiki",
     "encyc"
    ],
    "verification": "search_snippet",
    "normalized": {
-    "value": 10744,
+    "value": 10438,
     "unit": "people per year",
-    "formula": "1,300,000 / 121 years"
+    "formula": "1,263,000 / 121 years"
    }
   },
   {
@@ -1496,13 +1498,15 @@
    "value": 200000,
    "unit": "people",
    "text": "Modern estimate, and a weak one: Portugal has no run of passenger lists. The table counts all of the Americas; nearly all went to Brazil.",
+   "note": "Altman and Horn's table has only 100,000 for 1500-1700. See disputes.",
    "normalized": {
     "value": 1342,
     "unit": "people per year",
     "formula": "200,000 / 149 years"
    },
    "source_ids": [
-    "wiki"
+    "wiki",
+    "altman"
    ],
    "verification": "search_snippet"
   },
@@ -1535,7 +1539,8 @@
    "to": 1643,
    "value": 21200,
    "unit": "people, about",
-   "text": "The Puritan migration to New England in 298 ships. The same figure is in the Massachusetts dossier: do not add.",
+   "text": "The Puritan migration to New England in 298 ships.",
+   "note": "The same figure is in the Massachusetts dossier: count it once.",
    "normalized": {
     "value": 1325,
     "unit": "people per year",
@@ -1556,7 +1561,8 @@
    "to": 1671,
    "value": 1500,
    "unit": "people per year, about",
-   "text": "Governor Berkeley's figure, written in words. Already in the Virginia dossier: do not add.",
+   "text": "Governor Berkeley's estimate in 1671 for the seven years before: about 1,500 servants a year. Most were English, few were Scots and fewer Irish.",
+   "note": "The figure is written in words. The same estimate is in the Virginia dossier and in table_us_population: count it once.",
    "normalized": {
     "value": 1500,
     "unit": "people per year",
@@ -1566,7 +1572,7 @@
     "hening2"
    ],
    "verification": "read_in_source",
-   "evidence": "Yearly, we suppose there comes in, of ser- vants, about fifteen hundred, of which, most are Eng- lish"
+   "evidence": "Yearly, we suppose there comes in, of ser- vants, about fifteen hundred, of which, most are Eng- lish, (eyv Scotch, and fewer Irish"
   },
   {
    "id": "flow_free_migration/flw/006",
@@ -1597,7 +1603,8 @@
    "to": 1775,
    "value": 65040,
    "unit": "people, estimated",
-   "text": "From the Rhine lands and Switzerland through Rotterdam. Nearly half came in 1749-1754. The Pennsylvania dossier holds single years: do not add.",
+   "text": "From the Rhine lands and Switzerland through Rotterdam. Nearly half came in 1749-1754.",
+   "note": "The Pennsylvania dossier holds the arrivals of 1749, which are part of this total: do not add.",
    "normalized": {
     "value": 1327,
     "unit": "people per year",
@@ -2183,7 +2190,7 @@
   },
   {
    "id": "wiki",
-   "citation": "\"European immigration to the Americas\", Wikipedia (table of emigrants by nation and period; seen only as search results, some rows cut off)",
+   "citation": "\"European immigration to the Americas\", Wikipedia (table of emigrants by nation and period; seen only as search results)",
    "type": "secondary",
    "url": "https://en.wikipedia.org/wiki/European_immigration_to_the_Americas"
   },
@@ -2195,9 +2202,15 @@
   },
   {
    "id": "altman",
-   "citation": "Ida Altman and James Horn, eds., To Make America: European Emigration in the Early Modern Period (1991) (publisher page, seen as a search result)",
+   "citation": "Ida Altman and James Horn, eds., To Make America: European Emigration in the Early Modern Period (1991) (lending copy, not opened; a sentence of the introduction and the title of table 1.1 seen in the Internet Archive's search results, the rows of the table in web search results)",
    "type": "secondary",
-   "url": "https://www.ucpress.edu/flyer/books/to-make-america/paper"
+   "url": "https://archive.org/details/tomakeamericaeur0000unse"
+  },
+  {
+   "id": "encyc_atl",
+   "citation": "\"Atlantic Ocean\", Encyclopedia.com, with a table of migrants that takes its European figures from Altman and Horn, table 1.1 (seen as a search result)",
+   "type": "secondary",
+   "url": "https://www.encyclopedia.com/places/oceans-continents-and-polar-regions/oceans-and-continents/atlantic-ocean"
   },
   {
    "id": "evirginia",
@@ -2261,11 +2274,11 @@
   }
  ],
  "disputes": [
-  "All Europeans who crossed before about 1800: Altman and Horn (1991) say about 1.5 million; the table repeated by Wikipedia and Encyclopedia.com gives about 2.6 million to 1820. The end dates differ, but that explains only part of the gap. Both were seen as search results. Show a range.",
-  "Spain: a new working paper says a little more than 250,000 for 1492-1830. The Wikipedia table has 190,000 for 1492-1640 alone. Magnus Mörner's older figure of 437,669 for 1504-1650 (from memory) was built on ship tonnage. The 36,568 register entries for 1509-1599 are a floor, not a total.",
+  "All Europeans who came before about 1800. There are two tables, and both count emigrants. Altman and Horn (1991) have 1,410,000 for 1500-1783, which their text rounds up to one and a half million by 1800: Spain 437,000 (1500-1650), Portugal 100,000 (1500-1700), Britain 400,000 (1607-1700) and 322,000 (1700-1780), France 51,000 (1608-1760), Germany 100,000 (1683-1783). The table repeated by Wikipedia and Encyclopedia.com has 2,580,000 for 1492-1820 (446,000 + 1,263,000 + 871,000). Two things make up most of the gap of 1,170,000. The first is Portugal, about 505,000: Altman and Horn stop at 1700 and have only 100,000 up to then, where the other table already has 200,000 by 1640. The second is Britain, about 535,000: the other table runs on to 1820 and has 615,000 British emigrants after 1760. For Spain it is the other way round. Altman and Horn have 437,000 by 1650 and nothing later, because they found virtually no estimates; the other table has 190,000 by 1640. Both tables were seen only as search results. Show each with its own dates, and do not average.",
+  "Spain: a new working paper says a little more than 250,000 for 1492-1830. The Wikipedia table has 190,000 for 1492-1640 alone. Magnus Mörner's older figure of 437,669 for 1504-1650 (from memory) was built on ship tonnage; Altman and Horn's table has 437,000 for 1500-1650. The 36,568 register entries for 1509-1599 are a floor, not a total.",
   "Spain in the eighteenth century: search results gave 52,500 emigrants, a third of them illegal, under 100,000, and even 800,000, from different historians. The pages were not opened, so none is used as an observation.",
   "Germans to Philadelphia, all years: Robert Proud, about 39,000 to 1776 (Pennsylvania dossier); Strassburger and Hinke, about 65,040 for 1727-1775. The second rests on named ship lists plus a multiplier of 2.5 for ships with no passenger total.",
-  "Germans to Philadelphia, 1749: 25 ships and 7,049 people, or 12,000 (Pennsylvania dossier), against 22 ships and 6,787 counted from the lists. For 1750 a newspaper gives 4,317 registered; the lists add up to 3,984 on fourteen ships.",
+  "Germans to Philadelphia, 1749: older books give 25 ships and 7,049 people (Diffenderffer) or 12,000 (Proud); the lists show 22 ships and 6,787. For 1750 a newspaper gives 4,317 registered; the lists add up to 3,984 on fourteen ships.",
   "Convicts: Butler (1896) reports one estimate of about 50,000 in all; the Maryland dossier has 400 to 500 a year and at least 20,000 for that colony; Fogleman has about 52,200 for all thirteen colonies in 1700-1775. They fit together if Maryland took about two in five.",
   "Canada: the old count of about 10,000 French settlers for 1608-1760 counted those who stayed. Boleda finds at least 30,000 arrivals. A search result also credits Yves Landry with about 33,500 who spent at least one winter. Two out of three did not found a family there.",
   "Kourou, 1763-1765: Malouet put the dead at fourteen thousand, Ternaux-Compans repeats it, and the Guianas dossier has 9,000 to 14,000 deaths among perhaps 11,000 to 12,000 migrants. Fourteen thousand dead cannot be right if only 12,000 went.",
@@ -2273,7 +2286,7 @@
  ],
  "gaps": [
   "Portugal: no passenger lists survive as a series. The often repeated 600,000 emigrants of the eighteenth century (Magalhães Godinho, from memory) could not be confirmed. Godinho's article and the passport records in Lisbon would settle how far to trust it.",
-  "The rows for Portugal, Spain, France, Germany and the Netherlands in 1640-1760 were cut off in every search result. The table in David Eltis, ed., Coerced and Free Migration (2002) would fill them.",
+  "The printed tables behind the two totals for all Europeans. Both were read only in search results: table 1.1 in Altman and Horn's To Make America (1991), a lending copy, and a table by nation for 1492-1820, probably from David Eltis, ed., Coerced and Free Migration (2002). The books would confirm the rows and show how each was worked out. What is missing most is a firm total for Portugal, and for Spain after 1650.",
   "People who went back. Only scraps were found: register entries for people returning to the Indies, Louisiana's 2,000 lost or returned, and the Canadian gap between arrivals and settlers. Auke Jacobs on Seville and Leslie Choquette on France would help.",
   "Illegal passage from Spain and Portugal: deserting sailors and soldiers, false servants, bought licences. Auke Jacobs, Los movimientos migratorios entre Castilla e Hispanoamérica (1995), is the study to use.",
   "The Dutch: no total was found for New Netherland, Suriname or the islands. Klooster calls the flow to New Netherland unimpressive, with hundreds a year only at the end. His paper and Jaap Jacobs, New Netherland (2005), have the numbers.",
@@ -2405,7 +2418,7 @@
      "group": "european",
      "from": 1640,
      "to": 1760,
-     "value": 10744
+     "value": 10438
     },
     {
      "group": "european",

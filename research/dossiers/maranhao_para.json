@@ -1,7 +1,7 @@
 {
  "id": "maranhao_para",
  "id_counter": {
-  "obs": 49,
+  "obs": 69,
   "eco": 9,
   "life": 15,
   "rel": 15,
@@ -248,7 +248,7 @@
    "value": 47410,
    "unit": "persons",
    "scope": "Captaincy of Maranhao",
-   "note": "Official population map, as cited in a modern article. Such maps missed independent nations and people who hid.",
+   "note": "Official population map, as cited in a modern article. Such maps missed independent nations and people who hid. Piaui is not in it.",
    "source_ids": [
     "rebep2017"
    ],
@@ -259,11 +259,15 @@
    "metric": "population",
    "group": "total",
    "year": 1787,
-   "value": 99000,
-   "unit": "persons, approximate",
-   "scope": "Captaincy of Maranhao",
-   "note": "Seen only in a search result. It does not fit well with 78,690 for 1798, so the areas counted probably differ.",
+   "value": 98743,
+   "unit": "persons",
+   "scope": "Captaincies of Maranhao and Piaui together",
+   "note": "A population map made for Governor Jose Teles da Silva. Sousa dates it to 1787. A search result for Pelegrino's dissertation says the same governor ordered a count in 1783, so the year is not certain. Maranhao alone had 61,699 of these people and Piaui 37,044. Do not compare it with the 1777 or 1798 totals, which leave Piaui out.",
+   "derived": true,
+   "formula": "57,556 enslaved + 1,145 freed Black people and mulattoes + 9,804 Indigenous + 30,238 white = 98,743",
    "source_ids": [
+    "sousa2026",
+    "pelegrino2023",
     "enslaved_jsdp"
    ],
    "verification": "search_snippet"
@@ -273,10 +277,10 @@
    "metric": "population",
    "group": "total",
    "year": 1798,
-   "value": 78690,
+   "value": 78694,
    "unit": "persons",
    "scope": "Captaincy of Maranhao",
-   "note": "Official population map, as cited in a modern article.",
+   "note": "Official population map, as cited in a modern article. Its six groups add up to 78,694. Other works print 78,690, 78,860 or 83,620.",
    "source_ids": [
     "rebep2017"
    ],
@@ -287,10 +291,10 @@
    "metric": "population",
    "group": "total",
    "year": 1821,
-   "value": 152000,
-   "unit": "persons, approximate",
+   "value": 152634,
+   "unit": "persons",
    "scope": "Province of Maranhao",
-   "note": "Just after the period. It shows the cotton boom's effect.",
+   "note": "Just after the period. It shows the cotton boom's effect. Another work prints 152,893.",
    "source_ids": [
     "rebep2017"
    ],
@@ -301,11 +305,14 @@
    "metric": "share of population",
    "group": "african_all",
    "year": 1787,
-   "value": 59,
+   "value": 59.4,
    "unit": "percent",
-   "scope": "Captaincy of Maranhao",
-   "note": "From a 1787 census. The search result calls the group Black.",
+   "scope": "Captaincies of Maranhao and Piaui together",
+   "note": "57,556 enslaved people and 1,145 freed Black people and mulattoes. Maranhao and Piaui are counted together, so this is not the share in Maranhao alone.",
+   "derived": true,
+   "formula": "(57,556 + 1,145) / 98,743",
    "source_ids": [
+    "sousa2026",
     "enslaved_jsdp"
    ],
    "verification": "search_snippet"
@@ -315,11 +322,14 @@
    "metric": "share of population",
    "group": "european",
    "year": 1787,
-   "value": 30,
+   "value": 30.6,
    "unit": "percent",
-   "scope": "Captaincy of Maranhao",
-   "note": "From the same 1787 census.",
+   "scope": "Captaincies of Maranhao and Piaui together",
+   "note": "30,238 white people. Maranhao and Piaui are counted together.",
+   "derived": true,
+   "formula": "30,238 / 98,743",
    "source_ids": [
+    "sousa2026",
     "enslaved_jsdp"
    ],
    "verification": "search_snippet"
@@ -329,11 +339,14 @@
    "metric": "share of population",
    "group": "indigenous",
    "year": 1787,
-   "value": 10,
+   "value": 9.9,
    "unit": "percent",
-   "scope": "Captaincy of Maranhao",
-   "note": "Counted residents only. Independent nations inland are missing.",
+   "scope": "Captaincies of Maranhao and Piaui together",
+   "note": "9,804 people. Counted residents only. Independent nations inland are missing. Maranhao and Piaui are counted together.",
+   "derived": true,
+   "formula": "9,804 / 98,743",
    "source_ids": [
+    "sousa2026",
     "enslaved_jsdp"
    ],
    "verification": "search_snippet"
@@ -496,9 +509,14 @@
    "value": 651,
    "unit": "arrobas (about 14.7 kg each)",
    "scope": "Sao Luis do Maranhao",
-   "note": "First year of the Company's cotton shipments. Gaioso and Simonsen agree here.",
+   "note": "The first year in Gaioso and Dias. Dias prints 6,510, ten times as much, which looks like a slip. Viveiros's table has 130 bags for this year, and a bag held about 5 arrobas, so 651 fits and 6,510 does not. A recent study also has 651, with small loads already in 1758 (179 arrobas) and 1759 (1,546); we saw it only in search results.",
+   "derived": true,
+   "formula": "the scan prints '65 1'",
    "source_ids": [
-    "gaioso"
+    "gaioso",
+    "viveiros1",
+    "melomartins",
+    "dias1"
    ],
    "verification": "read_in_source",
    "evidence": "pois principiando por 65 1 arrobas"
@@ -742,6 +760,310 @@
    ],
    "verification": "read_in_source",
    "evidence": "g com o preço de 200:000 r.s, 0260 cab. que forão vendidas de 160 até 1 55 .000 reis"
+  },
+  {
+   "id": "maranhao_para/obs/050",
+   "metric": "population",
+   "group": "total",
+   "year": 1787,
+   "value": 61699,
+   "unit": "persons",
+   "scope": "Captaincy of Maranhao, without Piaui",
+   "note": "Part of the 98,743 counted for Maranhao and Piaui together. It fits between the counts of 1777 and 1798. The year may be 1783; see obs/017.",
+   "source_ids": [
+    "pelegrino2023"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "maranhao_para/obs/051",
+   "metric": "population",
+   "group": "european",
+   "year": 1798,
+   "value": 24273,
+   "unit": "persons",
+   "scope": "Captaincy of Maranhao",
+   "note": "Listed as white. Part of the total of 78,694.",
+   "source_ids": [
+    "rebep2017"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "maranhao_para/obs/052",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1798,
+   "value": 36877,
+   "unit": "persons",
+   "scope": "Captaincy of Maranhao",
+   "note": "About 47 percent of the total of 78,694.",
+   "derived": true,
+   "formula": "30,639 enslaved Black + 6,238 enslaved mulatto",
+   "source_ids": [
+    "rebep2017"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "maranhao_para/obs/053",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1798,
+   "value": 13620,
+   "unit": "persons",
+   "scope": "Captaincy of Maranhao",
+   "note": "Mostly people listed as free mulattoes. Part of the total of 78,694.",
+   "derived": true,
+   "formula": "1,332 free Black + 12,288 free mulatto",
+   "source_ids": [
+    "rebep2017"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "maranhao_para/obs/054",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1798,
+   "value": 3924,
+   "unit": "persons",
+   "scope": "Captaincy of Maranhao",
+   "note": "\"Domestic Indians\", people inside colonial society. Independent nations are missing. Part of the total of 78,694.",
+   "source_ids": [
+    "rebep2017"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "maranhao_para/obs/055",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1761,
+   "value": 2022,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From a study of cargo records, seen only in a search result. Dias prints 5,197, but Viveiros has 385 bags for this year, about 1,925 arrobas at 5 a bag. See disputes.",
+   "source_ids": [
+    "martinsmelo2018",
+    "viveiros1",
+    "dias1"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "maranhao_para/obs/056",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1762,
+   "value": 3396,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78. Doubtful: the scan of Viveiros's table seems to have 1,436 bags, which would be about 7,200 arrobas.",
+   "source_ids": [
+    "dias1",
+    "viveiros1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1760 6.510 - 1761 5.197 - 1762 3.396 - 1763 3.659 - 1764 6.476 - 1765 7.521"
+  },
+  {
+   "id": "maranhao_para/obs/057",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1763,
+   "value": 3659,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78.",
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1760 6.510 - 1761 5.197 - 1762 3.396 - 1763 3.659 - 1764 6.476 - 1765 7.521"
+  },
+  {
+   "id": "maranhao_para/obs/058",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1764,
+   "value": 6476,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78. Doubtful: Viveiros has 709 bags for this year, which would be about 3,500 arrobas.",
+   "source_ids": [
+    "dias1",
+    "viveiros1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1760 6.510 - 1761 5.197 - 1762 3.396 - 1763 3.659 - 1764 6.476 - 1765 7.521"
+  },
+  {
+   "id": "maranhao_para/obs/059",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1765,
+   "value": 7521,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78.",
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1760 6.510 - 1761 5.197 - 1762 3.396 - 1763 3.659 - 1764 6.476 - 1765 7.521"
+  },
+  {
+   "id": "maranhao_para/obs/060",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1766,
+   "value": 11217,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78.",
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "transpor- tando para Lisboa 11.217 arrôbas de algodão, 200 de cacau, 7 de café e 580 cepos de madeiras de lei"
+  },
+  {
+   "id": "maranhao_para/obs/061",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1767,
+   "value": 12705,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78.",
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1767 12.705 225 1768 23.810 273 1769 25.470 555 1770 15.542 627 vn 12.015 8.133 172 37.236 30.217"
+  },
+  {
+   "id": "maranhao_para/obs/062",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1768,
+   "value": 23810,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78.",
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1767 12.705 225 1768 23.810 273 1769 25.470 555 1770 15.542 627 vn 12.015 8.133 172 37.236 30.217"
+  },
+  {
+   "id": "maranhao_para/obs/063",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1771,
+   "value": 12015,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78. Three ships called, and they took rice first. Another study has 12,141 (search result). Gaioso's 4,055 seems to be the cargo of one ship; see disputes.",
+   "source_ids": [
+    "dias1",
+    "martinsmelo2018",
+    "gaioso"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1767 12.705 225 1768 23.810 273 1769 25.470 555 1770 15.542 627 vn 12.015 8.133 172 37.236 30.217"
+  },
+  {
+   "id": "maranhao_para/obs/064",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1772,
+   "value": 37236,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78.",
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1767 12.705 225 1768 23.810 273 1769 25.470 555 1770 15.542 627 vn 12.015 8.133 172 37.236 30.217"
+  },
+  {
+   "id": "maranhao_para/obs/065",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1773,
+   "value": 40813,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78.",
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "carregações figuram 57.465 arrôbas de arroz e 40.813 algodão"
+  },
+  {
+   "id": "maranhao_para/obs/066",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1774,
+   "value": 20994,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78.",
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "74 20.994 50.920 1775 25.886 109.599 1776 25.521 75.154 W77 40.553 144.845 1778 38.051 129.032 SOMA 362.572 607.045"
+  },
+  {
+   "id": "maranhao_para/obs/067",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1775,
+   "value": 25886,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78.",
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "74 20.994 50.920 1775 25.886 109.599 1776 25.521 75.154 W77 40.553 144.845 1778 38.051 129.032 SOMA 362.572 607.045"
+  },
+  {
+   "id": "maranhao_para/obs/068",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1776,
+   "value": 25521,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78.",
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "74 20.994 50.920 1775 25.886 109.599 1776 25.521 75.154 W77 40.553 144.845 1778 38.051 129.032 SOMA 362.572 607.045"
+  },
+  {
+   "id": "maranhao_para/obs/069",
+   "metric": "cotton exports",
+   "group": "n/a",
+   "year": 1778,
+   "value": 38051,
+   "unit": "arrobas (about 14.7 kg each)",
+   "scope": "Sao Luis do Maranhao",
+   "note": "From Dias's yearly table for 1760-78. Last year of the Company's fleet.",
+   "source_ids": [
+    "dias1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "74 20.994 50.920 1775 25.886 109.599 1776 25.521 75.154 W77 40.553 144.845 1778 38.051 129.032 SOMA 362.572 607.045"
   }
  ],
  "economy": [
@@ -821,7 +1143,7 @@
    ],
    "recalled_part": "British mills were the main final market by the 1790s.",
    "verification": "read_in_source",
-   "evidence": "a exportação media do algodão , nos ditos 8 annos , foi de 423i4 i sacas , com 226898 arrobas 16 libras de algodão em pluma, hum anno por outro"
+   "evidence": "pois principiando por 65 1 arrobas [...] sacas de algodão com 635io arrobas 1 5 libras em pluma [...] a exportação media do algodão , nos ditos 8 annos , foi de 423i4 i sacas , com 226898 arrobas 16 libras de algodão em pluma, hum anno por outro"
   },
   {
    "id": "maranhao_para/eco/006",
@@ -1655,13 +1977,15 @@
    "id": "maranhao_para/evt/007",
    "year": 1727,
    "title": "Ajuricaba dies",
-   "text": "Manao leader Ajuricaba was captured and shipped to Belem in chains. He and his men rose up in the canoe, and he jumped overboard. Fifty years later people on the Rio Negro still expected him to return.",
+   "text": "Manao leader Ajuricaba was captured and shipped to Belem in chains. He and his men rose up in the canoe, and he jumped overboard. A Portuguese judge wrote nearly fifty years later that his people had gone on waiting for him to return.",
+   "note": "The year is firm. The governor reported the capture and the death to the king from Belem on 26 September 1727. Hemming writes that the war party left in 1728, but he quotes this same letter. A second war party, against the Mayapena, was to leave that December.",
    "source_ids": [
+    "gama1727",
     "hemming",
     "sampaio"
    ],
    "verification": "read_in_source",
-   "evidence": "rose up in the canoe in which they were coming in chains, and tried to kill the soldiers"
+   "evidence": "Vindo dito Ajuricaba prezo para esta praça, e ainda dentro do seu rio se levantarâo na Canoa em que vinhâo em grilhôes, e quizerâo matar os soldados, e postos estes em Armas, acotillados huns, e mortos outros, se deitou dito Ajuricaba ao mar, e outro Principal, e nâo apareserâo mortos nem vivos [...] Bellem do Para, 26 de septembro de 1727. [...] todos os seus vassallos, e os mais da sua nação, que lhe tributavão ornais fiel amor, e obediência, com a illuzão , que fazem na fantazia estas razões , parecendo-lhe quasi impossível que elle morresse, pelo dezejo que conservavão da sua vida, esperavão por elle, como pela vinda de EIRei D. Sebastião esperão os nossos sebastianistas."
   },
   {
    "id": "maranhao_para/evt/008",
@@ -1989,20 +2313,58 @@
    "citation": "Dias, Bombardi and Costa, article on the size of the incorporated Native population of Amazonia, 1680-1750, Revista de Historia, 2020 (seen in search results)",
    "type": "secondary",
    "url": "https://scielo.br/j/rh/a/KKY5mJbx9VZ9Ynq7Wm6VYwN/abstract/?lang=en"
+  },
+  {
+   "id": "gama1727",
+   "citation": "Joao da Maia da Gama, governor of Maranhao, letter to the king, Belem, 26 September 1727, no. 30 in Limites entre le Bresil et la Guyane anglaise, Annexes du premier memoire du Bresil, vol. 1, Documents d'origine portugaise (1903), pp. 36-38",
+   "type": "primary",
+   "ref": "ia:annexesdupremie00baragoog",
+   "url": "https://archive.org/details/annexesdupremie00baragoog"
+  },
+  {
+   "id": "sousa2026",
+   "citation": "Luis Carlos Albano Duarte Sousa, 'Coreografia povoada: cartografia historica, politica e ambiente na disputa da serra da Ibiapaba entre Piaui e Ceara', Historia, Ciencias, Saude-Manguinhos 33 (2026). It prints the four groups of the 1787 map. Read in full, but not through the project's text checker",
+   "type": "secondary",
+   "url": "https://doi.org/10.1590/S0104-59702026000100011"
+  },
+  {
+   "id": "pelegrino2023",
+   "citation": "Alexandre de Carvalho Pelegrino, Bonds of Belonging: Slaving, Indigeneity, and Race in Amazonia (Maranhao, Brazil, 1688-1798), dissertation, Vanderbilt University, 2023. Seen only as a search result",
+   "type": "secondary",
+   "url": "https://ir.vanderbilt.edu/items/684f4459-7e7b-485d-b4ae-e9fa3ed1d90b/full"
+  },
+  {
+   "id": "viveiros1",
+   "citation": "Jeronimo de Viveiros, Historia do Comercio do Maranhao, 1612-1895, vol. 1, Sao Luis, 1954, p. 75. Its table of cotton bags is taken from a map by Temistocles Aranha in the newspaper O Paiz, 28 December 1883",
+   "type": "secondary",
+   "ref": "ia:histcomvol1mar",
+   "url": "https://archive.org/details/histcomvol1mar"
+  },
+  {
+   "id": "melomartins",
+   "citation": "Felipe Souza Melo and Diego de Cambraia Martins, 'Reassessing the productivity of enslavement on large-scale plantations', European University Institute repository, table A1, cotton exports 1758-1815 (seen only in search results, title may be incomplete)",
+   "type": "secondary",
+   "url": "https://cadmus.eui.eu/server/api/core/bitstreams/bd44a2d1-50d5-5eae-9948-73b53cab31c1/content"
+  },
+  {
+   "id": "martinsmelo2018",
+   "citation": "Diego de Cambraia Martins and Felipe Souza Melo, 'O algodao do Brasil e a economia atlantica: comparacoes entre Maranhao e Pernambuco (c.1750-c.1810)', paper for the ABPHE meeting, 2018 (seen only in search results)",
+   "type": "secondary",
+   "url": "https://www.abphe.org.br/uploads/Encontro_2018/MARTINS_%20MELO.%20O%20ALGOD%C3%83O%20DO%20BRASIL%20E%20A%20ECONOMIA%20ATL%C3%82NTICA_COMPARA%C3%87%C3%95ES%20ENTRE%20MARANH%C3%83O%20E%20PERNAMBUCO%20(C.1750-C.1810).pdf"
   }
  ],
  "disputes": [
   "How many Native people died in the first conquest? Vieira wrote in 1657 of more than two million in forty years. Simao Estacio da Silveira claimed over 500,000 dead or enslaved. Hemming calls two million \"doubtless exaggerated\" but the destruction real. None of these is a count.",
   "Africans sold by the Company in Para, 1757-77: Dias counts 14,749 from its account books. Baena says 12,587, and that most were sent on to Mato Grosso for lack of local buyers. The Company itself said almost 12,000 in a petition. SlaveVoyages has 22,927 for both captaincies in 1751-75, against the Company's 25,365 for 1757-77.",
-  "Cotton from Maranhao in 1771: Gaioso prints 4,055 arrobas, while Simonsen's series has 25,473. The Company's cargo lists give 25,470 for 1769 and 15,542 for 1770, so Gaioso's figure looks wrong or partial.",
+  "Cotton from Maranhao, 1760-78. For 1760 Gaioso has 651 arrobas and Dias 6,510. We use 651. Viveiros has 130 bags for 1760, and in six of the years 1763-70 his bags and Dias's arrobas come to 5 arrobas a bag. Melo and Martins, who worked from cargo records, also have 651, or 673 in an earlier paper. For 1761 they have 2,022, where Dias has 5,197 and Viveiros 385 bags, so we use 2,022. From 1762 we follow Dias, who used the Company's papers. For 1769, 1770, 1771 and 1773 the two studies are within about one percent of each other. For 1762 and 1764 Dias does not fit the bags. His printed total, 362,572, includes the doubtful 6,510 and 5,197. Melo and Martins count 274,554 for 1758-77, where Dias has 324,521 for 1760-77, so some of his other years may be too high. For 1771 Gaioso has 4,055 and says only one ship came. Dias names three ships and has 12,015. Viveiros's 811 bags make the same 4,055 at 5 a bag, so he and Gaioso probably drew on one map. Simonsen's 25,473 for 1771 is close to Dias's 25,470 for 1769 and may be a misplaced year. We saw Simonsen, Melo and Martins only in search results.",
   "Deaths in the epidemic of 1743-50: 18,377 counted by the governor, his guess of 40,000 for the captaincy, about 20,000 mission villagers in Azevedo, and a third of all people in Baena.",
   "The figure 54,216 for mission villagers is dated 1720 by Baena, for Para, and 1730 by Hemming, for Para and Maranhao together.",
-  "Population of Maranhao: about 99,000 in a 1787 census but 78,690 in 1798. The two were seen only in search results and may cover different areas.",
+  "Population of Maranhao: the 98,743 people of 1787 (often given as 99,000) lived in Maranhao and Piaui together. Maranhao alone had 61,699, which fits between 47,410 in 1777 and 78,694 in 1798. Other works print 78,860 or 83,620 for 1798. All but the 1787 groups were seen only in search results.",
   "Did Native numbers simply fall? Dias, Bombardi and Costa (2020) argue that the Native population inside colonial society may have more than quadrupled between 1700 and 1750, because captives and migrants were forced in faster than they died. Growth in the villages meant loss upriver."
  ],
  "gaps": [
   "Total population of Para from 1773 to 1801 by colour and status. The yearly population maps are in the Arquivo Historico Ultramarino, Lisbon, and in codices 954-958 and 990 of the Para state archive.",
-  "How many Native people were enslaved. Registers of the ransom troops survive only in part. The 2020 article by Dias, Bombardi and Costa models the total, but only its abstract was seen.",
+  "How many Native people were enslaved. Registers of the ransom troops survive only in part. The 2020 article by Dias, Bombardi and Costa models the total. It was seen only in search results. They give about 200,000 people enslaved in 1680-1750, and all of it is estimated. About 41,000 is the authors' figure for official journeys (22,100), licensed private ones (13,252) and wars (5,810), worked out from averages and from licences. The other 165,000 are an allowance for illegal slaving, four times that number. The flow is flow_native_enslavement/flw/005.",
   "A yearly cacao series before 1756. Dauril Alden's article on cacao in Amazonia (1976) prints one from 1730, taken from a Lisbon register.",
   "Words of enslaved Africans and of people in the mocambos. The sources read here are by officials, friars and planters. Court and Inquisition records from Belem would be the place to look.",
   "The independent nations of the interior, such as the Timbira and Mura, are almost never counted. No size for them in 1700 or 1800 was found.",

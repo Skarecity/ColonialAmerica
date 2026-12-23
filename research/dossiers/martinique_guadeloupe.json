@@ -1,18 +1,18 @@
 {
  "id": "martinique_guadeloupe",
  "id_counter": {
-  "obs": 56,
+  "obs": 66,
   "eco": 9,
-  "life": 15,
-  "rel": 15,
+  "life": 17,
+  "rel": 31,
   "moc": 6,
-  "flw": 11,
+  "flw": 24,
   "evt": 15,
-  "quo": 6
+  "quo": 8
  },
  "name": "Martinique and Guadeloupe",
  "kind": "colony",
- "summary": "Martinique and Guadeloupe were Kalinago islands until French settlers landed in 1635. The newcomers lived first on Kalinago food, then made war for it, and by 1658 had driven the last Kalinago communities off Martinique, partly because these sheltered Africans escaping slavery. Sugar followed, worked by captives whom Dutch and later French and British ships brought in. In 1664 Martinique had about as many whites as Africans; a century later more than four in five people were enslaved. About 226,000 Africans were landed alive by 1800, yet the last counts before the Revolution show only some 164,000 enslaved people on both islands, a declared and probably low number. The Code Noir of 1685 made them property in law, and trade rules were meant to send every barrel to France. Martinique was the market town of the French Caribbean; Guadeloupe grew in its shadow until the British occupation of 1759. Then the islands parted. From 1794 Guadeloupe had freedom without wages while Martinique, under Britain, kept slavery. In 1802 Bonaparte's army took that freedom back by force.",
+ "summary": "Martinique and Guadeloupe were Kalinago islands until French settlers landed in 1635. The newcomers lived first on Kalinago food, then made war for it, and by 1658 had driven the last Kalinago communities off Martinique, partly because these sheltered Africans escaping slavery. Sugar followed, worked by captives whom Dutch and later French and British ships brought in. In 1664 Martinique had about as many whites as Africans; a century later more than four in five people were enslaved. About 226,000 Africans were landed alive by 1800, yet in 1790 planters declared only some 176,500 enslaved people on the two islands. The true number was probably higher. The Code Noir of 1685 made them property in law, and trade rules were meant to send every barrel to France. Martinique was the market town of the French Caribbean; Guadeloupe grew in its shadow until the British occupation of 1759. Then the islands parted. From 1794 Guadeloupe had freedom without wages while Martinique, under Britain, kept slavery. In 1802 Bonaparte's army took that freedom back by force.",
  "observations": [
   {
    "id": "martinique_guadeloupe/obs/001",
@@ -149,6 +149,22 @@
    "evidence": "donne pour cette île 65.939 esclaves en 1763, 69.164 en 1764, 70.110 en 1766, 71.473 en 1767, plus environ 2.000 gens de couleur libres et de 4 à 500 noirs marrons"
   },
   {
+   "id": "martinique_guadeloupe/obs/057",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1776,
+   "value": 71268,
+   "unit": "persons",
+   "scope": "Martinique",
+   "note": "The count as Necker, the French finance minister until 1781, printed it. Moreau de Jonnès has the same number for 1776. A declared number, taxed by head, so probably too low.",
+   "source_ids": [
+    "necker1",
+    "moreaujonnes_b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "M A R T I N I C O. ENUMERATION MADE IN 1 776, 11,619 white people. 2,892 coloured people. 71,268 flaves."
+  },
+  {
    "id": "martinique_guadeloupe/obs/010",
    "metric": "population",
    "group": "african_enslaved",
@@ -167,18 +183,49 @@
    "formula": "Numbers written out in words in the source"
   },
   {
+   "id": "martinique_guadeloupe/obs/058",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1780,
+   "value": 76000,
+   "unit": "persons",
+   "scope": "Martinique",
+   "note": "From an undated manuscript note by Moreau de Saint-Méry, which Peytraud puts at about 1780. Its number for Saint-Domingue is the one Moreau printed for 1789, so the note may be several years later. The official series has 78,598 for 1784 and 83,416 for 1788.",
+   "source_ids": [
+    "peytraud"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Voici un relevé établi par une note manuscrite de Moreau de Saint-Méry vers 1780 ? : Esclaves Affranchis Saint DOMINERC LT SR ane 153 452,000 25.000 MATIINIQUEs LS Lie L'ochonetude et 76.000 5.000"
+  },
+  {
    "id": "martinique_guadeloupe/obs/011",
    "metric": "population",
    "group": "african_enslaved",
    "year": 1788,
-   "value": 71438,
+   "value": 83416,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "1788 census as given in a search digest of a blog post. Probably a declared number and so too low. Weakly sourced: see disputes before charting.",
+   "note": "The official return, printed by Moreau de Jonnès. With 10,603 whites and 4,851 free people of colour it adds up to his total of 98,870. A declared number, so probably too low. A blog post gives 71,438 (see disputes).",
    "source_ids": [
-    "tanlistwa"
+    "moreaujonnes"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "nous récapitu- lerons la population des possessions de la France, en 1788, à l'époque de leur plus grande prospé- rité … Martinique. . . . 10,603 4,851 83,416 98,870"
+  },
+  {
+   "id": "martinique_guadeloupe/obs/060",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1790,
+   "value": 83965,
+   "unit": "persons",
+   "scope": "Martinique",
+   "note": "Declared number from the official returns, so probably too low. The scan prints the table column by column: the tenth entry goes with the tenth year, and the row adds up to the printed total of 100,909.",
+   "source_ids": [
+    "moreaujonnes_b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1636. 1696. 1700. 1767. 1770. 1776. 1784. 1788. 1789. 1790. … » 15,000 14,566 70,553 71,142 71,268 78,598 83,416 83,414 83,965"
   },
   {
    "id": "martinique_guadeloupe/obs/012",
@@ -228,18 +275,17 @@
    "id": "martinique_guadeloupe/obs/015",
    "metric": "population",
    "group": "european",
-   "year": 1779,
+   "year": 1776,
    "value": 11619,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "The white population. If the 1742 figure is right, the white population had shrunk by a quarter.",
+   "note": "The white population. Necker and Moreau de Jonnès print this count for 1776; Daney gives 1779 (see disputes). If the 1742 figure is right, the white population had shrunk by more than a quarter.",
    "source_ids": [
-    "daney4"
+    "necker1",
+    "moreaujonnes_b"
    ],
    "verification": "read_in_source",
-   "evidence": "En 1779, elle comptait onze mille six cent dix-neuf âmes",
-   "derived": true,
-   "formula": "Number written out in words in the source"
+   "evidence": "M A R T I N I C O. ENUMERATION MADE IN 1 776, 11,619 white people. 2,892 coloured people. 71,268 flaves."
   },
   {
    "id": "martinique_guadeloupe/obs/016",
@@ -249,11 +295,27 @@
    "value": 10603,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "1788 census as given in a search digest.",
+   "note": "Whites, in the official return printed by Moreau de Jonnès.",
    "source_ids": [
-    "tanlistwa"
+    "moreaujonnes"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "nous récapitu- lerons la population des possessions de la France, en 1788, à l'époque de leur plus grande prospé- rité … Martinique. . . . 10,603 4,851 83,416 98,870"
+  },
+  {
+   "id": "martinique_guadeloupe/obs/061",
+   "metric": "population",
+   "group": "european",
+   "year": 1790,
+   "value": 11171,
+   "unit": "persons",
+   "scope": "Martinique",
+   "note": "Whites, from the official returns. The scan prints the table column by column: the tenth entry goes with the tenth year, and the row adds up to the printed total of 100,909.",
+   "source_ids": [
+    "moreaujonnes_b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1636. 1696. 1700. 1767. 1770. 1776. 1784. 1788. 1789. 1790. … 100 5,000 6,597 12,450 11,588 11,619 10,150 10,603 10,634 11,171"
   },
   {
    "id": "martinique_guadeloupe/obs/017",
@@ -288,35 +350,47 @@
    "id": "martinique_guadeloupe/obs/019",
    "metric": "population",
    "group": "african_free",
-   "year": 1779,
+   "year": 1776,
    "value": 2892,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "All free people of colour, whether of wholly or partly African descent.",
+   "note": "Free people of colour. Necker heads them 'coloured people' and means people of mixed descent. Moreau de Jonnès has the same number under 'affranchis', freed people of any descent. Both date the count to 1776; Daney gives 1779 (see disputes).",
    "source_ids": [
-    "daney4"
+    "necker1",
+    "moreaujonnes_b"
    ],
    "verification": "read_in_source",
-   "evidence": "En 1779, la population des hommes de couleur libres, était de deux mille huit cent quatre-vingt-douze. Moins de dix ans après , en 1788 , elle avait presque doublé et s'élevait à quatre mille huit-cent-cinq",
-   "derived": true,
-   "formula": "Number written out in words in the source"
+   "evidence": "M A R T I N I C O. ENUMERATION MADE IN 1 776, 11,619 white people. 2,892 coloured people. 71,268 flaves."
   },
   {
    "id": "martinique_guadeloupe/obs/020",
    "metric": "population",
    "group": "african_free",
    "year": 1788,
-   "value": 4805,
+   "value": 4851,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "A search digest of the same census gives 4,851.",
+   "note": "Free people of colour, in the official return printed by Moreau de Jonnès. Daney gives 4,805 for the same year, but only 4,851 fits the printed total of 98,870.",
    "source_ids": [
-    "daney4"
+    "moreaujonnes"
    ],
    "verification": "read_in_source",
-   "evidence": "En 1779, la population des hommes de couleur libres, était de deux mille huit cent quatre-vingt-douze. Moins de dix ans après , en 1788 , elle avait presque doublé et s'élevait à quatre mille huit-cent-cinq",
-   "derived": true,
-   "formula": "Number written out in words in the source"
+   "evidence": "nous récapitu- lerons la population des possessions de la France, en 1788, à l'époque de leur plus grande prospé- rité … Martinique. . . . 10,603 4,851 83,416 98,870"
+  },
+  {
+   "id": "martinique_guadeloupe/obs/062",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1790,
+   "value": 5773,
+   "unit": "persons",
+   "scope": "Martinique",
+   "note": "Free people of colour, from the official returns. The scan prints the table column by column: the tenth entry goes with the tenth year, and the row adds up to the printed total of 100,909.",
+   "source_ids": [
+    "moreaujonnes_b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1636. 1696. 1700. 1767. 1770. 1776. 1784. 1788. 1789. 1790. … » » 507 1,814 2,524 2,892 3,472 4,851 5,236 5,773"
   },
   {
    "id": "martinique_guadeloupe/obs/021",
@@ -482,6 +556,21 @@
    "evidence": "a hun- dred thoufand (laves j although, in the account of the colony, there were only fourfcore and four thoufand one hundred mentioned",
    "derived": true,
    "formula": "Numbers written out in words in the source"
+  },
+  {
+   "id": "martinique_guadeloupe/obs/059",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1779,
+   "value": 85327,
+   "unit": "persons",
+   "scope": "Guadeloupe and its dependent islands",
+   "note": "The count as Necker printed it. A declared number. Raynal thought the true one was about 100,000 two years earlier.",
+   "source_ids": [
+    "necker1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "G U A D A L O U P E. enumeration made in 1779. 33,261 white people. 1,382 coloured. 85,327 flaves."
   },
   {
    "id": "martinique_guadeloupe/obs/031",
@@ -884,6 +973,67 @@
    ],
    "verification": "read_in_source",
    "evidence": "la Guadeloupe produisit 31.184.000 livres de sucres bruts et terrés"
+  },
+  {
+   "id": "martinique_guadeloupe/obs/063",
+   "metric": "sugar made",
+   "group": "n/a",
+   "year": 1742,
+   "value": 622500,
+   "unit": "hundredweight (112 lb)",
+   "scope": "Martinique, Guadeloupe and the smaller French islands together, kind of sugar not stated",
+   "note": "From essays by British sugar planters and merchants fighting a new import duty, and customs accounts laid before Parliament in 1748. A rival’s estimate, not a French count. The scan drops a digit; a second scan and the printed total of 1,470,500 confirm 622,500.",
+   "source_ids": [
+    "gapb_macpherson3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Sugars produced in the French Weft-India iflands in 1742, viz. Cwt. In Martin ico, Guadaloupe, and the other lefl'er iflands 622,^00 In Hifpaniola (or St. Domingo) - - 848,000 Total, 1,470,500"
+  },
+  {
+   "id": "martinique_guadeloupe/obs/064",
+   "metric": "population",
+   "group": "european",
+   "year": 1753,
+   "value": 9134,
+   "unit": "persons",
+   "scope": "Guadeloupe with Marie-Galante, La Désirade, Les Saintes and part of St Martin",
+   "note": "From a table of the colony's censuses. The islands included are named in a note under it.",
+   "source_ids": [
+    "moreaujonnes"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1753. 9,134 1,300 1767. 11,863 1,162"
+  },
+  {
+   "id": "martinique_guadeloupe/obs/065",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1753,
+   "value": 1300,
+   "unit": "persons",
+   "scope": "Guadeloupe with Marie-Galante, La Désirade, Les Saintes and part of St Martin",
+   "note": "The table's word is \"affranchis\", free people of colour. The number looks rounded.",
+   "source_ids": [
+    "moreaujonnes"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1753. 9,134 1,300 1767. 11,863 1,162"
+  },
+  {
+   "id": "martinique_guadeloupe/obs/066",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1753,
+   "value": 40525,
+   "unit": "persons",
+   "scope": "Guadeloupe with Marie-Galante, La Désirade, Les Saintes and part of St Martin",
+   "note": "The scan prints this column apart from the years. It is the seventh entry, as 1753 is the seventh year, and with the 9,134 whites and 1,300 free people of colour it makes the printed total of 50,959.",
+   "source_ids": [
+    "moreaujonnes"
+   ],
+   "verification": "read_in_source",
+   "evidence": "6,725 9,706 13,271 17,184 31,539 26 801 40,525 71,751 77,957 80,000",
+   "evidence_2": "43,815 35,496 50,959 84,876 91,869"
   }
  ],
  "economy": [
@@ -1066,12 +1216,12 @@
    "id": "martinique_guadeloupe/life/004",
    "aspect": "food",
    "period": "from 1685",
-   "text": "The Code Noir set a weekly ration for each enslaved adult: two and a half pots of manioc flour or three cassava loaves, with two pounds of salt beef or three of fish. It set a floor in law, not what people received.",
+   "text": "The Code Noir set a weekly ration for every enslaved person aged ten or older: two and a half pots of manioc flour or three cassava loaves, with two pounds of salt beef or three of fish. Younger children were to get half. It set a floor in law, not what people received.",
    "source_ids": [
     "dessalles2"
    ],
    "verification": "read_in_source",
-   "evidence": "deux pots et demi, mesure de Paris, de farine de magnoc, ou trois cassaves, pesant chacune deux livres et demi au moins, ou choses équivalentes avec deux livres de bœuf salé ou trois livres de poissons"
+   "evidence": "à leurs esclaves âgés de dix ans et au dessus, pour leur nourriture, deux pots et demi, mesure de Paris, de farine de magnoc, ou trois cassaves, pesant chacune deux livres et demi au moins, ou choses équivalentes avec deux livres de bœuf salé ou trois livres de poissons, ou autres choses à proportion, et aux enfants depuis qu'ils sont sevrés, jusqu'à l'âge de dix ans, la moitié des vivres ci-dessus"
   },
   {
    "id": "martinique_guadeloupe/life/005",
@@ -1177,12 +1327,12 @@
    "id": "martinique_guadeloupe/life/014",
    "aspect": "towns",
    "period": "1779",
-   "text": "Whites were not one class. Daney sorts Martinique's 11,619 whites into planters, then merchants, agents and officials, and last the petits blancs, the poorer whites. He also counts seventeen men killed in duels in seventeen months.",
+   "text": "Whites were not one class. Daney sorts Martinique's 11,619 whites into planters, then merchants, agents and officials, and last the petits blancs, the poorer whites. Around 1779, he says, duels claimed seventeen victims in seventeen months.",
    "source_ids": [
     "daney4"
    ],
    "verification": "read_in_source",
-   "evidence": "Elle se divisait en trois catégories : les habitans ou planteurs, puis les négocians , commissîonnai]:es , enaployés d ad- ministration et 'enfin les petits blancs"
+   "evidence": "Elle se divisait en trois catégories : les habitans ou planteurs, puis les négocians , commissîonnai]:es , enaployés d ad- ministration et 'enfin les petits blancs … En 1779, on compta dix-sept victimes de duels, eii dîx-sept mois!"
   },
   {
    "id": "martinique_guadeloupe/life/015",
@@ -1194,6 +1344,29 @@
    ],
    "verification": "read_in_source",
    "evidence": "swearing to him with tears in their eyes that it had been more than a year since they or their families had had a morsel of meat to eat"
+  },
+  {
+   "id": "martinique_guadeloupe/life/016",
+   "aspect": "learning",
+   "period": "c. 1650-1655",
+   "text": "A new way of speaking was forming. The Jesuit Pelleprat says priests copied how newly arrived Africans used French, with verbs left whole and a word added for time: “demain moy manger” for “I will eat tomorrow”, “hier moy prier Dieu” for “I prayed to God yesterday”.",
+   "source_ids": [
+    "gape_pelleprat"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Nous nous accommodons eependant a leur fa^on de parler , qui eft ordinai- rement par l’infinitif du verbe; comme par exemple , moy prior Dieu , moy allcr -t £ Eglife , moy point manger , pour dit'e t ay prie Eneu , ie fuis alle a 1‘Eglife , it nay point mange : Et y adioufhnc vn mot qui marque le temps a venir,ou le paf- fe, ils difent demain moy manger , bier moy prior Dieu , &:cela fignifie, Ie man- geray demain , hier ie priay Dieu"
+  },
+  {
+   "id": "martinique_guadeloupe/life/017",
+   "aspect": "learning",
+   "period": "1640",
+   "text": "Kalinago and Europeans on Martinique talked in a mixed speech of French, Spanish, English and Dutch words. Kalinago ranked the nations by hand: a whole hand and part of the arm for France, a hand for the Dutch, only the fingertips for the English.",
+   "note": "Bouton, a French Jesuit, suspected they told each nation what it wanted to hear.",
+   "source_ids": [
+    "gapf_bouton1640"
+   ],
+   "verification": "read_in_source",
+   "evidence": "monftrant là main entière , & vne partie dû Bras, vous difent, France bonne Comme efte.-pour les Flamens,oû Hollandois,il5 monftrétla main, & difent» bonne comme elle ; les i^nglois font les pires dans leut eftime, ils ne monllrent pour eux que le bout dès doigts : Pofli- bîe que quand ils parlent des François en leur abfence , ou de- uant ces autres nations, ils ne gat- dent pas cette diuifion. Ils vfent peus.de tabac , & ont bien’ occa- fion de fe mocquer des europeans qui vont chercher fi loing dans îèprsifies cette méchante herbe/ I j 30 Ployage de francs Ils ont vn langage particulier quciecroy qui eft fort difficile à apprendre \\ mais en outre, ils ont vn certain baragouin méfié de François, Efpagnol, Ang!ois,& Flament"
   }
  ],
  "relations": [
@@ -1238,6 +1411,7 @@
    ],
    "nature": "alliance",
    "text": "Africans fled French plantations for Kalinago country on Martinique's windward side, came back by night to bring others out, and fought beside the Kalinago with bows and clubs. The bond had limits: Du Tertre says some were later sold to the Spanish.",
+   "note": "Who came back for whom is told in rel/016, from the same page.",
    "source_ids": [
     "dutertre1"
    ],
@@ -1303,12 +1477,12 @@
     "French planters"
    ],
    "nature": "trade",
-   "text": "Dutch ships, not French ones, built these colonies. In less than a year, 1664-65, they landed 1,200 to 1,300 captive Africans on the two islands. Colbert then set out to drive them away.",
+   "text": "Until the 1660s most captives came to these islands on Dutch ships, not French ones. In less than a year, 1664-65, the Dutch landed 1,200 to 1,300 Africans on the two islands. Colbert then set out to drive them away.",
    "source_ids": [
     "mims"
    ],
    "verification": "read_in_source",
-   "evidence": "the Dutch imported into Guadeloupe and Martinique no less than twelve or thir- teen hundred negroes",
+   "evidence": "The French trader had apparently played a very small part in supplying these slaves. Du Tertre records that during the sojourn of de Tracy in the West Indies, from June 1, 1664, to April, 1665, the Dutch imported into Guadeloupe and Martinique no less than twelve or thir- teen hundred negroes",
    "from": 1640,
    "to": 1670
   },
@@ -1441,6 +1615,280 @@
    "evidence": "à la liberté était substitué l'esclavage pour les noirs ; l'homme de couleur sortait de la classe des citoyens",
    "from": 1802,
    "to": 1802
+  },
+  {
+   "id": "martinique_guadeloupe/rel/016",
+   "parties": [
+    "Enslaved Africans",
+    "Kalinago of Martinique",
+    "French planters"
+   ],
+   "from": 1656,
+   "to": 1657,
+   "nature": "flight",
+   "text": "Flight within Martinique, to the Kalinago side of the island, was often a family matter. Du Tertre says a husband would come back for his wife, or a mother for her child, a month after getting away. Hardly a house had not lost someone.",
+   "note": "From the same page of Du Tertre as rel/003, which tells how the Kalinago and the runaways fought together.",
+   "source_ids": [
+    "dutertre1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ceux de la Martinique s’enfuyoient les uns apres. les autres, & lors qu'on.y penfoit le moins, un mary revenoit querir fa femme & une femme fon enfantun mois apres fa fuite , & ilne {etrou, voit prefque point de Cafe où l'on n’eut fait quelque perte de Negre, L'affiétion en eftoit commune, & la perte particulere, les fugitifs venoient la nuit furtivement débaucher ceux: qui cftoient reftez, & tous fe retiroient chez les Sauvages, quiles recevoient bien d’abord"
+  },
+  {
+   "id": "martinique_guadeloupe/rel/017",
+   "parties": [
+    "Kalinago",
+    "French of Martinique",
+    "Maroons"
+   ],
+   "from": 1657,
+   "to": 1657,
+   "nature": "treaty",
+   "text": "On 18 October a Kalinago leader the French called Nicolas came to make peace. Each side left a child with the other as a pledge. The French also won a promise that the Kalinago would take in no more runaways, and fewer people then fled.",
+   "source_ids": [
+    "dutertre1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "tyles Sauvages pouftant ennuyez de la guerre,demanderentla paix, & le dix-huiétiéme Octobre ilen vintune pirogue, dans la- quelle éftoit un des plus confiderez d’entre-eux appellé Nicolas. Ilfut fuiuy de quantité d’autres, fur Ja parole du K. P. Desjansle- fuite, quiles avoit afleurez qu'ils feroientles biens venus ; & que les François t’eftoient plusfâchezcontre-eux. M. le General du aux Ant-fles de l'A merique. se EE a Or, L 1 | | à L || | À 504 Eftabliffement des François Parquet fe fit apporter au Fort dans un lit de coton par fes: Négres, tout malade qu'il eftoic, les. receut avec joye, leur fit beaucoup de carefles , leur donna quantité de prefenss. {çavoir Haches ; Toiles , Coûtceaux , & Raflade, aprese quoy. ayant laïffé un petit Sauvage en oftage , & pris en: fa place un petit François, ils s’en retournerent le mefmo- iour. Dez le lendemain plufieurs habitans furent à la Capfterre,. avec la mefme liberté que fi l'on n'eut jamais efté en guerre: avec cux; & le fieur d'Orange, qui eftoit l’homme du mon. de qu'ils redoutoient le plus, & qui lesavoitlepluspouffez, alla boire & manger en leurs carbets, & l’on obtint d'eux qu'ils ne: recevroient plus les Négres Marons : depuisquoy ces Neores ng- s’enfuirent plus fi frequemment qu'auparavant",
+   "recalled_part": "The peace did not hold. The French drove the Kalinago from their last part of Martinique in 1658."
+  },
+  {
+   "id": "martinique_guadeloupe/rel/018",
+   "parties": [
+    "Kalinago exiles from Martinique",
+    "Council of Martinique"
+   ],
+   "from": 1660,
+   "to": 1660,
+   "nature": "land_loss",
+   "text": "Before the peace of 1660 Martinique's council set its price. It said the Kalinago had carried off up to five hundred enslaved Africans, and that to let them back on the island would be shameful and unjust. They could have land there only once every one of the Africans was returned.",
+   "source_ids": [
+    "dutertre1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fouftrait jufques à cinq cens Negres qu'ils ont tranfportez où bon leur a femblé, & fait tous aétes d’hoftilicé ; Ils ontcontraint les François de cet- te Ile, à les chafler à force d'armes hors d'icelle ; de forte qu'il ne feroit pas{eulementhonteux, mais injufte deles réintegrer, qu'auparavant ils nayent remisleschofesau mefme eftar qu'el- les eftoient, & ainfi qu'il eft neceflaire qu'ils {e déportent de toutes pretcnfions en cettedite Ifle, que premicrement ils n'ayent rendus tous lefdits N egres , auquel cas de reftitution on leur y donnera dela terre, àla charge d'y vivreen paix & fans aucunes entreprifes"
+  },
+  {
+   "id": "martinique_guadeloupe/rel/019",
+   "parties": [
+    "France",
+    "Native people converted to Catholicism",
+    "French settlers"
+   ],
+   "from": 1664,
+   "to": 1674,
+   "nature": "law",
+   "text": "The founding charter of the French West India Company said that children born to settlers and to Native people converted to Catholicism were French by birth and could inherit. The test it set was faith.",
+   "source_ids": [
+    "gape_loix1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Et pour favoriser d'autant plus les Habitans desdits Pays concédés, et porter nos Sujets à s'y habituer , nous voulons que ceux qui passeront dans lesdits Pays , jouissent àcs mêmes libertés et franchises que s'ils étoient demeurans en ce Royaume , et que ceux qui naîtront d'eux et des Sauvages convertis à la Foi Catholique , Apostolique et Romaine , soient censés et réputés Regnicoles et naturels Français , et comme tels capables de toutes successions , dons , legs",
+   "recalled_part": "The company's grant covered Canada as well as the islands. The crown took the islands back in 1674."
+  },
+  {
+   "id": "martinique_guadeloupe/rel/020",
+   "parties": [
+    "Enslaved women",
+    "Masters and overseers",
+    "French governor-general"
+   ],
+   "from": 1669,
+   "to": 1669,
+   "nature": "law",
+   "text": "In August 1669 Governor-General de Baas acted against masters who abused enslaved women. The woman was confiscated for the benefit of the poor and her children were declared free. An unmarried overseer paid 4,000 pounds of sugar. The rule freed the children, not the woman.",
+   "source_ids": [
+    "gape_loix1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "à l'égard des Maîtres de Cases , qui abusent de leurs Négresses , nous déclarons dès à présent lesdites Négresses confisquées au profit des Pauvres , et leurs enfans libres ; et pour les Commandeurs qui ne sont point mariés , ils payeront quatre mille livres cle Sucre d'amende pour la première fois ; et s'ils y retombent ils payeront uiie pareille amende , et seront eu outre punis exemplairement"
+  },
+  {
+   "id": "martinique_guadeloupe/rel/021",
+   "parties": [
+    "France",
+    "Indentured servants (engagés)"
+   ],
+   "from": 1671,
+   "to": 1671,
+   "nature": "forced_labour",
+   "text": "In January 1671 the king ordered every ship of a hundred tons or more bound for the islands to carry two cows or two mares. Smaller ships could bring indentured servants instead, two in place of each mare or cow; the captain chose.",
+   "source_ids": [
+    "gape_loix1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "que les Capitaines ou Maîtres des Vaisseaux du port de cent tonneaux , et au-dessus , seront tenus de porî:er dans iceux auxdites Isles deux Vaches ou deux Cavalles ; et ceux au-dessous desdits cent tonneaux , deux Engagés , au lieu et place de chacune Cavalie ou Vache, à peine de nullité desdits Passeports; laissant néanmoins au choix desdits Capitaines et Maîtres des Navires au-dessous de cent tonneaux , de porter ou Iesdits Engagés , ou lesdites Bêtes , ainsi qu'ils le jugeront plus à propos"
+  },
+  {
+   "id": "martinique_guadeloupe/rel/022",
+   "parties": [
+    "Maroons of Martinique",
+    "Council of Martinique"
+   ],
+   "from": 1671,
+   "to": 1671,
+   "nature": "resistance",
+   "text": "Runaways in Martinique had made a settled life, the attorney general reported in October 1671. They lived together in the woods, with cleared fields, houses and planted food. The council put rewards on them by length of absence, and let owners cut the hamstrings of anyone who kept running.",
+   "source_ids": [
+    "gape_loix1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "cts Nègres vivoient en commun dans \\ç:s bois , où ils avoient des Habitations défrichées j des Cases bâties , et des Vivres plantés , que ces désordres pourroient causer de grands accidens , si l'on négligeoit plus long-temps d'y apporter remède j le Conseil ordonne que la prise des Nègres Marons sera payées savoir , 1000 livres de Sucre pour celui qui seroit Maron depuis un an jusqu'à trois ; 5oo livres de Sucre pour celui qui auroit été Maron depuis et au-dessus de six mois jusqu'à un an ^ 300 I. depuis deux mois jusqu'à six , et i jo livres aussi depuis huit jours jusqu'à deux moisj ce qui sera incessamment payé par les Maîtres desdits ?ïegres , et ayant que de pouvoir les retirer du Corjps-de-garde , où ils seront de T Amérique sous le Vent. 24^ seront conduits par les Preneurs , qui auront un privilège spécial sur €ux 5 pour raison de leur prise ; et pour empêcher qu'à l'avenir lesdîts Nègres, ne continuent leur maronnage, le Conseil permet aux Habitans de couper et faire couper les nerfs du jarret à ceux de leurs Nègres qui continueront dans leur fuite et évasion"
+  },
+  {
+   "id": "martinique_guadeloupe/rel/023",
+   "parties": [
+    "Enslaved Africans",
+    "Council of Martinique"
+   ],
+   "from": 1679,
+   "to": 1679,
+   "nature": "flight",
+   "text": "A group of enslaved men and women took a ship's boat to escape from Martinique. When they were caught, the men were sentenced to lose the left leg and the women the nose, and they were branded on the forehead. The council called this indulgence and promised death to the next.",
+   "source_ids": [
+    "gape_loix1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "usiEURs Esclaves étant accusés et convaincus d'avoir . pris et enlevé une Chaloupe à bord d'un Navire étant en rade , et de ^'tn être servis pour s'évader hors de l'Isle ; ils furent condamnés , savoir , l^^ Nègres à avoir la jambe gauche coupée , les Négresses à avoir le nez coupé, et eisuile marquées d'une fleur- de-lys ardente sur le front ; déclare le Conseil avoir usé d'indulgence envers lesdits accusés , et Ordonne qu'à l'avenir un pareil crime sera puni du dernier supplice"
+  },
+  {
+   "id": "martinique_guadeloupe/rel/024",
+   "parties": [
+    "Kalinago",
+    "Native peoples of the mainland coast",
+    "French settlers",
+    "Senegal Company"
+   ],
+   "from": 1683,
+   "to": 1683,
+   "nature": "trade",
+   "text": "Native traders sold Africans to the French. In 1683 the king forbade islanders to buy people whom the Kalinago and mainland nations had carried off from the English and the Dutch. His concern was the Senegal Company, which held the only right to sell slaves there.",
+   "source_ids": [
+    "gape_loix1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "étant informée du préjudice que la Compagnie dtr Sénégal reçoit du Commerce que les François , Habitués aux Isles de i' Amérique et Côte Saint-Domingue , font des Nègres avec les Naturels, tant de la Terre-Ferme que des Isles Caraïbes , qui les enlèvent aux 'Anglois et HoUandois établis auxdits Pays; et voulant maintenir le Pri- vilège qu'elle lui a accordé de porter seule des Nègres auxdites Isles et Côte Saint-Domingue , Sa Majesté a fait très-expresses inhibitions et défenses à tous ses Sujets d'acheter aucuns Nègres des Indiens , tant de la iTerre-Ferme que des Isîes Caraïbes , et de les porter dans les Isles. Françoises"
+  },
+  {
+   "id": "martinique_guadeloupe/rel/025",
+   "parties": [
+    "Enslaved Africans",
+    "Council of Martinique",
+    "France"
+   ],
+   "from": 1686,
+   "to": 1686,
+   "nature": "law",
+   "text": "The Code Noir of March 1685 was soon trimmed to suit planters. In October 1686 the king gave way to Martinique's council on two articles. Sunday markets could go on. Enslaved people could be heard as witnesses where there was no white one, but never against their own masters.",
+   "source_ids": [
+    "gape_loix1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "sans s'arrêter auxdits septième et trentième articles de l'Ordonnance de Mqrs 16'è^ , concernant les Esclaves des Isles de l'Amérique , a or- donné et ordonne que les Marchés seront tenus les jours de Dimanches et Fêtes , et que les Nègres seront reçus en témoignage au défaut de Blancs, hormis contre leurs Maîtres , ainsi qu'il s'est pratiqué avant ladite Ordonnance; enjoint",
+   "recalled_part": "The two articles were 7 and 30. Without Black witnesses, the council had argued, many crimes would go unpunished."
+  },
+  {
+   "id": "martinique_guadeloupe/rel/026",
+   "parties": [
+    "Enslaved Native woman of Saint-Christophe",
+    "Enslaved African woman of Martinique",
+    "French men"
+   ],
+   "from": 1650,
+   "to": 1655,
+   "nature": "resistance",
+   "text": "Pelleprat tells of two enslaved women who fought off men trying to force them. On Saint-Christophe a Native woman beat a Frenchman back with a burning stick. In Martinique a Black woman struck her own master in the face. He adds that their lives lay in those men's power.",
+   "source_ids": [
+    "gape_pelleprat"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Vne Efclaue Sauuage fe voyant follicitee au mal, par vn Francois, dans l’lfle Saint Chrifrophle , luy declara qu’elle aime- roitmieuxmourir quede commettre vne fi mefchance a diion, & , ne fe pouuanc autremenc defendre de ce libercin ,elle le frappafirudement d’vn tifon defeu, qu’il fuc oblige de fe retirer , & de fe deporter de fon mauuais dcffein. La vertu d’vne autre Efclaue ne fut pas moins loiiable dans flfle de la Marti¬ nique , celle-cy eftoit Negre , & fut muitee par fon propre maiftre a mal faire, & fe trouuant violentee par fes inftances , luy dechargea vn grand fouf- flet , par lequel elle fe garentit de fes honteufes pourfuites. Le courage de cesdeux femmes nees dans Finfidelite, eft remarquable en ce que ffachant bien /. F Artie. F 66 Relation que leur bonheur , & leur vie depen- doit entieremenc de ccux qui les por- toienc au mal"
+  },
+  {
+   "id": "martinique_guadeloupe/rel/027",
+   "parties": [
+    "Enslaved woman owned by Du Roy",
+    "Dauphiné, a French overseer",
+    "Council of Martinique"
+   ],
+   "from": 1695,
+   "to": 1695,
+   "nature": "intermarriage",
+   "text": "A French overseer, Dauphiné, ran off with an enslaved woman and married her. The council ruled that there was no marriage, since her owner had not agreed, and sent her back. Labat, a priest, then talked the owner into selling her and her three children. All four were freed and he married the couple.",
+   "source_ids": [
+    "labat1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "II fut dit par 1' Arret, que le de- fiant du confentement du maitre de la Mulatreffe & de la publication des bancs, avoit rendu les Parties incapables de contracter, &: qu'ainfi il n'y avoit point eu, & qu'il n'y avoit point de mariage entre ellesj que la Mulatrefle feroit remife a fon maitre aux frais de Dauphine, lui condamne a I'amende & aux depensj & fans la protetlion qu'il trouva, & le tour qu'on donna a i'affai- re, il auroit ete condamne a payer a M. du Roy une pifiole par jour pour tout le terns que la rviulatreile avoit ete ab- fcnte du fervice de fon maitre , felon rOrdonnanceduR^oi. Le Pere Gabriel de Virc fut mande au Confeil & repri- manded onlui enjoignit d'etre plus cir- confpeft dans I'adminiftration de fa Pa- roiffe, fous les peincs portees par les Ordonnances. ; Dauphine prit le parti de ramener lui-meme la Mulatrefle a Monfieur du Rov. II fe munit de quelques lettres pour moi, qui m'cbligerent de porter Monfieur du Rov a lui vendre la Mula- trefle. J'enfis le marcheadix-huit cens francs, icavoir trois cens ecus pour el- le. 40 NOUVEAUX VOY 1(^95. le, Scautant pourlestroisenkns qu'elle fivoit, un defquels on fuppofoit appar- tenir a Dauphine, & les deux autres a d'auti-es perfonnes. Je les fis tons de- clarer libres par le contrat, apres quoi je publiai un banc, & je les difpenfai des^deux autres. Le Pere Gabriel de Vi- refitlamemechofeau Fort Royal pour Dauphine, & m'en envoya le Certifi- cat, apres quoi je les mariai",
+   "recalled_part": "Labat does not give the woman's name; he calls her a mulatto."
+  },
+  {
+   "id": "martinique_guadeloupe/rel/028",
+   "parties": [
+    "Captain Baron, Kalinago leader",
+    "French of Marie-Galante and Guadeloupe"
+   ],
+   "from": 1655,
+   "to": 1655,
+   "nature": "war",
+   "text": "Captain Baron, a Kalinago leader and an old friend of Guadeloupe's governor, came to Marie-Galante to trade. The fort's commander got him drunk. He struck a sentry who would not let him back in, and was put in irons. He was soon freed. But his people had no news of him and went to look, and three of them were seized and shot. One was his youngest son, Marivet.",
+   "source_ids": [
+    "dutertre1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Le Capitaine Baron, dé tout temps grandamy deM. Hoüel, cftant venu avec fa pirogue pleine de Sauvages à Mariega- lande; foit que le Commandant crût que la défenfe delaif- fer entrer aucun Sauvage dans le Fort, ne s'eftendit pas au Baron, foit qu'il defirât profiter feul du caret & de quelque autre traite que le Baron avoitapporté , il le laiffa entrer, & a F aux Ant-Îfles de l'Amerique. 473 fi bien avec luy qu'il l'enyvra; le Baron eftant forty fur le foir pour quelque neceflité,& voulantrentrer, la fentinelle qui avoit efté changée ne le connoiffantpas, & voulant l'empêcher, en receut un fouflet; ce qui fit unfigrand vacarme, que le Ba. ron fut arrefté prifonnier & mis aux fers. Le Commandant voulant faire de cette ation une affaire d'importance, la fit paf- {er pour un attentat, & en écrivit au Chevalier ;avec beaucoup d’exagération ; lequel craignant que la détention du Bas on n'eût desfâcheufes fuites, donna ordre à ce Commandant de le mettreen liberté, & dele luyenvoïer par la premiere cha. loupe; ce qui fut executé aufli-coft. Cependant les enfans du Baron & Îles autres Sauvages, en- nuïez de n'avoir point de fes nouvelles, refolurent d'en aller apprendre à Mariegalande ; mais ils n’y furent pas plûtoft ar- rivez, que trois de cette bande furent arreftez & paflez par les armes, encre lefquels eftoic Marivet, le plus jeune des enfans du Baron",
+   "recalled_part": "The year comes from the chapter's place in Du Tertre's story, just after the English fleet of 1655 had passed."
+  },
+  {
+   "id": "martinique_guadeloupe/rel/029",
+   "parties": [
+    "Kalinago of Martinique",
+    "French colony"
+   ],
+   "nature": "alliance",
+   "text": "A leading Kalinago captain, whom the French called the Pilot, fed the first settlers on Martinique, warned them of attacks and spoke for them in Kalinago councils. Some of the French thought they could not have stayed without him. Some of his own people came to hate him for it.",
+   "note": "Bouton, a Jesuit, was on the island in 1640. The Pilot had taken Governor Du Parquet's name, a Kalinago way of marking friendship. His own name is not given.",
+   "source_ids": [
+    "gapf_bouton1640"
+   ],
+   "verification": "read_in_source",
+   "evidence": "les affiliant de viures dans la neceffité,- leur donnant aduis des deffieins des K ?58 Voyage de Françè autres Sauuages , procurant la paix autant qu’il a peu > de forte tjuc quelques- vns croyent , que fans luy les François neuflent peu fe loger & maintenir dans fille. Il continue encor ces bons offices , de haranguer au confeii des Sauuages pour les François, & de nous r eue 1er le fecrec de leurs affemblées, iufques àfe fai- re haïr de quelques-yns",
+   "from": 1635,
+   "to": 1640
+  },
+  {
+   "id": "martinique_guadeloupe/rel/030",
+   "parties": [
+    "Kalinago of Martinique",
+    "French colony"
+   ],
+   "nature": "war",
+   "text": "In 1639 Governor Du Parquet put Kayerman, the chief captain of the Kalinago, in irons on hand and foot. He wanted the return of two Native people whom Kalinago had taken from a Frenchman's house. Kayerman broke out after a few days, was bitten by a snake in the woods and died.",
+   "note": "From a letter of 8 November 1639 by a man named Chirard, printed by Du Tertre. It says Kayerman was at least 120 years old, which only means he was very old. It does not say who the two people were, or whether they were enslaved in the house or wished to leave it. Du Parquet expected a war of revenge and asked leave to strike first. He was told to fight only if attacked.",
+   "source_ids": [
+    "dutertre1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ils avoient enlevé deux Sauvages de la Cafe du Sieur de Lefperance [...] du Parquet a fait arrefter le Capitaine Kayerman, Chef de stousles Caraibes , âgé au moins de 120. ans, & luy à fait met- »tre les fers aux mains & aux pieds, avec menace de nen »point fortir, jufqu’à ce qu'ileut rendu les deux Sauvages, que ceux de fa Nation avoient enlevé fur les François. Quatre »Ou cinq jours apres, il rompit fes fers, & s’eftant fauvé dans les bois ,il y fut mordu d’un ferpent à l'épaule, & le lende- main il mourut de fa bleflure",
+   "from": 1639,
+   "to": 1639
+  },
+  {
+   "id": "martinique_guadeloupe/rel/031",
+   "parties": [
+    "Kalinago of Dominica, St Vincent and Martinique",
+    "France"
+   ],
+   "nature": "treaty",
+   "text": "The 1660 peace was spoken through one Frenchman, Jean Jardin, who knew the Kalinago language. A leader named Baba asked for one thing for himself: his nephews, held captive on Martinique. The priests backed him, and the French agreed to ask for their return.",
+   "note": "We found no record of whether the nephews came home.",
+   "source_ids": [
+    "dutertre1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Iean Jardin François de nation, parlant & entendant la langue des Sauvages [...] a. demandé qu'en confideration de fes peines | & foins;illuy foit rendu par les habitans de la Martinique fes Neveux;qui ont eftépris parle nommé Baillarde de ladite Ifle; furquoy à efté reprefenté par lefdits Peres Miffionnaires, qu'il cft non feulement jufte, mais neceflaire [...] les chargeant d'en faire inftance audit Seigneur de Vau- doroque & habitans; ce qui a efté accordé",
+   "from": 1660,
+   "to": 1660
   }
  ],
  "mother_country": [
@@ -1642,6 +2090,102 @@
    "to": 1800
   },
   {
+   "id": "martinique_guadeloupe/flw/012",
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "french_caribbean",
+   "value": 4866,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of people landed in the French Caribbean where the island is not known. They are not in the figures for Martinique, Guadeloupe, Saint-Domingue or French Guiana. Count them once, for the region, and never under one island.",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1651-1675: 4,866 people landed in French Caribbean unspecified (region group: French Caribbean).",
+   "from": 1651,
+   "to": 1675
+  },
+  {
+   "id": "martinique_guadeloupe/flw/013",
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "french_caribbean",
+   "value": 4459,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of people landed in the French Caribbean where the island is not known. They are not in the figures for Martinique, Guadeloupe, Saint-Domingue or French Guiana. Count them once, for the region, and never under one island.",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1676-1700: 4,459 people landed in French Caribbean unspecified (region group: French Caribbean).",
+   "from": 1676,
+   "to": 1700
+  },
+  {
+   "id": "martinique_guadeloupe/flw/014",
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "french_caribbean",
+   "value": 3595,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of people landed in the French Caribbean where the island is not known. They are not in the figures for Martinique, Guadeloupe, Saint-Domingue or French Guiana. Count them once, for the region, and never under one island.",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1701-1725: 3,595 people landed in French Caribbean unspecified (region group: French Caribbean).",
+   "from": 1701,
+   "to": 1725
+  },
+  {
+   "id": "martinique_guadeloupe/flw/015",
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "french_caribbean",
+   "value": 773,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of people landed in the French Caribbean where the island is not known. They are not in the figures for Martinique, Guadeloupe, Saint-Domingue or French Guiana. Count them once, for the region, and never under one island.",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1726-1750: 773 people landed in French Caribbean unspecified (region group: French Caribbean).",
+   "from": 1726,
+   "to": 1750
+  },
+  {
+   "id": "martinique_guadeloupe/flw/016",
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "french_caribbean",
+   "value": 3345,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of people landed in the French Caribbean where the island is not known. They are not in the figures for Martinique, Guadeloupe, Saint-Domingue or French Guiana. Count them once, for the region, and never under one island.",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1751-1775: 3,345 people landed in French Caribbean unspecified (region group: French Caribbean).",
+   "from": 1751,
+   "to": 1775
+  },
+  {
+   "id": "martinique_guadeloupe/flw/017",
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "french_caribbean",
+   "value": 1867,
+   "unit": "people landed alive in the period",
+   "text": "SlaveVoyages estimate of people landed in the French Caribbean where the island is not known. They are not in the figures for Martinique, Guadeloupe, Saint-Domingue or French Guiana. Count them once, for the region, and never under one island.",
+   "source_ids": [
+    "slavevoyages"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1776-1800: 1,867 people landed in French Caribbean unspecified (region group: French Caribbean).",
+   "from": 1776,
+   "to": 1800
+  },
+  {
    "id": "martinique_guadeloupe/flw/008",
    "commodity": "sugar",
    "from_place": "martinique_guadeloupe",
@@ -1681,10 +2225,10 @@
    "id": "martinique_guadeloupe/flw/010",
    "commodity": "syrup (molasses)",
    "from_place": "martinique_guadeloupe",
-   "to_place": "british_north_america",
+   "to_place": "united_states",
    "value": 500000,
    "unit": "French pounds (livres)",
-   "text": "Guadeloupe only, 1787-88: syrup sold legally to the new United States after the order of 1784. The place id stands for the former British mainland colonies.",
+   "text": "Guadeloupe only, 1787-88: syrup sold legally to the new United States after the order of 1784.",
    "source_ids": [
     "satineau"
    ],
@@ -1708,6 +2252,121 @@
    "evidence": "2.400.000 livres furent vendues en contrebande dans les îles anglaises, hollandaises et danoises, pour la somme de 1.500.000 francs",
    "from": 1787,
    "to": 1788
+  },
+  {
+   "id": "martinique_guadeloupe/flw/018",
+   "commodity": "sugar, clayed (terré)",
+   "from_place": "martinique",
+   "to_place": "france",
+   "from": 1769,
+   "to": 1769,
+   "value": 177116,
+   "unit": "quintals (100 French pounds)",
+   "text": "Carried on 102 ships. Fourteen parts in fifteen of Martinique’s recorded sugar were clayed.",
+   "source_ids": [
+    "gapb_raynal1774v5"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En 1769 , la France a reçu de la Martini¬ que fur cent deux navires 177,1 16 quintaux de fucre blanc , & 12,579 quintaux de fucie brut"
+  },
+  {
+   "id": "martinique_guadeloupe/flw/019",
+   "commodity": "sugar, raw (brut)",
+   "from_place": "martinique",
+   "to_place": "france",
+   "from": 1769,
+   "to": 1769,
+   "value": 12579,
+   "unit": "quintals (100 French pounds)",
+   "text": "Raw sugar had almost vanished from the legal trade of Martinique.",
+   "source_ids": [
+    "gapb_raynal1774v5"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En 1769 , la France a reçu de la Martini¬ que fur cent deux navires 177,1 16 quintaux de fucre blanc , & 12,579 quintaux de fucie brut"
+  },
+  {
+   "id": "martinique_guadeloupe/flw/020",
+   "commodity": "sugar, clayed (terré)",
+   "from_place": "guadeloupe",
+   "to_place": "france",
+   "from": 1768,
+   "to": 1768,
+   "value": 140418,
+   "unit": "quintals (100 French pounds)",
+   "text": "Raynal thought this far below what the island made from its 401 sugar works.",
+   "source_ids": [
+    "gapb_raynal1774v5"
+   ],
+   "verification": "read_in_source",
+   "evidence": "on ne fait de fucre que dans 401 … Les productions de la Guadeloupe, en ajou¬ tant celles qu’y verfent les petites ifles qui lui font foumifes , devraient former un objet très- confidérable.' Cependant il n’a été porté dans la métropole, en 1768 , que 140,418 quintaux de fucre blanc; 23603 quintaux de fucre brut"
+  },
+  {
+   "id": "martinique_guadeloupe/flw/021",
+   "commodity": "sugar, raw (brut)",
+   "from_place": "guadeloupe",
+   "to_place": "france",
+   "from": 1768,
+   "to": 1768,
+   "value": 23603,
+   "unit": "quintals (100 French pounds)",
+   "text": "One part in seven of the sugar sent to France.",
+   "source_ids": [
+    "gapb_raynal1774v5"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Cependant il n’a été porté dans la métropole, en 1768 , que 140,418 quintaux de fucre blanc; 23603 quintaux de fucre brut"
+  },
+  {
+   "id": "martinique_guadeloupe/flw/022",
+   "commodity": "sugar, raw and clayed together",
+   "from_place": "martinique",
+   "to_place": "france",
+   "from": 1775,
+   "to": 1775,
+   "value": 244438,
+   "unit": "quintals (100 French pounds)",
+   "text": "Carried on 122 ships. It sold in France for almost 10 million livres. A little over a quarter of all the goods shipped from Martinique, by value, came from St Lucia and Guadeloupe.",
+   "note": "The source gives the number in words. This is part of the 432,824 quintals already held for the two islands together (flw/008), so do not add them.",
+   "source_ids": [
+    "gapb_raynal1780v7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En 1775 , les navigateurs François char- gèrent fur cent vingt-deux bâtimens , à la Martinique deux cens quarante-quatre mille quatre cens trente-huit quintaux cinquante- huit livres de fucre terré ou brut , qui furent vendus dans la métropole 9,971,1 … Mais la fomme entière n'appartenoit pas à la colonie. Il en devoit revenir un peu plus du quart à Sainte-Lucie & à la Guadeloupe qui y avoient verfé une partie de leurs produclions"
+  },
+  {
+   "id": "martinique_guadeloupe/flw/023",
+   "commodity": "sugar, raw and clayed together",
+   "from_place": "guadeloupe",
+   "to_place": "france",
+   "from": 1775,
+   "to": 1775,
+   "value": 188386,
+   "unit": "quintals (100 French pounds)",
+   "text": "Only 81 ships came from France, though Raynal thought Guadeloupe earned far more from its crops than Martinique. The island also sold sugar to St Eustatius, he says, for money, bills and East India goods.",
+   "note": "The source gives the number in words. This is part of the 432,824 quintals already held for the two islands together (flw/008), so do not add them.",
+   "source_ids": [
+    "gapb_raynal1780v7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "lui forment un revenu fort fupérieur à celui Tom^FII. K ^46 Histoire philosophkiue qu'obtient la Martinique. Cependant quatre- vingt & un bâtimens de la métropole n'enle- vèrent, en 1775, de cette ifle que cent quatre- vingt-huit mille trois cens quatre-vingt-fix quintaux fix livres de fucre brut ou terré … fes fueres à Saint-Euflache qui payoit en ar- gent ou en lettres-de-change & en marchan- difes des Indes Orientales"
+  },
+  {
+   "id": "martinique_guadeloupe/flw/024",
+   "commodity": "all exports, two-thirds of them sugar",
+   "from_place": "guadeloupe",
+   "to_place": "england",
+   "from": 1761,
+   "to": 1761,
+   "value": 603269,
+   "unit": "pounds sterling",
+   "text": "British troops held Guadeloupe from 1759 to 1763. In 1761 it sent England goods worth over £600,000, while Canada, taken in the same war, sent £14,015.",
+   "source_ids": [
+    "gapb_pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the value of her exports to England in 1761, which was £603,269, two-thirds of which represented sugar. Canada's exports to England in the same year amounted to only £14,015",
+   "recalled_part": "The dates of the occupation are general knowledge."
   }
  ],
  "events": [
@@ -1828,13 +2487,17 @@
   {
    "id": "martinique_guadeloupe/evt/011",
    "year": 1789,
+   "date": "31 August 1789",
    "title": "Rising at Saint-Pierre",
-   "text": "In August 1789 enslaved people in Saint-Pierre, believing the king had freed them, tried to raise the plantations around the town. The movement was quickly crushed. It came two years before the rising in Saint-Domingue.",
+   "text": "Enslaved people said that the new governor had brought an order from the king to free them all. On 31 August they gathered at the Rivière des Pères and went armed from plantation to plantation calling for revolt. The next day several gangs refused to work.",
+   "note": "The same page says that letters in the name of the enslaved reached the commander at Saint-Pierre on 28 August and the governor on 29 August. The island's armed forces hunted the rebels down, and the courts condemned the leaders. The only account read is by a colonial deputy who blamed the abolitionists.",
    "source_ids": [
+    "moreau1791",
     "bnf_revolts"
    ],
-   "verification": "search_snippet",
-   "recalled_part": "General knowledge: the letters signed for 'the whole nation of the Blacks' sent to the governor."
+   "verification": "read_in_source",
+   "evidence": "Les nègres difoient qu'il apportoit un ordre du roi pour les déclarer tous libres … Le 31 les nèoTesfor- mèrent à la rivière des Père … F on difperra ; maïs les attroupés fe répandirent enarme^ fur les habitations pour prêcher la révolte. Dès le len- demain premier feptembre 5 plufieurs atteliers reflifè- rent de travailler",
+   "recalled_part": "It came two years before the rising in Saint-Domingue."
   },
   {
    "id": "martinique_guadeloupe/evt/012",
@@ -1968,6 +2631,34 @@
    ],
    "verification": "read_in_source",
    "evidence": "La ré- « sistance à l'oppression est un droit naturel. La divi- « nité même ne peut être offensée que nous défendions « notre cause ; elle est celle de la justice et de l'huma- « nité"
+  },
+  {
+   "id": "martinique_guadeloupe/quo/007",
+   "text": "Tu me veux matrer, non force; mais tien, voicy mes femmes & enfans, fais les baptiser.",
+   "author": "The Kalinago captain the French called the Pilot, as reported by the Jesuit Jacques Bouton",
+   "work": "Relation de l'establissement des François... en l'isle de la Martinique",
+   "year": 1640,
+   "translation": "You want to break me; never mind. But here, take my wives and children, and have them baptised.",
+   "context": "Said when the French arrested him, after he had fed and defended them for years. It is in the broken French both sides used, so the translation is uncertain.",
+   "source_ids": [
+    "gapf_bouton1640"
+   ],
+   "verification": "read_in_source",
+   "evidence": "qu’ij auoit touliours efté pour eux , & jamais contre > & qu’il leur auoit ferüy dans leurs CommentemenSj jpuis il conclud ainfi,qucfi. non- bbftant Cela tu me veux matrer^ non force j mais tien,voicy mes femmes & enfâns, fais les bapti- fer"
+  },
+  {
+   "id": "martinique_guadeloupe/quo/008",
+   "text": "Ils disent que c'est nous qui avons besoin d'eux, puisque nous venons en leurs terres.",
+   "author": "Kalinago of Martinique, as reported by the Jesuit Jacques Bouton",
+   "work": "Relation de l'establissement des François... en l'isle de la Martinique",
+   "year": 1640,
+   "translation": "They say it is we who need them, since we come to their lands.",
+   "context": "Bouton complains that they feel no need of the French. He goes on: they say they did very well without us and will again.",
+   "source_ids": [
+    "gapf_bouton1640"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Ils di- fentque c’eft nous qui auons be* *$6 V’i iy'dgè de France foin d’eux puisque nous venons en leurs terres , qu’ils le font b paflez de nous, &s’en pafleronî bien encore"
   }
  ],
  "sources": [
@@ -2134,6 +2825,83 @@
    "citation": "Slave uprisings in French colonies, France-Amériques, Bibliothèque nationale de France",
    "type": "secondary",
    "url": "https://heritage.bnf.fr/france-ameriques/en/slave-uprisings-french-colonies"
+  },
+  {
+   "id": "necker1",
+   "citation": "Jacques Necker, A Treatise on the Administration of the Finances of France, vol. 1 (London, 1785), chapter 13, population of the French colonies",
+   "type": "primary",
+   "ref": "ia:treatiseonadmini21neck",
+   "url": "https://archive.org/details/treatiseonadmini21neck"
+  },
+  {
+   "id": "moreaujonnes",
+   "citation": "Alexandre Moreau de Jonnès, Recherches statistiques sur l'esclavage colonial et sur les moyens de le supprimer (Paris, 1842), p. 27: population of the French colonies in 1788, from official documents",
+   "type": "secondary",
+   "ref": "ia:recherchesstatis00more",
+   "url": "https://archive.org/details/recherchesstatis00more"
+  },
+  {
+   "id": "moreaujonnes_b",
+   "citation": "The same book, another scan that keeps the years in the table of Martinique's censuses (p. 17)",
+   "type": "secondary",
+   "ref": "ia:recherchesstati00jonngoog",
+   "url": "https://archive.org/details/recherchesstati00jonngoog"
+  },
+  {
+   "id": "gapb_macpherson3",
+   "citation": "David Macpherson, Annals of Commerce, vol. 3 (London, 1805).",
+   "type": "primary",
+   "ref": "ia:annalsofcommerce03macpuoft",
+   "url": "https://archive.org/details/annalsofcommerce03macpuoft"
+  },
+  {
+   "id": "gapb_raynal1774v5",
+   "citation": "Guillaume-Thomas Raynal, Histoire philosophique et politique des établissemens et du commerce des Européens dans les deux Indes, vol. 5 (The Hague, 1774).",
+   "type": "primary",
+   "ref": "ia:histoirephilosop05rayn_5",
+   "url": "https://archive.org/details/histoirephilosop05rayn_5"
+  },
+  {
+   "id": "gapb_raynal1780v7",
+   "citation": "Guillaume-Thomas Raynal, Histoire philosophique et politique des établissemens et du commerce des Européens dans les deux Indes, vol. 7 (Geneva: Pellet, 1780).",
+   "type": "primary",
+   "ref": "ia:histoirephilosop07raynuoft",
+   "url": "https://archive.org/details/histoirephilosop07raynuoft"
+  },
+  {
+   "id": "gapb_pitman",
+   "citation": "Frank Wesley Pitman, The Development of the British West Indies, 1700-1763 (New Haven, 1917).",
+   "type": "secondary",
+   "ref": "ia:developmentofbri00pitmuoft",
+   "url": "https://archive.org/details/developmentofbri00pitmuoft"
+  },
+  {
+   "id": "gape_loix1",
+   "citation": "Médéric Moreau de Saint-Méry, ed., Loix et constitutions des colonies françoises de l'Amérique sous le Vent, vol. 1, 1550-1703. Paris, [1784].",
+   "type": "primary",
+   "ref": "ia:loixetconstituti00fran",
+   "url": "https://archive.org/details/loixetconstituti00fran"
+  },
+  {
+   "id": "gape_pelleprat",
+   "citation": "Pierre Pelleprat, Relation des missions des PP. de la Compagnie de Jésus dans les Isles, et dans la terre ferme de l'Amérique méridionale. Paris, 1655.",
+   "type": "primary",
+   "ref": "ia:relationdesmissi00pell_0",
+   "url": "https://archive.org/details/relationdesmissi00pell_0"
+  },
+  {
+   "id": "gapf_bouton1640",
+   "citation": "Jacques Bouton, of the Company of Jesus, Relation de l'establissement des François depuis l'an 1635 en l'isle de la Martinique (Paris: Sebastien Cramoisy, 1640)",
+   "type": "primary",
+   "ref": "ia:relationdelestab00bout",
+   "url": "https://archive.org/details/relationdelestab00bout"
+  },
+  {
+   "id": "moreau1791",
+   "citation": "M. L. E. Moreau de Saint-Méry, Considérations présentées aux vrais amis du repos et du bonheur de la France (Paris, 1791). The author was a deputy of Martinique and wrote against the abolitionists",
+   "type": "primary",
+   "ref": "ia:considrationsp7882more",
+   "url": "https://archive.org/details/considrationsp7882more"
   }
  ],
  "disputes": [
@@ -2144,14 +2912,24 @@
   "How fast the enslaved died: Peytraud settles on a yearly loss of about 2.5 per cent beyond births. Boyer-Peyreleau, a colonial officer, repeats a much worse estimate of one in fifteen.",
   "Guadeloupe's coffee trees: the 1739 census lists 865,803, while Satineau, citing Ballet, gives only 187,430 for 1740. We leave coffee trees out of the numbers.",
   "Whether the officers who rose in 1802 fought for general freedom or first of all for their own rank and citizenship is debated by historians such as Frédéric Régent. The proclamation of 10 May speaks of both.",
-  "Martinique's enslaved population on the eve of the Revolution: 71,438 for 1788 comes only from a search digest. Peytraud prints a manuscript note by Moreau de Saint-Méry with 76,000. Peytraud dates that note to about 1780, but its Saint-Domingue figure, 452,000, is the one Moreau printed for 1789. The total of 164,000 for both islands in the summary rests on the lower number."
+  "Martinique's enslaved population in 1788. Moreau de Jonnès, who worked from official papers, prints 83,416, beside 10,603 whites and 4,851 free people of colour. A blog post, seen only in a search digest, gives the same whites and free people but 71,438 enslaved. We use 83,416. It adds up to the printed total of 98,870 and fits his other years, 78,598 in 1784 and 83,965 in 1790. We do not know where the lower number comes from. A manuscript note by Moreau de Saint-Méry has 76,000. Peytraud dates it to about 1780, but its Saint-Domingue figure, 452,000, is the one Moreau printed for 1789. All of these are declared or reported numbers, and owners hid people from the tax.",
+  "Date of Martinique's 11,619 whites and 2,892 free people of colour. Daney gives 1779. Necker prints them under 1776 with 71,268 enslaved people, and so does Moreau de Jonnès, who worked from official papers. We use 1776. Necker says he had the colonial figures only indirectly, from notes he collected, since the colonies were not under his ministry. We cannot tell whether Moreau de Jonnès copied him or saw the return itself.",
+  "Which year Guadeloupe had 9,643 whites and 41,140 enslaved people. Southey puts the count in 1755, Raynal gives it as the state of the island when the British took it in 1759. A count of 1753 with 9,134 whites and 40,525 enslaved fits either. The numbers may have been a few years old when the British found them.",
+  "When did owners begin to be paid for enslaved people put to death by the courts? Moreau de Saint-Méry knew no older ruling than one by Martinique's council of 16 July 1665. Du Tertre shows it nine years earlier: after the rising of 1656 Governor Houël made all Guadeloupe's settlers pay for the people he had executed."
  ],
  "gaps": [
   "We found no figure for the Kalinago of either island before or during the French conquest, and no account by a Kalinago writer. Their speeches survive only through French missionaries.",
-  "Martinique's returns of 1734, 1742 and 1788 and Schnakenbourg's figures for 1671 and 1682 were seen only in search digests. The census originals (French colonial archives, series G1, nos. 468 to 472) would settle them.",
-  "No yearly export series was found for Martinique before 1775; Schnakenbourg's Statistiques of 1977 could not be opened.",
+  "Martinique's returns of 1734 and 1742 and Schnakenbourg's figures for 1671 and 1682 were seen only in search digests. The census originals (French colonial archives, series G1, nos. 468 to 472) would settle them. They would also show why a blog post gives 71,438 enslaved people for 1788 where Moreau de Jonnès prints 83,416.",
+  "No yearly export series was found for either island before 1775, only single years, such as 1769 for Martinique and 1768 for Guadeloupe. Schnakenbourg's Statistiques of 1977 could not be opened.",
   "Trade between the islands is mostly missing. Captives re-sold from Martinique to Guadeloupe, or smuggled from Dominica, Barbados and St Eustatius, are not in the SlaveVoyages numbers.",
   "No birth, death or age tables for enslaved people were found, and no words from an enslaved person of these islands before 1789 except through officials, priests and planters.",
-  "We have no reliable count of those killed, executed or deported from Guadeloupe in 1802. Lacour, our main source, was hostile to the rebels."
+  "We have no reliable count of those killed, executed or deported from Guadeloupe in 1802. Lacour, our main source, was hostile to the rebels.",
+  "SlaveVoyages lists 18,905 people landed in the French Caribbean between 1651 and 1800 without naming the island. Some of them probably landed on Martinique or Guadeloupe, but the estimates do not say.",
+  "Guadeloupe’s sugar exports under British rule, 1759-63, by weight. We have only the value for 1761. The British customs ledgers (CUST 3, National Archives, Kew) and Schnakenbourg’s Statistiques pour l’histoire de l’économie de plantation (1977) should have them. The site that holds Schnakenbourg’s article could not be reached.",
+  "Marie-Galante and Les Saintes on their own near 1750. Every count found adds them to Guadeloupe. Schnakenbourg's study of sugar on Marie-Galante (Bulletin de la Société d'Histoire de la Guadeloupe, 1981) has a table of the island's population from 1664 to 1790; we could not open it.",
+  "Free people of colour and whites on Martinique between 1742 and 1767. The colonial censuses at Aix (ANOM, G1) should have them. Moreau de Jonnès's table for Martinique has no year near 1750.",
+  "How the Code Noir was applied before 1700 is known here only from rulings that Moreau de Saint-Méry chose to print. The registers of Martinique's sovereign council (Archives départementales de la Martinique; Archives nationales d'outre-mer, series C8) would show how often planters were tried. The printed Annales du Conseil souverain de la Martinique was not found on archive.org.",
+  "We looked for the names and origins of indentured servants before 1700 and found only general accounts. The notaries' contracts at La Rochelle, Dieppe and Nantes, studied by Gabriel Debien, are the place to look.",
+  "The Kalinago name of the captain the French called the Pilot was not found in Bouton or Du Tertre. Letters from the first Jesuits and Dominicans on Martinique may give it."
  ]
 }

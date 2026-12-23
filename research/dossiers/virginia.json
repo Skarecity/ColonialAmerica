@@ -1,7 +1,7 @@
 {
  "id": "virginia",
  "id_counter": {
-  "obs": 105,
+  "obs": 106,
   "eco": 9,
   "life": 27,
   "rel": 30,
@@ -517,7 +517,7 @@
    "value": 220582,
    "unit": "people",
    "scope": "whole colony",
-   "note": "Historical Statistics series Z (Negro population of Virginia): free and enslaved together, estimate. OCR scrambles the table; this column was checked by adding every colony and matching the printed total.",
+   "note": "Historical Statistics series Z (Negro population of Virginia): free and enslaved together. Too low, and not a count: it is exactly 41 per cent of the table's total, so it looks worked out from a set share. The tax returns of 1782 already listed 235,464 enslaved people with eight counties missing. The table counts Kentucky apart, with 7,200 Black people. OCR scrambles the table; this column was checked by adding every colony and matching the printed total.",
    "source_ids": [
     "hs_z"
    ],
@@ -873,12 +873,13 @@
    "value": 270762,
    "unit": "people",
    "scope": "whole state, eight counties estimated",
-   "note": "Jefferson counted 259,230 in returns and estimated 11,532 for eight missing counties.",
+   "note": "Only part of this was listed. The returns had 211,698 people. Jefferson doubled 23,766 taxed workers to allow for children, which made 259,230, and worked out 11,532 more for eight counties that sent no returns.",
+   "recalled_part": "Three of the eight missing counties (Lincoln, Jefferson and Fayette) were in Kentucky.",
    "source_ids": [
     "jefferson"
    ],
    "verification": "read_in_source",
-   "evidence": "296,852 free inhabitants. 270,762 slaves. ------- 567,614 inhabitants of every age, sex and condition"
+   "evidence": "The double of this number, therefore, to wit, 47,532 must be added to 211,698, which will give us 259,230 slaves of all ages and sexes. [...] To find the number of slaves, say, as 284,208 to 259,230, so is 12,644 to 11,532. Adding the third of these numbers to the first, and the fourth to the second, we have, 296,852 free inhabitants. 270,762 slaves. ------- 567,614 inhabitants of every age, sex and condition"
   },
   {
    "id": "virginia/obs/060",
@@ -888,12 +889,12 @@
    "value": 296852,
    "unit": "free people of all origins",
    "scope": "whole state, eight counties estimated",
-   "note": "Free inhabitants, white and free Black together; Jefferson does not separate them.",
+   "note": "Free inhabitants, white and free Black together; Jefferson does not separate them. He worked this out from 53,289 free men over 21 in the returns, and added 12,644 for the eight missing counties.",
    "source_ids": [
     "jefferson"
    ],
    "verification": "read_in_source",
-   "evidence": "296,852 free inhabitants. 270,762 slaves. ------- 567,614 inhabitants of every age, sex and condition"
+   "evidence": "53,289 free males above twenty-one years of age. [...] To find the number of slaves, say, as 284,208 to 259,230, so is 12,644 to 11,532. Adding the third of these numbers to the first, and the fourth to the second, we have, 296,852 free inhabitants. 270,762 slaves. ------- 567,614 inhabitants of every age, sex and condition"
   },
   {
    "id": "virginia/obs/061",
@@ -1274,7 +1275,7 @@
    "value": 183261,
    "unit": "bushels",
    "scope": "Virginia, 5 January 1768 to 5 January 1769",
-   "note": "With 12,440 barrels and 216 tons of bread and flour.",
+   "note": "With 12,440 barrels and 216 tons of bread and flour. Taken from an itemised customs list for one year.",
    "source_ids": [
     "gray"
    ],
@@ -1289,12 +1290,14 @@
    "value": 800000,
    "unit": "bushels per year",
    "scope": "Virginia, average before the war",
-   "note": "Jefferson 'according to the best information I can get'; much higher than the 1768 customs count, so treat as approximate.",
+   "note": "Jefferson's round figure, \"according to the best information I can get\". Too high for wheat alone: every British mainland colony together shipped 751,240 bushels overseas in 1770, and Virginia shipped 183,261 in 1768. The 1770 table leaves out trade along the coast. Another estimate put Virginia and Maryland together at 40,000 quarters a year (about 320,000 bushels) when the war began. He may have counted flour as wheat. Do not chart it.",
    "source_ids": [
-    "jefferson"
+    "jefferson",
+    "gray",
+    "hs_b"
    ],
    "verification": "read_in_source",
-   "evidence": "|Wheat |800,000 bushels.|at 5-6d."
+   "evidence": "Before the present war we exported, _communibus annis_, according to the best information I can get, nearly as follows: +----------------------+----------------+----------+----------------+ | Articles. | Quantity. |Dollars. | Amount in | | | | | Dollars. | +----------------------+----------------+----------+----------------+ |Tobacco | 55.000 hhds of | at 30d. | | | | 1,000 lbs. |per hhd. | $1,650,000 | | | | | | |Wheat |800,000 bushels.|at 5-6d. [...] Virginia was exporting 183,261 bushels of wheat, and 12,440 barrels and 216 tons of bread and flour.** At the outbreak of the Revolution the annual wheat exports of Virginia and Maryland were estimated at 40,000 quarters [...] Wheat ..bu. 131,467 5 751,240 [...] Data do not include coastwise shipments"
   },
   {
    "id": "virginia/obs/088",
@@ -1304,12 +1307,14 @@
    "value": 600000,
    "unit": "bushels per year",
    "scope": "Virginia, average before the war",
-   "note": "Jefferson's estimate.",
+   "note": "Jefferson's estimate. Probably too high: it is more than every British mainland colony together shipped overseas in 1770 (578,349 bushels). The 1770 table leaves out trade along the coast. One scan of that table has lost the row's label; a second scan shows Indian corn third in the list, after pickled fish and flaxseed, where this row stands. Do not chart it.",
    "source_ids": [
-    "jefferson"
+    "jefferson",
+    "hs_b",
+    "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "|Indian corn |600,000 \" |at"
+   "evidence": "Before the present war we exported, _communibus annis_, according to the best information I can get, nearly as follows: +----------------------+----------------+----------+----------------+ | Articles. | Quantity. |Dollars. | Amount in | | | | | Dollars. | +----------------------+----------------+----------+----------------+ |Tobacco | 55.000 hhds of | at 30d. | | | | 1,000 lbs. |per hhd. | $1,650,000 | | | | | | |Wheat |800,000 bushels.|at 5-6d. | | | | |per bush. | 666,666⅔ | | | | | | |Indian corn |600,000 \" |at ⅓d. | | | | |per bush. | 200,000 | [...] 43,376 578,349 150 175,221 402,958 20 [...] Data do not include coastwise shipments [...] Fish, pickled bbl. Flaxseed _._bu. Indian com bu. Oats bu. [...] 22,551 35,169 43,376 1,243"
   },
   {
    "id": "virginia/obs/089",
@@ -1544,12 +1549,13 @@
    "value": 3222,
    "unit": "people",
    "scope": "Virginia ports",
+   "text": "Enslaved people brought into Virginia by sea. The figures come from Elizabeth Donnan, Documents Illustrative of the History of the Slave Trade to America, vol. IV (1935), and naval office lists. Historical Statistics of the United States reprinted them.",
    "note": "3,166 direct from Africa and 56 from elsewhere, from the naval office lists. The compilers extended the 1736 total from partial data, and 1752 (3,515) is higher.",
    "source_ids": [
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "2,174 3,222 2,10k 1,587 1,720 1,291"
+   "evidence": "2,174 3,222 2,10k 1,587 1,720 1,291 [...] 1727-1767, Donnan, vol. IV, pp. 187-234, and WPA compilations of colonial naval office lists"
   },
   {
    "id": "virginia/obs/105",
@@ -1559,12 +1565,30 @@
    "value": 2174,
    "unit": "people",
    "scope": "Virginia ports",
+   "text": "Enslaved people brought into Virginia by sea. The figures come from Elizabeth Donnan, Documents Illustrative of the History of the Slave Trade to America, vol. IV (1935), and naval office lists. Historical Statistics of the United States reprinted them.",
    "note": "2,044 direct from Africa and 130 from elsewhere.",
    "source_ids": [
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "2,174 3,222 2,10k 1,587 1,720 1,291"
+   "evidence": "2,174 3,222 2,10k 1,587 1,720 1,291 [...] 1727-1767, Donnan, vol. IV, pp. 187-234, and WPA compilations of colonial naval office lists"
+  },
+  {
+   "id": "virginia/obs/106",
+   "metric": "enslaved people listed in tax returns",
+   "group": "african_enslaved",
+   "year": 1782,
+   "value": 235464,
+   "unit": "people",
+   "scope": "Virginia, eight counties missing",
+   "note": "The lowest safe figure for 1782. The returns listed 211,698 enslaved people of all ages and 23,766 more \"said to be tytheable slaves\", that is, taxed workers without their children. Eight counties sent no returns.",
+   "derived": true,
+   "formula": "211,698 + 23,766",
+   "source_ids": [
+    "jefferson"
+   ],
+   "verification": "read_in_source",
+   "evidence": "211,698 slaves of all ages and sexes. 23,766 not distinguished in the returns, but said to be tytheable slaves. [...] There were no returns from the eight counties of Lincoln, Jefferson, Fayette, Monongahela, Yohogania, Ohio, Northampton, and York."
   }
  ],
  "economy": [
@@ -2298,12 +2322,13 @@
    "from": 1677,
    "to": 1783,
    "nature": "treaty",
-   "text": "The Articles of Peace signed at Middle Plantation confirmed tributary nations in their land, set a yearly tribute of three arrows, and barred English settlement within three miles of a Native town.",
+   "text": "The Articles of Peace signed at Middle Plantation confirmed tributary nations in their land for a yearly quit rent of three arrows. Every March each Native king and queen was to pay the governor the accustomed tribute of twenty beaver skins as well. No English person was to settle within three miles of a Native town.",
    "source_ids": [
-    "ev_1677",
-    "lva_1677"
+    "articles1677",
+    "ev_1677"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "hold their Lands, and have the lame Confirmed to them and their Pofterity, by Patent under . the Seal of this His Majefties Colony, with¬ out any Fee, Gratuity or Reward for the fame, in fuch fort, and in as free and firm manner as others His Majefties Subjeds have and enjoy their Lands and Polfeffions, pay¬ ing 1110 yearly for and in lieu of a Quit Rent, or AAnowlldgmem for the &me, onely Thiee Indian Anows … That no EngliJI:/ ShaW Seat or Plant nearer then -Three miles of ’any Indian Town … That every Indian King and Queen itr the. Moneth of March every year, with fbme of . their Great Men,*, fhall tender : their Obedi¬ ence to the.Right Honourable His MajeilieS Governour.at the place of his Refidence, . whereever it fhall be, and then and there pay .the.accuftomed Tribute of. Twenty , Beaver Skins to the Governour^ and alfo their Quit- Rent aforefaid"
   },
   {
    "id": "virginia/rel/020",
@@ -2879,12 +2904,12 @@
    "to": 1736,
    "value": 3166,
    "unit": "people",
-   "text": "Naval office lists, direct from Africa to Virginia ports. Already inside the Chesapeake total for 1726-50; do not add the two.",
+   "text": "People landed in Virginia straight from Africa. The figure comes from Elizabeth Donnan, Documents Illustrative of the History of the Slave Trade to America, vol. IV (1935), and naval office lists, reprinted in Historical Statistics. Already inside the Chesapeake total for 1726-50; do not add the two.",
    "source_ids": [
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "2,044 3,166 1,798 1,281 1,245"
+   "evidence": "2,044 3,166 1,798 1,281 1,245 [...] 1727-1767, Donnan, vol. IV, pp. 187-234, and WPA compilations of colonial naval office lists"
   },
   {
    "id": "virginia/flw/018",
@@ -2895,12 +2920,14 @@
    "to": 1671,
    "value": 1500,
    "unit": "people per year",
-   "text": "Berkeley: about 1,500 a year, mostly English, few Scots and fewer Irish. In seven years only two or three slave ships had come. The same estimate is a flow in table_us_population; count it once.",
+   "text": "Berkeley: about 1,500 a year, mostly English, few Scots and fewer Irish. In seven years only two or three slave ships had come. The same estimate is also in table_us_population and flow_free_migration; count it once.",
    "source_ids": [
     "hening2"
    ],
    "verification": "read_in_source",
-   "evidence": "Yearly, we suppose there comes in, of ser- vants, about fifteen hundred, of which, most are Eng- lish"
+   "evidence": "Yearly, we suppose there comes in, of ser- vants, about fifteen hundred, of which, most are Eng- lish",
+   "derived": true,
+   "formula": "\"fifteen hundred\" written as a number"
   },
   {
    "id": "virginia/flw/019",
@@ -3109,12 +3136,14 @@
    "id": "virginia/evt/013",
    "year": 1677,
    "title": "Articles of Peace at Middle Plantation",
-   "text": "Cockacoeske of the Pamunkey and other leaders signed a treaty with the Crown as tributaries.",
+   "text": "Native queens and kings signed articles of peace at Middle Plantation on 29 May 1677. They acknowledged their dependence on the king of England when they paid tribute to his governor.",
+   "recalled_part": "Cockacoeske, queen of the Pamunkey, was among the signers. Her name is not legible in the scan; it comes from a search result.",
    "source_ids": [
-    "ev_1677",
-    "lva_1677"
+    "articles1677",
+    "ev_1677"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "made aid concluded at the Camf at ' Middle Plantation the Twenty ninth day of May 1^7 7* … do from hence¬ forth acknowledge to have their immediate Dependen¬ cy on, and own all' Subjedlion to the Great King of England, our nowDread Sovereign, His Heirs and Suc- celfors, when they pay their Tribute to His Majefties Governour fox the time"
   },
   {
    "id": "virginia/evt/014",
@@ -3154,12 +3183,12 @@
    "id": "virginia/evt/017",
    "year": 1775,
    "title": "Dunmore's Proclamation",
-   "text": "Dated 7 November, it promised freedom to servants and enslaved people of rebels who joined the king's forces.",
+   "text": "Governor Dunmore declared free all indentured servants and enslaved people of rebels who were able and willing to bear arms and joined the king's troops.",
    "source_ids": [
-    "ev_dunmore",
-    "lva_dunmore"
+    "force_aa3"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "declare all indented servants, Negroes, or others, (:Ippertaining to Rebe]s,) free, tl!at are able and willinrr to bear arms, tbey joining His lVIaJesty's Troops, as soonoas may be … Given under my hand, on board tbe ShIp Wdlwm, off Norfolk, tbe 7th day of November"
   },
   {
    "id": "virginia/evt/018",
@@ -3279,6 +3308,13 @@
    "citation": "U.S. Bureau of the Census, Historical Statistics of the United States, Colonial Times to 1970, chapter Z (Colonial and Pre-Federal Statistics)",
    "type": "dataset",
    "ref": "local:hist_stats_chapter_Z"
+  },
+  {
+   "id": "hs_b",
+   "citation": "The same volume of Historical Statistics (1975), second scan with separate text, series Z 294",
+   "type": "dataset",
+   "ref": "ia:historicalstatis00unit_0",
+   "url": "https://archive.org/details/historicalstatis00unit_0"
   },
   {
    "id": "hening1",
@@ -3477,6 +3513,20 @@
    "citation": "Library of Virginia, Document Bank of Virginia, Articles of Peace 1677 (search result only)",
    "type": "secondary",
    "url": "https://edu.lva.virginia.gov/dbva/items/show/329"
+  },
+  {
+   "id": "articles1677",
+   "citation": "Articles of Peace between Charles II and several Indian Kings and Queens, concluded 29 May 1677 (London, 1677), the printed treaty",
+   "type": "primary",
+   "ref": "ia:articlesofpeaceb00engl",
+   "url": "https://archive.org/details/articlesofpeaceb00engl"
+  },
+  {
+   "id": "force_aa3",
+   "citation": "Peter Force, ed., American Archives, 4th series, vol. 3 (Washington, 1840), copy of the proclamation printed at Williamsburg, 23 November 1775",
+   "type": "primary",
+   "ref": "ia:AmericanArchives-FourthSeriesVolume3peterForce",
+   "url": "https://archive.org/details/AmericanArchives-FourthSeriesVolume3peterForce"
   }
  ],
  "disputes": [
@@ -3486,7 +3536,7 @@
   "Meaning of Bacon's Rebellion. It has been read as an early fight for liberty, as a frontier war of aggression against Native nations, and as a class rising. The sources printed by Andrews support the second reading most directly but come mostly from gentlemen.",
   "Population around 1715. A contemporary estimate gives 95,500 people (72,500 white, 23,000 Black). The Historical Statistics series implies a lower figure, 78,281 in 1710 and 87,757 in 1720.",
   "Population around 1760. Burnaby reports 'between two and three hundred thousand'; Historical Statistics estimates 339,726.",
-  "Black population in 1780-1782. Historical Statistics gives 220,582 for 1780, while Jefferson counted 270,762 enslaved in 1782. The first is a modern interpolation; the second includes an estimate for eight missing counties.",
+  "Black population in 1780-1782. Historical Statistics gives 220,582 for 1780, exactly 41 per cent of its total, so it looks like a set share. The tax returns of 1782 already listed 235,464 enslaved people with eight counties missing. Jefferson's 270,762 adds an allowance for those counties and for untaxed children. Kentucky explains little of the gap: the table counts it apart, with only 7,200 Black people. We use the figures for 1782 and treat 220,582 as too low.",
   "How many people fled to Dunmore. The Library of Virginia says as many as 2,000 reached him, while other accounts say 800 to 1,500. Wartime totals for all the southern colonies, sometimes put at 80,000 to 100,000, are now thought far too high."
  ],
  "gaps": [

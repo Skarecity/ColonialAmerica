@@ -1,7 +1,7 @@
 {
  "id": "new_mexico_texas",
  "id_counter": {
-  "obs": 51,
+  "obs": 52,
   "eco": 8,
   "life": 14,
   "rel": 14,
@@ -135,16 +135,18 @@
    "id": "new_mexico_texas/obs/009",
    "metric": "population",
    "group": "indigenous",
-   "year": 1793,
+   "year": 1790,
    "unit": "people",
    "scope": "New Mexico proper, without the El Paso district",
-   "note": "Revilla Gigedo's report. It looks like the 1790 census reissued; see disputes.",
+   "note": "Printed in the viceroy's report of December 1793, but we take it to be the count of autumn 1790: with El Paso the report has 30,953 people, two short of the 1790 return, while the governor's count of November 1793 has 34,201. The El Paso district had 1,900 more.",
    "source_ids": [
-    "banc_nm"
+    "banc_nm",
+    "revilla1793"
    ],
    "verification": "read_in_source",
    "value": 9275,
-   "evidence": "820 668 l,l<35 9,275 1,900"
+   "evidence": "820 668 l,l<35 9,275 1,900",
+   "evidence_2": "Totales . 11.175 19.778 30.953"
   },
   {
    "id": "new_mexico_texas/obs/010",
@@ -315,16 +317,18 @@
    "id": "new_mexico_texas/obs/021",
    "metric": "population",
    "group": "european",
-   "year": 1793,
+   "year": 1790,
    "unit": "people",
    "scope": "New Mexico proper, without the El Paso district",
-   "note": "'Spaniards', including mixed people; the El Paso district had 3,622 more.",
+   "note": "'Spaniards', including mixed people; the El Paso district had 3,622 more. Printed in the viceroy's report of December 1793, but we take it to be the count of autumn 1790: with El Paso the report has 30,953 people, two short of the 1790 return, while the governor's count of November 1793 has 34,201.",
    "source_ids": [
-    "banc_nm"
+    "banc_nm",
+    "revilla1793"
    ],
    "verification": "read_in_source",
    "value": 16156,
-   "evidence": "16,156 3,622 19,778"
+   "evidence": "16,156 3,622 19,778",
+   "evidence_2": "Totales . 11.175 19.778 30.953"
   },
   {
    "id": "new_mexico_texas/obs/022",
@@ -424,13 +428,29 @@
    "year": 1790,
    "unit": "people",
    "scope": "New Mexico with the El Paso district",
-   "note": "Archive return. Bancroft called the rise in 'Spaniards' in this decade inexplicable; two years of births cannot explain it, so better counting is likely.",
+   "note": "Archive return. The viceroy's report of 1793 prints 30,953, which we take to be the same count: draw only one. Bancroft called the rise in 'Spaniards' in this decade inexplicable; two years of births cannot explain it, so better counting is likely.",
    "source_ids": [
     "banc_nm"
    ],
    "verification": "read_in_source",
    "value": 30955,
    "evidence": "gives the total pop. as 30,955"
+  },
+  {
+   "id": "new_mexico_texas/obs/052",
+   "metric": "population",
+   "group": "total",
+   "year": 1793,
+   "unit": "people",
+   "scope": "New Mexico with the El Paso district",
+   "note": "The governor's own return, signed at Santa Fe on 20 November 1793 (listed by Twitchell, no. 1264a). It is not the count in the viceroy's report of December 1793, which we take to be the 1790 count.",
+   "source_ids": [
+    "banc_nm",
+    "twitchell2"
+   ],
+   "verification": "read_in_source",
+   "value": 34201,
+   "evidence": "In '93 a similar statement is given, the figures varying but slightly from the above, and the grand total being 34,201"
   },
   {
    "id": "new_mexico_texas/obs/029",
@@ -1712,12 +1732,16 @@
   {
    "id": "new_mexico_texas/evt/012",
    "year": 1786,
+   "date": "28 February 1786",
    "title": "Comanche peace",
-   "text": "Ecueracapa and Anza sealed peace at Pecos. Trade replaced war on New Mexico's eastern side for a generation.",
+   "text": "At Pecos Governor Anza accepted Ecueracapa's terms for the time being: a lasting peace, leave for the Comanches to move closer to New Mexico, free trade at Pecos, and war together against the Apaches.",
+   "recalled_part": "The peace held on New Mexico's eastern side for a generation.",
+   "note": "Only Cuchanec Comanches were at Pecos. The commandant general later approved the terms largely as drafted (same page).",
    "source_ids": [
-    "unl_treaty"
+    "kessell1979"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "The governor now affirmed tentatively, pending the commandant general's approval, the five points presented in Santa Fe by Ecueracapa: 1) a new and lasting peace; 2) permission for the Comanches to move closer to New Mexico; 3) access to Santa Fe through Pecos and free trade at the latter place; 4) an alliance and redoubled war against the Apaches … he approved the pact essentially as it was drafted at Pecos on February 28, 1786"
   },
   {
    "id": "new_mexico_texas/evt/013",
@@ -1876,6 +1900,13 @@
    "url": "https://archive.org/details/spanisharchiveso02twituoft"
   },
   {
+   "id": "revilla1793",
+   "citation": "Conde de Revilla Gigedo, viceroy of New Spain, report on the missions, December 1793; printed under \"Misiones\" in Diccionario universal de historia y de geografia, vol. 5 (Mexico City, 1853), New Mexico table on pp. 441-442",
+   "type": "primary",
+   "ref": "ia:diccionariounive05unse_0",
+   "url": "https://archive.org/details/diccionariounive05unse_0"
+  },
+  {
    "id": "banc_nm",
    "citation": "Hubert Howe Bancroft, History of Arizona and New Mexico, 1530-1888. San Francisco, 1889. (Prints and tabulates colonial census returns.)",
    "type": "secondary",
@@ -1983,13 +2014,20 @@
    "id": "recall",
    "citation": "General knowledge of the standard scholarship (Weber, Kessell, Knaut, Gutierrez, Brooks, Hamalainen, Barr, Chipman and Joseph); not checked this session.",
    "type": "secondary"
+  },
+  {
+   "id": "kessell1979",
+   "citation": "John L. Kessell, Kiva, Cross, and Crown: The Pecos Indians and New Mexico, 1540-1840 (Washington: National Park Service, 1979)",
+   "type": "secondary",
+   "ref": "ia:kivacrosscrown00kess",
+   "url": "https://archive.org/details/kivacrosscrown00kess"
   }
  ],
  "disputes": [
   "Pueblo numbers before 1680. Espejo claimed 253,000 in 1583 for part of the region, which Bancroft called a gross exaggeration; Benavides claimed about 80,000 in 1630. Modern work starts from about 60,000 in 1600 and reaches 15,000 to 17,000 in 1680.",
   "When the collapse came. A 2016 study of the Jemez region (Liebmann and others) finds an 87 per cent decline, but nearly a century after first contact, once missions were built. Reviewers of Barrett disagree on whether epidemic, tribute and labour, or Apache raids did most.",
   "'Spaniards' in New Mexico's censuses means people not listed as Indian. Most were of mixed descent. Growth in this class partly reflects genizaros and Pueblo people being relabelled, so it is not a count of Europeans.",
-  "The 1790s returns overlap. Revilla Gigedo's 1793 figures (19,778 Spaniards and 11,175 Indians with El Paso) add up to 30,953, two short of the 30,955 reported for 1790. They are probably the same census, while a separate return for 1793 gives 34,201.",
+  "The 1790s returns overlap. The viceroy's report of December 1793 prints 30,953 people with El Paso: 19,778 Spaniards and castas and 11,175 Indians. That is two short of the 30,955 in the archive return of 1790. We treat the two as one count, taken in autumn 1790, and date it 1790. No source read says so outright. Humboldt prints the same 30,953 under the year 1793. The governor's own count of November 1793 gives 34,201.",
   "Genizaros. The common claim that they were a third of New Mexico's people around 1776-93 comes from modern estimates. One study found about 12 per cent in Santa Fe for 1750-76. No return gives a province-wide total.",
   "Texas around 1805: 21,000 in a merchants' guild report, 7,000 in Pike, 3,605 in the 1804 census. The census is an undercount, but the larger figures are guesses.",
   "Pino said no person of African descent had ever lived in New Mexico. Bancroft doubted it, since earlier records mention mulattoes and other mixed people among the colonists.",

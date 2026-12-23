@@ -1,12 +1,12 @@
 {
  "id": "santo_domingo",
  "id_counter": {
-  "obs": 49,
-  "eco": 9,
-  "life": 15,
-  "rel": 15,
+  "obs": 59,
+  "eco": 10,
+  "life": 16,
+  "rel": 21,
   "moc": 7,
-  "flw": 7,
+  "flw": 8,
   "evt": 15,
   "quo": 6
  },
@@ -246,11 +246,12 @@
    "value": 9648,
    "unit": "persons",
    "scope": "whole Spanish colony",
-   "note": "Census ordered by Governor Osorio after the northern and western towns were emptied, as quoted by Juan Bosch.",
+   "note": "Census of 2 October 1606, ordered by Governor Osorio after the northern and western towns were emptied. Lugo's summary of it gives 800 in the sugar mills and 88 serving in the mill houses, 550 on 170 livestock ranches, 6,742 on ginger, cassava and maize farms, and 1,468 in household service. These add up exactly. The source writes the total in words.",
    "source_ids": [
-    "acento1"
+    "lugo"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Por el censo de 1606 consta haber entonces en la isla nueve mil seiscientos cuarenta y ocho esclavos, los cuales debían hallarse Ocupados en el trabajo de los ingenios de azúcar, hatos, etc,. 216 AMERICO LUGO y en el servicio doméstico, como sigue: En los ingenios (ministerio del azúcar), 800. en los ingenios (servicio doméstico), 88. t: En los 170 hatos de vacas, ovejas y cerdos, 550, En las estancias de jengibre, cazabe y maíz, 6742. En el servicio de casa, 1468."
   },
   {
    "id": "santo_domingo/obs/017",
@@ -260,7 +261,7 @@
    "value": 2195,
    "unit": "persons",
    "scope": "whole Spanish colony",
-   "note": "Archbishop Fernández de Navarrete's count, as quoted in a newspaper essay. Another search result says it listed only people old enough to confess, so young children are missing. The same essay gives 10,959 for the start of the century.",
+   "note": "Archbishop Fernández de Navarrete's count, as quoted in a newspaper essay. Another search result says it listed only people old enough to confess, so young children are missing. Do not read it as a fall from the 9,648 of 1606 without that warning.",
    "source_ids": [
     "acento2"
    ],
@@ -270,15 +271,16 @@
    "id": "santo_domingo/obs/018",
    "metric": "population",
    "group": "african_enslaved",
-   "year": 1783,
+   "year": 1780,
    "value": 14000,
    "unit": "persons",
    "scope": "whole Spanish colony",
-   "note": "Parish count, as quoted by a Dominican genealogy blog.",
+   "note": "From the parish registers, counted in the total of 117,300. García sets the count at the peace of 1783 but reckons it as five years before 1785, so we use 1780. The source writes the number in words. Other figures for the 1780s run from 12,000 to 30,000: see disputes.",
    "source_ids": [
-    "domroots"
+    "garcia"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "la colonia, que según los pa- drones parroquiales de aquella época, tenía una población que ascendía a 117,300 almas de todas edades, inclusos catorce mil esclavos, repartida en diez y ocho jurisdicciones"
   },
   {
    "id": "santo_domingo/obs/019",
@@ -288,7 +290,7 @@
    "value": 15000,
    "unit": "persons",
    "scope": "Spanish part of the island",
-   "note": "Moreau de Saint-Méry, who wrote in the 1780s and early 1790s. A rounded estimate.",
+   "note": "Moreau de Saint-Méry, who wrote in the 1780s and early 1790s. A rounded estimate, and part of his total of 125,000, which is about twice what the census of 1782-83 found.",
    "source_ids": [
     "moreau1"
    ],
@@ -333,9 +335,12 @@
    "value": 18410,
    "unit": "persons",
    "scope": "whole Spanish colony",
-   "note": "Our recollection of the figure printed by Frank Moya Pons; it also appeared in a search digest that did not name the page.",
-   "source_ids": [],
-   "verification": "recalled"
+   "note": "Frank Moya Pons's figure, as given in a review of his Historia colonial de Santo Domingo and in a later article. Seen only in search results. We do not know what kind of count it was.",
+   "source_ids": [
+    "moyareview",
+    "perifrasis"
+   ],
+   "verification": "search_snippet"
   },
   {
    "id": "santo_domingo/obs/023",
@@ -345,25 +350,29 @@
    "value": 6000,
    "unit": "persons",
    "scope": "whole Spanish colony",
-   "note": "An official count, \"not above six thousand\", which Sánchez Valverde says went with a report the king had ordered. Probably far too low: other figures for 1739 run from 12,259 to 30,058. The source writes the number in words.",
+   "note": "An official count, \"not above six thousand\", which Sánchez Valverde says went with a report the king had ordered. Probably far too low as a number of people: figures for 1739-40 run from 12,259 to 30,058. Sevilla Soler thinks it may be a number of households. The source writes the number in words.",
    "source_ids": [
     "moreau1",
-    "valverde"
+    "valverde",
+    "sevilla"
    ],
    "verification": "read_in_source",
-   "evidence": "A cenfus even of 1737 ihows, that the total population at that time, did not iurpafs fix thoufand fouls, and the ca^pital coritained hardly five hundred"
+   "evidence": "A cenfus even of 1737 ihows, that the total population at that time, did not iurpafs fix thoufand fouls, and the ca^pital coritained hardly five hundred [...] las seis mil almas que indican algunos autores pueden ser en realidad vecinos"
   },
   {
    "id": "santo_domingo/obs/024",
    "metric": "population",
    "group": "total",
    "year": 1739,
-   "value": 12259,
+   "low": 12259,
+   "high": 30058,
    "unit": "persons",
    "scope": "whole Spanish colony",
-   "note": "Attributed to Álvarez de Abreu's report, most of them free people of colour. Moya Pons is quoted for 30,058 in the same year.",
+   "note": "Two readings of one document, Archbishop Álvarez de Abreu's report on his tour of the colony in 1739-40. Low: Larrazábal Blanco, as quoted by Torres-Saillant, who says most were free Black people. It was seen only in a search result, and we cannot say why it is so low. High: Moya Pons. A third historian, Sevilla Soler, gets 25,806 from the same report (obs/054). Show that figure, not this range, and never both.",
    "source_ids": [
-    "domroots"
+    "torres",
+    "perifrasis",
+    "sevilla"
    ],
    "verification": "search_snippet"
   },
@@ -371,15 +380,17 @@
    "id": "santo_domingo/obs/025",
    "metric": "population",
    "group": "total",
-   "year": 1783,
+   "year": 1780,
    "value": 117300,
    "unit": "persons",
    "scope": "whole Spanish colony",
-   "note": "Parish count over 18 places, as quoted by a genealogy blog. The historian Sevilla Soler thinks such totals much too high.",
+   "note": "Parish registers of 18 districts, people of all ages, 14,000 enslaved among them. García sets the count at the peace of 1783 but reckons it as five years before 1785, so we use 1780. It is about twice the 60,962 found by the census of 1782-83 (obs/053). Sevilla Soler thinks totals of this size are greatly exaggerated.",
    "source_ids": [
-    "domroots"
+    "garcia",
+    "sevilla"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "la colonia, que según los pa- drones parroquiales de aquella época, tenía una población que ascendía a 117,300 almas de todas edades, inclusos catorce mil esclavos, repartida en diez y ocho jurisdicciones [...] el crecimiento demográfico de la segunda mitad del siglo XVITI, aunque algunos de ellos lo exageran considerablemente"
   },
   {
    "id": "santo_domingo/obs/026",
@@ -390,7 +401,7 @@
    "high": 125000,
    "unit": "persons",
    "scope": "whole Spanish colony",
-   "note": "Low: the \"best adjusted\" church counts, according to Sánchez Valverde, a priest born on the island. High: his own correction for children under seven and scattered farms. The source writes the number in words.",
+   "note": "A contemporary's estimate, not a count. Low: the \"best adjusted\" church counts, according to Sánchez Valverde, a priest born on the island. High: his own correction for children under seven and scattered farms. He was pleading for investment. The census of 1782-83 found 60,962 (obs/053). The source writes the number in words.",
    "source_ids": [
     "valverde"
    ],
@@ -405,7 +416,7 @@
    "value": 125000,
    "unit": "persons",
    "scope": "Spanish part of the island",
-   "note": "Moreau de Saint-Méry. He follows Sánchez Valverde closely, so this is not an independent count.",
+   "note": "Moreau de Saint-Méry. He follows Sánchez Valverde closely, so this is not an independent count. It is about twice what the census of 1782-83 found (obs/053).",
    "source_ids": [
     "moreau1"
    ],
@@ -420,7 +431,7 @@
    "value": 110000,
    "unit": "persons",
    "scope": "Spanish part of the island: all free people, white, mixed and Black together",
-   "note": "Moreau says most of the colonists were of mixed ancestry, so white and free coloured cannot be separated.",
+   "note": "Part of Moreau's total of 125,000, which is about twice what the census of 1782-83 found (obs/053). Moreau says most of the colonists were of mixed ancestry, so white and free coloured cannot be separated.",
    "source_ids": [
     "moreau1"
    ],
@@ -559,7 +570,7 @@
    "high": 1.5,
    "unit": "gold pesos per arroba of 25 lb",
    "scope": "city of Santo Domingo",
-   "note": "Per arroba of 25 pounds. Low: one gold peso. High: \"somewhat more than a peso and a half\" at times. The source writes the number in words.",
+   "note": "Per arroba of 25 pounds. Low: one gold peso, the price as he wrote. High: at times \"somewhat more than a peso and a half\". He adds that it was sometimes less, and lower away from the city. The source writes the number in words.",
    "source_ids": [
     "oviedo1"
    ],
@@ -753,6 +764,157 @@
    ],
    "verification": "read_in_source",
    "evidence": "as foon as a female Have can pay down to her mailer, two hundred and fifty dollars (fifty-fix pounds five fhillings fler- ling,) fhe is fure of her liberty, and the child fhe bears becomes free by the addition of twelve dollars and a half"
+  },
+  {
+   "id": "santo_domingo/obs/050",
+   "metric": "population",
+   "group": "total",
+   "year": 1785,
+   "value": 152640,
+   "unit": "persons",
+   "scope": "whole Spanish colony",
+   "note": "Registers of 1785, as García reports them. It would mean 35,340 more people in five years, which is hard to believe. The census of 1782-83 found 60,962 (obs/053), and Sánchez Valverde, a priest from the island whose book came out in 1785, put the total at 125,000 at most.",
+   "source_ids": [
+    "garcia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "los padrones que se hicieron en 1785 arrojaron una población de 152,640 almas, entre las cuales había como 30,000 esclavos, lo que demuestra que en cinco años hubo un aumento de 35,340 habitantes, 19,340 libres y 16,000 esclavos"
+  },
+  {
+   "id": "santo_domingo/obs/051",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1785,
+   "value": 30000,
+   "unit": "persons",
+   "scope": "whole Spanish colony",
+   "note": "\"About 30,000\" in the registers of 1785, as García reports them. Twice what Sánchez Valverde and Moreau say in the same decade. Later works that give 30,000 seem to repeat this.",
+   "source_ids": [
+    "garcia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "los padrones que se hicieron en 1785 arrojaron una población de 152,640 almas, entre las cuales había como 30,000 esclavos, lo que demuestra que en cinco años hubo un aumento de 35,340 habitantes, 19,340 libres y 16,000 esclavos"
+  },
+  {
+   "id": "santo_domingo/obs/052",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1785,
+   "low": 12000,
+   "high": 14000,
+   "unit": "persons",
+   "scope": "whole Spanish colony",
+   "note": "\"We shall hardly count twelve or fourteen thousand slaves\", says Sánchez Valverde, a priest born on the island. He was asking for more slave imports, so he had a reason to stress how few there were. The source writes the numbers in words.",
+   "source_ids": [
+    "valverde"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Nosotros apenas contaremos doce^ ^^ ó catorce mil Esclavos en toda la extensión de nues- tras Posesiones"
+  },
+  {
+   "id": "santo_domingo/obs/053",
+   "metric": "population",
+   "group": "total",
+   "year": 1782,
+   "value": 60962,
+   "unit": "persons",
+   "scope": "whole Spanish colony, except the new village of Las Caobas",
+   "note": "The count to show for the 1780s. The governor's men made it in 1782-83 from the parish registers. The historian María Rosario Sevilla Soler, who worked from it in the Seville archive, calls it the fullest document we have on the subject and thinks the true total was no more than about 65,000. Figures of 100,000 and more are estimates or later reports: see disputes.",
+   "source_ids": [
+    "sevilla"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en el censo realizado entre 1782-83, fi- guran exactamente 60.962 habitantes para toda la zona de la isla ocupada por los españoles, aunque faltan en él los ve- cinos de la nueva población fronteriza de San Gabriel de las Caobas. Pero a juzgar por este padrón, que es el documen- [...] to más completo con que contamos por lo que se refiere a este asunto, la población del Santo Domingo español no de- bía sobrepasar en esta fecha los 65.000 habitantes [...] interrogando directamente a los religiosos y examinando los libros de las distintas parroquias, basándose desde luego en los padrones parroquiales para la elaboración del censo"
+  },
+  {
+   "id": "santo_domingo/obs/054",
+   "metric": "population",
+   "group": "total",
+   "year": 1740,
+   "value": 25806,
+   "unit": "persons",
+   "scope": "whole Spanish colony",
+   "note": "The historian María Rosario Sevilla Soler's total from Archbishop Álvarez de Abreu's report on his tour of 1739-40, as printed by Rodríguez Demorizi. For some places the report gives people, for others households or only men under arms. She counted four people to a household, and warns that its figures cannot be taken as reliable. Others got 12,259 and 30,058 from the same report: see obs/024 and disputes.",
+   "source_ids": [
+    "sevilla"
+   ],
+   "verification": "read_in_source",
+   "evidence": "del informe de Alvarez de Abreu señalado por Moya Pons, y recogido por Emilio Rodríguez Demorizi como hemos dicho anteriormente, se deduce que en 1740 había en toda la isla unas 25.806 almas, de las que unas 8.384 corresponderían a la capital [...] utilizando la misma proporción que he- mos observado en estas últimas de cuatro personas por cada vecino aproximadamente [...] en unos lugares nos habla del número total de habitantes, en otros del de vecinos o familias, en otros de hombres de armas y vecinos, que en este caso son casi equivalentes, y por último en al- gunos, sólo de hombres de armas. Por todo ello no pode- mos tomar sus datos como algo fidedigno"
+  },
+  {
+   "id": "santo_domingo/obs/055",
+   "metric": "population",
+   "group": "total",
+   "year": 1772,
+   "value": 50000,
+   "unit": "persons",
+   "scope": "whole Spanish colony",
+   "note": "A rough estimate, from a return of people and cattle in the Seville archive. Sevilla Soler says it was built from mere approximations and is probably too high. She also reports that Moya Pons gives 73,319 for 1769, from parish registers.",
+   "source_ids": [
+    "sevilla"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Para 1769, Moya Pons afirma que había en la isla 73.319 habitantes, según los padrones parroquiales de ese año. ** Pero un estadillo de población de 1772, nos da un total de 50.000 para esa fecha,” cifra que probablemente [...] será exagerada [...] un estadillo elaborado en 1772 so- bre el ganado y la población de la isla [...] no está realizado meticulosamente, sino a base de meras aproximaciones"
+  },
+  {
+   "id": "santo_domingo/obs/056",
+   "metric": "population",
+   "group": "african_all",
+   "year": 1784,
+   "value": 15000,
+   "unit": "persons",
+   "scope": "whole Spanish colony: Black people and pardos primerizos, enslaved and free together",
+   "note": "\"More or less\", says the draft Black Code of December 1784. Pardos primerizos is a period category, the first of the code's classes of people of mixed ancestry; the other classes are left out. If the number is right, fewer than 15,000 people were enslaved. The code complains that only 760 of them worked in the island's 19 sugar mills. The source writes the numbers in words.",
+   "source_ids": [
+    "codigonegro"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Es increíble, sin embargo, que de quince mil negros y pardos primerizos, que poco más o menos poscerá la Isla Española, entre esclavos y libres, sólo estén empleados setecientos y sesenta en los diecinueve ingenios de este fruto que hay actualmente en la Isla"
+  },
+  {
+   "id": "santo_domingo/obs/057",
+   "metric": "population",
+   "group": "total",
+   "year": 1740,
+   "value": 8384,
+   "unit": "persons",
+   "scope": "city of Santo Domingo",
+   "note": "Sevilla Soler's figure from Archbishop Álvarez de Abreu's report on his tour of 1739-40. It is about a third of her total for the colony (25,806). Where the report gives only households she counted four people to each, and she does not say whether the capital is such a case. Her table gives Santiago 5,200 and La Vega 3,000.",
+   "source_ids": [
+    "sevilla"
+   ],
+   "verification": "read_in_source",
+   "evidence": "se deduce que en 1740 había en toda la isla unas 25.806 almas, de las que unas 8.384 corresponderían a la capital"
+  },
+  {
+   "id": "santo_domingo/obs/058",
+   "metric": "free population",
+   "group": "other",
+   "year": 1665,
+   "value": 14000,
+   "unit": "people",
+   "scope": "Spanish colony",
+   "note": "Charlevoix, writing about 1730, says “about 14,000 Spaniards, Métis and free Mulattoes” were counted, and that the enslaved were said to be more. The basis of the count is not given.",
+   "source_ids": [
+    "gape_charlevoix2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On comptoit en itfdy.dans rifle de S. Domingue , en- viron 14000. Efpagnols, Metifs & Mulâtres libres , & l’on prétendoit que le nombre des Efclaves étoit plus grand"
+  },
+  {
+   "id": "santo_domingo/obs/059",
+   "metric": "maroon population",
+   "group": "african_free",
+   "year": 1665,
+   "value": 1200,
+   "unit": "people",
+   "scope": "one mountain settlement seven leagues from the capital",
+   "note": "An outsider's estimate, reported about 1730. The scan prints the number as “1 200”.",
+   "source_ids": [
+    "gape_charlevoix2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Outre cela à 7. lieuës de la Capitale , il y avoit environ 1 200. Negres fugitifs , qui s’étoient cantonnés & retranchés fur une Montagne"
   }
  ],
  "economy": [
@@ -786,7 +948,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "hasta que ovo acúcares en ella, las naos 419 tornaban vacias á España, é agora yan cargadas della é con mayores fletes de los que para acá traen, é con mas ganancia",
-   "recalled_part": "\"First in the Americas\", and the end date, are general knowledge."
+   "recalled_part": "\"First in the Americas\", the dates, and Seville and Cádiz as the ports are general knowledge. Oviedo says only Spain."
   },
   {
    "id": "santo_domingo/eco/003",
@@ -811,7 +973,8 @@
    "labour": "Enslaved Africans",
    "destination": "Spain and smugglers",
    "text": "Drake's men listed the island's trade in 1586 as sugar, ginger and hides. The gold mines were abandoned for want of workers and people used copper coins.",
-   "recalled_part": "By about 1600 ginger had overtaken sugar. As we recall the 1606 census, most enslaved people worked on ginger and food farms and fewer than one in ten at the mills.",
+   "recalled_part": "By about 1600 ginger had overtaken sugar.",
+   "note": "In the census of 1606 (obs/016) 6,742 of the 9,648 enslaved people worked on ginger, cassava and maize farms, and 888 were at the twelve sugar mills.",
    "from": 1570,
    "to": 1650,
    "source_ids": [
@@ -898,6 +1061,21 @@
    "verification": "read_in_source",
    "evidence": "se estimaban sus Natu- rales por los mas esforzados , y diestros para el Corso. ;7£i3i^; íí^.^Ií nu'^ír;^i.j\\.j Finalizada esta guerra , se continuó la de los Contravandistas pot la Costa con iguales ventajas de la Isla. El Capitán Don Domingo Sánchez , y otros entre varias presas interesadas que les to- maron , hallaron considerable número de Negros^ y Negras. Asi se siguió hasta el rompimiento d^I año de 6 1 con los Ingleses. Entonces nos rindió el Corso mas que nínca. Como aquella Nación no estaba separada entre sí , ^ tanto los America- >mo los que hoy se llaman Jlealist as ^ eraa Tigos , fue inmensa la cosecha de nuestros Ar- adores. El Capitán Lorenzo Daniel , llamado vul- irmente Lorencin , que hasta entonces habia si- lo terror de los Contravandistas , se hizo azote le los Ingleses , á quienes quitó mas de sesenta Em^ Marcaciones, asi de Comercio, como de Guerra",
    "recalled_part": "The start and end dates are approximate."
+  },
+  {
+   "id": "santo_domingo/eco/010",
+   "commodity": "sugar (after the export trade ended)",
+   "from": 1785,
+   "to": 1785,
+   "rank": null,
+   "labour": "Barely 600 enslaved Africans at 22 mills",
+   "destination": "The colony itself; a little to Puerto Rico and now and then Spain",
+   "text": "Almost all the sugar was eaten in the colony. Sánchez Valverde blamed the lack of enslaved workers, of tools and of trade. All 22 mills together had fewer workers than he thought a middling French mill would need.",
+   "source_ids": [
+    "valverde"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La fuerza de Negros de los 22, apenas llegará á 600 , que son los menos que cuenta un Molino de los medianos entre los Fran- (0 Herrera, J DeC.4. cap. 6» F2 f ' i» 44 ceses , que muelen azúcar , y mieles*, y otros que Hac- inamos Trapiches , y solo se ocupan en las mieles. Todo su producSo queda entre los habitantes, y ape- nas se saca algún poco para Puerto-Rico, y de tiem- po en tiempo para España ; porque los proprietarios carecen de Negros , de utensilios , y faltan las pro- porciones de Comercio"
   }
  ],
  "life": [
@@ -1068,6 +1246,17 @@
    ],
    "verification": "read_in_source",
    "evidence": "a fleeved-waiftcoat, and a pair of ticking breeches ; fuch is the common drefs of the men, who very often go bare-foot. At Santo-Domingo, however, and in fome of the principal places, many of them wear a fort of loofe coats, of camlet or filk ; but moft com- monly they go out in great coats, which they call cloakSf, The women wear a petticoat, commonly black, a ibrt of bed-gown"
+  },
+  {
+   "id": "santo_domingo/life/016",
+   "aspect": "towns",
+   "period": "1678-1680",
+   "text": "In 1679 the archbishop, Domingo Navarrete, wrote that the leading people were withdrawing to live elsewhere, or even leaving the island. He blamed idleness: no one looked after the estates, so no one could live decently. The high court had written the year before of another trouble, the lack of trade. Trade with foreigners was banned, there was none with other parts of the Indies, and few ships came from Spain.",
+   "source_ids": [
+    "gape_konetzke2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Presidente y Oidores de mi Audiencia Real de la Isla Española, Don Fray Domingo Navarrete, Arzobispo de esa Iglesia Metropolitana en carta de 4 de abril de 1679 me ha representado la ociosidad con que viven todos los moradores de esa isla, de que se siguen los malos efectos que se dejan considerar, pues con esto ni acuden a sus haciendas. ni pueden vivir decentemente, con que lo más principal de la gente se retira y vive fuera y aun desampa- ran la isla. Y visto en mi Consejo de las Indias con lo que sobre ello dijo mi fiscal y lo que juntamente representáis en carta de 18 de agosto de 1678 sobre la falta de comercio que se padece, pues con los extranjeros está prohibido y con otras partes de Indias no le hay y de España son pocos los navíos que navegan"
   }
  ],
  "relations": [
@@ -1164,7 +1353,7 @@
     "Spain"
    ],
    "nature": "resistance",
-   "text": "The chief Enriquillo, raised by Franciscans, complained that a Spaniard had taken his wife. The local official jailed him instead, and the high court sent the case back to the same man. In 1519 he took his people to the Bahoruco mountains and held out for about thirteen years.",
+   "text": "The chief Enriquillo, raised by Franciscans, complained of a Spaniard over his wife: Oviedo calls the man an adulterer. The local official jailed him instead, and the high court sent the case back to the same man. In 1519 he took his people to the Bahoruco mountains and held out for about thirteen years.",
    "from": 1519,
    "to": 1533,
    "source_ids": [
@@ -1180,15 +1369,15 @@
     "Emperor Charles V"
    ],
    "nature": "treaty",
-   "text": "In 1533 an imperial envoy, Francisco de Barrionuevo, reached Enriquillo's refuge. The two embraced and sat down on a cotton cloth under a tree, with up to seventy armed Taíno looking on. Barrionuevo brought a letter from the emperor, and peace was settled.",
-   "recalled_part": "The year, the pardon, and that this was among the first treaties between a European crown and a Native leader in the Americas are general knowledge.",
+   "text": "In 1533 an imperial envoy, Francisco de Barrionuevo, reached Enriquillo's refuge. The two embraced and sat down on a cotton cloth under a tree, with up to seventy armed Taíno looking on. Barrionuevo read out a letter from the emperor. It offered pardon, and the captain warned that if Enriquillo refused he would be hunted down. Peace was settled.",
+   "recalled_part": "The year, and that this was among the first treaties between a European crown and a Native leader in the Americas, are general knowledge.",
    "from": 1533,
    "to": 1535,
    "source_ids": [
     "oviedo1"
    ],
    "verification": "read_in_source",
-   "evidence": "alli un árbol grande de buena sombra, é debaxo dél estaba una manta de algodon tendida en tierra; é assi cómo se vieron, fué el uno para el otro, é se abracaron con mucho placer, é assidos de las manos, se fueron -á sentar sobre aquella manta. E alli lle- gó áabracar al capitan Barrionuevo Ta- principal indio (y el que mas daño por su persona hacia en esta isla), y despues deste abracó á todos los otros indios de Enrique, que eran seis capita- nes principales , inferiores é criados des- te cacique Enrique , é los otros indios res- tantes, gandules é hombres de guerra, que serian hasta septenta hombres bien dispuestos, é los mas dellos con lancas y espadas y rodelas. Las quales traian al rededor del cuerpo, desde los sobacos hasta las caderas, rodeados muchas yuel- tas de hicos ó cuerdas de algodon, jun- tas y espessas, en lugar de coracas, y embixados todos ó pintados de cierta co- lor roxa,.como almagre, ó mas subida color, que se llama bíwa, con muchos pe- nachos, é puestos en órden, como suelen - estar en las batallas é guerra. E mandó el capitan Francisco de Barrionuevo as- = e á un o a DE INDIAS. LIB. V. CAP. VIL 147 tados un poco dél, y Enrique mandó á sus indios que se sentassen al otro cabo. Fecho aquesto , el capitan Francisco de Barrionuevo, con mucho placer é gentil semblante, le hizo un raconamiento en la manera siguiente, CAPITULO VII. Del raconamiento que hizo el capitan Francisco de Barrionuevo al cacique Enrique, una carla de Su Magestad, é quedaron assentadas las pages"
+   "evidence": "alli un árbol grande de buena sombra, é debaxo dél estaba una manta de algodon tendida en tierra; é assi cómo se vieron, fué el uno para el otro, é se abracaron con mucho placer, é assidos de las manos, se fueron -á sentar sobre aquella manta. E alli lle- gó áabracar al capitan Barrionuevo Ta- principal indio (y el que mas daño por su persona hacia en esta isla), y despues deste abracó á todos los otros indios de Enrique, que eran seis capita- nes principales , inferiores é criados des- te cacique Enrique , é los otros indios res- tantes, gandules é hombres de guerra, que serian hasta septenta hombres bien dispuestos, é los mas dellos con lancas y espadas y rodelas. Las quales traian al rededor del cuerpo, desde los sobacos hasta las caderas, rodeados muchas yuel- tas de hicos ó cuerdas de algodon, jun- tas y espessas, en lugar de coracas, y embixados todos ó pintados de cierta co- lor roxa,.como almagre, ó mas subida color, que se llama bíwa, con muchos pe- nachos, é puestos en órden, como suelen - estar en las batallas é guerra. E mandó el capitan Francisco de Barrionuevo as- = e á un o a DE INDIAS. LIB. V. CAP. VIL 147 tados un poco dél, y Enrique mandó á sus indios que se sentassen al otro cabo. Fecho aquesto , el capitan Francisco de Barrionuevo, con mucho placer é gentil semblante, le hizo un raconamiento en la manera siguiente, CAPITULO VII. Del raconamiento que hizo el capitan Francisco de Barrionuevo al cacique Enrique, una carla de Su Magestad, é quedaron assentadas las pages [...] os perdona todos los yerros y cosas passadas, como por su real carta ya aveis sabido [...] que la guerra no se os hará, como hasta aqui se os ha fecho, en el tiempo passado; ni os podreis esconder"
   },
   {
    "id": "santo_domingo/rel/008",
@@ -1214,7 +1403,7 @@
     "Governor Diego Colón and planters"
    ],
    "nature": "resistance",
-   "text": "The rising began on the governor's own sugar estate the day after Christmas 1521. About twenty men, most of them Wolof speakers, joined as many others and marched toward Azua, killing nine Spaniards. They planned to raise 120 more people at the next mill. They were defeated, and captives were hanged along the road.",
+   "text": "The rising began on the governor's own sugar estate the day after Christmas 1521. About twenty men, most of them Wolof speakers, joined as many others and marched toward Azua, killing nine Spaniards. They meant to attack the next mill, where more than 120 Africans worked, and then take the town. They were defeated, and captives were hanged along the road.",
    "recalled_part": "It is the first large recorded rising of enslaved Africans in the Americas.",
    "from": 1521,
    "to": 1522,
@@ -1222,7 +1411,7 @@
     "oviedo1"
    ],
    "verification": "read_in_source",
-   "evidence": "Hasta veynte negros del almirante, y los mas de la lengua de los jolophes, de un acuerdo, segundo dia de la Natividad de Chripsto, en principio del año de mill ello pussieron las - Inanos; y tenga por é é quinientos é veynte é dos, salieron del ingenio é fuéronse á juntar con otros tan- tos que con ellos estaban aliados en cier- E despues qe estovieron alos DE INDIAS. LIB. hasta quarenta dellos, mataron algunos chripstianos que estaban descuydados en el campo, é prosiguieron su camino para adelante, la via de la villa de Acua. Sú- pose luego la nueva en esta cibdad, por aviso que dió el licenciado Chripstóbal Lebron que estaba en un ingenio suyo; y sabido el mal propóssito é obra de los negros, luego cabalgó el almirante en se- guimiento dellos, con muy pocos de ca- ballo y de pié. Pero por la diligencia del almirante é buen provehimiento desta Audiencia Real, fueron tras él todos los caballeros é hidalgos, é los que ovo de caballo en esta cibdad é por la comarca; y el segundo dia despues que aqui se su- po, fué á parar el almirante á la ribera del rio de Nigao, é alli se supo que Jos negros avian llegado á un hato de vacas de Melchior de Castro , escribano mayor de minas , é vecino desta cibdad, nueve leguas de aqui; donde mataron á un chripstiano, albañir que estaba alli la- brando, é tomaron de aquella estancia _un negro é doce esclavos otros indios, é robaron la casa; y hecho todo el daño que pudieron, passaron adelante, hacien- do lo mismo y pesándoles de lo que no - se les ofrescia, para hacerlo peor. Despues que en el discurso de su viaje ovieron muerto nueve chripstianos, fue- ron á asentar real á una legua de Ocoa, que es donde está un ingenio poderoso del licenciado Cuaco , oydor que fué en esta Audiencia real; con determinacion que el dia siguiente, en esclaresciendo, pensaban los rebeldes negros de dar en aquel ingenio é matar otros ocho ó diez chripstianos que alli avia, é rehacerse de mas gente negra. E pudiéranlo hacer, - porque halláran mas de otros ciento é veynte negros en aquel ingenio [...] quedaron sembrados á - trechos por aquel camino, en muchas hor- cas"
+   "evidence": "Hasta veynte negros del almirante, y los mas de la lengua de los jolophes, de un acuerdo, segundo dia de la Natividad de Chripsto, en principio del año de mill ello pussieron las - Inanos; y tenga por é é quinientos é veynte é dos, salieron del ingenio é fuéronse á juntar con otros tan- tos que con ellos estaban aliados en cier- E despues qe estovieron alos DE INDIAS. LIB. hasta quarenta dellos, mataron algunos chripstianos que estaban descuydados en el campo, é prosiguieron su camino para adelante, la via de la villa de Acua. Sú- pose luego la nueva en esta cibdad, por aviso que dió el licenciado Chripstóbal Lebron que estaba en un ingenio suyo; y sabido el mal propóssito é obra de los negros, luego cabalgó el almirante en se- guimiento dellos, con muy pocos de ca- ballo y de pié. Pero por la diligencia del almirante é buen provehimiento desta Audiencia Real, fueron tras él todos los caballeros é hidalgos, é los que ovo de caballo en esta cibdad é por la comarca; y el segundo dia despues que aqui se su- po, fué á parar el almirante á la ribera del rio de Nigao, é alli se supo que Jos negros avian llegado á un hato de vacas de Melchior de Castro , escribano mayor de minas , é vecino desta cibdad, nueve leguas de aqui; donde mataron á un chripstiano, albañir que estaba alli la- brando, é tomaron de aquella estancia _un negro é doce esclavos otros indios, é robaron la casa; y hecho todo el daño que pudieron, passaron adelante, hacien- do lo mismo y pesándoles de lo que no - se les ofrescia, para hacerlo peor. Despues que en el discurso de su viaje ovieron muerto nueve chripstianos, fue- ron á asentar real á una legua de Ocoa, que es donde está un ingenio poderoso del licenciado Cuaco , oydor que fué en esta Audiencia real; con determinacion que el dia siguiente, en esclaresciendo, pensaban los rebeldes negros de dar en aquel ingenio é matar otros ocho ó diez chripstianos que alli avia, é rehacerse de mas gente negra. E pudiéranlo hacer, - porque halláran mas de otros ciento é veynte negros en aquel ingenio [...] tenian pensado de yr sobre la villa de Agua y meterla á cu- chillo y apoderarse de la tierra [...] quedaron sembrados á - trechos por aquel camino, en muchas hor- cas"
   },
   {
    "id": "santo_domingo/rel/010",
@@ -1250,7 +1439,7 @@
    ],
    "nature": "flight",
    "text": "Officials gathered refugees from French slavery to send them back, and Spanish colonists stopped it by force. The refugees founded the free Black town of San Lorenzo de los Mina, near the capital. Some townspeople descended from people carried off in the raids of 1691 and 1695.",
-   "note": "Moreau dates the clash to 1719 in one volume and 1723 in the other.",
+   "note": "Moreau dates the clash to 1719 in one volume and 1723 in the other. Royal letters show that people who had fled the French already had a village by March 1679; see the disputes.",
    "from": 1719,
    "to": 1801,
    "source_ids": [
@@ -1329,6 +1518,108 @@
    "verification": "read_in_source",
    "evidence": "Toussaint Louverture quiso atajar la corriente de la emigración con proclamas tendentes a inspirar confianza al vecindario; y al verse contrariado en gran manera, concibió a juzgar por las apariencias, el intento de degollar a todos los blancos, porque con el pretexto de proclamar la libertad de los esclavos, publicó un bando prescribiendo a los habitantes de la ciudad, sin distinción de edad, sexo, ni clase, que debían comparecer a la plaza pública, en la que hizo construir de antemano un gran tablado, en el cual mandó a colocar a los niños el día indicado, haciendo además separar en grupos los hombres de las mujeres, y rodeán- dolos a todos con las imponentes fuerzas de caballería que formaban su comitiva. A la hora convenida se presentó con sus ayudantes de campo, y echando el pie a tierra, comenzó por declarar abolida la esclavitud",
    "recalled_part": "Many families went to Cuba, Puerto Rico and Venezuela. Napoleon's army restored slavery there in 1802."
+  },
+  {
+   "id": "santo_domingo/rel/016",
+   "parties": [
+    "Maroons near Santo Domingo",
+    "Spanish of Santo Domingo"
+   ],
+   "from": 1665,
+   "to": 1665,
+   "nature": "tribute",
+   "text": "About 1665 some 1,200 maroons held a mountain seven leagues from the capital that was almost out of reach. They made the whole countryside, and the city itself, pay them.",
+   "source_ids": [
+    "gape_charlevoix2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Outre cela à 7. lieuës de la Capitale , il y avoit environ 1 200. Negres fugitifs , qui s’étoient cantonnés & retranchés fur une Montagne prefquc-inacceflible , & qui faifoient con- E iij 1 660, I 1 665.,. Erat cîe ri- fle de S. Do- mingiie en 1665. I S T 0 I R E i66oc tribuer tout le Pays , & la Ville même. Il y avoit dans cet* | te Ville yoo. Maifons"
+  },
+  {
+   "id": "santo_domingo/rel/017",
+   "parties": [
+    "Maroons of Hispaniola",
+    "French of Tortuga",
+    "Spanish of Santo Domingo"
+   ],
+   "from": 1653,
+   "to": 1653,
+   "nature": "alliance",
+   "text": "Spain's governor feared an alliance against him. In 1653 he told his council of war that the French on Tortuga were dealing with the island's maroons and hoped to take Hispaniola with their help. It was one of his reasons for attacking Tortuga.",
+   "source_ids": [
+    "gape_penabatlle"
+   ],
+   "verification": "read_in_source",
+   "evidence": "La plaza de armas de estos enemigos, el refugio y seminario de ellos es la Tortuga, padras- tro harto pesado y que como tal está más reconociendo su mal trato — 163 — MANUEL ARTURO PEÑA BATLLE y que dice le tiene con los negros alzados de esta isla para con su asistencia y ayuda tomarla; el expugnar la dicha isla es echar tajos por la raíz y consiguientemente cortar y extenuar a los que dependen y se valen de ella"
+  },
+  {
+   "id": "santo_domingo/rel/018",
+   "parties": [
+    "Free Black and mulatto soldiers",
+    "Spain",
+    "England"
+   ],
+   "from": 1655,
+   "to": 1663,
+   "nature": "war",
+   "text": "The council for the Indies was told in 1663 that companies of free Black men and “mulatos” fought with spirit and honour. They had shown it above all in 1655, when the English attacked Santo Domingo. The king asked Mexico's viceroy whether to raise such companies there.",
+   "source_ids": [
+    "gape_konetzke2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "formar compañías de mulatos y negros libres, de que hay gran número en ese Reino, y son gente de valor y habituada en el trabajo y descomodidades que pelean con brío y reputación como se ha experimentado en las que ha habido estos años y particular- mente en el de 1655 cuando ingleses acometieron a la ciudad de Santo Domingo de la Isla Española, que al paso que es gente hu- milde, si ven que se les alienta con patentes de capitanes y otros puestos, a los que se señalaren, serán de mucho servicio. Y ha- biéndose visto en mi Junta de Guerra de las Indias, considerando que es bien que para acudir a los accidentes de guerra que pudie- ren sobrevenir, haya cuerpo de Infantería mayormente no pudién- dose proveer de España con la brevedad que sería menester, ha parecido ordenaros (como lo hago) me informéis con vuestro pa- recer la conveniencia que resultará de formar compañías de mu- latos y negros",
+   "recalled_part": "Accounts of the English defeat usually credit Spanish lancers alone."
+  },
+  {
+   "id": "santo_domingo/rel/019",
+   "parties": [
+    "Africans who fled the French colony",
+    "Spanish court of Santo Domingo"
+   ],
+   "from": 1677,
+   "to": 1679,
+   "nature": "flight",
+   "text": "Most of the people who had escaped from the French were declared free by the courts of Santo Domingo. Judge Juan de Padilla, acting governor from July 1677, gave them a village and set them to work on the city wall. There were sixteen at first and more than sixty by March 1679, as news of freedom drew others.",
+   "note": "The royal letter gives no year for the village; it says only that Padilla was acting governor. García dates that post from 15 July 1677 and says he held it for more than a year. The year 1677 is therefore the earliest possible, not a recorded date.",
+   "source_ids": [
+    "gape_konetzke2",
+    "garcia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En carta de 24 de marzo pasado deste año dais cuenta de los esclavos fugitivos de franceses que había en esa ciudad que se reducen a tres clases, y que habiendo sido los más declarados en justicia por libres, les fornió pueblo el Oidor Don Juan de Padilla gobernan- do en ínterin esa isla, y los hizo trabajar en la obra de la muralla, y siendo 16 llegaban ya a más de 60 los libres, porque con la no- ticia de la libertad se huyen muchos del francés, y se aumentan cada día […] aludimos a la muerte del presidente don Ignacio de Zayas Bazán, acaecida el día 15 de julio de 1677, en virtud de la cual asumió el carácter de gobernador y capitán general el señor doctor don Juan de Padilla Guardiola y Guzmán, oidor más antiguo de la Chancillería",
+   "recalled_part": "This is usually taken to be the settlement later known as San Lorenzo de los Minas. The letter does not name it."
+  },
+  {
+   "id": "santo_domingo/rel/020",
+   "parties": [
+    "Africans who fled the French colony",
+    "Spanish court of Santo Domingo",
+    "Spain"
+   ],
+   "from": 1678,
+   "to": 1680,
+   "nature": "law",
+   "text": "In June 1678 the king ordered these refugees sold to pay for the city wall. The high court refused, except for those whom Spaniards had captured as lawful prize, and few of these were sold. The governor gave the refugees land and a village instead. In September 1680 the king gave way: those who came from other nations' colonies in search of freedom must have it. Those who had owners in the Spanish colony were still handed over.",
+   "source_ids": [
+    "gape_konetzke2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "decís haber ordenado y dado vista al fiscal de la cédula de .2 de junio de 1678 en que ordené se vendiesen los esclavos fugitivos de franceses que hubiese en esa iglesia, para que pidiese su cumpli- miento y se aplicase su procedido a la obra de la muralla y que la Audiencia declaró no poderse vender, sino los que los españoles hu- biesen apresado dándose por búena presa, por lo cual se han vendido muy pocos por falta de caudal de los vecinos y considerar que se han de volver al enemigo y con la voz de la libertad se vendrán otros por cuyos motivos decís haber sobreseído en lo mandado, y les habéis señalado sitio y formádoles pueblo con persona que los gobierne y ministro docto que los administre. Y habiéndose visto en mi Con- sejo de las Indias con lo que sobre ello dijo mi fiscal ha parecido de- ciros que a los esclavos que vinieren huídos de los enemigos y tuvie- ren dueños en esa ciudad o en otras partes de esa isla, se deben — 708 — entregar a los que constare legítimamente ser sus dueños, y por lo que mira a los que vinieren huídos de personas que no sean vasallos míos en seguimiento de su libertad se les debe dar"
+  },
+  {
+   "id": "santo_domingo/rel/021",
+   "parties": [
+    "Self-emancipated Black people",
+    "Spanish of Santo Domingo"
+   ],
+   "from": 1650,
+   "to": 1700,
+   "nature": "flight",
+   "text": "The historian Richard Turits finds that by the late seventeenth century Black people who had freed themselves were the largest group in the Spanish colony.",
+   "source_ids": [
+    "gape_turits"
+   ],
+   "verification": "search_snippet"
   }
  ],
  "mother_country": [
@@ -1535,6 +1826,23 @@
    ],
    "verification": "read_in_source",
    "evidence": "The fupply of horned cattle to the French part Cannot be eftimated at lefs than fifteen thoufand head annually, of which the Spaniards furnifh four fifths. Thefe at thirty dollars a head including the bringing of them by the Spaniards^ make a total of four hun- dred & fifty thoufand dollars"
+  },
+  {
+   "id": "santo_domingo/flw/008",
+   "commodity": "Canary Island settlers",
+   "from_place": "atlantic_islands",
+   "to_place": "santo_domingo",
+   "from": 1748,
+   "to": 1764,
+   "value": 1639,
+   "unit": "people",
+   "text": "Royal orders called for 250 people a year to leave the Canary Islands and settle in Santo Domingo. Between 1748 and 1764 only 323 families and 32 other people sailed, about four in ten of the number planned.",
+   "note": "People who left the Canaries, not people who arrived or stayed. From a certificate of 1775 by the royal judge for the Indies in the Canaries. 352 went in 1759 alone. The map point stands for the Canary Islands.",
+   "source_ids": [
+    "sevilla"
+   ],
+   "verification": "read_in_source",
+   "evidence": "desde 1748 a 1764, marcha- ron desde Canarias a Santo Domingo unas 1.640 personas, en lugar de las 4.000 que debían haberlo hecho en cumpli- miento de las reales órdenes (250 al año) [...] Total 323 y 32 personas 1.639"
   }
  ],
  "events": [
@@ -1915,22 +2223,10 @@
    "url": "https://thedreamvariation.blogspot.com/2025/04/child-population-of-indians-in.html"
   },
   {
-   "id": "acento1",
-   "citation": "\"Bosch, esclavitud y racismo\", Acento (Santo Domingo), quoting Juan Bosch on the census of 1606. Seen only as a search result",
-   "type": "secondary",
-   "url": "https://acento.com.do/opinion/bosch-esclavitud-y-racismo-8864172.html"
-  },
-  {
    "id": "acento2",
    "citation": "\"El ocaso de la élite colonial: de señores de ingenio a hateros empobrecidos\", Acento (Santo Domingo). Seen only as a search result; the search digest did not name the page outright, and this is the best match",
    "type": "secondary",
    "url": "https://acento.com.do/opinion/la-estructura-social-de-santo-domingo-en-el-siglo-xvii-9593231.html"
-  },
-  {
-   "id": "domroots",
-   "citation": "\"Freedom in Colony of Santo Domingo\", Dominican Roots (blog), June 2020, citing Larrazábal Blanco. Seen only as a search result",
-   "type": "secondary",
-   "url": "https://dominicanroots.blogspot.com/2020/06/freedom-in-colony-of-santo-domingo.html"
   },
   {
    "id": "livibacci",
@@ -1943,6 +2239,72 @@
    "citation": "Daniel M. Fernandes et al., \"A genetic history of the pre-contact Caribbean\", Nature 590 (2021). Seen only as a search result; used in disputes",
    "type": "secondary",
    "url": "https://ideas.repec.org/a/nat/nature/v590y2021i7844d10.1038_s41586-020-03053-2.html"
+  },
+  {
+   "id": "lugo",
+   "citation": "Américo Lugo, Edad Media de la isla Española: Historia de Santo Domingo desde 1556 hasta 1608 (Ciudad Trujillo, 1952). Summarises the census of 1606",
+   "type": "secondary",
+   "ref": "ia:013449-historia-de-santo-domingo-ano-1952.pdf",
+   "url": "https://archive.org/details/013449-historia-de-santo-domingo-ano-1952.pdf"
+  },
+  {
+   "id": "torres",
+   "citation": "Silvio Torres-Saillant, Introduction to Dominican Blackness (CUNY Dominican Studies Institute), citing Carlos Larrazábal Blanco (1967). Seen only as a search result",
+   "type": "secondary",
+   "url": "https://academicworks.cuny.edu/cgi/viewcontent.cgi?article=1002&context=dsi_pubs"
+  },
+  {
+   "id": "moyareview",
+   "citation": "Review of Frank Moya Pons, Historia colonial de Santo Domingo, Hispanic American Historical Review 56:2 (1976). Seen only as a search result",
+   "type": "secondary",
+   "url": "https://read.dukeupress.edu/hahr/article/56/2/317/150700/Historia-colonial-de-Santo-Domingo"
+  },
+  {
+   "id": "perifrasis",
+   "citation": "Article on Santo Domingo in Perífrasis (Universidad de los Andes, Bogotá), giving Moya Pons's population figures. Seen only as a search result",
+   "type": "secondary",
+   "url": "https://revistas.uniandes.edu.co/index.php/perifrasis/article/download/4849/4461/22378"
+  },
+  {
+   "id": "sevilla",
+   "citation": "María Rosario Sevilla Soler, Santo Domingo, tierra de frontera (1750-1800) (Seville, 1980). Works from the population returns in the Archivo General de Indias",
+   "type": "secondary",
+   "ref": "ia:sevilla-soler-r.-santo-domingo-tierra-de-frontera-1750-1800-1980",
+   "url": "https://archive.org/details/sevilla-soler-r.-santo-domingo-tierra-de-frontera-1750-1800-1980"
+  },
+  {
+   "id": "codigonegro",
+   "citation": "Código de legislación para el gobierno moral, político y económico de los negros de la isla Española (the Código Negro Carolino), drafted by Agustín de Emparán y Orbe, Santo Domingo, 14 December 1784; transcribed by Manuel Lucena Salmoral from the copy in the Archivo General de Indias, with the variants of the copy in Cuba. A slave code written for the Crown",
+   "type": "primary",
+   "ref": "ia:codigo-de-legislacion-para-el-gobierno-moral-politico-y-economico-de-los-negros-de-la-isla-espanola",
+   "url": "https://archive.org/details/codigo-de-legislacion-para-el-gobierno-moral-politico-y-economico-de-los-negros-de-la-isla-espanola"
+  },
+  {
+   "id": "gape_charlevoix2",
+   "citation": "Pierre-François-Xavier de Charlevoix, Histoire de l'Isle Espagnole ou de S. Domingue, vol. 2. Paris, 1731.",
+   "type": "primary",
+   "ref": "ia:histoiredelislee21731char",
+   "url": "https://archive.org/details/histoiredelislee21731char"
+  },
+  {
+   "id": "gape_penabatlle",
+   "citation": "Manuel Arturo Peña Batlle, La isla de la Tortuga: plaza de armas, refugio y seminario de los enemigos de España en Indias. Prints Spanish reports of 1653-54.",
+   "type": "secondary",
+   "ref": "ia:la-isla-de-la-tortuga.-plaza-de-armas-refugio-y-seminario-de-los-enemigos-de-espana-en-indias",
+   "url": "https://archive.org/details/la-isla-de-la-tortuga.-plaza-de-armas-refugio-y-seminario-de-los-enemigos-de-espana-en-indias"
+  },
+  {
+   "id": "gape_konetzke2",
+   "citation": "Richard Konetzke, ed., Colección de documentos para la historia de la formación social de Hispanoamérica, 1493-1810, vol. 2 (1593-1690). Madrid, 1958.",
+   "type": "primary",
+   "ref": "ia:konetzke-r.-comp.-coleccion-de-documentos-para-la-historia-de-la-formacion-socia_202308",
+   "url": "https://archive.org/details/konetzke-r.-comp.-coleccion-de-documentos-para-la-historia-de-la-formacion-socia_202308"
+  },
+  {
+   "id": "gape_turits",
+   "citation": "Richard Lee Turits, Enslaved New World (Cambridge University Press, 2026). Abstract only.",
+   "type": "secondary",
+   "url": "https://consensus.app/papers/details/w:d0e3214e-5558-4430-b7a5-d9c3371c1ea0/"
   }
  ],
  "disputes": [
@@ -1951,24 +2313,28 @@
   "What killed the Taíno. Smallpox came in December 1518, when the count had already fallen from 60,000 (1508) to about 11,000 (1518). War, hunger, forced labour, broken families and moving people about did most of the damage first. Earlier epidemics have been proposed but are not proven.",
   "Extinction or survival. Oviedo, Bigges and Moreau call the Taíno extinct. Moreau also reports people at Bánica in 1744 who proved descent from Enriquillo's followers, and islanders who claimed Taíno ancestry with pride. Many Dominicans have Taíno ancestry; \"extinct\" describes legal communities, not descendants.",
   "Date of the slave rising: Oviedo writes 1522 because his year began at Christmas. By our calendar it began on 26 December 1521. Some modern accounts give other days around Christmas.",
-  "The colony's size about 1737-39: 6,000 (the official count, in Sánchez Valverde and Moreau), 12,259 (Álvarez de Abreu, in a genealogy blog) or 30,058 (Moya Pons, in a search digest). The first served an argument about neglect and is the least believable. We enter the first two.",
-  "The colony's size about 1783-89: 60,962 (a count of 1782-83 cited by Sevilla Soler, seen in a search digest), 100,000 (church counts), 117,300 (parish count) and 125,000 (Sánchez Valverde, followed by Moreau). The apparent boom after 1737 depends on which pair is used. The enslaved are disputed too: we enter 14,000 to 15,000, but modern works seen only in search results give 25,000 or 30,000.",
-  "Enslaved people around 1600: 9,648 in the 1606 census as Bosch quotes it, against 10,959 \"at the start of the century\" in another newspaper essay. We have not seen the census itself.",
+  "The colony's size about 1737-40. An official count of 1737 says 6,000 (in Sánchez Valverde and Moreau). Sevilla Soler thinks this may mean households, not people; at four to a household that would be 24,000 (our sum). Archbishop Álvarez de Abreu's report on his tour of 1739-40 has been added up in four ways: 25,806 (Sevilla Soler, whose book we read), 30,058 (Moya Pons), 12,259 (Larrazábal Blanco) and 27,771 (Amiama). The last two were seen only in search results. The report gives people for some places, households for others and men under arms for others, so the total depends on how these are turned into people. We use 25,806, a rough figure: Sevilla Soler herself warns that the report is not reliable. We have not seen the report. Moya Pons is also the source of 18,410 for 1718.",
+  "The colony's size in the 1780s. The census of 1782-83, made from the parish registers, found 60,962 people, leaving out only the new village of Las Caobas. Sevilla Soler, who worked from it in the archive, puts the true total at no more than about 65,000. Three other figures are also below 100,000: 54,000 in the draft Black Code of December 1784, about 70,000 in Pedro Catani's report of 1788, and about 80,000 for 1783 in Moya Pons (the last two as Sevilla Soler gives them). The 54,000 is from the copy in Seville, where the clerk's list of corrections confirms it; by the editor's notes the copy in Cuba reads 36,000. The high figures are 100,000 to 125,000 (Sánchez Valverde, followed by Moreau), 117,300 (parish registers of about 1780, in García) and 152,640 (registers of 1785, in García). Sánchez Valverde was pleading for investment. García's totals are also said to come from parish registers, and we cannot explain the gap. We use 60,962 as the count and give the high figures only as claims.",
+  "Enslaved people around 1600: the 1606 census gives 9,648, and its five kinds of work add up to exactly that. Newspaper and web essays give 10,959 or 10,999 for the same years. We found no source for either and do not use them. Of the census itself we have read only Lugo's summary.",
   "Echagoian's 20,000 enslaved people (c. 1568) and Velasco's 12,000 to 13,000 (c. 1574) are too far apart for the date alone to explain. Both are estimates.",
   "\"Mild\" slavery: Moreau and Sánchez Valverde say the enslaved in the 1780s were fed and treated almost as their owners were. Both were slaveholding society's own witnesses, and Moreau wanted to show the Spanish as idle. In the sugar years of the 1560s Echagoian described overwork, hunger and no sleep.",
   "Total population of 1681: a garbled web copy of a modern essay gives 6,265. Another search result gives 6,312 people old enough to confess, among them 2,434 Spaniards, 2,195 enslaved people and 1,640 free people of mixed descent. We remember 7,500 from Moya Pons. None is entered.",
   "Date of Echagoian's report. The editor of 1864 matched it to a report the king acknowledged in November 1561, but the text describes an earthquake it dates to 2 November 1564. We use the customary 1568.",
-  "Seville receipts: the figures for 1509 onward cover all the Indies. They seem to rest on the same treasurers' books as the Puerto Rico gold shipments in the Puerto Rico dossier, so the two must not be added."
+  "Seville receipts: the figures for 1509 onward cover all the Indies. They seem to rest on the same treasurers' books as the Puerto Rico gold shipments in the Puerto Rico dossier, so the two must not be added.",
+  "Enslaved people in the 1780s. We have found no count of them that can be checked. Sánchez Valverde says 12,000 to 14,000, Moreau 15,000 of his 125,000, and García 14,000 of 117,300 for about 1780 but about 30,000 of 152,640 for 1785. The historian Roberto Cassá is quoted for 25,000 (seen only in a search result). The draft Black Code of December 1784 points lower: it reckons about 15,000 Black people and pardos primerizos, enslaved and free together, so fewer than 15,000 were enslaved. Sevilla Soler uses this to argue that they were considerably fewer than the one in eight that some writers give. We show 12,000 to 14,000 as a contemporary's estimate that may be too high, and do not use 25,000 or 30,000. Dividing any of these by the census total of 60,962 would mix unlike sources.",
+  "When was San Lorenzo de los Minas founded? Moreau de Saint-Méry and García say 1719. Yet royal letters of 1679 and 1680 show that people who fled the French already had a village by March 1679. The colony's attorney says Judge Padilla founded it while acting governor, a post García says he took up in July 1677. Governor Segura, writing a day before the attorney, claims the village as his own work. No letter names it. From general knowledge, modern accounts take the two to be the same place; the later date may mark a move or a new grant."
  ],
  "gaps": [
   "No yearly figures for gold or sugar from Hispaniola alone were found. The Seville receipts cover all the Indies. The island's smelting accounts (Archivo General de Indias, Justicia and Contaduría) and Pierre and Huguette Chaunu's Séville et l'Atlantique would supply them.",
-  "The 1606 census was not opened. It lists households, livestock, crops and enslaved people by owner, and would give the best single picture of the colony. It is printed in Emilio Rodríguez Demorizi's Relaciones históricas de Santo Domingo, vol. 2.",
-  "Population between 1606 and 1718 is almost blank: one unchecked figure for the enslaved in 1681.",
+  "The 1606 census itself was not opened, only Américo Lugo's summary of it. It lists households, livestock, crops and enslaved people by owner, and would give the best single picture of the colony. It is printed in Emilio Rodríguez Demorizi's Relaciones históricas de Santo Domingo, vol. 2, from page 376.",
+  "Population between 1606 and 1718 is almost blank. We have two estimates for 1665, printed about 1730, and one unchecked figure for the enslaved in 1681. What became of the people moved inland in 1605-06 is little known, and we found no document of the colony's maroon towns in their own words. Letters of the high court in the Archive of the Indies (Santo Domingo) are the place to look.",
   "Arrivals of enslaved Africans are not measured. The SlaveVoyages table saved for this project has no separate line for Spanish Hispaniola, and its captives sit within wider Spanish American groups. Alex Borucki, David Eltis and David Wheat (American Historical Review, 2015) discuss the island's share.",
   "Smuggling cannot be counted for any period, though for long stretches it was most of the trade.",
   "No Taíno or African voice survives in its own words in what we read. Guarionex, Enriquillo and the rebels of 1521 speak only through Spanish writers. Court records of the Audiencia are the likeliest place for testimony.",
   "The oldest surviving slave laws of the Americas, issued here on 6 January 1522, were found only as search results. Anthony Stevens-Acevedo's edition (CUNY Dominican Studies Institute) prints them.",
   "Women appear mostly as victims or in remarks on dress. Notarial and parish records would show market women, landholders and free Black families.",
-  "Several eighteenth-century totals rest on blogs and newspaper essays quoting scholars. Frank Moya Pons, María Rosario Sevilla Soler and Carlos Larrazábal Blanco should be checked directly."
+  "The total for 1718 and the enslaved count of 1681 were seen only in search results. The books of Frank Moya Pons and Carlos Larrazábal Blanco behind them are open only to library borrowers. Archbishop Álvarez de Abreu's report, printed in Emilio Rodríguez Demorizi's Relaciones históricas de Santo Domingo, vol. 3, pp. 259-271, would settle 1739-40; we found no open copy. As Sevilla Soler uses it, it gives totals by town, with no split between white, enslaved, free and Native people. She gives no other total before 1769. The census of 1782-83 (Archivo General de Indias, Santo Domingo 988) is known to us only through María Rosario Sevilla Soler's book.",
+  "No figure for sugar shipped from Santo Domingo between 1700 and 1775 was found. Sánchez Valverde’s remark of 1785, that almost none left, may be the reason. Customs papers in Seville (Archivo General de Indias) could show the small lots sent to Puerto Rico.",
+  "The names, nations and number of the founders of San Lorenzo de los Minas. A newspaper history gives seventy-three founders, but we could not open it or its source. Amadeo Julián's studies in the journal Clío, and the Archive of the Indies (Santo Domingo, legajo 874), would settle it."
  ]
 }

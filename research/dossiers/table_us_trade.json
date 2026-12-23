@@ -2103,16 +2103,17 @@
    "scope": "chesapeake",
    "place": "Virginia and Maryland together",
    "series": "Z 222",
-   "note": "Historical Statistics prints the high figure as a correction. The low figure is what Whitworth (1776) and Macpherson (1805) print. See disputes.",
+   "note": "Historical Statistics prints the high figure as a correction. The low figure is what Whitworth (1776), Macpherson (1805) and Thompson's Alcedo (vol. 5) print. See disputes.",
    "derived": true,
-   "formula": "low from Whitworth and Macpherson, high from Historical Statistics",
+   "formula": "low from Whitworth, Macpherson and Thompson, high from Historical Statistics",
    "source_ids": [
     "hs1975b",
     "whitworth",
-    "macp3"
+    "macp3",
+    "thompson5"
    ],
    "verification": "read_in_source",
-   "evidence": "1773 1,369,229 >2,079,412 124,624 527,055 76,246 289,214 36,652 426,448 589,803 >428,904 456,513 344,859 85,391 62,932"
+   "evidence": "1773 1,369,229 >2,079,412 124,624 527,055 76,246 289,214 36,652 426,448 589,803 >428,904 456,513 344,859 85,391 62,932 [...] Virginia and Maryland 1771| 577,848 16 6| 920,326 3 8| - - - - - | 342477 7 o! : 1772| 528,404 10 6| 793,910 13 2| - - - - - | 265,506 2 8 1773| 589,803 14 5| 328,904 15 8S| 260,898 18 9"
   },
   {
    "id": "table_us_trade/obs/131",
@@ -4079,14 +4080,15 @@
    "year": 1773,
    "from": 1771,
    "to": 1775,
-   "value": 2416224,
+   "low": 2396224,
+   "high": 2416224,
    "unit": "pounds sterling, official customs values, a year",
    "scope": "british_north_america",
    "place": "All colonies in the table",
    "series": "Z 214",
    "derived": true,
-   "formula": "sum of the 5 yearly figures 1771-1775, divided by 5",
-   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. With the lower figure for 1773 this would be 20,000 less.",
+   "formula": "sum of the 5 yearly figures 1771-1775, divided by 5; low with £328,904 for the Chesapeake in 1773, high with £428,904",
+   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. The range comes from the disputed Chesapeake figure for 1773: see disputes.",
    "source_ids": [
     "hs1975b"
    ],
@@ -4247,14 +4249,15 @@
    "year": 1773,
    "from": 1771,
    "to": 1775,
-   "value": 534760,
+   "low": 514760,
+   "high": 534760,
    "unit": "pounds sterling, official customs values, a year",
    "scope": "chesapeake",
    "place": "Virginia and Maryland together",
    "series": "Z 222",
    "derived": true,
-   "formula": "sum of the 5 yearly figures 1771-1775, divided by 5",
-   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. With the lower figure for 1773 this would be 20,000 less.",
+   "formula": "sum of the 5 yearly figures 1771-1775, divided by 5; low with £328,904 for the Chesapeake in 1773, high with £428,904",
+   "note": "Use this, not a single year, for maps and trends. The evidence shows the first year only; all the years are in the CSV. The range comes from the disputed Chesapeake figure for 1773: see disputes.",
    "source_ids": [
     "hs1975b"
    ],
@@ -6573,7 +6576,7 @@
     "macp3"
    ],
    "verification": "read_in_source",
-   "evidence": "great numbers of theirvvorkmen and other dependents were reduced to idlenefs and want of bread, at a time, when, to heighten the diftrefs, provifions were extravagantly dear."
+   "evidence": "the manufacturers fuflered by the want of regular payments from the merchants, and moreover found their ma- terials and made-up goods in a great meafure become a dead flock upon their hands; in confequence of which great numbers of theirvvorkmen and other dependents were reduced to idlenefs and want of bread, at a time, when, to heighten the diftrefs, provifions were extravagantly dear."
   }
  ],
  "relations": [
@@ -6592,7 +6595,7 @@
     "macp3"
    ],
    "verification": "read_in_source",
-   "evidence": "was very acceptable to the Indians, who joyfully received it in exchange for their furs and peltry."
+   "evidence": "from the melalTes, which they brought in great quantities from the Weft-Indies (chiefly from the French iflands) they diftilled a kind of rum, which, though much inferior to that of the Weft-Indies, was very acceptable to the Indians, who joyfully received it in exchange for their furs and peltry."
   },
   {
    "id": "table_us_trade/rel/002",
@@ -6668,7 +6671,7 @@
    "from": 1774,
    "to": 1775,
    "nature": "resistance",
-   "text": "The boycott of 1774 also covered the slave trade. The colonies agreed to buy no enslaved people and to have no dealings with anyone in that trade.",
+   "text": "The boycott of 1774 also covered the slave trade. The colonies in Congress agreed to buy no enslaved people and to have no dealings with anyone in that trade.",
    "source_ids": [
     "macp3"
    ],
@@ -6730,7 +6733,7 @@
     "macp3"
    ],
    "verification": "read_in_source",
-   "evidence": "whereby all inter- courfe with the revolted colonies, (comprehending the whole extent of the coafl from New Hampfhire to Georgia inclufive) was flridly pro- hibited"
+   "evidence": "December 23'' — An act of parliament was pafled, whereby all inter- courfe with the revolted colonies, (comprehending the whole extent of the coafl from New Hampfhire to Georgia inclufive) was flridly pro- hibited ; and all veffels, whether belonging to the revolted colonies or to neutral nations, found trading to the coafts of America, were declared lawful prizes to any fhip of war or privateer which fhould feize them"
   }
  ],
  "flows": [
@@ -6744,6 +6747,7 @@
    "value": 135502,
    "unit": "pounds sterling, official customs values, yearly average",
    "text": "New England, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap.",
+   "note": "The same trade as the two all-colony totals in the dossier on manufactures and the balance of trade, which average 1761-70. Show one set, not both.",
    "derived": true,
    "formula": "sum of the ten yearly figures 1765-1774, divided by 10",
    "source_ids": [
@@ -6762,6 +6766,7 @@
    "value": 562374,
    "unit": "pounds sterling, official customs values, yearly average",
    "text": "New England, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap.",
+   "note": "The same trade as the two all-colony totals in the dossier on manufactures and the balance of trade, which average 1761-70. Show one set, not both.",
    "derived": true,
    "formula": "sum of the ten yearly figures 1765-1774, divided by 10",
    "source_ids": [
@@ -6780,6 +6785,7 @@
    "value": 74870,
    "unit": "pounds sterling, official customs values, yearly average",
    "text": "New York, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap.",
+   "note": "The same trade as the two all-colony totals in the dossier on manufactures and the balance of trade, which average 1761-70. Show one set, not both.",
    "derived": true,
    "formula": "sum of the ten yearly figures 1765-1774, divided by 10",
    "source_ids": [
@@ -6798,6 +6804,7 @@
    "value": 388972,
    "unit": "pounds sterling, official customs values, yearly average",
    "text": "New York, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap.",
+   "note": "The same trade as the two all-colony totals in the dossier on manufactures and the balance of trade, which average 1761-70. Show one set, not both.",
    "derived": true,
    "formula": "sum of the ten yearly figures 1765-1774, divided by 10",
    "source_ids": [
@@ -6816,6 +6823,7 @@
    "value": 37028,
    "unit": "pounds sterling, official customs values, yearly average",
    "text": "Pennsylvania, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap.",
+   "note": "The same trade as the two all-colony totals in the dossier on manufactures and the balance of trade, which average 1761-70. Show one set, not both.",
    "derived": true,
    "formula": "sum of the ten yearly figures 1765-1774, divided by 10",
    "source_ids": [
@@ -6834,6 +6842,7 @@
    "value": 411816,
    "unit": "pounds sterling, official customs values, yearly average",
    "text": "Pennsylvania, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap.",
+   "note": "The same trade as the two all-colony totals in the dossier on manufactures and the balance of trade, which average 1761-70. Show one set, not both.",
    "derived": true,
    "formula": "sum of the ten yearly figures 1765-1774, divided by 10",
    "source_ids": [
@@ -6852,6 +6861,7 @@
    "value": 491641,
    "unit": "pounds sterling, official customs values, yearly average",
    "text": "Virginia and Maryland together, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap.",
+   "note": "The same trade as the two all-colony totals in the dossier on manufactures and the balance of trade, which average 1761-70. Show one set, not both.",
    "derived": true,
    "formula": "sum of the ten yearly figures 1765-1774, divided by 10",
    "source_ids": [
@@ -6867,11 +6877,13 @@
    "to_place": "chesapeake",
    "from": 1765,
    "to": 1774,
-   "value": 554738,
+   "low": 544738,
+   "high": 554738,
    "unit": "pounds sterling, official customs values, yearly average",
-   "text": "Virginia and Maryland together, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap.",
+   "text": "Virginia and Maryland together, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap. The range comes from the disputed Chesapeake figure for 1773: see disputes.",
+   "note": "The same trade as the two all-colony totals in the dossier on manufactures and the balance of trade, which average 1761-70. Show one set, not both.",
    "derived": true,
-   "formula": "sum of the ten yearly figures 1765-1774, divided by 10",
+   "formula": "sum of the ten yearly figures 1765-1774, divided by 10; low with £328,904 for 1773, high with £428,904",
    "source_ids": [
     "hs1975b"
    ],
@@ -6888,6 +6900,7 @@
    "value": 398371,
    "unit": "pounds sterling, official customs values, yearly average",
    "text": "North and South Carolina together, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap.",
+   "note": "The same trade as the two all-colony totals in the dossier on manufactures and the balance of trade, which average 1761-70. Show one set, not both.",
    "derived": true,
    "formula": "sum of the ten yearly figures 1765-1774, divided by 10",
    "source_ids": [
@@ -6906,6 +6919,7 @@
    "value": 320003,
    "unit": "pounds sterling, official customs values, yearly average",
    "text": "North and South Carolina together, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap.",
+   "note": "The same trade as the two all-colony totals in the dossier on manufactures and the balance of trade, which average 1761-70. Show one set, not both.",
    "derived": true,
    "formula": "sum of the ten yearly figures 1765-1774, divided by 10",
    "source_ids": [
@@ -6924,6 +6938,7 @@
    "value": 58625,
    "unit": "pounds sterling, official customs values, yearly average",
    "text": "Georgia, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap.",
+   "note": "The same trade as the two all-colony totals in the dossier on manufactures and the balance of trade, which average 1761-70. Show one set, not both.",
    "derived": true,
    "formula": "sum of the ten yearly figures 1765-1774, divided by 10",
    "source_ids": [
@@ -6942,6 +6957,7 @@
    "value": 57421,
    "unit": "pounds sterling, official customs values, yearly average",
    "text": "Georgia, England only. Ten years, so that boycotts and the boom of 1771 even out. The six colony flows do not overlap.",
+   "note": "The same trade as the two all-colony totals in the dossier on manufactures and the balance of trade, which average 1761-70. Show one set, not both.",
    "derived": true,
    "formula": "sum of the ten yearly figures 1765-1774, divided by 10",
    "source_ids": [
@@ -6983,7 +6999,7 @@
     "macp3"
    ],
    "verification": "read_in_source",
-   "evidence": "Petitions were prefented from London, Liverpool, Briftol, Lancafter, Hull, Glafgow, and, in a word, from all the trading and manufacturing towns"
+   "evidence": "the efFe(n:s of the American non-importation were fenfibly felt in every part of Great Britain. [...] Petitions were prefented from London, Liverpool, Briftol, Lancafter, Hull, Glafgow, and, in a word, from all the trading and manufacturing towns"
   },
   {
    "id": "table_us_trade/evt/004",
@@ -7011,12 +7027,12 @@
    "id": "table_us_trade/evt/006",
    "year": 1774,
    "title": "Congress sets the last boycott",
-   "text": "The colonies agreed to import nothing from Britain or Ireland after 1 December 1774, and to stop exports after 10 September 1775 if the disputed laws stood.",
+   "text": "The colonies in Congress agreed to import nothing from Britain or Ireland after 1 December 1774, and to stop exports after 10 September 1775 if the disputed laws stood.",
    "source_ids": [
     "macp3"
    ],
    "verification": "read_in_source",
-   "evidence": "after the 1\" of December they would import no goods whatever from Great Britain or Ireland"
+   "evidence": "after the 1\" of December they would import no goods whatever from Great Britain or Ireland [...] they fufpended the non-exportation till the 10\"' of September 1775, after which day, if the obnoxious a6ts were not repealed, no merchandize whatever was to be exported to Great Britain, Ireland, or the Weft- [...] Indies, except rice to Europe"
   },
   {
    "id": "table_us_trade/evt/007",
@@ -7140,6 +7156,13 @@
    "url": "https://archive.org/details/annalsofcommerce03macpuoft"
   },
   {
+   "id": "thompson5",
+   "citation": "G. A. Thompson (ed.), The Geographical and Historical Dictionary of America and the West Indies, from the Spanish of Antonio de Alcedo, vol. 5. London, 1812-15. Prints the English customs figures by colony; used here only for the 1773 dispute.",
+   "type": "primary",
+   "ref": "ia:b3352015x_0005",
+   "url": "https://archive.org/details/b3352015x_0005"
+  },
+  {
    "id": "sheffield",
    "citation": "John Holroyd, Lord Sheffield, Observations on the Commerce of the American States (London, 1784), appendix: ten-year averages 1700-80, and table XIV, yearly totals for the United States 1764-82.",
    "type": "primary",
@@ -7162,7 +7185,7 @@
   }
  ],
  "disputes": [
-  "Virginia and Maryland's imports in 1773: £428,904 or £328,904? Historical Statistics prints the higher figure as a correction, citing John McCusker (1971). Whitworth (1776) and Macpherson (1805) both print the lower. We added up England's exports to every country in 1773. The printed grand total, £14,763,253, matches only with the lower figure (to within the dropped shillings). Sheffield's colony total for 1773 also uses it. McCusker's reasons were not seen. The CSV gives the higher figure and records the lower.",
+  "Virginia and Maryland's imports in 1773: £428,904 or £328,904? Historical Statistics prints the higher figure as a correction. It cites John McCusker's article of 1971 (page 612, note 8), which we could not open. Every early book we could read has the lower: Whitworth (1776), Macpherson (1805) and Thompson's edition of Alcedo's dictionary (vol. 5). Thompson also prints the balance, £260,898, which fits only the lower. Whitworth's balance is not legible in the scan. We added up England's exports to every country in 1773. The printed grand total, £14,763,253, matches only with the lower figure (to within the dropped shillings). Sheffield's colony total for 1773 also uses it. All these books may copy one slip in the customs office, so they do not settle it. The customs ledger for 1773 (Customs 3, National Archives, London) would. Averages that include 1773 are given as a range. The CSV gives the higher figure and records the lower.",
   "Scotland's table (Z 227-244) has its headings reversed. The same chapter proves it. For 1769 it gives exports to all Great Britain as £1,531,516. England took £1,060,206, so Scotland took about £471,310. The table prints £471,307 under 'Imports' from Scotland and £268,849 under 'Exports'. The match holds for New England, New York, Pennsylvania, the Chesapeake and the Carolinas too, each to within a pound. We print Scottish figures under the corrected heading.",
   "Imports in 1764. Sheffield (1784) gives £2,149,712, exactly £100,000 less than the table (within £2). The six colony columns add up to the table's £2,249,710, so we keep it.",
   "Ten-year averages. Sheffield's averages agree with ours to within £5 a year for imports in 1711-20 and 1751-60, for exports in 1741-50, and for both in 1721-30. They differ elsewhere, most for imports in 1741-50 (£812,647 against £854,745). We could not trace the cause. Our yearly figures add up to the printed totals, so his averages are probably wrong.",

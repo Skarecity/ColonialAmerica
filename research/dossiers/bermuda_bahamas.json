@@ -1,7 +1,7 @@
 {
  "id": "bermuda_bahamas",
  "id_counter": {
-  "obs": 50,
+  "obs": 60,
   "eco": 9,
   "life": 15,
   "rel": 15,
@@ -12,7 +12,7 @@
  },
  "name": "Bermuda and the Bahamas",
  "kind": "colony",
- "summary": "These two English colonies had little soil worth planting and lived from the sea. The Bahamas were home to the Lucayans, whom Spanish slavers carried off to Hispaniola and Cuba; by the 1520s the islands were all but empty. Bermuda had never been inhabited when the English were wrecked there in 1609. It began as a crowded tobacco colony run by a London company. After the Company fell in 1684, Bermudians, free and enslaved, built cedar sloops, carried other colonies' goods, smuggled, and raked salt on the Turks Islands. Bermudians also resettled the Bahamas, at Eleuthera and then New Providence. Neglected by its owners and sacked by Spain, Nassau became a pirate base until a royal governor arrived in 1718. It stayed small and poor, living on wrecks, wood and turtle. Then American Loyalists came after 1783 with thousands of enslaved people. They more than doubled the population and planted cotton that soon failed. Black people, already just over half, became about seven in ten.",
+ "summary": "These two English colonies had little soil worth planting and lived from the sea. The Bahamas were home to the Lucayans, whom Spanish slavers carried off to Hispaniola and Cuba; by the 1520s the islands were all but empty. Bermuda had never been inhabited when the English were wrecked there in 1609. It began as a crowded tobacco colony run by a London company. After the Company fell in 1684, Bermudians, free and enslaved, built cedar sloops, carried other colonies' goods, smuggled, and raked salt on the Turks Islands. Bermudians also resettled the Bahamas, at Eleuthera and then New Providence. Neglected by its owners and sacked by Spain, Nassau became a pirate base until a royal governor arrived in 1718. It stayed small and poor, living on wrecks, wood and turtle. Then American Loyalists came after 1783 with thousands of enslaved people. They more than doubled the population and planted cotton that soon failed. Black people, already just over half, became roughly two thirds.",
  "observations": [
   {
    "id": "bermuda_bahamas/obs/001",
@@ -68,12 +68,16 @@
    "value": 3615,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "Reported on the Wikipedia page \"Demographics of Bermuda\" as the count of 1 January 1699. The Calendar of State Papers prints the return (1699, no. 262 iv) but the scan is too scrambled to read every total. The legible parts fit 3,615: the parish figures that look like white men add up to 803, and the children reach the printed 1,762 if St George's is 351 and not 851. That leaves 1,050 women.",
+   "note": "Count of 1 January 1699, by parish. Every column adds up to its printed total, except that St George's white children must be 351 where the scan has 851. The government report of 1789 repeats the same totals.",
    "source_ids": [
-    "wiki_bermuda",
-    "csp1699"
+    "csp1699",
+    "lords1789"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Totals 803 1050 1762 724 132 47",
+   "evidence_2": "Men — 803 — 566 Women — 1,050 — 649 Children — 1,762 — 1,032 3,615",
+   "derived": true,
+   "formula": "803 men + 1,050 women + 1,762 children"
   },
   {
    "id": "bermuda_bahamas/obs/005",
@@ -83,12 +87,16 @@
    "value": 2247,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "Reported on the Wikipedia page \"Demographics of Bermuda\" as the count of 1 January 1699. The Calendar of State Papers prints the return (1699, no. 262 iv) but the scan is too scrambled to read every total. It shows 649 Black women and 1,082 children, which leaves 516 men; yet it lists 529 Black men able to bear arms, so one number is off. The source says \"coloured\"; it covers Black, Native and mixed people, and does not separate free from enslaved.",
+   "note": "Count of 1 January 1699, by parish. Every column adds up to its printed total. The return heads the table \"Black\" and does not separate free from enslaved. The government report of 1789 repeats the same totals.",
    "source_ids": [
-    "wiki_bermuda",
-    "csp1699"
+    "csp1699",
+    "lords1789"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "9 Somerset or Sandy's Tribe - 67 58 97 67 4 Totals - - 566 649 1032 529 41",
+   "evidence_2": "Men — 803 — 566 Women — 1,050 — 649 Children — 1,762 — 1,032 3,615",
+   "derived": true,
+   "formula": "566 men + 649 women + 1,032 children"
   },
   {
    "id": "bermuda_bahamas/obs/006",
@@ -256,7 +264,7 @@
    "value": 12000,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "Governor Bruere's round estimate: about 6,000 whites and as many Black people or more. Not a count.",
+   "note": "Governor Bruere's round estimate: about 6,000 whites and as many Black people or more. Not a count, and probably too high. The lists on either side add up to about 11,000 in 1764 and 10,655 in 1774.",
    "source_ids": [
     "macpherson"
    ],
@@ -269,31 +277,37 @@
    "id": "bermuda_bahamas/obs/017",
    "metric": "population",
    "group": "european",
-   "year": 1789,
+   "year": 1783,
    "value": 5462,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "The scan gives the numbers in words. Governor Browne's answer to the Privy Council inquiry of about 1789, printed by Edwards; the same figures are elsewhere dated to a census of 1783.",
+   "note": "From lists made in 1783. The report of 1789 prints them by parish under that year. Bryan Edwards later printed the same number, in words, without a date.",
    "source_ids": [
+    "lords1789b",
     "edwards1"
    ],
    "verification": "read_in_source",
-   "evidence": "Tue number of white people of all ages in Bermudas is five thoufand four hundred and fixty-two ; of blacks four thoufand nine hun- dred and nineteen"
+   "evidence": "Boys — 1,076 1,153 Women & Girls 3,061 23573 ” 52462 4919 Mem, Governor Brown remarked, when he tranfimitted the Lifts of 1783, that the Number of Free Negroes were quite inconfiderable",
+   "evidence_2": "Tue number of white people of all ages in Bermudas is five thoufand four hundred and fixty-two ; of blacks four thoufand nine hun- dred and nineteen",
+   "derived": true,
+   "formula": "1,325 men + 1,076 boys + 3,061 women and girls. The scan prints the total as \"52462\"; Edwards gives it in words as 5,462"
   },
   {
    "id": "bermuda_bahamas/obs/018",
    "metric": "population",
    "group": "african_all",
-   "year": 1789,
+   "year": 1783,
    "value": 4919,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "The scan gives the numbers in words. Governor Browne's answer to the Privy Council inquiry of about 1789, printed by Edwards; the same figures are elsewhere dated to a census of 1783. Free and enslaved not separated.",
+   "note": "From lists made in 1783. The report of 1789 prints them by parish under that year. Bryan Edwards later printed the same number, in words, without a date. Free and enslaved are not separated, but the governor said the free were \"quite inconsiderable\" in number.",
    "source_ids": [
+    "lords1789b",
     "edwards1"
    ],
    "verification": "read_in_source",
-   "evidence": "Tue number of white people of all ages in Bermudas is five thoufand four hundred and fixty-two ; of blacks four thoufand nine hun- dred and nineteen"
+   "evidence": "Boys — 1,076 1,153 Women & Girls 3,061 23573 ” 52462 4919 Mem, Governor Brown remarked, when he tranfimitted the Lifts of 1783, that the Number of Free Negroes were quite inconfiderable",
+   "evidence_2": "Tue number of white people of all ages in Bermudas is five thoufand four hundred and fixty-two ; of blacks four thoufand nine hun- dred and nineteen"
   },
   {
    "id": "bermuda_bahamas/obs/019",
@@ -348,7 +362,7 @@
    "value": 1097,
    "unit": "people",
    "scope": "New Providence (913) and Eleuthera (184)",
-   "note": "Craton (1986) as cited in a College of The Bahamas journal article. Governor Wentworth put it far lower in 1672. See disputes.",
+   "note": "Craton (1986), cited in a College of The Bahamas journal article seen through a web search. It splits into 334 men, 320 women and 443 slaves. We could not open the book and do not know what list it rests on. Two scans of the State Papers for those years have no such list. Governor Wentworth put New Providence far lower in 1672. See disputes.",
    "source_ids": [
     "cob_article"
    ],
@@ -362,7 +376,7 @@
    "value": 443,
    "unit": "people",
    "scope": "New Providence and Eleuthera",
-   "note": "Craton (1986) as cited in a College of The Bahamas journal article.",
+   "note": "Craton (1986), cited in a College of The Bahamas journal article seen through a web search. 413 on New Providence and 30 on Eleuthera. We could not open the book. See disputes.",
    "source_ids": [
     "cob_article"
    ],
@@ -444,14 +458,16 @@
    "value": 925,
    "unit": "people",
    "scope": "Bahamas, whole colony (islands then settled)",
-   "note": "Household list sent by Woodes Rogers, October 1731.",
+   "note": "Household list sent by Woodes Rogers, October 1731. The report of 1789 gives 935 for the same list, with 256 men where the printed list adds up to 246. We follow the list.",
    "source_ids": [
-    "csp1731"
+    "csp1731b",
+    "lords1789"
    ],
    "verification": "read_in_source",
-   "evidence": "On Providence, White men, 190, women, 135, children, 308. Able negroes, 237, negroe children, 172. (2) Harbour Island, White men, 31, women, 27, children, 102. Negroes, 8, children, 1. Islathera, White men, 25, women, 28, children, 79. Negroes, 80, children, 5",
+   "evidence": "On Providence, White men, 190, women, 135, children, 308. Able negroes, 237, negroe children, 172. (2) Harbour Island, White men, 31, women, 27, children, 102. Negroes, 8, children, 1. Islathera, White men, 25, women, 28, children, 79. Negroes, 30, children, 5",
    "derived": true,
-   "formula": "190+135+308 + 31+27+102 + 25+28+79"
+   "formula": "190+135+308 + 31+27+102 + 25+28+79",
+   "evidence_2": "White Men 256 Adult Negroes 275 | | Women 190 935 Infant ditto 178 | | Children 489"
   },
   {
    "id": "bermuda_bahamas/obs/029",
@@ -461,15 +477,16 @@
    "value": 453,
    "unit": "people",
    "scope": "Bahamas, whole colony (islands then settled)",
-   "note": "The scan reads \"80\" for Eleuthera; 30 is needed to reach the 453 that a modern table gives for this list, so we read 30. With 80 the sum would be 503. This scan often misreads 3 as 8 (it prints \"28rd\" for \"23rd\"), which supports 30.",
+   "note": "Household list sent by Woodes Rogers, October 1731. The report of 1789 gives the same people as 275 adults and 178 children. Free and enslaved are not separated.",
    "source_ids": [
-    "csp1731",
-    "cob_article"
+    "csp1731b",
+    "lords1789"
    ],
    "verification": "read_in_source",
-   "evidence": "On Providence, White men, 190, women, 135, children, 308. Able negroes, 237, negroe children, 172. (2) Harbour Island, White men, 31, women, 27, children, 102. Negroes, 8, children, 1. Islathera, White men, 25, women, 28, children, 79. Negroes, 80, children, 5",
+   "evidence": "On Providence, White men, 190, women, 135, children, 308. Able negroes, 237, negroe children, 172. (2) Harbour Island, White men, 31, women, 27, children, 102. Negroes, 8, children, 1. Islathera, White men, 25, women, 28, children, 79. Negroes, 30, children, 5",
    "derived": true,
-   "formula": "237+172 + 8+1 + 30+5"
+   "formula": "237+172 + 8+1 + 30+5",
+   "evidence_2": "White Men 256 Adult Negroes 275 | | Women 190 935 Infant ditto 178 | | Children 489"
   },
   {
    "id": "bermuda_bahamas/obs/030",
@@ -554,9 +571,10 @@
    "value": 1722,
    "unit": "people",
    "scope": "Bahamas, whole colony (islands then settled)",
-   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. Before most Loyalists landed.",
+   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. We could not open the book. Before most Loyalists landed. Northcroft (1902), which we did open, gives 1,750 for the same time.",
    "source_ids": [
-    "cob_article"
+    "cob_article",
+    "northcroft"
    ],
    "verification": "search_snippet"
   },
@@ -568,9 +586,10 @@
    "value": 2336,
    "unit": "people",
    "scope": "Bahamas, whole colony (islands then settled)",
-   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. The table heads this column \"slaves\", but some were free.",
+   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. We could not open the book. The table heads this column \"slaves\", but some were free. Northcroft (1902), which we did open, gives 2,300 \"coloured\" people for the same time.",
    "source_ids": [
-    "cob_article"
+    "cob_article",
+    "northcroft"
    ],
    "verification": "search_snippet"
   },
@@ -582,7 +601,7 @@
    "value": 2948,
    "unit": "people",
    "scope": "Bahamas, whole colony (islands then settled)",
-   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search.",
+   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. We could not open the book. In July 1788 the governor wrote that no regular returns of the inhabitants had yet been made, so this may be an estimate.",
    "source_ids": [
     "cob_article"
    ],
@@ -596,7 +615,7 @@
    "value": 6009,
    "unit": "people",
    "scope": "Bahamas, whole colony (islands then settled)",
-   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. The table heads this column \"slaves\".",
+   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. We could not open the book. The table heads this column \"slaves\". In July 1788 the governor wrote that no regular returns of the inhabitants had yet been made, so this may be an estimate.",
    "source_ids": [
     "cob_article"
    ],
@@ -610,7 +629,7 @@
    "value": 3300,
    "unit": "people",
    "scope": "Bahamas, whole colony (islands then settled)",
-   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search.",
+   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. We could not open the book. A round number. With the other group it makes 11,300, close to the \"nearly 11,000\" that the colony's agent gave in 1788.",
    "source_ids": [
     "cob_article"
    ],
@@ -624,7 +643,7 @@
    "value": 8000,
    "unit": "people",
    "scope": "Bahamas, whole colony (islands then settled)",
-   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. Includes about 500 free people.",
+   "note": "Craton (1986), as reproduced in a College of The Bahamas journal article seen through a web search. We could not open the book. A round number. Includes about 500 free people. With the other group it makes 11,300, close to the \"nearly 11,000\" that the colony's agent gave in 1788.",
    "source_ids": [
     "cob_article"
    ],
@@ -783,6 +802,163 @@
    ],
    "verification": "read_in_source",
    "evidence": "they had no other method of employing their people than in raking fait on Turk's iflands, and that of 800 people, now refiding there for that purpofe, 750 were Bermudians"
+  },
+  {
+   "id": "bermuda_bahamas/obs/051",
+   "metric": "population",
+   "group": "european",
+   "year": 1756,
+   "value": 6402,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "List of 1756, printed in the report of 1789. The four parts add up to the total.",
+   "source_ids": [
+    "lords1789b",
+    "lords1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whites. * Men — 1,857 Women — = 2,130 1,569 Boys — 1,317 1,151 Girls — 1,098 1,031 6,402 - 4,900",
+   "evidence_2": "1756] 64402 | * The next Account is the Liſt of | Whites, Blacks. 4900"
+  },
+  {
+   "id": "bermuda_bahamas/obs/052",
+   "metric": "population",
+   "group": "african_all",
+   "year": 1756,
+   "value": 4900,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "List of 1756, printed in the report of 1789: 1,149 men, 1,569 women, 1,151 boys and 1,031 girls. Free and enslaved not separated.",
+   "source_ids": [
+    "lords1789b",
+    "lords1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whites. * Men — 1,857 Women — = 2,130 1,569 Boys — 1,317 1,151 Girls — 1,098 1,031 6,402 - 4,900",
+   "evidence_2": "1756] 64402 | * The next Account is the Liſt of | Whites, Blacks. 4900"
+  },
+  {
+   "id": "bermuda_bahamas/obs/053",
+   "metric": "population",
+   "group": "european",
+   "year": 1764,
+   "value": 5823,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "List of 1764, printed in the report of 1789. The scan shows 5,823 as the sum and 5,825 in the margin. The number of boys cannot be read, so we could not test it.",
+   "source_ids": [
+    "lords1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1764] 5,825 | | Whites, Blacks. | Men 29 1,539 _ 1,225 Women — 2,198 — 1813 Boys — 1 — 1,328 Girls — 966 — 1135 5,823 57201"
+  },
+  {
+   "id": "bermuda_bahamas/obs/054",
+   "metric": "population",
+   "group": "african_all",
+   "year": 1764,
+   "value": 5201,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "List of 1764, printed in the report of 1789. Free and enslaved not separated.",
+   "source_ids": [
+    "lords1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1764] 5,825 | | Whites, Blacks. | Men 29 1,539 _ 1,225 Women — 2,198 — 1813 Boys — 1 — 1,328 Girls — 966 — 1135 5,823 57201",
+   "derived": true,
+   "formula": "1,225 men + 1,513 women + 1,328 boys + 1,135 girls = 5,201. The scan garbles two of these (\"1813\", \"57201\"); only these readings add up"
+  },
+  {
+   "id": "bermuda_bahamas/obs/055",
+   "metric": "population",
+   "group": "european",
+   "year": 1774,
+   "value": 5632,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "List of 1774, printed in the report of 1789. The four parts add up to the total: 1,356 men, 2,003 women, 1,199 boys and 1,074 girls.",
+   "source_ids": [
+    "lords1789",
+    "lords1789b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1774] 5,632 | Whites Blacks. | 5 Men — 1,356 — 17273 | Women — 2,003 — 1,431 Boys — 15199 — 1,226 Girls — 1,074 — 1,093 | 57632 5503 8"
+  },
+  {
+   "id": "bermuda_bahamas/obs/056",
+   "metric": "population",
+   "group": "african_all",
+   "year": 1774,
+   "value": 5023,
+   "unit": "people",
+   "scope": "Bermuda, whole colony",
+   "note": "List of 1774, printed in the report of 1789. Free and enslaved not separated.",
+   "source_ids": [
+    "lords1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1774] 5,632 | Whites Blacks. | 5 Men — 1,356 — 17273 | Women — 2,003 — 1,431 Boys — 15199 — 1,226 Girls — 1,074 — 1,093 | 57632 5503 8",
+   "derived": true,
+   "formula": "1,273 men + 1,431 women + 1,226 boys + 1,093 girls = 5,023. The scan garbles the total (\"5503 8\") and the men (\"17273\")"
+  },
+  {
+   "id": "bermuda_bahamas/obs/057",
+   "metric": "population",
+   "group": "total",
+   "year": 1788,
+   "value": 11000,
+   "unit": "people",
+   "scope": "Bahamas, whole colony",
+   "note": "\"Nearly 11,000 white and coloured inhabitants\", in a letter of 23 February 1788 by Anthony Stokes, the colony's agent in London. He counts old settlers, Loyalists and people from the Mosquito Shore together. An estimate, not a count.",
+   "source_ids": [
+    "lords1789b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Thofe Three Claffes, added together, may amount at this Time to nearly 11,000 white and coloured Inhabitants"
+  },
+  {
+   "id": "bermuda_bahamas/obs/058",
+   "metric": "population",
+   "group": "european",
+   "year": 1740,
+   "value": 1339,
+   "unit": "people",
+   "scope": "Bahamas, whole colony",
+   "note": "Craton's table, as reprinted in the article. It gives a total of 2,303 people.",
+   "source_ids": [
+    "cob_article"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "bermuda_bahamas/obs/059",
+   "metric": "population",
+   "group": "african_all",
+   "year": 1740,
+   "value": 964,
+   "unit": "people",
+   "scope": "Bahamas, whole colony",
+   "note": "Craton's table, as reprinted in the article, under the heading \"Negroes\". Free and enslaved people are not separated.",
+   "source_ids": [
+    "cob_article"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "bermuda_bahamas/obs/060",
+   "metric": "population",
+   "group": "total",
+   "year": 1752,
+   "value": 2486,
+   "unit": "people",
+   "scope": "Bahamas, whole colony",
+   "note": "Whites and Blacks added together. The report uses the words \"said to have been\". It gives a round 2,000 for 1744 and 2,522 for 1755.",
+   "source_ids": [
+    "lords1789"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Whites and Blacks were ſaid to. 1 - „ = | have been in — — — 1744 — 2, 000 | | : in 1752 — 2,486 5 1755 — 2,522"
   }
  ],
  "economy": [
@@ -794,13 +970,13 @@
    "rank": 1,
    "labour": "English tenants and servants; enslaved Africans and Native people",
    "destination": "London, by the Company's yearly ship",
-   "text": "Bermuda began as a tobacco colony. Its yearly Company ship once left with about 60,000 pounds of leaf.",
-   "recalled_part": "The voyage belongs to about 1620. Leaf from Virginia later undersold Bermuda's, and planting faded late in the century.",
+   "text": "One early Company ship left with about 60,000 pounds of tobacco for England.",
+   "recalled_part": "Bermuda began as a tobacco colony, and the Company sent a ship most years. This voyage belongs to about 1620. Leaf from Virginia later undersold Bermuda's, and planting faded late in the century.",
    "source_ids": [
     "historye"
    ],
    "verification": "read_in_source",
-   "evidence": "brought up their to- bacco to the shyppinge, the which being done, and about some sixtie thousand waight therof laded vpon her, after seuen weekes staye, she cleared herselfe of the harbour, and made her waye for England"
+   "evidence": "brought up their to- bacco to the shyppinge, the which being done, and about some sixtie thousand waight therof laded vpon her, after seuen weekes staye, she cleared herselfe of the harbour, and made her waye for England [...] euer magazin shyp yet made in thes Hands since the plantation"
   },
   {
    "id": "bermuda_bahamas/eco/002",
@@ -858,7 +1034,7 @@
    "rank": 3,
    "labour": "",
    "destination": "London",
-   "text": "The governor valued palmetto plait at £15,000 a year in Bermuda money, far above sloop timber at £2,160 or whale oil at £600.",
+   "text": "A report by the governor valued Bermuda's palmetto plait at £15,000 in local money, far above sloop timber at £2,160 or whale oil at £600.",
    "source_ids": [
     "csp1724"
    ],
@@ -1084,7 +1260,7 @@
     "schoepf"
    ],
    "verification": "read_in_source",
-   "evidence": "several among the negroes on board, native Africans. ST. AUGUSTIN TO BAHAMA ISLANDS 261 One of them would often be entertaining his com- rades with the music and songs of their country. The instrument which he used for the purpose he called Gambee ; a notched bar of wood, one end of which he placed against an empty cask, or some other hollow, reverberant body, and the other against his breast"
+   "evidence": "several among the negroes on board, native Africans. ST. AUGUSTIN TO BAHAMA ISLANDS 261 One of them would often be entertaining his com- rades with the music and songs of their country. The instrument which he used for the purpose he called Gambee ; a notched bar of wood, one end of which he placed against an empty cask, or some other hollow, reverberant body, and the other against his breast [...] Beating and rub- bing both of these, vigorously and in time, over the notches of the first stick, he produced a hollow rattling noise, accompanied by a song in the Guinea tongue"
   },
   {
    "id": "bermuda_bahamas/life/015",
@@ -1256,12 +1432,14 @@
    "from": 1674,
    "to": 1684,
    "nature": "law",
-   "text": "In 1674 the Company ordered that any more slaves brought to Bermuda be seized and sold for its own benefit. Those already there would be left alone if they behaved and did not conspire.",
+   "text": "A Company law of 1674 ordered that any more Black, Native or mixed-race people brought to Bermuda be seized and sold for its own benefit if they stayed for 24 hours. Those already there would be left alone if they behaved and did not conspire.",
    "source_ids": [
     "lefroy2"
    ],
    "verification": "read_in_source",
-   "evidence": "Orders that after six weeks from promulgation, any negroes ete brought to the Island, without regard to ownership or nationality, are to be seized and sold for the benefit of the Company if they remain over 24\", Those already there are not to be molested so long as they behave peaceably and enter into no conspiracies"
+   "evidence": "17. A Law for making all Negroes, Indians and Mallattoes that shall be brought into the Island to be florfeited, and to prevent Conspiracy by them, and that their Testimony in such case shall be taken one against the other. Enacted by the Bermuda Company 1674. [...] shall there reside either as a Slave or Servant by the space of Twenty ffoure houres, shall imediately thereupon be and become the absolute Servant and Slave of this Company, and be seized and taken by y° Sheriffe of y® said Island into his Custody [...] to the end they may receive the order and direction of this Company for their sale & dispossal [...] without plotting or Contriveing any act, matter or thing to y® Disturbance or preiudice of the s‘ Island, or y°® peace, quiett and Goverm‘ thereof shall for soe longe time as they shall soe long live in peace & subjection, and as good subiects and Servants, have protection from this Com- pany",
+   "evidence_2": "94. Enactments at a Quarter Court of the Bermuda Company, 23 June, 1675, inclosed in the foregoing letter [...] (5) A Law for making all Negroes Indians and Mallatoes that shalbe brought into the Island to be forfeited",
+   "note": "Lefroy prints the law twice. The full text, headed 1674, stands between papers of 24 November 1674 and 7 January 1675. A summary stands among enactments of 23 June 1675. We follow the heading."
   },
   {
    "id": "bermuda_bahamas/rel/011",
@@ -1434,12 +1612,13 @@
    "id": "bermuda_bahamas/moc/008",
    "from": 1788,
    "to": 1793,
-   "text": "A British act of 1788 barred most United States goods from its West India islands, Bermuda and the Bahamas included.",
+   "text": "A British act of 1788 let its West India islands, Bermuda and the Bahamas included, buy only listed goods from the United States: timber, livestock, grain and other foods, tobacco and ship stores. They had to come in British ships.",
    "source_ids": [
     "edwards2"
    ],
    "verification": "read_in_source",
-   "evidence": "By the 28th Geo. III. c. 6. which took effect the 4 of April 1788, it is enacted, ** That no goods or commodi- ties whatever ſhall be imported or brought from any of the pe territories belonging to the United States of America, into any of his Majeſty's Weſt India Iſlands (in which deſcription 'the Bahama Iſlands, and the Bermuda, or Somers Iſlands, are included)"
+   "evidence": "By the 28th Geo. III. c. 6. which took effect the 4 of April 1788, it is enacted, ** That no goods or commodi- ties whatever ſhall be imported or brought from any of the pe territories belonging to the United States of America, into any of his Majeſty's Weſt India Iſlands (in which deſcription 'the Bahama Iſlands, and the Bermuda, or Somers Iſlands, are included) [...] except tobacco, pitch, tar, turpentine, hemp, flax, maſts, yards, bowſprits, ſtares, heading, boards, timber, ſhingles, and lumber of any fort; horſes, neat cattle, ſheep, hogs, poultry, and live ſtock of any fort ; bread, biſcuit, flour, peaſe, beans, potatoes, wheat, rice, oats, barley, and grain of any fort",
+   "evidence_2": "except by Britiſh ſubjects and in Britiſh- built ſhips, owned by his Majeſty's ſubjects, and navigated according to law"
   }
  ],
  "flows": [
@@ -1657,7 +1836,7 @@
     "historye"
    ],
    "verification": "read_in_source",
-   "evidence": "she brought with her also one In- dian and a Negroe (the first thes Hands euer had)"
+   "evidence": "the Edwin makes her re- turne out of the West-Indies [...] she brought with her also one In- dian and a Negroe (the first thes Hands euer had)"
   },
   {
    "id": "bermuda_bahamas/evt/005",
@@ -1917,10 +2096,10 @@
   },
   {
    "id": "csp1699",
-   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1699, no. 262 iv: account of the inhabitants of Bermuda, 1 January 1699 (scan scrambled)",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1699, no. 262 iv, p. 146: account of the inhabitants of Bermuda, 1 January 1699",
    "type": "primary",
-   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1699",
-   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1699"
+   "ref": "ia:colonialrecordsc17greauoft",
+   "url": "https://archive.org/details/colonialrecordsc17greauoft"
   },
   {
    "id": "csp1716",
@@ -2068,33 +2247,71 @@
    "url": "https://cob.journals.publicknowledgeproject.org/index.php/files/article/view/343/pdf_68"
   },
   {
+   "id": "caribbeangenweb",
+   "citation": "\"Pioneer Settlers of the Bahamas: Census of 1671\", CaribbeanGenWeb, 28 August 2014, seen as a web search result, 23 December 2026",
+   "type": "secondary",
+   "url": "https://www.caribbeangenweb.org/2014/08/28/pioneer-settlers-of-the-bahamas-census-of-1671/"
+  },
+  {
    "id": "lucayan_web",
    "citation": "\"Lucayan people\", Wikipedia, and related pages, seen as web search results, 22 December 2026",
    "type": "secondary",
    "url": "https://en.wikipedia.org/wiki/Lucayan_people"
+  },
+  {
+   "id": "lords1789",
+   "citation": "Report of the Lords of the Committee of Council on the trade to Africa and the slave trade (London, 1789), part IV, no. 15, supplement: lists of inhabitants of the Bahamas and Bermuda",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789",
+   "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
+  },
+  {
+   "id": "lords1789b",
+   "citation": "The same report of 1789, another scan, with Anthony Stokes's letter of 23 February 1788 on the Bahamas",
+   "type": "primary",
+   "ref": "ia:british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-2_202507",
+   "url": "https://archive.org/details/british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-2_202507"
+  },
+  {
+   "id": "csp1731b",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1731, no. 439 i (Bahamas), p. 298, a clearer scan",
+   "type": "primary",
+   "ref": "ia:colonialrecord38greauoft",
+   "url": "https://archive.org/details/colonialrecord38greauoft"
+  },
+  {
+   "id": "northcroft",
+   "citation": "G. J. H. Northcroft, Sketches of Summerland, 2nd edition (Nassau, 1902)",
+   "type": "secondary",
+   "ref": "ia:sketchessummerl00nortgoog",
+   "url": "https://archive.org/details/sketchessummerl00nortgoog"
   }
  ],
  "disputes": [
   "Lucayan numbers in 1492 are guesses, usually 20,000 to 45,000. The raiders' claim to have taken 40,000 would mean almost everyone; it was their own boast, reported by Peter Martyr.",
   "Bermuda, 1677: the Company told Whitehall there were about 8,000 people, but the count of January 1699 found 5,862. Either the Company rounded up or many left. The later figure is a count and is the safer one. The Company also reported about 120 births and 20 deaths a year, which would be impossibly few for 8,000 people.",
-  "New Providence, 1671-1672: a modern table gives 1,097 people for New Providence and Eleuthera in 1671. Governor Wentworth wrote in August 1672 of \"above 500 souls\", 200 of them fighting men. He was pleading for arms and may have counted differently.",
-  "Bahamas, 1731: the printed list, as scanned, gives 80 Black adults on Eleuthera. That makes 503 Black people in all; the modern table has 453, which needs 30. We follow 453. The same scan often misreads 3 as 8, which supports 30.",
+  "New Providence, 1671-1672: a modern history gives 1,097 people for New Providence and Eleuthera in 1671: 334 men, 320 women and 443 slaves. We know it only from search results. Governor Wentworth wrote in August 1672 of \"above 500 souls\" on New Providence, 200 of them fighting men. He was pleading for arms and may have counted differently. CaribbeanGenWeb, a family history site seen only as a search result, says that one list of names long printed as a census of 1671 cannot be older than 1736 and is probably from about 1740. We do not know whether the 1,097 rests on that list.",
+  "Bahamas, 1731: one scan of the printed list has 80 Black adults on Eleuthera. A clearer scan has 30, and the report of 1789 has the same total, 453, so 30 is right. For white people the list adds up to 925 and the report has 935. The difference is ten men.",
   "The Bahamas lists of 1731 (925 white, 453 Black) and 1734 (810 white, 491 enslaved, 77 free \"mulattoes\") both add up to exactly 1,378. The parts differ, so this looks like chance, but one may have been fitted to the other.",
-  "Bermuda's 5,462 whites and 4,919 Black people are dated 1783 in one modern account; Edwards prints them from the governor's answers of about 1789. The count may be older than the report.",
-  "Bahamas before the Loyalists: Edwards gives 2,052 whites and 2,241 Black people for 1773. Siebert cites a 1782 census of 4,002 with less than a quarter Black, which clashes with both 1773 and Craton's 1783 figures and is probably an error.",
+  "Bermuda's 5,462 whites and 4,919 Black people come from lists of 1783. Bryan Edwards printed the numbers without a date, which is why this file first had them under 1789.",
+  "Bahamas before the Loyalists: Edwards gives 2,052 whites and 2,241 Black people for 1773. Craton has 1,722 and 2,336 for 1783, and Northcroft, writing in 1902, has 1,750 and 2,300. Siebert cites a 1782 census of 4,002 with less than a quarter Black. Its total fits the others, but its Black share does not and is probably an error.",
   "Loyalist arrivals: Siebert reckons 6,000 to 7,000 people of both races by April 1785. Craton's totals rise by about 4,900 from 1783 to 1786 and by about 7,200 to 1789.",
+  "Bahamas after the Loyalists: Craton's figures (8,957 people in 1786 and 11,300 in 1789) are known to us only from a search result. The agent Anthony Stokes put the whole colony at nearly 11,000 in February 1788, which supports their size but not the split between Black and white people. Northcroft has 3,500 white and 6,500 Black people after the immigration. Governor Dunmore wrote in July 1788 that no regular returns had yet been made.",
   "Bermuda and the Bahamas both claimed the Turks Islands and their salt. Lefroy says Bermudians raked there from about 1678. The Bahamas government later taxed them (from general knowledge, not checked here).",
   "Shattuck's volume dates the American raid on Nassau to 1775. It is normally dated March 1776 (from general knowledge, not checked here).",
-  "Bermuda, 1729: Governor Pitt says the population fell by about 2,000 in four years. The counts do not show it: 8,435 in 1723, 8,947 in 1727 and 8,774 in 1729."
+  "Bermuda, 1729: Governor Pitt says the population fell by about 2,000 in four years. The counts do not show it: 8,435 in 1723, 8,947 in 1727 and 8,774 in 1729.",
+  "Bermuda's law against bringing in Black, Native and mixed-race people: Lefroy prints it in full as enacted in 1674, and again in summary among enactments of 23 June 1675. The full text stands between papers of November 1674 and January 1675, so we date it 1674. The Company may have confirmed it, or only sent it out, in June 1675."
  ],
  "gaps": [
   "Free and enslaved are not separated in most Bermuda and Bahamas counts. The parish returns in C.O. 37 (Bermuda) and C.O. 23 (Bahamas) at the National Archives, Kew, would help.",
   "No yearly figure for salt raked or shipped from the Turks Islands was found. Customs papers, and Michael Jarvis, In the Eye of All Trade (2010), should have one.",
   "The share of Bermuda's sailors who were enslaved is not given here. The naval officer's shipping lists in C.O. 41 and Jarvis's book would settle it.",
-  "No Bermuda count was found between 1731 and Bruere's rough estimate of 1770. The Bermuda Archives and Virginia Bernhard, Slaves and Slaveholders in Bermuda (1999), are the places to look.",
+  "For Bermuda between 1731 and 1783 we have only the totals of 1756, 1764 and 1774 that the report of 1789 prints. The parish lists themselves were not seen. The Bermuda Archives and Virginia Bernhard, Slaves and Slaveholders in Bermuda (1999), are the places to look.",
   "Sarah Bassett's execution for poisoning in 1730 and the slave conspiracy of 1761 in Bermuda are well known but were not confirmed in any source opened here, so they are left out.",
   "The nations of the Native captives held in Bermuda are rarely named. Lefroy says some were sold after the Pequot war, but gives no list.",
   "SlaveVoyages groups both colonies under \"Other British Caribbean\". Slaves reached Bermuda mainly in small lots from other colonies, which its Intra-American database might show.",
-  "Overall value of Bahamian exports after 1783 is unclear: Siebert's £5,800 for 1786-1787 looks like a misprint beside imports of £136,360."
+  "Overall value of Bahamian exports after 1783 is unclear: Siebert's £5,800 for 1786-1787 looks like a misprint beside imports of £136,360.",
+  "Michael Craton, A History of the Bahamas (1986), could not be opened. It is our only source for the numbers of 1671, 1783, 1786 and 1789, which carry the story of the Loyalist years. William Wylly's Short Account of the Bahama Islands (1789) also gives numbers for the time before and after, but the one scan is too damaged to read them.",
+  "How the Bahamas' 2,500 people of the 1750s divided between white, enslaved and free, and between New Providence, Eleuthera, Harbour Island and the rest. The report of 1789 gives totals only. No number at all was found for the Turks Islands, where Bermudians raked salt for part of the year. C.O. 23 at Kew and Craton and Saunders, Islanders in the Stream, would help."
  ]
 }

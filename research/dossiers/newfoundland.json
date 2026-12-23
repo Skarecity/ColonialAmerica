@@ -1,7 +1,7 @@
 {
  "id": "newfoundland",
  "id_counter": {
-  "obs": 51,
+  "obs": 56,
   "eco": 8,
   "life": 15,
   "rel": 15,
@@ -16,7 +16,7 @@
  "observations": [
   {
    "id": "newfoundland/obs/001",
-   "metric": "population",
+   "metric": "summer_population",
    "group": "total",
    "year": 1675,
    "value": 1655,
@@ -27,11 +27,12 @@
     "csp1675"
    ],
    "verification": "read_in_source",
-   "evidence": "were planters 1,655 men, women, and children, who em- ployed 277 boats and cured merchantable fish"
+   "evidence": "were planters 1,655 men, women, and children, who em- ployed 277 boats and cured merchantable fish",
+   "evidence_2": "amounting in all to 146 planters, 187 children 1,253 men, 277 boats, 127 stages, 51 trainfats, and 548 cattle"
   },
   {
    "id": "newfoundland/obs/002",
-   "metric": "population",
+   "metric": "summer_population",
    "group": "total",
    "year": 1677,
    "value": 1884,
@@ -46,7 +47,7 @@
   },
   {
    "id": "newfoundland/obs/003",
-   "metric": "population",
+   "metric": "summer_population",
    "group": "total",
    "year": 1680,
    "value": 2181,
@@ -61,7 +62,7 @@
   },
   {
    "id": "newfoundland/obs/004",
-   "metric": "population",
+   "metric": "summer_population",
    "group": "total",
    "year": 1681,
    "value": 2514,
@@ -76,7 +77,7 @@
   },
   {
    "id": "newfoundland/obs/005",
-   "metric": "population",
+   "metric": "summer_population",
    "group": "total",
    "year": 1698,
    "value": 2640,
@@ -93,7 +94,7 @@
   },
   {
    "id": "newfoundland/obs/006",
-   "metric": "population",
+   "metric": "summer_population",
    "group": "total",
    "year": 1700,
    "value": 3773,
@@ -108,7 +109,7 @@
   },
   {
    "id": "newfoundland/obs/007",
-   "metric": "population",
+   "metric": "summer_population",
    "group": "total",
    "year": 1705,
    "value": 1130,
@@ -123,7 +124,7 @@
   },
   {
    "id": "newfoundland/obs/008",
-   "metric": "population",
+   "metric": "summer_population",
    "group": "total",
    "year": 1716,
    "value": 3295,
@@ -140,7 +141,7 @@
   },
   {
    "id": "newfoundland/obs/009",
-   "metric": "population",
+   "metric": "summer_population",
    "group": "total",
    "year": 1720,
    "value": 2820,
@@ -155,7 +156,7 @@
   },
   {
    "id": "newfoundland/obs/010",
-   "metric": "population",
+   "metric": "summer_population",
    "group": "total",
    "year": 1732,
    "value": 4104,
@@ -170,7 +171,7 @@
   },
   {
    "id": "newfoundland/obs/011",
-   "metric": "population",
+   "metric": "summer_population",
    "group": "total",
    "year": 1738,
    "value": 4978,
@@ -185,7 +186,7 @@
   },
   {
    "id": "newfoundland/obs/012",
-   "metric": "population",
+   "metric": "permanent_population",
    "group": "total",
    "year": 1750,
    "value": 6000,
@@ -205,8 +206,8 @@
    "year": 1763,
    "value": 13112,
    "unit": "people",
-   "scope": "Census at the end of 1763; includes people who did not stay for good",
-   "note": "Only 7,500 of these were constant residents, and 4,795 were Roman Catholic. Counts everyone, so it does not belong on one line with the harbour counts of 1675-1738 or the resident figures from 1765.",
+   "scope": "Everyone counted in a census at the end of 1763",
+   "note": "Of these, 7,500 were \"constant residents\" (Anspach's words, in 1819) and 4,795 were Roman Catholic. The count was taken at the close of the year, when the summer crews had gone, so it probably takes in servants who only stayed the winter. The figure most like it is Palliser's 15,484 for 1765. It does not belong on one line with the harbour counts of 1675-1738.",
    "source_ids": [
     "anspach"
    ],
@@ -220,13 +221,15 @@
    "year": 1765,
    "value": 15484,
    "unit": "people",
-   "scope": "Governor Palliser's 'resident population'",
-   "note": "A further 9,152 fishermen were employed who were not inhabitants. Women were 1,645. Hard to square with only 7,500 constant residents two years earlier; the two officials cannot have meant the same thing by \"resident\".",
+   "scope": "Everyone Governor Palliser counted as an inhabitant",
+   "note": "Prowse, who prints the table, calls these people the \"resident population\". The table itself says only \"Inhabitants\", and lists 9,152 fishermen separately as not being inhabitants. Women were 1,645. Macpherson, writing in 1805, says that many of the 15,484 were deserters from the ships, with nothing to do in the seven months without fishing. So Palliser seems to have counted everyone who wintered. That is a wider group than the 7,500 \"constant residents\" of 1763. Compare his figure with that year's 13,112.",
    "source_ids": [
-    "prowse"
+    "prowse",
+    "macpherson"
    ],
    "verification": "read_in_source",
-   "evidence": "Men ... - 9,976 Women - - 1,645 Children - - - 3,863 15,484"
+   "evidence": "In his report of 1765 he gives the resident population as follows : — \" Men ... - 9,976 Women - - 1,645 Children - - - 3,863 15,484 Fishermen employed exclusive of Inhabitants - 9,152",
+   "evidence_2": "Commodore Pallifer i-eckoned the number of the inhabitants fettled upon Newfoundland to be 15,484, moft of whom were Roman Catho- lics, and many of them deierters from the fliips, who, not being able to follow any employment during the feven months in which there is no fifhery"
   },
   {
    "id": "newfoundland/obs/015",
@@ -236,15 +239,17 @@
    "value": 10244,
    "unit": "people",
    "scope": "Estimate for the whole island",
-   "note": "Seen only in a search result for the Statistics Canada list, which cites an older book. It suggests a fall after the hungry years of the American war.",
+   "note": "An estimate from an older book called \"British Colonies\", copied by the Canadian census office in 1876. Not a count. It would mean a fall after the hungry years of the American war.",
    "source_ids": [
+    "census1876",
     "statcan"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "1785—Population of Newfoundland, estimated at 10,244. (British Colonies, Vol. [., page 298.)"
   },
   {
    "id": "newfoundland/obs/016",
-   "metric": "population",
+   "metric": "permanent_population",
    "group": "total",
    "year": 1797,
    "value": 11382,
@@ -258,18 +263,18 @@
   },
   {
    "id": "newfoundland/obs/017",
-   "metric": "population",
+   "metric": "winter_population",
    "group": "total",
    "year": 1804,
    "value": 20380,
    "unit": "people",
    "scope": "Resident or 'winter' population of the island",
-   "note": "First full return. 12,345 Protestants and 8,035 Roman Catholics.",
+   "note": "First full return. It is called the \"resident or winter population\": 12,345 Protestants and 8,035 Roman Catholics. About 4,000 more came for the fishery and went home at the end of the year.",
    "source_ids": [
     "pedley"
    ],
    "verification": "read_in_source",
-   "evidence": "number of re- sident inhabitants was 20,380, to which may be added about 4,000 employed in the fishery, but returning to the United Kingdom at the close of the year"
+   "evidence": "number of re- sident inhabitants was 20,380, to which may be added about 4,000 employed in the fishery, but returning to the United Kingdom at the close of the year. Of the resident or winter population, as it is termed, 12,345 are returned as Protestants, and 8,035 as Roman Catholics"
   },
   {
    "id": "newfoundland/obs/018",
@@ -384,11 +389,13 @@
    "value": 73,
    "unit": "people",
    "scope": "French residents of Placentia (Plaisance)",
-   "note": "Seen only in a search result for the Statistics Canada list.",
+   "note": "Copied from the Paris archives by the Canadian census office in 1876. The same list has 63 for 1673.",
    "source_ids": [
+    "census1876",
     "statcan"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Resident French population of Plaisance, Newfoundland: 73. (Archives de Paris.)"
   },
   {
    "id": "newfoundland/obs/026",
@@ -398,11 +405,13 @@
    "value": 188,
    "unit": "people",
    "scope": "French residents of Placentia",
-   "note": "Seen only in a search result.",
+   "note": "Copied from the Paris archives by the Canadian census office in 1876.",
    "source_ids": [
+    "census1876",
     "statcan"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Resident population of Plaisance, Newfoundland ; 188. (Archives de Paris. —See summary, page 44.)"
   },
   {
    "id": "newfoundland/obs/027",
@@ -433,7 +442,7 @@
     "howley"
    ],
    "verification": "read_in_source",
-   "evidence": "Some are of opinion that they amount to 300, others suppose them not to exceed 200 souls ... are what incline me to add to the greatest of these numbers, one or two hundred souls more",
+   "evidence": "Some are of opinion that they amount to 300, others suppose them not to exceed 200 souls [...] are what incline me to add to the greatest of these numbers, one or two hundred souls more",
    "derived": true,
    "formula": "low: others' 200; high: 300 + 200"
   },
@@ -788,6 +797,83 @@
    ],
    "verification": "read_in_source",
    "evidence": "500,000 quintals of dry fish, at per quintal, 18"
+  },
+  {
+   "id": "newfoundland/obs/052",
+   "metric": "summer_population",
+   "group": "total",
+   "year": 1701,
+   "value": 3575,
+   "unit": "people",
+   "scope": "English harbours in the fishing season, settlers and their servants; Beothuk, Mi'kmaq, the French and visiting ship crews left out",
+   "note": "Commodore Graydon's return. 2,698 of them were servants.",
+   "source_ids": [
+    "csp1701"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Inhabitants: men, 461, servants 2,698, women, 166, children, 250",
+   "derived": true,
+   "formula": "461 men + 2,698 servants + 166 women + 250 children"
+  },
+  {
+   "id": "newfoundland/obs/053",
+   "metric": "summer_population",
+   "group": "total",
+   "year": 1725,
+   "value": 2930,
+   "unit": "people",
+   "scope": "English harbours in the fishing season, settlers and their servants; Beothuk, Mi'kmaq, the French and visiting ship crews left out",
+   "note": "",
+   "source_ids": [
+    "csp1724"
+   ],
+   "verification": "read_in_source",
+   "evidence": "inhabitants, 2930; of which remained in the country last winter, 2349"
+  },
+  {
+   "id": "newfoundland/obs/054",
+   "metric": "winter_population",
+   "group": "total",
+   "year": 1725,
+   "value": 2349,
+   "unit": "people",
+   "scope": "People who stayed through the winter before the return, English harbours",
+   "note": "",
+   "source_ids": [
+    "csp1724"
+   ],
+   "verification": "read_in_source",
+   "evidence": "inhabitants, 2930; of which remained in the country last winter, 2349"
+  },
+  {
+   "id": "newfoundland/obs/055",
+   "metric": "winter_population",
+   "group": "total",
+   "year": 1732,
+   "value": 3518,
+   "unit": "people",
+   "scope": "People who stayed through the winter before the return, English harbours",
+   "note": "",
+   "source_ids": [
+    "csp1732"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Number of inhabitants, 4104, including 330 children, of which 3518 remained last winter"
+  },
+  {
+   "id": "newfoundland/obs/056",
+   "metric": "permanent_population",
+   "group": "total",
+   "year": 1763,
+   "value": 7500,
+   "unit": "people",
+   "scope": "The \"constant residents\" among the 13,112 people counted at the end of 1763",
+   "note": "Part of the 13,112, not extra to it. \"Constant residents\" is Anspach's phrase, in his history of 1819.",
+   "source_ids": [
+    "anspach"
+   ],
+   "verification": "read_in_source",
+   "evidence": "whom 4795 were Roman Catholics, and 7500 were constant residents in the island"
   }
  ],
  "economy": [
@@ -799,8 +885,8 @@
    "rank": 1,
    "labour": "Hired servants and family labour in shallops, five or so to a boat; splitters and salters on shore",
    "destination": "Spain, Portugal and Italy; the poorest grade to the West Indies",
-   "text": "Fish were caught close to shore, split, salted, washed and spread on raised platforms called flakes for about a month. This light, hard cure kept in hot countries.",
-   "recalled_part": "The start date is the usual one for the European fishery. French ships on the banks also made a wet, heavily salted cure that needed no land.",
+   "text": "Fish were split, salted, washed and laid on flakes to dry. The cure took about a month.",
+   "recalled_part": "Small boats caught the fish close to shore. Flakes were raised platforms. The light, hard cure kept well in hot countries. The boat crews and the start date are also general knowledge; the date is the usual one for the European fishery. French ships on the banks made a wet, heavily salted cure that needed no land.",
    "source_ids": [
     "csp1700"
    ],
@@ -821,7 +907,8 @@
     "trade8791"
    ],
    "verification": "read_in_source",
-   "evidence": "Ti&tf Wejl Indies, in-- •< 1789 . . . 58 5,196 415 61,862 — ■» 1790 . . . 45 5,096 367 51*187 f — - .1791 . .. 47 5»i58 366 57,177"
+   "evidence": "Ti&tf Wejl Indies, in-- •< 1789 . . . 58 5,196 415 61,862 — ■» 1790 . . . 45 5,096 367 51*187 f — - .1791 . .. 47 5»i58 366 57,177",
+   "evidence_2": "35*432 23»582f 61,862 51*187 1 57>»77 400 \"5 854 3,841,483"
   },
   {
    "id": "newfoundland/eco/003",
@@ -869,7 +956,7 @@
     "trade8791"
    ],
    "verification": "read_in_source",
-   "evidence": "2,388 3,168 3,532 3,764 5,046"
+   "evidence": "^intals of Salmon. Titrces. Herrings. Barrilt. Oil. Tons. Gall. Seal Skins. [...] 2,388 3,168 3,532 3,764 5,046"
   },
   {
    "id": "newfoundland/eco/006",
@@ -952,14 +1039,14 @@
     "howley"
    ],
    "verification": "read_in_source",
-   "evidence": "come suddenly where they had set up three tents and were feasting, having three such canoes by them, and three pots made of such kinds of trees, standing each of them on three stones boiling, with twelve fowls in each of them, every fowl as big as a widgeon, and some so big as a duck ; they had also many such pots so sewn and fashioned like leather buckets, that are used for quenching of fire, and those are full of the yolks of eggs, that they had taken and boiled hard, and so dried small as it had been powdered sugar which the savages used in their broth",
+   "evidence": "by three mariners of a ship of Tapson, in the county of Devon ; which ship riding at anchor by me, at the Harbor called Heart's Ease, on the north side of Trinity Bay, and being robbed in the night by the savages, of their apparel and divers other provisions, did the next day, seek after them, and happened to come suddenly where they had set up three tents and were feasting, having three such canoes by them, and three pots made of such kinds of trees, standing each of them on three stones boiling, with twelve fowls in each of them, every fowl as big as a widgeon, and some so big as a duck ; they had also many such pots so sewn and fashioned like leather buckets, that are used for quenching of fire, and those are full of the yolks of eggs, that they had taken and boiled hard, and so dried small as it had been powdered sugar which the savages used in their broth",
    "recalled_part": "The pots were birch bark."
   },
   {
    "id": "newfoundland/life/004",
    "aspect": "housing",
    "period": "about 1800",
-   "text": "Settlers put up rough log houses called tilts in the woods and worked from them in winter.",
+   "text": "Settlers put up temporary log houses called tilts in the woods and worked from them in winter.",
    "source_ids": [
     "anspach"
    ],
@@ -997,13 +1084,13 @@
     "anspach"
    ],
    "verification": "read_in_source",
-   "evidence": "when this happens on a Sunday, while the people are at church : the flakes are then in an instant co- vered with men, women, and children, busily employed in turning up tbe fish or in making it up into faggots"
+   "evidence": "As NeM'foundland is subject during the summer to sudden showers, the hurry and confusion which these frequently create throughout the whole place can hardly be de- scribed, and are no small annoyance when this happens on a Sunday, while the people are at church : the flakes are then in an instant co- vered with men, women, and children, busily employed in turning up tbe fish or in making it up into faggots"
   },
   {
    "id": "newfoundland/life/008",
    "aspect": "family",
    "period": "1765",
-   "text": "Women were 1,645 of 15,484 residents, about one in ten. Children were 3,863.",
+   "text": "Women were 1,645 of the 15,484 people Governor Palliser counted as inhabitants, about one in ten. Children were 3,863.",
    "source_ids": [
     "prowse"
    ],
@@ -1025,7 +1112,7 @@
    "id": "newfoundland/life/010",
    "aspect": "food",
    "period": "about 1800",
-   "text": "Potatoes and cabbage grew in small plots beside most houses and fishermen's huts.",
+   "text": "Potatoes and cabbage grew in plots beside most houses and fishermen's huts.",
    "source_ids": [
     "anspach"
    ],
@@ -1054,7 +1141,7 @@
     "csp1701"
    ],
    "verification": "read_in_source",
-   "evidence": "at the instigation of Capt. Powel, sent to command the Fort of St. John’s, and of Samuel Frances, his Lieutenant. The latter have gone among the people to alienate them from him. Finding this not easy (as appears from this, that immediately upon his arrival, they put 100 hands at work to build him a Church in the Harbour, and have provided him a Convent House adjoining) they would force him to come into the Fort to officiate, and then threaten to shoot him the first time he comes there. ‘They have imbezzled the King’s stores and threaten, if ever there be a war, and the Colory be invaded by the French, they will shoot every inhabitant yt. shall come to the Fort"
+   "evidence": "Extract from a letter from Mr. Jackson, minister of St. John’s, Newfoundland. The barbarous treatment of Mr. Jackson [...] at the instigation of Capt. Powel, sent to command the Fort of St. John’s, and of Samuel Frances, his Lieutenant. The latter have gone among the people to alienate them from him. Finding this not easy (as appears from this, that immediately upon his arrival, they put 100 hands at work to build him a Church in the Harbour, and have provided him a Convent House adjoining) they would force him to come into the Fort to officiate, and then threaten to shoot him the first time he comes there. ‘They have imbezzled the King’s stores and threaten, if ever there be a war, and the Colory be invaded by the French, they will shoot every inhabitant yt. shall come to the Fort"
   },
   {
    "id": "newfoundland/life/013",
@@ -1071,7 +1158,8 @@
    "id": "newfoundland/life/014",
    "aspect": "law",
    "period": "1701",
-   "text": "The first captain to reach a harbour each spring was its admiral and judge. In 1701 the naval commander reported that admirals and ship captains tricked poor planters into debt, then took their fish by force or broke into their houses for it.",
+   "text": "In 1701 the naval commander reported that the fishing admirals and ship captains tricked poor planters into debt, then took their fish by force or broke into their houses for it.",
+   "recalled_part": "The first captain to reach a harbour each spring was its admiral and judge.",
    "source_ids": [
     "csp1701"
    ],
@@ -1106,7 +1194,7 @@
     "howley"
    ],
    "verification": "read_in_source",
-   "evidence": "They have brought hither of the inhabitants, seven in all, men, women, and children, and in the other caravel, which is looked for ever)' hour, there are fifty- more",
+   "evidence": "under the command of Gaspar Cortereal, arrived here (Lisbon) [...] They have brought hither of the inhabitants, seven in all, men, women, and children, and in the other caravel, which is looked for ever)' hour, there are fifty- more",
    "evidence_2": "appear admirably fitted to endure labour, and will probably turn out the best slaves that have been discovered up to this time"
   },
   {
@@ -1125,6 +1213,7 @@
    "verification": "read_in_source",
    "evidence": "who was requited with a dozen of points. After they had all eaten and drunke one of them went to their canoe, and brought us deeres flesh, dried in the Joltii Cruys narrative 17 smoke or winJe, and drawino- his knife from out of his nccke, he cut euery man a peece, and that sauourctl very well",
    "evidence_2": "the foremost of them presented unto him a chaine of leather full of small periwinkles shels, a .splitting knife, and a feather that stake in his eare ; the other gaue him an arrow with- out a head ; and the former was requited with a linnen cap, and a hand towell, who j)ut presently the linnen cap upon his head : and to the other he gave a knife : and after hand in hand, they all three did sing and dance",
+   "evidence_3": "two canoes apjjeared, and one man alone, cominu- towards us with a fla;^' in his hand, ol a wolfe skin, shaking it [...] one of them hauing the white skin in his hand, and coming towards Master Whittington",
    "recalled_part": "The English took the skin as a sign of peace."
   },
   {
@@ -1176,7 +1265,7 @@
     "howley"
    ],
    "verification": "read_in_source",
-   "evidence": "The woman was shot in August 1768, and to complete the mockery of human misery, her child was the winter following, exposed as a curiosity to the rabble at Pool for two pence apiece",
+   "evidence": "The woman was shot in August 1768, and to complete the mockery of human misery, her child was the winter following, exposed as a curiosity to the rabble at Pool for two pence apiece [...] discovering a sino-le defenceless woman with an infant on her shoulders [...] a beloved .son she was to see no more",
    "evidence_2": "One of the very villains concerned in this capture of the child, supposing it a circumstance that would be acceptable to the Governor, actually came to the writer of these remarks at Toulinguet, to ask a gratuity"
   },
   {
@@ -1223,7 +1312,7 @@
    "from": 1765,
    "to": 1766,
    "nature": "law",
-   "text": "A chief whom Palliser called John Peqidawa-Oalaut came over with two hundred men, carrying passes from Halifax. Palliser complained of their dealings with the French and left two warships for the winter to drive them away.",
+   "text": "A chief whom Palliser called John Peqidawa-Oalaut came over with two hundred men, carrying passes from Halifax. Palliser complained of their dealings with the French and left two ships for the winter to drive them away.",
    "recalled_part": "Mi'kmaq families kept coming and settled for good in Bay d'Espoir and Bay St. George. They also came to see French priests at St. Pierre.",
    "source_ids": [
     "prowse"
@@ -1241,14 +1330,14 @@
    "from": 1764,
    "to": 1768,
    "nature": "trade",
-   "text": "Inuit came to Quirpon to trade with French crews. Palliser threatened the French with punishment for it. In 1765 he gave Moravian missionaries his protection to start a mission to the Inuit on the Labrador coast.",
+   "text": "Palliser complained that French crews had invited Inuit to Quirpon and traded with them there. He threatened the French with severe punishment. In April 1765 he gave his protection to Moravian missionaries who were going to start a mission on the Labrador coast.",
    "source_ids": [
     "prowse"
    ],
    "verification": "read_in_source",
-   "evidence": "Invite over to Quirpont the savages named Caralits and Esquemeaux's and had a considerable trade with them, and used many infamous, wicked, savage arts to prejudice those ignorant barbarous people against the English nation",
-   "evidence_2": "said Brothers are under His Majesty's protection and all officers Civil and Military and all others His Majesty's subjects within my Government are hereby strictly charged and required not to give any interruption or hinderance to them but to afford them every aid and friendly assistance for the success of their pious undertaking",
-   "recalled_part": "He wanted the Inuit trade for the British and an end to raids on fishing stations."
+   "evidence": "one of his proclamations threatens the most severe punishments against the French, whom he declares did last year — \" Invite over to Quirpont the savages named Caralits and Esquemeaux's and had a considerable trade with them, and used many infamous, wicked, savage arts to prejudice those ignorant barbarous people against the English nation",
+   "evidence_2": "formed a resolution of establishing a mission of their brethren upon the Coast of Labrador [...] said Brothers are under His Majesty's protection and all officers Civil and Military and all others His Majesty's subjects within my Government are hereby strictly charged and required not to give any interruption or hinderance to them but to afford them every aid and friendly assistance for the success of their pious undertaking [...] subjects in particular 13 April 1765",
+   "recalled_part": "The mission was meant for the Inuit. Palliser wanted the Inuit trade for the British and an end to raids on fishing stations."
   },
   {
    "id": "newfoundland/rel/010",
@@ -1312,13 +1401,14 @@
    "from": 1788,
    "to": 1788,
    "nature": "forced_labour",
-   "text": "In 1788 Bermudian vessels crewed by their owners' slaves fished the banks. A letter from a rival trader complained that crews with no claim to wages let the Bermudians undersell English fish.",
-   "recalled_part": "Governor Elliott issued an order against the Bermudian fishery. The historian Jeff Webb argues that the opposition came from British officials and investors (seen in a search result, not opened).",
+   "text": "In 1788 thirty-four sloops from Bermuda fished the banks, crewed mostly by enslaved Black men. A report from St. John's complained that crews with no claim to wages would let the Bermudians undersell English fish.",
+   "recalled_part": "The report's author, Jeremiah Coghlan, was a rival trader. Governor Elliott issued an order against the Bermudian fishery. The historian Jeff Webb argues that the opposition came from British officials and investors (seen in a search result, not opened).",
    "source_ids": [
     "prowse"
    ],
    "verification": "read_in_source",
-   "evidence": "being manned with proprietors' own slaves and fitted out in much cheaper manner than English Bankers will have great superiority over the latter in case of a bad fishery happening, the former having no claim on owners for wages, which will enable them to undersell the English taken fish"
+   "evidence": "being manned with proprietors' own slaves and fitted out in much cheaper manner than English Bankers will have great superiority over the latter in case of a bad fishery happening, the former having no claim on owners for wages, which will enable them to undersell the English taken fish",
+   "evidence_2": "described by Jeremiah Coghlan, that I give his report in full ; it is dated 25th October 1788, St. John's :— \" This new and alarming undertaking consisted this year of thirty four sloops of 30 to 60' tons burthen, from 8 to 12 men each, three parts of whom consist of robust able black men, natives of Bermuda, and slaves to owners of said vessels"
   },
   {
    "id": "newfoundland/rel/014",
@@ -1345,14 +1435,15 @@
    "from": 1696,
    "to": 1697,
    "nature": "war",
-   "text": "Pierre Le Moyne d'Iberville marched on St. John's by land with Canadian and Native fighters. After it surrendered they burned every house, then went on to the settlements of Conception Bay and Trinity Bay.",
-   "recalled_part": "The Native fighters were mostly Abenaki, and short accounts often leave them out. Carbonear Island held out.",
+   "text": "Pierre Le Moyne d'Iberville marched on St. John's by land with Canadian and Native fighters. It surrendered, and they burned every house. In January they went on to the settlements of Conception Bay and Trinity Bay. About two hundred people held out on Carbonear Island.",
+   "recalled_part": "The Native fighters were mostly Abenaki, and short accounts often leave them out.",
    "source_ids": [
     "prowse"
    ],
    "verification": "read_in_source",
-   "evidence": "We burnt every house in St. John's, and the boats in the harbour",
-   "evidence_2": "D'Iberville with his Canadians and Indians agreed to proceed against St. John's by land"
+   "evidence": "We burnt every house in St. John's, and the boats in the harbour. On the 14th of January 1697, AVC started for Portugal Cove, and arrived there on the 19th. Thence we travelled along the shore of Conception Bay to the bottom",
+   "evidence_2": "D'Iberville with his Canadians and Indians agreed to proceed against St. John's by land [...] It was agreed they should surrender on condition of being allowed to depart for England",
+   "evidence_3": "There were about two hundred on the Island, having fled there from Harbor Grace, Musquito, and even St. John's [...] Several attempts were made by M. D'Iberville to land on the Island, but in vain [...] On the 28th we burned Carbonniere, and left again for Havre Content. On the 1st of March M. D'lberville sent MM. de Montigny and de la Peiriere to go with all the prisoners (about two hundred) to Bay Boulle [Hay Bulls Arm], in the bottom of Trinity Bay"
   }
  ],
  "mother_country": [
@@ -1360,7 +1451,8 @@
    "id": "newfoundland/moc/001",
    "from": 1633,
    "to": 1729,
-   "text": "A royal code of 1633 and charter of 1634 made the first captain to reach each harbour its judge for the season. There was no resident government.",
+   "text": "Charles I's fishery code of 1633, issued through the Star Chamber, made the first skipper to arrive from England the judge for the season.",
+   "recalled_part": "In practice this worked harbour by harbour. The Crown sent no governor of its own until 1729, though Sir David Kirke governed from Ferryland after 1638 under a royal grant.",
    "source_ids": [
     "prowse"
    ],
@@ -1416,7 +1508,8 @@
     "reeves"
    ],
    "verification": "read_in_source",
-   "evidence": "the appointment of a civil governor, and of juftices of the peace in 1729 ; by which fome ftop was put to the diforder and anarchy that had long prevailed in the ifland, «fpecidly during ^he winter feafons"
+   "evidence": "the appointment of a civil governor, and of juftices of the peace in 1729 ; by which fome ftop was put to the diforder and anarchy that had long prevailed in the ifland, «fpecidly during ^he winter feafons",
+   "evidence_2": "no body in the winter fea^ fon 13 empoweicd to keep peac«, and ad- minifter jiiftice"
   },
   {
    "id": "newfoundland/moc/006",
@@ -1449,7 +1542,7 @@
     "reeves_ev"
    ],
    "verification": "read_in_source",
-   "evidence": "the Money has in many Cafes been miapplied. The Statute proceeded upon a Pertuafion that every Scaman and Fifherman went out from hence at the Opening of the Seafon, and re- turned at the Clofe of it. But this is by no Means the Truth, nor was it fo, I belicve, when the Statute pafled"
+   "evidence": "The Mafters never failed ftopping the Forty Shil- lings, but there the Directions of the Statute have ufually been abandoned, and the Money has in many Cafes been miapplied. The Statute proceeded upon a Pertuafion that every Scaman and Fifherman went out from hence at the Opening of the Seafon, and re- turned at the Clofe of it. But this is by no Means the Truth, nor was it fo, I belicve, when the Statute pafled. There are now rec- koned from 20,000 to 50,000 Inhabitants in the Ifland, who have no other Home"
   },
   {
    "id": "newfoundland/moc/009",
@@ -1493,7 +1586,7 @@
     "trade8791"
    ],
    "verification": "read_in_source",
-   "evidence": "640,725 I 717,808 807,927 661,441 664,402"
+   "evidence": "\"1787 . . . 277 34.405 2.505 640,725 1 mmm .y^tf/ff, Portugal, Italy, and 7 Madeira, in | ' 1788 . . . 1789 ... 322 387 41.397 45»M4 2,956 3.244 717,808 807,927 36 • 1790 . . . 326 36,798 2,740 661,441 — ,1791 . .. 283 36,671 2,468 664,402"
   },
   {
    "id": "newfoundland/flw/002",
@@ -1512,6 +1605,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "Ti&tf Wejl Indies, in-- •< 1789 . . . 58 5,196 415 61,862 — ■» 1790 . . . 45 5,096 367 51*187 f — - .1791 . .. 47 5»i58 366 57,177",
+   "evidence_2": "35*432 23»582f 61,862 51*187 1 57>»77 400 \"5 854 3,841,483",
    "recalled_part": "It went mostly to feed enslaved people in the British islands."
   },
   {
@@ -1530,7 +1624,7 @@
     "trade8791"
    ],
    "verification": "read_in_source",
-   "evidence": "15.997 22,564 24.79* ; 25.394 ^ 29,717"
+   "evidence": "Great Britain^ Ireland, Jerjey, 1 and Guern/ey, in i\" \" -1787 ... 1788 . . . 1789 . . . 179P • • • .1791 .. . >37 143 147 126 140 9.897 12,824 12,374 9,761 10,451 1.272 1.234 1,217 926 ' 1,047 15.997 22,564 24.79* ; 25.394 ^ 29,717"
   },
   {
    "id": "newfoundland/flw/004",
@@ -1548,7 +1642,7 @@
     "trade8791"
    ],
    "verification": "read_in_source",
-   "evidence": "41,042 37,420 25,643 31,910 28,964"
+   "evidence": "^intals of Salmon. Titrces. Herrings. Barrilt. Oil. Tons. Gall. Seal Skins. [...] 41,042 37,420 25,643 31,910 28,964"
   },
   {
    "id": "newfoundland/flw/005",
@@ -1657,7 +1751,8 @@
     "prowse"
    ],
    "verification": "read_in_source",
-   "evidence": "On the 24th June, at early morn, an inscription on the Cabot map says, they first sighted the New World"
+   "evidence": "On the 24th June, at early morn, an inscription on the Cabot map says, they first sighted the New World [...] there is no absolute certainty as to the exact point first seen",
+   "evidence_2": "a patent granted on 5th March by King Henry VII. to him and his sons to discover new lands [...] On the second of May 1497 John Cabot set sail from Bristol on his famous voyage"
   },
   {
    "id": "newfoundland/evt/002",
@@ -1718,13 +1813,13 @@
    "id": "newfoundland/evt/007",
    "year": 1696,
    "title": "The French destroy the English harbours",
-   "text": "French, Canadian and Native fighters killed thirty-six settlers at Petty Harbour and burned every house in St. John's. They went on around Conception and Trinity bays through the winter.",
+   "text": "French, Canadian and Native fighters killed thirty-six settlers at Petty Harbour and burned every house in St. John's. That winter they went on around Conception Bay and Trinity Bay, and burned Carbonear.",
    "source_ids": [
     "prowse"
    ],
    "verification": "read_in_source",
    "evidence": "there was a fight in Petty Harbour with the English settlers, and thirty-six of the inhabitants were slain",
-   "evidence_2": "We burnt every house in St. John's, and the boats in the harbour"
+   "evidence_2": "We burnt every house in St. John's, and the boats in the harbour. On the 14th of January 1697, AVC started for Portugal Cove, and arrived there on the 19th. Thence we travelled along the shore of Conception Bay to the bottom [...] On the 28th we burned Carbonniere, and left again for Havre Content. On the 1st of March M. D'lberville sent MM. de Montigny and de la Peiriere to go with all the prisoners (about two hundred) to Bay Boulle [Hay Bulls Arm], in the bottom of Trinity Bay"
   },
   {
    "id": "newfoundland/evt/008",
@@ -1802,13 +1897,13 @@
   {
    "id": "newfoundland/evt/014",
    "year": 1791,
-   "title": "First civil court",
-   "text": "John Reeves became judge of a new civil court at St. John's. A supreme court followed in 1792.",
+   "title": "A civil court at St. John's",
+   "text": "John Reeves became judge of a new civil court at St. John's. A court of common pleas had been set up in 1789, and a supreme court followed in 1792.",
    "source_ids": [
     "prowse"
    ],
    "verification": "read_in_source",
-   "evidence": "1791. — Reeves appointed Judge of \" the Court of Civil Jurisdiction of Our Lord the Kinpr at St. John's, in the Island of Newfoundland.\" 1792. — \"Supreme Court of Judicature of the Island of Newfoundland \" created"
+   "evidence": "1789. — French Revolution. Court of Common Pleas established for the Colony. 1791. — Reeves appointed Judge of \" the Court of Civil Jurisdiction of Our Lord the Kinpr at St. John's, in the Island of Newfoundland.\" 1792. — \"Supreme Court of Judicature of the Island of Newfoundland \" created"
   },
   {
    "id": "newfoundland/evt/015",
@@ -2087,15 +2182,31 @@
    "citation": "Heritage Newfoundland and Labrador, pages on the Beothuk, seen as search results",
    "type": "secondary",
    "url": "https://www.heritage.nf.ca/articles/indigenous/beothuk-disappearance.php"
+  },
+  {
+   "id": "macpherson",
+   "citation": "David Macpherson, Annals of Commerce, vol. 3 (London, 1805)",
+   "type": "secondary",
+   "ref": "ia:annalsofcommerce03macp",
+   "url": "https://archive.org/details/annalsofcommerce03macp"
+  },
+  {
+   "id": "census1876",
+   "citation": "Censuses of Canada 1665 to 1871: Census of Canada 1870-71, vol. 4 (Ottawa, 1876), introduction with a list of early counts",
+   "type": "secondary",
+   "ref": "ia:censusofcana1800cana",
+   "url": "https://archive.org/details/censusofcana1800cana"
   }
  ],
  "disputes": [
   "The official catch may be far too low. Griffith Williams, an army officer who went round Conception Bay himself, said the returns had 'not got within a Third Part' of the truth. He put the whole yearly catch of 1745-1752 at 1,032,000 quintals. Prowse, from the records, gives about 430,000 for 1749-1751.",
-  "The settler counts may also be low. Prowse thought settlers hid their numbers from the navy, because London wanted them gone. The counts also mix people who had settled for good with servants staying one or two winters. From 1750 the figures use other definitions: \"permanent\" (1750, 1797), everyone present (1763), \"resident\" (1765, 1804). The jump from 1738 to 1763 is partly a change in who was counted.",
+  "The settler counts may also be low. Prowse thought settlers hid their numbers from the navy, because London wanted them gone. The counts also mix people who had settled for good with servants staying one or two winters.",
+  "Four different groups were counted, so we keep them apart. The summer figures (1675-1738) are settlers and servants in the English harbours in the fishing season. The winter figures (1680-1738, 1804) are those who stayed the winter. The permanent figures (1750, 1763, 1797) are people who lived there for good. The totals of 1763 (13,112) and 1765 (15,484) seem to take in everyone who wintered. The jump from 1738 to 1763 is partly a change in who was counted.",
+  "\"Resident\" meant different things, and the words are the historians'. Of 13,112 people counted at the end of 1763, Anspach, writing in 1819, says 7,500 were \"constant residents\". Prowse, writing in the 1890s, calls Governor Palliser's 15,484 for 1765 the \"resident population\". Palliser's own table, as Prowse prints it, says only \"Inhabitants\". This is not a doubling in two years. Macpherson says many of Palliser's people were deserters who idled through the winter, so his figure is best compared with the 13,112. We have not seen the original returns (CO 194, National Archives, Kew).",
   "The population of the 1790s is not agreed. A search result gives a permanent population of 11,382 in 1797. John Reeves told Parliament in 1793 that at least 20,000 people had no other home, and that seven or eight thousand more came for the work. The 1804 return gives 20,380.",
   "The 1729 return gives only 1,446 inhabitants, less than half the 1732 figure. Some harbours were probably missed, so it is left out of the series.",
   "No one counted the Beothuk. Modern estimates at contact run from about 500 to 2,000. In 1768 guesses ran from 200 to about 500. George Cartwright said in 1793 that he could not give a number.",
-  "An Irish merchant reported 250 French families and over 2,000 men at Placentia in 1676. The French counts that modern lists cite give only 73 residents in 1671 and 188 in 1698. He may have counted the summer fishing crews.",
+  "An Irish merchant reported 250 French families and over 2,000 men at Placentia in 1676. The French counts printed by the Canadian census office give only 73 residents in 1671 and 188 in 1698. He may have counted the summer fishing crews.",
   "How far Mi'kmaq warfare caused the Beothuk collapse is disputed. English writers liked to stress it. Modern scholars put more weight on lost access to the coast, hunger, tuberculosis and English violence (this summary is from general knowledge).",
   "Cabot's landfall in 1497 is claimed for Newfoundland, Cape Breton and Labrador. The records do not settle it."
  ],

@@ -1,7 +1,7 @@
 {
  "id": "minas_gerais",
  "id_counter": {
-  "obs": 50,
+  "obs": 52,
   "eco": 6,
   "life": 13,
   "rel": 13,
@@ -12,7 +12,7 @@
  },
  "name": "Minas Gerais and the interior",
  "kind": "colony",
- "summary": "Minas Gerais was Portugal's gold colony, and it was built inland, by purchase, in one generation. Paulistas found gold in 1693-1695; by about 1709 some thirty thousand people were at the diggings. Most of the digging was done by enslaved Africans, many from the Mina Coast. The Crown wanted a fifth of the gold and kept changing how it took it: lump sums, smelting houses, a tax on every slave, a yearly quota. From about 1730 it also closed off the diamond fields. The royal take peaked in the late 1730s and then slid for seventy years. The people did not leave. They turned to farming, herding and weaving, and many of the enslaved bought or were given freedom. In 1786 nearly half the population was enslaved; by the 1808 count about a third was, and free people of colour were the largest group. Runaway communities, slave plots and settler revolts ran through the whole period. The best known, in 1789, was a plot among men of rank. In 1808 the Crown turned east and declared war on the Botocudo.",
+ "summary": "Minas Gerais was Portugal's gold colony, and it was built inland, by purchase, in one generation. Paulistas found gold in 1693-1695; by about 1709 some thirty thousand people were at the diggings. Most of the digging was done by enslaved Africans, many from the Mina Coast. The Crown wanted a fifth of the gold and kept changing how it took it: lump sums, smelting houses, a tax on every slave, a yearly quota. From about 1730 it also closed off the diamond fields. The royal take peaked in the late 1730s and then slid for seventy years. The people did not leave. They turned to farming, herding and weaving, and many of the enslaved bought or were given freedom. In 1786 nearly half the population was enslaved; by the counts of 1808 and 1821 about a third was, and free people of colour were the largest group. Runaway communities, slave plots and settler revolts ran through the whole period. The best known, in 1789, was a plot among men of rank. In 1808 the Crown turned east and declared war on the Botocudo.",
  "observations": [
   {
    "id": "minas_gerais/obs/001",
@@ -280,7 +280,7 @@
    "year": 1805,
    "unit": "people",
    "scope": "whole captaincy",
-   "note": "All enslaved people, pardo and preto.",
+   "note": "All enslaved people, pardo and preto. Do not join this point to 1808 with a line. The two tables were probably not made alike. That is our inference: whites rise 37 percent in the same three years. See disputes.",
    "value": 188781,
    "derived": true,
    "formula": "enslaved pardos 24,997 + enslaved pretos 163,784",
@@ -357,13 +357,47 @@
    "year": 1808,
    "unit": "people",
    "scope": "whole captaincy",
-   "note": "Down 40,009 from the 1805 table. See disputes: slaveholders had reasons to under-report.",
+   "note": "40,009 below the 1805 table, but we do not read this as a real fall. The two tables were probably not made alike (our inference: whites rise 37 percent in the same three years), and the one for 1821 is back up to 171,204. See disputes.",
    "value": 148772,
    "source_ids": [
     "rapm4"
    ],
    "verification": "read_in_source",
    "evidence": "142.128 106.684 129.656 47.937 ^84.^-77 7 857 86 849 7.880 46.1*6 54.066 15.737 133.035 10>.6^4 145.393 180.972 Som ma. . . .41.849 94.706 148.772 433.049"
+  },
+  {
+   "id": "minas_gerais/obs/051",
+   "metric": "population",
+   "group": "total",
+   "year": 1821,
+   "unit": "people",
+   "scope": "whole captaincy (a province from 1821)",
+   "note": "Counted by colour and status. Another 260 people in the Rio Doce divisions bring the general sum to 514,797.",
+   "value": 514537,
+   "derived": true,
+   "formula": "514,797 - 260 (the printed total is damaged in the scan)",
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "171.204 Ô14.537 . Divisões do Rio Doce. Som 260 514 797"
+  },
+  {
+   "id": "minas_gerais/obs/052",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1821,
+   "unit": "people",
+   "scope": "whole captaincy (a province from 1821)",
+   "note": "All enslaved people, pardo and preto: 102,237 men and 68,967 women. The scan damages part of the row, but the sums agree.",
+   "value": 171204,
+   "derived": true,
+   "formula": "enslaved pardos 22,788 + enslaved pretos 148,416",
+   "source_ids": [
+    "rapm4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "11.876 9»i 36 iuá.237 10.912 58. \"55 22.788 148 416 13^.690 175.712 20^.135 Somma. . . 169.9,3 173.36oj 3*3.333 68.967 171.204"
   },
   {
    "id": "minas_gerais/obs/023",
@@ -1836,7 +1870,7 @@
  "disputes": [
   "How many were enslaved in 1742? Eschwege printed 186,868 and argued that slavery had not grown since. The half-yearly rolls that Boxer prints give 94,128 and 92,690 for that year, which add to 186,818. Eschwege seems to have added the same people twice, because the tax was registered every six months. This is our reading of the two tables. The figure near 94,000 is the one to use.",
   "Total gold output is an estimate, not a record. Calógeras (1904) put Minas alone at 51,500 arrobas (772,500 kg) for 1700-1820 by scaling up the tax for smuggling. Eschwege valued recorded output of all Brazil to 1820 at 974,329,040 cruzados, about 63,400 arrobas at his rate of 15,360 cruzados each. We did not open modern estimates.",
-  "The enslaved population falls from 188,781 (1805) to 148,772 (1808) while whites rise by over a third. Real change was not that fast. A note printed with the tables says of the last count (1823) that people dodged it and left out slaves above all; the same motive was there earlier. Read the direction, not the exact drop.",
+  "Did the enslaved population fall after 1805? The tables say 188,781 in 1805 and 148,772 in 1808, while whites rise by 37 percent in the same three years. Real change that fast is hard to believe, so the two tables were probably not made alike. That is our inference: nothing we read says how either was made. The table for 1821 has 171,204 enslaved. A note printed with the tables says of the last count (1823) that people dodged it and left out slaves above all. The share enslaved is nearly half in the tables of 1786 and 1805, and about a third in those of 1808 and 1821. Do not read the drop as a loss of 40,000 people.",
   "The 1776 table gives 70,664 whites in Eschwege and 70,769 in the archive's rounded version. The total, 319,769, is the same.",
   "Diamonds under the private contracts: the six contracts add to 1,666,569 carats, as Eschwege and Boxer's table say. Boxer's text elsewhere prints 1,166,569, which looks like a slip.",
   "Eschwege's royal fifth for 1778-1807 is his own smooth guess, since the accounts were missing. Calógeras, using other papers, has the quota system yielding 3,060 arrobas for 1752-1787.",

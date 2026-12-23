@@ -1,18 +1,18 @@
 {
  "id": "pernambuco",
  "id_counter": {
-  "obs": 39,
+  "obs": 45,
   "eco": 8,
   "life": 15,
   "rel": 14,
   "moc": 7,
   "flw": 19,
-  "evt": 14,
+  "evt": 15,
   "quo": 5
  },
  "name": "Pernambuco and Dutch Brazil",
  "kind": "colony",
- "summary": "Pernambuco was Portugal's first great sugar colony in Brazil. Duarte Coelho founded it in 1535 with Tabajara allies and against the Caeté, who were driven out, killed or enslaved. By the 1580s it had between fifty and sixty-six mills, worked more and more by enslaved Africans. The Dutch West India Company seized Olinda and Recife in 1630 and held the coast until 1654. Potiguara communities fought on both sides. Dutch rule brought religious toleration within limits, a crowded port at Recife, and heavy debt. Sugar did not collapse after the Dutch left: mills rose from 109 in 1655 to about 276 around 1750. In the hills to the south, Africans and their descendants built Palmares, a group of fortified towns. It outlasted the Dutch by forty years, until colonial troops took its capital in 1694. In 1710 the planters of Olinda fought the merchants of Recife and lost ground to them. Cotton overtook sugar near 1800. By about 1817 one writer thought nearly half the people were enslaved.",
+ "summary": "Pernambuco was Portugal's first great sugar colony in Brazil. Duarte Coelho founded it in 1535 with Tabajara allies and against the Caeté, who were driven out, killed or enslaved. By the 1580s it had between fifty and sixty-six mills, worked more and more by enslaved Africans. The Dutch West India Company seized Olinda and Recife in 1630 and held the coast until 1654. Potiguara communities fought on both sides. Dutch rule brought religious toleration within limits, a crowded port at Recife, and heavy debt. Sugar did not collapse after the Dutch left: by one historian's count, mills rose from 109 in 1655 to about 276 around 1750. In the hills to the south, Africans and their descendants built Palmares, a group of fortified towns. It outlasted the Dutch by forty years, until colonial troops took its capital in 1694. In 1710 the planters of Olinda fought the merchants of Recife and lost ground to them. Cotton overtook sugar near 1800. By about 1817 one writer thought nearly half the people were enslaved.",
  "observations": [
   {
    "id": "pernambuco/obs/001",
@@ -127,8 +127,8 @@
    "year": 1645,
    "value": 1500,
    "unit": "persons",
-   "scope": "the one large town reached by Blaer's column",
-   "note": "Written in words. Dutch estimate from captives: 500 men besides women and children. Self-freed people; colonial law still called them fugitives.",
+   "scope": "the one large town reached by a Dutch column",
+   "note": "Written in words. A guess by the Dutch soldiers, from captives who spoke of 500 men besides women and children. Self-freed people; colonial law still called them fugitives. The same 1,500 is in the maroons dossier: count once.",
    "source_ids": [
     "ninarodrigues"
    ],
@@ -181,6 +181,23 @@
    ],
    "verification": "read_in_source",
    "evidence": "o Recife, com os seus vinte mil habitantes"
+  },
+  {
+   "id": "pernambuco/obs/040",
+   "metric": "population",
+   "group": "total",
+   "year": 1775,
+   "value": 175000,
+   "unit": "persons",
+   "scope": "Pernambuco, with Alagoas and Penedo",
+   "note": "A round figure from the parish confession lists, which usually leave out small children. Reported by Varnhagen. The scan prints \"175 rail\" for 175 mil.",
+   "derived": true,
+   "formula": "175 mil = 175,000",
+   "source_ids": [
+    "varnhagen_hgb2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "De uma destas estatísticas acerca da capitania de Pernambuco c suas subal¬ ternas, Ceará, Rio Grande, Paralnba e Alagoas, em 1775, te¬ mos copia, e delia aproveitaremos os seguintes factos. Con¬ tava o Ceará mais de 34 mil almas, o Rio Grande passante *} Rev. do 1 1 lb t„ I, 75 a 9& Cat ile Évora, 147* XLV. - U. JOSÉ J.° E POMBAL. ADSnNISTBáyAO JGSEFrNA, LETTBAfr. 987 de 21 mil, a Parabiba de 30 mil, e Pernambuco 175 rail, incluindo as comarcas das Alagoas e do Penedo; relaciona¬ das pelas listas das desobrigas das freguezias"
   },
   {
    "id": "pernambuco/obs/012",
@@ -333,6 +350,21 @@
    "evidence": "os foros que lhe pagam os engenhos, dos quaes estão feitos em Pernambuco cincoenta, que fazem tanto assucar que estão os dízimos d'elles arrendados em deze- nove mil cruzados cada anno"
   },
   {
+   "id": "pernambuco/obs/041",
+   "metric": "sugar mills",
+   "group": "n/a",
+   "year": 1612,
+   "value": 90,
+   "unit": "mills",
+   "scope": "Pernambuco",
+   "note": "Written in words. This is the Porto copy of Campos Moreno's report, from late 1612 or 1613. The Rio de Janeiro copy says 99, but it has additions made after 1612. Its editor dates that copy to about 1625-1627.",
+   "source_ids": [
+    "moreno1612"
+   ],
+   "verification": "read_in_source",
+   "evidence": "No códice do Pôrto declara-se, neste ponto, “noventa engenhos”, em vez de “noventa e nove”, como ocorre no do Rio de Janeiro. O que in- dica não só a sua precedência cronológica, quanto ao do Instituto Histórico, como o fato, adiante várias vêzes comprovado de ter êste recebido acresoi: mos posteriores a 1612 [...] a diferença de data entre os dois apó- grafos deve ser no máximo, da ordem de treze e quinze anos, de fins de 1612 ou de 1613, o portuense, de 1625 a 1627 o carioca"
+  },
+  {
    "id": "pernambuco/obs/022",
    "metric": "sugar mills",
    "group": "n/a",
@@ -340,24 +372,28 @@
    "value": 137,
    "unit": "mills",
    "scope": "Pernambuco",
+   "note": "Seen only in search results. The figure comes from a list by José Israel da Costa, written about 1636 about the year 1623. Another search result says it names only 81 mills, in three captaincies. We could not open the list to check.",
    "source_ids": [
     "lisboa"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "evidence": "Em 1623 existiam 137 engenhos e em 1629 a capitania contava com 150 deles"
   },
   {
    "id": "pernambuco/obs/023",
    "metric": "sugar mills",
    "group": "n/a",
-   "year": 1629,
+   "year": 1630,
    "value": 150,
    "unit": "mills",
    "scope": "Pernambuco",
-   "note": "The eve of the Dutch invasion.",
+   "note": "At the time of the Dutch invasion, says Pereira da Costa, who gives no source. Lisboa dates the same figure to 1629 (search result).",
    "source_ids": [
+    "pereiradacosta2",
     "lisboa"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "invasão holandesa em 1630 florescia o comércio [...] que na época campeava na florescente colônia 150 engenhos ou fábricas de açúcar, melaço e aguardente"
   },
   {
    "id": "pernambuco/obs/024",
@@ -366,13 +402,61 @@
    "year": 1639,
    "value": 121,
    "unit": "mills",
-   "scope": "Pernambuco, under Dutch rule",
-   "note": "Varnhagen, writing in 1871, says these were already grinding. The count may include mills standing idle. Written in words. Another 23 in Itamaracá and Goiana and 21 in Paraíba.",
+   "scope": "Pernambuco, under Dutch rule; mills standing, working or idle",
+   "note": "From Adriaan van der Dussen's report of 1639, as Barlaeus prints it. Many of the 121 stood idle, in ruins or short of workers: about 34, by our sum. Written in words. Varnhagen, in 1871, says all 121 were grinding, which the report does not.",
    "source_ids": [
+    "barleu1940",
     "varnhagen"
    ],
    "verification": "read_in_source",
-   "evidence": "em Peniambuco já moiam cento e vinte e um ; em Itamaracá e Groiana vinte e três, e na Para- hiba vinte e um"
+   "evidence": "contam cento e vinte e um engenhos, mas nem todos se ocupam atualmente em fabricar açúcar, porque se acham parados muitos dêles, por estarem arruinados ou por falta de tra- balhadores"
+  },
+  {
+   "id": "pernambuco/obs/042",
+   "metric": "sugar mills",
+   "group": "n/a",
+   "year": 1639,
+   "value": 166,
+   "unit": "mills",
+   "scope": "all Dutch Brazil: Pernambuco, Itamaracá, Paraíba and Rio Grande; mills working or idle",
+   "note": "The same report. It gives 121 in Pernambuco, 23 in Itamaracá, 20 in Paraíba and 2 in Rio Grande, which makes 166. One of the 2 in Rio Grande had already gone, so 165 were still standing. Pernambuco is inside this figure: do not add it.",
+   "source_ids": [
+    "barleu1940"
+   ],
+   "verification": "read_in_source",
+   "evidence": "contam cento e vinte e um engenhos [...] possue 23 engenhos, mas apenas 14 em atividade [...] conta 20 engenhos, estando parados dois [...] Possuiu dois engenhos somente, um dos quais desapareceu, restando o outro, de modo que todo o Brasil holandês tem 166 engenhos, dos quais 120 se acham trabalhando"
+  },
+  {
+   "id": "pernambuco/obs/043",
+   "metric": "sugar mills at work",
+   "group": "n/a",
+   "year": 1639,
+   "value": 120,
+   "unit": "mills",
+   "scope": "all Dutch Brazil: Pernambuco, Itamaracá, Paraíba and Rio Grande",
+   "note": "Of the 166 it lists. The report has 14 at work in Itamaracá and 18 in Paraíba, so nearly all the rest were in Pernambuco.",
+   "source_ids": [
+    "barleu1940"
+   ],
+   "verification": "read_in_source",
+   "evidence": "todo o Brasil holandês tem 166 engenhos, dos quais 120 se acham trabalhando"
+  },
+  {
+   "id": "pernambuco/obs/045",
+   "metric": "sugar mills at work",
+   "group": "n/a",
+   "year": 1639,
+   "value": 87,
+   "unit": "mills",
+   "scope": "Pernambuco, under Dutch rule",
+   "note": "Our sum: the report does not print this number. It would be 88 if the one mill left in Rio Grande was idle. The other 34 or so of Pernambuco's 121 were not working. This is part of the 120 for all Dutch Brazil: do not add it.",
+   "derived": true,
+   "formula": "120 at work in all Dutch Brazil - 14 in Itamaracá - 18 in Paraíba (20 less 2 idle) - 1 in Rio Grande",
+   "source_ids": [
+    "barleu1940"
+   ],
+   "verification": "read_in_source",
+   "evidence": "possue 23 engenhos, mas apenas 14 em atividade [...] conta 20 engenhos, estando parados dois [...] Possuiu dois engenhos somente, um dos quais desapareceu, restando o outro, de modo que todo o Brasil holandês tem 166 engenhos, dos quais 120 se acham trabalhando"
   },
   {
    "id": "pernambuco/obs/025",
@@ -382,11 +466,12 @@
    "value": 109,
    "unit": "mills",
    "scope": "Pernambuco",
-   "note": "The year after the Dutch left.",
+   "note": "The year after the Dutch left. Seen only in search results; the article could not be opened.",
    "source_ids": [
     "lisboa"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "evidence": "Em 1655, portanto logo após a Restauração Pernambucana, a capitania possuía 109 engenhos"
   },
   {
    "id": "pernambuco/obs/026",
@@ -426,11 +511,27 @@
    "value": 276,
    "unit": "mills",
    "scope": "Pernambuco",
-   "note": "About 1750.",
+   "note": "About 1750. Seen only in search results; the article could not be opened.",
    "source_ids": [
     "lisboa"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "evidence": "A capitania em torno de 1750 possuía 276 engenhos"
+  },
+  {
+   "id": "pernambuco/obs/044",
+   "metric": "sugar mills",
+   "group": "n/a",
+   "year": 1775,
+   "value": 360,
+   "unit": "mills",
+   "scope": "Pernambuco, with Alagoas",
+   "note": "From an official survey of 1775, reported by Varnhagen. Another 37 in Paraíba. Its eight districts took in Alagoas, so do not read the rise from about 1750 as growth in one place.",
+   "source_ids": [
+    "varnhagen_hgb2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Havia nas oito comarcas do Per¬ nambuco 360 engenhos e na Parabiba 37"
   },
   {
    "id": "pernambuco/obs/029",
@@ -983,7 +1084,7 @@
    "to": 1654,
    "nature": "alliance",
    "text": "Many Potiguara and Tapuya fought beside the Dutch. Calado, a Portuguese friar, blames them for the loss of Pernambuco.",
-   "recalled_part": "Pedro Poti and Antônio Paraopaba, Potiguara leaders, had lived in the Dutch Republic. In 1645 Poti refused in writing to change sides. After the defeat Paraopaba petitioned the Dutch States General for help.",
+   "recalled_part": "Pedro Poti and Antônio Paraupaba, Potiguara leaders, had lived in the Dutch Republic. In 1645 Poti refused in writing to change sides.",
    "source_ids": [
     "calado1648"
    ],
@@ -1034,13 +1135,12 @@
    "from": 1645,
    "to": 1645,
    "nature": "war",
-   "text": "Fighters led by Jacob Rabbi killed 36 people at the Cunhaú mill. They then stormed a line the Portuguese had thrown up nearby and killed the defenders. Native people told the Dutch this was revenge for men killed at Serinhaém after they had been promised quarter.",
+   "text": "Fighters led by Jacob Rabbi attacked the Cunhaú mill on 16 July 1645 and killed 36 people. From there they went on to a line the Portuguese had thrown up, took it and killed the defenders. Native people told the Dutch this was revenge for Native soldiers of the garrison of Serinhaém. That fort had given up on 6 August, and thirty of them were tied to the palisade and strangled. Cunhaú came before that, so the reason can fit only the second killing.",
    "source_ids": [
     "nieuhof"
    ],
    "verification": "read_in_source",
-   "evidence": "under the conduct of one of their leaders, called Ja¬ cob Rabbi , after feveral provocations given them by the Portuguefe , make an incurlion into Kunhao , where they killed thirty fix Perfons in a fugar-mill belonging to one Gonfalvo d’’ Oliver a. From thence they march¬ ed to a certain place, where the Po'rtuguefe had call up a line for their defence, which they made themfelves mailers of, and put I the go Mr. John NieuhoiP.? Voyages 164.3* the Portuguefe to the fworck The Bra- ftllians told us, that this had been done in requital of what had been done to fome of thofe mountaineers by one Andrew Vi¬ dal in Serinhdm > after quarter given them before, of Which we Ihall fay more here¬ after",
-   "recalled_part": "Cunhaú was attacked in July 1645 and Serinhaém fell in August, so the revenge can explain only the later killings."
+   "evidence": "under the conduct of one of their leaders, called Ja¬ cob Rabbi , after feveral provocations given them by the Portuguefe , make an incurlion into Kunhao , where they killed thirty fix Perfons in a fugar-mill belonging to one Gonfalvo d’’ Oliver a. From thence they march¬ ed to a certain place, where the Po'rtuguefe had call up a line for their defence, which they made themfelves mailers of, and put I the go Mr. John NieuhoiP.? Voyages 164.3* the Portuguefe to the fworck The Bra- ftllians told us, that this had been done in requital of what had been done to fome of thofe mountaineers by one Andrew Vi¬ dal in Serinhdm > after quarter given them before, of Which we Ihall fay more here¬ after [...] attacked the 16th of July fome of them in the fugar-mill of Kunhao , and killed every foul of them [...] entred tha 6th of AuguSi into a capitulation with the Portuguefe [...] they caufed thirty Brafilians , part of that garrifon, to be tied to the Palifa- does, where they were ftrangled"
   },
   {
    "id": "pernambuco/rel/009",
@@ -1065,15 +1165,15 @@
     "Palmares",
     "Dutch West India Company"
    ],
-   "from": 1644,
+   "from": 1645,
    "to": 1645,
    "nature": "war",
-   "text": "Blaer's column found a large town with 220 houses, a church, four forges and a council house. Most of its people had already left.",
+   "text": "In 1645 a Dutch column set out against Palmares under Captain Blaer. He fell ill and turned back on 2 March. Lieutenant Jürgens Reijmbach led the rest, and on 21 March they reached a large town. It had 220 houses, a church, four forges and a council house. Most of its people had already left.",
    "source_ids": [
     "carneiro"
    ],
    "verification": "read_in_source",
-   "evidence": "cinco ou seis dias antes da chegada das tropas, a maior parte dos negros se internara no mato, cuidando das plantações e armando mundéus de caça, Os holandeses prenderam apenas dois negros, um dêles com mulher e filho. Um dos cornetei- ros, enraivecido por ter caído nos estrepes depois de ar- rombada a porta ocidental dos Palmares, cortou a cabeça a uma negra. Outra negra foi aprisionada. A coluna encontrou neste mocambo 220 casas, tendo ao meio uma igreja, quatro forjas e “uma grande casa de conselho"
+   "evidence": "partiu de Sal- gados (Pilar) o capitão João Blher, à frente de nova ex- Pedição contra os negros dos Palmares, mas, já no dia 2 de março, doente, o comandante regressava, com cinco holandeses e doze índios, a Alagoas. A expedição continuou, entretanto, sob o comando do tenente Jiirgens Reijmbach [...] No dia 21, ao ama- nhecer, os holandeses chegaram, afinal, à porta ocidental dos Palmares [...] cinco ou seis dias antes da chegada das tropas, a maior parte dos negros se internara no mato, cuidando das plantações e armando mundéus de caça, Os holandeses prenderam apenas dois negros, um dêles com mulher e filho. Um dos cornetei- ros, enraivecido por ter caído nos estrepes depois de ar- rombada a porta ocidental dos Palmares, cortou a cabeça a uma negra. Outra negra foi aprisionada. A coluna encontrou neste mocambo 220 casas, tendo ao meio uma igreja, quatro forjas e “uma grande casa de conselho"
   },
   {
    "id": "pernambuco/rel/011",
@@ -1554,13 +1654,14 @@
    "id": "pernambuco/evt/002",
    "year": 1630,
    "title": "The Dutch take Olinda and Recife",
-   "text": "Rocha Pita, writing a century later, says a Dutch fleet of 70 sail with 8,000 soldiers reached Olinda on 14 February.",
-   "recalled_part": "Modern accounts give about 67 ships and some 7,000 men, sailors included. Olinda fell within days and was burned in 1631.",
+   "text": "A Dutch West India Company fleet reached Olinda in February 1630. Netscher lists 52 ships and yachts and 13 sloops. Rocha Pita, writing a century later, says 70 sail with 8,000 soldiers arrived on 14 February.",
+   "recalled_part": "Olinda fell within days and was burned in 1631.",
    "source_ids": [
+    "netscher",
     "rochapita"
    ],
    "verification": "read_in_source",
-   "evidence": "appareceu á cidade de Olinda era qualorze de fevereiro do anno de mil e seiscentos e trinta ; era de setenta velas, contando-se entre ellas poderosas naus ; conduziam oito mil homens de guerra"
+   "evidence": "une force navale compost de 52 vaisseaux et yachts et de 13 sloops [...] cettepuissanteflotiesurlaquelle se trouvaient environ 8780 mafcelots et 8500 soldats [...] appareceu á cidade de Olinda era qualorze de fevereiro do anno de mil e seiscentos e trinta ; era de setenta velas, contando-se entre ellas poderosas naus ; conduziam oito mil homens de guerra"
   },
   {
    "id": "pernambuco/evt/003",
@@ -1619,6 +1720,17 @@
    ],
    "verification": "read_in_source",
    "evidence": "quatro centos e sessenta e quatro moradas de casas (incluindo o palá- cio do governador), uns tresentos canhões"
+  },
+  {
+   "id": "pernambuco/evt/015",
+   "year": 1656,
+   "title": "Paraupaba asks the Dutch for help",
+   "text": "In April 1656 Antônio Paraupaba, a Potiguara leader, petitioned the Dutch States General. He asked for two ships, weapons and ammunition for his people.",
+   "source_ids": [
+    "paraupaba"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Van Anthoniq PAnaurdBA Brafiliaea. Overgegeven op den, d. van April \\ ^5 6. Aeri hare Hoog Mogcndc^e Hceren Staten . - Generael der Vereenigde Nederlanden [...] by provifie met tmee Schepen » met Waepens ende Ammunitie vaq Oorloghë te affiftéren"
   },
   {
    "id": "pernambuco/evt/008",
@@ -1802,6 +1914,13 @@
    "url": "https://archive.org/details/tratadodescript00sousgoog"
   },
   {
+   "id": "moreno1612",
+   "citation": "Diogo de Campos Moreno, Livro que dá Razão do Estado do Brasil (1612), edited by Hélio Viana (Recife: Arquivo Público Estadual, 1955)",
+   "type": "primary",
+   "ref": "ia:livro-que-da-raza-o-do-estado-do-brasil-1612",
+   "url": "https://archive.org/details/livro-que-da-raza-o-do-estado-do-brasil-1612"
+  },
+  {
    "id": "gandavo",
    "citation": "Pero de Magalhães Gandavo, História da Província Santa Cruz (1576), in Nossa primeira historia (1922)",
    "type": "primary",
@@ -1823,11 +1942,25 @@
    "url": "https://archive.org/details/ovalerosoluciden00cala"
   },
   {
+   "id": "paraupaba",
+   "citation": "Anthonio Paraupaba, Twee verscheyden remonstrantien ofte vertogen, overgegeven aen de Heeren Staten Generael der Vereenighde Nederlanden (The Hague: Henricus Hondius, 1657)",
+   "type": "primary",
+   "ref": "ia:tweeverscheyden00pargoog",
+   "url": "https://archive.org/details/tweeverscheyden00pargoog"
+  },
+  {
    "id": "barlaeus",
    "citation": "Caspar Barlaeus, Rerum per octennium in Brasilia et alibi gestarum historia (ed. 1660)",
    "type": "primary",
    "ref": "ia:casparisbarlaeir00baer",
    "url": "https://archive.org/details/casparisbarlaeir00baer"
+  },
+  {
+   "id": "barleu1940",
+   "citation": "Gaspar Barléu (Caspar Barlaeus), História dos feitos recentemente praticados durante oito anos no Brasil, translated by Cláudio Brandão (Rio de Janeiro: Ministério da Educação, 1940), pp. 126-128, giving Van der Dussen's report of 1639",
+   "type": "primary",
+   "ref": "ia:barleu-1940",
+   "url": "https://archive.org/details/barleu-1940"
   },
   {
    "id": "rochapita",
@@ -1852,7 +1985,7 @@
   },
   {
    "id": "ninarodrigues",
-   "citation": "Raimundo Nina Rodrigues, Os africanos no Brasil (ed. 2010), quoting Blaer's diary of 1645",
+   "citation": "Raimundo Nina Rodrigues, Os africanos no Brasil (ed. 2010), quoting the diary of the Dutch column of 1645, which Blaer began and Reijmbach led",
    "type": "secondary",
    "ref": "ia:9788579820106",
    "url": "https://archive.org/details/9788579820106"
@@ -1863,6 +1996,13 @@
    "type": "secondary",
    "ref": "ia:historiadaslutas00varnuoft",
    "url": "https://archive.org/details/historiadaslutas00varnuoft"
+  },
+  {
+   "id": "varnhagen_hgb2",
+   "citation": "Francisco Adolfo de Varnhagen, Historia geral do Brazil, 2nd ed., vol. 2 (1877), pp. 986-987, using an official survey of 1775",
+   "type": "secondary",
+   "ref": "ia:historia-geral-do-brazil-antes-da-sua-separacao-e-independencia-de-portugal-vol-2",
+   "url": "https://archive.org/details/historia-geral-do-brazil-antes-da-sua-separacao-e-independencia-de-portugal-vol-2"
   },
   {
    "id": "netscher",
@@ -1884,6 +2024,13 @@
    "type": "secondary",
    "ref": "ia:pernambucoseude00limagoog",
    "url": "https://archive.org/details/pernambucoseude00limagoog"
+  },
+  {
+   "id": "pereiradacosta2",
+   "citation": "Francisco Augusto Pereira da Costa, Anais Pernambucanos, vol. 2, 1591-1634 (Recife: Arquivo Público Estadual, 1952)",
+   "type": "secondary",
+   "ref": "ia:v-2_20221205",
+   "url": "https://archive.org/details/v-2_20221205"
   },
   {
    "id": "ferrer",
@@ -1944,23 +2091,27 @@
   "How much sugar did Dutch Brazil make? One page of Nieuhof's book says 20,000 to 25,000 chests a year in a good season. Another says 200,000 to 250,000. The lower figure fits the memorandum of 1639 and is surely right.",
   "The harvest of 1639 is printed by Netscher in a passage where our scan reads 83,000 chests. The sums in the same passage work only with 33,000.",
   "Antonil's 246 mills in 1711 may include Itamaracá and Paraíba. Lisboa thinks so. Gama gives 254 for the province in 1707 and does not explain his count.",
-  "Did Pernambuco decline after 1654? Older histories say so. Lisboa's counts show mills more than doubling between 1655 and 1750, though each may have made less.",
-  "How large was Palmares? Blaer guessed 1,500 people in one town in 1645. Barlaeus and Nieuhof heard 5,000 to 14,000. Rocha Pita claimed 20,000 in 1694. All were enemies or outsiders, and none counted.",
+  "Did Pernambuco decline after 1654? Older histories say so. Lisboa's counts, which we saw only in search results, show mills more than doubling between 1655 and 1750, though each may have made less.",
+  "How large was Palmares? Soldiers of the Dutch column of 1645 guessed 1,500 people in one town, from what captives told them. Barlaeus and Nieuhof heard 5,000 to 14,000. Rocha Pita claimed 20,000 in 1694. All were enemies or outsiders, and none counted.",
   "How did Zumbi die? Rocha Pita, writing in 1730, tells of a leap from a cliff. Letters from the governor and the paulista commander, used by Carneiro, show that he escaped in 1694 and was killed on 20 November 1695.",
   "How many Jews lived in Dutch Brazil? Wiznitzer estimated 1,450 in 1645. Egon and Frieda Wolff argued for about 350.",
-  "The killings at Cunhaú and Uruaçu in 1645 are told mainly by Portuguese writers, as martyrdom. Nieuhof records a Native explanation: revenge for prisoners killed at Serinhaém after a promise of quarter. He gives it for a second attack, after Cunhaú. Serinhaém seems to have fallen after Cunhaú, so it cannot explain the first.",
+  "The killings at Cunhaú and Uruaçu in 1645 are told mainly by Portuguese writers, as martyrdom. Nieuhof records a Native explanation: revenge for some thirty Native soldiers strangled at Serinhaém. By his own dates it fits only the later killing. Cunhaú was attacked on 16 July, Serinhaém gave up on 6 August, and Varnhagen puts the killing at Uruaçu on 3 October. Paraupaba, a Potiguara leader, said the people at Serinhaém were killed against the agreement. The terms Nieuhof prints left them to the discretion of the Portuguese commanders.",
   "Who was to blame in the War of the Mascates? Gama takes the planters' side and Ferrer the merchants'. Rocha Pita condemns both.",
   "Exports in 1808 differ by source. Koster's table gives 4,271 chests of sugar and 26,877 bags of cotton. A customs return gives 2,920 and 17,743.",
-  "How many houses stood in Recife? Nieuhof says more than 2,000 in his time. The surrender inventory of 1654 lists 464, perhaps only those handed over as Dutch property."
+  "How many houses stood in Recife? Nieuhof says more than 2,000 in his time. The surrender inventory of 1654 lists 464, perhaps only those handed over as Dutch property.",
+  "How many mills worked under the Dutch in 1639? Van der Dussen's report, printed by Barlaeus, lists 166 in all Dutch Brazil, 120 of them working. It has 14 at work in Itamaracá and 18 in Paraíba, which leaves about 87 of the 121 in Pernambuco. Netscher speaks of about 160 at work and more than 100 in Pernambuco. Varnhagen says 121 were grinding in Pernambuco alone. The report itself says many of those 121 stood idle.",
+  "How many mills were there in the 1620s? One copy of Campos Moreno's report, which its editor dates to about 1625-1627, says 99. A list for 1623, seen only in search results, gives 137. Pereira da Costa has 150 in 1630. These do not fit together, and we could not find out what each one counts.",
+  "How big was the Dutch fleet of 1630? Netscher, using de Laet, lists 52 ships and yachts and 13 sloops. Our scan of his book prints 8780 sailors and 8500 soldiers. That cannot be right for so few ships. The scan often reads 3 as 8, so 3,780 and 3,500 are meant, and an encyclopedia entry seen in a search gives 67 ships and more than 7,000 men. Varnhagen says 56 ships. Rocha Pita, a century later, says 70 sail and 8,000 soldiers."
  ],
  "gaps": [
-  "No census total between 1645 and the 1810s was reached. Counts were made in the 1760s, 1770s and 1780s. Dauril Alden's article of 1963 in the Hispanic American Historical Review, the maps in the Arquivo Histórico Ultramarino, and Kalina Silva's thesis at Recife would supply them.",
+  "Between 1645 and the 1810s we have only a round total for 1775, at second hand. Counts were made in the 1760s, 1770s and 1780s. Dauril Alden's article of 1963 in the Hispanic American Historical Review, the maps in the Arquivo Histórico Ultramarino, and Kalina Silva's thesis at Recife would supply them.",
   "The Dutch census of 1645 was seen only in a search result. Wiznitzer's article and Hermann Wätjen's book on Dutch Brazil print it by town and group.",
   "Yearly slave landings under the Company, and its sales on credit, are not here. Wätjen and the SlaveVoyages voyage records would settle them.",
   "We found no totals for the sugar shipped or the captives sold by the Pernambuco Company of 1759 to 1780. José Ribeiro Júnior's study and Maximiliano Menz's article are the places to look.",
+  "Our 87 working mills in Pernambuco in 1639 is a sum, not a figure from the source. The full text of Van der Dussen's report should settle it. Gonsalves de Mello's Portuguese edition of 1947 was seen only in a search result.",
   "Sugar output between 1711 and 1808 and cotton exports before 1808 are missing. José Jobson Arruda's work on Brazil's colonial trade prints the yearly balances from 1796.",
   "The Native population has no reliable series. The figures here are one traveller's hearsay about Rio Grande and one estimate of about 1817.",
   "The people of Palmares left no known writing. Everything here was written by those who fought them. Archaeology at Serra da Barriga and work on their Central African politics would help.",
-  "Letters in Tupi exchanged by Potiguara leaders in 1645 survive in The Hague. We did not reach a published translation, so their own words are absent."
+  "Six letters in Tupi, sent in 1645 by Potiguara leaders on the Portuguese side to kinsmen on the Dutch side, survive in The Hague. Eduardo Navarro published a full translation in 2022. We saw it only in search results, which also say that Pedro Poti's reply of 31 October 1645 is not known in Tupi. Antônio Paraupaba's printed petitions, in Dutch, were opened; the voices_native_south dossier quotes them."
  ]
 }

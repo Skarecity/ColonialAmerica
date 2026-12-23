@@ -1,7 +1,7 @@
 {
  "id": "georgia",
  "id_counter": {
-  "obs": 50,
+  "obs": 53,
   "eco": 7,
   "life": 14,
   "rel": 14,
@@ -82,7 +82,7 @@
    "value": 56071,
    "unit": "people",
    "scope": "whole colony, non-Native",
-   "note": "Historical Statistics series Z 17: scholars' estimate for the whole colony, European plus African people. Native people are left out. Wartime figure: people were moving in and out, and it should be treated as weak.",
+   "note": "Historical Statistics series Z 17: scholars' estimate for the whole colony, European plus African people. Native people are left out. Weak: it shows a steady rise through years when thousands fled, escaped or were carried away. Do not chart it as a count.",
    "source_ids": [
     "hs_z2"
    ],
@@ -97,7 +97,7 @@
    "value": 1000,
    "unit": "people",
    "scope": "whole colony",
-   "note": "Historical Statistics series Z 17, Negro block; enslaved and free are not separated. Slavery was still illegal in 1750, and another estimate gives barely three dozen in 1751: see disputes.",
+   "note": "Historical Statistics series Z 17, Negro block; enslaved and free are not separated. Too high for 1750: a list made that July found 349 working adults. It fits the count of 1,066 reported in 1753.",
    "source_ids": [
     "hs_z2"
    ],
@@ -142,7 +142,7 @@
    "value": 20831,
    "unit": "people",
    "scope": "whole colony",
-   "note": "Historical Statistics series Z 17, Negro block; enslaved and free are not separated. Wartime figure, weak.",
+   "note": "Historical Statistics series Z 17, Negro block; enslaved and free are not separated. Weak: it is higher than any estimate for the eve of the war, though thousands of enslaved people escaped or were carried away. Do not chart it as a count.",
    "source_ids": [
     "hs_z2"
    ],
@@ -157,14 +157,15 @@
    "value": 36,
    "unit": "people",
    "scope": "whole colony",
-   "note": "Quoted by Gray from an eighteenth-century account: \"scarce above three dozen\". Before legalisation people were also held covertly, so this may be low.",
+   "note": "From William De Brahm's history of the province: \"scarce above three dozen\", quoted by Gray and Jones. Far too low. An official list of July 1750 already counted 349 working adults.",
    "derived": true,
    "formula": "three dozen = 36",
    "source_ids": [
-    "gray1"
+    "gray1",
+    "jones"
    ],
    "verification": "read_in_source",
-   "evidence": "near one thousand Negroes was brought in Georgia, where in 1751 were scarce above three dozen.’ By October, 1760, there were 3,570 in Georgia.™ Six years later they numbered about 7,800, and about 1771 the slaves were estimated at 13,000"
+   "evidence": "this and the following year near one thousand Negroes was brought in Georgia, where in 1751 were scarce above three dozen.” History of the Prov- ince of Georgia, etc., p. 21."
   },
   {
    "id": "georgia/obs/011",
@@ -545,12 +546,13 @@
    "value": 20192,
    "unit": "barrels",
    "scope": "Georgia, all destinations",
+   "text": "Rice shipped from Georgia. Historical Statistics of the United States worked it out from a Charles Town count in Lewis C. Gray, History of Agriculture in the Southern United States to 1860 (1933).",
    "note": "Historical Statistics series Z 485; barrel weight varied. Assumed by the source to be 13.9 per cent of the total, not counted.",
    "source_ids": [
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "20,192 21,572 22,948 25,364 22,072 16,716 14,625 11,281 14,257 12,224 9,690 7,702 6,509 4,666"
+   "evidence": "20,192 21,572 22,948 25,364 22,072 16,716 [...] for 1773 and 1774, from Gray (cited above for series Z 432-435, p. 1022) [...] In 1773 and 1774, Georgia is assumed to have contributed 13.9 percent of the total exports, as it did from 1768 to 1772."
   },
   {
    "id": "georgia/obs/036",
@@ -635,12 +637,12 @@
    "value": 485,
    "unit": "lb",
    "scope": "from Savannah",
-   "note": "Fiscal year 1772-73, after the bounty was cut.",
+   "note": "Fiscal year 1772-73, after Britain had cut its fixed price for silk from 3 shillings a pound to 1 shilling 6 pence.",
    "source_ids": [
     "gray1"
    ],
    "verification": "read_in_source",
-   "evidence": "1755-56 438 1761-62 332 1767-68 671 1756-57 268 1762-63 380 1768-69 541 1757-58 358 1763-64 953 1769-70 332 1758-59 358 1764-65 898 1770-71 290 1759-60 734 1765-66 711 1771-72 438 1760-61 558 1766-67 1,084 1772-73 485"
+   "evidence": "1755-56 438 1761-62 332 1767-68 671 1756-57 268 1762-63 380 1768-69 541 1757-58 358 1763-64 953 1769-70 332 1758-59 358 1764-65 898 1770-71 290 1759-60 734 1765-66 711 1771-72 438 1760-61 558 1766-67 1,084 1772-73 485 [...] The former price of 3 shillings a pound, according to Macpherson, was at least three fourths bounty. This was reduced to 1 shilling 6 pence"
   },
   {
    "id": "georgia/obs/042",
@@ -780,6 +782,54 @@
    ],
    "verification": "read_in_source",
    "evidence": "fourteen hundred settlements or Plantations containing dif- ferent Quantitys of Improved Lands in the whole not more than 120,000 acres"
+  },
+  {
+   "id": "georgia/obs/051",
+   "metric": "Black working adults",
+   "group": "african_all",
+   "year": 1750,
+   "value": 349,
+   "unit": "people",
+   "scope": "whole colony, official list, July 1750",
+   "note": "202 men and 147 women, \"besides Children too Young for Labour\". Sent to London by the president and his assistants while the ban on slavery still stood.",
+   "derived": true,
+   "formula": "202 + 147, written in words in the source",
+   "source_ids": [
+    "crg26"
+   ],
+   "verification": "read_in_source",
+   "evidence": "By an exact List taken this Month, it appears that there are in this Province Three Hundred and Forty Nine working Negroes, namely Two Hundred and two Men, and one Hundred and Forty Seven Women, besides Children too Young for La- bour."
+  },
+  {
+   "id": "georgia/obs/052",
+   "metric": "population",
+   "group": "african_all",
+   "year": 1753,
+   "value": 1066,
+   "unit": "people",
+   "scope": "whole colony, count reported in April 1753",
+   "note": "Leaves out 536 enslaved people with the Midway congregation, then moving in from South Carolina, and 60 with another party. With them the number is 1,662.",
+   "derived": true,
+   "formula": "\"one thousand and sixty-six\" written as a number",
+   "source_ids": [
+    "jones"
+   ],
+   "verification": "read_in_source",
+   "evidence": "population of Georgia, by recent count, consisted of two thousand three hundred and eighty-one whites and one thousand and sixty- six blacks. This estimate did not include his majesty’s troops ard boatmen then in the colony, or a congregation of two hun- dred and eighty whites, with negro slaves aggregating five hun- dred and thirty-six, coming from South Carolina and partially located in the Midway settlement, or Butler’s colony with sixty slaves."
+  },
+  {
+   "id": "georgia/obs/053",
+   "metric": "enslaved people who escaped during the war",
+   "group": "african_enslaved",
+   "year": 1782,
+   "value": 5000,
+   "unit": "people",
+   "scope": "whole state, war years, modern estimate",
+   "note": "\"Perhaps 5,000\" of about 15,000 enslaved people. Seen only as a search result. It does not count those whom loyalists carried off.",
+   "source_ids": [
+    "nge_rev"
+   ],
+   "verification": "search_snippet"
   }
  ],
  "economy": [
@@ -1299,7 +1349,7 @@
     "ghs3"
    ],
    "verification": "read_in_source",
-   "evidence": "I think the Redoubts will be finished &, Each Parapet about half done, or say the whole 4 foot high by Christmas & I expect the works will be entirely finish'd in all January. This my Lord is a most inconvenient thing & a heavy Tax on the People, being one fourth part of all their Male Slaves for near or quite 3 Months, & when the work is complete I shall send y Lordship a Plan of the whole. The present state of our strength will appear to Y^ Lord- ship from my former Letters & fi'oni the Inclosed Address of the Members of His Majesty's Council. The late Law also enables me to call out & arm Negroes in defence of the Province & to exercise further power over the Militia, but this only in time of AJaniis arfiiaUi/ fired"
+   "evidence": "Savanah in Georgia 1st Dec 1780. My Loud, Inclos'd Your Lordship has the Triplicate of my Letter No. 32 & in consequence of the power vested in me, by the Bill which I assentt^d to on the 30th of October last, I order'd out upwards of 400 Negroes, who have been at work fortify- ing the Town of Savanah ever since that Day [...] This my Lord is a most inconvenient thing & a heavy Tax on the People, being one fourth part of all their Male Slaves for near or quite 3 Months [...] The late Law also enables me to call out & arm Negroes in defence of the Province & to exercise further power over the Militia, but this only in time of AJaniis arfiiaUi/ fired"
   }
  ],
  "mother_country": [
@@ -1382,7 +1432,7 @@
     "ghs3"
    ],
    "verification": "read_in_source",
-   "evidence": "these People having Signed the Association will now be considered by the Provincial Congress and the other Bodys as under their Authority and Direction and not the Kings or mine, in short my Lord the whole Executive Powder is Assumed by them, and the King's Governor remains Uttle Else than Nominally so"
+   "evidence": "Savannah in Georgia the 16tli of Sepf 1775. My Lord, Since my last Nos. 54, 55, 56 and 57 by way of Liverpool, nothing very material has happened, but the Liberty People are still going on in the same way, and in Consequence of the Inclosed I am informed that Officers have been Chosen by every Company of Militia in the Province, Some who had Commissions have been Elected, and many new ones chosen, so that these People having Signed the Association will now be considered by the Provincial Congress and the other Bodys as under their Authority and Direction and not the Kings or mine, in short my Lord the whole Executive Powder is Assumed by them, and the King's Governor remains Uttle Else than Nominally so"
   },
   {
    "id": "georgia/moc/008",
@@ -1394,7 +1444,7 @@
     "ghs3"
    ],
    "verification": "read_in_source",
-   "evidence": "always Set their faces against this Province, as I have frequently Wrote you, and I Can't tell why, unless it is because the King has thought Proper to Re-establish his Civil Government here — which the Military Cannot bear"
+   "evidence": "16 February 1782. Savanah the 16tli of Feb. 1782. D« Sir, You wiU See the Present State of affau's here by my Letter to Lord George Germain No. 63 The Generals &c. &c. have always Set their faces against this Province, as I have frequently Wrote you, and I Can't tell why, unless it is because the King has thought Proper to Re-establish his Civil Government here — which the Military Cannot bear"
   }
  ],
  "flows": [
@@ -1604,7 +1654,7 @@
     "martyn"
    ],
    "verification": "read_in_source",
-   "evidence": "the One Hundred and Fourteen Persons, and with them the Reverend Mr. Herbert a Clergyman of the Church of England, and a Man from Fiedmont (engaged by the Trustees to instruct the People in the Art of Winding Silk) Embarkt on board the Ship Anne [...] I chose the Situation \" foi' ^he Town upon an high Ground, forty Feet per- \" pendicular above High Water Mark ; the Soil dry and sandy"
+   "evidence": "On the I6th of November, 1732, when the One Hundred and Fourteen Persons, and with them the Reverend Mr. Herbert a Clergyman of the Church of England, and a Man from Fiedmont (engaged by the Trustees to instruct the People in the Art of Winding Silk) Embarkt on board the Ship Anne [...] I chose the Situation \" foi' ^he Town upon an high Ground, forty Feet per- \" pendicular above High Water Mark ; the Soil dry and sandy"
   },
   {
    "id": "georgia/evt/003",
@@ -1727,13 +1777,13 @@
     "ghs3"
    ],
    "verification": "read_in_source",
-   "evidence": "on these Accounts of a French Fleet being on the Coast, the greatest Exertions were made by Capt. Moncrief Chief En- gineer and 400 to 500 Negroes were inmiediately ordered in by the Gov' and Council and set to work"
+   "evidence": "On Friday the 3d Sept. Capt. Henry of His Maj'^y^ Ship Fowey call'd on me and told me he had heard fi'om Tybee [...] that there were 42 Sail of French Ships of War [...] on these Accounts of a French Fleet being on the Coast, the greatest Exertions were made by Capt. Moncrief Chief En- gineer and 400 to 500 Negroes were inmiediately ordered in by the Gov' and Council and set to work"
   },
   {
    "id": "georgia/evt/014",
    "year": 1782,
    "title": "British leave Savannah",
-   "text": "The chief justice wrote that at the evacuation leading loyalists left and carried off the people they held as slaves, and that barely a tenth of the pre-war white population remained.",
+   "text": "The chief justice wrote that at the evacuation leading loyalists left and carried off the people they held as slaves, and that less than a tenth of the pre-war white population remained.",
    "recalled_part": "The British left in July. The one-tenth figure is the guess of an angry loyalist.",
    "source_ids": [
     "stokes"
@@ -1872,6 +1922,13 @@
    "url": "https://archive.org/details/colonialrecords00unkngoog"
   },
   {
+   "id": "crg26",
+   "citation": "The Colonial Records of the State of Georgia, vol. 26 (Atlanta, 1916): original papers of the Trustees, President and Assistants, 1750-1752",
+   "type": "primary",
+   "ref": "ia:colonial-records-georgia_1916_26",
+   "url": "https://archive.org/details/colonial-records-georgia_1916_26"
+  },
+  {
    "id": "martyn",
    "citation": "[Benjamin Martyn], An Account, Shewing the Progress of the Colony of Georgia in America, from its First Establishment (London, 1741; reprinted 1835)",
    "type": "primary",
@@ -1948,6 +2005,12 @@
    "url": "https://www.georgiaencyclopedia.org/articles/history-archaeology/slavery-in-colonial-georgia"
   },
   {
+   "id": "nge_rev",
+   "citation": "New Georgia Encyclopedia, \"Slavery in Revolutionary Georgia\" (seen as a search result only)",
+   "type": "secondary",
+   "url": "https://www.georgiaencyclopedia.org/articles/history-archaeology/slavery-in-revolutionary-georgia/"
+  },
+  {
    "id": "hs_z2",
    "citation": "U.S. Bureau of the Census, Historical Statistics of the United States, Colonial Times to 1970, series Z 1-19 (a second scan of the same volume)",
    "type": "dataset",
@@ -1957,8 +2020,9 @@
  ],
  "disputes": [
   "When Creek land was ceded for debt. McCall (1811) joins the sale of land to pay traders to the 1763 treaty. Bartram, who was at Augusta in 1773, and Wright's list of cessions put the debt cession in 1773, which is followed here.",
-  "Black population about 1750. Historical Statistics gives 1,000 for 1750. An eighteenth-century account quoted by Gray says there were \"scarce above three dozen\" in 1751 and that nearly a thousand arrived in 1752-53. The New Georgia Encyclopedia says fewer than 500 in 1750. Slavery was still illegal, so holdings were hidden and no count is safe.",
-  "Population on the eve of the Revolution. Wright reported 18,000 whites and 15,000 Blacks in December 1773; Stevens, citing the governor's returns, prints 17,000 and 15,000 for 1774; the New Georgia Encyclopedia gives about 18,000 enslaved people in 1775. Historical Statistics has 23,375 in all for 1770 and 56,071 for 1780; the second is hard to square with wartime flight.",
+  "Black population about 1750. An official list of July 1750 counted 349 working adults, besides children, though slavery was still banned. A count reported in April 1753 found 1,066 Black people, with some 600 more just arriving. Historical Statistics gives 1,000 for 1750, which is too early for that number. William De Brahm's \"scarce above three dozen\" in 1751 is far too low. The New Georgia Encyclopedia's \"fewer than 500\" in 1750 fits the list.",
+  "Population on the eve of the Revolution. Wright reported 18,000 whites and 15,000 Blacks in December 1773; Stevens, citing the governor's returns, prints 17,000 and 15,000 for 1774; the New Georgia Encyclopedia gives about 18,000 enslaved people in 1775.",
+  "Population in 1780. Historical Statistics gives 56,071 people, 20,831 of them Black. That is 23,000 more than Governor Wright's figures for 1773, after years of invasion and flight. The New Georgia Encyclopedia thinks perhaps 5,000 of 15,000 enslaved people escaped, and Chief Justice Stokes wrote that less than a tenth of the white population was left in 1782. No count was found, so 1780 should be shown as unknown.",
   "Why slavery was banned. The 1735 act speaks only of defence and the growth of a white population. Later writers often credited the Trustees with moral opposition. The Darien petition of 1739 does make a moral case, but historians disagree on how far Oglethorpe prompted it.",
   "What the Creeks granted. The Trustees' account calls the 1733 agreement a voluntary cession to the king. The Creek declaration of 1739 describes a limited grant, as high as the tide flows, with lands and islands kept back. Mary Bosomworth's long claim rested on that difference.",
   "Deerskin totals. Savannah customs figures understate the trade from Georgia, since in the early decades Augusta sent its skins by boat to Charleston."
@@ -1966,7 +2030,7 @@
  "gaps": [
   "English exports to Georgia, year by year. The scan of Historical Statistics Z 226 lost the column. The printed table, or Customs 3 in the National Archives, would settle it.",
   "Annual slave imports into Savannah, 1755-1775. Donnan prints them (vol. 4, items 406, 407 and 409), but the scan of those tables is unreadable. SlaveVoyages merges the Carolinas with Georgia. The printed volume or the Savannah naval office lists (C.O. 5:709 and later) would give the numbers and African origins.",
-  "The 1755, 1765 and 1770 slave codes in full, and the terms offered to free Black immigrants in the 1760s, are in Colonial Records of Georgia, vols. 18 and 19, which were not found as readable text.",
+  "The 1755, 1765 and 1770 slave codes are printed in full in Colonial Records of Georgia, vols. 18 and 19 (part 1), both on archive.org. They were found late and have not been read for this dossier. The terms offered to free Black immigrants in the 1760s should be there too.",
   "How many people left at the 1782 evacuation, free and enslaved. Stokes gives only impressions. The Georgia Archives holds a memorandum of August 1782 by John Simpson on the evacuation, seen only as a catalogue entry.",
   "Deaths among the first settlers. The Trustees counted people sent, not survivors. The Egmont list of early settlers would allow a mortality rate.",
   "Creek and Yuchi accounts reach us only through English interpreters. No Native-language record was found. Muscogee (Creek) and Yuchi historians and oral tradition should be consulted."

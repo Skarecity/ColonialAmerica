@@ -1,14 +1,14 @@
 {
  "id": "barbados",
  "id_counter": {
-  "obs": 51,
+  "obs": 60,
   "eco": 7,
-  "life": 13,
-  "rel": 12,
+  "life": 17,
+  "rel": 31,
   "moc": 7,
-  "flw": 11,
+  "flw": 14,
   "evt": 11,
-  "quo": 6
+  "quo": 7
  },
  "name": "Barbados",
  "kind": "colony",
@@ -633,7 +633,7 @@
    "year": 1730,
    "unit": "hogsheads",
    "scope": "exports to Great Britain only",
-   "note": "Evidence given to the House of Commons in 1730; valued at £340,396. Weight of a hogshead not stated here (Edwards takes 13 hundredweight).",
+   "note": "Evidence given to the House of Commons in 1730; valued at £340,396. It is not a count: it takes 17,077 hogsheads landed in London and adds a guessed third for the other ports. The customs weight for the year is 250,075 hundredweight. See the disputes.",
    "value": 22769,
    "source_ids": [
     "schomburgk"
@@ -791,6 +791,211 @@
    ],
    "verification": "read_in_source",
    "evidence": "the common Rate of a good Negros on Ship board being twenty pound"
+  },
+  {
+   "id": "barbados/obs/052",
+   "metric": "raw sugar exported",
+   "group": "n/a",
+   "year": 1700,
+   "value": 14022,
+   "unit": "hogsheads of 10 or 12 hundredweight",
+   "scope": "25 March 1699 to 25 March 1700, all destinations",
+   "place": "barbados",
+   "note": "Brown sugar. 2,749 barrels and 1,128 tierces went as well, with 389 hogsheads of white sugar. Another 11,462 hogsheads left in the next three months alone, so a year's count depends on the day it starts.",
+   "source_ids": [
+    "gapa_csp1702"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Exports from Barbados, March 25, 1699-March 25, 1700 :— Brown sugar, hhds. (10 or 12 cwt. each) 14,022 ,, ,, , barrels . . . . . . 2,749 ,, ,, , tierces 1,128 White Sugar, hhds. . . 389 „ ,, , barrels 143 ,, ,, , tierces. . 119 Brazilletto wood, tons 36 Cotton, bags 1.048 Ginger, bags 5,830 Molosses, hhds. 2,673 ,, , barrels 78 Lime juice, tons 10 Aloes, Goars 160 March 25, 1700— June s 24 follow Brown Sugar, hhds. (10 or 12 cwt. each). . 11,462"
+  },
+  {
+   "id": "barbados/obs/053",
+   "metric": "raw sugar exported",
+   "group": "n/a",
+   "year": 1720,
+   "value": 17000,
+   "unit": "hogsheads",
+   "scope": "yearly average of the eight years to June 1724",
+   "place": "barbados",
+   "note": "From the custom-house officers, sent by Governor Worsley. He adds that a great quantity more was smuggled out, because there were too few officers.",
+   "from": 1716,
+   "to": 1724,
+   "source_ids": [
+    "gapa_csp1724"
+   ],
+   "verification": "read_in_source",
+   "evidence": "By a medium of exports for 8 240 1724. COLONIAL PAPERS. years ending June 1724, as the Custom House Officers have informed me, the annual produce is 17,000 hds. sugar, 100,000 Ib. cotton ; 300,000 lb. ginger ; 23,000 Ib. aloes; 17,500 hhd. rum; 700 hhd. molasses; 150 hhd. lime juice. Besides these, a great quantity of the above commodities is run, weh. would be remedied in a great measure, were there more officers"
+  },
+  {
+   "id": "barbados/obs/054",
+   "metric": "sugar exported, worked out from the 4½ per cent duty",
+   "group": "n/a",
+   "year": 1724,
+   "value": 147094,
+   "unit": "hundredweight a year",
+   "scope": "yearly average, Christmas 1713 to Christmas 1734",
+   "place": "barbados",
+   "note": "Worked out from a tax of 4½ per cent on exports. The accounts show 15,568,416 lb of sugar collected in 21 years, all of it in kind. John Ashley, who had audited the king's revenues there, says otherwise. Barbados collectors took money for the sugar duty, and booked white sugar, ginger and cotton as raw sugar at fixed rates: 100 lb of scraped ginger went down as 240 lb of sugar. That would push the figure up. Casks passed at 20 to 30 per cent under their real weight would push it down. Treat it as a rough average with errors in both directions. English customs weighed about 203,000 cwt a year from Barbados in 1727-1730.",
+   "derived": true,
+   "formula": "15,568,416 lb / 0.045 / 21 years / 112 lb",
+   "normalized": {
+    "value": 7473,
+    "unit": "tonnes",
+    "formula": "147,094 cwt x 0.0508023 t"
+   },
+   "from": 1714,
+   "to": 1734,
+   "source_ids": [
+    "gapa_ashley1743"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Quantity in Quantity Kind. for which ing the faid Duties Money has in thefe Elands. From 1 71 3 to 1 734. been paid. Sterling, /. s. d. Antigua - . 10,01 1,789! 53> 181 4 15,049 19 10 St. Chrifophers - - - 8,969,863! - - - - 8,491 19 6! Nevis ------- 4,752,1891 \" - - ' 9,281 2 6! Mountferrat - - - - 3,071,807! - - - - 4,873 7 6 Leeward Ifands - - - 26,805,650! 5 3, 1 8 1 37,696 9 5 Barbados ------ 15,568,416! - - - - 43,782 9 IO! Total . 42,374,066! 53>i8i4 81,478 I9 3!",
+   "more_evidence": [
+    {
+     "source_id": "gapa_ashley1743",
+     "evidence": "The principal Caufe of this Reduction and Infufficiency, is apparently owing to the before-mentioned Cuftom of receiving Money for Duty, and commuting all the Species received, except Rum and Molafles, at certain fixed Prices into Mufcovado Sugar, at 12 s. 6d. per Hundred"
+    },
+    {
+     "source_id": "gapa_ashley1743",
+     "evidence": "Collector accounts to the King at 240 lb. of Mujcovado Sugar, at 12 s. Gd. per Plun- dred, for 100 lb. of fcrap’d Ginger"
+    },
+    {
+     "source_id": "gapa_ashley1743",
+     "evidence": "more fcall’d Ginger and Cotton “ (hipp’d, than was receiv’d ; and lad Year “ their Prices at the Barbados Market, a was fomewhat lower than their Valuation “ in the commuting Method"
+    },
+    {
+     "source_id": "gapa_ashley1743",
+     "evidence": "But the receiving of Money on Account of the 4 1: pet' Cent. Duty in Barb a- dos , was fo managed, that it does not appear by the Accounts fo tranfmitted or deliver¬ ed, that any Money was paid and received for any Quantity of Sugar in that Ifland"
+    },
+    {
+     "source_id": "gapa_ashley1743",
+     "evidence": "found it to have been the general Practice in all the faid Iflands, ever fince laying the Duty of 4-f pr Cent ; for f many Confiderations, to fuffer the Planters and Traders to pafs their Sugar and other Goods, at about 20 to 30 pr Cent . lefs than they a&ually weighed or gauged, upon fhipping"
+    }
+   ]
+  },
+  {
+   "id": "barbados/obs/055",
+   "metric": "raw sugar exported",
+   "group": "n/a",
+   "year": 1730,
+   "value": 17077,
+   "unit": "hogsheads",
+   "scope": "port of London only",
+   "place": "barbados",
+   "note": "The number behind the well known 22,769. The pamphlet writer counted 17,077 hogsheads and 256 barrels in London, then allowed one third more, 5,692, for the other ports. At 13 cwt each he made it 295,997 cwt. The customs total for the year was 250,075.",
+   "source_ids": [
+    "gapa_robertson1732"
+   ],
+   "verification": "read_in_source",
+   "evidence": "they have imported no lefs into the Port of ‘ London in the Year 1730. than 17,077 Hogf- ‘ heads and 256 Barrels of Sugar from that Eland ‘ only, befide the Quantity imported to the Out- ‘ ports, which I will only allow to be one Third ‘ of the Hogfheads imported to London, viz. ‘ 5692 Hogflieads, in all 22769 Hoglheads, ‘ each Hoglhead Weight in Barhadoes 13 Hund. * will amount to 295,997 Hund."
+  },
+  {
+   "id": "barbados/obs/056",
+   "metric": "sugar exported",
+   "group": "n/a",
+   "year": 1773,
+   "value": 110911,
+   "unit": "hundredweight",
+   "scope": "Barbados, imported into Great Britain",
+   "place": "barbados",
+   "note": "Customs weight, Christmas 1772 to Christmas 1773. All of it came into England. That is less than half of 1730, and about a tenth of what Jamaica sent. Raw and clayed sugar are not separated.",
+   "normalized": {
+    "value": 5635,
+    "unit": "tonnes",
+    "formula": "110,911 cwt x 0.0508023 t"
+   },
+   "source_ids": [
+    "gapa_sheffield1784b",
+    "gapa_sheffield1784"
+   ],
+   "verification": "read_in_source",
+   "evidence": "110911 2 | 2 1 — it 2 1 74636",
+   "ocr": "This scan lost its row names. The scan that keeps the name Barbadoes garbles the first digits (tiogit 2 4). The rows run in the same order in both, and 110,911 makes the islands add up to the customs total for the year.",
+   "more_evidence": [
+    {
+     "source_id": "gapa_sheffield1784",
+     "evidence": "Barbadoes - - {tiogit 2 4 2 _ rt 2 14 7463"
+    }
+   ]
+  },
+  {
+   "id": "barbados/obs/057",
+   "metric": "duty paid on sugar sent to North America",
+   "group": "n/a",
+   "year": 1748,
+   "value": 4508,
+   "unit": "pounds sterling, seven years together",
+   "scope": "Barbados, years ending at Christmas 1745-1751",
+   "place": "barbados",
+   "note": "The most of any island, out of £9,891 in all, after costs. By year from 1745: £507, 529, 417, 675, 507, 955 and 918. Pitman read the jump in 1750, when officials were looking into smuggling, as a sign that the duty had been widely dodged. The weight of sugar is not printed.",
+   "from": 1745,
+   "to": 1751,
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The net produce of the duty of Is. 6d. per cwt. on brown and 5s. on white sugar collected (by 25 Car. II, c. 7) in the West Indies on its export to North America for the years 1745-1751 was as follows (shillings and pence omitted, hence apparent discrepancies in addition) : St. Year 1745 Jamaica £ 389 Barbadoes £ 507 Antigua £ 211 Christopher £136 Nevis £ 48 Montserrat £ 15 Total £1307 1746 1747 373 311 529 417 191 50 70 75 7 8 14 8 1184 870 1748 1749 344 205 675 507 203 121 136 66 15 9 25 8 1398 915 1750 736 955 182 131 19 17 2040 1751 847 918 248 132 16 16 2179 £3205 £4508 £1206 £746 £122 £103 £9891",
+   "more_evidence": [
+    {
+     "source_id": "pitman",
+     "evidence": "were probably largely evaded, as the radical increase in amounts paid during the years of commercial investiga- tion, 1750-1751, seems to indicate"
+    }
+   ]
+  },
+  {
+   "id": "barbados/obs/058",
+   "metric": "sugar exported",
+   "group": "n/a",
+   "year": 1774,
+   "value": 15000,
+   "unit": "common hogsheads a year",
+   "scope": "to all parts, average of many years before 1775",
+   "place": "barbados",
+   "note": "George Walker, the island's agent, told the House of Commons this in 1775. He worked it out from the 4½ per cent duty. Ashley wrote in 1743 that planters had always been allowed to pass sugar well under its real weight, so the true amount was probably larger. He does not say what a common hogshead weighed. The passage gives the number in words.",
+   "source_ids": [
+    "gapa_evidence1775",
+    "gapa_ashley1743"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the ſugar exported from Bar- badoes to all parts, at a medium of many years (it is a calculation formed upon the re- ceipts of the duty of four and an half per cent.) is about fifteen thouſand common hogſheads a year",
+   "more_evidence": [
+    {
+     "source_id": "gapa_ashley1743",
+     "evidence": "found it to have been the general Practice in all the faid Iflands, ever fince laying the Duty of 4-f pr Cent ; for f many Confiderations, to fuffer the Planters and Traders to pafs their Sugar and other Goods, at about 20 to 30 pr Cent . lefs than they a&ually weighed or gauged, upon fhipping"
+    }
+   ]
+  },
+  {
+   "id": "barbados/obs/059",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1753,
+   "value": 69870,
+   "unit": "persons",
+   "scope": "whole colony",
+   "note": "Not known to be a count. Pitman took it from Schomburgk (1848), who gives no source and whose word is \"negroes\"; Pitman puts it in his column for slaves. It is far above the list of 1748 (47,025).",
+   "source_ids": [
+    "pitman",
+    "schomburgk"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Year Men — Whites- Women Children Able to bear arms Free Mulattoes Total andNegrroes Slaves 175318 69870",
+   "evidence_2": "The number of negroes amounted in 1753 to 69,870"
+  },
+  {
+   "id": "barbados/obs/060",
+   "metric": "population of a religious community",
+   "group": "other",
+   "year": 1681,
+   "value": 260,
+   "unit": "persons",
+   "scope": "Jews: men, women and children, born on the island or made denizens by royal letters",
+   "note": "The governor's answer to a set of official questions. The evidence gives the number in words, “about two hundred and sixty”. An estimate, not a census.",
+   "source_ids": [
+    "gapd_csp1681"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There are about two hundred and sixty Jews, men, women, and children, either born on the Island or made denizens by royal letters patent"
   }
  ],
  "economy": [
@@ -1041,7 +1246,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "the Moravians who started functioning in 1765 and the Wesleyans (1789), encountered some stiff opposition from the native white population",
-   "recalled_part": "Planters had long resisted teaching or baptising the enslaved. A law of 1676 stopped Quakers from bringing Black people to their meetings (Handler and Lange)."
+   "recalled_part": "Planters had long resisted teaching or baptising the enslaved. A law of 1676 stopped Quakers from bringing Black people to their meetings (Handler and Lange; the law is quoted under relations)."
   },
   {
    "id": "barbados/life/013",
@@ -1053,6 +1258,51 @@
    ],
    "verification": "read_in_source",
    "evidence": "He that hath but a hundred Negroes, ſhould buy half adozen evcry ycar to keep up his ſtock. And they will coſt, as it hath been noted, about rwenty pound a Head"
+  },
+  {
+   "id": "barbados/life/014",
+   "aspect": "work",
+   "period": "1647-1650",
+   "text": "Ligon says there were only a few enslaved Native people, taken from nearby islands and the mainland. The women made cassava bread and the potato drink mobbie. The men served as footmen and fished with their own bows and arrows. One could catch enough in a day to feed twelve people for two or three days.",
+   "source_ids": [
+    "ligon1657"
+   ],
+   "verification": "read_in_source",
+   "evidence": "As for the Indians,we have but few, and thofe fctcht from o- ther Countries S fome from the neighbouring Hands, fome from the Maine, which we make (laves: the women who are better ver ft in ordering the Caffavie and making bread, then the Negroes, we imploye for that purpofe, as alfo for making Mobbie : the men we ufc for footmenand killing of fifh which they are good at s with their own bowes and arrows they will go out , and in a dayes time, kill as much fifh,as will ferve a family of a dozen perfons, two or three daics"
+  },
+  {
+   "id": "barbados/life/015",
+   "aspect": "family",
+   "period": "from 1661",
+   "text": "Servants could not marry without leave. A man who did so served four more years. A free man who married a servant woman had to pay her owner double her value. A servant woman who had a child served two years more.",
+   "source_ids": [
+    "acts1764"
+   ],
+   "verification": "read_in_source",
+   "evidence": "And the ſaid Woman-ſervant ſo offending, ſhall ſetve her ſaid Nr Women, Maſter or Miſtreſs, two years after her time by Indenture or otherwiſe ... he ſhall ſerve his Maſter 8 or Miſtreſs, four years after his ſaid time of Apprenticeſhip is expired ... if any freeman ſhall marry the Maid, or Woman-ſervant of any perſon AR Ne, J,. within this Iſland, ſuch Freeman ſhall forthwith pay unto the Maſter, or ger to ferre 4 years after his time. Owner of ſuch ſervant, double the value of what the Maid, or Woman- If = Freeman, to pay double the value of her ſervant is worth"
+  },
+  {
+   "id": "barbados/life/016",
+   "aspect": "religion",
+   "period": "1670s",
+   "text": "Godwyn says Sunday was the only day the enslaved had to grow their own food, and that they spent the rest of it dancing. Some asked leave to dance on working days, to bring rain. They kept figures in earthen pots, and runaways trusted these to guard them.",
+   "recalled_part": "He called all this idolatry. It is one of the earliest English notices of African religion on the island.",
+   "source_ids": [
+    "gapd_godwyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in which they uſually fpend the Sznday after that the neceſſity of labour for their Proviſions ( for the Planting of which , that. Day alone is alfotted-them.) has been complied with ... they uſe their Dances as a means to pro- cure Rain : Some of them having been known to beg this Liberty upon the Week Days, in order there- unto ... contidence in certain Figures, and ugly Repreſentati- ons, of none knows what befides themſelves (which very. decently for want. of more Magnificent Temples, they uſually enſbrine in ſome ſtately Exrthen Potſherds;) The Fugitives and Runaways believing theſe Deities able to prote&t them mm their Flight"
+  },
+  {
+   "id": "barbados/life/017",
+   "aspect": "religion",
+   "period": "1676",
+   "text": "Governor Atkins reported that the enslaved buried one another in the ground of the plantation where they died, with ceremonies of their own.",
+   "source_ids": [
+    "gapd_csp1675"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The negroes bury one another in the ground of the plantation where they die, not without ceremonies of their own"
   }
  ],
  "relations": [
@@ -1188,7 +1438,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "a plot was organized in 1675 to massacre the entire white popula- tion on a given day, and was only just discovered in time. A negro woman named Fortuna, belonging to Judge Hall, happening to overhear the conversation of two of the conspirators, reported the news to her master.” ‘Thelatter immediately informed Sir Jonathan Atkins, who had all the ringleaders secretly arrested. At a summary court consisting of a dozen field officers of militia and the island judges, ‘seaventeen were found guilty and executed, viz. six burnt alive, and eleven beheaded, their dead bodies being dragged through the streets . . . and afterwards were burned with those that were burned alive ’.? Subsequently, twenty-five more executions took place",
-   "recalled_part": "The leaders' Gold Coast origin comes from the 1676 pamphlet Great Newes from the Barbadoes, not opened here."
+   "recalled_part": "The leaders' Gold Coast origin comes from the 1676 pamphlet Great Newes from the Barbadoes, quoted in another item here."
   },
   {
    "id": "barbados/rel/009",
@@ -1256,6 +1506,339 @@
    "verification": "read_in_source",
    "evidence": "whatſoever ſhall be admitted as a Free-holder, or an Evidence in any ca- Mult rey een whatſoever, whoſe original extraction ſhall be proved to have been fro? lor. Negro, excepting only on the trial of Negroes and other Slaves",
    "recalled_part": "The year is inferred from the act's place in the volume, between laws of November 1720 and April 1722."
+  },
+  {
+   "id": "barbados/rel/013",
+   "parties": [
+    "English and other indentured servants",
+    "Barbados planters"
+   ],
+   "from": 1647,
+   "to": 1650,
+   "nature": "resistance",
+   "text": "Servants planned to kill their masters on one appointed day and take the island. One of them told his master, Justice Hetherfall, the day before. Eighteen leaders were put to death. Ligon blames “intolerable burdens”.",
+   "recalled_part": "Ligon gives no date. He lived on the island from 1647 to 1650, and historians usually put the plot in 1649.",
+   "source_ids": [
+    "ligon1657"
+   ],
+   "verification": "read_in_source",
+   "evidence": "of the intolerable burdens they labour d under) being fpread throughout the Hand '■> at the laft, fome amongft them, whole fpirits were not able to endure fuch fla\\ ery, refolved to break through it, or die in theaft ... a day was appointed to fall upon their Mafters, and cut all thdr throats, and by that means, to make themfelves not only freemen, but Mafters of the Hand. And fo clofely was this plot carried, as no dif- covery was made , till the day before they were to put it in aft : And then one of them , either by the failing of his courage > or fome new obligation from thelove of his Mafter,revealed this long plotted con- f piracy ... Juftice Hetherfall ( whofefervant this was ) fending Letters to all his friends, and they to theirs, and fo one to another, till they were all fe- cureds and , by examination , found out the greateft part of them 5 whereof eighteen of the principall men in the confpiracy , and they the fitft leaders and contrivers of the plot, were puc to death, for example to thereft"
+  },
+  {
+   "id": "barbados/rel/014",
+   "parties": [
+    "Enslaved Africans",
+    "Barbados planters"
+   ],
+   "from": 1647,
+   "to": 1650,
+   "nature": "enslavement",
+   "text": "Ligon asked why the enslaved had not risen, and gave three reasons. They were not allowed to touch weapons, the drills and gunfire of the militia frightened them, and they came from many parts of Africa and could not understand one another.",
+   "recalled_part": "This is the view of a man who ran a plantation. The plots of 1675 and 1692 show that such barriers could be overcome.",
+   "source_ids": [
+    "ligon1657"
+   ],
+   "verification": "read_in_source",
+   "evidence": "But there are three reafons that takeaway this wonder^ the one is,They are not fuffered to touch or handle any wea- pons: The other, That they are held in fuch awe and fla very, as they are fearfull to appear in any daring a& -, and feeing the mufteringof our men , and hearing their Gun-fhot , ( than which nothing is more terrible to them) theirfpirits are fubjugated to fo low a condition , as they dare not look up to any bold attempt. Befides thefe, there is a third reafon , which ftopsall defignes of that kind, and that is. They are fetch'd from feverall parts of Africa y who fpeake feverall langua- ges, and by that means, one of them underftands not another"
+  },
+  {
+   "id": "barbados/rel/015",
+   "parties": [
+    "Sambo, an enslaved man",
+    "Barbados planters"
+   ],
+   "from": 1647,
+   "to": 1650,
+   "nature": "law",
+   "text": "A man called Sambo asked to become a Christian. The plantation's master refused. By the laws of England, he said, a Christian could not be made a slave, and once Sambo was baptised he could no longer count him as one. Every planter on the island would curse him for opening “such a gap”.",
+   "source_ids": [
+    "ligon1657"
+   ],
+   "verification": "read_in_source",
+   "evidence": "poor Sambo defired much to be a Chriftian. But hisanfwer was, That the peo- ple of that Hand were governed by the Lawes of England) and by thofe Lawes, we could not make a Chriftian a Slave. I told him, my requeft was far different from that, for I defired him to make a Slave aChriftian. His anfwerwas, That it was true, there was a great difference in that : But, being once a Chriftian , he could no more account him a Slave, and fo lofe the hold they had of them as Slaves , by making them Chriftians; and by that means fhould open fuch a gap , as all the Planters in the Hand would curfe him"
+  },
+  {
+   "id": "barbados/rel/016",
+   "parties": [
+    "Indentured servants",
+    "Barbados planters"
+   ],
+   "from": 1661,
+   "to": 1661,
+   "nature": "law",
+   "text": "The servant act of 1661 punished mostly with extra time. Striking a master cost one more year. Every two hours' absence cost a day, up to three years in all. A master who turned out a sick servant was fined 2,200 pounds of sugar, and the servant went free if neglected.",
+   "recalled_part": "The act for enslaved people passed at the same sitting set whipping, branding and death, and no fixed end to their bondage.",
+   "source_ids": [
+    "acts1764"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ſhall lay violent hands upon his or her Maſter, Miſtreſs, or Overſeer, or any perſon put over them in Authority to govern them, and being thereof convicted before any of his Majeſty's Juſtices of the Peace of this Iſland, by the oath of one or more witneſſes, or by his or her own confeſſion, ſhall ſerve his or her ſaid Maſter or Miſtreſs, one whole year after his or her time, by indenture, cuſtom, or bargain be expired ... ſhall, for every two hours abſence, be adjudged, or ordered by the ſaid Juſtice, to ſerve his ſaid —— Maſter, or Miſtreſs one whole day, after his time by Indenture, or Cuſtom a is expired; ſo that the ſame do not in the whole exceed three years ... ſhall forfeit two thouſand and two hundred of ſuch Servants, pounds of Sugar ... the ſaid ſervant ſo neglected, or turned off, 2 den die, fach to be freed from his ſaid Maſter"
+  },
+  {
+   "id": "barbados/rel/017",
+   "parties": [
+    "English royalist prisoners",
+    "English government",
+    "Barbados planters"
+   ],
+   "from": 1655,
+   "to": 1659,
+   "nature": "forced_labour",
+   "text": "Marcellus Rivers and Oxenbridge Foyle petitioned Parliament for themselves and seventy other Englishmen, shipped to Barbados after a year in prison and landed on 7 May 1656. They said the ship's master sold them. They now worked at the sugar mills and furnaces, slept in sties and could be seized for a master's debts. One member warned that if Parliament let this pass, “our lives will be as cheap as those negroes”.",
+   "recalled_part": "They had been held as suspects after the royalist rising of 1655. The petition was read on 25 March 1659. It complains that this was done to freeborn Englishmen and says nothing of the Africans who worked beside them for life.",
+   "note": "The warning was Mr Boscawen's. Sir John Coplestone said he had sent the men as far as Plymouth on the Protector's order and knew no more. The merchant Noell said nobody was sent without consent, and that in Barbados “the work is mostly carried on by the Negroes”.",
+   "source_ids": [
+    "gapd_burton4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The petition of one Marcellus Rivers, and Oxenbridge Fayle, as well on the behalf of themselves as of three score and ten more freeborn,people of this nation now in slavery in the Barbadoes ... were all kept prisoners by the space of one whole year ... Being sadly arrived there on the May 7, 1656, the master of the ship sold your miserable petitioners ... they now generally grinding . at the mills and attending at the furnaces, or digging in this scorching island ... being boyght and sold still from one planter, t% another, or attached as ; Horses and beasts for the debts: of their masters, being whipped at the whipping-posts 1659. ] PARLIAMENTARY DIARY. Q54 (as rogues,) for their masters’ pleasure, and sleeping i in ‘sties worse than, hogs in England ... The work is mostly carried on by the Negroes ... If you pass this, our lives will be as cheap as those negroes"
+  },
+  {
+   "id": "barbados/rel/018",
+   "parties": [
+    "Scottish prisoners of war",
+    "English government"
+   ],
+   "from": 1650,
+   "to": 1659,
+   "nature": "forced_labour",
+   "text": "Major Knight told Parliament in 1659 that many of the Scots taken at Dunbar, Durham and Worcester had been sent to Barbados. He argued that hearing one petition would mean hearing them all.",
+   "recalled_part": "The battles of Dunbar and Worcester were in September 1650 and September 1651. He gave no number.",
+   "source_ids": [
+    "gapd_burton4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "What will you do with tke Scots taken at Dunbar, and at Durham and Worcester? Many of them were sent to Barbadoes. Will you hear all their petitions"
+  },
+  {
+   "id": "barbados/rel/019",
+   "parties": [
+    "English servants",
+    "Scottish servants",
+    "Irish servants",
+    "Enslaved Africans",
+    "Barbados planters"
+   ],
+   "from": 1675,
+   "to": 1675,
+   "nature": "forced_labour",
+   "text": "In 1675 the planters explained why they relied on enslaved Africans. Few English servants came, as there was no land to give them at the end of their time. The trade laws had cut off the Scots. The Irish they found “of small value”.",
+   "source_ids": [
+    "gapd_csp1675"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Formerly they were plentifully furnished with English and Scotch servants, but now they can get few English, having no lands to give at the end of their time, inter- course with Scotland is almost wholly cut off by the Act of Navigation, for men will not bring servants when they may bring no other commodities, and Irish servants they find of small value ; so that their whole dependent is on negroes"
+  },
+  {
+   "id": "barbados/rel/020",
+   "parties": [
+    "Enslaved Africans",
+    "Coffee, chosen as king",
+    "Barbados planters"
+   ],
+   "from": 1675,
+   "to": 1675,
+   "nature": "resistance",
+   "text": "A London pamphlet on the plot of 1675 says the men kept it even from their wives. They meant to crown Coffee, an old man from the Gold Coast, on 12 June. The writer put first the wish to be eased from the endless work they and their children were bound to, but said the plot no doubt had “many Complicated Causes” besides.",
+   "recalled_part": "Coffee is the English spelling of Kofi, an Akan name for a boy born on a Friday.",
+   "note": "The scan of this pamphlet is badly garbled around the names and the coronation.",
+   "source_ids": [
+    "gapd_newes"
+   ],
+   "verification": "read_in_source",
+   "evidence": "It could have its hopes of Succels in the general from nothing but their defire of being Eafed from that Continual Work, which by being Slaves, they and their Poſterity are lyable to: for ' Tet ſome ſay what they pleaſe, I am of the Opinion, That no man labours but by neceſſity ; Or hopes at laſt to gain that to live on which may give him reſt. Or whether it be my own Lazy Temper that preju- dices me in the Point or no, I cannot tell: But I am ſure in my Converſing with them, or Inquiring into ' the Natures and Deſires of that People, I could ne- ver find they deſingg- any thing ſo much as to have time for Play. But not to trouble our ſelves to gueſs, what ſhould Occaſion that, which no doubt beſides the former hath many Complicated Cauſes working in the dif- ferent Perſons Engaged init ... even from the knowledge: of their own. Wifes ... Coffee an Ancient Gold:Coſft Py —_— ve been-Crowned the 12th of Fune lat paſt"
+  },
+  {
+   "id": "barbados/rel/021",
+   "parties": [
+    "Quakers",
+    "Enslaved Africans",
+    "Barbados government"
+   ],
+   "from": 1676,
+   "to": 1678,
+   "nature": "law",
+   "text": "A law of April 1676 dealt with Black people found at Quaker meetings. If a Quaker owned them, anyone could seize them and keep half their value. If they belonged to no one present, anyone at the meeting could be sued for ten pounds a head. Ralph Fretwell was sued for £800 because eighty Black people had come to a meeting at his house. The jury acquitted him.",
+   "recalled_part": "Fretwell, a planter, had been a judge until he became a Quaker.",
+   "note": "The suit was dated March 1677. An act of April 1678, in Hall's collection of the laws, let the ten-pound suit be brought whoever owned the people present.",
+   "source_ids": [
+    "gapd_besse2",
+    "acts1764"
+   ],
+   "verification": "read_in_source",
+   "evidence": "any Negro or Negroes be found with the faid People called Quakers at any of their Meetings, and as Hearers of their c Preaching, that ſuch Negro or Negroes ſhall be forfeited, hat #5 10 /a, «© one Half to the Party or Parties that ſhall ſeize or ſue for ſuch Negro 0 “ Negroes (if the Negro or Negroes belong to any of the People called « akers) and the other Moiety to the publick Uſe of the ſaid Iſland ... doth not belong to any of « the Perſons preſent at the ſame Meeting, then may any Perſon or Perſons « bring an Action grounded upon this Statute againſt any Perſon preſent at the « {aid Meeting, at the Election of the Informer, for the Sum of ten Pounds « Sterling for every ſuch Negro and Negroes ... Fretwel!, who was proſecuted for eighty Negroes being preſent at a Meeting in his Houſe ... the Sum of eight Hundred Pounds Sterling, which he oweth and unjuſtly ... the Jury weighing all the Citcumſtances-of the Matter, uitted them, to the Diſappointment of their Enemies ... ſterling, for every ſuch Negro or Negroes, let the fame belong to Duakers or any others"
+  },
+  {
+   "id": "barbados/rel/022",
+   "parties": [
+    "William Edmundson, an Irish Quaker",
+    "Anglican clergy of Barbados",
+    "Enslaved Africans"
+   ],
+   "from": 1675,
+   "to": 1675,
+   "nature": "mission",
+   "text": "In 1675 a minister denounced William Edmundson, a visiting Quaker from Ireland, as a disguised Jesuit who would make the enslaved Christians and so make them rebels. Edmundson told the governor that knowing Christ would keep them from rebelling.",
+   "recalled_part": "The plot of 1675 had been found out a few months before.",
+   "source_ids": [
+    "gapd_besse2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "After the Meeting Prieſt Ramſey made a great Complaint againſt me, that „ I was a Zeſuit, came out of Ireland, pretending to be a Pyaker, and to make * the Negroes Chriſtians, but would make them Rebels, and rife and cut their * Throats ... I told him, I was a good Work 10 bring them 10 the Knowledge of God and Chriſt Jeſus, and 10 believe in him that died for them, and for all Men, and that would keep them from rebelling or cutting"
+  },
+  {
+   "id": "barbados/rel/023",
+   "parties": [
+    "George Fox",
+    "Quaker slaveholders",
+    "Enslaved Africans"
+   ],
+   "from": 1671,
+   "to": 1676,
+   "nature": "mission",
+   "text": "George Fox told Quaker slaveholders on the island to teach the people they had bought, and to let them marry before witnesses and stay together for life. He also said it would please God to free them after “a considerable term of years” of faithful service, and not empty-handed.",
+   "recalled_part": "Fox was in Barbados in 1671. The book printed what he said there. He did not call for slavery to end.",
+   "source_ids": [
+    "gapd_fox1676"
+   ],
+   "verification": "read_in_source",
+   "evidence": "it will doubtleſs be ve- ry acceptable to the Lord, 1t ſo be that Mafters of Fa- milies' here would d2zl ſo with their Servants, -the . Negroes and Zlacks, whom they have bought with their Money, to let them go free after a conſiderable Terin of Years, if they have ſerved them faithfully and when they go, and are. made free, /et rhexs wot go «way empty-hended ... ifany of yourNegrees defire to marry,let them . take anc another before I in the Preſence of God ... one Man and many Women, buta Man and a Woman, and they were to continue and conſort together as long as they lived"
+  },
+  {
+   "id": "barbados/rel/024",
+   "parties": [
+    "Enslaved Africans",
+    "Barbados planters"
+   ],
+   "from": 1670,
+   "to": 1680,
+   "nature": "enslavement",
+   "text": "Godwyn listed what owners did: castration, beheading, cutting off legs, and cropping ears, which they then made people broil and eat. He said they worked and starved people to death, and treated them worse than their cattle.",
+   "source_ids": [
+    "gapd_godwyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "treating their Slaves with far leſs Humanity than they do their Cattel ... as their Emaſculating -and Beheading them, their croping off their Ears ( which they uſually cauſe the Wretches to broyl, and then compel to eat them themſelves ) their Amputations of Legs ... their no leſs working than ſtarving them to Death"
+  },
+  {
+   "id": "barbados/rel/025",
+   "parties": [
+    "Jewish settlers",
+    "English merchants and planters",
+    "Barbados government"
+   ],
+   "from": 1675,
+   "to": 1688,
+   "nature": "law",
+   "text": "An act of 1675 let Jewish men “of Credit and Commerce” swear on the five books of Moses, but only in cases about trade. The slave act of 1688 said people without plantations should not add to the island's danger by keeping slaves to hire out. The limit it then set named only Jews: each one living in a port town could keep no more than one enslaved man or boy, unless the king had made him a denizen.",
+   "note": "An act of 1706, in the same volume, repealed the limit on slaves. The act on oaths is dated 18 February 1674/5 in the Calendar of State Papers.",
+   "source_ids": [
+    "acts1764"
+   ],
+   "verification": "read_in_source",
+   "evidence": "are Men of Credit and Commerce, ſhall from henceforth be freely admitted before all Judges, Juſtices and other Officers, in all Courts and Cauſes whatſoever, relating to Trade and Dealing, and not otherwiſe, to give their Teſtimony upon their Oaths, on the five books of Moſes ... that therefore ſuch who are not bound up by that neceſſity, in having Plantations of their own, or hired Land, may not increaſe the danger to this Ifland, by keeping Negroes or other Slaves to hire out to others ... no perſon of the Hebrew nation reſiding in any Sea-port Town o Hand, ſhall keep or employ any Negro or other Slave, be he Man or Boy, for any ule or ſervice whatſoever, more than one Negro or other Slave, Man or Boy, to be allowed to each of the perſons of the ſaid Na- tion, excepting ſuch as, are denizened by His Majeſty's Letter Patent"
+  },
+  {
+   "id": "barbados/rel/026",
+   "parties": [
+    "Kalinago of St Vincent and Dominica",
+    "Barbados colonists",
+    "Leeward Islands government"
+   ],
+   "from": 1681,
+   "to": 1681,
+   "nature": "alliance",
+   "text": "Barbados would not join the Leeward Islands' war on the Kalinago. Its people cut timber on the Kalinago islands and needed their goodwill. Sir Jonathan Atkins, lately its governor, told officials in London in 1681 that the island was “in amity with these Indians” and would never agree to destroy them.",
+   "source_ids": [
+    "gapd_csp1681"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Stapleton’s proposition to destroy the Indians in St. Vincent and Dominica, he remembers nothing of the matter, except a letter that Stapleton wrote him about the time of Colonel Warner's expedition, which imparted no particular method except a junction of the inhabitants of Barbados aud the Leeward Islands for the purpose. Barbados will never agree to do this, as they are in amity with these Indians and need their friendship when they go to cut wood"
+  },
+  {
+   "id": "barbados/rel/027",
+   "parties": [
+    "An enslaved man owned by Madam Sharp",
+    "Barbados government"
+   ],
+   "from": 1683,
+   "to": 1683,
+   "nature": "law",
+   "text": "An alarm of a rising late in 1683 turned out to be nothing. Four or five Black people were whipped all the same. One old man, who had seen Christians beating Black people and said that his people would soon serve the Christians so, was burnt alive.",
+   "note": "Told in a letter from Barbados of 18 December 1683, which puts the alarm “a fortnight or three weeks ago”.",
+   "source_ids": [
+    "gapd_csp1681"
+   ],
+   "verification": "read_in_source",
+   "evidence": "About a fortnight or three weeks ago a messenger came to my house at St. Michael’s about 2 a.m., knocked loudly at my door, and said that the whole of the leeward of the Island was in arms over some alarm, which he thought came of a negro rebellion ... nothing could be made out against the negroes except four or five bold insolent blacks, who were well whipped as an example, and one old negro belonging to Madam Sharp, who frightened his mistress by saying of some Christians, who were beating negroes, that the negroes ere long would serve the Christians so. For which he was sentenced to be burnt alive, and was put to death"
+  },
+  {
+   "id": "barbados/rel/028",
+   "parties": [
+    "Enslaved Africans",
+    "Indentured servants",
+    "Barbados government"
+   ],
+   "from": 1686,
+   "to": 1686,
+   "nature": "resistance",
+   "text": "In February 1686 the council feared a joint rising of enslaved people and white servants. It had Black people's houses in seven parishes searched for arms, and told owners to watch day and night.",
+   "recalled_part": "Historians have named Irish servants as the suspects. The minutes as printed say only “white servants”.",
+   "source_ids": [
+    "gapd_csp1685"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Order for the justices of seven parishes to search the negroes’ houses within their parishes for arms and ammunition, to secure the arms and such negroes as shall be suspected of au intention to rebel, there being signs of an insurrection of negroes and white servants. All masters within those parishes to kee good watches over their negroes day and night, and particularly on Sunday next"
+  },
+  {
+   "id": "barbados/rel/029",
+   "parties": [
+    "Enslaved Africans",
+    "Irishmen of Barbados",
+    "Barbados government"
+   ],
+   "from": 1692,
+   "to": 1692,
+   "nature": "resistance",
+   "text": "The inquiry of 1692 said the plotters had formed four regiments of foot and two of horse. An armourer in the magazine would supply weapons, and Irishmen would get the garrison drunk. Two men were hung alive in chains to starve and held out four days before promising to talk. The plotters feared the time after victory most, as they “could not have agreed upon a Government”.",
+   "source_ids": [
+    "gapd_csp1689"
+   ],
+   "verification": "read_in_source",
+   "evidence": "we condemned three negroes to be hung in chains on a gibbet till they were starved to death, and their bodies to be burned. The sentence was put in execution on two of them, who endured it for four days without making any confession, but then gave in and promised to confess on promise of life ... had increased their numbers to four regiments of foot and two of horse, the horses to be taken from their masters’ stables ... A negro, who is an armourer in the magazine, had promised to supply arms and ammunition ... was to gain five or six Irishmen who were to be sent into Needham’s Fort with money to buy drink for the 734 1692. Nov. 3. James City. Nov. 3. Nov. 3. COLONIAL PAPERS. matrosses ; and if that did not answer, the Irishmen were to admit them to the fort in force ... the most dangerous time as they could not have agreed upon a Government"
+  },
+  {
+   "id": "barbados/rel/030",
+   "parties": [
+    "Enslaved men convicted after the plot of 1692",
+    "Alice Mills",
+    "Barbados government"
+   ],
+   "from": 1693,
+   "to": 1693,
+   "nature": "law",
+   "text": "In January 1693 the council paid Alice Mills ten guineas for castrating forty-two Black men. The commissioners who tried the plotters had ordered it.",
+   "source_ids": [
+    "gapd_csp1693"
+   ],
+   "verification": "read_in_source",
+   "evidence": "payment of ten guineas to Alice Mills for castrating forty two negroes according to sentence of the Commissioners for trial of rebellious negroes"
+  },
+  {
+   "id": "barbados/rel/031",
+   "parties": [
+    "Indentured servants",
+    "Barbados planters"
+   ],
+   "from": 1695,
+   "to": 1695,
+   "nature": "forced_labour",
+   "text": "Governor Russell wrote in 1695 that servants left with about forty shillings when their time was up, and most sailed for other colonies. Those who stayed were “domineered over and used like dogs” and would not fight for the island. He proposed a vote for small landholders, so that candidates would court them with rum and fresh meat.",
+   "source_ids": [
+    "gapd_csp1693"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There is no encouragement given to white servants when their time is expired, for they have only about forty shillings given to them for all their services, and no other inducement to stay in the Island. The other Colonies offer so much encouragement that servants leave Barbados as soon as their term is ended ... They are domineered over and used like dogs, and this in time will undoubtedly drive away all the commonalty of the white people ... Another method might be to give all the commonalty who have two acres of land or four shillings a year freehold votes ... give the poor miserable creatures a little rum and fresh pro- visions and such things as would be of nourishment to them and make their lives more comfortable, in the hopes of getting their votes"
   }
  ],
  "mother_country": [
@@ -1481,7 +2064,7 @@
    "to": 1730,
    "value": 22769,
    "unit": "hogsheads a year",
-   "text": "Export to Great Britain as told to the House of Commons in 1730.",
+   "text": "Export to Great Britain as told to the House of Commons in 1730. An estimate, not a count: see the disputes.",
    "source_ids": [
     "schomburgk"
    ],
@@ -1520,6 +2103,90 @@
    "verification": "read_in_source",
    "evidence": "with Col. Venables to His- paniola and since to Jamaica, 3,300",
    "recalled_part": "The deaths are general knowledge."
+  },
+  {
+   "id": "barbados/flw/012",
+   "commodity": "sugar",
+   "from_place": "barbados",
+   "to_place": "england",
+   "from": 1770,
+   "to": 1770,
+   "value": 10498,
+   "unit": "hogsheads",
+   "text": "To Great Britain, with 3,524 tierces and 544 barrels. Of the hogsheads, just over half held clayed, or part-refined, sugar. Counting the tierces and barrels, most of the sugar was raw: clayed made up 44 per cent of the value. Jamaica sent more than five times as many hogsheads.",
+   "derived": true,
+   "formula": "5,349 clayed + 5,149 muscovado",
+   "source_ids": [
+    "gapa_campbell1774"
+   ],
+   "verification": "read_in_source",
+   "evidence": "5349 Hogfheads, Two Tierces of clayed Sugar at Twenty Pounds the Hogfhead and Fifteen Pounds the Tierce, 107,0101. 5149 Hogfheads, 3522 Tierces, 544 Barrels of Mufcovado Sugar at Seventeen Pounds Ten Shil¬ lings per Hogfhead, Twelve Pounds the Tierce, and Four Pounds the Barrel, 134,547 1. 10 s. The Total 311,0121. 5 s. Total of the like Goods to North America, 119,8281.4s.",
+   "note": "Digits checked: casks times price gives Campbell's printed value."
+  },
+  {
+   "id": "barbados/flw/013",
+   "commodity": "sugar",
+   "from_place": "barbados",
+   "to_place": "british_north_america",
+   "from": 1758,
+   "to": 1767,
+   "value": 2320,
+   "unit": "hogsheads a year, average",
+   "text": "To Philadelphia, Virginia and Maryland, New England, New York and Jersey, the Carolinas, Newfoundland and Bermuda. New England took the most, 700. About a tenth of the sugar went this way, but far more of the rum.",
+   "derived": true,
+   "formula": "22,320 in all (Schomburgk, after Frere) - 20,000 to Great Britain; the parts are 500 + 580 + 700 + 100 + 280 + 120 + 40",
+   "source_ids": [
+    "gapa_frere1768",
+    "gapa_frere1768a",
+    "schomburgk"
+   ],
+   "verification": "read_in_source",
+   "evidence": "580 hhds. of ſugar, } goo hhds, of ſugar, F | to Philadelphia, 2580 of rum, to Virginia and Maryland. 22 of molaſſes, bh 2200 hhds. of ſugar, and 7000 of rum, are ſuppoſed to be conſumed annually in the iſland. An hhd. of ſugar weighs from twelve to ſixteen hundred weight; an hhd. of rum con- tains 100 gallons, The cotton trade has been much negle&- ed; from a proper tupply of cotton, the inhabitants might manufacture ſome parts of their apparel, and thus the lower ſort of the people might be uſefully employed. 700 hhds. 123 f 70 hhds. of _ 2020 of rum, to New England, 50 of molaſſes, 459 of rum to New York and Jerſey. 280 hhds. of ſugar, 1050 of rum, 120 hhds, of ſugar, 1500 of rum, 20 of molaſſes, 40 hhds. of ſugar, | 180 of rum, to N. and 8. Carolina, f to Newfoundland. 100 bhds. of ſugar, | j to Bermudas.",
+   "more_evidence": [
+    {
+     "source_id": "schomburgk",
+     "evidence": "taking an average of the preceding ten years, amounted to 22,320 hogs- heads of sugar (of twelve to sixteen hundred- weight)"
+    },
+    {
+     "source_id": "gapa_frere1768",
+     "evidence": "Shipped toLondon, Briſtol, 20000 hhds, of ſugar, Liverpool,"
+    },
+    {
+     "source_id": "gapa_frere1768a",
+     "evidence": "500 hhds of fugar, 1650 hhds of rum, ro of molaflcs, 580 hhds. of fugar, 2580 of rum, 22 of molafles, 700 hhds. of fugar 2020 of rum, 50 of molafles, 100 hhds. of fugar, 450 of rum"
+    }
+   ],
+   "ocr": "The scan has \"goo hhds\" for the 500 hogsheads sent to Philadelphia. The first edition's scan prints a clear 500."
+  },
+  {
+   "id": "barbados/flw/014",
+   "commodity": "sugar",
+   "from_place": "barbados",
+   "to_place": "british_north_america",
+   "from": 1726,
+   "to": 1730,
+   "value": 685682,
+   "unit": "pounds weight a year, four-year average",
+   "text": "From Lady Day (25 March) 1726 to Lady Day 1730. By year: 645,674, 650,973, 896,935 and 549,147 lb. About 6,100 cwt a year, against some 203,000 cwt a year to England. The customs office made up the account from the books of the 4½ per cent export duty, so it shows declared sugar only.",
+   "derived": true,
+   "formula": "2,742,729 lb / 4 years",
+   "normalized": {
+    "value": 311,
+    "unit": "tonnes",
+    "formula": "685,682 lb x 0.000453592 t"
+   },
+   "source_ids": [
+    "pitman",
+    "gapa_csp1732"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Lady Day Lbs. Lbs. Lbs. Lbs. Lbs. 1726-27 645674 182076 19850 170627 19200 1727-28 650973 180673 79350 222409 52850 1728-29 896935 487853 131300 333144 28550 1729-30 549147 204432 81029 61890 19000 2742729",
+   "more_evidence": [
+    {
+     "source_id": "gapa_csp1732",
+     "evidence": "The ac(;(nint of Barbados and the Leeward Islands was prepared from the accounts of the 4j p.c."
+    }
+   ]
   }
  ],
  "events": [
@@ -1725,6 +2392,19 @@
    ],
    "verification": "read_in_source",
    "evidence": "we will never be so unthankful to the Netherlands for their former help and assistance, as to deny or forbid them, or any other Nation, the freedom of our harbours"
+  },
+  {
+   "id": "barbados/quo/007",
+   "text": "I might as well Baptize a Puppy, as a certain young Negro, the Mother whereof was a Christian",
+   "author": "Morgan Godwyn, reporting what a woman of the island told him",
+   "work": "The Negro's and Indians Advocate",
+   "year": 1680,
+   "context": "Godwyn, an Anglican minister, had asked planters to let him baptise the enslaved. The speaker was a regular churchgoer who had her own children baptised.",
+   "source_ids": [
+    "gapd_godwyn"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Anothet time it was told me with no ſmall Paſſion and Vehemency, and that by a Religious Perſon ( for fo in all things elſe ſhe appeared ), that I might as well Baptize a Puppy, as a certain 'young Negro, the Mother whereof Was a Chriſtizn, and for ought I know ( notwith- Nanding her Complexion ) as dear 20 God"
   }
  ],
  "sources": [
@@ -1886,25 +2566,180 @@
    "citation": "Linford D. Fisher, \"'Dangerous Designes': The 1676 Barbados Act to Prohibit New England Indian Slave Importation\", William and Mary Quarterly (2014) (seen only through search results)",
    "type": "secondary",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5654607"
+  },
+  {
+   "id": "gapa_csp1702",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1702, no. 97: the Board of Trade to the House of Commons, 5 February 1702, with abstracts of exports [C.O. 389/17]",
+   "type": "primary",
+   "ref": "ia:calendarofstatep1702grea",
+   "url": "https://archive.org/details/calendarofstatep1702grea"
+  },
+  {
+   "id": "gapa_csp1724",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1724-1725, no. 382 v: Governor Henry Worsley's replies to queries from the Board of Trade, 1724",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1724-1725",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1724-1725"
+  },
+  {
+   "id": "gapa_ashley1743",
+   "citation": "John Ashley, Memoirs and Considerations concerning the Trade and Revenues of the British Colonies in America, Part II (London, 1743), pp. 38-45, 53, 60 and 64-66, and Appendix VIII, p. 123",
+   "type": "primary",
+   "ref": "ia:memoirsconsidera02ashl",
+   "url": "https://archive.org/details/memoirsconsidera02ashl"
+  },
+  {
+   "id": "gapa_robertson1732",
+   "citation": "[Robert Robertson], A Detection of the State and Situation of the Present Sugar Planters of Barbadoes and the Leeward Islands (London, 1732), p. 18, quoting an earlier pamphlet",
+   "type": "primary",
+   "ref": "ia:detectionofstate00robe",
+   "url": "https://archive.org/details/detectionofstate00robe"
+  },
+  {
+   "id": "gapa_campbell1774",
+   "citation": "John Campbell, A Political Survey of Britain, vol. 2 (London, 1774), pp. 666-690, notes giving the exports of each island in 1770",
+   "type": "primary",
+   "ref": "ia:b30413552_0002",
+   "url": "https://archive.org/details/b30413552_0002"
+  },
+  {
+   "id": "gapa_frere1768a",
+   "citation": "[George Frere], A Short History of Barbados, from its First Discovery and Settlement, to the End of the Year 1767, first edition (London: J. Dodsley, 1768), p. 114",
+   "type": "primary",
+   "ref": "ia:ashorthistoryba00frergoog",
+   "url": "https://archive.org/details/ashorthistoryba00frergoog"
+  },
+  {
+   "id": "gapa_frere1768",
+   "citation": "[George Frere], A Short History of Barbados, new edition, corrected and enlarged (London: J. Dodsley, 1768), pp. 122-123",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_a-short-history-of-barba_frere-george_1768",
+   "url": "https://archive.org/details/bim_eighteenth-century_a-short-history-of-barba_frere-george_1768"
+  },
+  {
+   "id": "gapa_csp1732",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1732, no. 76 i (sugar imported into England by island, 1727-1730) and no. 98 i-ii (sugar, rum and molasses shipped to the northern colonies, 1726-1730)",
+   "type": "primary",
+   "ref": "ia:calendarofstatep1732grea",
+   "url": "https://archive.org/details/calendarofstatep1732grea"
+  },
+  {
+   "id": "gapa_evidence1775",
+   "citation": "The Evidence Delivered on the Petition Presented by the West-India Planters and Merchants to the Hon. House of Commons (London, 1775): George Walker, agent for Barbados, pp. 27-28 and 31-33, and John Ellis, planter of Jamaica, p. 48",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_the-evidence-delivered-o_1775",
+   "url": "https://archive.org/details/bim_eighteenth-century_the-evidence-delivered-o_1775"
+  },
+  {
+   "id": "gapa_sheffield1784",
+   "citation": "John Lord Sheffield, Observations on the Commerce of the American States (Dublin: P. Byrne, 1784), appendix: account of all sugar, rum and coffee imported into and exported from Great Britain, Christmas 1772 to Christmas 1773, by country, signed by John Tomkyns and Richard Gardner of the custom houses in London and Edinburgh",
+   "type": "primary",
+   "ref": "ia:cihm_41941",
+   "url": "https://archive.org/details/cihm_41941"
+  },
+  {
+   "id": "gapa_sheffield1784b",
+   "citation": "John Lord Sheffield, Observations on the Commerce of the American States (London: J. Debrett, 1784), the same account",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784_0",
+   "url": "https://archive.org/details/bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784_0"
+  },
+  {
+   "id": "gapd_burton4",
+   "citation": "Diary of Thomas Burton, Esq., Member in the Parliaments of Oliver and Richard Cromwell, from 1656 to 1659, ed. J. T. Rutt, vol. 4 (London, 1828)",
+   "type": "primary",
+   "ref": "ia:india.history.resource.35589",
+   "url": "https://archive.org/details/india.history.resource.35589"
+  },
+  {
+   "id": "gapd_csp1675",
+   "citation": "W. N. Sainsbury (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1675-1676, also Addenda 1574-1674 (London, 1893). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1675-1676",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1675-1676"
+  },
+  {
+   "id": "gapd_newes",
+   "citation": "Great Newes from the Barbadoes, or, A True and Faithful Account of the Grand Conspiracy of the Negroes against the English (London, 1676). Anonymous pamphlet; the scan is poor",
+   "type": "primary",
+   "ref": "ia:bim_early-english-books-1641-1700_great-newes-from-the-bar_1676",
+   "url": "https://archive.org/details/bim_early-english-books-1641-1700_great-newes-from-the-bar_1676"
+  },
+  {
+   "id": "gapd_besse2",
+   "citation": "Joseph Besse, A Collection of the Sufferings of the People Called Quakers, vol. 2 (London, 1753). Prints laws, letters and court papers",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_a-collection-of-the-suff_besse-joseph_1753_2",
+   "url": "https://archive.org/details/bim_eighteenth-century_a-collection-of-the-suff_besse-joseph_1753_2"
+  },
+  {
+   "id": "gapd_fox1676",
+   "citation": "George Fox, Gospel Family-Order, Being a Short Discourse Concerning the Ordering of Families, both of Whites, Blacks and Indians (1676)",
+   "type": "primary",
+   "ref": "ia:bim_early-english-books-1641-1700_gospel-family-order-_fox-george-elder_1676",
+   "url": "https://archive.org/details/bim_early-english-books-1641-1700_gospel-family-order-_fox-george-elder_1676"
+  },
+  {
+   "id": "gapd_godwyn",
+   "citation": "Morgan Godwyn, The Negro's and Indians Advocate, Suing for their Admission into the Church (London, 1680). By an Anglican minister who had served in Barbados",
+   "type": "primary",
+   "ref": "ia:bim_early-english-books-1641-1700_the-negros-indians-ad_godwin-morgan_1680",
+   "url": "https://archive.org/details/bim_early-english-books-1641-1700_the-negros-indians-ad_godwin-morgan_1680"
+  },
+  {
+   "id": "gapd_csp1681",
+   "citation": "J. W. Fortescue (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1681-1685 (London, 1898). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1681-1685",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1681-1685"
+  },
+  {
+   "id": "gapd_csp1685",
+   "citation": "J. W. Fortescue (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1685-1688 (London, 1899). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1685-1688",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1685-1688"
+  },
+  {
+   "id": "gapd_csp1689",
+   "citation": "J. W. Fortescue (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1689-1692 (London, 1901). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1689-1692",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1689-1692"
+  },
+  {
+   "id": "gapd_csp1693",
+   "citation": "J. W. Fortescue (ed.), Calendar of State Papers, Colonial Series: America and West Indies, January 1693 - 14 May 1696 (London, 1903). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:colonialrecordsc14greauoft",
+   "url": "https://archive.org/details/colonialrecordsc14greauoft"
   }
  ],
  "disputes": [
   "White population in the 1640s and 1650s: Ligon says 50,000 besides Africans, which Pitman calls 'surely an exaggeration'. The 1643-45 reports count only 18,300 to 18,600 men, and Harlow doubles that to about 37,000. We chart 1636 and 1655 and leave the 1640s as men only.",
   "Enslaved population in the 1660s: an anonymous writer says above 50,000 in 1666, Willoughby 40,000 in 1668, and the name lists 33,184 in 1673 with perhaps a third hidden. A fall is unlikely; the counts differ in method.",
   "1684: Schomburgk's copy of Dutton's survey gives 17,187 free people and 2,381 servants (19,568). Harlow prints 23,624 whites and 46,502 enslaved from another manuscript. Schomburgk's parish figures add up, so we use them.",
-  "Enslaved population after 1710 rests on poll-tax lists that owners kept short. For 1748 the list says 47,025 and the governor 68,000. When registration began in 1817 it found 5,000 more people than anyone had supposed.",
+  "Enslaved population after 1710 rests on poll-tax lists that owners kept short. When registration began in 1817 it found 5,000 more people than anyone had supposed. The years around 1750 have a dispute of their own, below.",
   "Whites in 1734: Pitman's printed total (16,113) is 2,000 below the sum of its own parts (18,113). The same figure appears in two scans, so it is his slip or his source's.",
   "Free people of colour, 838: Watson gives it for 1786, Pitman's table for 1783, and Pitman's text has 1,838 for 1786. The last looks like a slip.",
   "Africans landed: Handler and Lange estimate 352,884 for 1651-1807 and Curtin 368,200; SlaveVoyages now gives about 467,000 for 1651-1825. The new figure counts people later shipped on to other colonies, which probably explains part of the gap.",
   "Who brought sugar: Harlow credits planters copying Pernambuco, Handler and Lange Dutchmen from Brazil. Recent historians give more weight to English merchants' money and stress that servants and Africans already worked together on large farms before sugar (general knowledge, not checked here).",
-  "Exports in 1785: hogsheads grew heavier over the century, from about 12 to 16 hundredweight, so the counts overstate the early trade against the later one."
+  "Exports in 1785: hogsheads grew heavier over the century, from about 12 to 16 hundredweight, so the counts overstate the early trade against the later one.",
+  "The 22,769 hogsheads of 1730 is not a count. It is 17,077 hogsheads landed in London plus a guessed third for the other ports. Later writers, including Edwards and Young, repeat it and move it to 1736. The customs figure for 1730 is 250,075 cwt, about 19,000 hogsheads of 13 cwt.",
+  "Exports to Britain around 1758-67: the first edition of Frere's Short History (1768, p. 114; archive.org scan ashorthistoryba00frergoog) has 22,000 hogsheads a year. The corrected edition of the same year (p. 122) has 20,000. Only 20,000 fits the total of 22,320 that Schomburgk took from the book.",
+  "Exports in the 1760s and 1770s: Frere has 22,320 hogsheads a year for about 1758-1767, all destinations. The island's agent told the Commons in 1775 that about 15,000 common hogsheads was the average of many years, going by the 4½ per cent duty. Customs weighed 110,911 cwt from Barbados into Great Britain in 1773, which is 8,500 hogsheads of 13 cwt or 11,000 of 10. Trade with North America, and duty taken on less than the true weight, may explain part of the gap. We show all three and prefer the customs weight.",
+  "Enslaved people about 1750. Governor Grenville, who sent the list of 1748 (47,025), thought it too small and put the Black population at 68,000. Governor Robinson had guessed 70,000 in 1747. The census of 1757 found 63,645, and the deputy secretary wrote on it that everyone allowed it to be \"a very imperfect List\" that fell short of the real number. In 1762 the governor's letter had something over 70,000. A figure of 69,870 for 1753 is often repeated, but it goes back to Schomburgk, who prints it without a source, so it adds no weight. We think 60,000 to 70,000 people were enslaved here around 1750 and that 47,025 is too low."
  ],
  "gaps": [
-  "No sugar tonnage for 1650-1700 was found. David Eltis, 'New Estimates of Exports from Barbados and Jamaica, 1665-1701' (William and Mary Quarterly, 1995), would supply it; only its title was seen.",
-  "The text of the 1661 slave act was not opened. A transcription is on the University of New Brunswick's Slavery and Freedom Laws site, which could not be opened here. Our legal quotations come from the 1688 act.",
+  "No sugar tonnage for 1650-1698 was found. An export list in casks, for March 1699 to March 1700, is the first we have. David Eltis, 'New Estimates of Exports from Barbados and Jamaica, 1665-1701' (William and Mary Quarterly, 1995), would supply it; only its title was seen.",
+  "The text of the 1661 slave act was not opened; only a few words of it were seen, in a search result. A transcription is on the University of New Brunswick's Slavery and Freedom Laws site, which could not be opened here. What we say about the law on enslaved people comes mainly from later acts, above all that of 1688. The act of 1661 on servants was read, in Hall's collection of the laws (1764).",
   "No words of an enslaved person from Barbados before 1800 were found. All testimony here is by planters, officials and visitors. The burials at Newton plantation, studied by Handler and Lange, are the nearest thing to direct evidence.",
   "Deaths and births of the enslaved are not known for the island before 1817. Plantation books, such as those of Codrington and Newton, would give a sample.",
   "How many captives were shipped on from Bridgetown before 1788 is not established here. The SlaveVoyages intra-American database would help.",
-  "Numbers of Indian people enslaved in Barbados are unknown; they were counted with Africans. Fisher's 2014 article is the place to start."
+  "Numbers of Indian people enslaved in Barbados are unknown; they were counted with Africans. No count was found in the calendars of state papers for 1625-1700. The returns of 1679-80, at Kew (CO 1/44), may list some. Fisher's 2014 article and Handler's study (Caribbean Studies, 1969) are the places to start; Handler's could not be opened.",
+  "The weight of sugar Barbados sent to Britain is known year by year only for 1727-1730 and 1773. That yearly weight is what is missing for 1731-1772 and 1774-1775. In between there are averages, casks for 1770, and the duty on sugar sent to North America in 1745-1751. The accounts of the 4½ per cent duty, in the Treasury papers at Kew (T 38 and T 64), and Customs 3 should give more years.",
+  "Free people of colour in the 1750s. The return for 1748 has 107 and the next number we have is for 1768 (448). Pitman's table leaves the column empty for 1757 and 1762. The originals are in C.O. 28 at the National Archives, Kew.",
+  "The questioning of the people accused in the plots of 1675 and 1692 is known here only from officials’ summaries and a pamphlet. The papers at Kew (CO 28 and CO 31) should hold more.",
+  "The evidence that Irish servants and enslaved Africans planned a rising together in 1686 is one short council minute, and it says only “white servants”. The full minutes, in the Barbados Department of Archives and at Kew (CO 31), were not seen."
  ]
 }

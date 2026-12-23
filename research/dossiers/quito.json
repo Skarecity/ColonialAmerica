@@ -1,7 +1,7 @@
 {
  "id": "quito",
  "id_counter": {
-  "obs": 50,
+  "obs": 52,
   "eco": 9,
   "life": 15,
   "rel": 15,
@@ -217,7 +217,7 @@
    "value": 10500,
    "unit": "Native workers on ordinary turns, bringing firewood and fodder",
    "scope": "Quito city",
-   "note": "Another 2,000 a year were sent for three summer months to put up buildings. The two may overlap over a year. Do not chart. The figure looks far too high beside about 1,000 men for the same service about 1592, and it may be a misprint for 1,500. See disputes.",
+   "note": "Another 2,000 a year were sent for three summer months to put up buildings. The two may overlap over a year. Do not chart: we cannot tell what the 10,500 counts. It may be a year's total, because two other reports in the same volume say these men changed every two months; that would mean about 1,750 at a time. Or it may be a misprint for 1,500. About 1592 the same service took 1,000 men at a time. See disputes.",
    "source_ids": [
     "relgeo3"
    ],
@@ -625,7 +625,7 @@
    "value": 26442,
    "unit": "persons (\"Indios\")",
    "scope": "Latacunga district, 14 towns",
-   "note": "Year approximate.",
+   "note": "Year approximate. Silvestre's lists of about 1778-79 give 38,027 Native people for the same district. The two do not fit, and this earlier count may have missed many.",
    "source_ids": [
     "vireyes_ng"
    ],
@@ -635,12 +635,12 @@
   {
    "id": "quito/obs/041",
    "metric": "population",
-   "group": "other",
+   "group": "n/a",
    "year": 1772,
    "value": 44448,
    "unit": "\"vecinos of all classes\"",
    "scope": "Latacunga district, 14 towns",
-   "note": "The text sets them apart from the 26,442 Native people. It is not clear whether they are householders or all persons. Year approximate. Do not chart. Both printed copies agree, but the number looks too high for one district. See disputes.",
+   "note": "Printed beside 26,442 Native people. It cannot mean 44,448 non-Native people on top of them: Silvestre's lists of about 1778-79 give the district 49,871 people in all, only about 11,900 of them not Native. It may be the whole population, or a misprint. Two scans of the same 1869 edition agree. Year approximate. Do not chart. See disputes.",
    "source_ids": [
     "vireyes_ng"
    ],
@@ -777,6 +777,37 @@
    ],
    "verification": "read_in_source",
    "evidence": "A miserable pittance of fourteen dollars a year is the wages of a man who works in this cloth manufactory ; and ten SOUTH AMERICA. 267 that of him who tends a flock of sheep ; and for this miserable pay they are subject to the whip and to other corporal punishments"
+  },
+  {
+   "id": "quito/obs/051",
+   "metric": "population",
+   "group": "total",
+   "year": 1778,
+   "value": 49871,
+   "unit": "persons",
+   "scope": "Latacunga district, 13 towns",
+   "note": "Parish lists of about 1778-79. Men and women add up exactly. The four classes add to 49,919, the total of the 1779 parish roll in Manuel Lucena Salmoral's article (seen as a search result); the gap of 48 is the number of priests and friars.",
+   "source_ids": [
+    "silvestre",
+    "lucena_1994"
+   ],
+   "verification": "read_in_source",
+   "evidence": "trece Poblaciones, que eomprebenden 49,871. Almas. Las 24,498 Hombres: y las 25373 Mugeres"
+  },
+  {
+   "id": "quito/obs/052",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1778,
+   "value": 38027,
+   "unit": "persons (\"Yndios\")",
+   "scope": "Latacunga district, 13 towns",
+   "note": "Parish lists of about 1778-79: 18,735 males and 19,292 females, which add up exactly. Part of the 49,871.",
+   "source_ids": [
+    "silvestre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Yndios 38,027: y de ellos Varones 18,735. 385 Libres: y de ellos Varones 197; y 14 Esclavos Varones"
   }
  ],
  "economy": [
@@ -1329,9 +1360,10 @@
    "nature": "resistance",
    "from": 1764,
    "to": 1777,
-   "text": "Riobamba rose in 1764 against a new head count and tribute list, with talk of an \"Indian kingdom\". Otavalo's far more violent rising of 1777 was aimed at the spread of obrajes.",
+   "text": "Riobamba rose in 1764 against a new head count and tribute list, with talk of an \"Indian kingdom\". A review links Otavalo's far more violent rising of 1777 to the spread of obrajes; the book written from the trial records has it start with fear of a customs tax.",
    "source_ids": [
-    "macias"
+    "macias",
+    "moreno_yanez"
    ],
    "verification": "search_snippet"
   }
@@ -1572,23 +1604,28 @@
   {
    "id": "quito/evt/006",
    "year": 1764,
+   "date": "7 March 1764",
    "title": "Riobamba rises against the head count",
-   "text": "Native people of Riobamba rose against a new count of tribute payers.",
+   "text": "Native people of Riobamba rose in March 1764 while an official was counting the province. He broke off the count.",
    "source_ids": [
-    "macias"
+    "moreno_yanez"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Concluidas éstas pasó al pueblo de Calpi, donde dio término a la visita el 7 de marzo de 1764 y, próximo a salir para Licán, acaeció la sublevación en la Villa, mo¬ tivo por el que suspendió la visita y numeración"
   },
   {
    "id": "quito/evt/007",
    "year": 1765,
    "title": "Rebellion of the Barrios",
-   "text": "Quito's neighbourhoods rose in one of the largest city revolts of eighteenth-century Spanish America. It took a military expedition to restore royal authority fully.",
-   "recalled_part": "The causes were a new customs house for the sales tax and a royal monopoly on cane brandy.",
+   "text": "Quito's neighbourhoods rose in May 1765 against a royal monopoly and a higher sales tax. For the time being the government gave up both.",
+   "note": "The same book says that President Zelaya came with troops to pacify the neighbourhoods. The abstract of McFarlane's article, not opened, calls the revolt one of the largest in a city of eighteenth-century Spanish America.",
+   "recalled_part": "The monopoly was on cane brandy.",
    "source_ids": [
+    "moreno_yanez",
     "mcfarlane"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "comisionó en Quito a José Díaz Herrera, persona diligente, que estableció el estanco de manera tan arreglada que aumentó las entradas de la Real Hacienda y el descon¬ tento en los vecinos de la ciudad. Este motivo y el aumento en los derechos de alcabala exaltaron los ánimos y condujeron en mayo de 1765 al levantamiento de los barrios de Quito 5 , por lo que el gobierno colonial renunció por el momento a la introducción de es¬ tas medidas financieras"
   },
   {
    "id": "quito/evt/008",
@@ -1601,22 +1638,30 @@
   {
    "id": "quito/evt/009",
    "year": 1768,
+   "date": "25 April 1768",
    "title": "Rising at San Ildefonso",
-   "text": "Native people of Pelileo rose at the San Ildefonso obraje.",
+   "text": "Native workers at the San Ildefonso workshop rose in April 1768. They had been given more work and refused advances. The administrator had also punished people, and they killed him.",
+   "note": "The administrator had two brothers and their mother flogged, a hundred lashes each. The court at Quito passed sentence on 6 February 1770. Manuel Pombosa, the brothers Felipe and Romualdo Llagua and their mother, Bárbara Sinaylín, were hanged (same book, pp. 117-128).",
    "source_ids": [
+    "moreno_yanez",
     "corr"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Marcela Tasi, también una de las castigadas por el Administrador, hirió el rostro a Gerónimo Ruiz con un cuchillo que llevaba atado en un palo, acción que animó a los tumultuados a asesinar al Admi¬ nistrador … Semanas antes de los sucesos del 25 de abril de 1768, provo¬ cóse una contienda motivada por el aumento de “tareas” en las de¬ pendencias de San Ildefonso y denegación de “socorros”"
   },
   {
    "id": "quito/evt/010",
    "year": 1777,
+   "date": "9 November 1777",
    "title": "Otavalo rises",
-   "text": "A much more violent rising shook Otavalo, aimed at the spread of the obrajes.",
+   "text": "On Sunday 9 November 1777 Native women in Cotacachi warned that a paper about the customs tax was to be read at mass and must be opposed. The rising spread to Otavalo, where three textile workshops were wrecked and looted.",
+   "note": "The first passage is about Cotacachi. The paper was a church order to register everyone. Haciendas and 18 houses of Spaniards and mestizos were wrecked too (same book, pp. 157 and 172). A review abstract (Macías, 2025) links the rising to the spread of the obrajes.",
    "source_ids": [
+    "moreno_yanez",
     "macias"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "mayor del domingo 9 de noviembre de 1777. Acudían a la celebración litúrgica no sólo los feligreses indí¬ genas, sino también los vecinos blancos del pueblo; aquéllos se reu¬ nieron, como de costumbre, antes de la misa en la doctrina, momen¬ tos que aprovecharon varias mujeres indígenas para divulgar entre los presentes la noticia de que durante la ceremonia religiosa se inten¬ taba leer un papel sobre la aduana, a lo que había que oponerse … Fueron destruidos y saquea¬ das sus pertenencias, sin exceptuar las casas de los sirvientes, los si¬ guientes obrajes: de Otavalo, cuyo propietario era el Marqués de Vi¬ lla Orellana; de Peguche, perteneciente a Miguel de Jijón y arrendado por el Marqués; y el de la Laguna, bajo la administración de Tempo¬ ralidades"
   },
   {
    "id": "quito/evt/011",
@@ -1865,6 +1910,26 @@
    "citation": "Jean-Pierre Tardieu, article on the San Ildefonso obraje, 1665-66, Revista de Indias (2012), doi 10.3989/revindias.2012.017; abstract seen",
    "type": "secondary",
    "url": "https://openalex.org/W1996681466"
+  },
+  {
+   "id": "silvestre",
+   "citation": "Francisco Silvestre, Descripción del Reyno de Santa Fé de Bogotá (written 1789; parish lists mostly of 1778-79). Silvestre was secretary of the viceroyalty",
+   "type": "primary",
+   "ref": "ia:descripcion-del-reyno-de-santa-fe-de-bogota",
+   "url": "https://archive.org/details/descripcion-del-reyno-de-santa-fe-de-bogota"
+  },
+  {
+   "id": "lucena_1994",
+   "citation": "Manuel Lucena Salmoral, 'La población del reino de Quito en la época de reformismo borbónico: circa 1784', Revista de Indias 54, no. 200 (1994), 33-82, doi 10.3989/revindias.1994.i200.1134. Seen as a search result only.",
+   "type": "secondary",
+   "url": "https://revistadeindias.revistas.csic.es/index.php/revistadeindias/article/download/1270/1662/2085"
+  },
+  {
+   "id": "moreno_yanez",
+   "citation": "Segundo E. Moreno Yánez, Sublevaciones indígenas en la Audiencia de Quito, 3rd ed. (Quito, 1985); written from the trial records in the national archive at Quito",
+   "type": "secondary",
+   "ref": "ia:sublevaciones-indigenas-en-la-audiencia-de-quito",
+   "url": "https://archive.org/details/sublevaciones-indigenas-en-la-audiencia-de-quito"
   }
  ],
  "disputes": [
@@ -1875,7 +1940,8 @@
   "Date of the great earthquake. Rodríguez Docampo's text gives 1582 in one place and 1587 in another. 1587 is used here because he ties it to the epidemic of July 1587 to March 1588.",
   "Cañari losses. One 1582 witness says 50,000 fell to 3,000 before the Spaniards arrived, all through the Inka civil war. Others in the same report blame earlier wars and epidemics. Blaming the Inka also suited people who wanted favour from Spain.",
   "Victims of 2 August 1810. Stevenson says 72 prisoners were in the cells and two escaped. He was friendly to the junta, and we did not check his number against the official lists.",
-  "Two suspect prints. The 1583 report gives 10,500 draft workers for firewood and fodder in Quito city, against about 1,000 for the same service about 1592; the same editor prints numbers in a mixed style, and 1,500 may be meant. The 1772 report gives 44,448 'vecinos' beside 26,442 Native people in Latacunga. We could not check either against the manuscript, and we do not chart them."
+  "Draft workers in Quito city. The report of about 1583 gives 10,500 men on 'ordinary' turns for firewood and fodder, against 1,000 for the same service about 1592. The number may be right and count a whole year: the reports of 1573 and about 1592 both say the men changed every two months, and a year's total of 10,500 would be about one in five of the 50,000 tribute payers of 1573. That is our reading, not a statement in the source. It may also be a misprint for 1,500. We read only the 1897 edition. Pilar Ponce Leiva's modern edition of the Quito reports (CSIC, Madrid, 1991, vol. 1), which we could not open, or the manuscript would be the place to check it. We could not confirm that her volume prints this report. We do not chart it.",
+  "Latacunga in 1772. The anonymous report of that year gives 26,442 Native people and 44,448 'vecinos of all classes'. Two scans of the one 1869 edition both show 44,448, so it is not a scanning error; the edition itself may be wrong. Silvestre's lists of about 1778-79 give 49,871 people in all, 38,027 of them Native, so 44,448 cannot be the non-Native people. It may be everyone, or a misprint. The report's own tables or a modern edition (Colmenares, Relaciones e informes, 1989) would settle it; neither could be opened. We do not chart it."
  ],
  "gaps": [
   "No count of the whole Audiencia by caste. Censuses were taken between 1776 and 1785, but we could not open them. Lucena Salmoral warns that their sums rarely agree. His article in Revista de Indias (1994) and Martin Minchom's The People of Quito, 1690-1810 would settle this.",

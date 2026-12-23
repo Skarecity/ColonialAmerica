@@ -1,7 +1,7 @@
 {
  "id": "massachusetts",
  "id_counter": {
-  "obs": 50,
+  "obs": 53,
   "eco": 10,
   "life": 15,
   "rel": 15,
@@ -400,7 +400,7 @@
    "value": 550,
    "unit": "persons",
    "scope": "Province of Massachusetts Bay",
-   "note": "Governor Dudley's figure for \"Negro Servants\", 1 October 1708. The standard table gives 1,310 for 1710. See disputes.",
+   "note": "Governor Dudley's own computation of \"Negro Servants\", 1 October 1708: 400 in Boston and 150 in about a hundred other towns and villages. It was not a census, and free Black people may be left out. The standard table gives 1,310 for 1710. See disputes.",
    "source_ids": [
     "donnan3"
    ],
@@ -661,12 +661,61 @@
    "value": 30000,
    "unit": "barrels",
    "scope": "Nantucket",
-   "note": "Yearly figure for 1772-75: 150 vessels, 2,200 seamen, oil worth £167,000. A separate list in Macy gives only 7,825 barrels for 1772. See disputes.",
+   "note": "Yearly average for 1772-75, shown here at 1774: 150 vessels, 2,200 seamen, oil worth £167,000. The statement was written in 1785, after the war. The state's own return for 1771-75 agrees on 150 vessels and 30,000 barrels (26,000 of sperm oil and 4,000 of whale oil), but may not be independent. A separate yearly list in Macy gives only 7,825 barrels for 1772. See disputes.",
+   "source_ids": [
+    "macy",
+    "starbuck"
+   ],
+   "verification": "read_in_source",
+   "evidence": "150 sail, from 90 to 180 tons, upon the coast of Guinea, Brazil, and the West Indies, obtained annually 30,- 000 barrels, which sold in the Lon- don market, at £44 to £45 sterling. 167,000 N. B. 2,200 seamen employed in the fishery",
+   "evidence_more": [
+    "65 | 4,875 85 | 10,200 | 2,025 | 26,000} 4,000"
+   ]
+  },
+  {
+   "id": "massachusetts/obs/051",
+   "metric": "whale_oil_yearly_list",
+   "group": "n/a",
+   "year": 1762,
+   "value": 9440,
+   "unit": "barrels",
+   "scope": "Nantucket",
+   "note": "Seventy-eight vessels. From Macy's list of vessels and barrels for each year from 1762 to 1772, which does not agree with the account that gives 30,000 barrels a year. See disputes.",
    "source_ids": [
     "macy"
    ],
    "verification": "read_in_source",
-   "evidence": "150 sail, from 90 to 180 tons, upon the coast of Guinea, Brazil, and the West Indies, obtained annually 30,- 000 barrels, which sold in the Lon- don market, at £44 to £45 sterling. 167,000 N. B. 2,200 seamen employed in the fishery"
+   "evidence": "1762 78 9,440 1763 60 9,233 1764 72 11,983 1765 101 11,512 1766 118 11,969 1767 108 16,561 1768 125 15;439"
+  },
+  {
+   "id": "massachusetts/obs/052",
+   "metric": "whale_oil_yearly_list",
+   "group": "n/a",
+   "year": 1769,
+   "value": 19140,
+   "unit": "barrels",
+   "scope": "Nantucket",
+   "note": "One hundred and nineteen vessels, and the best year in the list. From Macy's list of vessels and barrels for each year from 1762 to 1772, which does not agree with the account that gives 30,000 barrels a year. See disputes.",
+   "source_ids": [
+    "macy"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1769 119 19,140 1770 125 14,331 1771 115 12,754 1772 98 7,825"
+  },
+  {
+   "id": "massachusetts/obs/053",
+   "metric": "whale_oil_yearly_list",
+   "group": "n/a",
+   "year": 1772,
+   "value": 7825,
+   "unit": "barrels",
+   "scope": "Nantucket",
+   "note": "Ninety-eight vessels, and the poorest year in the list. From Macy's list of vessels and barrels for each year from 1762 to 1772, which does not agree with the account that gives 30,000 barrels a year. See disputes.",
+   "source_ids": [
+    "macy"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1769 119 19,140 1770 125 14,331 1771 115 12,754 1772 98 7,825"
   },
   {
    "id": "massachusetts/obs/042",
@@ -1543,7 +1592,8 @@
    "to": 1775,
    "value": 172500,
    "unit": "quintals a year",
-   "text": "The source says only \"West Indies\". Part of it went to French and Dutch islands, so the place id is too narrow.",
+   "text": "The source says only \"West Indies\" and does not separate British islands from French and Dutch ones.",
+   "recalled_part": "Part of it went to French and Dutch islands.",
    "source_ids": [
     "hs_z"
    ],
@@ -1575,7 +1625,7 @@
    "to": 1772,
    "value": 10703,
    "unit": "tons",
-   "text": "The source heading is \"Caribbean\", so foreign islands may be included.",
+   "text": "The source heading is \"Caribbean\", with Bermuda and the Bahamas counted separately. It does not divide British islands from foreign ones.",
    "source_ids": [
     "hs_z"
    ],
@@ -2218,18 +2268,39 @@
    "citation": "Boston Port Act, 1774, Avalon Project (seen as a search result only)",
    "type": "primary",
    "url": "https://avalon.law.yale.edu/18th_century/boston_port_act.asp"
+  },
+  {
+   "id": "starbuck",
+   "citation": "Alexander Starbuck, History of the American Whale Fishery from its Earliest Inception to the Year 1876 (1878), printing the state's return of the whale fishery for 1771-75",
+   "type": "secondary",
+   "ref": "ia:historyofamerica00star",
+   "url": "https://archive.org/details/historyofamerica00star"
+  },
+  {
+   "id": "jefferson1791",
+   "citation": "Thomas Jefferson, Report of the Secretary of State on the cod and whale fisheries (1791), no. XII: State of the whale fishery in Massachusetts from 1771 to 1775",
+   "type": "primary",
+   "ref": "ia:reportofsecretar00unit_9",
+   "url": "https://archive.org/details/reportofsecretar00unit_9"
+  },
+  {
+   "id": "greene1942",
+   "citation": "Lorenzo Johnston Greene, The Negro in Colonial New England, 1620-1776 (New York, 1942)",
+   "type": "secondary",
+   "ref": "ia:negroincolonialn00gree_0",
+   "url": "https://archive.org/details/negroincolonialn00gree_0"
   }
  ],
  "disputes": [
   "The epidemic before 1620. Search results give deaths of anything from two thirds to more than 90 per cent of coastal people. Gookin dated it to 1612-13, Bradford to about three years before the English arrived. Most scholars now say 1616-19. The disease is not known.",
-  "Black population about 1708-10. Governor Dudley counted 550 in 1708. The standard table gives 1,310 for 1710, almost exactly 2.1 per cent of the total, so it looks calculated and not counted. The same table falls from 422 in 1660 to 160 in 1670, which is not credible.",
+  "Black population about 1708-10. On 1 October 1708 Governor Dudley computed 550 \"Negro Servants\": 400 in Boston and 150 elsewhere. The standard table gives 1,310 for 1710, almost exactly 2.1 per cent of the total, so it looks calculated and not counted. In February 1720 Governor Shute reported 2,000 enslaved people, a few of them Native. He said that 53 had been brought in that year, with no great difference in the seven years before (source moore, p. 50). Landings at that rate explain less than half of a rise from 550 to 2,000, so one of the governors' figures is probably wrong (our arithmetic). Lorenzo Greene (source greene1942, p. 80) gives 2,000 for 1715 and warns that a faulty count in 1708 or 1715 may distort the trend. We found nothing that settles it. The same table falls from 422 in 1660 to 160 in 1670, which is not credible.",
   "Black population later. The printed census has 4,891 for 1764-65 and 4,761 for 1776. Felt's corrected figures, quoted by Moore, are 5,779 and 5,249. Governor Bernard reported only 2,221 slaves in 1763 from tax returns and said the returns fell short.",
   "Total population in 1780. The table's Massachusetts cell (268,627) is lower than the counts of 1776 (290,900) and 1784 (307,018), so the 1780 total is too low.",
   "Losses in King Philip's War. Randolph's figures (600 English men, over 3,000 Native people) are contemporary and rough. Modern estimates of Wampanoag losses conflict widely.",
   "Causes of King Philip's War. Randolph heard blame laid on missionary zeal. Philip's side told Easton it was land, cattle, drink and unfair courts.",
   "Boston smallpox, 1721. Boylston gives 5,759 natural cases and Douglass 5,980. Both give 844 deaths.",
   "Norridgewock, 1724. The French account has eleven hundred attackers. Hutchinson says 208, from the officers' reports, and calls the French story embellished.",
-  "Nantucket whale oil. Macy prints two lists that disagree. One gives 30,000 barrels a year for 1772-75, the other 12,754 for 1771 and 7,825 for 1772. The growth is real but its size on the eve of war is uncertain.",
+  "Nantucket whale oil. Macy prints two accounts that disagree. One, written in 1785, gives round figures for a few years: 10,500 barrels in 1768, 18,000 in 1770 and 30,000 a year for 1772-75. The other lists every year from 1762 to 1772 and gives 15,439 for 1768, 14,331 for 1770 and 7,825 for 1772. The first is backed by the state's return for 1771-75, printed in Jefferson's report on the fisheries of 1791 (source jefferson1791) and by Starbuck, which gives Nantucket 26,000 barrels of sperm oil and 4,000 of whale oil a year. The scan of Jefferson's report reads 20,000 for the sperm oil, but its printed total for all ports, 39,390, needs 26,000, and Starbuck prints 26,000. Neither says how it was compiled, so we cannot say which is right for 1772. The growth from 1715 to the 1760s is not in doubt; the size of the catch on the eve of war is.",
   "The end of slavery. Older histories credit the Quock Walker cases of 1781-83. Moore doubted that they ended it at once, and enslaved people's own suits, petitions and departures mattered as much. The 1790 census shows no slaves, though census takers may have hidden some.",
   "Bounties of 1755 on the Penobscot. Published summaries differ on the amounts for captives and scalps, so no figure is given."
  ],

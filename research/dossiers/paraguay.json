@@ -1,7 +1,7 @@
 {
  "id": "paraguay",
  "id_counter": {
-  "obs": 50,
+  "obs": 56,
   "eco": 8,
   "life": 15,
   "rel": 15,
@@ -370,7 +370,7 @@
    "value": 85138,
    "unit": "persons",
    "scope": "Province of Paraguay, with the mission towns under its governor",
-   "note": "From a visit by Bishop Manuel Antonio de la Torre. Includes 13 of the 30 mission towns, so do not add it to the mission series.",
+   "note": "From a visit by Bishop Manuel Antonio de la Torre. A second article gives the same total. Includes 13 of the 30 mission towns, so do not add it to the mission series.",
    "source_ids": [
     "fronteiras"
    ],
@@ -384,7 +384,7 @@
    "value": 51921,
    "unit": "persons",
    "scope": "Province of Paraguay, with the mission towns under its governor",
-   "note": "61.0 per cent of the total. \"Indigenous\" means people listed in Indian towns and missions. Includes 13 of the 30 mission towns, so do not add it to the mission series.",
+   "note": "61.0 per cent of the total. \"Indigenous\" means people listed in Indian towns and missions. The article warns that the true number was higher, because the bishop did not list Native workers in Asunción, Villa Rica and Curuguaty apart. Includes 13 of the 30 mission towns, so do not add it to the mission series.",
    "source_ids": [
     "fronteiras"
    ],
@@ -398,7 +398,7 @@
    "value": 33217,
    "unit": "persons",
    "scope": "Province of Paraguay, with the mission towns under its governor",
-   "note": "Everyone not listed as Indigenous: Spaniards, mestizos, and free and enslaved people of African descent.",
+   "note": "Everyone not listed as Indigenous: Spaniards, mestizos, and free and enslaved people of African descent. Some Native workers in the Spanish towns are in it too.",
    "source_ids": [
     "fronteiras"
    ],
@@ -412,7 +412,7 @@
    "value": 96526,
    "unit": "persons",
    "scope": "Province of Paraguay, with the mission towns under its governor",
-   "note": "From the diary of Juan Francisco de Aguirre. Includes 13 of the 30 mission towns, so do not add it to the mission series.",
+   "note": "From the diary of Juan Francisco de Aguirre, 1949 edition. About 20,383 of these people were in the mission towns, which leaves 76,143. Aguirre's own summary, as printed in 1911, has 77,160 without the missions. Includes 13 of the 30 mission towns, so do not add it to the mission series.",
    "source_ids": [
     "fronteiras"
    ],
@@ -440,7 +440,7 @@
    "value": 66355,
    "unit": "persons",
    "scope": "Province of Paraguay, with the mission towns under its governor",
-   "note": "Everyone not listed as Indigenous.",
+   "note": "Everyone not listed as Indigenous. Aguirre's summary, as printed in 1911, comes to 66,462.",
    "source_ids": [
     "fronteiras"
    ],
@@ -469,7 +469,7 @@
    "value": 108070,
    "unit": "persons",
    "scope": "Province of Paraguay, with the mission towns under its governor",
-   "note": "Another search result attaches 97,480 to this census, but that is the total Azara had already printed. Includes 13 of the 30 mission towns, so do not add it to the mission series.",
+   "note": "From the census of Governor Lázaro de Ribera, studied by Ernesto Maeder in 1975. Several articles repeat this total. One source attaches 97,480 to this census, but that is the total Azara had already printed. Includes 13 of the 30 mission towns, so do not add it to the mission series.",
    "source_ids": [
     "fronteiras"
    ],
@@ -511,7 +511,7 @@
    "value": 10838,
    "unit": "persons",
    "scope": "Province of Paraguay",
-   "note": "Black people enslaved and free, counted together. Josefina Pla's figure (1972) as cited in a later article.",
+   "note": "Black people enslaved and free, counted together. Josefina Pla's figure (1972) as cited in a later article. Aguirre's summary for the same year, as printed in 1911, has 10,846 pardos.",
    "source_ids": [
     "lexis"
    ],
@@ -763,6 +763,106 @@
    ],
    "verification": "read_in_source",
    "evidence": "Pesos. Rs. 292.653"
+  },
+  {
+   "id": "paraguay/obs/051",
+   "metric": "population",
+   "group": "total",
+   "year": 1782,
+   "value": 77160,
+   "unit": "persons",
+   "scope": "Province of Paraguay without the 13 mission towns",
+   "note": "Government lists, in Aguirre's summary. The scan garbles the total and one part. The parts add up with the 7,727 of his table of towns. Aguirre thought the lists too low.",
+   "derived": true,
+   "formula": "55,616 + 2,971 + 7,727 + 10,846 = 77,160 (the scan prints 775160)",
+   "source_ids": [
+    "aguirre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Españoles........................ 55616 Indios de servicio ................. 2971 Indios de los pueblos .............. roe Paris uq eeu eee eee tes 1o846 Dota ió 775160"
+  },
+  {
+   "id": "paraguay/obs/052",
+   "metric": "population",
+   "group": "european",
+   "year": 1782,
+   "value": 55616,
+   "unit": "persons",
+   "scope": "Province of Paraguay without the 13 mission towns",
+   "note": "Aguirre calls them Spaniards. Mestizos are in this number, since he gives them no line of their own.",
+   "source_ids": [
+    "aguirre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Españoles........................ 55616 Indios de servicio ................. 2971 Indios de los pueblos .............. roe Paris uq eeu eee eee tes 1o846 Dota ió 775160"
+  },
+  {
+   "id": "paraguay/obs/053",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1782,
+   "value": 10698,
+   "unit": "persons",
+   "scope": "Province of Paraguay without the 13 mission towns",
+   "note": "7,727 people in twelve Indian towns and 2,971 in service to Spaniards.",
+   "derived": true,
+   "formula": "2,971 + 7,727",
+   "source_ids": [
+    "aguirre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Indios de servicio ................. 2971 [...] San Joaquin ......... 241 125 303 go 759 San Estanislao, ....... 211 ho 223 44 518 A ot PRT 16 7 28 11 62 UGS T eile era 2975 939 2852 961 7727"
+  },
+  {
+   "id": "paraguay/obs/054",
+   "metric": "population",
+   "group": "african_all",
+   "year": 1782,
+   "value": 10846,
+   "unit": "persons",
+   "scope": "Province of Paraguay without the 13 mission towns",
+   "note": "Pardos: people of African descent, enslaved and free together. The scan garbles the word and prints a letter in the number.",
+   "derived": true,
+   "formula": "the scan prints '1o846'",
+   "source_ids": [
+    "aguirre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Españoles........................ 55616 Indios de servicio ................. 2971 Indios de los pueblos .............. roe Paris uq eeu eee eee tes 1o846 Dota ió 775160"
+  },
+  {
+   "id": "paraguay/obs/055",
+   "metric": "population",
+   "group": "total",
+   "year": 1792,
+   "value": 92506,
+   "unit": "persons",
+   "scope": "Province of Paraguay, with the mission towns under its governor (13 of the 30)",
+   "note": "Parish lists, in Aguirre's summary. He found them lower than those of 1782 and did not believe the province had shrunk. Azara's table of about the same time has 97,480. Do not add it to the mission series.",
+   "derived": true,
+   "formula": "75,913 + 16,593 = 92,506 (the scan prints 'y25306')",
+   "source_ids": [
+    "aguirre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Parroquias españolas... Laana o... .. 59429 Indios de los pueblos ....................... 2894 Indios originarios.......................... 509 Pardos ose ac eg Baad mie E EEAS 6081 Provincia española ......................... 75913 Pueblos de la provincia Guarani.............. 16593 Poblacion del gobierno del Paraguay .......... y25306"
+  },
+  {
+   "id": "paraguay/obs/056",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1792,
+   "value": 26996,
+   "unit": "persons",
+   "scope": "Province of Paraguay, with the mission towns under its governor (13 of the 30)",
+   "note": "Aguirre says the same 13 mission towns held 45,159 people when the Jesuits were expelled. Native people in Spanish service may be missed. Do not add it to the mission series.",
+   "derived": true,
+   "formula": "9,894 in the Indian towns (the scan prints 2894 here and 9894 in the table of towns) + 509 originarios + 16,593 in 13 mission towns",
+   "source_ids": [
+    "aguirre"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Parroquias españolas... Laana o... .. 59429 Indios de los pueblos ....................... 2894 Indios originarios.......................... 509 Pardos ose ac eg Baad mie E EEAS 6081 Provincia española ......................... 75913 Pueblos de la provincia Guarani.............. 16593 Poblacion del gobierno del Paraguay .......... y25306"
   }
  ],
  "economy": [
@@ -1559,7 +1659,7 @@
    "verification": "read_in_source",
    "evidence": "Mansilla followed the fifteen thousand captives to Brazil, confessing those who fell upon the road before they died",
    "recalled_part": "They came from the Guairá missions in the raids usually dated 1628-1629.",
-   "note": "A Jesuit figure for one raiding season, not a yearly rate."
+   "note": "A Jesuit figure for one raiding season, not a yearly rate. These people are part of the 30,000-60,000 taken from Guairá in 1628-1632 in flow_native_enslavement/flw/002. Count once."
   }
  ],
  "events": [
@@ -1904,6 +2004,13 @@
    "citation": "Article in Lexis (Lima, 2009), citing Josefina Pla (1972) for the 1782 count. Seen only as a search result",
    "type": "secondary",
    "url": "https://revistas.pucp.edu.pe/index.php/lexis/article/download/1755/1692"
+  },
+  {
+   "id": "aguirre",
+   "citation": "Juan Francisco de Aguirre, Diario (1790s), in Anales de la Biblioteca, ed. Paul Groussac, vol. VII (Buenos Aires, 1911), pp. 200-201 and 254-256",
+   "type": "primary",
+   "ref": "ia:tomo-vii-anales-de-la-biblioteca-p-groussac-buenos-aires-1911",
+   "url": "https://archive.org/details/tomo-vii-anales-de-la-biblioteca-p-groussac-buenos-aires-1911"
   }
  ],
  "disputes": [
@@ -1916,7 +2023,8 @@
   "How long encomienda workers served. Azara says mitayos gave two months a year and were otherwise as free as Spaniards. Montoya, an eyewitness in Guairá, wrote in 1639 that the best holder there took six months without pay and others ten or twelve.",
   "Azara's own sums. His table of parishes prints a total of 97,480, but the two parts he adds come to 97,880. His trade table prints net exports of 327,646 pesos where gross less costs gives about 330,647.",
   "How enslaved Africans were treated. Azara claims their lot was as good as that of poor whites. The same chapter describes free Black people being handed out to work as if enslaved.",
-  "Schooling in the missions. The decree of 1743 was told that every town had a school teaching Spanish letters. Azara wrote that nobody there understood Spanish, and that only the few needed for accounts read and wrote, in Guaraní."
+  "Schooling in the missions. The decree of 1743 was told that every town had a school teaching Spanish letters. Azara wrote that nobody there understood Spanish, and that only the few needed for accounts read and wrote, in Guaraní.",
+  "Population in 1782. Two printings of Aguirre's diary differ. A modern article, from the 1949 edition, has 96,526 people, or 76,143 without the mission towns. The 1911 edition prints 77,160 without them. The gap is about one per cent."
  ],
  "gaps": [
   "No Indigenous population for 1537. Schmidt's 40,000 Cario warriors is a soldier's guess. Work on early encomienda grants in the Asunción archive is the place to start.",

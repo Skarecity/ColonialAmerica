@@ -1,12 +1,12 @@
 {
  "id": "guianas",
  "id_counter": {
-  "obs": 50,
+  "obs": 53,
   "eco": 7,
   "life": 15,
   "rel": 15,
   "moc": 5,
-  "flw": 15,
+  "flw": 17,
   "evt": 15,
   "quo": 5
  },
@@ -780,6 +780,54 @@
    ],
    "verification": "read_in_source",
    "evidence": "1780} 22} 40003] 1437] 40023] 2730 1781} 7} 16024] 460} 10250! 756 1784] 241 3980 | 703] 28078] 1883 1785} 15} 49953) 440! 1"
+  },
+  {
+   "id": "guianas/obs/051",
+   "metric": "population",
+   "group": "european",
+   "year": 1749,
+   "value": 456,
+   "unit": "persons",
+   "scope": "French Guiana (Cayenne), whole colony",
+   "note": "Census table. Down from 566 in 1740.",
+   "source_ids": [
+    "gapc_moreaujonnes"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1749... 456 21 5,471 5,948",
+   "evidence_2": "1740... 566 54 4,654 5,274"
+  },
+  {
+   "id": "guianas/obs/052",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1749,
+   "value": 21,
+   "unit": "persons",
+   "scope": "French Guiana (Cayenne), whole colony",
+   "note": "The table's word is \"affranchis\", free people of colour. There were 54 in 1740.",
+   "source_ids": [
+    "gapc_moreaujonnes"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1749... 456 21 5,471 5,948",
+   "evidence_2": "1740... 566 54 4,654 5,274"
+  },
+  {
+   "id": "guianas/obs/053",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1749,
+   "value": 5471,
+   "unit": "persons",
+   "scope": "French Guiana (Cayenne), whole colony",
+   "note": "Up from 4,654 in 1740. A note under the table says it leaves out 700 to 800 Native people, without a year.",
+   "source_ids": [
+    "gapc_moreaujonnes"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1749... 456 21 5,471 5,948",
+   "evidence_2": "Non compris 7 à 800 Indiens"
   }
  ],
  "economy": [
@@ -1057,7 +1105,7 @@
    "id": "guianas/life/015",
    "aspect": "religion",
    "period": "1753",
-   "text": "Demerara's planters, most of them English, asked for a lay reader from Saba because they had no church and lived 'like heathens'.",
+   "text": "Demerara's planters, most of them English or English-speaking, asked for a lay reader from Saba because they had no church and lived 'like heathens'.",
    "source_ids": [
     "storm1"
    ],
@@ -1177,12 +1225,12 @@
    "from": 1686,
    "to": 1803,
    "nature": "alliance",
-   "text": "Arawaks lived nearest the plantations and served as guides and helpers. For that, Dutch law exempted them from the slavery that other nations faced.",
+   "text": "Bancroft says the Arawaks were the natural owners of most of the land the Dutch plantations had stood on, and 'of no small service' to the settlers. For that, he says, the law exempted them from the slavery that the other nations faced when they sold one another's people.",
    "source_ids": [
     "bancroft"
    ],
    "verification": "read_in_source",
-   "evidence": "in many rclpedts are of no fmall ( 271 ) Imall fervice to the White Inhabitants, who, for thefe reafons, have by law exempted them from that ilavery, to which all the other tribes are expofed, on being fold by each other"
+   "evidence": "the natural proprietors of the greateft part of the land on which the Dutch Plantations> in thefe Colonies, have been, till lately, fituated ; and in many rclpedts are of no fmall ( 271 ) Imall fervice to the White Inhabitants, who, for thefe reafons, have by law exempted them from that ilavery, to which all the other tribes are expofed, on being fold by each other"
   },
   {
    "id": "guianas/rel/008",
@@ -1195,12 +1243,12 @@
    "from": 1680,
    "to": 1790,
    "nature": "alliance",
-   "text": "The Company kept small trading posts on the Moruka, Pomeroon and Waini. Their use was to keep Native help at hand to stop slaves escaping. Storm added that these nations had to be held in 'a continual sort of subjection'.",
+   "text": "The Company kept four small trading posts in Essequibo. The first, Maroco, oversaw the Pomeroon and Waini rivers. Storm wrote that the help of the Caribs, Arawaks and Warao there was always needed, but that they had to be held in 'a continual sort of subjection' to stop people escaping from slavery.",
    "source_ids": [
     "storm2"
    ],
    "verification": "read_in_source",
-   "evidence": "The first is Maroco, situated between this river and Orinoco, under the direction of which are the Rivers of Pomeroon and Weyni, full of Indians of the Carib, Arawak, and Warouw nations, whose help is always required, both by the Company and by private salters and traders, and who have also to be kept in a continual sort of subjection in order to prevent the escape of runaway slaves"
+   "evidence": "Posts or so-called trading-places, four in number, of the Honourable Company. The first is Maroco, situated between this river and Orinoco, under the direction of which are the Rivers of Pomeroon and Weyni, full of Indians of the Carib, Arawak, and Warouw nations, whose help is always required, both by the Company and by private salters and traders, and who have also to be kept in a continual sort of subjection in order to prevent the escape of runaway slaves"
   },
   {
    "id": "guianas/rel/009",
@@ -1212,7 +1260,7 @@
    "from": 1723,
    "to": 1763,
    "nature": "war",
-   "text": "The Manao of the Rio Negro set out to make a trade treaty with the Dutch. Caribs, guarding their place as middlemen, fought them and lost heavily.",
+   "text": "The Manao of the Rio Negro set out to make a trade treaty with the Dutch. Caribs, guarding their place as middlemen, ambushed them. Both sides lost heavily and the Caribs were beaten, but the Manao had to put off their journey.",
    "source_ids": [
     "storm2"
    ],
@@ -1279,13 +1327,13 @@
    "from": 1763,
    "to": 1764,
    "nature": "resistance",
-   "text": "Several thousand people freed themselves and held most of Berbice for the better part of a year. They had a governor, captains, discipline and guards, and proposed to split the colony in two.",
+   "text": "People who had freed themselves held most of Berbice for the better part of a year. A woman they had held prisoner saw more than 600 together at two plantations, and said as many as a thousand more were with them. Later the Dutch heard that they were several thousand strong and meant to storm the fort. They had a governor, officers, strict discipline and a watch, and offered to split the colony in two.",
    "source_ids": [
     "hartsinck"
    ],
    "verification": "read_in_source",
-   "evidence": "dat ze ruim zes honderd Koppen fterk op de Plantagie Hollandia en Zelandia byéen waren ; dat hunne aanhang nog wel uit duizend ftuks beftond, en dat zy een foort van Regeering hadden opgerecht, houdende ftrenge Krygstucht en fcherpe wagt",
-   "recalled_part": "Length and extent come from Netscher."
+   "evidence": "dat ze ruim zes honderd Koppen fterk op de Plantagie Hollandia en Zelandia byéen waren ; dat hunne aanhang nog wel uit duizend ftuks beftond, en dat zy een foort van Regeering hadden opgerecht, houdende ftrenge Krygstucht en fcherpe wagt … De Rebellen hadden tot hun Opperhoofd of Gouverneur den voor- noemden Neger C of) verkooren die Accara tot zynen Capitein en verfcheide andere Negers tot Officieren, om onder hem te gebieden … dat zy, eenige dui- zend fterk, voorneemens waren op het Fort af te komen en alles te be- {tormen … de Gouverneur > fal U Ed. geefe de half. Berbice",
+   "recalled_part": "Length and extent come from Netscher. The offer to split the colony is in the rebels' second letter, printed later in the same book."
   },
   {
    "id": "guianas/rel/014",
@@ -1624,6 +1672,42 @@
    ],
    "verification": "read_in_source",
    "evidence": "1701-1725: 1,316 people landed in French Guiana (region group: French Caribbean)"
+  },
+  {
+   "id": "guianas/flw/016",
+   "commodity": "sugar",
+   "from_place": "berbice",
+   "to_place": "netherlands",
+   "from": 1720,
+   "to": 1720,
+   "low": 800,
+   "high": 850,
+   "unit": "hogsheads",
+   "text": "One ship was due to leave with this much. Another 700 hogsheads or more were expected to be ready by March 1721. The colony’s owners held six sugar plantations and 895 enslaved people.",
+   "note": "The ship was to sail in September. The figures come from the inventory the old owners drew up when they sold the colony to a new share company, so they may be hopeful. Hartsinck counts the later 700 as sugar left behind plus cane still in the field. Netscher, from the same inventory, says they already lay ready to ship. The scan prints Hartsinck’s 700 as \"zoo\".",
+   "source_ids": [
+    "netscher",
+    "hartsinck"
+   ],
+   "verification": "read_in_source",
+   "evidence": "inventaris van de bezittingen, die door de oude eigenaars der kolonie voor f 600.000 in de vennootschap werden gebracht … 895 stuks slaven (mannen, vrouwen en kinderen), 2° zes suiker- en twee cacao- plantages … om van daar een lading van 850 vaten suiker te halen; terwijl er nog daarenboven 163 ruim 700 vaten suiker en een voorraad cacao, orianeverf en andere koopwaren aldaar ter verzending gereed lagen … ongeluk ‚primo September van IIS de Berbice wederom zäl zyn vertrokken , naar giffing met 800 a CL ____ 850 Oxhoofden Suiker , büiten andere Koopmianfchappen meer. De Suikeren die naar het vertrek van bovenftaande Schip mogte | zyn blyven leggen , benevens, het geene van te velde ftaande iseh „Riet {taat gemaakt te worden, ‚om welke af te halen. de Fluic 1 ze die hier legt, in de maand November aanftaande À derwaarts | zal gaan, calculecre dat in Maart 1721. zullen belopen, ruym | zoo „Oxhoofden"
+  },
+  {
+   "id": "guianas/flw/017",
+   "commodity": "sugar",
+   "from_place": "cayenne",
+   "to_place": "france",
+   "from": 1775,
+   "to": 1775,
+   "value": 40,
+   "unit": "quintals (100 French pounds)",
+   "text": "Almost nothing: two tonnes from a colony of 8,000 enslaved people. Raynal blamed white managers without skill and Black workers who would not submit.",
+   "note": "The source gives the numbers in words. This is far below the 80,363 pounds already held for 1752.",
+   "source_ids": [
+    "gapb_raynal1780v7"
+   ],
+   "verification": "read_in_source",
+   "evidence": "on ne comptoit en 1775 que treize cens per- fonnes libres , & huit mille efclaves. Les produdions de la colonie étoient même au- defTous de ces foibles moyens , parce qu'il n'y avoit dans les atteliers que des blancs fans intelligence , que des noirs fansfubordination … la France ne reçut fur fix navires que quarante quintaux de fucre , qui furent vendus en Europe 2156 livres"
   }
  ],
  "events": [
@@ -2033,6 +2117,20 @@
    "citation": "Bulletin de la Société d'Histoire de la Guadeloupe nos. 175-176 (2016), article discussing the Kourou expedition. Search extract only; the link is the most likely of those listed",
    "type": "secondary",
    "url": "https://www.erudit.org/en/journals/bshg/2016-n175-176-bshg03088/1040139ar.pdf"
+  },
+  {
+   "id": "gapb_raynal1780v7",
+   "citation": "Guillaume-Thomas Raynal, Histoire philosophique et politique des établissemens et du commerce des Européens dans les deux Indes, vol. 7 (Geneva: Pellet, 1780).",
+   "type": "primary",
+   "ref": "ia:histoirephilosop07raynuoft",
+   "url": "https://archive.org/details/histoirephilosop07raynuoft"
+  },
+  {
+   "id": "gapc_moreaujonnes",
+   "citation": "Alexandre Moreau de Jonnès, Recherches statistiques sur l'esclavage colonial et sur les moyens de le supprimer (Paris, 1842)",
+   "type": "secondary",
+   "ref": "ia:recherchesstatis00more",
+   "url": "https://archive.org/details/recherchesstatis00more"
   }
  ],
  "disputes": [
@@ -2040,7 +2138,7 @@
   "Slave imports. Bolingbroke prints 75,000 people brought to Essequibo and Demerara in the 42 years to 1786. His own list has 51 ships averaging 120 people, about 6,100. The larger number cannot come from that list; smuggling and arrivals from the islands may explain part of the gap.",
   "Population in 1782. Head tax was paid on 29,309 enslaved people in the three rivers. The French report raised this to 34,685 for hidden people. Planters claimed 20,000 on the Demerara alone.",
   "Demerara plantations in 1769. Storm's register has 206. Raynal has 130. Granted land and working estates may have been counted differently.",
-  "Cayenne in 1752. Raynal credits that year's exports to 90 French families, 125 Native people and 1,500 Blacks. These are the same numbers Barrère printed in 1743 for an earlier census, so they do not describe 1752.",
+  "Cayenne in 1752 and 1753. Raynal credits the exports of 1752 to 90 French families, 125 Native people and 1,500 Black people. These are the numbers Barrère had printed in 1743 from an older census. Barrère's 125 were Native people held as slaves, and his 1,500 were working Africans on whom head tax was paid. Southey (1827) gives 500 whites, 1,500 Black people and 1,200 Native people for 1753. His line is a rounded copy of Raynal's for 1752: the exports of dye, sugar, cotton, coffee and cocoa match one by one. So his 1,200 looks like a slip for 125, and none of these numbers describes the 1750s. We use the census of 1749. A footnote to that census table says it leaves out 700 to 800 Native people, but gives no year, so we do not chart it.",
   "Berbice deaths. Netscher's archive figures show about 1,700 to 1,800 fewer enslaved people after the rising, from disease, hunger, battle, flight and execution. Some modern accounts say more than 1,800 were killed, which makes the whole loss into killings.",
   "First Dutch fort on the Essequibo. Hartsinck dates Kijkoveral before 1613, and an English manuscript by John Scott says 1616. Netscher rejected Scott; Edmundson later defended him from the archives.",
   "The export table. We added up the printed yearly rows. Coffee bags and cotton agree with the printed totals. The sugar rows for 1771-1785 come to 1,000 hogsheads less than the printed 55,909, because 1771 reads 3,127. Rodway has 4,127 for that year, which closes the gap.",
@@ -2048,11 +2146,12 @@
  ],
  "gaps": [
   "No count of the free Native nations exists for any date. Storm's Carib muster and Malouet's hearsay are the only numbers we found. Mission registers and Dutch postholders' journals in The Hague and London would help.",
-  "The slave trade to the Dutch rivers before 1796 cannot be separated. SlaveVoyages groups Suriname, Berbice, Demerara and Essequibo as 'Dutch Guianas'. We did not use that line, to avoid counting people twice. The voyage-level database, by port, would settle it.",
-  "We read no census of Cayenne between the 1730s and 1775. The yearly censuses in the French overseas archives at Aix (series G1) would fill it.",
-  "We found no yearly export figures for Berbice before 1799. The papers of the Society of Berbice in the Dutch National Archives should hold them.",
+  "The slave trade to the Dutch rivers before 1796 is not separated here. SlaveVoyages groups Suriname, Berbice, Demerara and Essequibo as 'Dutch Guianas', and we did not use that line, to avoid counting people twice. Suriname alone is known, about 185,000 people from 1668 to about 1800 (see the Suriname dossier). Taking that from the SlaveVoyages total leaves some 84,000, but the two estimates were made in different ways, so this is not a count. The voyage-level database, by port, would settle it.",
+  "Between the 1730s and 1775 we have only two censuses of Cayenne, those of 1740 and 1749, from a table printed in 1842. The yearly censuses in the French overseas archives at Aix (series G1) would fill the rest.",
+  "We found no yearly export figures for Berbice before 1799. Raynal says only that four or five ships a year carried all the colony's sugar, coffee and cotton in the 1770s. The papers of the Society of Berbice in the National Archives, The Hague, should hold them.",
   "Marjoleine Kars's book on the Berbice rising and the testimony of about 900 enslaved people she used were not open to us. They are the best route to women's experience and to those who avoided both sides.",
   "Smuggling with Barbados, New England and the Orinoco is mentioned everywhere and measured nowhere. All export numbers here are legal trade only.",
-  "Recent counts of the Kourou migrants from ship lists and hospital registers were seen only in search extracts, so we could not check their method."
+  "Recent counts of the Kourou migrants from ship lists and hospital registers were seen only in search extracts, so we could not check their method.",
+  "Whites, free people of colour and free Native people in Essequibo and Demerara between 1738 and 1762. Storm van 's Gravesande's letters give militia men and enslaved people on tax lists, never the whole settler population. The Company's muster rolls and poll-tax lists (Nationaal Archief, and C.O. 116 at Kew) should have them."
  ]
 }

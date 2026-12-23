@@ -703,13 +703,13 @@
    "group": "indigenous",
    "year": 1519,
    "unit": "people",
-   "scope": "Valley of Mexico: Nahua and Otomi",
+   "scope": "Valley of Mexico",
    "value": 1500000,
    "source_ids": [
     "mccaa2"
    ],
    "verification": "search_snippet",
-   "note": "Gibson's estimate as tabulated by McCaa. Rounded and modelled."
+   "note": "Gibson's estimate as tabulated by McCaa. Rounded and modelled. Gibson's own book was not opened. The valley's people were mostly Nahua, with Otomi and others (general knowledge)."
   },
   {
    "id": "nahua_maya/obs/047",
@@ -717,13 +717,13 @@
    "group": "indigenous",
    "year": 1595,
    "unit": "people",
-   "scope": "Valley of Mexico: Nahua and Otomi",
+   "scope": "Valley of Mexico",
    "value": 200000,
    "source_ids": [
     "mccaa2"
    ],
    "verification": "search_snippet",
-   "note": "Gibson's estimate as tabulated by McCaa. Rounded; Gibson's own book was not opened."
+   "note": "Gibson's estimate as tabulated by McCaa. Rounded and modelled. Gibson's own book was not opened. The valley's people were mostly Nahua, with Otomi and others (general knowledge)."
   },
   {
    "id": "nahua_maya/obs/048",
@@ -765,7 +765,7 @@
     "lovell_lutz"
    ],
    "verification": "search_snippet",
-   "note": "Repeats one point of the longer series in central_america.json. Lovell and Lutz, seen in a search extract."
+   "note": "Repeats one point of the longer series in central_america.json. Lovell and Lutz, Table 1, seen again in an extract of the article's table; see central_america/obs/009."
   }
  ],
  "economy": [
@@ -790,17 +790,17 @@
    "id": "nahua_maya/eco/002",
    "commodity": "cochineal seed insects",
    "from": 1759,
-   "to": 1794,
+   "to": 1759,
    "rank": null,
    "labour": "Indigenous growers",
    "destination": "Local village markets",
-   "text": "Growers in Sola, Oaxaca, who had not kept their own insects bought new stock in their own or other villages. It cost 8 to 14 reales, and some years 20.",
+   "text": "Growers in Sola, Oaxaca, who had kept no insects, or whose insects had died, bought new stock in their own or other villages. It usually cost 8 to 14 reales a pound, and some years 20.",
    "source_ids": [
     "alzate"
    ],
    "verification": "read_in_source",
-   "evidence": "la compran en sus mismos Pueblos, ó en otros, de ocho , á catorce reales, y hay años que á veinte, por Agosto y Septiembre",
-   "note": "Shows a trade between Indigenous villages, not only with Spaniards. The unit in the passage is the pound of seed."
+   "evidence": "Los indios de Sola que no guardaron semilla, y si la guardaron , se les murió, la compran en sus mismos Pueblos, ó en otros, de ocho , á catorce reales, y hay años que á veinte, por Agosto y Septiembre, y , pocas veces consiguen á seis reales libra de semilla",
+   "note": "From a report by a local magistrate, dated 21 February 1759, which Alzate printed in 1794. Shows a trade between Indigenous villages, not only with Spaniards."
   },
   {
    "id": "nahua_maya/eco/003",
@@ -1000,13 +1000,17 @@
   {
    "id": "nahua_maya/life/008",
    "aspect": "law",
-   "period": "from about 1592",
-   "text": "Every Indigenous taxpayer in New Spain paid half a real a year to fund a special court for Indigenous cases, whether or not they used it.",
+   "period": "1605 onward",
+   "text": "Each Indigenous tribute-payer in New Spain paid half a real a year. It paid the salaries and costs of a special court in Mexico City for Indigenous cases.",
    "source_ids": [
+    "recop",
+    "fonseca",
     "gic"
    ],
-   "verification": "search_snippet",
-   "recalled_part": "Much of its business was quarrels over land, labour and town office."
+   "verification": "read_in_source",
+   "recalled_part": "The court dates from about 1592. Tribute-payers paid whether or not they used it; the historian Woodrow Borah called this justice by insurance. Much of its business was quarrels over land, labour and town office.",
+   "evidence": "reconocido por muy conve= niente , y necesario el Juzgado general de los Indios de México, pa- ra el buen gobierno , y breve despa» cho de sus negocios. Y mandamos, que se conserve, y sustente, con que si de lo que se sacare al año del medio real, que cada Indio paga para sala- rios , y gastos de él sobrare alguna can- tidad [...] fondos de medio real de ministros, que pagaba anualmente cada indio tributario",
+   "note": "Law of 1605 and 1606. A law of 13 June 1623 in the same book lists what the half-real paid for: advisers, clerks, lawyers and other officers for Indigenous lawsuits. The law says \"cada Indio\", each Indian. Fonseca and Urrutia, two treasury officials writing in 1791, say who that was: each tribute-payer (\"cada indio tributario\"). The last words of the evidence are theirs."
   },
   {
    "id": "nahua_maya/life/009",
@@ -1310,7 +1314,8 @@
    "source_ids": [
     "huejo"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "note": "A teaching edition of the letter gives the new tribute as 14,800 pesos a year plus maize (search result)."
   },
   {
    "id": "nahua_maya/rel/014",
@@ -1321,12 +1326,13 @@
    "from": 1660,
    "to": 1661,
    "nature": "resistance",
-   "text": "People of Tehuantepec killed the Spanish magistrate over forced purchases and quotas, then ran the town themselves. The unrest spread to Nexapa.",
+   "text": "The town council wrote that the Spanish magistrate demanded 1,500 cloths a month and had a cacique whipped, who died. A crowd rose and the magistrate was killed. The town chose its own governor in the king's name and ruled itself for a year. Unrest spread to Nejapa, Villa Alta and Ixtepeji.",
    "source_ids": [
-    "tehuan"
+    "tumultos"
    ],
-   "verification": "search_snippet",
-   "recalled_part": "They held the town for about a year."
+   "verification": "read_in_source",
+   "evidence": "era una vejaci6n tan grande de repartimiento de mantas, que instituy6 nuevamen- te, de mil quinientas cada mes, de una vara de an- cho y cinco y media de largo, no habiendo tratado ningiin Alcalde Mayor de hacerlo desde el dia de hOYt por muchas provisiones reales que tenemos en nuestros archivos para ello, las cuales estdn obe- decidas por las demds justicias para amparo nues- tro, las cuales no queria obedecer, sino que con mayores rigores que se pueden decir y que cada dfa 6 cada mes iba aumentando mds, pues hay pue- blo en esta jurisdicci6n que tiene sesenta casados, y les daba ciento diez mantas, y tray^ndoselas, si faltaba algtin tan to de la medida, los desnudaba y principalmente d los gobemadores y principales que las traian, y les daba tantos azotes hasta que q-uedaban casi niuertos, y se vi6 por experiencia, que d un cacique del pueblo de Tequisistldn, de los azotes que le di6, vuelto otro dfa, muri6; por lo cual se alborotaron, y en la refriega muri6 el senor Alcalde Mayor, cosa que sentimos su muer- te, y mucho mds el quedar sin cabeza que nos go- bernase, y visto esto, nos juntamos y congregamos en Cabildo y elegimos Gobernador en nombre de Su Majestad [...] en los bullicios y alborolos de la Villa de Nejapa, y despu^s en la Villa Alta deSan Ildefonso y Partido de Ixtepeji, y continuandose en el go- bierno tiempo de un ano en que se hicieron reele- »53 gir de su autoridad propia",
+   "note": "The first passage is the council's own letter to the viceroy; the second is by a Spanish official. A royal judge came in 1661. Sentences printed in the same book include death, lashes, exile and forced labour in mines."
   },
   {
    "id": "nahua_maya/rel/015",
@@ -1386,11 +1392,15 @@
    "id": "nahua_maya/moc/004",
    "from": 1592,
    "to": 1820,
-   "text": "The Crown let Indigenous towns sue in a court of their own, and made them pay for it through a yearly half-real.",
+   "text": "The Crown ordered that the special court for Indigenous cases in Mexico City be kept up, as very useful and necessary. Indigenous tribute-payers paid for it, at half a real each a year.",
    "source_ids": [
-    "gic"
+    "recop",
+    "fonseca"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "reconocido por muy conve= niente , y necesario el Juzgado general de los Indios de México, pa- ra el buen gobierno , y breve despa» cho de sus negocios. Y mandamos, que se conserve, y sustente, con que si de lo que se sacare al año del medio real, que cada Indio paga para sala- rios , y gastos de él sobrare alguna can- tidad [...] fondos de medio real de ministros, que pagaba anualmente cada indio tributario",
+   "recalled_part": "1592 and 1820 are the usual dates for the start and end of the court.",
+   "note": "Law of 1605 and 1606. A law of 13 June 1623 in the same book lists what the half-real paid for: advisers, clerks, lawyers and other officers for Indigenous lawsuits. The law says \"cada Indio\", each Indian. Fonseca and Urrutia, two treasury officials writing in 1791, say who that was: each tribute-payer (\"cada indio tributario\"). The last words of the evidence are theirs."
   }
  ],
  "flows": [
@@ -1426,7 +1436,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "1802, 46,964 arrobas or 3,368,557, p- 1803, 29,610 arrobas or 2,238,673 p",
-   "note": "Destination not stated. A peak after the peace, when stored crops were shipped, not a normal year. Overlaps the 43,277 arrobas of fine grade in the flow_rice_indigo_cochineal dossier; count once."
+   "note": "Destination not stated. A peak after the peace, when stored crops were shipped, not a normal year. Granilla and dust are included, as well as the fine grade. The same shipments are in the flow_rice_indigo_cochineal dossier as 43,277 arrobas of fine grade; count once."
   },
   {
    "id": "nahua_maya/flw/003",
@@ -1443,7 +1453,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "1802, 46,964 arrobas or 3,368,557, p- 1803, 29,610 arrobas or 2,238,673 p",
-   "note": "Destination not stated. Overlaps the Veracruz series in the flow_rice_indigo_cochineal dossier; count once."
+   "note": "Destination not stated. Granilla and dust are included, as well as the fine grade. The same shipments are in the flow_rice_indigo_cochineal dossier, which lists the fine grade only; count once."
   }
  ],
  "events": [
@@ -1587,11 +1597,12 @@
    "id": "nahua_maya/evt/013",
    "year": 1660,
    "title": "Tehuantepec rises",
-   "text": "A crowd killed the Spanish magistrate Juan de Avellan with stones and sticks. An inquiry blamed his excessive forced sales.",
+   "text": "On 22 March a crowd in Tehuantepec stoned the Spanish magistrate Juan de Avellan to death. He had laid heavy quotas on the people, above all of cloth, and collected them harshly.",
    "source_ids": [
-    "tehuan"
+    "gay_oaxaca"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Santo, 22 de Marzo de 1660, se insurrec- cionó la villa de Tehuantepec contra las autoridades espa- ñolas. Se debió el alzamiento, según dice el padre Cavo, á la rapacidad de los agentes fiscales y á las extorsiones del alcalde mayor, pues generalmente no solicitaban esos des- tinos sino hombres codiciosos que sin miramiento á la con- dición mezquina de los indios, solo pensaban en acumular tesoros. Sucedió, pues, que D. Juan de Avellan hiciese re- partimientos excesivos, especialmente de mantas, que co- braba con notable rigor. [...] habiéndole alcanzado una piedra en las sienes, cayó i sentido, con que los indios pudieron rematarlo, lanzan- > sobre él tan terribles pedradas que le abrieron el cráneo el cerebro se esparció por el suelo."
   },
   {
    "id": "nahua_maya/evt/014",
@@ -1785,6 +1796,27 @@
    "url": "https://archive.org/details/memoriasobrelapo00nava_0"
   },
   {
+   "id": "recop",
+   "citation": "Recopilacion de leyes de los reynos de las Indias, vol. 2 (fourth printing; facsimile, Madrid, 1998): book 6, title 1, law 47, and title 6, law 3.",
+   "type": "primary",
+   "ref": "ia:aa.-vv.-recopilacion-de-leyes-de-los-reynos-de-las-indias.-tomo-ii-ocr-1998",
+   "url": "https://archive.org/details/aa.-vv.-recopilacion-de-leyes-de-los-reynos-de-las-indias.-tomo-ii-ocr-1998"
+  },
+  {
+   "id": "fonseca",
+   "citation": "Fabián de Fonseca and Carlos de Urrutia, Historia general de real hacienda, vol. 1 (compiled c.1791; Mexico, 1845), on tribute and on the half-real for court officers.",
+   "type": "primary",
+   "ref": "ia:historiagenerald01fons",
+   "url": "https://archive.org/details/historiagenerald01fons"
+  },
+  {
+   "id": "tumultos",
+   "citation": "Genaro Garcia, ed., Tumultos y rebeliones acaecidos en Mexico (Mexico, 1907). Prints letters and reports on the Tehuantepec rising of 1660-61, including a letter from the town council.",
+   "type": "primary",
+   "ref": "ia:tumultosyrebeli00garcgoog",
+   "url": "https://archive.org/details/tumultosyrebeli00garcgoog"
+  },
+  {
    "id": "scholes",
    "citation": "France V. Scholes and Ralph L. Roys, The Maya Chontal Indians of Acalan-Tixchel (1948; Norman, 1968). Uses a Chontal-language town record.",
    "type": "secondary",
@@ -1804,6 +1836,13 @@
    "type": "secondary",
    "ref": "ia:zavala-silvio.-el-servicio-personal-de-los-indios-en-la-nueva-espana.-tomo-iii-1576-1599-1987",
    "url": "https://archive.org/details/zavala-silvio.-el-servicio-personal-de-los-indios-en-la-nueva-espana.-tomo-iii-1576-1599-1987"
+  },
+  {
+   "id": "gay_oaxaca",
+   "citation": "Jose Antonio Gay, Historia de Oaxaca, vol. 2 (Mexico, 1881).",
+   "type": "secondary",
+   "ref": "ia:historiadeoaxaca02gayj",
+   "url": "https://archive.org/details/historiadeoaxaca02gayj"
   },
   {
    "id": "zapdocs",
@@ -1834,12 +1873,6 @@
    "citation": "Council of Huejotzingo, Letter to the King of Spain (1560), as presented by a Macmillan source reader. Seen as a search result; Nahuatl text in James Lockhart, We People Here (1993).",
    "type": "primary",
    "url": "https://digfir-published.macmillanusa.com/henrettasources/henrettasources_ch1_6.html"
-  },
-  {
-   "id": "tehuan",
-   "citation": "'La rebelion de Tehuantepec en 1660', Tlalocan (UNAM). Seen as a search result.",
-   "type": "secondary",
-   "url": "https://revistas-filologicas.unam.mx/tlalocan/index.php/tl/article/view/70"
   },
   {
    "id": "vagene",

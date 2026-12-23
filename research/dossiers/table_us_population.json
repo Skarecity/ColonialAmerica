@@ -3696,14 +3696,15 @@
    "value": 56071,
    "unit": "persons",
    "scope": "georgia",
-   "note": "Georgia. Whites and Negroes together; Native people are not counted. 1780 column reconciles to the printed total.",
+   "note": "Georgia. Whites and Negroes together; Native people are not counted. 1780 column reconciles to the printed total. FLAG: Wartime estimate. No count was found for 1780, and this is 23,000 more than Governor Wright's 33,000 for 1773, after invasion and flight. Do not draw it as a count.",
    "source_ids": [
     "hs1975b"
    ],
    "verification": "read_in_source",
    "evidence": "200 17 56,071 23,375 9,578",
    "series": "Z 17",
-   "ocr": "clean in both OCR copies"
+   "ocr": "clean in both OCR copies",
+   "flagged": true
   },
   {
    "id": "table_us_population/obs/218",
@@ -4223,7 +4224,7 @@
    "value": 150,
    "unit": "persons",
    "scope": "new_hampshire",
-   "note": "New Hampshire. \"Negro\" in the source: enslaved and free are not separated. 1710 column reconciles to the printed total.",
+   "note": "New Hampshire. \"Negro\" in the source: enslaved and free are not separated. 1710 column reconciles to the printed total. Governor Dudley reported only 70 \"negro servants\" in October 1708; see disputes.",
    "source_ids": [
     "hs1975b"
    ],
@@ -4616,7 +4617,7 @@
    "value": 1310,
    "unit": "persons",
    "scope": "massachusetts",
-   "note": "Massachusetts. \"Negro\" in the source: enslaved and free are not separated. 1710 column reconciles to the printed total. FLAG: equals 2.1% of the colony total to within one person, so probably calculated, not counted (our inference).",
+   "note": "Massachusetts. \"Negro\" in the source: enslaved and free are not separated. 1710 column reconciles to the printed total. FLAG: equals 2.1% of the colony total to within one person, so probably calculated, not counted (our inference). Governor Dudley computed only 550 \"Negro Servants\" in October 1708; see disputes.",
    "source_ids": [
     "hs1975b"
    ],
@@ -7171,7 +7172,7 @@
    "value": 75178,
    "unit": "persons",
    "scope": "south_carolina",
-   "note": "South Carolina. \"Negro\" in the source: enslaved and free are not separated. 1770 column reconciles to the printed total.",
+   "note": "South Carolina. \"Negro\" in the source: enslaved and free are not separated. 1770 column reconciles to the printed total. The same number is the tax return Lieutenant Governor Bull reported on 30 March 1770, so it counts people declared for tax and may be low. Bull himself put the figure at 80,000 for 1769.",
    "source_ids": [
     "hs1975b"
    ],
@@ -7206,14 +7207,15 @@
    "value": 1000,
    "unit": "persons",
    "scope": "georgia",
-   "note": "Georgia. \"Negro\" in the source: enslaved and free are not separated. 1750 column reconciles to the printed total.",
+   "note": "Georgia. \"Negro\" in the source: enslaved and free are not separated. 1750 column reconciles to the printed total. FLAG: Too high for 1750. An official list of July 1750 counted 349 working adults, besides children; 1,066 Black people were reported in April 1753. See georgia/obs/051 and georgia/obs/052.",
    "source_ids": [
     "hs1975b"
    ],
    "verification": "read_in_source",
    "evidence": "10,625 3,578 1,000 18 Kentucky5",
    "series": "Z 17 (Negro block)",
-   "ocr": "clean in both OCR copies"
+   "ocr": "clean in both OCR copies",
+   "flagged": true
   },
   {
    "id": "table_us_population/obs/421",
@@ -7782,7 +7784,7 @@
    "value": 163348,
    "unit": "persons",
    "scope": "new_york",
-   "note": "Count, not estimate (white 143,474, Negro 19,874). Parts sum to the total.",
+   "note": "Count, not estimate (white 143,474, Negro 19,874). Parts sum to the total. Ten counties only: it leaves out Cumberland and Gloucester, now in Vermont, which had 4,669 people and are entered under vermont. The whole province had 168,017.",
    "source_ids": [
     "hs1975b"
    ],
@@ -7797,7 +7799,7 @@
    "value": 19874,
    "unit": "persons",
    "scope": "new_york",
-   "note": "Negro column of the 1771 count. Parts sum to the total.",
+   "note": "Negro column of the 1771 count. Parts sum to the total. Ten counties only: Cumberland and Gloucester, now in Vermont, had 19 more.",
    "source_ids": [
     "hs1975b"
    ],
@@ -9075,7 +9077,7 @@
    "from": 1710,
    "to": 1718,
    "nature": "enslavement",
-   "text": "Virginia customs records for 1710-1718 list 4,415 enslaved Africans landed. Of these, 231 died before the period for reclaiming the import duty ran out, and 103 were shipped on elsewhere. Import counts therefore overstate the people added to a colony.",
+   "text": "Virginia customs records for 1710-1718, which Elizabeth Donnan printed in her Documents Illustrative of the History of the Slave Trade to America, list 4,415 enslaved Africans landed. Of these, 231 died before the period for reclaiming the import duty ran out, and 103 were shipped on elsewhere. Import counts therefore overstate the people added to a colony. The figures are as summarised in Historical Statistics.",
    "source_ids": [
     "hs1975a"
    ],
@@ -9320,15 +9322,16 @@
   }
  ],
  "disputes": [
-  "Calculated, not counted. In 53 Negro cells the colony is large enough to test whether the figure is just a round tenth of a percent of the total. Chance would give about 1 match; there are 19. Pennsylvania is 2.4% in every decade from 1730 to 1780, the same share as in the 1790 census (10,274 of 434,373). Maryland is 9.0% from 1660 to 1690 and 18.9% in both 1720 and 1730. The source does not say it did this. It is our inference, and the cells are marked.",
-  "Delaware. The table gives 2,996 Black people in 1780 (6.6%). The 1790 census found 12,786 (21.6%). A fourfold rise in ten years is not credible, so the Delaware Negro row from 1730 on should not be charted as fact.",
+  "Calculated, not counted. In 53 Negro cells the colony has at least 60,000 people, enough to test whether the figure is just a round tenth of a percent of the total, give or take one person. Chance would give about 1 match; there are 19. With a cut-off of 40,000 people it is 23 of 73, where chance would give about 2. Pennsylvania is 2.4% in every decade from 1730 to 1780, the same share as in the 1790 census (10,274 of 434,373). Maryland is 9.0% from 1660 to 1690 and 18.9% in both 1720 and 1730. The source does not say it did this. It is our inference, and those 19 cells are marked, with five smaller ones: Pennsylvania in 1730 and Maryland from 1660 to 1690.",
+  "Delaware. The table gives 2,996 Black people in 1780 (6.6%). The 1790 census found 12,786 (21.6%). A fourfold rise in ten years is not credible, so the Delaware Negro row from 1730 on should not be charted as fact. Patience Essah (1996) blames the older estimates and takes a flat 20 per cent of the total instead: 1,834 in 1730, 7,099 in 1770 and 9,077 in 1780. A local count of 1728 found 241 Black people in Sussex County alone, against 478 here for all three counties in 1730. Both are in the Delaware dossier.",
   "Virginia in 1780. The table has 220,582 Black people, exactly 41.0% of its total, plus 7,200 in Kentucky. Jefferson calculated 270,762 enslaved people for 1782, and the 1790 census found 305,057 in Virginia and Kentucky together. The table looks too low by some tens of thousands.",
   "Massachusetts in 1780. The table has 268,627 without Maine, yet the state counts in the same chapter give 290,900 for 1776 and 307,018 for 1784.",
   "Vermont in 1770. The table has 10,000. New York's 1771 census found 4,669, but only in Cumberland and Gloucester counties.",
   "South Carolina. The table has 124,244 people in 1770, 75,178 of them Black. Rossiter (1909) gives 110,000 Black people for 1773 and blames the later fall on British removals during the war.",
   "Seventeenth-century Negro figures. The compiler says they are \"doubtlessly too low\" and \"largely estimates based upon references to purchase and sale, to laws governing slavery\".",
   "All-colony totals. Rossiter (1909) runs higher than Sutherland for most decades (275,000 against 250,888 in 1700; 1,207,000 against 1,170,760 in 1750), but the two almost agree in 1780 (2,781,000 against 2,780,369).",
-  "Impossible-looking falls that are really in the printed table, not OCR errors: Massachusetts Negro 422 (1660) to 160 (1670); Pennsylvania 2,000 (1720) to 1,241 (1730); Delaware 700 (1720) to 478 (1730)."
+  "Impossible-looking falls that are really in the printed table, not OCR errors: Massachusetts Negro 422 (1660) to 160 (1670); Pennsylvania 2,000 (1720) to 1,241 (1730); Delaware 700 (1720) to 478 (1730).",
+  "Massachusetts and New Hampshire in 1710. The table has 1,310 and 150 Black people. In October 1708 Governor Dudley reported 550 and 70 \"negro servants\", in letters printed or quoted by Elizabeth Donnan (Documents, vol. 3; Historical Statistics cites the Massachusetts one). His figures may leave out free people and are not a census. The table's Massachusetts figure is a round 2.1 per cent of the total. Neither pair is certain, so 1710 should be marked as doubtful for both colonies."
  ],
  "gaps": [
   "Native nations are missing from the whole series, so its totals are not the population of the region. Peter H. Wood's essay on the colonial Southeast, 1685-1790, in Powhatan's Mantle would supply part of this; we saw only its citation.",

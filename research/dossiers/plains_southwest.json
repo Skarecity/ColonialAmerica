@@ -1,7 +1,7 @@
 {
  "id": "plains_southwest",
  "id_counter": {
-  "obs": 44,
+  "obs": 45,
   "eco": 8,
   "life": 13,
   "rel": 15,
@@ -149,7 +149,9 @@
     "houck1"
    ],
    "verification": "read_in_source",
-   "evidence": "of three hundred and fifty or four hundred warriors. The name of the principal chief of this tribe is Balafre"
+   "evidence": "of three hundred and fifty or four hundred warriors. The name of the principal chief of this tribe is Balafre",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "id": "plains_southwest/obs/010",
@@ -180,7 +182,9 @@
     "houck2"
    ],
    "verification": "read_in_source",
-   "evidence": "the Osage nations — who number not less than one thousand two hundred warriors [...] the nation of the Great and the Little Osages — who count some two thousand and two hundred fighting men"
+   "evidence": "the Osage nations — who number not less than one thousand two hundred warriors [...] the nation of the Great and the Little Osages — who count some two thousand and two hundred fighting men",
+   "derived": true,
+   "formula": "both numbers written in words in the source"
   },
   {
    "id": "plains_southwest/obs/012",
@@ -195,7 +199,9 @@
     "houck2"
    ],
    "verification": "read_in_source",
-   "evidence": "the forcible fact of the Osages being a belligerent tribe who have more 3 Adam House and son. 3io THE SPANISH REGIME IN MISSOURI than one thousand five hundred warriors"
+   "evidence": "the forcible fact of the Osages being a belligerent tribe who have more 3 Adam House and son. 3io THE SPANISH REGIME IN MISSOURI than one thousand five hundred warriors",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "id": "plains_southwest/obs/013",
@@ -285,7 +291,9 @@
     "houck1"
    ],
    "verification": "read_in_source",
-   "evidence": "This tribe is composed of three hundred and fifty warriors."
+   "evidence": "This tribe is composed of three hundred and fifty warriors.",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "id": "plains_southwest/obs/019",
@@ -392,7 +400,9 @@
     "demez2"
    ],
    "verification": "read_in_source",
-   "evidence": "a conservative esti- mate places the number of men, including youths, at more than eight hundred"
+   "evidence": "a conservative esti- mate places the number of men, including youths, at more than eight hundred",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "id": "plains_southwest/obs/026",
@@ -618,7 +628,9 @@
     "demez2"
    ],
    "verification": "read_in_source",
-   "evidence": "This deed the Comanches have just avenged by carrying of! two hundred forty horses belonging to Don Nicolas de la Mathe"
+   "evidence": "This deed the Comanches have just avenged by carrying of! two hundred forty horses belonging to Don Nicolas de la Mathe",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "id": "plains_southwest/obs/041",
@@ -671,12 +683,37 @@
    "year": 1808,
    "value": 52500000,
    "unit": "acres",
-   "scope": "Osage cession in the Treaty of Fort Clark",
-   "note": "From a search result. Some Osage said the right leaders had not signed.",
+   "scope": "Osage cession in the Treaty of Fort Clark, as modern accounts give it",
+   "note": "Seen only in search results. The treaty gives boundaries and no acreage. A federal press release of 1973 gives about 12.3 million acres for the same treaty, also seen only in search results. The men who made the treaty gave rough sizes; see plains_southwest/obs/045 and disputes. Do not present 52.5 million acres as a measured area.",
    "source_ids": [
-    "wiki_fortclark"
+    "wiki_fortclark",
+    "ict_osage",
+    "bia_osage"
    ],
    "verification": "search_snippet"
+  },
+  {
+   "id": "plains_southwest/obs/045",
+   "metric": "land ceded, by William Clark's estimate",
+   "group": "indigenous",
+   "year": 1808,
+   "value": 40000,
+   "unit": "square miles, more than",
+   "scope": "Osage cession in the Treaty of Fort Clark",
+   "note": "Clark wrote \"more than 200 miles square\" in February 1810, while the treaty was before the Senate. That is over 25 million acres. Lewis called it nearly as large as Virginia. The same land as plains_southwest/obs/044: use one.",
+   "source_ids": [
+    "asp_ia1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "This treaty, when confirmed, will extinguish the Indian title to more than 200 miles square of the finest countr in Louisiana",
+   "derived": true,
+   "formula": "200 miles x 200 miles",
+   "more_evidence": [
+    {
+     "source_id": "asp_ia1",
+     "evidence": "It extinguishes their title to an extent of country nearly equal to the State of Virginia, and much more fertile"
+    }
+   ]
   }
  ],
  "economy": [
@@ -1205,14 +1242,34 @@
    "from": 1808,
    "to": 1808,
    "nature": "land_loss",
-   "text": "In the Treaty of Fort Clark of November 1808 the Osage gave up 52.5 million acres for 1,200 dollars in cash and 1,500 dollars of goods a year. Some Osage said the right leaders had not signed.",
+   "text": "In September 1808 the head chiefs of the Great and Little Osage signed a cession for William Clark, though most of the nation was not there. One of the signers then said they had never meant to give up land. Chiefs who had been absent said the signers had no right to sell it without the whole nation. Governor Lewis wrote a new treaty with the same limits and ordered that no Osage who refused it should be sold goods. It was signed on 10 November, for 1,200 dollars at once and goods worth 1,500 dollars a year.",
    "source_ids": [
-    "wiki_fortclark",
+    "asp_ia1",
     "treaties"
    ],
-   "verification": "search_snippet",
-   "note": "The payments are from the treaty text. The acres and the protest are from a search result.",
+   "verification": "read_in_source",
+   "note": "The protest was against the September treaty. Lewis wrote that the Osage seemed satisfied with the second one. Those on the Arkansas River signed only in August 1809. The size of the cession is in plains_southwest/obs/044 and 045.",
    "more_evidence": [
+    {
+     "source_id": "asp_ia1",
+     "evidence": "The principal chief of the Great Osages, and the principal chief of the Little Osages, signed this treaty, though the body of the nation were not present."
+    },
+    {
+     "source_id": "asp_ia1",
+     "evidence": "a chief who had signed it, protested against it, on the grounds that it had not been fairly interpreted to them, and that they had no intention, when they signed it, of conveying lands to the United States."
+    },
+    {
+     "source_id": "asp_ia1",
+     "evidence": "Those who neglect to do so, either themselves, or by the head of their family, must not, under any pretext whatever, be —- plied with merchandise, either from the factory, or by individual traders."
+    },
+    {
+     "source_id": "asp_ia1",
+     "evidence": "the limits are the same as those contemplated by the former treaty"
+    },
+    {
+     "source_id": "asp_ia1",
+     "evidence": "on the tenth day of November, in the year of our Lord one thousand eight hundred and eight: the same being the day on which the said treaty was signed, sealed, and delivered"
+    },
     {
      "source_id": "treaties",
      "evidence": "yearly, to the Great Osage nation, mer- chandise to the amount or value of one thousand dollars, and to the Little Osage nation, merchandise to the amount or value of five hundred dollars"
@@ -1221,7 +1278,8 @@
      "source_id": "treaties",
      "evidence": "paid to the Great Osage nation the sum of eight hundred dollars, and to the Little Osage nation the sum of four hundred dollars"
     }
-   ]
+   ],
+   "evidence": "The chiefs who were not present when this treaty had been entered into, declared that the White Hare, and the chiefs who had signed it, had no right to dispose of their lands without the general consent of the nation being first obtained in council, among themselves, and positively refused to sign it"
   }
  ],
  "mother_country": [
@@ -1288,7 +1346,9 @@
     "houck1"
    ],
    "verification": "read_in_source",
-   "evidence": "for every year this tribe produces five hundred or five hundred and fifty packs of deerskins"
+   "evidence": "for every year this tribe produces five hundred or five hundred and fifty packs of deerskins",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "id": "plains_southwest/flw/002",
@@ -1536,15 +1596,23 @@
   {
    "id": "plains_southwest/evt/015",
    "year": 1808,
-   "title": "The Osage lose most of Missouri",
-   "text": "The Treaty of Fort Clark took 52.5 million acres from the Osage for 1,200 dollars in cash and 1,500 dollars of goods a year.",
+   "title": "The Osage give up the land east of Fort Clark",
+   "text": "By the Treaty of Fort Clark the Osage gave up their land between the Missouri and Arkansas rivers east of a line running south from the fort, and all their land north of the Missouri. They got 1,200 dollars and a promise of goods worth 1,500 dollars a year. In February 1810, before the treaty was approved, none of the yearly goods had been delivered.",
    "source_ids": [
-    "wiki_fortclark",
+    "asp_ia1",
     "treaties"
    ],
-   "verification": "search_snippet",
-   "note": "The payments are from the treaty text. The acres are from a search result.",
+   "verification": "read_in_source",
+   "note": "For the size of the cession see plains_southwest/obs/044 and 045.",
    "more_evidence": [
+    {
+     "source_id": "asp_ia1",
+     "evidence": "and all lands situated northwardly of the river Missouri"
+    },
+    {
+     "source_id": "asp_ia1",
+     "evidence": "No part of the annuity of $1,500 and other stipulations, as mentioned in the treaty, has been delivered to them"
+    },
     {
      "source_id": "treaties",
      "evidence": "yearly, to the Great Osage nation, mer- chandise to the amount or value of one thousand dollars, and to the Little Osage nation, merchandise to the amount or value of five hundred dollars"
@@ -1553,7 +1621,9 @@
      "source_id": "treaties",
      "evidence": "paid to the Great Osage nation the sum of eight hundred dollars, and to the Little Osage nation the sum of four hundred dollars"
     }
-   ]
+   ],
+   "recalled_part": "This was most of what is now Missouri and the northern half of Arkansas.",
+   "evidence": "Beginning at fort Clark, on the Missouri, five miles above Fire prairie, and running thence a due south course to the river Arkansas, and down the same to the Mississppi: hereby ceding and relinquishing, forever, to the United States, all the lands which lie east of the said line"
   }
  ],
  "primary_quotes": [
@@ -1810,6 +1880,25 @@
    "type": "primary",
    "ref": "ia:treatiesbetweenu00unit_0",
    "url": "https://archive.org/details/treatiesbetweenu00unit_0"
+  },
+  {
+   "id": "asp_ia1",
+   "citation": "American State Papers: Indian Affairs, vol. 1 (May 25, 1789 to September 17, 1814), Nos. 128 and 129: the Osage treaty of 1808, William Clark's letter of 20 February 1810, and Meriwether Lewis's instructions and letter of 1808",
+   "type": "primary",
+   "ref": "ia:sim_american-state-papers_may-25-1789-september-17-1814_1",
+   "url": "https://archive.org/details/sim_american-state-papers_may-25-1789-september-17-1814_1"
+  },
+  {
+   "id": "ict_osage",
+   "citation": "ICT News, on the lands of the Osage Nation. Seen as a search result.",
+   "type": "secondary",
+   "url": "https://ictnews.org/?p=79170"
+  },
+  {
+   "id": "bia_osage",
+   "citation": "Bureau of Indian Affairs, press release of February 1973, \"Regulations Issued to Govern Distribution of Judgment Funds for Osage Tribe of Indians in OK\" (Indian Claims Commission docket 105). Seen as a search result.",
+   "type": "secondary",
+   "url": "https://www.bia.gov/node/52151/printable/pdf"
   }
  ],
  "disputes": [
@@ -1819,7 +1908,8 @@
   "Cuerno Verde's defeat in 1779. Bancroft lists the chief, his heir, four sub-chiefs, a priest and 32 warriors. Pino, used in the New Mexico dossier, says more than 30 captains.",
   "Captives taken at Taos in 1760. Bancroft says 50 women. Modern accounts say 56, or about 60, women and children.",
   "Epidemics. De Mezieres reported no Comanche deaths in the epidemic of 1777-78. The great Comanche losses belong to the smallpox of 1780-81, so the two should not be merged.",
-  "Date of the Comanche peace. Pino gives 1783. The treaty records point to February 1786."
+  "Date of the Comanche peace. Pino gives 1783. The treaty records point to February 1786.",
+  "How much land the Osage gave up in 1808. The treaty draws lines and gives no acreage, and it sets no northern limit beyond the Missouri. Clark wrote of more than 200 miles square, which is over 25 million acres, and Lewis of a country nearly as large as Virginia. Modern accounts say 52.5 million acres (search results only). A Bureau of Indian Affairs press release of 1973 puts the land in Missouri and Arkansas ceded under this treaty at about 12.3 million acres, in a claim for more payment (search result only, https://www.bia.gov/node/52151/printable/pdf). That is less than a quarter of 52.5 million. The claim may not have covered the whole cession."
  ],
  "gaps": [
   "No text written by Comanche, Apache or Osage people in this period. Their words survive only in speeches taken down by Spanish or French officials, and in later oral history such as Mooney's Kiowa record.",

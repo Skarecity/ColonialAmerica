@@ -1,12 +1,12 @@
 {
  "id": "danish_west_indies",
  "id_counter": {
-  "obs": 48,
+  "obs": 62,
   "eco": 8,
   "life": 14,
   "rel": 12,
-  "moc": 7,
-  "flw": 11,
+  "moc": 8,
+  "flw": 15,
   "evt": 15,
   "quo": 6
  },
@@ -37,7 +37,7 @@
    "value": 36657,
    "unit": "persons",
    "scope": "all three islands",
-   "note": "The printed total. The book gives St. Croix 28,803, St. Thomas 4,734 and St. John 2,120, which make only 35,657. The St. Thomas entry is probably a misprint for 5,734 (see disputes).",
+   "note": "The printed total. The book gives St. Croix 28,803, St. Thomas 4,734 and St. John 2,120, which make only 35,657. The St. Thomas entry should almost certainly be 5,734 (see disputes).",
    "source_ids": [
     "westergaard_tables"
    ],
@@ -52,7 +52,7 @@
    "value": 14877,
    "unit": "persons",
    "scope": "all three islands",
-   "note": "Hall's table, seen only as reproduced by a later author.",
+   "note": "Hall's table, seen only as reproduced by a later author. Its St. Croix part, 8,897, is also in Westergaard, who took it from the governor.",
    "source_ids": [
     "hall_table"
    ],
@@ -80,7 +80,7 @@
    "value": 29302,
    "unit": "persons",
    "scope": "all three islands",
-   "note": "Hall's table, seen only as reproduced by a later author.",
+   "note": "Hall's table, seen only as reproduced by a later author. West's own count gives the same numbers for St. Thomas (4,614) and St. John (2,200). The St. Croix part, 22,488, has no second source here.",
    "source_ids": [
     "hall_table"
    ],
@@ -108,7 +108,7 @@
    "value": 32213,
    "unit": "persons",
    "scope": "all three islands",
-   "note": "Hall's table, seen only as reproduced by a later author.",
+   "note": "Hall's table, seen only as reproduced by a later author. Its St. Croix part, 25,452, is within two of the 25,450 Oxholm printed in 1797.",
    "source_ids": [
     "hall_table"
    ],
@@ -150,11 +150,122 @@
    "value": 1418,
    "unit": "persons",
    "scope": "all three islands",
-   "note": "Free people of colour: 239 on St. Thomas, 15 on St. John, 1,164 on St. Croix.",
+   "note": "Free people of colour: 239 on St. Thomas, 15 on St. John, 1,164 on St. Croix. Bergsøe prints the same 1,164 for St. Croix, under a year the scan reads as 1792.",
    "source_ids": [
     "hall_table"
    ],
    "verification": "search_snippet"
+  },
+  {
+   "id": "danish_west_indies/obs/049",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1794,
+   "value": 28464,
+   "unit": "persons",
+   "scope": "all three islands",
+   "note": "St. Croix counted in 1793, St. Thomas and St. John in 1794. The scan puts a stray 1 before the printed total; the three islands add up to it.",
+   "source_ids": [
+    "thaarup"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1816 1070 22006 24832 u. 19 Gr. 4 Meilen) 4 Stadt: und Plantagen. | 682 243 | 4526 lang; die Breite ver-“ x | - ſchieden, die größtes | — — — 5451 „die geringſte Meile. . ER ES St. Jean z Meile vonn 3 Die Bay und das Land. 157 15 1932 . ben ar EF N 2999 J SIERT 7 255 | 1258 128464 32382",
+   "derived": true,
+   "formula": "22,006 St. Croix + 4,526 St. Thomas + 1,932 St. John"
+  },
+  {
+   "id": "danish_west_indies/obs/050",
+   "metric": "population",
+   "group": "european",
+   "year": 1794,
+   "value": 2655,
+   "unit": "persons",
+   "scope": "all three islands",
+   "note": "St. Croix counted in 1793, St. Thomas and St. John in 1794. Whites. The scan blurs the printed total; the three islands add up to it.",
+   "source_ids": [
+    "thaarup"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1816 1070 22006 24832 u. 19 Gr. 4 Meilen) 4 Stadt: und Plantagen. | 682 243 | 4526 lang; die Breite ver-“ x | - ſchieden, die größtes | — — — 5451 „die geringſte Meile. . ER ES St. Jean z Meile vonn 3 Die Bay und das Land. 157 15 1932 . ben ar EF N 2999 J SIERT 7 255 | 1258 128464 32382",
+   "derived": true,
+   "formula": "1,816 St. Croix + 682 St. Thomas + 157 St. John"
+  },
+  {
+   "id": "danish_west_indies/obs/051",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1794,
+   "value": 1268,
+   "unit": "persons",
+   "scope": "all three islands",
+   "note": "St. Croix counted in 1793, St. Thomas and St. John in 1794. Free people of colour (\"Freye Neger\"). The scan misreads two figures of this column, and the printed totals differ from our sum by five or ten.",
+   "source_ids": [
+    "thaarup"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1816 1070 22006 24832 u. 19 Gr. 4 Meilen) 4 Stadt: und Plantagen. | 682 243 | 4526 lang; die Breite ver-“ x | - ſchieden, die größtes | — — — 5451 „die geringſte Meile. . ER ES St. Jean z Meile vonn 3 Die Bay und das Land. 157 15 1932 . ben ar EF N 2999 J SIERT 7 255 | 1258 128464 32382",
+   "derived": true,
+   "formula": "1,010 St. Croix (830 Christiansted + 180 Frederiksted) + 243 St. Thomas + 15 St. John"
+  },
+  {
+   "id": "danish_west_indies/obs/052",
+   "metric": "population",
+   "group": "total",
+   "year": 1794,
+   "value": 5451,
+   "unit": "persons",
+   "scope": "St. Thomas",
+   "note": "682 whites, 243 free people of colour and 4,526 enslaved. West’s count for 1789 comes to 5,266. This is one reason why 5,734 is almost certainly right for 1796, not the printed 4,734 (see disputes).",
+   "source_ids": [
+    "thaarup"
+   ],
+   "verification": "read_in_source",
+   "evidence": "4 Stadt: und Plantagen. | 682 243 | 4526 lang; die Breite ver-“ x | - ſchieden, die größtes | — — — 5451"
+  },
+  {
+   "id": "danish_west_indies/obs/053",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1794,
+   "value": 4526,
+   "unit": "persons",
+   "scope": "St. Thomas",
+   "note": "From the island’s population list.",
+   "source_ids": [
+    "thaarup"
+   ],
+   "verification": "read_in_source",
+   "evidence": "4 Stadt: und Plantagen. | 682 243 | 4526 lang; die Breite ver-“ x | - ſchieden, die größtes | — — — 5451"
+  },
+  {
+   "id": "danish_west_indies/obs/054",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1794,
+   "value": 1932,
+   "unit": "persons",
+   "scope": "St. John",
+   "note": "From the island’s population list.",
+   "source_ids": [
+    "thaarup"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Die Bay und das Land. 157 15 1932 . ben ar EF N 2999 J SIERT 7 255 | 1258 128464 32382"
+  },
+  {
+   "id": "danish_west_indies/obs/055",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1793,
+   "value": 22006,
+   "unit": "persons",
+   "scope": "St. Croix",
+   "note": "2,501 in Christiansted, 606 in Frederiksted and 18,899 on the plantations.",
+   "source_ids": [
+    "thaarup"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Keheaſianſedt N. N. O. Neger. — men. Meilen lang von Oſten | 664 Haͤuſer, 4 Kirchen.“ 943 830 |. 2501 n. Weften — 13 Meile Friedrichsſtadt an d.Weſt⸗ 5 breit mehr We 1Deniget, Ĩ.ſ eite d. Inſel. 190 Haͤuſ.P 172 180 606 pr Plantagen. FAR 701 18899 ©. Thomas zwiſchen BB : 1816 1070 22006 24832"
   },
   {
    "id": "danish_west_indies/obs/011",
@@ -545,7 +656,7 @@
    "value": 25452,
    "unit": "persons",
    "scope": "St. Croix",
-   "note": "Planters were buying while the trade was still legal. Hall's table, seen only as reproduced by a later author.",
+   "note": "Hall's table, seen only as reproduced by a later author. Oxholm, an official on the islands, printed almost the same number, 25,450, in 1797, under a year the scan reads as 1795. Planters were buying while the trade was still legal.",
    "source_ids": [
     "hall_table"
    ],
@@ -730,6 +841,110 @@
    ],
    "verification": "read_in_source",
    "evidence": "From 45 and 80 rdl. in 1702, the wholesale and retail prices respectively rose by 1704 to 60 and 100 rdl. and three years later to 80 and 100 rdl. The highest point seems to have been reached in 1714, when slaves sold at St. Thomas for 120 rdl. each."
+  },
+  {
+   "id": "danish_west_indies/obs/056",
+   "metric": "sugar made",
+   "group": "n/a",
+   "year": 1755,
+   "value": 1500000,
+   "unit": "pounds",
+   "scope": "St. Croix",
+   "note": "More than St. Thomas ever made in a year. The source gives the number in words.",
+   "source_ids": [
+    "westergaard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "As early as 1755, when the period of royal government began, St. Croix was already producing one and one-half million pounds of sugar. This was more than St. Thomas produced at any time in its history. By 1770, the production on St. Croix had increased to about 17,000,000 lbs., nearly twelve times"
+  },
+  {
+   "id": "danish_west_indies/obs/057",
+   "metric": "sugar made",
+   "group": "n/a",
+   "year": 1770,
+   "value": 17000000,
+   "unit": "pounds",
+   "scope": "St. Croix",
+   "note": "Westergaard’s round figure, nearly twelve times the amount of 1755. Over much the same years the number of enslaved people on the island rose from 8,897 (1755) to 16,956 (1766).",
+   "source_ids": [
+    "westergaard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "As early as 1755, when the period of royal government began, St. Croix was already producing one and one-half million pounds of sugar. This was more than St. Thomas produced at any time in its history. By 1770, the production on St. Croix had increased to about 17,000,000 lbs., nearly twelve times … When his term began, in 1755, there were 8,897 slaves; when it ended, in 1766, there were not less than 16,956 slaves"
+  },
+  {
+   "id": "danish_west_indies/obs/058",
+   "metric": "raw sugar taken in by the Danish West India Company",
+   "group": "n/a",
+   "year": 1709,
+   "value": 1036048,
+   "unit": "pounds",
+   "scope": "St. Thomas, Company receipts only",
+   "note": "The best year in the Company’s sugar book for 1700-1721. Planters also sold elsewhere, so this is not the whole crop. In 1711 the Company took in only 93,085 pounds and in 1720 it was 617,944.",
+   "source_ids": [
+    "westergaard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "THE COMPANY'S BUSINESS IN BROWN SUGAR (An estimate based on its account books) ' Income Outgo ' Year Lbs. [Year] [Lbs.] 1700 there came in 513,732 … 1709 there came in 1,036,048 1709 1 ^.^v^-v, 1710 659,212 1710 L-. u-.-eitu-. 1711 93,085 … 1720 617,944"
+  },
+  {
+   "id": "danish_west_indies/obs/059",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1745,
+   "value": 2878,
+   "unit": "persons",
+   "scope": "St. Croix",
+   "note": "The parts add up: 1,918 able-bodied, 217 \"manquerons\", people unable to do a full day's work and 743 children. Up from 1,906 in 1742. By 1754 there were 7,566.",
+   "source_ids": [
+    "gapc_westergaard_c"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1745... 162... 30... 19... 211... 1918... 217... 743. . .2878"
+  },
+  {
+   "id": "danish_west_indies/obs/060",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1755,
+   "value": 3949,
+   "unit": "persons",
+   "scope": "St. Thomas",
+   "note": "Hall's table, seen only as reproduced by a later author. With St. John (2,031) and St. Croix (8,897) it makes the total of 14,877.",
+   "source_ids": [
+    "hall_table"
+   ],
+   "verification": "search_snippet"
+  },
+  {
+   "id": "danish_west_indies/obs/061",
+   "metric": "population",
+   "group": "total",
+   "year": 1755,
+   "value": 10200,
+   "unit": "persons",
+   "scope": "St. Croix",
+   "note": "Round number for everyone on the island. With 8,897 enslaved people it leaves about 1,300 free people, white and of colour.",
+   "source_ids": [
+    "larsen1950"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From 1755 to 1789 St. Croix increased in population from 10,200 to 25,300."
+  },
+  {
+   "id": "danish_west_indies/obs/062",
+   "metric": "population",
+   "group": "european",
+   "year": 1739,
+   "value": 208,
+   "unit": "persons",
+   "scope": "St. John",
+   "note": "Men 73, women 60, children 75. The list of 1733 has the same total of 208, with more men and fewer children.",
+   "source_ids": [
+    "westergaard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1739 73. 60 75 .208 743.. 280 391... ...1414"
   }
  ],
  "economy": [
@@ -890,13 +1105,13 @@
    "id": "danish_west_indies/life/003",
    "aspect": "work",
    "period": "1760s",
-   "text": "At four in the morning the driver, called the bomba, blew a conch or rang a bell. By five the gang was in the field. Work went on until dark, with short breaks, and in harvest into the night.",
+   "text": "At four in the morning the driver, called the bomba, blew a conch or rang a bell. By five the gang was in the field. They stopped at noon for two hours and worked on until six, but had to cut grass for the animals before the noon and evening meals. Sometimes there was night work as well: clearing the yard, carrying water and dung, often from seven to ten. Harvest was the hardest time, and on big estates it often lasted half a year.",
    "source_ids": [
     "oldendorp1"
    ],
    "verification": "read_in_source",
-   "evidence": "Fruͤh um vier Uhr gibt der Bomba durch das Blaſen des Tutu, oder durch den Schall der Glocke das Zeichen zum Aufſtehen, und um fuͤuf Uhr ziehen ſie unter ſeiner Begleitung aufs Feld",
-   "recalled_part": "The conch and the length of the day are explained elsewhere in the same section."
+   "evidence": "Fruͤh um vier Uhr gibt der Bomba durch das Blaſen des Tutu, oder durch den Schall der Glocke das Zeichen zum Aufſtehen, und um fuͤuf Uhr ziehen ſie unter ſeiner Begleitung aufs Feld … um zwölf Uhr ift die Vormit⸗ tags Arbeit zu Ende, und die nachmittaͤgige waͤhret von zwey bis ſechs Uhr … Doch muͤſſen ſie des Mittags erſt ein Buͤndel Gras zum Futter fuͤrs Vieh, und Abends deren zwey ſam⸗ len, ehe fie an ihr Mittags = oder Abendeſſen denken konnen … Zuweilen kommt zu ihrer gewoͤhn⸗ lichen Arbeit noch ſogenantes Donkerwerk oder Nachtarbeit; als das Aufraͤumen des herrſchaftlichen Hofs, Waſſer- und Miſttragen und dergleichen, wo⸗ mit ſie oft von ſieben bis zehn Uhr zu thun haben. Am ſchwerſten haben ſie es in der Kropzeit oder der Zuckerernte, welche auf groſſen Plantagen oft wol ein halbes Jahr waͤhret.",
+   "recalled_part": "Oldendorp, a missionary, describes what he calls well-run estates. He adds that work was lighter on some, especially smaller ones, and heavier on others. He explains earlier in the book that the tutu was a shell used as a horn."
   },
   {
    "id": "danish_west_indies/life/004",
@@ -1074,13 +1289,13 @@
    "from": 1672,
    "to": 1765,
    "nature": "trade",
-   "text": "The colony was Danish in name but Dutch in speech. In 1688 the white families were 63 Dutch, 30 English, 18 Danish and 17 French. As late as 1765 the Dutch still outnumbered the Danes by more than two to one on St. Thomas and St. John.",
+   "text": "The colony was Danish in name but Dutch in speech. In 1688 the white families on the country estates were 63 Dutch, 30 English, 18 Danish and 17 French, with a few others. In 1765 the Dutch still probably outnumbered the Danes by more than two to one on St. Thomas and St. John.",
    "source_ids": [
     "knox1852"
    ],
    "verification": "read_in_source",
    "evidence": "Of the white families, there were eighteen Danes, one Holsteiner, three Swedes, sixty-three Hollanders, thirty English, one Portuguese, two Germans, and seventeen French.",
-   "recalled_part": "The 1765 comparison is from Westergaard, p. 247."
+   "recalled_part": "The 1765 comparison is from Westergaard, p. 247, who marks it as probable."
   },
   {
    "id": "danish_west_indies/rel/004",
@@ -1108,14 +1323,14 @@
    "from": 1673,
    "to": 1807,
    "nature": "enslavement",
-   "text": "People were brought from many nations. In 1767-68 Oldendorp spoke with men and women of nearly thirty: among them were Amina (Akan), Fante, Popo, Mandinka, Fula, Igbo, Loango and Kongo people. SlaveVoyages puts the Gold Coast first, with 48,017 of 109,001 people landed.",
+   "text": "People were brought from many nations. In 1767-68 Oldendorp spoke with men and women of nearly thirty: among them were Amina (Akan), Popo, Mandinka, Fula, Igbo, Loango and Kongo people. SlaveVoyages puts the Gold Coast first, with 48,017 of 109,001 people landed.",
    "source_ids": [
     "oldendorp1",
     "slavevoyages"
    ],
    "verification": "read_in_source",
    "evidence": "habe ich aus Unterre⸗ dungen mit Negern von beynahe dreyßig Nationen geſamlet.",
-   "recalled_part": "The list of nations is partly from memory of Oldendorp's chapters. The totals are in the SlaveVoyages summary."
+   "recalled_part": "The named nations each have a passage in the same chapter of Oldendorp. The years of his visit and the link from Amina to Akan are general knowledge. The totals are in the SlaveVoyages summary."
   },
   {
    "id": "danish_west_indies/rel/006",
@@ -1227,13 +1442,12 @@
    "from": 1759,
    "to": 1759,
    "nature": "resistance",
-   "text": "Officials said they had uncovered a plan to rise at Christmas 1759. Nothing had been done, and the evidence was confessions, some made under torture, but fourteen people were condemned to death. Some were tortured for up to 91 hours, ten were sold away, and 58 acquitted.",
+   "text": "In December 1759 officials said they had uncovered a plan to rise. Nothing had been done, and the proof was confessions, but fourteen people were condemned to death. One of them killed himself first. The others were tortured to death, some for up to 91 hours. Ten people were sold away and 58 acquitted.",
    "source_ids": [
     "westergaard"
    ],
    "verification": "read_in_source",
-   "evidence": "Although no overt act had been committed, the alleged conspirators were punished in exemplary fashion. Some of them \"confessed,\" implicating themselves and others. Gibbet, stake, wheel, noose, glowing tong, — all were employed to impress upon the community the sinfulness of rebellion. Of the fourteen con- demned to lose their lives, one managed to escape by suicide, but his dead body was dragged up and down the streets, thereafter suspended by one leg from the gallows, and finally taken down and burnt at the stake. The remainder suffered from one and one-half minutes to ninety-one hours of torture. Ten others were condemned to be sold out of the island, fifty- eight were acquitted",
-   "recalled_part": "The timing at Christmas is general knowledge; the source says December."
+   "evidence": "Although no overt act had been committed, the alleged conspirators were punished in exemplary fashion. Some of them \"confessed,\" implicating themselves and others. Gibbet, stake, wheel, noose, glowing tong, — all were employed to impress upon the community the sinfulness of rebellion. Of the fourteen con- demned to lose their lives, one managed to escape by suicide, but his dead body was dragged up and down the streets, thereafter suspended by one leg from the gallows, and finally taken down and burnt at the stake. The remainder suffered from one and one-half minutes to ninety-one hours of torture. Ten others were condemned to be sold out of the island, fifty- eight were acquitted"
   }
  ],
  "mother_country": [
@@ -1294,7 +1508,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "In April, 1764, the year following the close of the Seven Years' War, the trade of St. Thomas with other Em-opean colonies in America, was thrown open to the ships of all nations; trade to and from Europe was reserved for royal subjects, and the products of the islands, if sent to Europe at all, could be disposed of only in the harbors of Denmark, Norway, Schleswig, and Holstein.^- The European trade of the islands was opened in 1767 to ships of other nations",
-   "recalled_part": "The rule for St. Croix is general knowledge, supported by West's list of the 1792 crop."
+   "recalled_part": "The rule for St. Croix is general knowledge, supported by O'Reilly's report of 1765 (two thirds of each crop had to go to Denmark) and by West's list of the 1792 crop."
   },
   {
    "id": "danish_west_indies/moc/006",
@@ -1321,6 +1535,17 @@
    "verification": "read_in_source",
    "evidence": "Denmark was the first state to attempt by law to prohibit its subjects from taking part in the African slave trade. This took place in the edict issued by King Christian VII on March 16, 1792.",
    "recalled_part": "The delay to 1803 is in Larsen. The state loans were seen in search results for the Itinerario article."
+  },
+  {
+   "id": "danish_west_indies/moc/008",
+   "from": 1764,
+   "to": 1765,
+   "text": "Planters on St. Croix had to send two-thirds of their crop to Denmark. The other third could go to the British and other colonies, to pay for enslaved people and supplies.",
+   "source_ids": [
+    "gapb_tapia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Para el pago de negros y demás cosas que recibe esta Isla de las colonias inglesas ú otras, se les permite enviar á ellas la tercera parte de sus cosechas, pero es obligación indis- pensable el enviar á Dinamarca dos tercios de los productos"
   }
  ],
  "flows": [
@@ -1463,7 +1688,7 @@
   {
    "id": "danish_west_indies/flw/009",
    "commodity": "shipping",
-   "from_place": "british_north_america",
+   "from_place": "united_states",
    "to_place": "danish_west_indies",
    "from": 1789,
    "to": 1789,
@@ -1514,6 +1739,80 @@
    "evidence": "In 1789, not less than 516 vessels entered at St. Croix. These were of all sizes, from schooners and sloops to brigs and ships. Eighty-two of these entered from ports in the United States, one hundred and twenty-three from Porto Rico, and only sixteen from Danish dominions in Europe.",
    "derived": true,
    "formula": "\"sixteen\" written in words"
+  },
+  {
+   "id": "danish_west_indies/flw/012",
+   "commodity": "sugar",
+   "from_place": "st_croix",
+   "to_place": "denmark",
+   "from": 1764,
+   "to": 1764,
+   "low": 19500,
+   "high": 23400,
+   "unit": "casks (barricas)",
+   "text": "Alejandro O’Reilly, a Spanish inspector, reported from Puerto Rico in 1765. St. Croix had barely filled two ships a year in 1756, he wrote. In 1764 it filled 39 for Denmark alone, with 500 to 600 casks each.",
+   "note": "O’Reilly calls 500 to 600 casks the least a ship carried. The number of ships fits: Governor von Prøck claimed 38 cargoes a year by 1766. The weight does not. At about 1,000 pounds a cask this would be more than the whole crop of 1770. See the disputes.",
+   "derived": true,
+   "formula": "39 ships x 500 casks = 19,500; 39 ships x 600 casks = 23,400",
+   "source_ids": [
+    "gapb_tapia",
+    "westergaard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "En el año de 1756 apenas daba para la carga de dos embarcaciones al año, y en el de 64 se cargaron 39 para solo la Dinamarca. La carga de cada una de estas embarcaciones es de seiscientas á quinientas barricas de azúcar, que es lo menos que llevan … von Prock boasted that he had increased the number of annual cargoes to thirty-eight in 1766, an increase of eleven to one"
+  },
+  {
+   "id": "danish_west_indies/flw/013",
+   "commodity": "sugar and rum together",
+   "from_place": "st_croix",
+   "to_place": "british_north_america",
+   "from": 1764,
+   "to": 1764,
+   "value": 15000,
+   "unit": "casks (barricas), more than",
+   "text": "Sent to the British colonies in the same year. O’Reilly adds that nobody could count what small boats carried to the islands nearby, Puerto Rico among them.",
+   "note": "The source gives the number in words and says \"the English colonies\", which may include the British islands.",
+   "source_ids": [
+    "gapb_tapia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en el mismo año envió esta Isla á las colonias inglesas mas de quince mil barricas de azú- car y aguardiente de cañas, sin poderse calcular lo que han sacado las goletas y barquillos que pasan frecuentemente á las islas inmediatas incluso la de Puerto-Rico"
+  },
+  {
+   "id": "danish_west_indies/flw/014",
+   "commodity": "sugar, raw",
+   "from_place": "danish_west_indies",
+   "to_place": "denmark",
+   "from": 1770,
+   "to": 1770,
+   "value": 14000000,
+   "unit": "pounds",
+   "text": "Four-fifths was used in Denmark. The rest was sold in the Baltic or passed into Germany through Altona. St. Croix grew five-sevenths of it.",
+   "note": "Raynal, printed in 1779, does not date the figure; about 1770 is our estimate. The source gives the numbers in words.",
+   "source_ids": [
+    "gapb_raynal1779v3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "fourteen millions weight of raw ſugar, four-fifths of which are conſumed in the mother country, and the reſt is fold in the Baltic, or introduced into German by the way of Altena. Santa Cruz, though the moſt modern of all the Daniſh ſettlements, furnithes five- ſevenths of this produce"
+  },
+  {
+   "id": "danish_west_indies/flw/015",
+   "commodity": "sugar, brown (resale)",
+   "from_place": "denmark",
+   "to_place": "amsterdam",
+   "from": 1751,
+   "to": 1751,
+   "value": 637755,
+   "unit": "pounds",
+   "text": "Danish colonial sugar did not all stay in Denmark. In 1751 the Company sent this much brown sugar from Copenhagen to Amsterdam, in seven entries. Seven shipments were sent to P. de Wint in Amsterdam. From late 1752 its sugar went mostly to shareholders’ refineries in Danish and Norwegian towns instead.",
+   "note": "The footnote about P. de Wint is marked at one entry, 82,984 pounds. We take his seven shipments to be the year’s seven Amsterdam entries; that match is our reading. One lot still went to Amsterdam in 1754.",
+   "derived": true,
+   "formula": "205,850 + 82,984 + 6,032 + 86,294 + 133,437 + 30,976 + 92,182 = 637,755",
+   "source_ids": [
+    "westergaard"
+   ],
+   "verification": "read_in_source",
+   "evidence": "205,850 br Amsterdam 9,633 … 82,984 \" Amsterdam * 3,848 \" 6,032 \" \" 310 \" … 86,294 \" Amsterdam 4,045 \" 133,437 \" \" 6,231 \" … 30,976 br Amsterdam 1,411 … 92,182 \" Amsterdam 4,201 … These are the totals of seven shipments sent to P. de Wint … The entries from the latter part of 1752 and after refer to sugar sent to the shareholders in the refineries in Odense, Bergen, Trondheim, Frederikshald and Aalborg"
   }
  ],
  "events": [
@@ -1628,13 +1927,13 @@
    "id": "danish_west_indies/evt/010",
    "year": 1759,
    "title": "Alarm on St. Croix",
-   "text": "Officials said thousands had sworn to kill the whites and take the island. The evidence was confessions, some made under torture.",
+   "text": "Officials said thousands had sworn to kill the whites and take the island. No rising had begun.",
    "source_ids": [
     "oldendorp2"
    ],
    "verification": "read_in_source",
    "evidence": "Eine Verſchwoͤrung der Neger, welche am Zten December 1739. vor ihrem Ausbruch entdeckt, und ‚unterdrückt wurde, verurſachte auf der ganzen Inſel groſſe Unruhe und Bewegungen, dabey auch die Mißion nicht ohne Stoͤrung blieb. Es hatten ſich einige tauſend Neger unter den ſchrecklichſten Ceremo⸗ nien mit einander verbunden, die weiſſen Einwohner der Inſel zu ermorden, und ſich zu Herren derſelben zu machen",
-   "recalled_part": "The scan prints the year as 1739, but the place in the story and Westergaard both show it was 1759. The doubt about the confessions is ours; Westergaard puts the word \"confessed\" in quotation marks."
+   "recalled_part": "The scan prints the year as 1739, but the place in the story and Westergaard both show it was 1759. That no act had been committed is in Westergaard, who puts the word \"confessed\" in quotation marks."
   },
   {
    "id": "danish_west_indies/evt/011",
@@ -1857,27 +2156,72 @@
    "citation": "\"The Danish Ban on the Atlantic Slave Trade and Denmark's African Colonial Ambitions, 1787-1807\", Itinerario (Cambridge University Press). Seen only as a search result.",
    "type": "secondary",
    "url": "https://www.cambridge.org/core/journals/itinerario/article/abs/danish-ban-on-the-atlantic-slave-trade-and-denmarks-african-colonial-ambitions-17871807/C940EE47F9E130847768DE9740DC8910"
+  },
+  {
+   "id": "thaarup",
+   "citation": "Friderich Thaarup, Versuch einer Statistik der Dänischen Monarchie, part 2, section 2 (Copenhagen, 1797), §128: population of the islands from the lists of 1793 (St. Croix) and 1794 (St. Thomas and St. John)",
+   "type": "primary",
+   "ref": "ia:10482954bsb",
+   "url": "https://archive.org/details/10482954bsb"
+  },
+  {
+   "id": "oxholm",
+   "citation": "Peter Lotharius Oxholm, De Danske Vestindiske Öers Tilstand i Henseende til Population, Cultur og Finance-Forfatning (Copenhagen, 1797)",
+   "type": "primary",
+   "ref": "ia:dedanskevestind00oxhogoog",
+   "url": "https://archive.org/details/dedanskevestind00oxhogoog"
+  },
+  {
+   "id": "bergsoe",
+   "citation": "Adolph Frederik Bergsøe, Den danske Stats Statistik, vol. 4 (Copenhagen, about 1853)",
+   "type": "secondary",
+   "ref": "ia:dendanskestatss00berggoog",
+   "url": "https://archive.org/details/dendanskestatss00berggoog"
+  },
+  {
+   "id": "gapb_tapia",
+   "citation": "Alejandro Tapia y Rivera (ed.), Biblioteca histórica de Puerto-Rico (Puerto Rico, 1854), containing Alejandro O’Reilly’s report of 1765.",
+   "type": "primary",
+   "ref": "ia:bibliotecahistor00tapi",
+   "url": "https://archive.org/details/bibliotecahistor00tapi"
+  },
+  {
+   "id": "gapb_raynal1779v3",
+   "citation": "Guillaume-Thomas Raynal, A Philosophical and Political History of the Settlements and Trade of the Europeans in the East and West Indies, vol. 3 (English translation, 1779).",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_a-philosophical-and-poli_raynal-abb_1779_3",
+   "url": "https://archive.org/details/bim_eighteenth-century_a-philosophical-and-poli_raynal-abb_1779_3"
+  },
+  {
+   "id": "gapc_westergaard_c",
+   "citation": "The same book as westergaard, a third scan, in which the columns for 1740-1754 of Appendices H and I can be read",
+   "type": "secondary",
+   "ref": "ia:danishwestindies008145mbp",
+   "url": "https://archive.org/details/danishwestindies008145mbp"
   }
  ],
  "disputes": [
   "Price of St. Croix. The treaty of 1733 says 750,000 livres. Hans West makes that about 187,500 rigsdaler, but Isert, also writing from the island, gives 160,000. We use the treaty figure in livres.",
   "Population about 1773. Westergaard, from Danish official statistics, gives St. Thomas 4,371 and St. John 2,402. Knox, from a census he links to the governor, gives 4,233 and 2,434. The gap is small and may reflect different months or who was counted.",
-  "Population in 1796. Westergaard prints a total of 36,657, but his three islands add up to 35,657. The slip is most likely in the St. Thomas entry: 4,734 should read 5,734, which makes the total right. Hall's count for the next year, 1797, also comes to 36,693. We chart the printed total.",
+  "Population in 1796. Westergaard prints a total of 36,657, but his three islands add up to 35,657. The slip is almost certainly in the St. Thomas entry: 4,734 should read 5,734, which makes the total right. Other counts point the same way. St. Thomas had 5,266 people in 1789 (West) and 5,451 in 1794 (Thaarup), so 4,734 would be a sudden fall. Hall's counts for 1797 come to 36,693 for the three islands. No book we opened prints 5,734 for the island in 1796. Bergsøe has that number for 1798, but in a table of the three towns, and the scan loses the column. It may belong to Charlotte Amalie, or to Christiansted, which had 4,274 people in 1793 (Thaarup) and 5,427 in 1815 (Bergsøe). We chart the printed total.",
   "White population in 1691. The same book gives 389 in its table and 399 in its text. We chart the table.",
-  "St. Croix, enslaved people around 1790. Hall gives 22,488 for 1789; West gives 21,546 for 1791. Isert's 24,000 for 1787 is a round figure for everyone of African descent. The reason for the difference between the two counts is not known.",
+  "St. Croix, enslaved people around 1790. Hall gives 22,488 for 1789; West gives 21,546 for 1791; the official list for 1793 has 22,006 (Thaarup); Oxholm has 22,240 for 1792. Isert's 24,000 for 1787 is a round figure for everyone of African descent. The reason for the differences is not known.",
   "St. Croix sugar. Isert's average of 18 million pounds a year and West's 24,000 casks in 1788 can both be right, but West's 'half crop' of 1792 was still about 14 million pounds. Contemporary figures also leave out smuggling.",
   "The end of the St. John rising. Host and Oldendorp tell of some 300 rebels found dead together in a circle. Westergaard, from the Company's letters, calls this 'pure fancy' and finds 24 found dead in one place. Many rebels did kill themselves, but the number is not known.",
   "The first Moravians. Oldendorp, using the mission's own diaries, has them arrive in December 1732. Westergaard says 1733. We follow Oldendorp.",
   "Return of runaways from Puerto Rico. Westergaard says von Pröck had a 'slave cartel' with the governor of Puerto Rico by 1766. Oldendorp dates the agreement between Denmark and Spain to 1767. The first may have been a local deal and the second the treaty.",
-  "What Denmark's 1792 edict was for. Older writers present it as humane reform. Newer work, seen here only in summaries, stresses the ten-year delay and the state loans, which brought a rush of new captives before 1803."
+  "What Denmark's 1792 edict was for. Older writers present it as humane reform. Newer work, seen here only in summaries, stresses the ten-year delay and the state loans, which brought a rush of new captives before 1803.",
+  "Sugar in the 1760s and around 1770. Raynal has 14 million pounds from all three islands. Westergaard has 17 million from St. Croix alone in 1770. Reesse, as quoted by Prinsen Geerligs, has 41.6 million Amsterdam pounds from the Danish colonies in 1768, more than St. Croix made even in its good years around 1780. It may include foreign sugar passed off as Danish. O’Reilly’s 19,500 to 23,400 casks for Denmark in 1764 also look high: at the 1,000 pounds a cask that Hans West used for 1792 they would be about 20 to 23 million pounds. Governor von Prøck’s 38 cargoes for 1766 bear out the number of ships, so his casks were probably smaller. We prefer 14 to 17 million."
  ],
  "gaps": [
-  "No yearly series of sugar exports from 1755 to 1807 was found, only scattered years. The customs accounts in the Danish National Archives (Rigsarkivet), used by Hall and by Danish historians, would supply it.",
-  "White children are missing from the St. Thomas lists after 1720, so European totals cannot be charted for 1725-1754. The original land lists (Land Lister) in Rigsarkivet might help.",
-  "Hall's population tables for 1755, 1789 and 1797 were seen only as copied by another author. The book itself, Slave Society in the Danish West Indies (1992), should be checked.",
+  "No yearly series of sugar exports from 1755 to 1807 was found, only scattered years (for St. Croix, 1755, 1764 and 1770). The customs accounts in the Danish National Archives (Rigsarkivet), used by Hall and by Danish historians, would supply it.",
+  "White children are missing from the St. Thomas lists after 1720, so European totals cannot be charted for 1725-1754. The lists give only white men and women, 139 and 89 in 1754. The St. Croix lists of 1742, 1745 and 1754 count plantation owners (174, 211 and 304), not people. Westergaard himself warns that his figures for whites are only approximate. The original land lists (Land Lister) in Rigsarkivet might help.",
+  "Hall's population tables for 1755, 1789 and 1797 were seen only as copied by another author. The book itself, Slave Society in the Danish West Indies (1992), should be checked. Parts of them agree with West, Westergaard and Oxholm, which were read. The lists of 1793-94 in Thaarup are the nearest full count that was opened.",
   "We cannot say how many of the Africans landed were sold on to Spanish, French or other colonies. The Intra-American database at SlaveVoyages would give part of the answer.",
   "How many people escaped is unknown beyond the claim of 300 by 1745. Neville Hall's article 'Maritime Maroons' (William and Mary Quarterly, 1985) studies this; only its abstract was seen.",
   "The islands' Native history before 1672 is barely covered in these texts. Archaeology is the main source, and none was read for this dossier.",
-  "The full text of the 1755 slave ordinance and the 1792 edict was not read, only summaries by Larsen and Westergaard. The voices of enslaved people in court records, studied by Gunvor Simonsen in Slave Stories (2017), were not reached either."
+  "The full text of the 1755 slave ordinance and the 1792 edict was not read, only summaries by Larsen and Westergaard. The voices of enslaved people in court records, studied by Gunvor Simonsen in Slave Stories (2017), were not reached either.",
+  "How much of the sugar sold through St. Thomas came from French, Dutch and Spanish islands. The free port kept no separate count that we could find. The customs accounts are in the Danish National Archives (Rigsarkivet).",
+  "Free people of colour on each island in the 1750s. The 1755 total of 1,841 \"whites\" is known to hide some of them. Hall's book and Eva Lawaetz, Free Coloured in St. Croix, 1744-1816 (1979), should have the numbers. The lists of 1755 for St. Croix survive in Rigsarkivet."
  ]
 }

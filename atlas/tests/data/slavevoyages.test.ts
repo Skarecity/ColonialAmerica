@@ -1,5 +1,6 @@
 // Checks research/data/slavevoyages_region_to_dest_by_25yr.json against the totals the SlaveVoyages page
-// printed with each table, and against the three tables read separately on an earlier day.
+// printed with each table, and against the three tables read separately on an earlier day. The table for
+// 1801-1804, the atlas's last years, has its own file and is checked against its printed totals.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -40,12 +41,31 @@ const regions = (g: Grid): string[] => [...g.body.keys()].filter((name) => name 
 const places = (g: Grid): string[] => g.columns.filter((name) => name !== 'Totals');
 const sum = (numbers: number[]): number => numbers.reduce((a, b) => a + b, 0);
 
+/** Every row and column whose cells do not add up to the total printed for it. */
+function misfits(g: Grid): string[] {
+  const wrong: string[] = [];
+  for (const name of g.body.keys()) {
+    const added = sum(places(g).map((place) => cell(g, name, place)));
+    if (added !== cell(g, name, 'Totals')) wrong.push(`row ${name}: ${added}, printed ${cell(g, name, 'Totals')}`);
+  }
+  for (const column of g.columns) {
+    const added = sum(regions(g).map((region) => cell(g, region, column)));
+    if (added !== cell(g, 'Totals', column)) wrong.push(`column ${column}: ${added}, printed ${cell(g, 'Totals', column)}`);
+  }
+  return wrong;
+}
+
 const file = load<RegionToDest>('region_to_dest_by_25yr');
+const lastYears = load<RegionToDest>('region_to_dest_1801_1804');
 const landedByPlace = grid(load<Table>('dest_by_25yr'), 2);
 const embarkedByRegion = grid(load<Table>('origin_by_25yr'), 1);
-const read = file.periods.map((p) => ({
+const readPeriods = (f: RegionToDest) => f.periods.map((p) => ({
   period: p.period, years: p.years, embarked: grid(p.embarked, 2), landed: grid(p.disembarked, 2),
 }));
+const read = readPeriods(file);
+const selections = (p: Period): string[][] => [p.embarked.selection, p.disembarked.selection];
+const BOTH_READINGS = ['Only embarked', 'Only disembarked'].map((cells) =>
+  ['Embarkation regions', 'Specific disembarkation regions', cells]);
 
 describe('SlaveVoyages: African region to destination, by 25-year period', () => {
   it('covers 1501-1800 in twelve periods, each read once for people embarked and once for people landed', () => {
@@ -53,23 +73,13 @@ describe('SlaveVoyages: African region to destination, by 25-year period', () =>
     expect(file.periods.map((p) => p.years)).toEqual(Array.from({ length: 12 }, (_, i) => [1501 + 25 * i, 1525 + 25 * i]));
     for (const p of file.periods) {
       expect(p.period).toBe(p.years.join('-'));
-      expect(p.embarked.selection).toEqual(['Embarkation regions', 'Specific disembarkation regions', 'Only embarked']);
-      expect(p.disembarked.selection).toEqual(['Embarkation regions', 'Specific disembarkation regions', 'Only disembarked']);
+      expect(selections(p)).toEqual(BOTH_READINGS);
     }
   });
 
   describe.each(read)('$period', ({ period, embarked, landed }) => {
     it.each([['embarked', embarked], ['landed', landed]] as const)('%s: rows and columns add up to the printed totals', (_, g) => {
-      const wrong: string[] = [];
-      for (const name of g.body.keys()) {
-        const added = sum(places(g).map((place) => cell(g, name, place)));
-        if (added !== cell(g, name, 'Totals')) wrong.push(`row ${name}: ${added}, printed ${cell(g, name, 'Totals')}`);
-      }
-      for (const column of g.columns) {
-        const added = sum(regions(g).map((region) => cell(g, region, column)));
-        if (added !== cell(g, 'Totals', column)) wrong.push(`column ${column}: ${added}, printed ${cell(g, 'Totals', column)}`);
-      }
-      expect(wrong).toEqual([]);
+      expect(misfits(g)).toEqual([]);
       expect(cell(g, 'Totals', 'Totals')).toBeGreaterThan(0);
     });
 
@@ -121,5 +131,38 @@ describe('SlaveVoyages: African region to destination, by 25-year period', () =>
       '1776-1800 Bight of Benin > South-east Brazil: 230, 257',
       '1776-1800 Senegambia and off-shore Atlantic > Africa: 335, 0',
     ]);
+  });
+});
+
+describe('SlaveVoyages: African region to destination, 1801-1804', () => {
+  const [last] = readPeriods(lastYears);
+  if (!last) throw new Error('the 1801-1804 file has no table');
+  const { embarked, landed } = last;
+
+  it('holds one table for 1801-1804, read once for people embarked and once for people landed', () => {
+    expect(lastYears).toMatchObject({ source: file.source, available: true });
+    expect(lastYears.periods.map((p) => [p.period, p.years])).toEqual([['1801-1804', [1801, 1804]]]);
+    expect(lastYears.periods.flatMap(selections)).toEqual(BOTH_READINGS);
+  });
+
+  it.each([['embarked', embarked, 364_560], ['landed', landed, 325_030]] as const)(
+    '%s: rows and columns add up to the printed totals', (_, g, total) => {
+      expect(misfits(g)).toEqual([]);
+      expect(cell(g, 'Totals', 'Totals')).toBe(total);
+    });
+
+  it('has the same regions and destinations in both tables, all of them known from the 25-year tables', () => {
+    expect([landed.areas, landed.columns, [...landed.body.keys()]]).toEqual([embarked.areas, embarked.columns, [...embarked.body.keys()]]);
+    expect(regions(embarked).filter((region) => !embarkedByRegion.columns.includes(region))).toEqual([]);
+    for (const [i, place] of landed.columns.entries())
+      expect(landedByPlace.areas[landedByPlace.columns.indexOf(place)], place).toBe(landed.areas[i]);
+  });
+
+  it('never shows more people landed than embarked, or people embarked and nobody landed', () => {
+    const odd = regions(embarked).flatMap((region) => places(embarked).filter((place) => {
+      const [on, off] = [cell(embarked, region, place), cell(landed, region, place)];
+      return off > on || (on > 0 && off === 0);
+    }).map((place) => `${region} > ${place}`));
+    expect(odd).toEqual([]);
   });
 });

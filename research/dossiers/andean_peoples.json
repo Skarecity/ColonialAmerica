@@ -21,11 +21,12 @@
    "year": 1520,
    "unit": "people",
    "scope": "area of modern Peru only; excludes Charcas and Quito",
-   "note": "Cook's regional projection (low) and his higher estimate of about 9 million, both as reported by a Peruvian central-bank compendium. Modelled, not counted.",
+   "note": "Modelled, not counted. The low figure is the 1520 total of Cook's regional table, as reprinted by Peru's central bank. The high figure is the one his book settles on; a review says he allowed a range of 4 to 14 million. Do not join this point to 1570. Also in the peru dossier; count it once.",
    "low": 3300574,
    "high": 9000000,
    "source_ids": [
-    "cook_bcrp"
+    "cook_bcrp",
+    "gonzales_review"
    ],
    "verification": "search_snippet"
   },
@@ -434,30 +435,33 @@
   },
   {
    "id": "andean_peoples/obs/029",
-   "metric": "Potosi mita",
+   "metric": "Potosi mita: men at work at one time",
    "group": "indigenous",
-   "year": 1635,
+   "year": 1633,
    "unit": "men",
    "scope": "all provinces subject to the draft",
-   "note": "Under Viceroy Chinchon, quoted in the 1730s; La Palata's memoir dates it 1635. Probably the third at work at one time, so compare it with 4,453 and not with 13,340. Also in the charcas dossier; count it once.",
+   "note": "Viceroy Chinchon's allotment, drawn up in September 1633 (date seen as a search result); La Palata's memoir dates it 1635. It counts the men due at work in any one week, so compare it with 4,453 and not with 13,340. A paper quota, not attendance. Also in the charcas dossier; count it once.",
    "value": 4115,
    "source_ids": [
-    "mem3"
+    "mem3",
+    "mem2",
+    "mita_1633"
    ],
    "verification": "read_in_source",
    "evidence": "del señor Conde de Chinchón en que huvo 4,115, haviendo descaecido la mita total hasta el número de 1,633"
   },
   {
    "id": "andean_peoples/obs/030",
-   "metric": "Potosi mita: lowest total found",
+   "metric": "Potosi mita: men at work at one time",
    "group": "indigenous",
    "year": 1683,
    "unit": "men",
    "scope": "sixteen subject provinces",
-   "note": "At the start of the Duke of La Palata's reform. The same author elsewhere rounds it to 1,000. Probably the third at work at one time, so compare it with 4,453. Also in the charcas dossier; count it once.",
+   "note": "Men actually delivered for each week's work at the start of the Duke of La Palata's reform. The memoir calls it 'the total mita' but lists it with 4,115 and 2,829, which are weekly numbers, so compare it with 4,453. La Palata himself gives 1,427 a few years later, so this is not the lowest. The same author elsewhere rounds it to 1,000. Also in the charcas dossier; count it once.",
    "value": 1633,
    "source_ids": [
-    "mem3"
+    "mem3",
+    "mem2"
    ],
    "verification": "read_in_source",
    "evidence": "haviendo descaecido la mita total hasta el número de 1,633"
@@ -677,7 +681,7 @@
    "year": 1754,
    "unit": "people",
    "scope": "dioceses of Lima, Cuzco, Arequipa, Guamanga and Trujillo",
-   "note": "Our sum of the five diocese totals, to compare with the 1790s census after Charcas was moved to the Rio de la Plata viceroyalty in 1776. Also in the peru dossier; count it once.",
+   "note": "Our sum of the five diocese totals that later stayed in Peru, from the latest recount in each district. Do not set it against the 1790s census: the Cuzco diocese here takes in Lampa, Azángaro and Carabaya, which that census leaves out. On the same ground the 1754 figure is 343,061 (peru dossier). Also in the peru dossier; count it once.",
    "value": 370216,
    "source_ids": [
     "mem4"
@@ -829,11 +833,11 @@
   {
    "id": "andean_peoples/obs/054",
    "metric": "deaths in the great rebellion",
-   "group": "indigenous",
+   "group": "total",
    "year": 1782,
    "unit": "people",
    "scope": "Peru and Charcas, 1780-83",
-   "note": "Older estimates repeated by historians, without a count behind them. Treat as an order of magnitude.",
+   "note": "Older estimates repeated by historians, without a count behind them. The source says only 'victims' and does not split them by group. Treat as an order of magnitude and do not chart as a count.",
    "low": 80000,
    "high": 100000,
    "source_ids": [
@@ -1643,11 +1647,14 @@
    "id": "andean_peoples/evt/007",
    "year": 1615,
    "title": "Guaman Poma writes to the king",
-   "text": "The Andean author finished a letter-chronicle of about 1,200 pages and 400 drawings asking Philip III for Andean self-government under the Crown. There is no sign the king read it.",
+   "text": "The Andean writer told Philip III that he was sending him a manuscript of almost 1,200 pages. About 400 of them are drawings. The book proposed a sovereign Andean state inside a Christian empire headed by the king. No direct proof shows that it ever reached Madrid.",
    "source_ids": [
-    "recall"
+    "guaman1987",
+    "kb_poma"
    ],
-   "verification": "recalled"
+   "verification": "read_in_source",
+   "evidence": "El 14 de febrero de 1615, un indio peruano usando un apellido andino, Waman Puma (águila tigre), y otro castellano, de Ayala, le escribía al rey Felipe III, anunciándole el envío de un manuscrito de casi 1200 páginas. El título que don Felipe Waman Puma esco- gió para su libro era el de Nueva coronica y buen gouierno. La carta paró en el archivo de Simancas, y a finales del siglo XVIII pasó, con los demás materiales americanistas del Archivo de Si.- mancas, al de Indias, en Sevilla. Es allí donde la localizó el histo- riador peruano Guillermo Lohmann Villena. El manuscrito de la obra tuvo una suerte más complicada. De alguna manera paró en la Biblioteca Real de Dinamarca, en Copen- hague. Allí la encontró el bibliotecario y bibliófilo alemán Richard A. Pietschmann, quien en 1908 asistía al Congreso de Americanis- tas que se reunía en aquella capital. Pietschmann anunció el ha- llazgo sensacional —eran no sólo tantas páginas sino que 400 de ellas eran dibujos [...] propone la creación de un Estado sobera- no andino que formaría parte de un imperio cristiano presidido por el rey español [...] no hay evidencia directa que pruebe la entrega del manuscrito en la corte virreinal de Lima, ni su llegada a la corte real en Madrid",
+   "note": "400 is a round number. The Royal Danish Library, which holds the manuscript, counts 398 full-page drawings (search result)."
   },
   {
    "id": "andean_peoples/evt/008",
@@ -1868,6 +1875,19 @@
    "url": "https://archive.org/details/primer-nueva-coronica-y-buen-gobierno-vol-2-1615"
   },
   {
+   "id": "guaman1987",
+   "citation": "Felipe Guaman Poma de Ayala, Nueva crónica y buen gobierno, ed. John V. Murra, Rolena Adorno and Jorge L. Urioste (Madrid: Historia 16, 1987), editors' introduction.",
+   "type": "secondary",
+   "ref": "ia:poma-de-ayala-felipe-guaman.-nueva-cronica-y-buen-gobierno-ocr-1987",
+   "url": "https://archive.org/details/poma-de-ayala-felipe-guaman.-nueva-cronica-y-buen-gobierno-ocr-1987"
+  },
+  {
+   "id": "kb_poma",
+   "citation": "Royal Danish Library, manuscript page for GKS 2232 4º, Guaman Poma, Nueva corónica y buen gobierno. Seen as a search result.",
+   "type": "secondary",
+   "url": "https://permalink.kb.dk/permalink/2006/manus/253/"
+  },
+  {
    "id": "titucusi",
    "citation": "Titu Cusi Yupanqui (Diego de Castro), Relacion de la conquista del Peru y hechos del Inca Manco II (1570), ed. Horacio Urteaga, biography by Carlos Romero. Lima, 1916.",
    "type": "primary",
@@ -2043,13 +2063,25 @@
    "type": "secondary",
    "ref": "ia:del-valle-de-siles-m.-e.-historia-de-la-rebelion-de-tupac-catari-1781-1782-2019",
    "url": "https://archive.org/details/del-valle-de-siles-m.-e.-historia-de-la-rebelion-de-tupac-catari-1781-1782-2019"
+  },
+  {
+   "id": "mita_1633",
+   "citation": "Repartimiento of mita workers for Potosi, 3 September 1633, by Juan de Carvajal y Sande, ed. Ricardo Rodriguez Molas, Runa 16 (1986). Seen as a search result only.",
+   "type": "primary",
+   "url": "https://dialnet.unirioja.es/descarga/articulo/8967383.pdf"
+  },
+  {
+   "id": "gonzales_review",
+   "citation": "Michael J. Gonzales, 'Interpreting Peruvian Colonial History' (review of Cook's Demographic Collapse and other books), Latin American Research Review. Seen as a search result only.",
+   "type": "secondary",
+   "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FA57EB4AF1196161868E233016C6C8E6/S0023879100022548a.pdf/interpreting_peruvian_colonial_history.pdf"
   }
  ],
  "disputes": [
   "Population in 1520: about 3.3 million by Cook's regional projection, about 9 million by his higher estimate, for the area of modern Peru alone. An essay in the 1975 Tasa volume repeats a figure of 8,258,000 for a census ordered by La Gasca around 1550; it is hard to square with any later count.",
   "Toledo's viceroyalty-wide total circulates in several forms. Markham's note to Cieza prints 1,677,697 'men liable for service'; other works give about 1.07 million, often as total people. Neither fits Cook's 1.29 million for all ages in 1570 if it means adult men. We do not chart it.",
   "Potosi draft figures mix two measures. 13,340 is the yearly contingent and 4,453 the third at work each week. Later viceroys set 'Toledo's 4,000' beside their own one-seventh totals, which made the decline look smaller. Like for like, the contingent fell from 13,340 to 3,199 by 1735, and the weekly shift from 4,453 to 1,025.",
-  "The 1754 total (612,780) and the 1790s total (608,894) look flat only because the territory changed. Without Charcas, the 1754 table gives 370,216, which would mean growth of about 64% by the 1790s. That is rough: district borders shifted too, and part of the rise is better counting.",
+  "The 1754 total (612,780) and the 1790s total (608,894) look flat only because the territory changed. On the ground that the 1790s census covers, the 1754 table gives 343,061: the five dioceses' 370,216 less Lampa, Azángaro and Carabaya. That would be a rise of about 77%, but it is not growth alone. The 1754 table clearly missed people, above all in the Arequipa diocese (14,483 against 66,609).",
   "Older works, including Means and Angelis, blur Tomas Catari of Chayanta with Julian Apasa, who took the name Tupac Catari. They were different men; Tomas was killed in early 1781, before the siege of La Paz.",
   "Size of the force besieging La Paz: 12,000 in Angelis, about 40,000 in modern reference works.",
   "How far Andeans acted for Inca restoration, for the king against bad officials, or for local self-rule in 1780-82 is still argued. Rebel texts use the king's name and an Inca king's name in different places.",

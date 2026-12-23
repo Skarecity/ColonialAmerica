@@ -22,9 +22,10 @@
    "value": 7740,
    "unit": "people",
    "scope": "Mohawk",
-   "note": "Dean Snow's archaeological estimate for just before the smallpox of 1634. William Starna has argued for a higher number. A modern estimate, not a count.",
+   "note": "Dean Snow's archaeological estimate for just before the smallpox of 1634. William Starna has argued for a higher number. A modern estimate, not a count. Jones and DeWitte (2012, Table 2) print 8,000 people falling to 1,750, a loss of 78 in 100, and cite Snow's earlier work. Show both figures.",
    "source_ids": [
-    "snow"
+    "snow",
+    "jones_dewitte"
    ],
    "verification": "search_snippet"
   },
@@ -36,9 +37,10 @@
    "value": 2835,
    "unit": "people",
    "scope": "Mohawk",
-   "note": "Snow's estimate for after the first smallpox: a loss of about 63 in every 100. Some copies print 2,830.",
+   "note": "Snow's estimate for after the first smallpox: a loss of about 63 in every 100. Some copies print 2,830. Jones and DeWitte (2012, Table 2) print 8,000 people falling to 1,750, a loss of 78 in 100, and cite Snow's earlier work. Show both figures.",
    "source_ids": [
-    "snow"
+    "snow",
+    "jones_dewitte"
    ],
    "verification": "search_snippet"
   },
@@ -103,7 +105,9 @@
     "jr45"
    ],
    "verification": "read_in_source",
-   "evidence": "he would have difficulty in finding more than twelve hundred of them in all the five Nations, since these are, for the most part, only aggregations of different tribes whom they have con- quered"
+   "evidence": "he would have difficulty in finding more than twelve hundred of them in all the five Nations, since these are, for the most part, only aggregations of different tribes whom they have con- quered",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "id": "haudenosaunee/obs/007",
@@ -152,7 +156,13 @@
    "verification": "read_in_source",
    "evidence": "In the beginning of y® War 2800 Indians & now 1320",
    "derived": true,
-   "formula": "1320 - 90 River Indians"
+   "formula": "1320 - 90 River Indians",
+   "more_evidence": [
+    {
+     "source_id": "dh1",
+     "evidence": "The River Indians 250 & now 90"
+    }
+   ]
   },
   {
    "id": "haudenosaunee/obs/010",
@@ -271,7 +281,9 @@
     "dh1"
    ],
    "verification": "read_in_source",
-   "evidence": "The lower Mohawks are in Number about One Hundred and Eighty Five, ami the Upper or those of Canajoharie Two Hundred and Twenty one making together Four Hundred and Six"
+   "evidence": "The lower Mohawks are in Number about One Hundred and Eighty Five, ami the Upper or those of Canajoharie Two Hundred and Twenty one making together Four Hundred and Six",
+   "derived": true,
+   "formula": "185 + 221; the total is written in words in the source"
   },
   {
    "id": "haudenosaunee/obs/015",
@@ -344,7 +356,9 @@
     "nnn"
    ],
    "verification": "read_in_source",
-   "evidence": "In this castle are sixteen houses, 50, 60, 70, or 80 paces long"
+   "evidence": "In this castle are sixteen houses, 50, 60, 70, or 80 paces long",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "id": "haudenosaunee/obs/020",
@@ -374,7 +388,9 @@
     "jr43"
    ],
    "verification": "read_in_source",
-   "evidence": "Onnontaghe counts seven different nations, who have come to settle in it ; and there are as many as eleven in Sonnontouan."
+   "evidence": "Onnontaghe counts seven different nations, who have come to settle in it ; and there are as many as eleven in Sonnontouan.",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "id": "haudenosaunee/obs/022",
@@ -408,7 +424,53 @@
    "verification": "read_in_source",
    "evidence": "contayning 150 houses",
    "derived": true,
-   "formula": "24+16+16+30+10 (Mohawk) + 100 (Oneida) + 140+24 (Onondaga) + 100 (Cayuga) + 150+120+30+24 (Seneca)"
+   "formula": "24+16+16+30+10 (Mohawk) + 100 (Oneida) + 140+24 (Onondaga) + 100 (Cayuga) + 150+120+30+24 (Seneca)",
+   "more_evidence": [
+    {
+     "source_id": "dh1",
+     "evidence": "Cahaniaga is double stockadoed round ; has four forts, [ports]] about four foot wide a piece, conteyns about 24 houses"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "conteyns about 16 houses"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "contains ab^ 30 houses"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "conteyns about ten houses"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "The towne consists of about 100 houses"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "consisting of about 140 houses, nott fenced"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "consisting of about 24 houses"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "They do in all consist of about 100 houses"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "containing about 120 houses"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "conteynes about 30 houses, well furnished with Come"
+    },
+    {
+     "source_id": "dh1",
+     "evidence": "contayns about 24 houses well furnished with come"
+    }
+   ]
   },
   {
    "id": "haudenosaunee/obs/024",
@@ -419,7 +481,7 @@
    "high": 13,
    "unit": "cooking fires in one house",
    "scope": "Seneca town of Tiotohattan",
-   "note": "The largest longhouses; ordinary ones were 50 to 60 feet long. Two families usually shared a fire [recalled].",
+   "note": "Read here as the largest longhouses, since ordinary ones were 50 to 60 feet long; the sentence can also be read the other way. The copy in the New York Colonial Documents (vol. 3, p. 252) prints 13 or 14 fires. Two families usually shared a fire [recalled].",
    "source_ids": [
     "dh1"
    ],
@@ -456,7 +518,9 @@
     "jr47"
    ],
    "verification": "read_in_source",
-   "evidence": "for, of more than two hundred who received Holy Baptism during the winter, there were over six- score who died soon after"
+   "evidence": "for, of more than two hundred who received Holy Baptism during the winter, there were over six- score who died soon after",
+   "derived": true,
+   "formula": "\"over six-score\", 6 x 20"
   },
   {
    "id": "haudenosaunee/obs/027",
@@ -518,7 +582,9 @@
     "stone1"
    ],
    "verification": "read_in_source",
-   "evidence": "Of the Senecas alone thirty-six were killed and a great number wounded."
+   "evidence": "Of the Senecas alone thirty-six were killed and a great number wounded.",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "id": "haudenosaunee/obs/031",
@@ -578,7 +644,9 @@
     "d8"
    ],
    "verification": "read_in_source",
-   "evidence": "the sum of Ten thousand four Hundred and Sixty pounds seven shillings and three pence sterling to us now delivered and paid by Sir William Johnson"
+   "evidence": "the sum of Ten thousand four Hundred and Sixty pounds seven shillings and three pence sterling to us now delivered and paid by Sir William Johnson",
+   "derived": true,
+   "formula": "£10,460 7s. 3d., written in words in the source; shillings and pence dropped"
   },
   {
    "id": "haudenosaunee/obs/035",
@@ -608,7 +676,9 @@
     "treaties"
    ],
    "verification": "read_in_source",
-   "evidence": "making in the whole four thousand five hundred dollars ; which shall be expended yearly, forever"
+   "evidence": "making in the whole four thousand five hundred dollars ; which shall be expended yearly, forever",
+   "derived": true,
+   "formula": "number written in words in the source"
   },
   {
    "id": "haudenosaunee/obs/037",
@@ -768,7 +838,13 @@
    ],
    "verification": "read_in_source",
    "evidence": "This town was one of the Neatest of the Indian towns on the Susquehana. it was built on each side of the River with good Log houses with Stone Chimneys and glass windows",
-   "recalled_part": "The dates and the cattle are general knowledge."
+   "recalled_part": "The dates and the cattle are general knowledge.",
+   "more_evidence": [
+    {
+     "source_id": "sullivan",
+     "evidence": "it likewise had a Church & burying ground and a great number of apple trees"
+    }
+   ]
   }
  ],
  "life": [
@@ -989,7 +1065,13 @@
    ],
    "verification": "read_in_source",
    "evidence": "The number of captives [16] was exceedingly large, — especially of young women, whom they reserve, in order to keep up the population of their own villages. This loss was very great, and entailed the complete ruin and desolation of the Neutral nation",
-   "recalled_part": "The Wendat towns fell in 1648-49 and the Erie in 1654-57. The size of the Neutral town is in the sentence just before."
+   "recalled_part": "The Wendat towns fell in 1648-49 and the Erie in 1654-57.",
+   "more_evidence": [
+    {
+     "source_id": "jr36",
+     "evidence": "captured two villages on the frontier, in one of which there were over sixteen hundred men"
+    }
+   ]
   },
   {
    "id": "haudenosaunee/rel/003",
@@ -1006,7 +1088,13 @@
    ],
    "verification": "read_in_source",
    "evidence": "The latter numbered from two to three thousand combatants, besides women and children. Finding themselves [118] closely fol- lowed, they resolved, after five days' flight, to build a fort of wood",
-   "recalled_part": "The dates are general knowledge."
+   "recalled_part": "The dates are general knowledge.",
+   "more_evidence": [
+    {
+     "source_id": "jr42",
+     "evidence": "twelve hundred deter- mined men started forth to exact satisfaction for this affront"
+    }
+   ]
   },
   {
    "id": "haudenosaunee/rel/004",
@@ -1105,7 +1193,8 @@
    "nature": "alliance",
    "text": "Tuscarora families came north for shelter. In 1714 the League said they were its own people who had gone away long ago and come home. By 1723 the English counted Six Nations.",
    "source_ids": [
-    "d5"
+    "d5",
+    "wraxall"
    ],
    "verification": "read_in_source",
    "evidence": "We acquaint you that the Tuscarore Indians are come to shelter themselves among the five nations they were of us and went from us long ago and are now returned",
@@ -1205,7 +1294,8 @@
    "nature": "land_loss",
    "text": "New York State took nearly all the land of three nations in under six months. Its papers say each nation ceded \"all their Lands\".",
    "source_ids": [
-    "hough1"
+    "hough1",
+    "hough2"
    ],
    "verification": "read_in_source",
    "evidence": "the Onondagoes do cede and grant all their Lands to the People of the State of New York forever",
@@ -1275,7 +1365,8 @@
    "to": 1754,
    "text": "Haudenosaunee leaders judged the English by prices, rum and land fraud. In 1754 Mohawk speakers at Albany said there were writings for all their lands.",
    "source_ids": [
-    "d6"
+    "d6",
+    "d4"
    ],
    "verification": "read_in_source",
    "evidence": "We understand that there are writings for all our lands, so that we shall have none left but the very spot we live upon and hardly that",
@@ -1421,15 +1512,26 @@
    "from": 1744,
    "to": 1744,
    "value": 400,
-   "unit": "pounds",
-   "text": "£200 in gold and goods that cost £200 in Pennsylvania money, so the two halves are not in the same currency. Written in words.",
+   "unit": "pounds, Pennsylvania currency",
+   "text": "What Virginia paid for the Six Nations' release of their claims to land in the colony. The deed of 2 July 1744 values it at £400 in Pennsylvania money, partly goods and partly gold. The speeches give £200 of each. Another £100 in gold was a present to renew the friendship and is not counted here.",
    "source_ids": [
+    "lancaster_deed",
     "lancaster"
    ],
    "verification": "read_in_source",
-   "evidence": "they coft Two Hundred Pounds Pennfylvania Money, and were bought by a Perfon recommended to us by the Governor of Pennfylvania with ready ‘Cath. We ordered them to be good in their Kinds, and we believe they ) are fo. Thefe Goods, and Two Hundred Pounds in Gold",
+   "evidence": "for and in consideration of the Sum of four hundred pounds Current money of Pennsylvania, paid and de- livered to the above named Sachims or Chiefs partly in Goods & partly in Gold Money by the said Commissioners",
    "derived": true,
-   "formula": "200 + 200"
+   "formula": "number written in words in the deed; 200 in goods + 200 in gold",
+   "more_evidence": [
+    {
+     "source_id": "lancaster",
+     "evidence": "they coft Two Hundred Pounds Pennfylvania Money, and were bought by a Perfon recommended to us by the Governor of Pennfylvania with ready ‘Cath. We ordered them to be good in their Kinds, and we believe they ) are fo. Thefe Goods, and Two Hundred Pounds in Gold"
+    },
+    {
+     "source_id": "lancaster",
+     "evidence": "the Commiffioners of Virginia prefented the Hundred Pounds in Gold"
+    }
+   ]
   },
   {
    "id": "haudenosaunee/flw/008",
@@ -1462,7 +1564,9 @@
    ],
    "verification": "read_in_source",
    "evidence": "the sum of Ten thousand four Hundred and Sixty pounds seven shillings and three pence sterling to us now delivered and paid by Sir William Johnson",
-   "note": "The same payment as observations[33]."
+   "note": "The same payment as observations[33].",
+   "derived": true,
+   "formula": "£10,460 7s. 3d., written in words in the source; shillings and pence dropped"
   },
   {
    "id": "haudenosaunee/flw/010",
@@ -1490,7 +1594,8 @@
    "unit": "dollars a year",
    "text": "$500 to the Onondaga and $600 to the Oneida, promised forever. Written in words. The end date is only the end of our period.",
    "source_ids": [
-    "hough1"
+    "hough1",
+    "hough2"
    ],
    "verification": "read_in_source",
    "evidence": "annually pay to the Oneidas and their Posterity forever, on the first Day of June in every Year at Fort Schuyler aforesaid, six hundred Dollars in Silver",
@@ -1520,7 +1625,13 @@
    ],
    "verification": "read_in_source",
    "evidence": "At Onondaga a tree of peace was planted reached the clouds of Heaven",
-   "recalled_part": "The year is not known; 1500 is only a place on the timeline. Haudenosaunee tradition names the Peacemaker, Hiawatha and Jigonsaseh. Many scholars say between 1450 and 1600."
+   "recalled_part": "The year is not known; 1500 is only a place on the timeline. Haudenosaunee tradition names the Peacemaker, Hiawatha and Jigonsaseh. Many scholars say between 1450 and 1600.",
+   "more_evidence": [
+    {
+     "source_id": "cusick",
+     "evidence": "Perhaps 1000 years before Columbus discovered the America. About this time the Five Families become independent nations"
+    }
+   ]
   },
   {
    "id": "haudenosaunee/evt/002",
@@ -1631,7 +1742,13 @@
     "lancaster"
    ],
    "verification": "read_in_source",
-   "evidence": "We are a powerful Confederacy ; and, by your obferving the fame Me- thods our wife Forefathers have taken, you will acquire frefth Strength and Power"
+   "evidence": "We are a powerful Confederacy ; and, by your obferving the fame Me- thods our wife Forefathers have taken, you will acquire frefth Strength and Power",
+   "more_evidence": [
+    {
+     "source_id": "lancaster",
+     "evidence": "Our wife Forefathers eftablifhed Union and Amity between the Fzve Na- tions"
+    }
+   ]
   },
   {
    "id": "haudenosaunee/evt/011",
@@ -1643,7 +1760,13 @@
    ],
    "verification": "read_in_source",
    "evidence": "They gave us the melancholy news that the grand council-fire at Onondaga was extinguished.",
-   "recalled_part": "That August Haudenosaunee fought on both sides at Oriskany."
+   "recalled_part": "That August Haudenosaunee fought on both sides at Oriskany.",
+   "more_evidence": [
+    {
+     "source_id": "stone1",
+     "evidence": "We have lost out of their town by death ninety, among whom are three princi pal sachems."
+    }
+   ]
   },
   {
    "id": "haudenosaunee/evt/012",
@@ -1651,7 +1774,8 @@
    "title": "An American army burns the homeland",
    "text": "American soldiers burned Seneca houses, killed what cattle and horses they could find and destroyed the fruit trees, Mary Jemison remembered. The army counted forty towns destroyed.",
    "source_ids": [
-    "jemison"
+    "jemison",
+    "sullivan"
    ],
    "verification": "read_in_source",
    "evidence": "They burnt our houses, killed what few cattle and horses they could find, destroyed our fruit trees, and left nothing but the bare soil and timber.",
@@ -2090,11 +2214,25 @@
    "citation": "Kurt A. Jordan, The Seneca Restoration, 1715-1754: An Iroquois Local Political Economy (University Press of Florida, 2008); search result only.",
    "type": "secondary",
    "url": "https://ubcpress.ca/the-seneca-restoration-1715-1754"
+  },
+  {
+   "id": "lancaster_deed",
+   "citation": "'The Treaty of Lancaster, 1744', Virginia Magazine of History and Biography 13 (1905), 141-142: the Six Nations' deed to Virginia, 2 July 1744, from a copy at the Virginia Historical Society",
+   "type": "primary",
+   "ref": "ia:jstor-4242734",
+   "url": "https://archive.org/details/jstor-4242734"
+  },
+  {
+   "id": "jones_dewitte",
+   "citation": "Eric E. Jones and Sharon N. DeWitte, 'Using spatial analysis to estimate depopulation for Native American populations', Journal of Anthropological Archaeology 31 (2012), 83-92, Table 2",
+   "type": "secondary",
+   "ref": "ia:using-spatial-analysis-to-estimate-depopulation-for-native-american-populations-",
+   "url": "https://archive.org/details/using-spatial-analysis-to-estimate-depopulation-for-native-american-populations-"
   }
  ],
  "disputes": [
   "Why the League fought. Older books speak of 'Beaver Wars' for furs. José Brandão counted raids and argued that captives and safety mattered more. Others see furs, guns, grief and epidemic loss working together. The Jesuits themselves said captives were taken 'to keep up the population'.",
-  "How many people. All totals before 1789 come from outsiders who counted fighting men. The usual guess is four or five people to each one, which gives about 8,600 to 11,000 in 1660 and 1677. That is only a rule of thumb. Snow's Mohawk figure of 7,740 before 1634 is lower than Starna's. Eric Jones's study of town sizes finds Onondaga growing until the mid-1600s, then dropping sharply.",
+  "How many people. All totals before 1789 come from outsiders who counted fighting men. The usual guess is four or five people to each one, which gives about 8,600 to 11,000 in 1660 and 1677. That is only a rule of thumb. Snow's Mohawk figure of 7,740 before 1634 is lower than Starna's. Jones and DeWitte (2012) have 8,000 falling to 1,750, against Snow's 7,740 falling to 2,835. Eric Jones's study of town sizes finds Onondaga growing until the mid-1600s, then dropping sharply.",
   "The French list of 1736 gives 1,100 fighting men and Johnson's return of 1763 gives 1,950. The Seneca go from 350 to 1,050. Growth cannot explain that alone. The French list has only two Seneca towns, while Johnson took in towns reaching to the Ohio.",
   "Oneida fighting men in 1763. The scan we read prints 260. Johnson's printed grand total of 3,960 only works with 250. We use 250.",
   "When the League was founded. Cusick's date falls around 500 CE. Many archaeologists prefer 1450 to 1600. Some work from an eclipse to 1142. Haudenosaunee tradition does not rest on a European calendar date.",

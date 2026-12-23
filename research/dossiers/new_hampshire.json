@@ -1,7 +1,7 @@
 {
  "id": "new_hampshire",
  "id_counter": {
-  "obs": 51,
+  "obs": 52,
   "eco": 8,
   "life": 15,
   "rel": 14,
@@ -12,7 +12,7 @@
  },
  "name": "New Hampshire",
  "kind": "colony",
- "summary": "New Hampshire was a small colony squeezed between the sea and Abenaki country, and it lived by its trees. English fishing stations began on the Piscataqua in 1623, on a coast where sickness had already killed most Native people. For a century the English held only a few towns near the river. Massachusetts ruled them from the 1640s until 1679, when the king made a separate royal province. Portsmouth sent great pine masts to the Royal Navy, and boards, staves and fish to the West Indies, southern Europe and Boston. War with the Pennacook and other Abenaki, made worse by a mass seizure in 1676, kept settlers near the coast. After 1720 people poured in from Ulster, Massachusetts and Connecticut, and the count rose from about 9,000 to 81,000 by 1775. The Wentworth family came to run the government, the land grants and the mast business. Slavery was small, about one person in a hundred by the 1760s, but it was real, and in 1779 twenty African-born men petitioned to end it.",
+ "summary": "New Hampshire was a small colony squeezed between the sea and Abenaki country, and it lived by its trees. English settlement on the Piscataqua began in 1623, on a coast where sickness had already killed most Native people. For a century the English held only a few towns near the river. Massachusetts ruled them from the 1640s until 1679, when the king made a separate royal province. Portsmouth sent great pine masts to the Royal Navy, and boards, staves and fish to the West Indies, southern Europe and Boston. War with the Pennacook and other Abenaki, made worse by a mass seizure in 1676, kept settlers near the coast. After 1720 people poured in from Ulster, Massachusetts and Connecticut, and the count rose from about 9,000 to 81,000 by 1775. The Wentworth family came to run the government, the land grants and the mast business. Slavery was small, about one person in a hundred by the 1760s, but it was real, and in 1779 twenty African-born men petitioned to end it.",
  "observations": [
   {
    "id": "new_hampshire/obs/001",
@@ -283,6 +283,21 @@
    ],
    "verification": "read_in_source",
    "evidence": "New Hampshire 2 ... Vermont 3 550 500 200 170 150 130 100 75 65 50 40 30"
+  },
+  {
+   "id": "new_hampshire/obs/052",
+   "metric": "population_contemporary_estimate",
+   "group": "african_all",
+   "year": 1708,
+   "value": 70,
+   "unit": "people",
+   "scope": "Province of New Hampshire",
+   "note": "Governor Dudley's figure for \"negro servants\", October 1708. He said about twenty had been brought in during the past nine years. Free Black people may be left out. The standard table gives 150 for 1710. See disputes.",
+   "source_ids": [
+    "donnan3"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There are in New Hampshire negro servants to the number of 70. And about 20 of them in nine years past have been brought in."
   },
   {
    "id": "new_hampshire/obs/019",
@@ -566,12 +581,14 @@
    "value": 142,
    "unit": "vessels per year",
    "scope": "port of Piscataqua (Portsmouth)",
-   "note": "Belknap's table of foreign clearances. Coasting and fishing vessels are left out, so Boston-bound cargoes are not counted. Entries in the same years ran from 104 to 128. The scan reads 'M2', taken as 142; check against a page image before relying on it.",
+   "note": "Belknap's table of foreign clearances. Coasting and fishing vessels are left out, so Boston-bound cargoes are not counted. Entries in the same years ran from 104 to 128. The scan used for this table reads 'M2'. A scan of the 1813 edition and a second scan of the 1792 edition both read 142.",
    "source_ids": [
-    "belknap3"
+    "belknap3",
+    "belknap3_1813"
    ],
    "verification": "read_in_source",
-   "evidence": "1770 114 17?o M2 i77i _ 104 1771 i35"
+   "evidence": "-199 -136 tl70 -183 -151 -142 -135 -136 -83",
+   "evidence_2": "1770 114 17?o M2 i77i _ 104 1771 i35"
   },
   {
    "id": "new_hampshire/obs/038",
@@ -581,12 +598,14 @@
    "value": 135,
    "unit": "vessels per year",
    "scope": "port of Piscataqua (Portsmouth)",
-   "note": "Belknap's table of foreign clearances. Coasting and fishing vessels are left out, so Boston-bound cargoes are not counted. Entries in the same years ran from 104 to 128. The scan reads 'i35' for 135.",
+   "note": "Belknap's table of foreign clearances. Coasting and fishing vessels are left out, so Boston-bound cargoes are not counted. Entries in the same years ran from 104 to 128. The scan used for this table reads 'i35'. A scan of the 1813 edition reads 135.",
    "source_ids": [
-    "belknap3"
+    "belknap3",
+    "belknap3_1813"
    ],
    "verification": "read_in_source",
-   "evidence": "1770 114 17?o M2 i77i _ 104 1771 i35"
+   "evidence": "1770 114 17?o M2 i77i _ 104 1771 i35",
+   "evidence_2": "-199 -136 tl70 -183 -151 -142 -135 -136 -83"
   },
   {
    "id": "new_hampshire/obs/039",
@@ -1613,14 +1632,17 @@
    "to": 1730,
    "value": 5000,
    "unit": "pounds per year, currency not stated",
-   "text": "Coasting sloops from Boston took this away each year. The Council put direct timber exports to Europe and the West Indies at only about £1,000 sterling, but did not say whether this larger sum was sterling or paper money. The scan garbles 'five'.",
+   "text": "Coasting sloops from Boston took this away each year. The Council put direct timber exports to Europe and the West Indies at only about £1,000 sterling, but did not say whether this larger sum was sterling or New Hampshire paper money. In 1729 the province set £200 sterling equal to £600 in its paper bills. If these are paper pounds, the trade was worth about £1,700 sterling (our arithmetic), still more than the direct exports.",
    "derived": true,
    "formula": "'five thousand pounds' written in words",
    "source_ids": [
-    "pp4"
+    "nhhs1",
+    "pp4",
+    "belknap2"
    ],
    "verification": "read_in_source",
-   "evidence": "the Coasting sloops from Boston, carry from hence thither in fish and Timber about ^ye thousand pounds, pr annum."
+   "evidence": "the coasting sloops from Boston, carry from hence thither in fish and timber, about five thousand pounds per annum",
+   "evidence_2": "the fum of two hundred pounds of R-prc. « fterling, or fix hundred pounds in bills of 'credit"
   },
   {
    "id": "new_hampshire/flw/008",
@@ -1680,15 +1702,21 @@
   {
    "id": "new_hampshire/evt/001",
    "year": 1623,
-   "title": "Fishing stations on the Piscataqua",
-   "text": "Belknap says the Laconia partners sent David Thompson and Edward and William Hilton in the spring of 1623. One party settled at the river mouth. The Hiltons went eight miles up, to a neck of land Native people called Winnichahannat, now Dover.",
-   "recalled_part": "Later historians correct Belknap: Thompson (or Thomson) came under a patent of 1622 in Thomson's own name, and the Laconia Company was formed only in 1629. They date the Hiltons' move upriver a few years after 1623.",
+   "title": "David Thomson settles on the Piscataqua",
+   "text": "In the spring of 1623 David Thomson, a Scotsman, began a plantation at Little Harbor, at the river mouth. He held a grant of 6,000 acres from the Council for New England. In December 1622 he had made an agreement with three Plymouth merchants: four men were to go out with him and three more were to follow. Edward Hilton settled eight miles upriver, now Dover, on a neck of land Native people called Winnichahannat. When he came is not certain: the first firm record of him is from 1628.",
    "source_ids": [
+    "deane1876",
     "belknap1"
    ],
    "verification": "read_in_source",
-   "evidence": "but the Hiltons fet Up their ftages eight miles further up the river toward the northweft, on a n*tck of land",
-   "evidence_2": "in the fpring of the 1 521. following year fent over David Thomp- y^ fon, a Scotfman, Edward and William Hilton, fifhmongers of London"
+   "evidence": "the Council for New England had granted to David Thomson, under date of the 16th October, 1622, six thousand acres of land and one island in New England",
+   "evidence_2": "He came over in the spring of 1623, and settled at a place called \"Little Harbor,\" on the west side of Piscataqua River",
+   "evidence_3": "landed on the fouthern fliore of the river, at its mouth, and called the place Little- Harbour : Here they erected falt-works, and built an houfe which was afterward called Mafon-Hall ; but the Hiltons fet Up their ftages eight miles further up the river toward the northweft, on a n*tck of land 4 N E W-H AMPSHIRE. 9 land which the Indians called Winnicha^ J 623. hannat",
+   "evidence_4": "an indenture, dated 14th December, 1622, be- tween David Thomson, of Plymouth, of the one part, and three merchants, — viz., Abraham Colmer, Nicholas Sherwill, and Leonard 1876.] INDENTURE OE DAVID THOMSON AND OTHERS. 359 Pomery, also of Plymouth, — of the other part",
+   "evidence_5": "Four men were to go over with Thomson in the \" Jona- than,\" and three more were to be provided that year",
+   "evidence_6": "sent over Mr. David Tomson, a Scotchman, to begin a Plantation about Pascataqua",
+   "evidence_7": "Winslow calls him a \" Scotchman.\"",
+   "evidence_8": "The first authentic information of Edward Hilton's presence here is given by Bradford, who says he contributed, in 1628"
   },
   {
    "id": "new_hampshire/evt/002",
@@ -2040,6 +2068,41 @@
    "type": "secondary",
    "ref": "ia:centuryofpopulat00unit",
    "url": "https://archive.org/details/centuryofpopulat00unit"
+  },
+  {
+   "id": "belknap3_1813",
+   "citation": "Jeremy Belknap, The History of New-Hampshire, vol. III, a scan of the 1813 edition, p. 152: the same table of clearances, clearer than in the 1792 scan",
+   "type": "primary",
+   "ref": "ia:historyofnewhamp03belk_0",
+   "url": "https://archive.org/details/historyofnewhamp03belk_0"
+  },
+  {
+   "id": "nhhs1",
+   "citation": "Collections of the New-Hampshire Historical Society, vol. I (1824), pp. 227-230: a second printing of the Council's answers to the Lords of Trade, 1730",
+   "type": "primary",
+   "ref": "ia:per_witchcraft-in-europe-and-america_1824_1",
+   "url": "https://archive.org/details/per_witchcraft-in-europe-and-america_1824_1"
+  },
+  {
+   "id": "deane1876",
+   "citation": "Charles Deane, \"Indenture of David Thomson and Others\", Proceedings of the Massachusetts Historical Society, May meeting 1876, from p. 358",
+   "type": "secondary",
+   "ref": "ia:jstor-25079502",
+   "url": "https://archive.org/details/jstor-25079502"
+  },
+  {
+   "id": "donnan3",
+   "citation": "Elizabeth Donnan, ed., Documents Illustrative of the History of the Slave Trade to America, vol. 3 (Washington, 1932), introduction, quoting Governor Dudley, October 1708",
+   "type": "primary",
+   "ref": "ia:DocumentsIllustrativeOfTheSlaveTradeDonnanVols14COMPLETE",
+   "url": "https://archive.org/details/DocumentsIllustrativeOfTheSlaveTradeDonnanVols14COMPLETE"
+  },
+  {
+   "id": "greene1942",
+   "citation": "Lorenzo Johnston Greene, The Negro in Colonial New England, 1620-1776 (New York, 1942)",
+   "type": "secondary",
+   "ref": "ia:negroincolonialn00gree_0",
+   "url": "https://archive.org/details/negroincolonialn00gree_0"
   }
  ],
  "disputes": [
@@ -2050,7 +2113,9 @@
   "Robert Mason's 1671 claim of 200,000 tons of deals and staves a year is impossible for about 1,800 settlers. A misprint or a salesman's boast is likely; do not chart it.",
   "The 'Wheelwright deed' of 1629, by which Pennacook leaders supposedly sold the land between the Piscataqua and the Merrimack, was printed as genuine by Belknap in 1784. James Savage later pronounced it a forgery.",
   "When slavery ended is argued over. The state editor held that the constitution of 1783-84 in effect abolished it. Belknap reported in 1792 that others read the same words as freeing only people born after it. No law plainly ended it in these years.",
-  "Whether the king's pine laws really bit is doubtful. Mayo calls them a dead letter for more than a generation under Benning Wentworth, yet they set off the Exeter riot of 1734 and became a grievance in the 1770s."
+  "Whether the king's pine laws really bit is doubtful. Mayo calls them a dead letter for more than a generation under Benning Wentworth, yet they set off the Exeter riot of 1734 and became a grievance in the 1770s.",
+  "Who sent the first settlers to the Piscataqua? Belknap (1784) said the Laconia Company sent David Thomson and the Hilton brothers together in 1623. Charles Deane (source deane1876) printed Thomson's own contract of 14 December 1622 with three Plymouth merchants and showed that the name Laconia first appears in a grant of 17 November 1629, after Thomson had died. That the Hiltons came with Thomson rests on one later writer, William Hubbard. The event here follows Deane.",
+  "Black population about 1708-10. Governor Dudley reported 70 \"negro servants\" in October 1708. The standard table gives 150 for 1710, the same number Lorenzo Greene (source greene1942, p. 78) gives for 1715. Dudley's figure may leave out free people, and the table's may be a later number moved back. We found nothing that settles it."
  ],
  "gaps": [
   "No year-by-year count of masts, boards or fish leaving the Piscataqua was found. The Naval Office Shipping Lists for New Hampshire (CO 5, National Archives, Kew), Customs 16/1 for 1768-1772 and Joseph Malone, Pine Trees and Politics, would settle it. Albion's appendix of mast imports is unreadable in the scan.",

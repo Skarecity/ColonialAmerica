@@ -6,7 +6,7 @@
   "Each table is copied as the page prints it, with its Time Frame boxes set to the period's first and last year. 'embarked' and 'disembarked' (people landed) are two readings of the same table. 'Name{5}' is a heading that covers 5 columns. The Totals are the page's own.",
   "These are SlaveVoyages' modelled estimates, not counts.",
   "The page leaves out a region or destination that has no figures in the period. Read a missing one as the page's 0, as slavevoyages_dest_by_25yr.json and slavevoyages_origin_by_25yr.json print it.",
-  "In 11 cells embarked and landed do not fit together on the page itself: 6 show more people landed than embarked (the largest is Bight of Benin to Antigua, 1751-1775: 1,449 embarked, 2,597 landed) and 5 show people embarked and nobody landed. They are copied unchanged and listed in atlas/tests/data/slavevoyages.test.ts. Do not read embarked minus landed as deaths at sea in those cells."
+  "In 11 cells embarked and landed do not fit together on the page itself: 6 show more people landed than embarked (the largest is Bight of Benin to Antigua, 1751-1775: 1,449 embarked, 2,597 landed) and 5 show people embarked and nobody landed. They are copied unchanged and listed in atlas/tests/data/slavevoyages.test.ts. Embarked minus landed is not a reliable figure for deaths at sea in any single region-to-destination cell: beyond these 11, eight more cells show gaps of over half. Use it only for whole periods or larger totals."
  ],
  "periods": [
   {

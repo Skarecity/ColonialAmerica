@@ -1,7 +1,7 @@
 {
  "id": "pennsylvania",
  "id_counter": {
-  "obs": 50,
+  "obs": 51,
   "eco": 8,
   "life": 14,
   "rel": 15,
@@ -111,7 +111,7 @@
    "year": 1700,
    "unit": "people",
    "scope": "whole colony",
-   "note": "Historical Statistics series Z 11: scholars' estimate for the whole colony. Native people are left out. The scan scrambles the table; the figure was placed by adding every colony and matching the printed total (every decade is in research/data/us_population_z1_19.csv). Enslaved and free together.",
+   "note": "Historical Statistics series Z 11: scholars' estimate for the whole colony. Native people are left out. The scan scrambles the table; the figure was placed by adding every colony and matching the printed total (every decade is in research/data/us_population_z1_19.csv). Enslaved and free together. It is 2.4 per cent of the total, the same flat share the series uses from 1730 on, so it looks like a rule of thumb and not a count.",
    "value": 430,
    "source_ids": [
     "hs"
@@ -126,7 +126,7 @@
    "year": 1720,
    "unit": "people",
    "scope": "whole colony",
-   "note": "Historical Statistics series Z 11: scholars' estimate for the whole colony. Native people are left out. The scan scrambles the table; the figure was placed by adding every colony and matching the printed total (every decade is in research/data/us_population_z1_19.csv). Enslaved and free together. The series falls to 1,241 by 1730 while the colony grows, so the drop reflects the estimating, not a real decline.",
+   "note": "Historical Statistics series Z 11: scholars' estimate for the whole colony. Native people are left out. The scan scrambles the table; the figure was placed by adding every colony and matching the printed total (every decade is in research/data/us_population_z1_19.csv). Enslaved and free together. The series falls to 1,241 by 1730 while the colony grows, so the drop reflects the estimating, not a real decline: Black people are 6.5 per cent of the total in 1720 and a flat 2.4 per cent from 1730 on.",
    "value": 2000,
    "source_ids": [
     "hs"
@@ -306,14 +306,25 @@
    "year": 1749,
    "unit": "people in one year",
    "scope": "port of Philadelphia",
-   "note": "25 ships. The low figure is a count, the high one a contemporary round number that Proud also gives. Chart 7,049. The same arrivals appear among the flows; do not add them.",
-   "low": 7049,
-   "high": 12000,
+   "note": "Twenty-two ships, added up from the printed passenger lists. The total for one ship is the editors' estimate. Older books have 25 ships and either 7,049 or a round 12,000 people; the lists show both to be wrong. The same arrivals appear among the flows; do not add them.",
+   "value": 6787,
    "source_ids": [
-    "diff"
+    "strass",
+    "diff",
+    "proud"
    ],
    "verification": "read_in_source",
-   "evidence": "In 1749 alone 25 ships reached that port with 7,049 ; others say 12,000"
+   "evidence": "the average number was 308, and that the total number of passengers on all the twenty-two ships was only 6,787, which is a little more than half of what Proud claimed it to have been.",
+   "more_evidence": [
+    {
+     "source_id": "diff",
+     "evidence": "In 1749 alone 25 ships reached that port with 7,049 ; others say 12,000"
+    },
+    {
+     "source_id": "proud",
+     "evidence": "In the ſummer of the year 1749, twenty-five fail of large ſhips arrived with German paſſengers alone : which brought about twelve thouſand ſouls"
+    }
+   ]
   },
   {
    "id": "pennsylvania/obs/021",
@@ -322,27 +333,51 @@
    "year": 1776,
    "unit": "people",
    "scope": "all ships from nearly the first settlement to about 1776",
-   "note": "Proud's total from ship lists. A Historical Society of Pennsylvania guide gives about 65,000 for 1727-1775. Spelled out in the source. Far below the later count, so not safe to chart as a total.",
+   "note": "Proud's total, spelled out in the source. It is far too low. The editors of the passenger lists work out about 65,040 for 1727-1775. They know 36,129 people on 178 of the 324 ships and scale up the rest from the men who signed. Keep this figure as what was believed at the time, and do not draw it.",
    "value": 39000,
    "source_ids": [
-    "proud"
+    "proud",
+    "strass"
    ],
    "verification": "read_in_source",
-   "evidence": "which have arrived at Philadelphia, with German, alone, nearly from the firſt ſettlement of the pro. vince, till about the year 1776, when their im. portation ceaſed, the number of the latter appears to be about thirty- nine thouſand"
+   "evidence": "which have arrived at Philadelphia, with German, alone, nearly from the firſt ſettlement of the pro. vince, till about the year 1776, when their im. portation ceaſed, the number of the latter appears to be about thirty- nine thouſand",
+   "more_evidence": [
+    {
+     "source_id": "strass",
+     "evidence": "The total number of passengers Is known of 178 ships. The number on these ships was 36,129."
+    },
+    {
+     "source_id": "strass",
+     "evidence": "On the basis of these figures the total number of passengers was approximately 65,040. This proves con- clusively that all previous estimates have been far from the correct figures."
+    }
+   ]
   },
   {
    "id": "pennsylvania/obs/022",
    "metric": "population_lenape_homeland",
    "group": "indigenous",
    "year": 1600,
-   "unit": "people",
-   "scope": "Lenape, whole homeland on both sides of the Delaware",
-   "note": "\"At least 8,000\". Other search results ran from 7,500 to over 20,000. The New Jersey dossier carries the same figure for the same homeland. Count it once.",
+   "unit": "people, estimated",
+   "scope": "Lenape and Munsee, whole homeland on both sides of the Delaware",
+   "note": "James Mooney's estimate for the Lenape (Delaware) and Munsee, printed in 1928 with his own question mark. Nobody counted. Jean Soderlund writes \"at least 8,000\" (seen only as a search result). Other estimates, seen only as search results, mostly run from about 7,500 to 12,000. A museum page has upwards of 20,000, and one encyclopedia only 250 to 500, for a narrower group. The disputes name them. The New Jersey dossier carries the same figure for the same homeland. Count it once.",
    "value": 8000,
    "source_ids": [
-    "fj"
+    "swanton1952",
+    "mooney1928",
+    "fj",
+    "philaenc",
+    "ebsco",
+    "penntreaty",
+    "encdel"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Mooney (1928) estimates that there were 8,000 Delaware in 1600 not including the Canarsee of Long Island",
+   "more_evidence": [
+    {
+     "source_id": "mooney1928",
+     "evidence": "New JERSEY AND PENNSYLVANIA Melawaneaandie Vitnseeee meee rnin (?) 8,000 1,850"
+    }
+   ]
   },
   {
    "id": "pennsylvania/obs/023",
@@ -351,10 +386,11 @@
    "year": 1670,
    "unit": "people",
    "scope": "Lenape, whole homeland on both sides of the Delaware",
-   "note": "About 3,000, a decade before Penn's charter. The New Jersey dossier carries the same figure for the same homeland. Count it once.",
+   "note": "About 3,000, a decade before Penn's charter. Jean Soderlund's estimate, seen only in search results, in Friends Journal and in the Encyclopedia of Greater Philadelphia. The New Jersey dossier carries it too, for the same homeland. Count it once.",
    "value": 3000,
    "source_ids": [
-    "fj"
+    "fj",
+    "philaenc"
    ],
    "verification": "search_snippet"
   },
@@ -767,6 +803,37 @@
    ],
    "verification": "read_in_source",
    "evidence": "in 1751, they were about twenty-one thouſand; and in 1771, be— tween thirty- nine and forty thouſand"
+  },
+  {
+   "id": "pennsylvania/obs/051",
+   "metric": "population_bancroft_1883",
+   "group": "african_all",
+   "year": 1754,
+   "unit": "people, estimated",
+   "scope": "Pennsylvania with Delaware",
+   "note": "A later historian's estimate, spelled out in the source; not a count, and not a figure from the time. George Bancroft built it from letters, reports and official papers, and says nearly all are imperfect and that Pennsylvania was among the most disputed. Turner repeats 11,000 under 1751 and cites William Douglass first. But Douglass gives no figure for the colony: he says no regular estimate could be made. The first federal census counted 10,274 Black people in Pennsylvania alone in 1790.",
+   "value": 11000,
+   "source_ids": [
+    "bancroft",
+    "turner",
+    "douglass"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Pennsylvania, with Delaware, eleven thousand ; Maryland, forty-four thousand",
+   "more_evidence": [
+    {
+     "source_id": "bancroft",
+     "evidence": "private journals and letters, reports to the board of trade, and official papers of the provincial governments. Nearly all are imperfect. The greatest discrepancy in judgments relates to Pennsylvania and the Carolinas."
+    },
+    {
+     "source_id": "turner",
+     "evidence": "it is asserted that the total number in Pennsylvania including the Lower Counties was 1 i,ooo."
+    },
+    {
+     "source_id": "douglass",
+     "evidence": "no regular eftimate can be made of the inhabitants, becaufe there is no poll tax, nor any militia lift allowed for alarums"
+    }
+   ]
   }
  ],
  "economy": [
@@ -1560,16 +1627,22 @@
    "from": 1749,
    "to": 1749,
    "unit": "people",
-   "text": "25 ships in one year. The low figure is a count, the high one a round contemporary figure.",
-   "low": 7049,
-   "high": 12000,
+   "text": "Landed at Philadelphia from 22 ships in one year, added up from the passenger lists.",
+   "value": 6787,
    "source_ids": [
+    "strass",
     "diff"
    ],
    "verification": "read_in_source",
-   "evidence": "In 1749 alone 25 ships reached that port with 7,049 ; others say 12,000",
+   "evidence": "the average number was 308, and that the total number of passengers on all the twenty-two ships was only 6,787, which is a little more than half of what Proud claimed it to have been.",
    "recalled_part": "Most sailed from Rotterdam and came from the Palatinate, Wuerttemberg, Baden and Switzerland.",
-   "note": "Chart 7,049, the count. The same arrivals appear among the observations; do not add them."
+   "note": "The same arrivals appear among the observations; do not add them. Older books give 7,049 on 25 ships, or a round 12,000.",
+   "more_evidence": [
+    {
+     "source_id": "diff",
+     "evidence": "In 1749 alone 25 ships reached that port with 7,049 ; others say 12,000"
+    }
+   ]
   },
   {
    "id": "pennsylvania/flw/011",
@@ -1976,24 +2049,91 @@
    "citation": "\"Slavery in the Northern Colonies\", Encyclopedia.com (seen as a search result only)",
    "type": "secondary",
    "url": "https://www.encyclopedia.com/history/news-wires-white-papers-and-books/slavery-northern-colonies"
+  },
+  {
+   "id": "mooney1928",
+   "citation": "James Mooney, The Aboriginal Population of America North of Mexico, Smithsonian Miscellaneous Collections, vol. 80, no. 7 (Washington, 1928), p. 4",
+   "type": "secondary",
+   "ref": "ia:smithsonianmisce801928smit",
+   "url": "https://archive.org/details/smithsonianmisce801928smit"
+  },
+  {
+   "id": "swanton1952",
+   "citation": "John R. Swanton, The Indian Tribes of North America, Bureau of American Ethnology Bulletin 145 (Washington, 1952), pp. 54-55",
+   "type": "secondary",
+   "ref": "ia:bulletin1451952smit",
+   "url": "https://archive.org/details/bulletin1451952smit"
+  },
+  {
+   "id": "strass",
+   "citation": "Ralph B. Strassburger and William J. Hinke, Pennsylvania German Pioneers: Original Lists of Arrivals in the Port of Philadelphia, 1727-1808, vol. 1 (1934)",
+   "type": "primary",
+   "ref": "ia:pennsylvaniagerm42stra",
+   "url": "https://archive.org/details/pennsylvaniagerm42stra"
+  },
+  {
+   "id": "bancroft",
+   "citation": "George Bancroft, History of the United States of America, from the Discovery of the Continent, the author's last revision, vol. 2 (New York, 1883), pp. 389-391",
+   "type": "secondary",
+   "ref": "ia:bancroftsushist8502bancrich",
+   "url": "https://archive.org/details/bancroftsushist8502bancrich"
+  },
+  {
+   "id": "douglass",
+   "citation": "William Douglass, A Summary, Historical and Political, of the British Settlements in North-America, vol. 2 (London, 1755), p. 324",
+   "type": "primary",
+   "ref": "ia:summaryhistorica02indoug",
+   "url": "https://archive.org/details/summaryhistorica02indoug"
+  },
+  {
+   "id": "holmes",
+   "citation": "Abiel Holmes, American Annals, vol. 2 (Cambridge, Massachusetts, 1805), p. 187",
+   "type": "secondary",
+   "ref": "ia:americanannalsor02holmrich",
+   "url": "https://archive.org/details/americanannalsor02holmrich"
+  },
+  {
+   "id": "philaenc",
+   "citation": "Jean R. Soderlund, \"Native Peoples to 1680\", Encyclopedia of Greater Philadelphia (seen as a search result only)",
+   "type": "secondary",
+   "url": "https://philadelphiaencyclopedia.org/essays/native-peoples-to-1680/"
+  },
+  {
+   "id": "ebsco",
+   "citation": "\"Lenni Lenape\", EBSCO Research Starters (seen as a search result only)",
+   "type": "secondary",
+   "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/lenni-lenape"
+  },
+  {
+   "id": "penntreaty",
+   "citation": "Penn Treaty Museum, history page on the Lenape (seen as a search result only)",
+   "type": "secondary",
+   "url": "https://penntreatymuseum.org/history-2/"
+  },
+  {
+   "id": "encdel",
+   "citation": "\"Delaware\", Encyclopedia.com (seen as a search result only)",
+   "type": "secondary",
+   "url": "https://www.encyclopedia.com/places/united-states-and-canada/us-political-geography/delaware"
   }
  ],
  "disputes": [
   "Size of the colony. William Smith said about 220,000 in 1755 and Burnaby heard 400,000 to 500,000 in 1759. The modern estimates are 119,666 for 1750 and 183,703 for 1760. Contemporaries often counted the Lower Counties (Delaware), and often guessed high.",
-  "Black population. Historical Statistics uses a flat 2.4 per cent from 1730 on, giving 2,872 in 1750. William Douglass, writing at mid-century, was cited for 11,000, with the Lower Counties. The first federal census found 10,274 in 1790, or about 2.4 per cent. That suggests the 1790 share was simply carried backwards (our inference), so the earlier figures may be too low.",
-  "German arrivals. Proud counted about 39,000 from ship lists up to about 1776. A Historical Society of Pennsylvania guide, seen only as a search result, gives about 65,000 for 1727-1775. For 1749 alone the figures are 7,049 and 12,000.",
+  "Black population. Historical Statistics uses a flat 2.4 per cent from 1730 on, giving 2,872 in 1750. The first federal census found 10,274 in 1790, also about 2.4 per cent, so the 1790 share was probably just carried backwards (our inference). The fall from 2,000 in 1720 to 1,241 in 1730 comes from that change of method, not from events. People at the time guessed higher: 2,500 to 5,000 in 1721 and about 4,000 in 1730-31. The 11,000 sometimes quoted for Pennsylvania with Delaware is George Bancroft's later estimate for 1754, not a figure from the time. Turner puts it under 1751 and cites William Douglass, but Douglass, writing then, says no regular estimate of the province could be made. Turner also gives Philadelphia 6,000 Black people in 1751, a figure found in Abiel Holmes (1805); Douglass, whom he cites too, has about 600. Turner himself calls almost any figure conjecture.",
+  "German arrivals. Proud (1798) gave about 39,000 up to about 1776, and 12,000 on 25 ships in 1749 alone. Diffenderffer (1900) quotes 7,049 for the same 25 ships. The passenger lists, printed by Strassburger and Hinke in 1934, show 22 ships and 6,787 people in 1749, and lead to about 65,040 for 1727-1775. We use the lists.",
   "Houses in Philadelphia. Gabriel Thomas claimed over 2,000 in 1698. A count in 1749 found 2,076. Thomas was selling the colony.",
   "The Walking Purchase. Charles Thomson, for the Quaker side, called it a fraud resting on a deed that could not be produced. Shepherd (1896), from the Penn papers, defended the family. Most historians now side with Thomson and Teedyuscung.",
-  "Six Nations authority over the Lenape. Canassatego said in 1742 that the Six Nations had conquered them. Thomson noted that the colony had long bought land from the Lenape themselves, which treated them as owners."
+  "Six Nations authority over the Lenape. Canassatego said in 1742 that the Six Nations had conquered them. Thomson noted that the colony had long bought land from the Lenape themselves, which treated them as owners.",
+  "Lenape numbers in 1600. Mooney (1928) put the Lenape and Munsee at 8,000, with a question mark. We saw the rest only as search results. Jean Soderlund gives 7,500 in the Encyclopedia of Greater Philadelphia and at least 8,000 in Friends Journal. EBSCO gives 8,000 to 12,000 as the usual range, and the Penn Treaty Museum upwards of 20,000. Encyclopedia.com has only 250 to 500, but for the foraging Lenape alone, and counts the people it calls Jerseys apart. A figure of about 11,000 (4,500 Munsee and 6,500 Unami) is second-hand: we saw it only on Wikipedia, which points to Ives Goddard's chapter in the Handbook of North American Indians. Nobody counted, and the writers do not all mean the same people by the name."
  ],
  "gaps": [
   "Where the flour went. We have ship tonnage by destination for 1772, but no split of barrels by market. The Inspector General's ledgers (Customs 16/1, 1768-1772) would settle it.",
   "Wheat and flour exports before 1771. Anne Bezanson, Prices in Colonial Pennsylvania (1935), and the naval office records are the places to look.",
   "Slave landings at Philadelphia by year. The slave trade database gives only a northern colonies group. Turner and Darold Wax worked from newspapers and merchants' books.",
-  "Enslaved people in Philadelphia. Gary Nash, \"Slaves and Slaveowners in Colonial Philadelphia\" (1973), has the series; we saw only summaries of it.",
+  "Enslaved people in Philadelphia and the colony. Gary Nash, \"Slaves and Slaveowners in Colonial Philadelphia\" (1973), has the series for the city; we saw only summaries of it. Nash and Jean Soderlund, Freedom by Degrees (1991), which we could not open, is the place to look for a better figure for the whole colony than the flat 2.4 per cent.",
   "Scots-Irish arrivals. We found no count that we could open. Marianne Wokeck, Trade in Strangers (1999), treats both the German and Irish traffic.",
   "Death rates in Philadelphia. The bills of mortality studied by Susan Klepp would give a series for 1720-1775.",
-  "Lenape numbers after 1700, and the Shawnee, Conestoga, Nanticoke and Conoy towns of the Susquehanna. We found no count for the whole colony. The treaty minutes in the Colonial Records list people present, town by town.",
+  "Lenape numbers. Ives Goddard's chapter in the Handbook of North American Indians, vol. 15 (1978), and Jean Soderlund's Lenape Country, which we could not open, would settle the estimates for 1600 and 1670. After 1700 we found no count for the whole colony, nor for the Shawnee, Conestoga, Nanticoke and Conoy towns of the Susquehanna. The treaty minutes in the Colonial Records list people present, town by town.",
   "Wealth and landholding. The 1774 probate sample of Alice Hanson Jones covers the middle colonies as a region, not Pennsylvania alone."
  ]
 }

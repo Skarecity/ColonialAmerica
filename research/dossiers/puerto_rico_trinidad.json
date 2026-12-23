@@ -1,10 +1,10 @@
 {
  "id": "puerto_rico_trinidad",
  "id_counter": {
-  "obs": 50,
-  "eco": 9,
-  "life": 15,
-  "rel": 15,
+  "obs": 55,
+  "eco": 10,
+  "life": 16,
+  "rel": 22,
   "moc": 7,
   "flw": 11,
   "evt": 15,
@@ -49,25 +49,31 @@
    "metric": "people listed in Lando's count",
    "group": "european",
    "year": 1530,
-   "value": 332,
+   "low": 327,
+   "high": 369,
    "unit": "Spanish settlers",
    "scope": "Puerto Rico, two towns",
-   "note": "Part of a count ordered by Governor Lando in 1530-31. It lists settlers and the workers they held, so it is not a full population and should not be joined to the censuses. Seen only in search results, not in the document.",
+   "note": "Part of a count ordered by Governor Lando and taken from late 1530 to March 1531. It lists settlers and the workers they held, so it is not a full population and should not be joined to the censuses. Historians add up the same lists differently: 327 (Díaz Soler), 332 (Damiani Cósimi, seen only in search results) and 369 (Brau, of whom 298 were single men without a household). Wives and children are left out.",
    "source_ids": [
+    "diazsoler",
+    "brau",
     "damiani"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Había un total de 2.292 esclavos negros y solamente 327 blancos [...] Colonos solteros sin vecindad... .... -. 298 Total de blancos”. AAA S 369 Indios libres encomendados . .........-. 473 Indios esclavos... .=. . ... PS 1,148"
   },
   {
    "id": "puerto_rico_trinidad/obs/004",
    "metric": "people listed in Lando's count",
    "group": "indigenous",
    "year": 1530,
-   "value": 510,
+   "low": 473,
+   "high": 510,
    "unit": "people held in encomienda",
    "scope": "Puerto Rico, two towns",
-   "note": "Part of a count ordered by Governor Lando in 1530-31. It lists settlers and the workers they held, so it is not a full population and should not be joined to the censuses. Seen only in search results, not in the document.",
+   "note": "Part of a count ordered by Governor Lando and taken from late 1530 to March 1531. It lists settlers and the workers they held, so it is not a full population and should not be joined to the censuses. Low: Brau, read in his book. High: Damiani Cósimi, seen only in search results.",
    "source_ids": [
+    "brau",
     "damiani"
    ],
    "verification": "search_snippet"
@@ -77,12 +83,15 @@
    "metric": "enslaved Indigenous people",
    "group": "indigenous",
    "year": 1530,
-   "value": 1043,
+   "low": 1040,
+   "high": 1148,
    "unit": "people",
    "scope": "Puerto Rico, two towns",
-   "note": "Part of a count ordered by Governor Lando in 1530-31. It lists settlers and the workers they held, so it is not a full population and should not be joined to the censuses. Seen only in search results, not in the document. Many had been captured elsewhere in the Caribbean and on the mainland (general knowledge).",
+   "note": "Part of a count ordered by Governor Lando and taken from late 1530 to March 1531. It lists settlers and the workers they held, so it is not a full population and should not be joined to the censuses. Low: Moscoso (1,040) and Damiani Cósimi (1,043), seen only in search results. High: Brau, read in his book. Many had been captured elsewhere in the Caribbean and on the mainland (general knowledge).",
    "source_ids": [
-    "damiani"
+    "moscoso",
+    "damiani",
+    "brau"
    ],
    "verification": "search_snippet"
   },
@@ -91,14 +100,18 @@
    "metric": "people listed in Lando's count",
    "group": "african_enslaved",
    "year": 1530,
-   "value": 2284,
+   "low": 2264,
+   "high": 2292,
    "unit": "people",
    "scope": "Puerto Rico, two towns",
-   "note": "Part of a count ordered by Governor Lando in 1530-31. It lists settlers and the workers they held, so it is not a full population and should not be joined to the censuses. Seen only in search results, not in the document.",
+   "note": "Part of a count ordered by Governor Lando and taken from late 1530 to March 1531. It lists settlers and the workers they held, so it is not a full population and should not be joined to the censuses. Low: Picó, who puts 1,931 of them in the San Juan district. High: Díaz Soler. Damiani Cósimi, who edited the lists, is quoted for 2,284. Brau's older figure is only 1,523, of whom 1,168 were men; we cannot say why it is so much lower.",
    "source_ids": [
+    "pico",
+    "diazsoler",
     "damiani"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "La población africana, sin embargo, era mayoritaria: 2,264 personas, de las cuales 1,931 (el 85.2 por ciento) estaban en la jurisdicción de San Juan de Puerto Rico [...] Había un total de 2.292 esclavos negros y solamente 327 blancos"
   },
   {
    "id": "puerto_rico_trinidad/obs/007",
@@ -304,6 +317,85 @@
    "evidence": "In 1782 81,180 souls."
   },
   {
+   "id": "puerto_rico_trinidad/obs/051",
+   "metric": "population",
+   "group": "total",
+   "year": 1787,
+   "value": 103051,
+   "unit": "people",
+   "scope": "Puerto Rico",
+   "note": "Census of 1787, as Brau prints it. The six groups add up to this total. The original was not seen.",
+   "source_ids": [
+    "brau"
+   ],
+   "verification": "read_in_source",
+   "evidence": "CEMSO DE POBLACION Año de 1777 año de 1787 SÍANICOS: > 1 A 31,951 46,756 Indios. . a 1,756 2,302 Pardos libres . . . . . . 24,161 34,867 Negras libres . . . . . . 4,741 7,866 Mulatos esclavos . . . + 3,143 4,657 Negros esclayos . . . . . 4,249 6,603 TOTAL E AS 70,210 103,051"
+  },
+  {
+   "id": "puerto_rico_trinidad/obs/052",
+   "metric": "population",
+   "group": "european",
+   "year": 1787,
+   "value": 46756,
+   "unit": "people counted as white",
+   "scope": "Puerto Rico",
+   "note": "'White' is the census category.",
+   "source_ids": [
+    "brau"
+   ],
+   "verification": "read_in_source",
+   "evidence": "CEMSO DE POBLACION Año de 1777 año de 1787 SÍANICOS: > 1 A 31,951 46,756 Indios. . a 1,756 2,302 Pardos libres . . . . . . 24,161 34,867 Negras libres . . . . . . 4,741 7,866 Mulatos esclavos . . . + 3,143 4,657 Negros esclayos . . . . . 4,249 6,603 TOTAL E AS 70,210 103,051"
+  },
+  {
+   "id": "puerto_rico_trinidad/obs/053",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1787,
+   "value": 2302,
+   "unit": "people counted as 'Indios'",
+   "scope": "Puerto Rico",
+   "note": "A census category. The census still counted Native people on the island nearly three centuries after the conquest.",
+   "source_ids": [
+    "brau"
+   ],
+   "verification": "read_in_source",
+   "evidence": "CEMSO DE POBLACION Año de 1777 año de 1787 SÍANICOS: > 1 A 31,951 46,756 Indios. . a 1,756 2,302 Pardos libres . . . . . . 24,161 34,867 Negras libres . . . . . . 4,741 7,866 Mulatos esclavos . . . + 3,143 4,657 Negros esclayos . . . . . 4,249 6,603 TOTAL E AS 70,210 103,051"
+  },
+  {
+   "id": "puerto_rico_trinidad/obs/054",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1787,
+   "value": 42733,
+   "unit": "free people counted as pardo or Black",
+   "scope": "Puerto Rico",
+   "note": "34,867 'pardos libres' and 7,866 free Black people in the census wording.",
+   "source_ids": [
+    "brau"
+   ],
+   "verification": "read_in_source",
+   "evidence": "CEMSO DE POBLACION Año de 1777 año de 1787 SÍANICOS: > 1 A 31,951 46,756 Indios. . a 1,756 2,302 Pardos libres . . . . . . 24,161 34,867 Negras libres . . . . . . 4,741 7,866 Mulatos esclavos . . . + 3,143 4,657 Negros esclayos . . . . . 4,249 6,603 TOTAL E AS 70,210 103,051",
+   "derived": true,
+   "formula": "34,867 + 7,866 = 42,733"
+  },
+  {
+   "id": "puerto_rico_trinidad/obs/055",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1787,
+   "value": 11260,
+   "unit": "people",
+   "scope": "Puerto Rico",
+   "note": "4,657 enslaved 'mulatos' and 6,603 enslaved Black people in the census wording. About one person in nine on the island.",
+   "source_ids": [
+    "brau"
+   ],
+   "verification": "read_in_source",
+   "evidence": "CEMSO DE POBLACION Año de 1777 año de 1787 SÍANICOS: > 1 A 31,951 46,756 Indios. . a 1,756 2,302 Pardos libres . . . . . . 24,161 34,867 Negras libres . . . . . . 4,741 7,866 Mulatos esclavos . . . + 3,143 4,657 Negros esclayos . . . . . 4,249 6,603 TOTAL E AS 70,210 103,051",
+   "derived": true,
+   "formula": "4,657 + 6,603 = 11,260"
+  },
+  {
    "id": "puerto_rico_trinidad/obs/020",
    "metric": "population",
    "group": "total",
@@ -461,9 +553,11 @@
    "value": 2763,
    "unit": "people",
    "scope": "Trinidad",
-   "note": "Groups add up.",
+   "note": "Groups add up. Bryan Edwards's continuator (1819) and Dauxion-Lavaysse (English edition 1820) print the same total. Without Indigenous people it is 731.",
    "source_ids": [
-    "fraser1"
+    "fraser1",
+    "edwards1819",
+    "lavaysse"
    ],
    "verification": "read_in_source",
    "evidence": "In 1783 the population of Trinidad consisted of :— Whites 126 Coloured (free) 295 Slaves 310 Indians 2,032 Total 2,763"
@@ -476,12 +570,13 @@
    "value": 10422,
    "unit": "people",
    "scope": "Trinidad",
-   "note": "Five years after the Cédula took effect. Fraser gives the same number for 1790, but a table later in his book has 18,918 for 1789. See disputes.",
+   "note": "Six years after the Cédula. Edwards's continuator and Borde, who follows him, mean 1789; Dauxion-Lavaysse and Fraser put the same number under 1790. Do not use the 18,918 that Fraser prints for 1789: see disputes.",
    "source_ids": [
+    "edwards1819",
     "borde2"
    ],
    "verification": "read_in_source",
-   "evidence": "porta la population de l'ile à 10,422 habitants"
+   "evidence": "In only six years after the issuing of the order of the council of the Indies, tlie number of persons on the island had swelled to no less than 10,422"
   },
   {
    "id": "puerto_rico_trinidad/obs/032",
@@ -916,6 +1011,21 @@
    "verification": "read_in_source",
    "evidence": "From 159 Sugar Estates ... ... 7,800 hhds. „ 130 Coftee „ 330,000 lbs. 60 Cacao „ 96,000 „ „ 103 Cotton , 224,000",
    "recalled_part": "Who worked and owned the estates is not in this passage; it follows from the census figures and Borde."
+  },
+  {
+   "id": "puerto_rico_trinidad/eco/010",
+   "commodity": "sugar for local use (Puerto Rico)",
+   "from": 1765,
+   "to": 1765,
+   "rank": null,
+   "labour": "Not stated",
+   "destination": "The island itself",
+   "text": "The royal inspector O’Reilly found a number of small mills that supplied the island with the sugar and syrup it used. They also made rum, but foreign rum was cheaper and supplied almost all the south coast. He thought sugar works would put an end to that. His list of smuggled goods does not include sugar.",
+   "source_ids": [
+    "tapia"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Los holandeses se llevan la mayor parte del tabaco, los ingleses el palo de mora y guaya- can, los dinamarqueses los víveres y el café, y todos, algunas reses vacunas y cuantas muías pueden conseguir … Hay un número de trapiches que abastecen la Isla con el azúcar y miel que consume: se saca porción de aguardiente de caña; pero como el de los estranjeros es mas barato, proveen cuasi toda l'a costa del Sur y parte de las otras; ganancia que perderán enteramente fomentándose los ingenios de azú- car, para lo que hay todas las proposiciones que se pueden apetecer"
   }
  ],
  "life": [
@@ -1088,6 +1198,17 @@
    ],
    "verification": "read_in_source",
    "evidence": "pendant deux heures, chaque jour, ils pourront s'occuper à des travaux pour leur avantage personnel, et chaque année ils recevront deux dollars de leurs maîtres pour l'usage de leurs familles"
+  },
+  {
+   "id": "puerto_rico_trinidad/life/016",
+   "aspect": "family",
+   "period": "1740, Trinidad",
+   "text": "In 1740, afraid of raiders, the colonists asked the king for about fifty more soldiers. The men would also make husbands, they wrote, because women far outnumbered men on the island.",
+   "source_ids": [
+    "borde2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "celui de procurer des époux aux femmes, dont le nombre est de beaucoup supérieur à celui des hommes"
   }
  ],
  "relations": [
@@ -1301,12 +1422,12 @@
    "from": 1592,
    "to": 1595,
    "nature": "war",
-   "text": "Antonio de Berrío divided the island among his soldiers. Ralegh, his enemy, found five chiefs starving on one chain, and named them: Wannawanare, Carroaori, Maquarima, Tarroopanama and Aterima. Ralegh burned the Spanish town, saying it was partly for them.",
+   "text": "People of the island told Ralegh that Antonio de Berrío had divided it among his soldiers and enslaved the old chiefs. Ralegh, his enemy, wrote that he found five chiefs starving on one chain, and named them: Wannawanare, Carroaori, Maquarima, Tarroopanama and Aterima. He killed the Spanish guard and burned the town, at the Indians' request, he said. He also wanted revenge and no enemy behind him.",
    "source_ids": [
     "raleigh"
    ],
    "verification": "read_in_source",
-   "evidence": "Those five captains in the chain were called Wannawanare, Carroaori, Maquarima, Tarroopanama, and Aterima",
+   "evidence": "how he had divided the island and given to every soldier a part; that he made the ancient caciques, which were lords of the country, to be their slaves [...] Those five captains in the chain were called Wannawanare, Carroaori, Maquarima, Tarroopanama, and Aterima. So as both to be revenged of the former wrong, as also considering that to enter Guiana by small boats, to depart 400 or 500 miles from my ships, and to leave a garrison in my back interested in the same enterprise, who also daily expected supplies out of Spain, I should have savoured very much of the ass; and therefore taking a time of most advantage, I set upon the Corps du garde in the evening, and having put them to the sword, sent Captain Caulfield onwards with sixty soldiers, and myself followed with forty more, and so took their new city, which they called St. Joseph, by break of day. They abode not any fight after a few shot, and all being dismissed, but only Berreo and his companion (the Portuguese captain Alvaro Jorge), I brought them with me aboard, and at the instance of the Indians I set their new city of St. Joseph on fire",
    "recalled_part": "Modern names for the nations are matched to Ralegh's spellings from general knowledge. 'Suppoyo' for his 'Salvajos' is a common reading, not certain."
   },
   {
@@ -1341,6 +1462,126 @@
    "verification": "read_in_source",
    "evidence": "accorde les mêmes avantages aux colons noirs et de couleur, mais ne leur concède que la moitié de la quantité de terre affectée aux blancs",
    "recalled_part": "The comparison with other empires is general knowledge. The last sentence rests on the 1797 count."
+  },
+  {
+   "id": "puerto_rico_trinidad/rel/016",
+   "parties": [
+    "Africans who fled St Croix",
+    "Governor of Puerto Rico",
+    "Spain"
+   ],
+   "from": 1664,
+   "to": 1714,
+   "nature": "flight",
+   "text": "In August 1664 three Black women and a Black man crossed from St Croix to Puerto Rico by canoe. Treasury officials wanted to auction them. Governor Pérez de Guzmán answered that a king should not enslave people who had come to him for shelter. The crown agreed, and freed all who came after them if they took baptism and swore loyalty. By 1714 there were eighty such refugees. Governor Rivera settled them apart, just outside the city, with land to farm and duties in its defence. This was the beginning of San Mateo de Cangrejos.",
+   "source_ids": [
+    "brau"
+   ],
+   "verification": "read_in_source",
+   "evidence": "San Mateo de Cangrejos Este lugar, poblado exciusivamente por africanos, ofrece antecedentes especiales. En agosto de 1664 arribaron a las costas del sur en una canoa.tres negras y un nego prófugos de Santa Cruz, y en- viados a la ciudad, opinaron los Oficiales Reales que debian scr vendidos en almoneda, en provecho) del tesoro real. Opú- sose a ello el gobernador, don Juan Pérez de Guzmán, fun- dándose en que no parecía decoroso que el rey redujese a esclavitud las gentes que 5e acogían a sii amparo. Esta opi- nión fue apoyada por el Consejo de Indias, declarándose li- bres esos negros y todos los que en lo sucesivo apareciesen en igual forma, siempre que aceptascn el bautismo y jurascn fidelidad al monarca […] en 1714, llegando ya a ochenta los refugiados de ambos sexos, algunos de los cuales vivian maritalmente, agregados a distintos hogares, dispuso el go- bernador don Juan de Rivera que formasen colonia aparte, asignando a cada uno de los veyon22 dos cuerdas de tierra en usufructo, en la parte despoblada de los ejidos compren- dida entre el castillo de San Cristóbal y el puente de San […] Antonio, proporcionándoles recursos para construir sus habi- taciones y organizándolos militarmente, como fuerza auxiliar de la artilicría de la plaza"
+  },
+  {
+   "id": "puerto_rico_trinidad/rel/017",
+   "parties": [
+    "Colonists of Puerto Rico",
+    "Traders of St Christopher",
+    "Governor of Puerto Rico"
+   ],
+   "from": 1662,
+   "to": 1663,
+   "nature": "trade",
+   "text": "The governor wrote in 1662 that no Spanish merchant ship had come for eleven years. The next year a friar arrived from St Christopher with an offer: five hundred enslaved Africans a year in return for cattle and crops. The governor put him in prison.",
+   "source_ids": [
+    "brau"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en 20 de mayo de 1662, hacia once años que ho llegaba un buque mercante nacional, «por cuya causa no tenian los vecinos salida para sus frutos»; observación atendida de modo bien singular, pues en ese mismo año se establecía el uso del papel sellado de cuatro clases, como impuesto indirecto, y se ordenaba ci estanco del tabaco, cuyo cultivo, prohibido cincuenta años antes, ninguna providencia gubemativa había cuidado de fomentar posteriormente. Sugestiones mercantiles Las diligencias para contratar ilícitamente en Puerto Rico, partieron de San Cristóbal, proponiéndose desde allí al go- bernador, en mayo de 1663, por medio de un fraile domini- cano, el envio anual de quinientos esclavos africanos cuyo valor se cobraria en ganado y frutos de la isla, a lo que contestó Pérez de Guzmán reduciendo a prisión al mensajero, que tenía más cara de soldado que de fraile"
+  },
+  {
+   "id": "puerto_rico_trinidad/rel/018",
+   "parties": [
+    "Arawak, Carib, Tibetibe and Nepuyo",
+    "Dutch",
+    "Spanish of Trinidad",
+    "Enslaved Africans"
+   ],
+   "from": 1637,
+   "to": 1637,
+   "nature": "war",
+   "text": "Before dawn on 14 October 1637 Dutch, Arawak, Carib, Tibetibe and Nepuyo fighters burned San José de Oruña. They urged enslaved Africans, and the fifty or so Native people who served the Spaniards, to join them. Some Africans did. They helped to sack the town and left with the attackers.",
+   "source_ids": [
+    "gape_bgb1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "a catorce del mes de otubre de este ano de seis cientos y tieynta y siete vinieron a esta isla Trinidad canti- dad de Olandeses e yndios Aruaais Oaribes y Tibetibes y Nepuyos y entrando por el Puerto y Uio de Caroni por aver cogido la espia (pie teniainos en la voca del Rio por estratagema por tiaer ellos dos guias que cogieron en el asalto (pie avian hecho en (Jnayana quando la saqucjiron y averles sucedido todo tan aproposito dieron tres (piartos de ora antes del dia sobre este lugar y resistiendole la guardia (pie estava a la puerta de la iglesia y la demas gente que se le pudo allegar (le ymproviso no ffuimos poderosos a estorbaile (pie no queiuasen la santa yglesia sin tener mas lugar de (pie se sacase el Santissimo Sacramento (piemandose todos los ornamentos y demas cosiis del servicio del culto divino que dentro de la dicha sunta yglesia esta van sin (pie se escapase cosa algima. Y asimisnio todas las mas casas de esta ciudad. Haciendo el dicho enemigo muchas dili- gcncias por agregar los negros esclavos de los vccinos y los pocos naturales (pie nos sirben (^ue scran ])0C0s mas de 50 de manera Senor que a la i-ctira(la que el enemigo hizo se les siguio hasta el jaierto donde con perdida de mucha geiite asi dc flamencos como de yndios se embarc(» y se Uevo agregado assi algunos negros de vecinos que les ayudaron al saqueo y (piema de esta ciudad haciendoles notorio la poca fVucrza que tenianios"
+  },
+  {
+   "id": "puerto_rico_trinidad/rel/019",
+   "parties": [
+    "Dutch",
+    "Carib and other Native peoples of Guiana and Trinidad",
+    "Spanish of Trinidad"
+   ],
+   "from": 1637,
+   "to": 1637,
+   "nature": "alliance",
+   "text": "Trinidad's town council told the king that the Dutch were allied with many Native nations, and with the people of the island itself. They married Carib women and women of other nations. The council called these marriages a very effective way for the Dutch to make themselves masters of the region.",
+   "source_ids": [
+    "gape_bgb1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The Dutch threaten this Island of Trinidad with a powerful fleet, and are in league with tli< numerous Indian tribes, and with the very natives of this island, who. are all lison. tli' Dutch being so mixed with the Indians that thoy marry with the Indian Carib wonicn, as well as with those of other tribes. This is a most efficacious and importarit means of attaining their end, which is to make themselves masters of all these parts"
+  },
+  {
+   "id": "puerto_rico_trinidad/rel/020",
+   "parties": [
+    "Native peoples of Trinidad",
+    "Capuchins from Catalonia",
+    "Spanish of Trinidad"
+   ],
+   "from": 1687,
+   "to": 1687,
+   "nature": "mission",
+   "text": "In October 1687 missionaries met more than 150 Native leaders on a great natural savanna. A Spanish judge told them they would stay free but should gather in towns to be taught the faith. They heard him well, and the site for a church was marked out the next day.",
+   "source_ids": [
+    "borde2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "ils arrivè- rent à une grande savane naturelle où ils trouvèrent les chefs des Indiens réunis au nombre de plus de cent cinquante. Le juge, prenant aussitôt la parole, leur expliqua le but de la visite des religieux ; il leur fit comprendre que l'intention du roi d'Espagne, au nom de qui ils agissaient, était qu'ils restassent libres, mais qu'ils fussent instruits dans la foi catholique, et que pour cela ils eussent la faculté de se grouper, comme les Espagnols, dans les grands centres de population. Ces explications ayant été favorablement accueillies, on s'occupa dès le lendemain matin, 16, du site de la mis- sion ; l'emplacement de l'église y fut déterminé"
+  },
+  {
+   "id": "puerto_rico_trinidad/rel/021",
+   "parties": [
+    "Native people of the Arena mission",
+    "Governor of Trinidad"
+   ],
+   "from": 1699,
+   "to": 1699,
+   "nature": "resistance",
+   "text": "The historian Borde says the people of the Arena mission had long planned to rise: in 1691 they had plotted to kill two friars. By his account fear set off the rising of 1699. Word came that the new governor would visit on 1 December. They knew he was harsh and had punished a healer at the Naparima mission. They decided to kill the friars that morning and wait for the governor in the forest.",
+   "source_ids": [
+    "borde2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Déjà, en deux circonstances, ils avaient voulu attenter aux jours de leurs missionnaires : une première fois, en 1691, ils avaient comploté d'assassiner les ré- vérends pères Estevan de San-Felice et Marco de Vique qui, avertis à temps, n'avaient dû leur salut qu'à leur fuite dans la forêt; et, une autre fois, ils avaient été sur le point de noyer le révérend père Gabriel de Bar- celona, en lui faisant traverser la rivière de Caroni dans leur embarcation. Depuis longtemps ils avaient donc formé le projet de se révolter lorsque, dans les derniers jours de novembre 1699, arrivèrent successivement à la mission, alors présidée par le révérend père Estevan de San-Felice, le frère Ramon de Figuerola et le révé- rend père Marco de Vique. Celui-ci, ayant passé par San-José de Oruna, donna avis que le nouveau gou- verneur. Don José de Léon y Echales, le successeur de Don Sébastian de Roseta, se rendrait le 1«^ décembre à la mission pour la visiter. Or, les Indiens savaient que ce gouverneur était sévère, et qu'il avait déjà châtié un de leurs piaches ou sorciers guérisseurs, de la mission de Naparima. Pris de peur, ils se déterminèrent à en finir une bonne fois avec tous les Espagnols qu'ils au- raient sous la main. Le plan de la conspiration était de mettre à mort les religieux dans la matinée du 1®^ dé- cembre, puis d'aller s'embusquer dans la forêt pour tomber à l'improviste sur le gouverneur et sa suite. Il fut exécuté de point en point",
+   "recalled_part": "Borde, a nineteenth-century Trinidadian, cites the manuscript of a Capuchin from Catalonia. This is the missionaries' side. We have no account by the people of Arena."
+  },
+  {
+   "id": "puerto_rico_trinidad/rel/022",
+   "parties": [
+    "Antonio de la Cruz and Native troops",
+    "Native people of the Arena mission",
+    "Spanish of Trinidad"
+   ],
+   "from": 1699,
+   "to": 1700,
+   "nature": "war",
+   "text": "The Arena rebels got away from Spanish soldiers by crossing a swamp on the east coast to an islet. A Native general, Antonio de la Cruz, then took on the task with his own men, under a Spanish commander. He besieged the islet and starved the people there.",
+   "source_ids": [
+    "borde2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "mais, arrivés à la mer, les Indiens se jetèrent dans une lagune impraticable que borde la plage des Cocotiers, à la Bande de l'Est, et gagnèrent un îlot où ils se trouvèrent à l'abri de ses coups. Don Vicente, ne pouvant plus les atteindre, s'en retourna à San-José de Oruiia. Ce fut le général indien, Antonio de la Cruz, qui entreprit de les déloger avec ses gens, et sous le commandement en chef de Don Diego Mar^ tinez (2). Il fit le siége^de leur îlot et ne tarda pas à les affamer"
   }
  ],
  "mother_country": [
@@ -1542,6 +1783,7 @@
    "value": 117376,
    "unit": "pesos a year, five towns only",
    "text": "What San Germán, Añasco, Ponce, Coamo and Guayama sold illegally. The buyers were Danish, Dutch and English together; the total is not split by nation. The mapped destination stands for all of them.",
+   "note": "Do not draw this as a line to the Danish islands alone. O'Reilly names Curaçao, St Eustatius, St Thomas, St Croix and the nearby English islands, and gives no split. The Danish id is a stand-in until the place list has one for all of them.",
    "source_ids": [
     "tapia"
    ],
@@ -1558,6 +1800,7 @@
    "value": 319955,
    "unit": "pesos a year, estimate",
    "text": "O'Reilly worked out what the islanders' clothes must cost each year. Almost all came through smugglers, Dutch and English as well as Danish. The mapped origin stands for all of them. An estimate from headcounts, not a trade record.",
+   "note": "Do not draw this as a line from the Danish islands alone. O'Reilly names Curaçao, St Eustatius, St Thomas, St Croix and the nearby English islands, and gives no split. The Danish id is a stand-in until the place list has one for all of them.",
    "source_ids": [
     "tapia"
    ],
@@ -1947,32 +2190,88 @@
    "citation": "Julio Damiani Cósimi, Estratificación social, esclavos y naborías en el Puerto Rico minero del siglo XVI: la información de Francisco Manuel de Lando (1994), as reported in search results; not opened",
    "type": "secondary",
    "url": "https://revistas.upr.edu/index.php/cih/article/download/16533/14080/16756"
+  },
+  {
+   "id": "brau",
+   "citation": "Salvador Brau, Historia de Puerto Rico (first published 1904; 1988 reprint)",
+   "type": "secondary",
+   "ref": "ia:brau-salvador-historia-de-puerto-rico",
+   "url": "https://archive.org/details/brau-salvador-historia-de-puerto-rico"
+  },
+  {
+   "id": "diazsoler",
+   "citation": "Luis M. Díaz Soler, Historia de la esclavitud negra en Puerto Rico (1953; 1970 printing)",
+   "type": "secondary",
+   "ref": "ia:diaz-soler1970_esclavitud-puerto-rico",
+   "url": "https://archive.org/details/diaz-soler1970_esclavitud-puerto-rico"
+  },
+  {
+   "id": "pico",
+   "citation": "Fernando Picó, Historia general de Puerto Rico (4th ed., 2008)",
+   "type": "secondary",
+   "ref": "ia:pico-fernando-historia-general-de-puerto-rico-4ta-ed.-aumentada-y-revisada-2008",
+   "url": "https://archive.org/details/pico-fernando-historia-general-de-puerto-rico-4ta-ed.-aumentada-y-revisada-2008"
+  },
+  {
+   "id": "moscoso",
+   "citation": "Francisco Moscoso, \"Encomendero y esclavista: Francisco Manuel de Lando\", Anuario de Estudios Americanos 49, 119-142. Seen only as a search result",
+   "type": "secondary",
+   "url": "https://estudiosamericanos.revistas.csic.es/index.php/estudiosamericanos/article/download/817/813/0"
+  },
+  {
+   "id": "edwards1819",
+   "citation": "Bryan Edwards, The History, Civil and Commercial, of the British West Indies, 5th ed., vol. 4 (London, 1819), written by a continuator",
+   "type": "secondary",
+   "ref": "ia:in.ernet.dli.2015.92682",
+   "url": "https://archive.org/details/in.ernet.dli.2015.92682"
+  },
+  {
+   "id": "lavaysse",
+   "citation": "J.-J. Dauxion-Lavaysse, A Statistical, Commercial, and Political Description of Venezuela, Trinidad, Margarita, and Tobago (London, 1820)",
+   "type": "primary",
+   "ref": "ia:astatisticalcom00blaqgoog",
+   "url": "https://archive.org/details/astatisticalcom00blaqgoog"
+  },
+  {
+   "id": "gape_bgb1",
+   "citation": "British Guiana Boundary: Arbitration with the United States of Venezuela. Appendix to the Case on behalf of the Government of Her Britannic Majesty, vol. 1 (1593-1723). London, 1898. Spanish letters with English translations.",
+   "type": "primary",
+   "ref": "ia:britishguianabo00unkngoog",
+   "url": "https://archive.org/details/britishguianabo00unkngoog"
   }
  ],
  "disputes": [
   "Taíno numbers before conquest: Abbad printed 600,000 in 1788. Van Middeldyk (1903) rejected it, noting that only 5,500 people were shared out about 1515 and 5,000 to 6,000 fighters met the Spanish in 1511. No early count exists. Show a range or none.",
   "Taíno 'extinction': officials in 1582 said none of the island's own people were left, only 12 or 15 brought from the continent. Abbad, two centuries later, described native families in the hills of Añasco and San Germán who married neighbours after 1700. The official claim is about legal labels, not descent.",
   "San Juan in the 1640s: fewer than 200 vecinos (Bishop López de Haro, 1644) or 500 (Torres Vargas, 1647). The bishop was complaining; Torres Vargas was praising his birthplace. Garrison: 300 against 400.",
-  "Puerto Rico in the 1770s: 70,250 (Abbad; Ledru dates it 1772), 70,278 for 1778 (Flinter), 80,246 for the end of 1776 (Van Middeldyk) and 80,660 for 1778 (Ledru). If Ledru is right about 1772, the first and third are simply a rise. If not, leaving out 7,835 landless agregados may explain most of the gap.",
+  "Puerto Rico in the 1770s: 70,250 (Abbad; Ledru dates it 1772), 70,278 for 1778 (Flinter), 80,246 for the end of 1776 (Van Middeldyk) and 80,660 for 1778 (Ledru). If Ledru is right about 1772, the first and third are simply a rise. If not, leaving out 7,835 landless agregados may explain most of the gap. Brau prints 70,210 for 1777, though his six groups add up to 70,001. That is close to Abbad's and Flinter's totals and about 10,000 below the 80,246 for the end of 1776.",
   "Puerto Rico in the 1790s: Ledru gives 156,000 people and 15,500 enslaved in 1794. Other returns give 115,557 in 1792 and 163,192, with 13,333 enslaved, in 1802. A jump of 40,000 in two years is not credible.",
   "Trinidad before contact: Borde guessed at least 100,000 people. It is not based on any count, so we do not chart it.",
   "Trinidad in 1797: 18,627 (last Spanish return) or 17,643 (first British count). Borde gives 17,718 for 1798. His breakdown of 18,627 does not add up, so we use the British groups.",
   "Trinidad sugar exports: a pamphlet gives 8.4, 9.9 and 15.5 million pounds for 1799, 1800 and 1801. McCallum gives 26,728, 54,515 and 69,551 hundredweight, about 3.0, 6.1 and 7.8 million pounds. Both are printed in Fraser, who trusted the pamphlet because it was hostile to the governor. The trend is up in both, but the level is not settled.",
-  "Slave landings: SlaveVoyages shows nobody landed directly in Puerto Rico before 1651. Crown letters report 200 licensed arrivals about 1530, and the 1530 count lists 2,284 enslaved Africans. Early arrivals came through Santo Domingo or are missing.",
+  "Slave landings: SlaveVoyages shows nobody landed directly in Puerto Rico before 1651. Crown letters report 200 licensed arrivals about 1530, and the 1530 count lists about 2,264 to 2,292 enslaved Africans. Early arrivals came through Santo Domingo or are missing.",
   "St Joseph, Trinidad, was founded about 1584 (Fraser) or in 1592 (most modern works).",
-  "Trinidad before the Cédula: Fraser gives 2,763 people in 1783 and, later in the same book, 2,813 in 1782 (he counts 2,082 Indigenous people instead of 2,032). Borde says fewer than 1,000 before 1784. Borde may have left out Indigenous people: without them Fraser's 1783 total is 731.",
-  "Trinidad in 1789-90: 10,422 (Borde, and Fraser for 1790) or 18,918 (a table later in Fraser). The second is close to the 1797 totals and would mean almost no growth in the 1790s.",
+  "Trinidad before the Cédula: 2,763 people in 1783, of whom 2,032 were Indigenous (Fraser, Dauxion-Lavaysse and Edwards's continuator). Later in his book Fraser prints 2,813 for 1782, with 2,082 Indigenous people, probably a slip for the same count. Borde says fewer than 1,000 before 1784. He seems to leave out Indigenous people, as he openly does for 1733: without them the total is 731. The page of Edwards he uses has 2,763. We use 2,763.",
+  "Trinidad in 1789-90: 10,422 in four books (Edwards's continuator, Dauxion-Lavaysse, Borde, and Fraser for 1790). Another table in Fraser has 18,918 for 1789. It is not a count of that year: its 2,151 white people are exactly the number in the British return that Borde dates to 1798, and its 4,467 free people of colour look like that return's 4,476 with two digits swapped. So growth runs 2,763 (1783), 10,422 (1789 or 1790), then 17,643 to 18,627 (1797).",
   "Trinidad in 1803: Fraser prints three totals. They are 28,000 without Indigenous people, 29,254 with them, and 30,704 in a yearly table. We use the second. The yearly table repeats the same Indigenous and enslaved numbers for 1803 and 1804, so it is less trustworthy.",
-  "Puerto Rico gold: the recorded arrivals catch only part of what was mined. In 1534 officials said about 60,000 pesos were mined a year, while 3,500 are noted as arriving that year. The notes seem to come from the Seville treasurers' books, which recorded the Crown's money, not private gold. Do not add them to the Seville receipts in the Santo Domingo dossier, which cover all the Indies."
+  "Puerto Rico gold: the recorded arrivals catch only part of what was mined. In 1534 officials said about 60,000 pesos were mined a year, while 3,500 are noted as arriving that year. The notes seem to come from the Seville treasurers' books, which recorded the Crown's money, not private gold. Do not add them to the Seville receipts in the Santo Domingo dossier, which cover all the Indies.",
+  "Lando's count of 1530-31 in Puerto Rico: every historian who adds up the lists gets a different sum. Enslaved Africans: 1,523 (Brau), 2,264 (Picó), 2,284 (Damiani Cósimi), 2,292 (Díaz Soler). Enslaved Indigenous people: 1,040 to 1,148. Indigenous people in encomienda: 473 or 510. Settlers: 327 to 369. All agree that enslaved Africans far outnumbered settlers. We give ranges.",
+  "Puerto Rico’s sugar in the 1770s. Abbad’s 10,949 arrobas for 1776 and Raynal’s 2,737 quintals are the same amount, about 126 tonnes. A modern table, printed by van Stipriaan (1993) and drawn partly from Deerr, has 1,222 tonnes around 1775, ten times as much. O’Reilly’s report of 1765 speaks only of small mills supplying the island, which fits the small figure better.",
+  "Trinidad's settlers in 1735. Borde works back from the island's revenue to \"a thousand\" people, Native people left out. He then splits them into 500 whites and 1,500 Black and mixed people, which makes 2,000. One of the numbers is a slip, and none is a count. The smallpox of 1739 then killed many. We chart nothing for Trinidad between 1733 and 1765.",
+  "Where did the four people of 1664 flee from? Brau says St Croix, then a French settlement that belonged to the Knights of Malta. Díaz Soler says the Danish islands. From general knowledge, Denmark had no lasting colony in the Caribbean until the 1670s, so Brau is the safer guide."
  ],
  "gaps": [
   "No yearly series of the Mexican subsidy from the 1580s to 1809. We have only 1765 and about 1778, plus one lost shipment. Treasury accounts for San Juan and Mexico in the Archivo General de Indias, and the studies in Marichal and von Grafenstein's volume on the situados, would settle it.",
   "Nothing by a Taíno, Nepoyo or Lokono author was found. Voices come through bishops, soldiers and enemies. Court cases and the 1530 Lando inquiry would come closest.",
-  "The Lando count of 1530 was seen only in search results. Damiani Cósimi's edition would show what each category means.",
+  "The Lando count of 1530 is known here only through historians' totals: Brau, Díaz Soler and Picó were read, Damiani Cósimi and Moscoso were seen only in search results. Damiani Cósimi's edition of the document (1994) would show what each category means and settle the sums.",
   "San Juan's census of 1673 exists, but its totals were not confirmed. David Stark's work on the parish registers would supply them.",
   "Trinidad's Indigenous population from 1498 to 1733 has no reliable figure. Linda Newson's Aboriginal and Spanish Colonial Trinidad (1976) is the book to consult.",
   "How much was smuggled is known for one year and five towns. Danish, Dutch and British port records for St Thomas, St Eustatius and Tortola would give the other side.",
   "Trinidad's slave imports after 1783 are mixed with Tobago's, and arrivals from other islands are missing. The intra-American database of SlaveVoyages and the Trinidad slave register of 1813 would help.",
-  "The 1789 slave code is known here through Borde's French summary. No evidence was found on whether it was enforced in Trinidad."
+  "The 1789 slave code is known here through Borde's French summary. No evidence was found on whether it was enforced in Trinidad.",
+  "No record of sugar shipped from Puerto Rico between 1700 and 1775 was found, and none that says outright that nothing was shipped. O’Reilly’s list of smuggled goods in 1765 has tobacco, timber, food, coffee, cattle and mules, but not sugar.",
+  "Puerto Rico between 1700 and 1765. The governor's report of 1 March 1759 describes the towns and lists 5,611 men in the militia (4,047 + 1,564) but gives no population. Those are men on a list and must not be turned into people. O'Reilly's count of 1765 (39,846 free and 5,037 enslaved people) is the nearest. For Trinidad there is nothing between 1733 and 1765 except the smallpox of 1739; the Cabildo minutes and Linda Newson's Aboriginal and Spanish Colonial Trinidad (1976) are the places to look.",
+  "Arima is often called a Native town of the seventeenth century. Borde names Arima only among missions founded much later, about 1757. We found no source for a town there before 1700. The Capuchin papers and the Archive of the Indies (Santo Domingo) are the places to look.",
+  "In August 1686 the king told the governor of Cumaná to win over the Caribs by the gentlest means and ship those who gave in to Puerto Rico and Havana (Konetzke, Colección de documentos, vol. 2, no. 534, ia:konetzke-r.-comp.-coleccion-de-documentos-para-la-historia-de-la-formacion-socia_202308). We found no record that any were sent. The governor's replies in the Archive of the Indies (Santo Domingo) would show it."
  ]
 }

@@ -561,11 +561,10 @@
    "metric": "population",
    "group": "african_all",
    "year": 1650,
-   "low": 509000,
-   "high": 790000,
+   "value": 790000,
    "unit": "people",
    "scope": "Kingdom of Kongo",
-   "note": "John Thornton first worked out about 509,000 from baptism records (1977), then raised it to about 790,000 (2021). Other scholars doubt baptisms can carry the sum.",
+   "note": "About 790,000 in the mid-1600s: John Thornton’s revised estimate (2021). It replaces the 509,000 he worked out from baptism records in 1977. Other scholars have questioned whether baptisms can carry the sum. Only the abstracts were read.",
    "source_ids": [
     "thornton2021",
     "thornton1977"
@@ -1352,14 +1351,15 @@
     "Nagô (Yoruba) people",
     "Bahia"
    ],
-   "from": 1800,
+   "from": 1835,
    "to": 1835,
    "nature": "resistance",
-   "text": "Origins shaped revolt. In 1835 Nagôs were about 30 per cent of the enslaved Africans in Salvador but 73 per cent of those arrested after the Malê rising, led by Yoruba Muslims.",
+   "text": "Origins shaped revolt. Nagô (Yoruba) prayer groups doubled as cells for the Malê rising of 1835 in Salvador. Nagôs, enslaved and freed, were 73 per cent of those arrested, but only 30 per cent of the city's African community.",
    "source_ids": [
-    "reis"
+    "reis_mamigonian"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "No Hausa could be found in Nagé prayer groups that also served as conspiratorial cells, groups led by Manoel Calafate (Manuel the Caulker), Pacifico Licutan (probably Laki- tan or Olakiitan, “wealth never ends”), Sule (who bore the Christian name of Nicobé), and Dassalu (or Mama), all of them Nagé slaves except Manuel who was a freedman. Also Nagé was a slave named Ahuna, whom several witnesses pointed to as the higher leader in 1835 but who was never arrested to tell his story. The 73 percent Nagé slaves and freedmen among those arrested vastly over- represented the 30 percent of Nagés in the African community of Salvador"
   }
  ],
  "mother_country": [
@@ -1653,11 +1653,14 @@
    "id": "african_origins/evt/005",
    "year": 1706,
    "title": "Kimpa Vita is burned",
-   "text": "Beatriz Kimpa Vita, a young Kongo woman, said that Saint Anthony spoke through her and called people to reunite the ruined capital. King Pedro IV's side burned her as a heretic on 2 July 1706, with Capuchin missionaries behind the case.",
+   "text": "Pressed by Capuchin missionaries, King Pedro IV of Kongo had the prophet Kimpa Vita arrested. A church court sentenced her to death on 2 July 1706, and she was burned at the stake with her companion.",
+   "recalled_part": "Beatriz Kimpa Vita was a young Kongo woman. The same book quotes a hymn she taught, that Saint Anthony \"will restore the kingdom of Kongo\". She is said to have spoken as Saint Anthony, and to have called people back to the ruined capital.",
    "source_ids": [
+    "gampiot",
     "kimpa"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "The Capuchins quickly put pressure on King Pedro IV after he had prevailed over his two rivals under the banner of Catholic orthodoxy. He eventually ordered Kimpa Vita to be arrested. On July 2, 1706, the Congo- lese prophet was sentenced to death by an ecclesiastical tribunal; she was burned at the stake with her lover"
   },
   {
    "id": "african_origins/evt/006",
@@ -1696,12 +1699,15 @@
   {
    "id": "african_origins/evt/009",
    "year": 1739,
-   "title": "Kongo captives and the Stono rising",
-   "text": "Historians now think that the \"Angolans\" of the 1739 rising in South Carolina were probably from Kongo. Some were Catholics, some spoke Portuguese, and some may have been soldiers taken in Kongo's civil wars.",
+   "title": "The Stono rising: people from \"Angola\"",
+   "text": "An account of the Stono rising in South Carolina, written within weeks of it, says that about twenty \"Angola Negroes\" began it, with a man called Jemmy as their captain. It says that some of the colony’s enslaved people came from \"the Kingdom of Angola\". Many of these spoke Portuguese, it says, and thousands in that kingdom were Roman Catholics.",
+   "recalled_part": "General Oglethorpe sent the account to London on 9 October 1739. John Thornton argues that these people were probably from Kongo, a Catholic kingdom, and that some had been soldiers. We know his article only from a summary.",
    "source_ids": [
+    "georgia22",
     "stono"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Amongst the Negroe Slaves there are a people brought from the Kingdom of Angola in Africa, many of these speak Portugueze [which Language is as near Spanish as Scotch is to English,] by reason that the Portugueze have considerable Settlement, and the Jesuits have a Mission and School in that Kingdom and many Thousands of the Negroes there profess the Roman Catholic Religion ... Some Angola Negroes assembled, to the number of Twenty; and one who was called Jemmy was their Captain"
   },
   {
    "id": "african_origins/evt/010",
@@ -1998,13 +2004,13 @@
   },
   {
    "id": "thornton2021",
-   "citation": "John Thornton, \"Revising the Population History of the Kingdom of Kongo\", Journal of African History (abstract seen)",
+   "citation": "John Thornton, \"Revising the Population History of the Kingdom of Kongo\", Journal of African History 62 (2021), pp. 201-212 (abstract read; article not opened)",
    "type": "secondary",
    "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/revising-the-population-history-of-the-kingdom-of-kongo/7CF3BDE8A2CB2D4EE26BD79644143A8F"
   },
   {
    "id": "thornton1977",
-   "citation": "John Thornton, \"Demography and History in the Kingdom of Kongo, 1550-1750\", Journal of African History (abstract seen)",
+   "citation": "John Thornton, \"Demography and History in the Kingdom of Kongo, 1550-1750\", Journal of African History 18 (1977), pp. 507-530 (abstract read; article not opened)",
    "type": "secondary",
    "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/demography-and-history-in-the-kingdom-of-kongo-15501750/DDA0D0AD06657B5C47D10952B7B4585B"
   },
@@ -2021,10 +2027,25 @@
    "url": "https://en.wikipedia.org/wiki/Stono_Rebellion"
   },
   {
-   "id": "reis",
-   "citation": "Article on revolt and abolition in Bahia, Historia Unisinos, citing João José Reis, Rebelião escrava no Brasil (2003) (search result seen)",
+   "id": "reis_mamigonian",
+   "citation": "João José Reis and Beatriz Gallotti Mamigonian, \"Nagô and Mina: The Yoruba Diaspora in Brazil\", in Toyin Falola and Matt D. Childs (eds.), The Yoruba Diaspora in the Atlantic World (Bloomington, 2004), p. 94",
    "type": "secondary",
-   "url": "https://warwick.ac.uk/fac/arts/history/students/modules/hi3s9/programme/abolition/graden_abolition_of_slave_trade_historia_unisinos.pdf"
+   "ref": "ia:the-yoruba-diaspora-in-the-atlantic-world",
+   "url": "https://archive.org/details/the-yoruba-diaspora-in-the-atlantic-world"
+  },
+  {
+   "id": "gampiot",
+   "citation": "Aurélien Mokoko Gampiot, Kimbanguism: An African Understanding of the Bible (University Park, 2017), p. 51",
+   "type": "secondary",
+   "ref": "ia:oapen-20.500.12657-31482",
+   "url": "https://archive.org/details/oapen-20.500.12657-31482"
+  },
+  {
+   "id": "georgia22",
+   "citation": "\"An Account of the Negroe Insurrection in South Carolina\", enclosed by General Oglethorpe on 9 October 1739; in The Colonial Records of the State of Georgia, vol. 22, part 2 (Atlanta, 1913), pp. 232-236",
+   "type": "primary",
+   "ref": "ia:colonial-records-georgia_1913_22_part-2",
+   "url": "https://archive.org/details/colonial-records-georgia_1913_22_part-2"
   }
  ],
  "disputes": [
@@ -2036,7 +2057,7 @@
   "Why Dahomey went to the sea. A letter said to come from King Agaja in 1726, brought to London by Bulfinch Lambe, was called a forgery by the Board of Trade; the historian Robin Law is not persuaded by that verdict. Snelgrave, Norris and Dalzel all traded in people, and the last two wrote to defend the trade: their tales of cruelty served that case.",
   "The battle of Ambuila. Ravenstein dates it 1 January 1666; modern works say 29 October 1665 (recalled). Cadornega gives Kongo over 100,000 men, a victor's figure.",
   "African rice knowledge. Peter Wood, Daniel Littlefield and Judith Carney credit West African growers with Carolina rice. David Eltis, Philip Morgan and David Richardson answer that the voyage records do not show planters choosing rice-growing peoples.",
-  "What the labels mean. \"Coromantee\", \"Mina\", \"Calabar\", \"Angola\" and \"Congo\" were traders' names, mostly for ports and coasts. The colony dossiers use them as their sources do; they are not nations. South Carolina's \"Angolans\" of 1739 were probably from Kongo.",
+  "What the labels mean. \"Coromantee\", \"Mina\", \"Calabar\", \"Angola\" and \"Congo\" were traders' names, mostly for ports and coasts. The colony dossiers use them as their sources do; they are not nations. An account of 1739 says the people who began the rising at Stono, South Carolina, were from \"Angola\"; John Thornton argues that they were probably from Kongo.",
   "What the trade did to Africa's population. A 2023 economics paper estimates a loss of about a quarter in regions exposed to the trade; David Henige argues that no continent-wide figure can be known."
  ],
  "gaps": [

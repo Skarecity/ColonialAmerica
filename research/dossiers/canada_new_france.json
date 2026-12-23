@@ -427,13 +427,23 @@
    "year": 1640,
    "unit": "persons",
    "scope": "Wendat country and neighbours, Georgian Bay",
-   "note": "Jesuit count made during a smallpox epidemic. The same report says the villages had been much more populous. The five missions also took in the neighbouring Tionontati (Petun), which is from general knowledge. Do not add to colony totals.",
+   "note": "Jesuit count made during a smallpox epidemic. The same report says the villages had been much more populous. One of the five missions was to the Petun (Khionontateronons), and the volume's editor gives them nine of the 32 villages. The same count as great_lakes/obs/006: use one. Do not add to colony totals.",
    "value": 12000,
    "source_ids": [
     "jr19"
    ],
    "verification": "read_in_source",
    "evidence": "In these five missions there are thirty-two hamlets and straggling villages, which comprise in all about seven hundred cabins, about two thousand fires, and about twelve thousand persons.",
+   "more_evidence": [
+    {
+     "source_id": "jr19",
+     "evidence": "into five missions, — to wit, from sainte Marie, to the Ataronchronons ; from saint Joseph, to the Attinguenongnahac ; from la Conception, to the Attignaouentan ; from St. Jean Baptiste, to the Ahrendaronons ; and, from the one to which we have given the name of \" the Apostles,\" [37] to the Khionontateronons."
+    },
+    {
+     "source_id": "jr19",
+     "evidence": "The thirty-two villages here mentioned, are thus reck- oned: Attignawantan (Bear clan), thirteen; Ataronchronons, four; Arendaronons, three; Attignenongnac, three; Tobacco Nation, nine."
+    }
+   ],
    "derived": true,
    "formula": "number written in words in the source"
   },
@@ -1269,13 +1279,13 @@
    "from": 1760,
    "to": 1791,
    "nature": "law",
-   "text": "The change of empire did not end slavery. Article 47 of the surrender left Black and panis people enslaved to their owners.",
+   "text": "The change of empire did not end slavery. Article 47 of the surrender left Black and panis people enslaved to their owners, except those who had been made prisoners.",
    "recalled_part": "Slavery ended in the British colonies only in 1834, though Lower Canada's courts had made it hard to enforce by about 1800.",
    "source_ids": [
     "shortt"
    ],
    "verification": "read_in_source",
-   "evidence": "The Negroes and panis of both sexes shall remain, in their quality of slaves, in the possession of the French and Canadians to whom they belong"
+   "evidence": "The Negroes and panis of both sexes shall remain, in their quality of slaves, in the possession of the French and Canadians to whom they belong; they shall be at liberty to keep them in their service in the colony or to sell them; and they may also continue to bring them up in the Roman Religion. — \"Granted, except those who shall have been made prisoners.\""
   }
  ],
  "mother_country": [
@@ -1775,12 +1785,18 @@
    "author": "Articles of Capitulation",
    "work": "Capitulation of Montreal, article 47",
    "year": 1760,
-   "context": "The French asked for this and the British commander granted it.",
+   "context": "The French asked for this. The British general granted it, except for people who had been made prisoners.",
    "source_ids": [
     "shortt"
    ],
    "verification": "read_in_source",
-   "evidence": "The Negroes and panis of both sexes shall remain, in their quality of slaves, in the possession of the French and Canadians to whom they belong; they shall be at liberty to keep them in their service in the colony or to sell them."
+   "evidence": "The Negroes and panis of both sexes shall remain, in their quality of slaves, in the possession of the French and Canadians to whom they belong; they shall be at liberty to keep them in their service in the colony or to sell them.",
+   "more_evidence": [
+    {
+     "source_id": "shortt",
+     "evidence": "\"Granted, except those who shall have been made prisoners.\""
+    }
+   ]
   },
   {
    "id": "canada_new_france/quo/006",
@@ -1956,7 +1972,7 @@
  "gaps": [
   "We found no testimony by enslaved people in their own words beyond what courts and priests wrote down. The trial records of 1734 in the Quebec archives come closest.",
   "We have no yearly count of panis or of enslaved Black people before 1773. Trudel's Dictionnaire des esclaves and Rushforth's household figures for Montreal would supply one; neither could be opened.",
-  "The number of Wendat before the epidemics of 1634-40 is not established here. Archaeological estimates are needed.",
+  "The number of Wendat before the epidemics of 1634-40 is not established in this dossier. See great_lakes/obs/038 (20,000, a modern estimate, read as the Wendat alone) and great_lakes/obs/005 (30,000 with the Petun, seen only as a search result).",
   "The export series is patchy. Full yearly customs returns are in the French colonial archives (Archives nationales d'outre-mer, series C11A), and the original censuses are in series G1.",
   "What farmers actually paid in rents, tithes and milling fees was not measured. Notarial contracts and seigneurial account books would show it.",
   "Outside the mission villages the Native population of the St Lawrence and Ottawa valleys is unknown. The 1736 French list counts only warriors.",

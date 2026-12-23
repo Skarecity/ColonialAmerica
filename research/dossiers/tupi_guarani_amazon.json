@@ -3,7 +3,7 @@
  "id_counter": {
   "obs": 50,
   "eco": 7,
-  "life": 14,
+  "life": 15,
   "rel": 15,
   "moc": 5,
   "flw": 9,
@@ -822,7 +822,7 @@
    "rank": 4,
    "labour": "Yumaguari miners and Manao traders",
    "destination": "peoples along the Amazon",
-   "text": "Acuna was told that one nation worked the gold and another, the Managus, carried it to the river. Gold plates were worn in ears and noses.",
+   "text": "Acuna was told that one nation worked the gold and another, the Managus, dealt with the miners. Gold plates were worn in ears and noses.",
    "source_ids": [
     "acuna"
    ],
@@ -995,11 +995,13 @@
    "id": "tupi_guarani_amazon/life/011",
    "aspect": "learning",
    "period": "1645",
-   "text": "Potiguara leaders on both sides of the Dutch war wrote to each other in Tupi. Six letters survive. They are the only known texts in Tupi written by Native people in colonial Brazil.",
+   "text": "In 1645 Potiguara men who fought for Portugal sent letters in Tupi to kinsmen on the Dutch side, asking them to change sides. Pieter Poti wrote back on 31 October and refused. He would stay a soldier loyal to his chiefs until death.",
    "source_ids": [
-    "navarro"
+    "hemming"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "note": "Hemming's notes list six letters to the Dutch side, dated from 19 August to 27 October 1645 where they have a date. Five are by Antonio Filipe Camarao, his cousin Diogo Pinheiro Camarao, or both; one is by the envoy Diogo da Costa. A passage from Poti's reply is in the quotes.",
+   "evidence": "Antonio Camarao tried to reunite the Potiguar by persuading his cousin Pieter Poti to change sides. He had his cousin Diogo Pinheiro Camardao write a series of letters, in Tupi, to Poti and other Indian leaders fighting with the Dutch. [...] Pieter Poti endured these pleas for some weeks, and then wrote a single long reply. [...] Rest assured that I will remain a soldier loyal to my chiefs until death! [...] Adeus. P. Poti. 31 October 1645."
   },
   {
    "id": "tupi_guarani_amazon/life/012",
@@ -1034,6 +1036,18 @@
    ],
    "verification": "read_in_source",
    "evidence": "mission Indians would have to work for settlers for six months each year, instead _of the four months of the 1680 legislation. They agreed to keep registers of all eligible males aged from thirteen to fifty."
+  },
+  {
+   "id": "tupi_guarani_amazon/life/015",
+   "aspect": "learning",
+   "period": "1645",
+   "text": "Six of the letters Potiguara men wrote to kinsmen on the Dutch side in 1645 survive in Tupi. Eduardo Navarro, who translated them, calls them the only known texts in Tupi written by Native people in colonial Brazil. Pieter Poti's reply is complete only in Dutch.",
+   "source_ids": [
+    "navarro",
+    "uniao"
+   ],
+   "verification": "search_snippet",
+   "note": "Seen in search results only. Wikipedia says a seventh letter was later found in the National Archive in Rio de Janeiro; that was not checked."
   }
  ],
  "relations": [
@@ -1115,7 +1129,7 @@
    "from": 1590,
    "to": 1595,
    "nature": "resistance",
-   "text": "Villages inland of Sao Paulo joined to drive the Europeans out and destroyed slaving parties. In reply settlers killed or enslaved the Native people for sixty kilometres around the town.",
+   "text": "Villages inland of Sao Paulo joined to drive the Europeans out and destroyed slaving parties. In reply settlers killed or enslaved the Native people for at least sixty kilometres around the town.",
    "source_ids": [
     "monteiro"
    ],
@@ -1200,13 +1214,14 @@
    "from": 1687,
    "to": 1692,
    "nature": "treaty",
-   "text": "Caninde, king of the Janduin, got a written peace with the king of Portugal in April 1692. It promised his people freedom and ten square leagues round each village. He promised 5,000 warriors.",
+   "text": "Envoys of Caninde, king of the Janduin, signed a draft peace with Portugal at Salvador in April 1692. It promised his people freedom and ten square leagues round each village. He promised 5,000 warriors. The governor sent it to the king.",
    "source_ids": [
     "hemming"
    ],
    "verification": "read_in_source",
    "evidence": "And so, on 10 April 1692, a draft treaty was signed at Salvador da Bahia between ‘the very powerful Lord Dom Pedro II, by the grace of God King of Portugal and the Algarves, etc., etc., and Canindeé, King of the Janduin’. The Janduin initiative was apparently the idea of a white man, one Jodo Paes Floriano, who was married to Canindeé’s sister-in-law and had a son by her. He and the other delegates explained that they had travelled 380 leagues to request “a perpetual peace so that his nation and the Portuguese should live in peace’. The Governor forwarded the draft to the King with a slightly apologetic explanation of why he had treated with a savage monarch. To defend his action, he mentioned the justice of the Janduin claims, the duration and ferocity of the war, the danger of its renewal if the treaty were rejected, the benefit of having the Janduin as allies, and the conversion to Christianity of twenty-two villages containing 13,000—14,000 souls. In the treaty, Canindé promised that he and his successors would be humble vassals and accept Christian baptism. The Janduin would send 5000 warriors to help the Portuguese against any foreign invader or other Indian tribe; and the Portuguese would help the Janduin against their enemies. Janduin were to be guaranteed ten square leagues of land around each village. Their freedom was also guaranteed",
-   "recalled_part": "The Janduin (Tarairiu) were not Tupi speakers. The start date is that of the wider war."
+   "recalled_part": "The Janduin (Tarairiu) were not Tupi speakers. The start date is that of the wider war.",
+   "note": "Hemming adds that the new lands were soon handed to settlers and cattlemen, against the terms on land."
   },
   {
    "id": "tupi_guarani_amazon/rel/011",
@@ -1253,14 +1268,15 @@
    "from": 1742,
    "to": 1756,
    "nature": "resistance",
-   "text": "Juan Santos Atahualpa told Spanish envoys that he wished no one harm and wanted only \"what was his\". That night the Indians of a nearby highland farm feasted, glad that he meant them no harm.",
+   "text": "Juan Santos Atahualpa told two messengers sent by a friar that he wished no one harm and wanted only \"what was his\". That night the highland Indians at a nearby farm feasted for the coming of their Inca. They sang that they would drink from the skulls of the friar and the lieutenant.",
    "source_ids": [
     "ocopa",
     "santos_atahualpa"
    ],
    "verification": "read_in_source",
-   "evidence": "no quería hacer mal á nadie, sino que le diesen lo que era suyo. Mandó á los suyos que dejasen vol- ver al dicho hermano y alcalde, los cuales llegaron á Schans- cba-mayo aquella misma tarde; y con la voz que se esparció de que el inca no quería mal á los serranos, tuvieron los indios de Schanscha-mayo aquella noche grandes festejos",
-   "recalled_part": "Other works name his main followers as Ashaninka and Yanesha. The Spanish did not retake the forest in his lifetime."
+   "evidence": "no quería hacer mal á nadie, sino que le diesen lo que era suyo. Mandó á los suyos que dejasen vol- ver al dicho hermano y alcalde, los cuales llegaron á Schans- cba-mayo aquella misma tarde; y con la voz que se esparció de que el inca no quería mal á los serranos, tuvieron los indios de Schanscha-mayo aquella noche grandes festejos, lailes y borracheras, celebrando como los Chunches la ve- lada de su inca, cantando en su idioma que beberían chicha ^ la calavera del padre y en la del teniente.",
+   "recalled_part": "Other works name his main followers as Ashaninka and Yanesha. The Spanish did not retake the forest in his lifetime.",
+   "note": "This was on 4 August 1743. The source is a Franciscan history, hostile to the rising. The scan is damaged here: \"ve- lada\" stands for \"venida\", coming."
   },
   {
    "id": "tupi_guarani_amazon/rel/014",
@@ -1631,15 +1647,16 @@
   },
   {
    "id": "tupi_guarani_amazon/evt/011",
-   "year": 1728,
+   "year": 1727,
    "title": "Ajuricaba leaps from his chains",
-   "text": "The captured Manao leader and his men tried to kill their guards near Belem. He then jumped overboard and was never seen again.",
+   "text": "The captured Manao leader and his men tried to kill their guards on the river, on the way to Belem. He then jumped overboard and was never seen again.",
+   "note": "1727 is firm. The governor reported the capture and the death to the king from Belem on 26 September 1727. Hemming says the war party left in 1728, but he quotes this same letter.",
    "source_ids": [
-    "hemming"
+    "hemming",
+    "gama1727"
    ],
    "verification": "read_in_source",
-   "evidence": "rose up in the canoe in which they were coming in chains, and tried to kill the soldiers. These seized their arms and smashed some of them and killed others. Ajuricaba then leaped into the sea with another chief and never reappeared dead or alive.",
-   "recalled_part": "Capture and death are often dated 1727 or 1728."
+   "evidence": "rose up in the canoe in which they were coming in chains, and tried to kill the soldiers. These seized their arms and smashed some of them and killed others. Ajuricaba then leaped into the sea with another chief and never reappeared dead or alive."
   },
   {
    "id": "tupi_guarani_amazon/evt/012",
@@ -1720,9 +1737,9 @@
    "id": "tupi_guarani_amazon/quo/003",
    "text": "I am fine here and lack nothing. We live more freely than any of you - for you continue under a nation that has never sought anything but to enslave you.",
    "author": "Pieter Poti, Potiguara leader",
-   "work": "Letter in Tupi to his cousin Antonio Filipe Camarao, translated in Hemming, Red Gold",
+   "work": "Letter of 31 October 1645 to his cousin Antonio Filipe Camarao, translated in Hemming, Red Gold",
    "year": 1645,
-   "context": "Poti fought for the Dutch and Camarao for the Portuguese. Camarao had urged him to change sides. This is a Native author writing in his own language. The English is a modern translation made at second hand.",
+   "context": "Poti fought for the Dutch and Camarao for the Portuguese. Camarao had urged him to change sides. This is a Native author's own letter. It is complete only in a Dutch version (search result), so the English is a translation at second hand.",
    "source_ids": [
     "hemming"
    ],
@@ -1904,6 +1921,12 @@
    "url": "https://revistapesquisa.fapesp.br/en/from-tupi-to-portuguese/"
   },
   {
+   "id": "uniao",
+   "citation": "A Uniao (Paraiba), 'Uma batalha epistolar indigena' (seen as a search result only)",
+   "type": "secondary",
+   "url": "https://auniao.pb.gov.br/noticias/almanaque/uma-batalha-epistolar-indigena"
+  },
+  {
    "id": "santos_atahualpa",
    "citation": "\"Atahualpa, Juan Santos\", Encyclopedia of Latin American History and Culture (seen in search results)",
    "type": "secondary",
@@ -1914,6 +1937,13 @@
    "citation": "C. L. Dias, F. A. Bombardi and E. G. da Costa, \"Dimensao da populacao indigena incorporada ao Estado do Maranhao e Grao-Para entre 1680 e 1750\", Revista de Historia (Sao Paulo) 179, 2020 (abstract seen in search results)",
    "type": "secondary",
    "url": "https://doi.org/10.11606/issn.2316-9141.rh.2020.163670"
+  },
+  {
+   "id": "gama1727",
+   "citation": "Joao da Maia da Gama, governor of Maranhao, letter to the king, Belem, 26 September 1727, no. 30 in Limites entre le Bresil et la Guyane anglaise, Annexes du premier memoire du Bresil, vol. 1, Documents d'origine portugaise (1903), pp. 36-38",
+   "type": "primary",
+   "ref": "ia:annexesdupremie00baragoog",
+   "url": "https://archive.org/details/annexesdupremie00baragoog"
   }
  ],
  "disputes": [
@@ -1930,7 +1960,7 @@
  ],
  "gaps": [
   "No total was found for the villages under lay directors, 1757-98. Work by Patricia Sampaio and others is known only from search results.",
-  "Dias, Bombardi and Costa (2020) estimate how many people were drawn into colonial Maranhao and Para in 1680-1750, and say the colonial Native population grew. Their totals were not seen; they could settle the dispute between Azevedo and Hemming.",
+  "Dias, Bombardi and Costa (2020) estimate how many people were drawn into colonial Maranhao and Para in 1680-1750, and say the colonial Native population grew. Search results give about 200,000 people enslaved in those years (flow_native_enslavement/flw/005). All of it is estimated. About 41,000 is the authors' figure for official journeys, licensed private ones and wars, worked out from averages and from licences; the rest is an allowance for illegal slaving, four times that number. The first part comes to about 590 people a year, a little above Azevedo's 400; the whole, about 2,900 a year, is above Hemming's one or two thousand. The article itself was not opened, so the dispute stays open.",
   "The six Tupi letters of 1645 could not be opened in full. Only Hemming's English extracts were read.",
   "Women are quoted rarely, and only through men who were outsiders or enemies.",
   "Peoples who did not speak Tupi or Guarani (Janduin, Aimore, Kayapo, Bororo, Paiagua, Chiriguano) get little or no space here.",

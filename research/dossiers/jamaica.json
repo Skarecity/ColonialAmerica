@@ -1,12 +1,12 @@
 {
  "id": "jamaica",
  "id_counter": {
-  "obs": 56,
+  "obs": 70,
   "eco": 9,
   "life": 15,
-  "rel": 13,
+  "rel": 18,
   "moc": 8,
-  "flw": 14,
+  "flw": 18,
   "evt": 15,
   "quo": 6
  },
@@ -500,13 +500,20 @@
    "year": 1791,
    "unit": "persons",
    "scope": "Maroon towns only",
-   "note": "Maroons, free by treaty. Not included in the 10,000 above.",
+   "note": "Maroons, free by treaty. Not included in the 10,000 above. Edwards names no count. The Assembly committee’s report of November 1788, which he used for the enslaved population, has \"about 1300\" Maroons. Dallas (1803) gives about 1,400 for 1788, probably the same figure as this one.",
    "value": 1400,
    "source_ids": [
-    "ed1"
+    "ed1",
+    "report1789b"
    ],
    "verification": "read_in_source",
-   "evidence": "Whites - 30,000 Freed negroes, and people of colour - 10,000 Maroons, about - 1,400 Negro Haves - - - 250,000 (n) Total - 291,400"
+   "evidence": "Whites - 30,000 Freed negroes, and people of colour - 10,000 Maroons, about - 1,400 Negro Haves - - - 250,000 (n) Total - 291,400",
+   "more_evidence": [
+    {
+     "source_id": "report1789b",
+     "evidence": "to the Number of 240,000 Negroes actually living in the Id on the 31ſt of December 1787, as before ſtated, mult be added the People called the Maroon amounting, by the laſt Returns, to about 1300"
+    }
+   ]
   },
   {
    "id": "jamaica/obs/034",
@@ -577,6 +584,7 @@
    "year": 1739,
    "unit": "hogsheads of 14 cwt",
    "scope": "whole island",
+   "note": "Long's yearly table has 19,236 hogsheads for the same year; see the disputes.",
    "value": 33155,
    "source_ids": [
     "ed1"
@@ -795,29 +803,46 @@
    "id": "jamaica/obs/053",
    "metric": "natural decrease of the enslaved population",
    "group": "african_enslaved",
-   "year": 1712,
-   "unit": "percent a year, 1701-1725",
+   "year": 1725,
+   "unit": "deaths over births per 1,000 enslaved people a year",
    "scope": "whole island",
-   "note": "A rough calculation from net imports and counts. Births did not replace deaths. Seen only in a search result, and two later searches did not confirm the percentage. Do not chart it.",
-   "value": 3.6,
+   "note": "Covers the first half of the eighteenth century. J. R. Ward's figure, from the customs lists of people brought in and sent out, set against counts of the island's enslaved people; he cites earlier work by Michael Craton and Richard Sheridan. It is an estimate, not a count of births and deaths. Other historians get different rates; see disputes.",
+   "value": 30,
    "source_ids": [
-    "sheridan"
+    "ward"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "The most complete records of slave imports and re-exports come from Jamaica, implying depletion rates of about 30 in the first half of the eighteenth century and 25 from the 1750s to the 1 770s."
+  },
+  {
+   "id": "jamaica/obs/057",
+   "metric": "natural decrease of the enslaved population",
+   "group": "african_enslaved",
+   "year": 1763,
+   "unit": "deaths over births per 1,000 enslaved people a year",
+   "scope": "whole island",
+   "note": "Covers the 1750s to the 1770s. Same method. Ward adds that plantation papers after 1750 show about 20 on average, mostly from older, settled estates.",
+   "value": 25,
+   "source_ids": [
+    "ward"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The most complete records of slave imports and re-exports come from Jamaica, implying depletion rates of about 30 in the first half of the eighteenth century and 25 from the 1750s to the 1 770s."
   },
   {
    "id": "jamaica/obs/054",
    "metric": "natural decrease of the enslaved population",
    "group": "african_enslaved",
-   "year": 1788,
-   "unit": "percent a year, 1776-1800",
+   "year": 1799,
+   "unit": "deaths over births per 1,000 enslaved people a year",
    "scope": "whole island",
-   "note": "Same method. Seen only in a search result, and two later searches did not confirm the percentage. Do not chart it.",
-   "value": 2.0,
+   "note": "Covers 1789 to 1808. Same method. Edward Long's own estimate for 1788 was about 20.",
+   "value": 16,
    "source_ids": [
-    "sheridan"
+    "ward"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Edward Long gave an estimate of about 20 for Jamaica in 1788, and the island’s retained imports of slaves suggest that natural decrease aver¬ aged 16 per annum between 1789 and 1808"
   },
   {
    "id": "jamaica/obs/055",
@@ -847,6 +872,257 @@
     "voxeu"
    ],
    "verification": "search_snippet"
+  },
+  {
+   "id": "jamaica/obs/058",
+   "metric": "sugar exports",
+   "group": "n/a",
+   "year": 1704,
+   "value": 15000,
+   "unit": "hogsheads",
+   "scope": "whole island, to England",
+   "place": "jamaica",
+   "note": "A round estimate signed by Bartholomew Gracedieu, Edmund Edlyne and 28 others, valued at £25 a hogshead. They argued that with enough white settlers exports could grow at least fivefold. Sugar already made up more than half of the £600,200 total. Indigo came next at £93,750.",
+   "source_ids": [
+    "gapa_csp1704"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estimate of the Exports from Jamaica to England. l. 15,000 hhds. of sugar, selling here for 25/. per hhd... 375,000 250,000/b. of indigo at 7s. 6d. per lb. .. .. .. 93,750 200,000/b. of cotton at 12d. per lb... .. «.. .. 10,000 15,000cwt. of ginger at 75s. ie eee ore. oe oe Ce 200,000/5. of piemento at 20d. per lb. .. .. .. 15,000 1,500 tons of logwood at 15/. perton .. .. .. 22,500 300 tons of fustick at 91. per ton .. .. .. 2,700 Cocoa, hides, sarsaparilla, stock fish and nicoarago wood, lignum vita, turtle shell, lime juice, anatto, etc. will produce in England at least .. .. .. 25,000 £600,200 These commodities may be increased to at least 5 times this value, if there were a sufficient number of white men to carry on the planting. When we were at peace with Spain there was yearly brought from that Island in gold, pieces of eight and bullion at least to the value of.. .. £200,000 which was all purchased with merchandize sent from hence, and most of it the manufactures of England. There is yearly transported from Jamaica to our Northern Plantations in America in rum and molasses at least to the value of 20,0001. Signed, Batho. Gracedieu, Edm. Edlyne and 28 others"
+  },
+  {
+   "id": "jamaica/obs/059",
+   "metric": "sugar exports",
+   "group": "n/a",
+   "year": 1739,
+   "value": 22880,
+   "unit": "hogsheads a year, average",
+   "scope": "whole island, all destinations, yearly average 1736-1743",
+   "place": "jamaica",
+   "note": "From Long's table of 1774, \"according to the best accounts\". Edwards gives 33,155 for 1739, against 19,236 here. Year by year: 1736 20,625, 1737 18,072, 1738 23,708, 1739 19,236, 1740 23,996, 1741 25,718, 1742 19,299, 1743 32,383.",
+   "from": 1736,
+   "to": 1743,
+   "derived": true,
+   "formula": "(20,625 + 18,072 + 23,708 + 19,236 + 23,996 + 25,718 + 19,299 + 32,383) / 8",
+   "source_ids": [
+    "gapa_long1b",
+    "long1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "of fagar and rum from Jamaica into the port of London, from the year 1756 to 1772 inclufive, compared with the whole export from Jamaica for an equal number of years preceding, according to the beft accounts? Year. Hhds. fugar. Punch. rum. Year. Hhds. fugar. Punch. rum. 1756 = 21,039 4,667 1736 = 20,625 1,442 1757 24,494 5,841 1737 18,072 1,118 1758 333439 6,749 1738 23,708 1,281 1759 = 415313 6,383 1739 19,236 1,431 1760 44,518 59510 1749 235996 1,391 1761 36,135 75421 1741 25,718 1,942 1762 = 34,126 7,950 1742 19,299 1,881 1763 43,095 8,186 1743 32,383 2,531 1764 41,813 7,908 1744 23,543 2,864 1765 365515 95355 1745 255705 3,212 1766 39,415 8,913 1746 335341 35225 1767 41,652 8,360 19747 37,076 5,061 1768 425393 8,989 1748 38,192 5,024 1769 43,091 92762 1749 27,668 3°982 1770 39,760 8,743 1750 295354 45561 1771 39136 10,737 175% 27,877 4,671 1772 45,889 12,483 $752 23,229 3,994",
+   "ocr": "Commas often scan as digits. The figures were settled by comparing four scans."
+  },
+  {
+   "id": "jamaica/obs/060",
+   "metric": "sugar exports",
+   "group": "n/a",
+   "year": 1748,
+   "value": 29554,
+   "unit": "hogsheads a year, average",
+   "scope": "whole island, all destinations, yearly average 1744-1752",
+   "place": "jamaica",
+   "note": "A severe hurricane struck in 1744, and Long noticed that the next four crops were larger. The peak was 1748. Year by year: 1744 23,543, 1745 25,705, 1746 33,341, 1747 37,076, 1748 38,192, 1749 27,668, 1750 29,354, 1751 27,877, 1752 23,229.",
+   "from": 1744,
+   "to": 1752,
+   "derived": true,
+   "formula": "(23,543 + 25,705 + 33,341 + 37,076 + 38,192 + 27,668 + 29,354 + 27,877 + 23,229) / 9",
+   "source_ids": [
+    "gapa_long1b",
+    "long1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "of fagar and rum from Jamaica into the port of London, from the year 1756 to 1772 inclufive, compared with the whole export from Jamaica for an equal number of years preceding, according to the beft accounts? Year. Hhds. fugar. Punch. rum. Year. Hhds. fugar. Punch. rum. 1756 = 21,039 4,667 1736 = 20,625 1,442 1757 24,494 5,841 1737 18,072 1,118 1758 333439 6,749 1738 23,708 1,281 1759 = 415313 6,383 1739 19,236 1,431 1760 44,518 59510 1749 235996 1,391 1761 36,135 75421 1741 25,718 1,942 1762 = 34,126 7,950 1742 19,299 1,881 1763 43,095 8,186 1743 32,383 2,531 1764 41,813 7,908 1744 23,543 2,864 1765 365515 95355 1745 255705 3,212 1766 39,415 8,913 1746 335341 35225 1767 41,652 8,360 19747 37,076 5,061 1768 425393 8,989 1748 38,192 5,024 1769 43,091 92762 1749 27,668 3°982 1770 39,760 8,743 1750 295354 45561 1771 39136 10,737 175% 27,877 4,671 1772 45,889 12,483 $752 23,229 3,994",
+   "ocr": "Commas often scan as digits. The figures were settled by comparing four scans."
+  },
+  {
+   "id": "jamaica/obs/061",
+   "metric": "sugar exports",
+   "group": "n/a",
+   "year": 1759,
+   "value": 33581,
+   "unit": "hogsheads a year, average",
+   "scope": "port of London only, yearly average 1756-1762",
+   "place": "jamaica",
+   "note": "Sugar from Jamaica landed in London. Other British ports are left out, so do not join it to the island totals. Long says war profits let merchants lend more to planters. Year by year: 1756 21,039, 1757 24,494, 1758 33,439, 1759 41,313, 1760 44,518, 1761 36,135, 1762 34,126.",
+   "from": 1756,
+   "to": 1762,
+   "derived": true,
+   "formula": "(21,039 + 24,494 + 33,439 + 41,313 + 44,518 + 36,135 + 34,126) / 7",
+   "source_ids": [
+    "gapa_long1b",
+    "long1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "of fagar and rum from Jamaica into the port of London, from the year 1756 to 1772 inclufive, compared with the whole export from Jamaica for an equal number of years preceding, according to the beft accounts? Year. Hhds. fugar. Punch. rum. Year. Hhds. fugar. Punch. rum. 1756 = 21,039 4,667 1736 = 20,625 1,442 1757 24,494 5,841 1737 18,072 1,118 1758 333439 6,749 1738 23,708 1,281 1759 = 415313 6,383 1739 19,236 1,431 1760 44,518 59510 1749 235996 1,391 1761 36,135 75421 1741 25,718 1,942 1762 = 34,126 7,950 1742 19,299 1,881 1763 43,095 8,186 1743 32,383 2,531 1764 41,813 7,908 1744 23,543 2,864 1765 365515 95355 1745 255705 3,212 1766 39,415 8,913 1746 335341 35225 1767 41,652 8,360 19747 37,076 5,061 1768 425393 8,989 1748 38,192 5,024 1769 43,091 92762 1749 27,668 3°982 1770 39,760 8,743 1750 295354 45561 1771 39136 10,737 175% 27,877 4,671 1772 45,889 12,483 $752 23,229 3,994",
+   "ocr": "Commas often scan as digits. The figures were settled by comparing four scans."
+  },
+  {
+   "id": "jamaica/obs/062",
+   "metric": "sugar exports",
+   "group": "n/a",
+   "year": 1767,
+   "value": 41336,
+   "unit": "hogsheads a year, average",
+   "scope": "port of London only, yearly average 1763-1772",
+   "place": "jamaica",
+   "note": "On average London alone now took more than the whole island had shipped in any year from 1736 to 1752, when the peak was 38,192 in 1748. Drought held crops back from 1769 to 1772. Year by year: 1763 43,695, 1764 41,813, 1765 36,515, 1766 39,415, 1767 41,652, 1768 42,393, 1769 43,091, 1770 39,760, 1771 39,136, 1772 45,889.",
+   "from": 1763,
+   "to": 1772,
+   "derived": true,
+   "formula": "(43,695 + 41,813 + 36,515 + 39,415 + 41,652 + 42,393 + 43,091 + 39,760 + 39,136 + 45,889) / 10",
+   "source_ids": [
+    "gapa_long1b",
+    "long1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "of fagar and rum from Jamaica into the port of London, from the year 1756 to 1772 inclufive, compared with the whole export from Jamaica for an equal number of years preceding, according to the beft accounts? Year. Hhds. fugar. Punch. rum. Year. Hhds. fugar. Punch. rum. 1756 = 21,039 4,667 1736 = 20,625 1,442 1757 24,494 5,841 1737 18,072 1,118 1758 333439 6,749 1738 23,708 1,281 1759 = 415313 6,383 1739 19,236 1,431 1760 44,518 59510 1749 235996 1,391 1761 36,135 75421 1741 25,718 1,942 1762 = 34,126 7,950 1742 19,299 1,881 1763 43,095 8,186 1743 32,383 2,531 1764 41,813 7,908 1744 23,543 2,864 1765 365515 95355 1745 255705 3,212 1766 39,415 8,913 1746 335341 35225 1767 41,652 8,360 19747 37,076 5,061 1768 425393 8,989 1748 38,192 5,024 1769 43,091 92762 1749 27,668 3°982 1770 39,760 8,743 1750 295354 45561 1771 39136 10,737 175% 27,877 4,671 1772 45,889 12,483 $752 23,229 3,994",
+   "ocr": "Commas often scan as digits. The figures were settled by comparing four scans. One of them reads 43,095 for 1763."
+  },
+  {
+   "id": "jamaica/obs/063",
+   "metric": "sugar exports",
+   "group": "n/a",
+   "year": 1772,
+   "value": 69451,
+   "unit": "hogsheads",
+   "scope": "whole island, all destinations",
+   "place": "jamaica",
+   "note": "Naval Officer's return: 65,769 to England, 2,621 to Scotland and 1,061 to America, which add up. About 9,900 tierces went as well. Only one hogshead in 65 went to America.",
+   "source_ids": [
+    "gapa_votes1792"
+   ],
+   "verification": "read_in_source",
+   "evidence": "An account of fugar and cojfce, exported from the ijland of Javiaica, in the Jollowing years ; viz. ^ Sugar U U F F IC E To where exported <^ Jlhds. Tirrcc^ Los, 3772 05,769 8,68(- 194 EngLaid. 2 , (\") 2 1 5 1 4 3<-' 1 , 1 CO Scntland. 1 ,06 1 73*^ 4 c 399,803 America. Tut a I 69,451",
+   "ocr": "The scan has 05,769 for 65,769 and 1 ,06 1 for 1,061. The three parts add up to the printed total."
+  },
+  {
+   "id": "jamaica/obs/064",
+   "metric": "sugar exports",
+   "group": "n/a",
+   "year": 1775,
+   "value": 75291,
+   "unit": "hogsheads",
+   "scope": "whole island, all destinations",
+   "place": "jamaica",
+   "note": "Naval Officer's return: 70,590 to England, 3,351 to Scotland and 1,350 to America. The same report says American privateers began to seize West India ships at the start of 1776. In 1775 John Ellis, a Jamaica planter, told the House of Commons that the island yielded about 80,000 hogsheads for export.",
+   "derived": true,
+   "formula": "70,590 + 3,351 + 1,350",
+   "source_ids": [
+    "gapa_votes1792",
+    "gapa_evidence1775"
+   ],
+   "verification": "read_in_source",
+   "evidence": "70,59c 7.865 .72 148,179 England. 3.35i 63 1 54 10,927 Scotland. «>350 587 199 34>875 America. Total 1 75>'^9'",
+   "ocr": "The scan has 70,59c, 3.35i and «>350. The parts add up to a total that fits the damaged 75>'^9' (75,291). The row has no year label in the scan. We take it as 1775 because it is the fourth row, after 1772, 1773 and 1774, and the report's first period is 1772 to 1775.",
+   "more_evidence": [
+    {
+     "source_id": "gapa_evidence1775",
+     "evidence": "The iſland at preſent yields about 80,000 hogſheads of ſugar, and about 30,000 puncheons of rum for exporta"
+    }
+   ]
+  },
+  {
+   "id": "jamaica/obs/065",
+   "metric": "sugar exports",
+   "group": "n/a",
+   "year": 1773,
+   "value": 1057957,
+   "unit": "hundredweight",
+   "scope": "whole island, imported into Great Britain",
+   "place": "jamaica",
+   "note": "Customs weight, Christmas 1772 to Christmas 1773. 1,017,091 cwt came into England and 40,866 into Scotland. That was 60 per cent of the sugar Britain took from its islands, and more than nine times what Barbados sent.",
+   "normalized": {
+    "value": 53747,
+    "unit": "tonnes",
+    "formula": "1,057,957 cwt x 0.0508023 t"
+   },
+   "derived": true,
+   "formula": "1,017,091 (England) + 40,866 (Scotland)",
+   "source_ids": [
+    "gapa_sheffield1784c"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Jamaica X - [1017091 1 7 2 40866 3 16"
+  },
+  {
+   "id": "jamaica/obs/066",
+   "metric": "sugar exports",
+   "group": "n/a",
+   "year": 1774,
+   "value": 69579,
+   "unit": "hogsheads",
+   "scope": "whole island, all destinations",
+   "place": "jamaica",
+   "note": "Naval Officer's return: 65,871 to England, 2,536 to Scotland and 1,172 to America. About 9,250 tierces went as well. Almost the same as in 1772.",
+   "derived": true,
+   "formula": "65,871 + 2,536 + 1,172",
+   "source_ids": [
+    "gapa_votes1792"
+   ],
+   "verification": "read_in_source",
+   "evidence": "J774 65,87 J 8,147 154 412,913 England. 2.53^^ 325 5 7 1 1,09'- Scotland. 1,172 '77^ 67 3 » 5.0 '^8 America. Total '>9'579",
+   "ocr": "The scan has 65,87 J, 2.53^^ and '>9'579. Only 65,871 and 2,536 fit both the readable digits and a total of 69,579."
+  },
+  {
+   "id": "jamaica/obs/067",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1746,
+   "value": 112428,
+   "unit": "persons",
+   "scope": "whole island",
+   "note": "Long's list, headed \"Negroes\". The 10,000 whites he sets beside it is a round guess and is not entered here.",
+   "source_ids": [
+    "pit",
+    "longg"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1746 10000 (a) 112428 (a) 122428"
+  },
+  {
+   "id": "jamaica/obs/068",
+   "metric": "population",
+   "group": "european",
+   "year": 1754,
+   "value": 12000,
+   "unit": "persons",
+   "scope": "whole island",
+   "note": "Governor Knowles's round estimate, sent to London on 31 December 1754. Not a count.",
+   "source_ids": [
+    "pit"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1754 12000 (d) 130000 (d) 142000"
+  },
+  {
+   "id": "jamaica/obs/069",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1754,
+   "value": 130000,
+   "unit": "persons",
+   "scope": "whole island",
+   "note": "Governor Knowles's round estimate of 31 December 1754. For 1762 Governor Lyttelton reported 146,464 enslaved people and 15,000 whites.",
+   "source_ids": [
+    "pit"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1754 12000 (d) 130000 (d) 142000",
+   "evidence_2": "1762 15000 (e) 146464 (e) 161464"
+  },
+  {
+   "id": "jamaica/obs/070",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1763,
+   "value": 4000,
+   "unit": "persons",
+   "scope": "whole island",
+   "note": "Governor Lyttelton's round number for free Black people and people of mixed descent. No nearer figure to 1750 was found. The source does not say whether the free Maroon towns are in it.",
+   "source_ids": [
+    "pit"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1763, Lyttelton reported 4000 free negroes and mulattoes"
   }
  ],
  "economy": [
@@ -1124,13 +1400,24 @@
    "id": "jamaica/life/012",
    "aspect": "law",
    "period": "c. 1774",
-   "text": "Skin colour was measured by descent. Anyone more than three generations removed from an African ancestor could vote and counted as white in law. A separate act voided any bequest from a white person to a black or \"mulatto\" heir worth more than £2,000 in local currency.",
-   "recalled_part": "The bequest act is in another passage of the same volume; its date, 1761, is general knowledge.",
+   "text": "Skin colour was measured by descent. Anyone more than three generations removed from an African ancestor could vote and counted as white in law. A separate act voided any bequest from a white person to a black or \"mulatto\" heir worth more than £2,000 in local currency. That act was passed on 19 December 1761 and took effect on 1 January 1762.",
+   "recalled_part": "The limit on bequests is in another passage of the same volume.",
    "source_ids": [
-    "long2"
+    "long2",
+    "laws1792v2"
    ],
    "verification": "read_in_source",
-   "evidence": "the laws per- mit all, that are above three degrees removed in lineal defcent from / the Negro anceftor, to vote at ele^flions, and enjoy all the privileges / and immunities of his majcfty's white fubjeds of the ifland"
+   "evidence": "the laws per- mit all, that are above three degrees removed in lineal defcent from / the Negro anceftor, to vote at ele^flions, and enjoy all the privileges / and immunities of his majcfty's white fubjeds of the ifland",
+   "more_evidence": [
+    {
+     "source_id": "laws1792v2",
+     "evidence": "An act to ſirevent the inconveniencies arising from exorbitunt grants and devises, made by white fiersons to negroes, and the issue of negroes ; and torestrain and limit ue grants and devices. 19th December, 1761.]"
+    },
+    {
+     "source_id": "laws1792v2",
+     "evidence": "from and after the firſt day of January, which will be in the year of our Lord one thouſand ſeven hundred and ſixty- two"
+    }
+   ]
   },
   {
    "id": "jamaica/life/013",
@@ -1391,6 +1678,96 @@
    ],
    "verification": "read_in_source",
    "evidence": "The freedom of the two former claffes was much enlarged in 1748, when a law pafled, allowing the manumitted, as well as free-born, to give evidence againft any freed-perfons enjoying the liberty of white fubjefts, provided, in refpedl to the manumitted, they have received their freedom fix months at leaft antecedent to the time of their offering fuch evidence"
+  },
+  {
+   "id": "jamaica/rel/014",
+   "parties": [
+    "Indentured servants",
+    "Jamaica planters"
+   ],
+   "from": 1681,
+   "to": 1681,
+   "nature": "law",
+   "text": "A law of 1681 made planters keep one white man for their first five working slaves, two for ten, and one more for each further ten, or pay five pounds for each one missing. It also set a servant's weekly food at four pounds of meat or fish, and required that a dead servant's body be viewed before burial.",
+   "recalled_part": "Laws of this kind were meant to keep enough armed white men on the estates. The inspection was to catch servants killed by ill treatment.",
+   "source_ids": [
+    "gapd_jam1738"
+   ],
+   "verification": "read_in_source",
+   "evidence": "for the firſt Five Working be. Slaves, ſhall be obliged to keep One White Man- Servant, Overſeer, or hired = che . Man for Three Months at leaſt; and if the Number increaſe to Ten, Two; and for eyery Ten after the firſt, One, to be Reſident in the Plantation where the Negroes are employed; and if any ſhall be wanting, for the Space of Six Months, of the Proportion aforeſaid, he, ſhe, or they, for every Ser- vant ſo wanting, ſhall forfeit Five Pounds ... ſhall not give to each White Servant (weekly) Four Pounds of good Fleſh, or Four Pounds of good Fiſh ... ſhall cauſe or ſuffer any his Body ore Indian Servant to be buried or interred, until the Body of ſuch Servant ſhall 855 be viewed by a Juſtice of the Peace"
+  },
+  {
+   "id": "jamaica/rel/015",
+   "parties": [
+    "Enslaved Africans",
+    "Jamaica Assembly"
+   ],
+   "from": 1696,
+   "to": 1696,
+   "nature": "law",
+   "text": "The slave act of 1696 told owners to teach their slaves Christianity and have them baptised when ready. In the same law it promised owners that no slave would be free by becoming a Christian, and that slaves would still be treated as goods for the payment of debts.",
+   "recalled_part": "Planters had long feared that baptism would free the people they held.",
+   "source_ids": [
+    "gapd_jam1738"
+   ],
+   "verification": "read_in_source",
+   "evidence": "That no Slave ſhall be fee by becoming a = 4 by Chriſtian ; and for Payment of Debts and Legacies, all Slaves ſhall be deemed Chrifttans, and taken as all other Goods and Chattels ... endea vour the Inſtruction of their Slaves in the Prin- an Religion, ciples of the Chriſtian Religion, whereby to facilitate their Converſion; and &. ſhall do their utmoſt Endeavour to fit them for Baptiſm"
+  },
+  {
+   "id": "jamaica/rel/016",
+   "parties": [
+    "Jewish merchants",
+    "English merchants of Port Royal",
+    "Jamaica government"
+   ],
+   "from": 1671,
+   "to": 1692,
+   "nature": "trade",
+   "text": "In December 1671 Governor Lynch sent home a merchants' petition against the Jews, but wrote that the king “cannot have more profitable subjects than they and the Hollanders”. In June 1672 merchants of Port Royal petitioned him to bar aliens from retail trade. In 1692 the council still complained that Jews had made Port Royal “their Goshen” and would do nothing but trade.",
+   "recalled_part": "Goshen was the part of Egypt where the Israelites lived in the Bible.",
+   "note": "The words quoted from Lynch are the calendar's summary of his letter of 17 December 1671.",
+   "source_ids": [
+    "gapd_csp1669",
+    "gapd_csp1689"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Sent Mr. Slingesby a petition of divers merchants against the Jews, but he supposes they will not be expelled, for there are but 16 without patents of naturalization, and in Lynch’s opinion his Majesty cannot have more profitable subjects than they and the Hollanders, for they have great stocks and correspondence ; are not numerous enough to supplant us, nor is it to their interest to betray us ... number of Jews ‘which daily resort to this island and trade amongst us, contrary to all law and policy; there being a positive Act of Parliament which gives a general proscription to them all, and others ... to forbid positively any aliens to sell anything by retail ... they have made Port Royal their Goshen, and will do nothing but trade"
+  },
+  {
+   "id": "jamaica/rel/017",
+   "parties": [
+    "Enslaved Africans of Guanaboa",
+    "Cophy",
+    "Jamaica government"
+   ],
+   "from": 1685,
+   "to": 1686,
+   "nature": "resistance",
+   "text": "A rising at Guanaboa in 1685 brought martial law and 120 men in arms. By November the council offered ten pounds for Cophy and five for each of five other leaders. A rebel who killed his companions would be pardoned and paid. The war cost the island £3,203.",
+   "recalled_part": "Cophy is the English spelling of the Akan name Kofi.",
+   "source_ids": [
+    "gapd_csp1685"
+   ],
+   "verification": "read_in_source",
+   "evidence": "suppressing a rising of negroes belonging to Guanaboa. Order for the articles of war framed by Lord Carlisle to be published and martial law to be pro- claimed ; for 120 men to be raised and kept constantly on duty ... for the negro Cophy £10, for five others of the chiefest, £5 a head, for any others £2 a head. Any rebel negro discovering his accomplices shall receive a pardon, and if he take and kill them 1685. Nov. 5. Nov. 6. Nov. 7. [ Nov. 7.] Nov. 9. Nov. 10. Nov. 11. Nov. 12. Noy, 13. AMERICA AND WEST INDIES. 115 not only a pardon, but the rewards aforenamed ... Report of the committee on the accounts of the negro rebellion, the total cost of which was £3,203"
+  },
+  {
+   "id": "jamaica/rel/018",
+   "parties": [
+    "Enslaved people of a mountain estate",
+    "Jamaica government"
+   ],
+   "from": 1690,
+   "to": 1690,
+   "nature": "resistance",
+   "text": "On 29 July 1690 more than five hundred people on one mountain estate rose, killed the caretaker and took fifty muskets. The next plantation would not join them. Soldiers broke them up in the cane fields. Governor Inchiquin blamed the odds: six or seven whites there to five hundred slaves, “the usual proportion in the Island”.",
+   "recalled_part": "Historians call it Sutton's rising, in Clarendon parish. Many who got away joined the people later led by Cudjoe.",
+   "note": "The calendar prints the owner's name as Salter.",
+   "source_ids": [
+    "gapd_csp1689"
+   ],
+   "verification": "read_in_source",
+   "evidence": "On the 29th July last all the negroes on Mr. Salter’s estate in the mountains in the middle of the Island broke out into rebellion, to the number of more than five hundred, forced the dwelling house, killed the caretaker and seized fifty fusees and other arms with quantities of ammunition. They marched to the next plantation, killed the the overseer and fired the house, but the slaves therein would not join them ... the foot came in on their rear, killed somé, wounded others and captured their field guns and provisions and put them to rout ... There were but six or seven whites in that plantation to five hundred negroes, and that is the usual proportion in the Island"
   }
  ],
  "mother_country": [
@@ -1609,15 +1986,20 @@
    "to_place": "spanish_america",
    "from": 1702,
    "to": 1775,
-   "value": 137114,
+   "value": 137014,
    "unit": "people re-exported in the period",
-   "text": "Island customs accounts list 497,736 people brought in and 137,114 sent out again between 1702 and 1775, more than one in four. The accounts do not say where they went, so the arrow to Spanish America is an assumption.",
+   "text": "Island customs accounts list 497,736 people brought in and 137,014 sent out again between 1702 and 1775, more than one in four. The accounts do not say where they went, so the arrow to Spanish America is an assumption.",
    "recalled_part": "Most are thought to have gone to Spanish America, some to French and other British colonies.",
+   "note": "The scan breaks up 497,736; a second scan of the same page prints it whole. The Report's yearly exports add up to 137,014 exactly: 114,286 to 1755 and 22,728 after. The figure 137,114 is already in Macpherson's Annals of Commerce (1805) and is repeated by Pitman (1917). We use the Report's total because its own yearly figures add up to it. Three historians reckon that Spanish America took 95 per cent of the people sold on from Jamaica in the first half of the century and 60 per cent in the second. On those shares about 120,000 of the 137,014 are also in flow_slave_trade/flw/003 (178,900 from all the British islands). Do not add.",
    "source_ids": [
-    "pit"
+    "report1789",
+    "report1789b",
+    "pit",
+    "macp",
+    "bew_notes"
    ],
    "verification": "read_in_source",
-   "evidence": "1774 79 18448 2511 1775 39 9292 1629 2090 497736 137114"
+   "evidence": "49717 36 Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto 25511 137,014 RETURN of MAROONS"
   },
   {
    "id": "jamaica/flw/009",
@@ -1653,15 +2035,33 @@
   },
   {
    "id": "jamaica/flw/011",
-   "commodity": "salt cod and other supplies",
+   "commodity": "supplies, salt cod among them",
    "from_place": "british_north_america",
    "to_place": "jamaica",
    "from": 1787,
    "to": 1787,
    "value": 30000,
-   "unit": "pounds sterling, including about 20,000 quintals of Newfoundland cod",
-   "text": "Salt cod was a main protein in the rations of enslaved people.",
-   "recalled_part": "General knowledge, not in the cited passage: the use of the cod.",
+   "unit": "pounds sterling",
+   "text": "Goods from the American colonies Britain still held, with about 20,000 quintals of Newfoundland salt cod among them.",
+   "note": "In 1787 \"the British Colonies in America\" means the colonies Britain still held after 1783, not the United States, which the same table lists separately at £190,000. The £30,000 includes the cod.",
+   "source_ids": [
+    "ed1"
+   ],
+   "verification": "read_in_source",
+   "evidence": "From the Britijh Colonies in America (including about 20,000 quintals of falted cod from Newfoundland) - 30,000"
+  },
+  {
+   "id": "jamaica/flw/015",
+   "commodity": "salt cod",
+   "from_place": "newfoundland",
+   "to_place": "jamaica",
+   "from": 1787,
+   "to": 1787,
+   "value": 20000,
+   "unit": "quintals",
+   "text": "About 20,000 quintals of salted cod came from Newfoundland.",
+   "note": "The source gives no separate value for the cod. Its price is already inside the £30,000 that Jamaica imported from the remaining British colonies in America, so never add the two.",
+   "recalled_part": "General knowledge, not in the cited passage: a quintal was about 112 pounds, and salt cod was a main protein in the rations of enslaved people.",
    "source_ids": [
     "ed1"
    ],
@@ -1693,7 +2093,7 @@
    "to": 1802,
    "value": 17961923,
    "unit": "pounds weight, all destinations",
-   "text": "Total coffee exports of 1802, to all destinations.",
+   "text": "Total coffee exports of 1802, to all destinations. The source names none, so the arrow to England is an assumption.",
    "recalled_part": "Most is thought to have gone to Britain, much of it for resale in Europe.",
    "source_ids": [
     "renny"
@@ -1710,13 +2110,86 @@
    "to": 1807,
    "value": 133755,
    "unit": "hogsheads a year, average, all destinations",
-   "text": "Average yearly sugar shipments, nearly all to Great Britain and Ireland.",
-   "recalled_part": "General knowledge, not in the cited passage: the destination.",
+   "text": "Average yearly sugar shipments, to all destinations. The source names none, so the arrow to England is an assumption.",
+   "recalled_part": "General knowledge, not in the cited passage: nearly all went to Great Britain and Ireland.",
    "source_ids": [
     "gard"
    ],
    "verification": "read_in_source",
    "evidence": "From 1794 to 1800 92,306 hogsheads , „ 1801 „ 1807 133,755 Bourbon cane introduced"
+  },
+  {
+   "id": "jamaica/flw/016",
+   "commodity": "sugar",
+   "from_place": "jamaica",
+   "to_place": "england",
+   "from": 1770,
+   "to": 1770,
+   "value": 57675,
+   "unit": "hogsheads",
+   "text": "To Great Britain, with 6,425 tierces and 52 barrels, worth £1,086,620. That was nearly four fifths of the island's exports to Britain and Ireland by value.",
+   "source_ids": [
+    "gapa_campbell1774"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Sugar 57,675 Hogfheads, 6425 Tierces, 52 Barrels, at Seventeen Pounds Ten Shillings per Hogfliead, Twelve Pounds per Tierce, and Four Pounds per Barrel, amounting in the Whole to 1,086,620. Sarfaparilla 205 Bags at Ten Pounds per Bag 2250 1. Exports to Great Britain and Ireland 1,391,210 b To Horth America 146,324 1. To the other Iflaads 595 1. Total of the Exports l, 538, 730 1.",
+   "note": "Digits checked: casks times price gives Campbell's printed value."
+  },
+  {
+   "id": "jamaica/flw/017",
+   "commodity": "sugar",
+   "from_place": "jamaica",
+   "to_place": "british_north_america",
+   "from": 1726,
+   "to": 1730,
+   "value": 221,
+   "unit": "hogsheads a year, four-year average",
+   "text": "With about 25 tierces, 146 barrels and 64 casks a year, from Lady Day 1726 to Lady Day 1730. By year: 212, 200, 259 and 214 hogsheads. Almost nothing beside the 280,500 cwt a year that went to England. Declared sugar only.",
+   "derived": true,
+   "formula": "(212 + 200 + 259 + 214) / 4",
+   "source_ids": [
+    "gapa_csp1732b",
+    "pit"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Account of Sugar, Rum and Molasses exported from Jamaica to H.M. Northern Colonies in America, Ladyday 1726-1730. Sugar. teirces. barrels. 188 75 221 101 hhds. 212 200 259 214",
+   "ocr": "Pitman's scan has 292 hogsheads for 1726-27. His printed total of 885 needs the calendar's 212.",
+   "more_evidence": [
+    {
+     "source_id": "pit",
+     "evidence": "1729-30 214 27 101 59 885 101 585 255 6000"
+    }
+   ]
+  },
+  {
+   "id": "jamaica/flw/018",
+   "commodity": "sugar",
+   "from_place": "jamaica",
+   "to_place": "british_north_america",
+   "from": 1745,
+   "to": 1751,
+   "value": 12668,
+   "unit": "hundredweight a year, seven-year average",
+   "text": "Sugar that paid duty on its way to North America, in years ending at Christmas. Raw sugar by year: 1745 10,891, 1746 10,453, 1747 8,715, 1748 9,628, 1749 5,724, 1750 20,074 and 1751 22,739 cwt. White sugar: 156 cwt in 1750 and 297 in 1751. Pitman read the jump in 1750, when officials were looking into smuggling, as a sign that the duty had been widely dodged.",
+   "derived": true,
+   "formula": "(88,224 raw + 453 white) / 7",
+   "normalized": {
+    "value": 644,
+    "unit": "tonnes",
+    "formula": "12,668 cwt x 0.0508023 t"
+   },
+   "source_ids": [
+    "pit"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The following table gives the quantities of goods exported from Jamaica to North America on which ''enumeration dues\" were paid in the same period : Year 1745 Sugar White at Muscovado 5s. per at Is. 6d. cwt. per cwt. 10891 cwt. Ginger at Is. per cwt. 85 cwt. Dyeing Wood at 6d. per cwt. Indigo at 2d. per lb. Cocoa at Id. per lb. Cotton at J^d. per lb. 2669 lbs. 1746 10453 58 \" 2873 \" 1747 8715 78 \" 1748 9628 23 \" 15 cwt. 6061 lbs. 7354 \" 1749 5724 80 \" 257 \" 2384 \" 1750 156 cwt. 20074 109 '' 220 \" 127 lbs. 1084 '' 3625 \" 1751 297 \" 22739 n 298 '' 15164 \" 453 cwt. 88224 cwt.",
+   "note": "Declared trade to North America only, not Jamaica's whole export. Each year's weight times the duty rate gives the duty Pitman prints, so the digits are sound.",
+   "more_evidence": [
+    {
+     "source_id": "pit",
+     "evidence": "were probably largely evaded, as the radical increase in amounts paid during the years of commercial investiga- tion, 1750-1751, seems to indicate"
+    }
+   ]
   }
  ],
  "events": [
@@ -1980,6 +2453,27 @@
    "url": "https://archive.org/details/developmentofbri00pitmuoft"
   },
   {
+   "id": "macp",
+   "citation": "David Macpherson, Annals of Commerce, Manufactures, Fisheries, and Navigation, vol. 3 (London, 1805), pp. 574-575",
+   "type": "secondary",
+   "ref": "ia:annalsofcommerce03macp",
+   "url": "https://archive.org/details/annalsofcommerce03macp"
+  },
+  {
+   "id": "report1789",
+   "citation": "Report of the Lords of the Committee of Council … concerning the Present State of the Trade to Africa (London, 1789), part III, Jamaica: people imported from Africa and exported again, year by year, 1702 to 1775",
+   "type": "primary",
+   "ref": "ia:british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-2_202507",
+   "url": "https://archive.org/details/british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-2_202507"
+  },
+  {
+   "id": "report1789b",
+   "citation": "Report of the Lords of the Committee of Council … concerning the Present State of the Trade to Africa (London, 1789), second scan",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789",
+   "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
+  },
+  {
    "id": "long1",
    "citation": "Edward Long, The History of Jamaica, vol. 1 (London, 1774)",
    "type": "primary",
@@ -2114,9 +2608,22 @@
   },
   {
    "id": "sheridan",
-   "citation": "Richard B. Sheridan (1983), article on slave population and mortality, University of Kansas ScholarWorks copy, seen only through a search result",
+   "citation": "Richard B. Sheridan, \"The Slave Trade to Jamaica, 1702-1808\", in B. W. Higman (ed.), Trade, Government and Society in Caribbean History: Essays Presented to Douglas Hall (1983), seen only through a search result",
    "type": "secondary",
    "url": "https://kuscholarworks.ku.edu/bitstream/1808/21114/1/Sheridan_1983.pdf"
+  },
+  {
+   "id": "ward",
+   "citation": "J. R. Ward, British West Indian Slavery, 1750-1834: The Process of Amelioration (Oxford, 1988), chapter on demographic results; rates are per 1,000 people a year",
+   "type": "secondary",
+   "ref": "ia:britishwestindia01ward",
+   "url": "https://archive.org/details/britishwestindia01ward"
+  },
+  {
+   "id": "burnard2023",
+   "citation": "Trevor Burnard, \"Plantation Slavery in the British Caribbean\", in The Palgrave Handbook of Global Slavery throughout History (2023), seen only through a search result",
+   "type": "secondary",
+   "url": "https://link.springer.com/chapter/10.1007/978-3-031-13260-5_22"
   },
   {
    "id": "voxeu",
@@ -2129,6 +2636,96 @@
    "citation": "Vincent Brown, Tacky's Revolt: The Story of an Atlantic Slave War (2020), prologue, seen only through a search result",
    "type": "secondary",
    "url": "https://librarycompany.org/wp-content/uploads/Prologue-The-Path-to-Rebels-Barricade.-Tackys-Revolt-The-Story-of-an-Atlantic-Slave-War.-Vincent-Brown.-2020.pdf"
+  },
+  {
+   "id": "gapa_csp1704",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1704-1705, no. 36: \"Estimate of the Exports from Jamaica to England\", January 1704",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1704-1705",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1704-1705"
+  },
+  {
+   "id": "gapa_long1b",
+   "citation": "[Edward Long], The History of Jamaica, vol. 1 (London, 1774), p. 528, table of sugar and rum, second scan",
+   "type": "primary",
+   "ref": "ia:McGillLibrary-rbsc_history-jamaica_QUARTO-6222-v1-25279",
+   "url": "https://archive.org/details/McGillLibrary-rbsc_history-jamaica_QUARTO-6222-v1-25279"
+  },
+  {
+   "id": "gapa_campbell1774",
+   "citation": "John Campbell, A Political Survey of Britain, vol. 2 (London, 1774), pp. 666-690, notes giving the exports of each island in 1770",
+   "type": "primary",
+   "ref": "ia:b30413552_0002",
+   "url": "https://archive.org/details/b30413552_0002"
+  },
+  {
+   "id": "gapa_votes1792",
+   "citation": "Votes of the Honourable House of Assembly of Jamaica, 1792: report on the slave trade and sugar colonies, with accounts of sugar and coffee exported signed by A. Galbraith, Naval Officer",
+   "type": "primary",
+   "ref": "ia:votesofhonourabl1792jama",
+   "url": "https://archive.org/details/votesofhonourabl1792jama"
+  },
+  {
+   "id": "gapa_csp1732b",
+   "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1732, no. 76 i and no. 98 i-ii, second scan",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1732",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1732"
+  },
+  {
+   "id": "gapa_evidence1775",
+   "citation": "The Evidence Delivered on the Petition Presented by the West-India Planters and Merchants to the Hon. House of Commons (London, 1775): George Walker, agent for Barbados, pp. 27-28 and 31-33, and John Ellis, planter of Jamaica, p. 48",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_the-evidence-delivered-o_1775",
+   "url": "https://archive.org/details/bim_eighteenth-century_the-evidence-delivered-o_1775"
+  },
+  {
+   "id": "gapa_sheffield1784c",
+   "citation": "John Lord Sheffield, Observations on the Commerce of the American States (Dublin: Luke White, 1784), the same account",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784_1",
+   "url": "https://archive.org/details/bim_eighteenth-century_observations-on-the-comm_sheffield-john-holroyd-_1784_1"
+  },
+  {
+   "id": "gapd_jam1738",
+   "citation": "Acts of Assembly, Passed in the Island of Jamaica; from 1681, to 1737, inclusive (London, 1738)",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_acts-of-assembly-passed_jamaica_1738",
+   "url": "https://archive.org/details/bim_eighteenth-century_acts-of-assembly-passed_jamaica_1738"
+  },
+  {
+   "id": "gapd_csp1669",
+   "citation": "W. N. Sainsbury (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1669-1674 (London, 1889). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1669-1674",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1669-1674"
+  },
+  {
+   "id": "gapd_csp1689",
+   "citation": "J. W. Fortescue (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1689-1692 (London, 1901). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1689-1692",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1689-1692"
+  },
+  {
+   "id": "gapd_csp1685",
+   "citation": "J. W. Fortescue (ed.), Calendar of State Papers, Colonial Series: America and West Indies, 1685-1688 (London, 1899). Summaries of the original papers",
+   "type": "primary",
+   "ref": "ia:sim_great-britain-public-record-america-and-the-west-indies_1685-1688",
+   "url": "https://archive.org/details/sim_great-britain-public-record-america-and-the-west-indies_1685-1688"
+  },
+  {
+   "id": "bew_notes",
+   "citation": "Alex Borucki, David Eltis and David Wheat, \"Notes on the Estimates of the Intra-American Slave Trade to the Spanish Americas\", supplement to \"Atlantic History and the Slave Trade to Spanish America\", American Historical Review 120 (2015). Read in full from the site, but not through the project's text checker",
+   "type": "secondary",
+   "url": "https://www.slavevoyages.org/documents/download/Notes_IntraAmerican_trade.docx"
+  },
+  {
+   "id": "laws1792v2",
+   "citation": "The Laws of Jamaica: comprehending all the Acts in force, vol. 2, 2nd ed. (St. Jago de la Vega, 1792)",
+   "type": "primary",
+   "ref": "ia:bim_eighteenth-century_the-laws-of-jamaica-com_jamaica_1792_2",
+   "url": "https://archive.org/details/bim_eighteenth-century_the-laws-of-jamaica-com_jamaica_1792_2"
   }
  ],
  "disputes": [
@@ -2136,19 +2733,29 @@
   "Modyford's 1670 survey: Long's table adds up to 17,298. The Handbook, from the state papers, prints parish figures that add up to 15,198 with 2,500 privateers and hunters. Blome has 15,298 for seven parishes plus about 2,000 elsewhere. Pitman copies Long as 17,280 under 1665.",
   "Whites in the 1770s: 12,737 in 1775 (Handbook) or 18,420 in 1778 (census cited by Pitman). The same Handbook table counts 4,093 free people of colour. We use the 1778 census for whites and for the enslaved.",
   "Enslaved people about 1787-91: 210,894 on the tax rolls of 1787, or 240,000 to 250,000 after an Assembly committee added about a seventh for people owners had not declared and Edwards added later arrivals. Governor Hunter also thought the 1730 returns far too low. Every count of enslaved people here is probably too low.",
-  "Captives landed 1702-1775: island customs accounts give 497,736. SlaveVoyages, which adds voyages missing from the records, gives 555,425 for 1701-1775. The scanned yearly column adds up to 488,697, so at least one year is misread or misprinted (1717 looks wrong), and we use only the printed total.",
+  "Captives landed 1702-1775: island customs accounts give 497,736. SlaveVoyages, which adds voyages missing from the records, gives 555,425 for 1701-1775. Pitman's yearly list (1917), printed from a copy attached to a memorial of 1778, has the same total, but its years add up to only 488,765. For 1717 it has 1,775 and for 1722 3,469, where the 1789 Report has 7,551 and 8,469. We cannot tell who made the slips. Macpherson (1805) says that no year after 1702 fell as low as 2,200, which fits the Report and not Pitman. With the Report's figures the years come within about 700 of the printed total, which we use.",
   "Tacky's Revolt: Long counts 300 to 400 rebels killed or dead by suicide and about 1,000 killed, executed or transported in all. Vincent Brown (2020, seen only in a search result) gives more than 500 killed in battle, executed or driven to suicide, and another 500 transported. Whether it was one planned war or several linked risings is argued over.",
   "Sugar in 1768: 55,761 hogsheads (Edwards and Stewart) or 68,160 (Long).",
   "Taino population at contact: 60,000 is often repeated in reference works, but we found no evidence behind it and give no figure.",
-  "People sold on from Jamaica: the customs total of 137,114 for 1702-1775 counts everyone lawfully shipped out, without saying where. Other dossiers hold smaller Jamaican shipments: Central America in 1760 and Saint-Domingue in 1770-76 fall inside those years, and the second was smuggling that the accounts would miss. Do not add these to the total, or any of them to the SlaveVoyages landings, which count the same people on arrival from Africa."
+  "People sold on from Jamaica: the customs total for 1702-1775 is 137,014 in the 1789 Report, but 137,114 in Macpherson (1805) and Pitman (1917). We use the Report, because its yearly figures for people sent out add up to its total. That total counts everyone lawfully shipped out, without saying where. Other dossiers hold smaller Jamaican shipments: Central America in 1760 and Saint-Domingue in 1770-76 fall inside those years, and the second was smuggling that the accounts would miss. Do not add these to the total, or any of them to the SlaveVoyages landings, which count the same people on arrival from Africa.",
+  "How fast deaths outran births among enslaved people. Ward (1988) gives about 30 per 1,000 a year for the first half of the eighteenth century, 25 for the 1750s to 1770s and 16 for 1789-1808, a slow fall. Two other studies were seen only in search results. Sheridan (1983) is reported to give 36 per 1,000 for 1701-25 and 20 for 1776-1800, which also falls. Burnard (2023) is reported to give a rise, from 25 in 1726-50 to 34 in 1751-75. Later searches did not find these figures again, so treat them as unconfirmed. All three agree that the population could not keep up its numbers without new captives. We chart Ward because we could open the book.",
+  "Sugar in the late 1730s: Long's yearly table has 19,236 hogsheads for 1739, Edwards 33,155 hogsheads of 14 cwt for the same year. English customs averaged about 280,500 cwt a year from Jamaica in 1727-1730, or some 20,000 hogsheads of 14 cwt, which sits closer to Long. We show both.",
+  "Long's two columns are not the same measure. The years 1736-1752 are the whole export of Jamaica. The years 1756-1772 are London only. In 1772 London took 45,889 of the 69,451 hogsheads the Naval Officer recorded.",
+  "Free people of colour about 1760. A note under Pitman's population table says the total for 1762 \"includes 865 free negroes, Indians, and mulattoes\". His text gives the same 865 as an estimate for 1730, and 4,000 as Governor Lyttelton's report of 1763. The 865 belongs to 1730. Do not use it for 1762."
  ],
  "gaps": [
   "No count of the Taino before 1611 was found. Archaeological settlement surveys and the Seville archives (Cundall and Pietersz, Jamaica under the Spaniards, 1919) would help.",
   "No testimony by an enslaved or Maroon person was opened. Governor Hunter's 1733 examination of a man called Sarra, alias Ned (Colonial Office papers 137/21), and Thomas Thistlewood's diaries (1750-86), an overseer's record of routine violence and rape, are the obvious next sources.",
   "The peoples from whom captives came are not broken down here, because the local SlaveVoyages table gives origins only for the British Caribbean as a whole. A Jamaica query on slavevoyages.org would settle it.",
-  "The destinations of the 137,114 people re-exported between 1702 and 1775 are not in the customs list. The SlaveVoyages intra-American database would show them.",
+  "The customs list does not say where the 137,014 people sent out between 1702 and 1775 went. Borucki, Eltis and Wheat put Spanish America's share at 95 per cent before 1750 and 60 per cent after, mainly to Cartagena, Portobelo and Havana, from 722 voyages with a known destination. The shares of French and other British colonies were not found.",
   "The size of the smuggling trade is known only from guesses by governors and merchants.",
   "Average white wealth on the eve of the American Revolution, a well known estimate by Trevor Burnard, could not be confirmed. A search result reports only that he and co-authors found Jamaica about 1774 the most unequal pre-modern society yet measured.",
-  "The clauses of the Windward Maroon treaty of 1739 and Nanny's part in the war were not checked in a primary text."
+  "The clauses of the Windward Maroon treaty of 1739 and Nanny's part in the war were not checked in a primary text.",
+  "Jamaica's sugar by weight is known year by year only for 1727-1730 and 1773 to Britain, and for 1745-1751 to North America. The yearly weight sent to Britain in 1731-1772 is missing. Long's yearly hogsheads (1736-1752, and London only from 1756) are the nearest substitute.",
+  "Jamaica's casks of sugar for 1773 cannot be totalled. The Naval Officer's return, in the Assembly's report of 1792, shows 59,066 hogsheads to England and 2,012 to Scotland. The figure for America and the total are damaged in the scan. The \"453\" that can be read in the total row belongs to the smaller casks, the tierces, whose parts read as 6,192 + 711 + 550 = 7,453. A page image or another copy would settle it.",
+  "Nothing by year was found for 1705-1735, apart from 1722 and 1727-1730, or for 1753-1755. The shipping returns (C.O. 142) and Customs 3 at Kew are the places to look.",
+  "White people on the whole island between 1734 and 1768. We found no count. The totals for 1739 and 1768 are Long's servants multiplied by three, and those for 1746, 1754 and 1762 are round numbers (10,000, 12,000, 15,000). The white total for 1750 can only be drawn as a band of about 10,000 to 12,000. Lists for single parishes do survive: Pitman cites a table of whites and Black people on each estate in St Andrew's parish in 1753 (C.O. 137:28, Y 46, at the National Archives, Kew), which we have not seen.",
+  "How many white servants and how many Irish or Scots lived in Jamaica before 1700 was not found by nation. The servant lists in the Jamaica Archives and the parish returns at Kew (CO 1) should be tried.",
+  "The people who rose in 1669, 1676, 1685-86 and 1690 are named only when a price was set on them. No statement by any of them was found in the calendars. The council minutes in the Jamaica Archives may hold examinations."
  ]
 }

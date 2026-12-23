@@ -5,7 +5,7 @@
   "eco": 8,
   "life": 15,
   "rel": 15,
-  "moc": 4,
+  "moc": 6,
   "flw": 5,
   "evt": 13,
   "quo": 5
@@ -482,11 +482,12 @@
    "value": 161,
    "unit": "caciques",
    "scope": "Negrete, March 1793",
-   "note": "Search summary only; it named no page for the figure, though an encyclopedia article was among the results. It adds about 2,380 fighting men. Check before use.",
+   "note": "Barros Arana took the count from the acts of the meeting. With them came 16 elder captains, 11 messengers, 77 lesser captains and 2,380 young attendants. Barros Arana says the attendants came to share in the gifts.",
    "source_ids": [
-    "wiki_negrete"
+    "ba7"
    ],
-   "verification": "search_snippet"
+   "verification": "read_in_source",
+   "evidence": "Por parte de los indios concurrieron, según las actas del parlamento, 161 caciques, 16 capitanes ancianos i de respeto, 11 mensajeros, 77 capitanejos i 2,380 mocetones, o acompañantes que acudían a aquella fiesta para alcanzar su parte en los agasajos."
   },
   {
    "id": "mapuche_southern/obs/030",
@@ -592,7 +593,7 @@
    "rank": 3,
    "labour": "Pehuenche families",
    "destination": "Their own food",
-   "text": "Each Pehuenche community went up to the pine forests in late summer and autumn. Each owned its own piece of forest, as Spaniards owned vineyards.",
+   "text": "The Pehuenche spent late summer and autumn in the pine forests high in the mountains. Each of them owned a piece of forest, as Spaniards owned vineyards.",
    "source_ids": [
     "gay1"
    ],
@@ -665,12 +666,12 @@
    "id": "mapuche_southern/eco/008",
    "commodity": "captives sold as slaves",
    "from": 1570,
-   "to": 1683,
+   "to": 1679,
    "rank": 8,
    "labour": "Spanish soldiers and their Native allies seized people in raids",
    "destination": "Santiago and Lima",
    "text": "A judge wrote in 1610 that many more people had been stolen from the lands at peace and sold in Lima than had been captured in war.",
-   "recalled_part": "The end date is the latest usually given for the final ban; the chile dossier ends legal slavery in 1679, after a first order in 1674. Captives were still held under other names later. No total is known.",
+   "recalled_part": "The start date is approximate. The king ended legal slavery on 12 June 1679; the decrees are under the mother country. Captives were still held under other names later. No total is known.",
    "source_ids": [
     "gay2"
    ],
@@ -895,13 +896,14 @@
    "from": 1590,
    "to": 1610,
    "nature": "enslavement",
-   "text": "Governors gave prisoners into lifelong service and sold them in Santiago like slaves. A judge said this was unjust and against the king's own laws.",
-   "recalled_part": "Two years earlier the king had made it legal. See the Chile dossier for the 1608 decree and the bans that ended it.",
+   "text": "A judge wrote in 1610 that governors gave prisoners into lifelong service and sold them in Santiago like slaves. Many more people, he said, were stolen from the lands at peace and sold in Lima than were captured in war. He called this unjust and against the king's own laws.",
+   "recalled_part": "On 26 May 1608 the king had allowed people captured in the war to be enslaved. The Chile dossier has that decree and the bans that ended it.",
    "source_ids": [
     "gay2"
    ],
    "verification": "read_in_source",
-   "evidence": "los han dado y dan en servicio perpetuo y esclavitud y los han bajado y vendido en esta ciudad como si fueran esclavos"
+   "evidence": "los han dado y dan en servicio perpetuo y esclavitud y los han bajado y vendido en esta ciudad como si fueran esclavos y con este ne se han hurtado y llebado vendidos á Lima muchos mas de las tierras de paz que cojidos en la guerra siendo todo tan injusto y contra la voluntad y expresas leyes y ordenanzas de V. M.",
+   "note": "The judge, Gabriel de Celada, wrote from Santiago on 6 January 1610. Santiago is \"this city\" in the passage."
   },
   {
    "id": "mapuche_southern/rel/004",
@@ -957,18 +959,21 @@
   {
    "id": "mapuche_southern/rel/007",
    "parties": [
-    "Mapuche of four butanmapu",
+    "Mapuche of the plains, coast and foothills",
+    "Peoples of the Andes",
     "Spain"
    ],
-   "from": 1726,
-   "to": 1803,
+   "from": 1746,
+   "to": 1746,
    "nature": "treaty",
-   "text": "Parliaments became the normal way to deal with Spain. In 1746 caciques spoke for the plains, the coast, the foothills and the Andes. They confirmed the peace and agreed not to raid the lands of Buenos Aires.",
+   "text": "At Tapihue 198 caciques met the governor with over 2,000 followers. Speakers for the plains, the coast, the foothills and the Andes confirmed the peace of Negrete. The people of the Andes were bound not to raid Buenos Aires.",
    "source_ids": [
     "carvallo2"
    ],
    "verification": "read_in_source",
-   "evidence": "por el de los llanos habld él cacique Güentuguala, Melitaún, por el de la costa, Quirquigeru, por el subandino i Pilquegeru, por los habitantes de los Andes, i ra- tificaron la paz de Negrete, con las adiciones de que éstos no han de invadir las provincias de Buenos Aires"
+   "evidence": "concurrieron al campo de Tapihue ciento noventa i ocho caciques, con sus capitanejos, i mas de dos mil mocetones de tres butanmapus o cantones. Se abrid la asam- blea que durd tres dias, i por el de los llanos habld él cacique Güentuguala, Melitaún, por el de la costa, Quirquigeru, por el subandino i Pilquegeru, por los habitantes de los Andes, i ra- tificaron la paz de Negrete, con las adiciones de que éstos no han de invadir las provincias de Buenos Aires",
+   "recalled_part": "Meetings like this were the normal way to deal with Spain from 1726 to 1803.",
+   "note": "The passage says the followers came from three butanmapus, or cantons, but names speakers for four regions."
   },
   {
    "id": "mapuche_southern/rel/008",
@@ -980,7 +985,7 @@
    "from": 1740,
    "to": 1753,
    "nature": "mission",
-   "text": "Pampas at the Jesuit mission kept their own ways and went to Buenos Aires to trade for brandy. When the priests scolded them, they said they were not slaves of the Fathers.",
+   "text": "When the priests of the Jesuit mission scolded the Pampas, they said they were not slaves of the Fathers. Egged on by bad Spaniards, they went to Buenos Aires to buy brandy.",
    "recalled_part": "The southern missions were abandoned in the early 1750s under attack.",
    "source_ids": [
     "labrador"
@@ -1066,7 +1071,7 @@
    "from": 1780,
    "to": 1792,
    "nature": "war",
-   "text": "Pehuenche raiders killed the war leader Llanquitur at dawn. They took over two thousand horses and many women captive, five of them Spanish.",
+   "text": "Pehuenche raiders killed the war leader Llanquitur at dawn. They took over two thousand horses and many captive women. Five of these were Spanish women whom Llanquitur had with him.",
    "recalled_part": "Cruz gives no years for this. The dates are the usual ones for the wars of Llanquitur.",
    "source_ids": [
     "cruz"
@@ -1157,6 +1162,30 @@
    ],
    "verification": "read_in_source",
    "evidence": "la citada cédula minora de los 4,000 pesos que se daban á los caciques de agasajo, y manda S. M. que solo se les dé 4,500 pesos; y en juntas generales que me hicieron los caciques en todas las provincias se me quejaron con aquel orgullo y arrogancia nativa de su lengua que no habian recibido esta DOCUMENTOS. 295 merced, formando grave sentimiento de que se les quite lo que el Rey manda"
+  },
+  {
+   "id": "mapuche_southern/moc/005",
+   "from": 1679,
+   "to": 1683,
+   "text": "In 1679 the king freed everyone held as a slave from Chile and banned the enslavement of new captives. He also ordered the freed people shipped to Lima. In 1683 he cancelled the removal and spared them tribute for ten years from 1679.",
+   "source_ids": [
+    "recop",
+    "amunategui"
+   ],
+   "verification": "read_in_source",
+   "evidence": "en ade: lante con ningun pretexto, O moti- vo de justa guerra, ú otro qualquic- ra, ho puedan quedar por esclavos, ni venderse por tales los que se apre- hendicren en guerra, d fuera de clla, ni los que llaman de servidumbre, ni de la usanza, y todos los que ahora viven en esclavitud, y sus hijos , y descendientes queden con efecto libres De la libertad de los Indios. de todos tres géneros, de guerra, ser- vidumbre , y usanza : Mandamos que esto se pronuncie por ley general en los Reynos del Perú, y Nueva Espa ña, y se inserte en esta Recopilacion, Y para obviar el inconveniente de que los Indios de las dichas Provincias de Chile abusen de esta libertad, y vuel- van á la idolatría, y á incorporarse con los enemigos, mandamos á los Gober- nadores, que los hagan transportar á todos ¿la Ciudad de los Reyes [...] quien por cédula espedida en Madrid a 19 de mayo de 1683, revocó la traslación ordenada por él m.ismo; dispuso que los indios esclavos a quienes ha- bía dado la hbertad i estuviesen reducidos no pagasen tributo por el término de diez años contados desde 1679",
+   "note": "Decrees of 12 June 1679 and 19 May 1683. Some works date the end of legal slavery to 1683 (general knowledge), but that decree only cancelled the move to Lima."
+  },
+  {
+   "id": "mapuche_southern/moc/006",
+   "from": 1684,
+   "to": 1686,
+   "text": "The governor of Chile told the king in 1684 that the freed people were now \"deposited\" with the owners who had held them, for a daily wage. The king approved in 1686. The historian Amunátegui says this amounted to bringing slavery back.",
+   "source_ids": [
+    "amunategui"
+   ],
+   "verification": "read_in_source",
+   "evidence": "El presidente don José de Garro comunicaba al so- berano en carta de 18 de enero de 1684 «que había hallado ejecutadas las cédulas que estaban despacha- I.A ABOLICIÓN' DE LAS ENCOMIENDAS GN CHILE 42I das sobre la libertad de los indios apresados en la gue- rra»). Estaba mui bien; pero inmediatamente añadía: «que los había hallado depositados jeneralmente en las per- sonas que los poseían». ¿Se comprende lo que había sucedido? Se había variado la denominación de esclavos por la de depositados . A esto solo se había limitado todo lo que se había hecho en favor de la libertad concedida a los prisione- ros araucanos. Me equivoco; además de mudar el nombre de esclavos por el de depositados, se les había asignado un jor- nal, que, según se decía, se les pagaba puntualmente. [...] El rei, por cédula espedida en 19 de noviembre de 1686, aprobó esta indicación, que importaba el resta- blecimiento de la esclavitud."
   }
  ],
  "flows": [
@@ -1567,10 +1596,18 @@
    "url": "https://archive.org/details/historiajeneral11arangoog"
   },
   {
-   "id": "wiki_negrete",
-   "citation": "'Parliament of Negrete (1793)', Wikipedia, seen only as a search-result summary",
+   "id": "recop",
+   "citation": "Recopilación de leyes de los reynos de las Indias, vol. II (fourth printing; facsimile, Madrid, 1998), book VI, title 2, law 16",
+   "type": "primary",
+   "ref": "ia:aa.-vv.-recopilacion-de-leyes-de-los-reynos-de-las-indias.-tomo-ii-ocr-1998",
+   "url": "https://archive.org/details/aa.-vv.-recopilacion-de-leyes-de-los-reynos-de-las-indias.-tomo-ii-ocr-1998"
+  },
+  {
+   "id": "amunategui",
+   "citation": "Miguel Luis Amunátegui, Los precursores de la independencia de Chile, vol. II (Santiago, reprint of about 1910), quoting royal decrees of 1679 to 1696",
    "type": "secondary",
-   "url": "https://en.wikipedia.org/wiki/Parliament_of_Negrete_(1793)"
+   "ref": "ia:losprecursoresde02amun",
+   "url": "https://archive.org/details/losprecursoresde02amun"
   },
   {
    "id": "tellez",
@@ -1581,7 +1618,7 @@
  ],
  "disputes": [
   "How many people? Pietas listed 16,700 'indios' from the Biobío to the Valdivia district in 1729, plus 2,780 Pehuenche. The Chile dossier has 20,000 to 22,000 fighting men in 1740 and 95,504 people in 1796. The first set probably counts men only. At four or five people to each man, all three would fit a people of roughly 80,000 to 100,000. That is my reading, not a finding.",
-  "Smallpox of the 1550s: grantees claimed losses of 90 to 99 per cent on their own grants, and Quiroga said more than half of all. Both reached us through later writers. The Chile dossier's estimate of 705,000 to 900,000 people in 1550 cannot be tested against any count.",
+  "Smallpox of the 1550s: grantees claimed losses of 90 to 99 per cent on their own grants, and Quiroga said more than half of all. Both reached us through later writers. Modern estimates for about 1550, such as José Bengoa's half a million for the Araucanía (chile/obs/051), cannot be tested against any count.",
   "Cacapol's strength: the Río de la Plata dossier gives him at least 1,000 men in the war of 1740, and some said 4,000. Falkner says his own people could hardly raise 300. The larger number was an alliance.",
   "Pampas numbers: Azara guessed at most 400 fighting men about 1800. Falkner gave the Taluhet hardly 200, or 500 at most with their allies, a generation earlier. The names cover different groups.",
   "Wild or stolen? In January 1783 the cacique Guchumpilqui said his people took wild cattle from the open plain and hurt nobody. The Spanish pilot Villarino, looking at the same 8,000 animals, said all were branded. Both had reasons to say so.",
@@ -1590,7 +1627,7 @@
  ],
  "gaps": [
   "No letter or speech set down by the people themselves was found. José Manuel Zavala's edition of 48 parliament records, 1593 to 1803, holds the fullest set of their recorded words and a statistical table of the meetings. It could not be opened.",
-  "No total was found for people enslaved between about 1570 and the final bans (1679 in the chile dossier, 1683 by another usual dating). Jaime Valenzuela Márquez, who worked on Santiago baptism records, says the size of the trade is hard to fix (search result only).",
+  "No total was found for people enslaved between about 1570 and the ban of 1679. Jaime Valenzuela Márquez, who worked on Santiago baptism records, says the size of the trade is hard to fix (search result only).",
   "There is no yearly series for the poncho, cattle or salt trade. Every figure here is one sighting or one writer's guess.",
   "No usable count of the Tehuelche or Pampas exists, only camps seen and fighting men guessed at.",
   "Eduardo Téllez Lúgaro discusses a mission count of 10,188 Pehuenche in 29 communities (search result only; year not seen). He says it is full of gaps. It is far above Pietas's 2,780 of 1729, which probably counted men.",

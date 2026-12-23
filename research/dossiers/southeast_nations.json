@@ -24,7 +24,8 @@
    "scope": "Cherokee nation",
    "note": "English trade census. Mooney says thirty towns, but that is only the Middle group. The census as Crane prints it has 19 Upper, 30 Middle and 11 Lower towns, 60 in all. Its own total is wrongly given as 11,530; the parts add to 11,210.",
    "source_ids": [
-    "mooney"
+    "mooney",
+    "crane"
    ],
    "verification": "read_in_source",
    "evidence": "In 1715, according to a trade census compiled by Governor Johnson of South Carolina, the tribe had thirty towns, with 4,000 warriors and a total population of 11,210.",
@@ -186,15 +187,27 @@
    "metric": "fighting men",
    "group": "indigenous",
    "year": 1760,
-   "value": 3605,
+   "value": 3655,
    "unit": "men",
    "scope": "Creek confederacy, Upper and Lower towns",
-   "note": "Town census. Upper towns 2,575, Lower towns 1,030.",
+   "note": "French list of men by town: Upper towns 2,625, with 100 Shawnee, 40 Chickasaw and 20 Natchez among them, and Lower towns 1,030. Swanton dates it to about 1760; the printed list has no date and was sent on in January 1764. Swanton's town table prints 3,605 for it, which is a slip. The list itself and his other table say 3,655.",
    "source_ids": [
-    "swanton73"
+    "missprov1",
+    "swanton73",
+    "swanton73b"
    ],
    "verification": "read_in_source",
-   "evidence": "Total of Upper towns Lower towns . . 1,306 757 865 398 2, 575 1,030 1,390 770 M70 2,500 1,105 8 1,111 M30 14, 325 7,408 Grand total 2,063 1,263 3,605 i 2, 160 1« 1.185 3,605 '\"1,541 21, 733"
+   "evidence": "440 805 1220 100 40 20 1030 3655 Endorsed (29.) Names of the Villages — inhabited by the Creek —Indians & the N° in each — Village. — in Majr Farmar 's letter —of 24th jany 1764.",
+   "more_evidence": [
+    {
+     "source_id": "swanton73",
+     "evidence": "Total of Upper towns Lower towns . . 1,306 757 865 398 2, 575 1,030 1,390 770 M70 2,500 1,105 8 1,111 M30 14, 325 7,408 Grand total 2,063 1,263 3,605 i 2, 160 1« 1.185 3,605 '\"1,541 21, 733"
+    },
+    {
+     "source_id": "swanton73b",
+     "evidence": "1758 3,000 10,500 1760 3,655 12,792 1761 2,500 8,750"
+    }
+   ]
   },
   {
    "id": "southeast_nations/obs/012",
@@ -253,7 +266,7 @@
    "value": 3605,
    "unit": "men",
    "scope": "Creek confederacy, Upper and Lower towns",
-   "note": "Marbury's town list. Upper towns 2,500, Lower towns 1,105. The total equals that of 1760 in the printed table.",
+   "note": "Marbury's town list, as printed by Swanton; the list itself was not seen. Upper towns 2,500, Lower towns 1,105. Swanton's table gives the same total for 1760, but that is his slip for 3,655, so the match means nothing.",
    "source_ids": [
     "swanton73"
    ],
@@ -1455,7 +1468,13 @@
     "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "Then, at Tugaloo, headquarters of the peace party, sud¬ denly the war-whoop was raised and the Creek emissaries were put to the knife."
+   "evidence": "Then, at Tugaloo, headquarters of the peace party, sud¬ denly the war-whoop was raised and the Creek emissaries were put to the knife.",
+   "more_evidence": [
+    {
+     "source_id": "crane",
+     "evidence": "Late in January it was known that a dozen Creek headmen had ar¬ rived."
+    }
+   ]
   },
   {
    "id": "southeast_nations/evt/006",
@@ -1772,19 +1791,34 @@
    "type": "primary",
    "ref": "ia:civilpoliticalhi00hayw",
    "url": "https://archive.org/details/civilpoliticalhi00hayw"
+  },
+  {
+   "id": "missprov1",
+   "citation": "Dunbar Rowland, ed., Mississippi Provincial Archives, 1763-1766: English Dominion, vol. 1 (Nashville, 1911), 94-97: French list of the Creek towns and their men, sent by Major Robert Farmar on 24 January 1764",
+   "type": "primary",
+   "ref": "ia:mississippiprovi01missuoft",
+   "url": "https://archive.org/details/mississippiprovi01missuoft"
+  },
+  {
+   "id": "swanton73b",
+   "citation": "John R. Swanton, Early History of the Creek Indians and Their Neighbors (Washington, 1922), another scan of the same book, in which the population table on p. 442 can be read",
+   "type": "secondary",
+   "ref": "ia:earlyhistorycre02swangoog",
+   "url": "https://archive.org/details/earlyhistorycre02swangoog"
   }
  ],
  "disputes": [
   "Choctaw numbers. A French officer guessed 10,000 fighting men in 1728 (Louisiana dossier). Swanton's table of estimates runs from 700 (1715) to 21,500 (1764). Romans, who walked the towns in 1771, found about 2,600. Adair says the true number was not half what the French reported. Swanton settles on about 15,000 people through the century.",
   "Creek numbers in the 1770s. The Georgia dossier has 4,000 gunmen and 12,000 people in 1773 (Governor Wright, three people to each gunman). Romans and Adair both say 3,500 men. Swanton multiplies by 3.5, which would give about 12,250. Alexander McGillivray claimed 5,000 to 6,000 gunmen about 1790; the 1792 town list has 3,605.",
-  "Did the Creeks double? Adair was told they had doubled in thirty years. The town lists rise from 2,063 men (1738) to 3,605 (1760), but the 1750 list has 1,263 and is clearly incomplete, so part of the rise may be better counting.",
+  "Did the Creeks double? Adair was told they had doubled in thirty years. The town lists rise from 2,063 men (1738) to 3,655 (about 1760), but the 1750 list has 1,263 and is clearly incomplete, so part of the rise may be better counting.",
   "Cherokee smallpox of 1738-39. Adair says it killed almost half the nation. The Georgia dossier has Oglethorpe's 'over a thousand' dead of smallpox and rum. The town and warrior lists cannot settle it.",
   "Cherokee men in 1708. The report printed by Rivers says 'at least 500 men' in 60 towns. The 1715 census has 4,000 men in 60 towns (Mooney and Royce say 30, which is only the Middle group). 500 is probably a slip for 5,000, so it is not entered as an observation.",
   "Cherokee numbers after 1761. Traders told Adair 2,300 warriors. Governor Wright of Georgia said 3,000 gunmen and 9,000 people in 1773 (Georgia dossier).",
   "Catawba decline. 240 men in 1755 (Mooney), about 300 a few years before the smallpox and 60 in 1761 (Governor Dobbs, North Carolina dossier), then little over 100 in Adair's book of 1775. The dip to 60 was right after the epidemic and probably missed people who had left the towns.",
   "Chickasaw about 1770. Romans says 250 gunmen, Adair 450, John Stuart 500 (1764) and Purcell 575 (1780). Romans looks too low.",
   "Why the Natchez rose in 1729. French writers blame an officer who demanded a village site. Natchez refugees told Adair about an unpaid buckskin tax, and he adds that the Chickasaw and English traders urged them on. The French blamed the English too, but Adair had his own reasons to boast of Chickasaw influence.",
-  "Fighting men are not population. Multipliers in use run from 3 (Wright) to 3.5 (Swanton). War losses and adoption change the ratio, so totals built this way are rough."
+  "Fighting men are not population. Multipliers in use run from 3 (Wright) to 3.5 (Swanton). War losses and adoption change the ratio, so totals built this way are rough.",
+  "The Creek list of about 1760. The list as printed in 1911 adds up to 3,655 men, and its seven group totals agree with its towns. Swanton's town table prints 3,605 (Upper towns 2,575), the same total as Marbury's list of 1792. His population table prints 3,655. We use the list. The two years do not share a total."
  ],
  "gaps": [
   "No source here was written by a Cherokee, Creek, Choctaw, Chickasaw, Catawba or Natchez person in their own language. Speeches passed through interpreters and clerks who had an interest in the result.",

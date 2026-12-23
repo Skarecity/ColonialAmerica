@@ -12,7 +12,7 @@
  },
  "name": "Boundary and place data for the atlas",
  "kind": "theme",
- "summary": "No single map file covers the colonial Americas. The best one, HGIS de las Indias, gives dated borders and some 13,000 places for Spanish America, but only from 1701 to 1808. Newberry's county atlas is dated to the day from 1629, but only inside today's United States. DECM reaches back to 1577 for New Spain. No open borders were found for Brazil, New France or the Caribbean. Natural Earth supplies a free modern base of coast and rivers. The deeper problem is not missing files. Paullin's 1932 atlas refused to map colonial claims, because before 1763 governments kept them vague on purpose. Treaties divided land that neither side held. Native nations, who controlled most of it, appear in these sets as a blank, a single date or an undated outline. Files with the clearest edges can therefore mislead most. Several licences conflict, and no dataset could be opened here, so each needs checking before release.",
+ "summary": "No single map file covers the colonial Americas. The best one, HGIS de las Indias, gives dated borders and some 13,000 places for Spanish America, but only from 1701 to 1808. Newberry's county atlas is dated to the day from 1629, but only inside today's United States. DECM reaches back to 1577 for New Spain. No open borders were found for Brazil, New France or the Caribbean. Natural Earth supplies a free modern base of coast and rivers. The deeper problem is not missing files. Paullin's 1932 atlas refused to map colonial claims, because before 1763 governments kept them vague on purpose. Treaties divided land that neither side held. Native nations, who controlled most of it, appear in these sets as a blank, a single date or an undated outline. Files with the clearest edges can therefore mislead most. Several licences conflict. Only Newberry's files and the licence or read-me texts of three other sets could be opened here, so the rest need checking before release.",
  "observations": [
   {
    "id": "geodata_boundaries/obs/001",
@@ -102,11 +102,13 @@
    "high": 2000,
    "unit": "years; low is the first year covered, high the last",
    "scope": "Newberry U.S. Historical Counties",
-   "note": "From 4 March 1629. Virginia before that date is missing. Only the area of today's fifty states.",
+   "note": "First shape: Massachusetts, 4 March 1629. New Plymouth follows in 1630. Virginia has nothing before 31 December 1634, though the colony began in 1607. Only the area of today's fifty states. Read from the file itself.",
    "source_ids": [
-    "ahcb_counties"
+    "ahcb_counties",
+    "loc_newberry"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "evidence": "Beginning_Date: 16290304; Ending_Date: 20001231"
   },
   {
    "id": "geodata_boundaries/obs/007",
@@ -116,11 +118,13 @@
    "value": 17727,
    "unit": "polygons",
    "scope": "Newberry U.S. Historical Counties",
-   "note": "One shape for every version of every county, 1629-2000.",
+   "note": "One shape for every version of every county, 1629-2000. The file was opened and has 17,727 rows. Of these, 1,160 begin before 3 September 1783 and 1,931 before 1801.",
    "source_ids": [
-    "ahcb_counties"
+    "ahcb_counties",
+    "loc_newberry"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "evidence": "17727 polygons, 751.427 MB"
   },
   {
    "id": "geodata_boundaries/obs/008",
@@ -131,11 +135,13 @@
    "high": 2000,
    "unit": "years; low is the first year covered, high the last",
    "scope": "Newberry U.S. Historical States and Territories",
-   "note": "It starts on 3 September 1783, so it holds no colony outlines. Those must be built from the counties.",
+   "note": "It starts on 3 September 1783, so it holds no colony outlines. The file was opened and has 220 rows. Colony areas before that date must be built from the counties, and the makers warn that this cannot give the full extent of colonial borders and claims.",
    "source_ids": [
-    "ahcb_states"
+    "ahcb_states",
+    "loc_newberry"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "evidence": "The U.S. Historical Counties dataset therefore cannot be used to create polygons for the full extent of colonial boundaries and claims."
   },
   {
    "id": "geodata_boundaries/obs/009",
@@ -203,11 +209,13 @@
    "value": 752,
    "unit": "polygons",
    "scope": "U.S. Forest Service layer of land cessions, from Royce",
-   "note": "Only cessions to the United States, so nothing sold to or taken by a colony. The count of 752 was not found again on a second search; read it from the file.",
+   "note": "Not settled: count the layer before using this number. The Forest Service's own description gives 752. Two search summaries of the same metadata file also showed 718, apparently as its count of shapes, but several later searches did not. The description says seven cessions have no shape yet (numbers 47, 65, 128, 129, 130, 543 and 690). Royce's printed list numbers its cessions up to 720, which would leave 713, nearer to 718. We could not open the file. Only cessions to the United States, so nothing sold to or taken by a colony.",
    "source_ids": [
-    "royce_fs"
+    "royce_fs",
+    "royce_schedule"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "snippet": "links attribute information to 752 polygon features"
   },
   {
    "id": "geodata_boundaries/obs/014",
@@ -217,11 +225,12 @@
    "value": 3,
    "unit": "classes",
    "scope": "historical-basemaps, border precision field",
-   "note": "1 approximate, 2 moderately precise, 3 set by international law, as the project's page describes it. Another site states the order in reverse.",
+   "note": "1 approximate, 2 moderately precise, 3 set by international law. Read in the project's own read-me file. Another site gives the order in reverse; the project's file is the one to follow.",
    "source_ids": [
     "hist_basemaps"
    ],
-   "verification": "search_snippet"
+   "verification": "search_snippet",
+   "evidence": "1 (approximate), 2 (moderately precise) and 3 (determined by international law)"
   },
   {
    "id": "geodata_boundaries/obs/015",
@@ -683,7 +692,7 @@
    "ref": "ia:atlasofhistorica00paul",
    "url": "https://archive.org/details/atlasofhistorica00paul",
    "coverage": "Area of the present United States. Boundary plates 1607-1927, colonial grants 1603-1732 (plates 42, 43A), European possessions after 1763 (41A) and 1774 (46A), tribes about 1650 (33), Indian cessions 1750-1890 (47A), settled areas 1660-1790 (60), colonial towns 1650-1775 (61A-D).",
-   "licence": "The printed volume carries a 1932 Carnegie Institution copyright notice. Whether it was renewed was not checked, so clear this before tracing its plates. No licence was found for the digital edition.",
+   "licence": "The printed volume carries a 1932 Carnegie Institution copyright notice (registered 19 October 1932, number A 56885). No renewal was found in the printed copyright catalogues for 1959 to 1961, books and maps, so the United States copyright appears to have ended in October 1960. See disputes. Other countries count from the authors' deaths, which was not checked. No licence was found for the digital edition, so trace from the archive.org scan.",
    "access": "Full text and page scans on archive.org (opened). Georeferenced plates at the University of Richmond (source paullin_digital, search results only)."
   },
   {
@@ -713,7 +722,7 @@
    "ref": "ia:europeantreaties04daveuoft",
    "url": "https://archive.org/details/europeantreaties04daveuoft",
    "coverage": "Treaties 1716-1815. Prints only selected articles: for Madrid (1750) and San Ildefonso (1777) it omits the articles that trace the line on the ground.",
-   "licence": "Published in 1937; copyright renewal not checked, so do not reprint its translations without checking. The treaty texts themselves are free. The archive.org record wrongly gives 1917.",
+   "licence": "Published in 1937. We found no copyright notice in the scanned text. We found no renewal in the printed lists for January 1964 to June 1966 (Project Gutenberg 11829 to 11833). That is a search of scanned pages, not proof, so check with the Copyright Office before reprinting its translations at length. The treaty texts themselves are free. The archive.org record wrongly gives 1917.",
    "access": "Opened on archive.org."
   },
   {
@@ -828,18 +837,18 @@
    "citation": "Newberry Library, Atlas of Historical County Boundaries: U.S. Historical Counties",
    "type": "dataset",
    "url": "https://digital.newberry.org/ahcb/documents/US_HistCounties_Metadata2.htm",
-   "coverage": "Every county or equivalent in the area of the fifty United States, dated to the day, from 4 March 1629 to 31 December 2000.",
-   "licence": "Two statements. Newberry's download page: Creative Commons Attribution-NonCommercial-ShareAlike. A Zenodo record (ahcb_zenodo): released under CC0 in 2019 when the files were given to the Library of Congress.",
-   "access": "Free shapefile. Seen only in search results, not opened."
+   "coverage": "Every county or equivalent in the area of the fifty United States, dated to the day, from 4 March 1629 to 31 December 2000. Land outside any county is included as 'non-county area' shapes, except large parts of western Virginia, New York and seventeenth-century New England, which are left as holes. South Carolina's counties, parishes and districts overlap: filter by type.",
+   "licence": "CC0, no rights reserved, by the Library of Congress record (loc_newberry, opened) and by Newberry's own question page (search result). The files still contain an older notice, Attribution-NonCommercial-ShareAlike, which Newberry's download page calls out of date (search result). See disputes.",
+   "access": "Free shapefile. The Library of Congress copy was opened: tables, read-me and metadata read, shapes not drawn."
   },
   {
    "id": "ahcb_states",
    "citation": "Newberry Library, Atlas of Historical County Boundaries: U.S. Historical States and Territories",
    "type": "dataset",
    "url": "https://digital.newberry.org/ahcb/documents/US_HistStateTerr_Metadata2.htm",
-   "coverage": "States and territories, 3 September 1783 to 31 December 2000. Leaves out many of the conflicting claims of the original 13 colonies and has known overlaps.",
+   "coverage": "States and territories, 3 September 1783 to 31 December 2000, in 220 rows. Leaves out many of the conflicting claims of the original 13 colonies and has known overlaps.",
    "licence": "As for ahcb_counties.",
-   "access": "Free shapefile. Seen only in search results, not opened."
+   "access": "Free shapefile. The Library of Congress copy was opened: table and metadata read, shapes not drawn."
   },
   {
    "id": "ahcb_zenodo",
@@ -848,7 +857,7 @@
    "url": "https://zenodo.org/records/7080770",
    "coverage": "The Newberry county files converted to topology.",
    "licence": "Its record says Newberry released the shapefiles under CC0 'No Rights Reserved' in 2019.",
-   "access": "Seen only in search results, not opened."
+   "access": "Abstract read through OpenAlex; the page and files were not opened."
   },
   {
    "id": "ohm_newberry",
@@ -873,18 +882,18 @@
    "type": "dataset",
    "url": "https://www.naturalearthdata.com/about/",
    "coverage": "The modern world at 1:10m, 1:50m and 1:110m: coast, rivers, lakes, present-day countries. No historical borders.",
-   "licence": "Public domain. No permission or credit needed, as the holder states.",
-   "access": "Free download. Seen only in search results, not opened."
+   "licence": "\"All versions of Natural Earth raster + vector map data found on this website are in the public domain.\" The file adds that no permission or credit is needed. Read in LICENSE.md of the makers' GitHub repository (nvkelso/natural-earth-vector).",
+   "access": "Free download. Licence file opened; the map files were not."
   },
   {
    "id": "hist_basemaps",
    "citation": "André Ourednik, historical-basemaps, GitHub",
    "type": "dataset",
    "url": "https://github.com/aourednik/historical-basemaps",
-   "coverage": "World snapshots, one GeoJSON file per chosen year. Search results confirm 1492, 1600, 1700 and 1783 in our period. The full list is in the repository's index file, which was not seen.",
-   "licence": "GPL-3.0 according to repository trackers. The LICENSE file was not seen.",
-   "access": "Free download. Seen only in search results, not opened.",
-   "caution": "The project calls itself work in progress and advises checking against other sources before academic use. The maintainer accepts that coastlines are off in many places."
+   "coverage": "World snapshots, one GeoJSON file per chosen year. In our period the index file lists 1492, 1500, 1530, 1600, 1650, 1700, 1715, 1783 and 1800.",
+   "licence": "GNU General Public License, version 3. Read in the repository's LICENSE file.",
+   "access": "Free download. Read-me, licence and index files opened; the maps were not.",
+   "caution": "The read-me calls the project work in progress and says to check it against other sources before academic use. Its precision suits world or continent scale. The maintainer accepts that coastlines are off in many places (search result)."
   },
   {
    "id": "native_land",
@@ -902,8 +911,8 @@
    "type": "dataset",
    "url": "https://doi.org/10.1038/s41597-025-04516-9",
    "coverage": "More than 1,600 states worldwide, 3400 BCE to 2024 CE. With rare exceptions, entities of at least 5,000 square km that lasted at least 50 years.",
-   "licence": "The paper is CC BY. The dataset's own licence file was not seen.",
-   "access": "One GeoJSON file on GitHub and Zenodo. Abstract read through OpenAlex; the rest seen in search results."
+   "licence": "Creative Commons Attribution 4.0 (CC BY 4.0). Read in LICENSE.md of the makers' GitHub repository. Credit the makers, link the licence and say what was changed. The paper is also CC BY.",
+   "access": "One GeoJSON file of about 14,000 records on GitHub (Seshat-Global-History-Databank/cliopatria) and Zenodo. Read-me and licence file opened and abstract read through OpenAlex; the map file was not opened."
   },
   {
    "id": "decm",
@@ -951,11 +960,11 @@
   },
   {
    "id": "royce_fs",
-   "citation": "U.S. Forest Service, Tribal Lands Ceded to the United States, from Charles C. Royce's schedule and 67 maps (1897 report)",
+   "citation": "U.S. Forest Service, Tribal Lands Ceded to the United States, from Charles C. Royce's schedule and 67 maps (Eighteenth Annual Report, for 1896-97)",
    "type": "dataset",
    "url": "https://catalog.data.gov/dataset/tribal-lands-ceded-to-the-united-states-feature-layer",
-   "coverage": "Land cessions to the United States, 1784 or 1787 to 1894. Not the cessions made to colonies.",
-   "licence": "CC BY 4.0 on data.gov.",
+   "coverage": "Land cessions to the United States, 1784 to 1894. Not the cessions made to colonies. Seven cessions have no shape.",
+   "licence": "Two statements, both seen only in search results: CC BY 4.0 on data.gov, CC0 in the Forest Service's own metadata.",
    "access": "Shapefile, GeoJSON, KML, CSV. Seen only in search results, not opened."
   },
   {
@@ -975,32 +984,73 @@
    "coverage": "Nearly 700 maps from the 1932 atlas, most of them georectified.",
    "licence": "No licence found.",
    "access": "Seen only in search results, not opened."
+  },
+  {
+   "id": "loc_newberry",
+   "citation": "Library of Congress, Atlas of Historical County Boundaries (Newberry Library), dataset record 2018487899 and its two zip files, United States and separate states",
+   "type": "dataset",
+   "url": "https://www.loc.gov/item/2018487899/",
+   "coverage": "The Newberry county and state shapefiles, downloaded by the Library of Congress on 8 January 2019.",
+   "licence": "Rights line on the record: \"Creative Commons CC0 'No Rights Reserved' license.\" The read-me and metadata inside the zip still say Attribution-NonCommercial-ShareAlike and date from 2011.",
+   "access": "Free download of 1.1 GB (United States) and 2.1 GB (states). Record, tables and metadata opened."
+  },
+  {
+   "id": "cce1933",
+   "citation": "Library of Congress, Copyright Office, Catalog of Copyright Entries, Part 1, Group 1, Books, new series, vol. 30 (1933), entry 6493",
+   "type": "primary",
+   "ref": "ia:catalogofcopyrig301libr",
+   "url": "https://archive.org/details/catalogofcopyrig301libr",
+   "coverage": "The copyright registration of Paullin's atlas.",
+   "licence": "United States government publication, public domain.",
+   "access": "Opened on archive.org."
+  },
+  {
+   "id": "cce_renewals",
+   "citation": "Library of Congress, Copyright Office, Catalog of Copyright Entries, third series, renewal lists for Books, January 1959 to December 1961, and Maps and Atlases, 1959 to 1961",
+   "type": "primary",
+   "ref": "gut:11822",
+   "url": "https://www.gutenberg.org/ebooks/11822",
+   "coverage": "Renewals that would cover works of 1932. The reference is the book list for July to December 1960. The others are on archive.org: catalogofcopyrig3131libr, 3131lib, 3141lib, 3141libr, 3151lib and 3151libr for books; catalogofcopyrig3136libr, catalogofcopyri3146libr and catalogofcopyri3156libr for maps.",
+   "licence": "United States government publication, public domain.",
+   "access": "Opened and searched as scanned text."
+  },
+  {
+   "id": "royce_schedule",
+   "citation": "Charles C. Royce, Indian Land Cessions in the United States, in Eighteenth Annual Report of the Bureau of American Ethnology, 1896-97, part 2 (Smithsonian Institution)",
+   "type": "secondary",
+   "ref": "ia:annualreportofbu218smit",
+   "url": "https://archive.org/details/annualreportofbu218smit",
+   "coverage": "The printed list behind royce_fs. First entry: Fort Stanwix, 22 October 1784, the Six Nations. Last entries: August 1894.",
+   "licence": "United States government publication of the 1890s, public domain.",
+   "access": "Opened on archive.org. Text read, maps not viewed."
   }
  ],
  "disputes": [
-  "Newberry licence. The library's download page says Attribution-NonCommercial-ShareAlike. A Zenodo record says the library released the files under CC0 in 2019, and OpenHistoricalMap treats them as CC0. The Library of Congress page (loc.gov/item/2018487899) did not settle it. Get this in writing or use the copy that states CC0.",
+  "Newberry licence: settled as CC0. The Library of Congress record for its copy (loc.gov/item/2018487899, opened) gives CC0, 'No Rights Reserved'. A Zenodo record says Newberry released the files that way in 2019 when it gave them to the Library of Congress. Newberry's own question page also says CC0, and its download page calls the older licence in some files out of date (both seen only in search results). That older notice, Attribution-NonCommercial-ShareAlike, is still inside the files. Use the Library of Congress copy, keep its rights line with the date, and credit Newberry. A written line from Newberry is only worth asking for if the atlas becomes commercial.",
   "Native Land licence. The API metadata says CC0. The terms say no storing or sharing without permission, and the organisation says territories are leaving the API. The safe reading is: ask first, and link out rather than copy.",
-  "historical-basemaps licence. Repository trackers say GPL-3.0. A third-party page that reuses the maps says CC BY 4.0. If it is GPL-3.0, a derived file may have to carry the same licence.",
-  "historical-basemaps precision field. The project's page, as search results show it, runs from 1 (approximate) to 3 (set by law). A third-party page says 1 is high and 3 approximate. Read the file itself before styling by this field.",
+  "historical-basemaps licence: settled as GPL version 3, read in the repository's own LICENSE file. A third-party page that reuses the maps says CC BY 4.0; do not rely on it. A file derived from these maps may have to carry the same licence.",
+  "historical-basemaps precision field: settled. The project's read-me runs from 1 (approximate) to 3 (set by international law). A third-party page has it the other way round.",
   "HGIS counts. The World Historical Gazetteer lists 13,258 places and 892 territories. The project's interim report gave 13,214 places and about 1,400 territories. The Harvard files were not opened to check.",
-  "Start of the Royce cessions layer. One search result says 1787, another 1784. Paullin puts the first cession to the federal government in 1784.",
+  "Start of the Royce cessions layer: settled as 1784. Royce's printed list opens with Fort Stanwix, 22 October 1784, and Paullin also puts the first cession to the federal government in 1784. One search result says 1787, which does not match the printed list.",
+  "Number of shapes in the Royce cessions layer: open. The Forest Service's description says 752 polygon features. Two search summaries of the same metadata file also showed 718, apparently in its section on shapes; several later searches did not show it as a count. Neither was read in the file, which we could not open. Count layer 0 of EDW_TribalCessionLands_01 before using either.",
   "Destroyed or dispersed. Paullin's 1932 notes to his map of 1650 say the Hurons (Wendat) 'had been destroyed and driven from their native region', and that the Arawak 'had been destroyed in Cuba' except for a small number in the east. The great_lakes and taino_kalinago dossiers show both peoples survived. Do not copy his labels.",
   "Paullin calls the Mississippi in 1763, north of 31 degrees, the first undisputed international boundary on the continent. That is true only between European crowns. His own introduction speaks of 'the Indian's shadowy claims, which in the long run were easily swept aside'. The atlas is careful about lines and dismissive about people.",
   "Where Tordesillas fell. Davenport reckons about 46 degrees west. She adds that early sixteenth-century maps put it west of Newfoundland. Draw a band, not a line.",
   "Length of the Mason-Dixon survey. Gannett says about 241 miles. Other accounts give about 233 (recalled, not checked). They may measure from different points.",
-  "HGIS levels. The deposit's record says 11 but lists 12, and the project's page says 12. The prior_art dossier uses 12."
+  "HGIS levels. The deposit's record says 11 but lists 12, and the project's page says 12. The prior_art dossier uses 12.",
+  "Paullin's 1932 atlas: is it still in copyright? Apparently not in the United States. It was registered on 19 October 1932, number A 56885, so it had to be renewed by October 1960. We searched the printed renewal lists for books and for maps, 1959 to 1961, under Paullin, Wright, the Carnegie Institution, the title and the number, and found nothing. Books registered with neighbouring numbers do appear there as renewed, such as A 56893. A forum comment says the same. This is a search of scanned pages, not a Copyright Office search. Other countries may still protect it."
  ],
  "gaps": [
   "Spanish America before 1701. HGIS starts in 1701 and nothing found covers the first two centuries as a whole. DECM covers New Spain from 1577. LOGAR has towns, not borders, for the audiencias of Lima and Charcas. No set was found for New Granada, Quito, Chile, the Río de la Plata or the Spanish islands. Peter Gerhard's three guides to New Spain would settle much of Mexico (recalled).",
   "Brazil, all centuries. No open file of captaincy borders was found. Cintra's redrawing of the 1534-1536 captaincies exists as an article. Ask him, or the Universidade de Brasília team, for the shapes.",
   "Caribbean, 1500-1800. No dated polygon set was found. Most islands need only the modern coast and a table of who held them when. Hispaniola, St Martin and St Kitts were shared and need lines drawn by hand.",
   "New France, Acadia, Louisiana, Newfoundland, Hudson Bay and Russian America. No open colonial boundary file was found. One search was made for seigneuries and none for Russian America. The Historical Atlas of Canada, volume 1, is the place to look (recalled).",
-  "The thirteen colonies. Newberry's state file starts in 1783, so colony outlines before that must be dissolved from its counties. Virginia from 1607 to 1629 is missing. Land outside any county may be missing too: how the file treats it was not checked.",
+  "The thirteen colonies. Newberry's state file starts in 1783, so earlier outlines must be dissolved from its counties. That shows where counties and mapped non-county land lay, not what a colony claimed, and the makers say so. First shapes: Massachusetts 1629, New Plymouth 1630, Virginia 31 December 1634, Maryland 1638, Rhode Island 1644, Connecticut 1662, North Carolina and New York 1665, Delaware 1673, New Jersey 1676, New Hampshire 1679, Pennsylvania 1681, South Carolina 1682, Georgia 1758. Anything earlier, including Virginia from 1607, New Netherland and New Sweden, is missing.",
   "Native territories. No open, dated set of polygons was found for any region. Native Land shows present-day statements without dates and needs permission. Paullin's plate 33 is one moment, 1650, for the United States only. Nimuendajú's map of Brazil mixes centuries. HGIS marks 'frontiers/uncontrolled areas' for 1701-1808, which names what Spain did not hold, not who did.",
   "Land cessions before 1750. Paullin gave up on mapping them because many documents are lost. The Forest Service layer starts only with the United States. Colonial sales and seizures have to come from the deeds quoted in the colony dossiers.",
   "The lines of 1750 and 1777 on the ground. Davenport prints only selected articles. The full texts of both treaties would give the rivers and ridges to trace.",
   "Physical base. Natural Earth shows the coast and rivers of today. Modern reservoirs must be removed and lost water such as the lakes around Mexico City put back (recalled, not checked in the files).",
-  "Licences and file contents. No dataset host could be opened from here. Before release someone must open each deposit, save its licence text, and confirm the years, especially historical-basemaps' index file and the Harvard Dataverse terms."
+  "Licences and file contents. Opened here: Newberry's files (Library of Congress copy), and the licence or read-me files of Natural Earth, historical-basemaps and Cliopatria. Not opened: HGIS de las Indias, whose Harvard site was down each time we tried, DECM, LOGAR, the Atlas Digital da América Lusa, OpenGazAm, Native Land, the Richmond edition of Paullin and the Forest Service cessions. Before release someone must open each deposit, save its licence text and confirm the years."
  ],
  "coverage_matrix": [
   {
@@ -1063,7 +1113,7 @@
     "gannett"
    ],
    "status": "thin",
-   "text": "Charter texts only. Show as claims."
+   "text": "Charter texts only. Show as claims. Virginia stays without shapes until the end of 1634."
   },
   {
    "region": "Thirteen colonies",
@@ -1073,7 +1123,7 @@
     "paullin"
    ],
    "status": "usable",
-   "text": "Dissolve counties into colonies. Settle the licence first."
+   "text": "Dissolve counties into colonies. Free to use (CC0). Shows county land, not claims; most colonies start later than 1629."
   },
   {
    "region": "New France, Acadia, Louisiana, Hudson Bay",
@@ -1150,7 +1200,7 @@
   },
   {
    "region": "Whole hemisphere, one year",
-   "period": "1492, 1600, 1700, 1783",
+   "period": "1492, 1500, 1530, 1600, 1650, 1700, 1715, 1783, 1800",
    "best_source_ids": [
     "hist_basemaps",
     "cliopatria"

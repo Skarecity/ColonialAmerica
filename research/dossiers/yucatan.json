@@ -1,7 +1,7 @@
 {
  "id": "yucatan",
  "id_counter": {
-  "obs": 51,
+  "obs": 59,
   "eco": 9,
   "life": 15,
   "rel": 15,
@@ -373,13 +373,15 @@
    "year": 1549,
    "unit": "people",
    "scope": "Maya under Spanish rule",
-   "note": "Modern reconstruction from the 1549 tribute lists (Cook and Borah, reused by Farriss). Recalled from memory and rounded; we could not open the tables. Check before charting.",
-   "low": 230000,
+   "note": "Two modern estimates from the 1549 tribute lists. Low: Garcia Bernal. High: Cook and Borah. Both multiply listed tribute payers by a factor, so Farriss calls them approximate. Maya who were not on the lists are left out. Farriss prints 232,567; Quezada prints 232,576 for 1549, for the Maya of the north-west. One book seems to have two digits swapped, and Garcia Bernal's own was not opened.",
+   "low": 232567,
    "high": 240000,
    "source_ids": [
-    "recall"
+    "farriss",
+    "quezada"
    ],
-   "verification": "recalled"
+   "verification": "read_in_source",
+   "evidence": "AÑOS GARCÍA BERNAL COOK Y BORAH OTROS 1549-1550 232567 240000 [...] menor respecto de los 232 576, cifra propuesta para 1549"
   },
   {
    "id": "yucatan/obs/025",
@@ -388,12 +390,15 @@
    "year": 1688,
    "unit": "people",
    "scope": "Maya under Spanish rule",
-   "note": "Modern reconstruction (Cook and Borah, Farriss), near the low point after the 1648-56 disasters and mass flight. Recalled and rounded; check before charting.",
-   "value": 100000,
+   "note": "Garcia Bernal's estimate, and the lowest figure in Farriss's table. A calculation from tribute payers, not a count of everyone.",
+   "value": 99942,
    "source_ids": [
-    "recall"
+    "farriss",
+    "unam_encomienda"
    ],
-   "verification": "recalled"
+   "verification": "read_in_source",
+   "evidence": "1643 209188 1688 99 942 1700 130000 182500",
+   "recalled_part": "The scan runs the columns together. That the figure is Garcia Bernal's, and that it is 33,314 tribute payers times three, comes from a search result (UNAM)."
   },
   {
    "id": "yucatan/obs/026",
@@ -401,14 +406,15 @@
    "group": "indigenous",
    "year": 1794,
    "unit": "people",
-   "scope": "Maya of the peninsula",
-   "note": "Modern reading of the 1790s counts (Cook and Borah, Farriss). Recalled and rounded; check before charting.",
-   "low": 250000,
-   "high": 260000,
+   "scope": "Maya under Spanish rule",
+   "note": "Cook and Borah's estimate: Garcia Bernal's series stops at 1700, and Farriss lists no manuscript for 1794. Quezada prints the same number.",
+   "value": 254000,
    "source_ids": [
-    "recall"
+    "farriss",
+    "quezada"
    ],
-   "verification": "recalled"
+   "verification": "read_in_source",
+   "evidence": "1780 175287 1794 254000 1806 281012 272925"
   },
   {
    "id": "yucatan/obs/027",
@@ -431,7 +437,7 @@
    "year": 1794,
    "unit": "people",
    "scope": "city of Merida only",
-   "note": "People listed as \"indios\". Same search result.",
+   "note": "People listed as \"indios\". Same search result. Another article gives the same number for the \"jurisdiction\" of Merida, so nearby villages may be included.",
    "value": 14751,
    "source_ids": [
     "lentz"
@@ -780,6 +786,132 @@
     "sib"
    ],
    "verification": "search_snippet"
+  },
+  {
+   "id": "yucatan/obs/052",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1586,
+   "unit": "people",
+   "scope": "Maya under Spanish rule",
+   "note": "Low: Cook and Borah for 1580-85. High: Garcia Bernal for 1586; Quezada prints the same number, for the Maya of the north-west. Both see a steep fall since 1549.",
+   "low": 140000,
+   "high": 170000,
+   "source_ids": [
+    "farriss",
+    "quezada"
+   ],
+   "verification": "read_in_source",
+   "evidence": "AÑOS GARCÍA BERNAL COOK Y BORAH OTROS 1549-1550 232567 240000 1580-1585 140000 1586 170000"
+  },
+  {
+   "id": "yucatan/obs/053",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1639,
+   "unit": "people",
+   "scope": "Maya under Spanish rule",
+   "note": "Low: Garcia Bernal. High: Cook and Borah. Worked out from a church list of people old enough to confess.",
+   "low": 207497,
+   "high": 210000,
+   "source_ids": [
+    "farriss"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1639 207 497 210000 1643 209188"
+  },
+  {
+   "id": "yucatan/obs/054",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1700,
+   "unit": "people",
+   "scope": "Maya under Spanish rule",
+   "note": "Low: Garcia Bernal. High: Cook and Borah. The widest gap between the two. After this Garcia Bernal sees recovery, while Cook and Borah's figures still fall.",
+   "low": 130000,
+   "high": 182500,
+   "source_ids": [
+    "farriss"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1688 99 942 1700 130000 182500"
+  },
+  {
+   "id": "yucatan/obs/055",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1736,
+   "unit": "people",
+   "scope": "Maya under Spanish rule",
+   "note": "High: Cook and Borah, who call this the lowest point. Low: Farriss, from the bishop's report. She follows Garcia Bernal, who thinks recovery had begun by 1700, and points to heavy losses in the famine of 1726-27.",
+   "low": 126722,
+   "high": 127000,
+   "source_ids": [
+    "farriss"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1736 127000 126722"
+  },
+  {
+   "id": "yucatan/obs/056",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1806,
+   "unit": "people",
+   "scope": "Maya under Spanish rule, without Tabasco",
+   "note": "High: Cook and Borah. Low: Farriss, added up from parish counts, most of them of 1802-06. Some children may be missing from it. She says that her figure leaves out Tabasco.",
+   "low": 272925,
+   "high": 281012,
+   "source_ids": [
+    "farriss"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1806 281012 272925"
+  },
+  {
+   "id": "yucatan/obs/057",
+   "metric": "population",
+   "group": "other",
+   "year": 1794,
+   "unit": "people",
+   "scope": "whites and castas (mixed and African descent), Yucatan",
+   "note": "Up from 34,000 in 1727. With 254,000 Maya this makes Quezada's total of 357,000. He names pardos, chinos, morenos and perhaps mestizos among the castas.",
+   "value": 103000,
+   "source_ids": [
+    "quezada"
+   ],
+   "verification": "read_in_source",
+   "evidence": "los blancos y las castas (pardos, chi- nos, morenos y tal vez mestizos), que en muchos pueblos ya eran mayoría y donde eran conocidos como “vecinos de color”, se habían multiplicado de 34000 a 103000. En fin, para fines de dicha centuria se calculaba que el número total de habitantes era de 357000"
+  },
+  {
+   "id": "yucatan/obs/058",
+   "metric": "population",
+   "group": "total",
+   "year": 1780,
+   "unit": "people",
+   "scope": "province of Yucatan without Tabasco",
+   "note": "Census of 1780. Farriss puts non-Indians at 28.8 per cent.",
+   "value": 210472,
+   "source_ids": [
+    "farriss"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Un censo de 1780 da un total de población para la provincia, excluyendo [...] Tabasco, de 210 472, de los cuales los no indios representaban el 28.8 por ciento"
+  },
+  {
+   "id": "yucatan/obs/059",
+   "metric": "population",
+   "group": "total",
+   "year": 1806,
+   "unit": "people",
+   "scope": "province of Yucatan without Tabasco",
+   "note": "Added up by Farriss from parish counts, most of them of 1802-06, in the same table as her 272,925 Maya. Some children may be missing. Non-Indians were 29.8 per cent, but only 23.8 per cent outside Merida and Campeche.",
+   "value": 388752,
+   "source_ids": [
+    "farriss"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Documentos más detallados para el periodo de 1802 a 1806 muestran un incremen- to hasta 388752, con un aumento al 29.8 por ciento de la proporción de no indios"
   }
  ],
  "economy": [
@@ -1309,13 +1441,13 @@
    "from": 1750,
    "to": 1810,
    "nature": "flight",
-   "text": "The border was a road to freedom. In 1796 officials in Peten complained that growing numbers of Black fugitives from Belize were marrying Maya women. One study says risings were rare and flight much commoner.",
+   "text": "The border was a road to freedom. In 1796 the commander of Peten, its senior priest and the chiefs of two Maya towns complained that Black fugitives from Belize were marrying Maya women. One study argues that refuge so close by made major risings in Belize less likely.",
    "source_ids": [
     "restall_belize",
-    "hull"
+    "degroot"
    ],
    "verification": "search_snippet",
-   "note": "Search summaries listed both sources together; which one reports the 1796 complaint was not confirmed."
+   "note": "Both points were seen in search extracts only: the 1796 complaint in the article in The Americas, the argument about risings in the chapter by de Groot, Christen and Knight. We found no count of either risings or escapes."
   },
   {
    "id": "yucatan/rel/014",
@@ -1915,15 +2047,15 @@
   },
   {
    "id": "restall_belize",
-   "citation": "\"Black Belizeans and Fugitive Mayas: Interracial Encounters on the Edge of Empire, 1750-1803\", The Americas (seen as a search result).",
+   "citation": "\"Black Belizeans and Fugitive Mayas: Interracial Encounters on the Edge of Empire, 1750-1803\", The Americas 70:4, April 2014 (seen as a search result).",
    "type": "secondary",
    "url": "https://resolve.cambridge.org/core/journals/americas/article/black-belizeans-and-fugitive-mayas-interracial-encounters-on-the-edge-of-empire-17501803/287E0058B927A450123C1DFB626BDACC"
   },
   {
-   "id": "hull",
-   "citation": "Orlando Nigel Bolland, doctoral thesis on Belize, University of Hull, 1975 (seen as a search result).",
+   "id": "degroot",
+   "citation": "Silvia W. de Groot, Catherine A. Christen and Franklin W. Knight, 'Maroon Communities in the Circum-Caribbean', General History of the Caribbean, vol. 3 (Palgrave Macmillan, 2003) (seen as a search result).",
    "type": "secondary",
-   "url": "https://hull-repository.worktribe.com/output/4214643"
+   "url": "https://warwick.ac.uk/fac/arts/history/students/modules/hi2e8/syllabus/week9seminar/de_groot_maroon_communities.pdf"
   },
   {
    "id": "canek_web",
@@ -1932,14 +2064,29 @@
    "url": "https://en.wikipedia.org/wiki/Jacinto_Canek"
   },
   {
-   "id": "recall",
-   "citation": "General scholarship recalled and not checked this session: chiefly S. F. Cook and Woodrow Borah, Essays in Population History, vol. 2 (1974), and Nancy Farriss, Maya Society under Colonial Rule (1984).",
-   "type": "secondary"
+   "id": "farriss",
+   "citation": "Nancy M. Farriss, La sociedad maya bajo el dominio colonial (Mexico: Artes de Mexico and Conaculta, 2012; Spanish translation of Maya Society under Colonial Rule, 1984). Table 2.1 sets the estimates of Garcia Bernal and of Cook and Borah side by side.",
+   "type": "secondary",
+   "ref": "ia:farriss-nancy-m.-la-sociedad-maya-bajo-el-dominio-colonial-ocr-2012",
+   "url": "https://archive.org/details/farriss-nancy-m.-la-sociedad-maya-bajo-el-dominio-colonial-ocr-2012"
+  },
+  {
+   "id": "quezada",
+   "citation": "Sergio Quezada, Breve historia de Yucatan (scan labelled 2001).",
+   "type": "secondary",
+   "ref": "ia:quezada-sergio.-breve-historia-de-yucatan-ocr-2001",
+   "url": "https://archive.org/details/quezada-sergio.-breve-historia-de-yucatan-ocr-2001"
+  },
+  {
+   "id": "unam_encomienda",
+   "citation": "Chapter on the encomienda in Yucatan, legal history library of UNAM, citing Garcia Bernal (seen as a search result; author not visible).",
+   "type": "secondary",
+   "url": "https://archivos.juridicas.unam.mx/www/bjv/libros/1/270/10.pdf"
   }
  ],
  "disputes": [
   "How many Maya there were at conquest is unsettled. In 1563 Governor Quijada told the king the peninsula held a million Indians, yet the same decade's rolls list only 50,000 to 60,000 tributaries. Modern estimates for 1517 range widely, and we did not verify any of them.",
-  "When the low point came. Search results show that Cook and Borah put it in the 1580s, and Gerhard at the start of the 1600s. Cogolludo's roll of 1643 shows no fall since 1573, if a tributary meant one married man in both, and he puts the great collapse after 1648.",
+  "When the low point came. Cook and Borah put it at 1736, with 127,000 people. Garcia Bernal has 99,942 in 1688 and argues that recovery began about 1700; Farriss agrees with her. For 1700 they differ widely: 182,500 against 130,000. A search result says that Gerhard put the low point at the start of the 1600s; Farriss rejects the multiplier he used for 1609 and 1639. Cogolludo's roll of 1643 shows no fall since 1573, if a tributary meant one married man in both, and he puts the great collapse after 1648.",
   "Why Maya numbers fell before 1580. Encomenderos blamed the friars' forced resettlement, which cleared themselves; one also blamed indigo. The same reports mention smallpox and other epidemics.",
   "The rising of 1546: one witness gives 9 November, another only the full moon of that month. They count from 18 to more than 30 Spaniards killed, and from 400 to 600 Maya servants killed.",
   "Spanish households about 1571-73: 300 in Lopez de Velasco, 450 to 500 in Molina Solis. Lopez de Velasco's own town figures add up to fewer than 250.",
@@ -1950,8 +2097,8 @@
   "Belize writers praised the \"mild\" slavery of the woodcutters and the loyalty of enslaved men in 1754 and 1798. Steady flight to Spanish territory tells another story."
  ],
  "gaps": [
-  "No checked figure for the whole Maya population between 1643 and 1803. We give rounded, recalled values for 1688 and 1794. The tables in Cook and Borah (1974), Farriss (1984) and Garcia Bernal (1978) would settle it.",
-  "No counts of mestizos, pardos or Spaniards for the whole province after 1573. The census of the 1790s and Restall, The Black Middle (2009), have them.",
+  "The modern Maya totals from 1549 to 1806 come from Farriss's table. The studies behind it, Garcia Bernal (1978) and Cook and Borah (1974), were not opened. Keep the two as separate lines, or show a range.",
+  "No separate counts of mestizos, pardos and Spaniards for the whole province after 1573, only a joint figure for everyone who was not Maya (1780, 1794, 1802-06). The census of the 1790s and Restall, The Black Middle (2009), have them.",
   "No figures for African captives landed in Yucatan. The local SlaveVoyages extract has no line for Yucatan or Belize, and most Belize captives came through Jamaica.",
   "No yearly volume for cloth and wax taken by forced contract. Patch, Maya and Spaniard in Yucatan (1993), is the place to look.",
   "No long series of Campeche port trade. The one hard number is 582 arrobas of wax to Veracruz in 1803.",

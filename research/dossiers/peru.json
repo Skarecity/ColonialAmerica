@@ -1,7 +1,7 @@
 {
  "id": "peru",
  "id_counter": {
-  "obs": 52,
+  "obs": 53,
   "eco": 5,
   "life": 11,
   "rel": 12,
@@ -21,13 +21,14 @@
    "year": 1520,
    "unit": "people",
    "scope": "area of modern Peru only",
-   "note": "N. D. Cook's projections (1981): a low series and his preferred estimate of about 9 million. Modelled backwards from later counts, not counted. Same figures are carried in the andean_peoples dossier.",
-   "low": 3300000,
+   "note": "Modelled, not counted. The low figure is the 1520 total of N. D. Cook's regional table, as reprinted by Peru's central bank. The high figure is the one his book settles on; a review says he allowed a range of 4 to 14 million. The book itself was not opened: both were seen as search results. Do not join this point to 1570. Same figures are carried in the andean_peoples dossier; count them once.",
+   "low": 3300574,
    "high": 9000000,
    "source_ids": [
-    "cook"
+    "cook",
+    "gonzales_review"
    ],
-   "verification": "recalled"
+   "verification": "search_snippet"
   },
   {
    "id": "peru/obs/002",
@@ -36,10 +37,11 @@
    "year": 1570,
    "unit": "people",
    "scope": "area of modern Peru only",
-   "note": "Cook's projection from Toledo-era tribute counts, read in a search extract of a central-bank reprint. Also in the andean_peoples dossier; count it once.",
+   "note": "Cook's projection from Toledo-era tribute counts, read in a search extract of a central-bank reprint. His 1970 thesis gave 1,264,530, printed by Sánchez-Albornoz. Also in the andean_peoples dossier; count it once.",
    "value": 1290680,
    "source_ids": [
-    "cook"
+    "cook",
+    "sanchez"
    ],
    "verification": "search_snippet"
   },
@@ -50,10 +52,11 @@
    "year": 1620,
    "unit": "people",
    "scope": "area of modern Peru only",
-   "note": "Same table as 1570. Down 48% in fifty years. Also in the andean_peoples dossier; count it once.",
+   "note": "Same table as 1570. Down 48% in fifty years. His 1970 thesis gave 589,033, printed by Sánchez-Albornoz. Also in the andean_peoples dossier; count it once.",
    "value": 671505,
    "source_ids": [
-    "cook"
+    "cook",
+    "sanchez"
    ],
    "verification": "search_snippet"
   },
@@ -96,12 +99,13 @@
    "year": 1570,
    "unit": "people",
    "scope": "highlands of modern Peru",
-   "note": "Regional rows add to 39 more than the printed national total.",
+   "note": "Regional rows add to 39 more than the printed national total. A review of the book quotes the same highland totals, rounded: 1,045,000 falling to 585,000.",
    "value": 1045189,
    "derived": true,
    "formula": "209,057 + 240,604 + 595,528",
    "source_ids": [
-    "cook"
+    "cook",
+    "gonzales_review"
    ],
    "verification": "search_snippet"
   },
@@ -117,7 +121,8 @@
    "derived": true,
    "formula": "117,737 + 123,776 + 343,655",
    "source_ids": [
-    "cook"
+    "cook",
+    "gonzales_review"
    ],
    "verification": "search_snippet"
   },
@@ -128,7 +133,7 @@
    "year": 1754,
    "unit": "people",
    "scope": "dioceses of Lima, Cuzco, Arequipa, Guamanga and Trujillo",
-   "note": "Tribute-office table of men, women and children. Our sum of the five dioceses that later stayed in Peru; the full table, with Charcas, gives 612,780. Diocese borders do not match the 1790s intendancies. Also in the andean_peoples dossier; count it once. The Cuzco diocese took in Puno, which the 1790s census leaves out, so growth between the two is only rough.",
+   "note": "Tribute-office table of men, women and children, made up from the latest recount in each district, so not all of one year. Our sum of the five dioceses that later stayed in Peru; the full table, with Charcas, gives 612,780. Also in the andean_peoples dossier; count it once. Do not set it against the 1790s census: the Cuzco diocese here takes in Lampa, Azángaro and Carabaya, which that census leaves out. Use 343,061 for that.",
    "value": 370216,
    "derived": true,
    "formula": "102,153 + 127,569 + 14,483 + 46,897 + 79,114",
@@ -162,7 +167,7 @@
    "year": 1795,
    "unit": "people",
    "scope": "viceroyalty of Peru without Charcas and Puno",
-   "note": "57% of the total. Also in the andean_peoples dossier; count it once.",
+   "note": "57% of the total. A note under the table says later rolls of Native people alone ran well above it in some districts. Also in the andean_peoples dossier; count it once.",
    "value": 608894,
    "source_ids": [
     "mem6"
@@ -844,6 +849,23 @@
    ],
    "verification": "read_in_source",
    "evidence": "Exentos por edad, sexo y dest. 173.6 1 5. Quedan útiles contribuyentes. 141.248. ) . . Contribución . . y • « Pensiones T ribntos . . 885.586"
+  },
+  {
+   "id": "peru/obs/053",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1754,
+   "unit": "people",
+   "scope": "the area of the 1790s census: the five dioceses without Lampa, Azángaro and Carabaya",
+   "note": "For comparison with the 608,894 of the 1790s census. Part of the 370,216; never add them. The rise of 77 per cent is not real growth alone. In the Arequipa diocese the 1754 table lists 14,483 Native people against 66,609 in the 1790s, so many must have been missed. Elsewhere the rise is 46 per cent (Trujillo) to 79 per cent (Lima and Guamanga). Do not draw a line between the two dates.",
+   "value": 343061,
+   "derived": true,
+   "formula": "370,216 - 9,072 (Lampa) - 11,543 (Azángaro) - 6,540 (Carabaya)",
+   "source_ids": [
+    "mem4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Lampa 44 1,U6 1,128 843 1,475 4, 436 9.072 12 7,572 6 V» Calcajiares y Vilcabaiiilia . 25 771 353 228 8.57 1,672 3.906 7 2, '140 1 'A Chuinbivilcas 43 1,544 160 467 1 ,753 4,178 8.145 11 7,839 )> ! ; Cola bambas 46 1,452 86 540 1,723 3,576 7,423 13 8,775 2 % P;iiJcarlambo u 302 1,001 588 1,710 3,496 7,141 4 1.914 6 Aymaraes 86 1,i12 594 728 2,407 6,049 1 1 ,776 16 13,072 4 i Azangaro 46 1 ,553 1 ,296 773 3,602 4.273 11,543 9 7,625 7 'A Carabaya 47 983 376 365 1 ,7.59 3.010 6,540"
   }
  ],
  "economy": [
@@ -1935,6 +1957,19 @@
    "type": "secondary",
    "ref": "search",
    "url": "https://hal.univ-reunion.fr/hal-04065684/document"
+  },
+  {
+   "id": "sanchez",
+   "citation": "Nicolás Sánchez-Albornoz, The Population of Latin America: A History (Berkeley, 1974). Prints N. D. Cook's 1970 series for Peru (table 3.1) and Vollmer's total for 1754.",
+   "type": "secondary",
+   "ref": "ia:dli.scoerat.3556thepopulationoflatinamericaahistory",
+   "url": "https://archive.org/details/dli.scoerat.3556thepopulationoflatinamericaahistory"
+  },
+  {
+   "id": "gonzales_review",
+   "citation": "Michael J. Gonzales, 'Interpreting Peruvian Colonial History' (review of Cook's Demographic Collapse and other books), Latin American Research Review. Seen as a search result only.",
+   "type": "secondary",
+   "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FA57EB4AF1196161868E233016C6C8E6/S0023879100022548a.pdf/interpreting_peruvian_colonial_history.pdf"
   }
  ],
  "disputes": [
@@ -1946,7 +1981,9 @@
   "Native people in Lima city in the 1790s: 3,219 in the viceroy's report, 3,912 in Unanue's guide.",
   "Black population of Lima in 1614: 10,386 or 11,130. The larger figure adds 744 people listed as mulatto.",
   "Túpac Amaru's edict of 16 November 1780 on freeing enslaved people: historians disagree on where it was issued and whether it was a general emancipation or a call to desert Spanish masters. We read only a search extract.",
-  "Exports to Spain, 1785-94. The viceroy's comparison with the galleons uses 62,887,566 pesos. The yearly table in the same report adds to 59,394,583. The report does not explain the gap. Our flows use the table."
+  "Exports to Spain, 1785-94. The viceroy's comparison with the galleons uses 62,887,566 pesos. The yearly table in the same report adds to 59,394,583. The report does not explain the gap. Our flows use the table.",
+  "Native people in Peru, 1520 to 1620. N. D. Cook's figures exist in two versions. Sánchez-Albornoz prints his 1970 thesis: 1,264,530 in 1570 and 589,033 in 1620. The 1981 book, seen here only through a reprinted table, has 1,290,680 and 671,505, which we use. For 1520 the same table gives 3,300,574, but the book settles on about nine million. All are worked up from tribute counts, and 1520 is a model. The fall after 1570 is much better founded than the size in 1520.",
+  "Native people in Peru, 1754 to the 1790s. The two counts cover different ground. On the same ground, 343,061 becomes 608,894, a rise of 77 per cent. But the 1754 table clearly missed people: Arequipa's 14,483 would have to grow more than fourfold. We cannot say how much of the rise is births and how much is better counting. Vollmer's 401,111 for 1754 is the same table with Chucuito (22,336) and Paucarcolla (8,559) added to our 370,216."
  ],
  "gaps": [
   "How many Africans were brought to Peru in all. They came through Cartagena, Panama and Buenos Aires, so the SlaveVoyages estimates have no Peru line. Bowser's book (1974) and the Lima customs accounts would help.",

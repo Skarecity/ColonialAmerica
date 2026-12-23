@@ -1,7 +1,7 @@
 {
  "id": "charcas",
  "id_counter": {
-  "obs": 54,
+  "obs": 55,
   "eco": 8,
   "life": 15,
   "rel": 13,
@@ -459,10 +459,11 @@
    "year": 1692,
    "unit": "men",
    "scope": "16 provinces owing labour to Potosi",
-   "note": "Monclova's allotment, as recalled in 1756. The same passage's shortfall sum implies 4,135.",
+   "note": "Monclova's allotment, as recalled in 1756. The same passage's shortfall sum implies 4,135. R. Gil Montero gives 4,101 for 1692 as the total for a whole year (seen as a search result).",
    "value": 4122,
    "source_ids": [
-    "mem4"
+    "mem4",
+    "gilmontero_2011"
    ],
    "verification": "read_in_source",
    "evidence": "biendo repartido el señor conde de la Monclova 4, 122 Indios á Potosí"
@@ -474,7 +475,7 @@
    "year": 1735,
    "unit": "men",
    "scope": "16 provinces owing labour to Potosi",
-   "note": "One-seventh of eligible men in Castelfuerte's recount, now counting incomers as well as natives.",
+   "note": "One-seventh of eligible men in Castelfuerte's recount, now counting incomers as well as natives. The memoir sets it against Chinchon's 4,115 and La Palata's 2,829, but those count the men at work in one week; the like figure here is 1,025.",
    "value": 3199,
    "source_ids": [
     "mem3"
@@ -548,13 +549,15 @@
    "id": "charcas/obs/033",
    "metric": "mita men at work at one time",
    "group": "indigenous",
-   "year": 1635,
+   "year": 1633,
    "unit": "men",
    "scope": "Potosi mines and mills",
-   "note": "Chinchon's allotment, dated 1635 in La Palata's memoir. The basis is not stated; we read it as men at work because it sits beside 4,433 for one turn in 1628. That memoir implies 4,113.",
+   "note": "Chinchon's allotment, drawn up by Juan de Carvajal y Sande in September 1633 (seen as a search result). La Palata's memoir dates it 1635 and implies 4,113. It counts the men due at work in any one week. La Palata says that a village owing ten men had to send thirty, so that ten worked while twenty rested. A paper quota, not attendance.",
    "value": 4115,
    "source_ids": [
-    "mem3"
+    "mem3",
+    "mem2",
+    "mita_1633"
    ],
    "verification": "read_in_source",
    "evidence": "del señor Conde de Chinchón en que huvo 4,115, haviendo descaecido la mita total hasta el número de 1,633"
@@ -566,10 +569,11 @@
    "year": 1683,
    "unit": "men",
    "scope": "Potosi mines and mills",
-   "note": "Lowest point, under the viceroy La Palata (1681-89). One memoir prints 1,633; the other prints '10,655', a misprint for 1,655 (see disputes). The memoir calls it 'la mita total'; reading it as men at work at one time is ours.",
+   "note": "Men actually delivered for each week's work under the viceroy La Palata (1681-89), before his reform. The memoir says 'la mita total' but lists the number with Chinchon's 4,115 and La Palata's 2,829, which are weekly numbers. One memoir prints 1,633; the other '10,655', a misprint for 1,655. La Palata gives 1,427 just before his new allotment. See disputes.",
    "value": 1633,
    "source_ids": [
-    "mem3"
+    "mem3",
+    "mem2"
    ],
    "verification": "read_in_source",
    "evidence": "haviendo descaecido la mita total hasta el número de 1,633"
@@ -880,6 +884,24 @@
    ],
    "verification": "read_in_source",
    "evidence": "22,305 almas de diferentes castas, á saber: 6,368 españoles, 12,980 mestizos, 1,600 mulatos, 175 negros y 1,182 indios"
+  },
+  {
+   "id": "charcas/obs/055",
+   "metric": "mita men at work at one time",
+   "group": "indigenous",
+   "year": 1688,
+   "unit": "men",
+   "scope": "Potosi mines and mills",
+   "note": "La Palata's new allotment, a paper quota. His own memoir prints it as '20,829', made up of 1,427 men already delivered and 1,402 added. He cut the rest from two weeks to one, so a whole year needed twice as many men, 5,658. R. Gil Montero gives exactly that total and dates it 1688 (seen as a search result). Monclova restored two weeks of rest in 1692.",
+   "value": 2829,
+   "source_ids": [
+    "mem3",
+    "mem2",
+    "monclova",
+    "gilmontero_2011"
+   ],
+   "verification": "read_in_source",
+   "evidence": "quieu lo puso en el de 2,829, como lo podrá ver V. E. en su citada relación en los números 821 y 850 de ella"
   }
  ],
  "economy": [
@@ -1002,10 +1024,13 @@
    "text": "About 450 Black men and women were brought from Brazil to Potosi each year around 1603, sold at 250 pesos each.",
    "recalled_part": "High prices kept slavery a town and valley institution. Andean labour, not African, did most of the mining.",
    "source_ids": [
-    "rgi2"
+    "rgi2",
+    "potosi1603_es",
+    "potosi1603_en"
    ],
    "verification": "read_in_source",
-   "evidence": "Vienen cada año del Brasil 4.^0 negros y negras, que á 250 pesos ensayados, son 92 mili 500 pesos"
+   "evidence": "Vienen cada año del Brasil 4.^0 negros y negras, que á 250 pesos ensayados, son 92 mili 500 pesos",
+   "note": "This scan garbles the number; two other copies of the text read 450."
   }
  ],
  "life": [
@@ -1562,11 +1587,13 @@
    "to": 1603,
    "value": 450,
    "unit": "people per year",
-   "note": "The scan garbles the number as '4.^0'. The editor's correction of the total to 112,500 pesos (450 x 250) confirms 450. SlaveVoyages shows no direct African landings in the Rio de la Plata for 1601-25. These people came by way of Brazil, which that estimate does not cover, so the two do not conflict.",
+   "note": "This scan garbles the number as '4.^0'. A Spanish transcript and an English translation of the same text both read 450 (seen as search results). The printed total of 92,500 pesos is a slip: 450 people at 250 pesos make 112,500, as the editor points out. This is one writer's figure, with no register behind it that we found. SlaveVoyages shows no direct African landings in the Rio de la Plata for 1601-25. These people came by way of Brazil, which that estimate does not cover, so the two do not conflict.",
    "text": "Men and women brought to Potosi from Brazil and sold for 250 pesos each.",
    "recalled_part": "The usual road was through Buenos Aires and Tucuman, often outside the law.",
    "source_ids": [
-    "rgi2"
+    "rgi2",
+    "potosi1603_es",
+    "potosi1603_en"
    ],
    "verification": "read_in_source",
    "evidence": "Vienen cada año del Brasil 4.^0 negros y negras, que á 250 pesos ensayados, son 92 mili 500 pesos"
@@ -2052,13 +2079,37 @@
    "type": "primary",
    "ref": "gut:10293",
    "url": "https://www.gutenberg.org/ebooks/10293"
+  },
+  {
+   "id": "mita_1633",
+   "citation": "Repartimiento of mita workers for Potosi, 3 September 1633, by Juan de Carvajal y Sande, ed. Ricardo Rodriguez Molas, Runa 16 (1986). Seen as a search result only.",
+   "type": "primary",
+   "url": "https://dialnet.unirioja.es/descarga/articulo/8967383.pdf"
+  },
+  {
+   "id": "potosi1603_es",
+   "citation": "Spanish transcript of the 1603 description of Potosi, course reader, Georgetown University. Seen as a search result only.",
+   "type": "primary",
+   "url": "https://faculty.georgetown.edu/sallesrv/courses/SPAN-459/span459/pdfs/relaciones/Relacion07_08.pdf"
+  },
+  {
+   "id": "potosi1603_en",
+   "citation": "English translation of the 1603 description of Potosi, Friends of Potosi, Tulane University. Seen as a search result only.",
+   "type": "primary",
+   "url": "https://friendsofpotosi.tulane.edu/wp-content/uploads/sites/111/2019/05/1603-Description-of-Potosi.pdf"
+  },
+  {
+   "id": "gilmontero_2011",
+   "citation": "Raquel Gil Montero, 'Free and Unfree Labour in the Colonial Andes in the Sixteenth and Seventeenth Centuries', International Review of Social History 56 (2011), special issue, 297-318, doi 10.1017/S0020859011000472. Seen as a search result only.",
+   "type": "secondary",
+   "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B00B9D39F97F968E9F6655462D8FB723/S0020859011000472a.pdf/free-and-unfree-labour-in-the-colonial-andes-in-the-sixteenth-and-seventeenth-centuries.pdf"
   }
  ],
  "disputes": [
   "How much silver? Dividing Humboldt's yearly duties by the legal rates gives 787 million pesos of taxed silver for 1556-1789, matching his printed 'upwards of 788 millions'. His averages by period, printed in the 1811 edition, run 2.5 to 4.5% above ours. Acosta thought a third to a half of all silver went untaxed. The editor of Archivo Boliviano, citing three officials, says the treasury taxed barely a quarter. Treat the series as a trend, not a total.",
   "Output before 1556 is unknown. Humboldt found no treasury books that old and doubted the enormous figures of earlier writers.",
-  "The mita under La Palata. The 1859 edition prints a fall from 40,113 to 10,655 men. We read these as 4,113 and 1,655: the editors seem to have taken the manuscript thousands sign for a zero. Castelfuerte's memoir of 1736 gives 4,115 and 1,633, and La Palata's own volume prints Huancavelica's mercury as 70,370 where its own arithmetic gives 7,370.",
-  "Memoirs mix two counts of the mita: the whole year's contingent and the third at work at one time. Our labels for 1635 and 1683 are a reading, not a statement in the source.",
+  "The mita under La Palata. The 1859 edition prints a fall from 40,113 to 10,655 men. We read these as 4,113 and 1,655: the editors seem to have taken the manuscript thousands sign for a zero. Castelfuerte's memoir of 1736 gives 4,115 and 1,633, and quotes La Palata's new allotment as 2,829 where the edition has 20,829, and La Palata's own volume prints Huancavelica's mercury as 70,370 where its own arithmetic gives 7,370.",
+  "Memoirs mix two counts of the mita: the whole year's contingent and the men at work in one week. The numbers 4,115 (1633), 1,633 (1680s) and 2,829 (1688) are weekly. La Palata says that a village owing ten men had to send thirty, so that ten worked one week and rested two. Monclova's printed order of 1692 states the same rule. R. Gil Montero gives the whole-year totals that go with them (seen as a search result): 12,354 for 1633, about three times 4,115, and 5,658 for 1688, twice 2,829, because La Palata cut the rest to one week. Castelfuerte's memoir of 1736 blurs this. It calls 1,633 'the total mita' and sets the old weekly numbers against its own 3,199, which is a whole year's contingent.",
   "Potosi's population of 160,000 in 1611 rests on Arzans, who credits two chroniclers his modern editors could not trace. A 1603 report counts 6,000 Spanish men and women from parish lists; the 1611 list claims 78,000 Spaniards and foreigners.",
   "The 1719 epidemic. Arzans gives 60,000 people and more than 22,000 dead. His editors also quote 56,000 people for 1720, which does not fit.",
   "Late Potosi. Helms says 100,000 people around 1790; an appendix to his own book reports other writers at no more than 50,000. Modern works often cite about 22,600 for 1779, which we could not confirm.",

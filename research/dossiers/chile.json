@@ -1,7 +1,7 @@
 {
  "id": "chile",
  "id_counter": {
-  "obs": 50,
+  "obs": 53,
   "eco": 9,
   "life": 16,
   "rel": 15,
@@ -22,8 +22,8 @@
    "low": 705000,
    "high": 900000,
    "unit": "persons",
-   "scope": "Mapuche country between the Biobío and Reloncaví, mid-1500s",
-   "note": "Modern estimate by José Bengoa, seen only in a search result. A newspaper column in the same search gave about 500,000. Nobody counted. The search result is an encyclopedia article, not Bengoa's book. Do not chart as a count.",
+   "scope": "Mapuche country between the Itata and Reloncaví, without Chiloé, mid-1500s",
+   "note": "Credited to José Bengoa by an encyclopedia article, seen only in a search result. It is not the figure in his Historia del pueblo mapuche, which gives about half a million between the Itata and the Cruces. It may come from a later book of his. Nobody counted. Do not chart as a count.",
    "source_ids": [
     "wiki_mapuche"
    ],
@@ -781,6 +781,58 @@
    ],
    "verification": "read_in_source",
    "evidence": "había costado 10,897 pesos, suma verdaderamente enorme, dada la pobreza"
+  },
+  {
+   "id": "chile/obs/051",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1550,
+   "value": 500000,
+   "unit": "persons, approximate",
+   "scope": "Araucanía, between the Itata and Cruces rivers, at the Spanish arrival",
+   "note": "Bengoa's own estimate: one person to about 10.8 hectares, a density he says is not exaggerated. In words in the source. Do not chart as a count.",
+   "derived": true,
+   "formula": "'medio millón' written as 500000",
+   "source_ids": [
+    "bengoa"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Se puede estimar, para la región de la Araucanía, una población cer- cana al medio millón de habitantes (19). Entre el río Itata y el río Cru- ces (Loncoche), el territorio posee 5.4 millones de hectáreas"
+  },
+  {
+   "id": "chile/obs/052",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1550,
+   "value": 1000000,
+   "unit": "persons, approximate",
+   "scope": "all of what is now Chile, at the Spanish arrival",
+   "note": "A round figure that Bengoa says scholars agree on. It includes the 500,000 of the Araucanía. In words in the source. Do not chart as a count.",
+   "derived": true,
+   "formula": "'un millón' written as 1000000",
+   "source_ids": [
+    "bengoa"
+   ],
+   "verification": "read_in_source",
+   "evidence": "considerar que la población de Chile, a la llegada de los españoles, era aproximadamente de un millón de habitantes"
+  },
+  {
+   "id": "chile/obs/053",
+   "metric": "population",
+   "group": "indigenous",
+   "year": 1700,
+   "low": 150000,
+   "high": 200000,
+   "unit": "persons",
+   "scope": "Mapuche people, end of the 17th century",
+   "note": "Bengoa's estimate. He says numbers had begun to grow again by then. In words in the source.",
+   "derived": true,
+   "formula": "'ciento cincuenta a doscientos mil' written in figures",
+   "source_ids": [
+    "bengoa"
+   ],
+   "verification": "read_in_source",
+   "evidence": "aumentó nueva- mente la población mapuche, alcanzando a fines del siglo XVII unos ciento cincuenta a doscientos mil habitantes"
   }
  ],
  "economy": [
@@ -1230,9 +1282,11 @@
    "to": 1679,
    "nature": "law",
    "text": "The Crown confirmed in 1679 that no Indigenous person in Chile might be enslaved. The same decree ordered the freed people shipped to Lima and handed out in encomiendas there.",
-   "recalled_part": "An earlier order against this slavery dates from 1674. The transfer to Peru was resisted by settlers in Chile, who wanted the workers, and was later revoked. Captives went on being held under the name of \"deposit\" into the early 1700s.",
+   "recalled_part": "An earlier order against this slavery dates from 1674.",
+   "note": "A decree of 19 May 1683 cancelled the removal to Lima. In 1684 the governor reported that the freed people were left on 'deposit' with their old owners for a wage, and the king approved this on 19 November 1686. In 1696 he ordered new captives held as prisoners of war, not slaves.",
    "source_ids": [
-    "ba5"
+    "ba5",
+    "amunategui"
    ],
    "verification": "read_in_source",
    "evidence": "Con fecha de 12 de junio de 1679 sancionaba de la manera mas terminante i ca- tegórica las disposiciones en que se habia decretado la prohibición de reducir a los indios a la esclavitud. »il habiendo el gobernador de Chile, agregaba el rei, suspendido el efecto de esta resolución con varios pretestos... hemos resuelto que lo referido en nuestra leí, se guarde, cumpla i ejecute precisa i puntualmente, sin permitir ni dar lugar a que se vaya ni pase contra lo dispuesto en ella por ninguna causa... I para obviar el inconveniente de que los indios de las dichas provincias de Chile abusen de esta libertad i vuelvan a la idolatría i a incorporarse con los enemigos, mandamos a los gobernadores que los hagan trasportar a todos a la ciudad de los Reyes en cada ocasión que se hubiere de ir por el situado, sin embargo de estar ordenado que todos los indios varones i hembras vendidos en aquel reino i otras par- tes, fueren reducidos a sus tierras, por cuanto nuestra voluntad es que, como va espresado, se trasporten a Lima, pues llevándolos a mejor temple de tierra, irán sin riesgo de su salud i vida. I mandamos a los virreyes del Perü que como se fuesen remitiendo los dichos indios, los repartan en las encomiendas"
@@ -2026,6 +2080,13 @@
    "type": "primary",
    "ref": "ia:historiageneral00rosagoog",
    "url": "https://archive.org/details/historiageneral00rosagoog"
+  },
+  {
+   "id": "bengoa",
+   "citation": "José Bengoa, Historia del pueblo mapuche (siglo XIX y XX) (Santiago, Ediciones Sur; copy catalogued as 1996), pp. 15-16 and 34",
+   "type": "secondary",
+   "ref": "ia:bengoa-jose.-1996.-historia-del-pueblo-mapuche",
+   "url": "https://archive.org/details/bengoa-jose.-1996.-historia-del-pueblo-mapuche"
   }
  ],
  "disputes": [
@@ -2033,7 +2094,7 @@
   "The 1791 total of 308,846 is probably not a fresh count. Its Santiago part (203,732) is identical to the 1778 census without Cuyo. Salas, writing in 1796, preferred 400,000.",
   "A count of 1813 gave a little over 900,000 people. Barros Arana rejects it because the country was at war and the count had no sound basis.",
   "Mapuche numbers in 1796: the frontier agents found 95,504. Barros Arana calls this 'undoubtedly exaggerated' but offers no rival count. His contempt for the Mapuche runs through the whole book and should be allowed for.",
-  "Mapuche numbers at first contact: modern estimates seen in search results run from about 500,000 to 900,000. All are projections.",
+  "Mapuche numbers at first contact. Bengoa's Historia del pueblo mapuche gives close to 500,000 for the Araucanía and a million for all of Chile. An encyclopedia credits him with 705,000 to 900,000 between the Itata and Reloncaví. Search results give Cooper's range as 500,000 to 1,500,000, and Larraín's figure as 425,000. All are worked back from density or from later counts.",
   "Gold: Molina put output at no less than four million pesos a year. Barros Arana, working from tax receipts, put it at a little under one million around 1800.",
   "Copper: Molina says five or six ships a year each took 20,000 quintals or more to Spain, plus 30,000 quintals to Peru. Barros Arana gives total exports of 6,000 to 13,000 quintals. The difference is tenfold or more and we follow the lower figure.",
   "What Quillín meant: a Spanish soldier of the time called it letting the Mapuche keep the land and go on raiding. The Jesuits who were there reported that people everywhere begged them to stay and preach. The terms are known only from Spanish writers.",

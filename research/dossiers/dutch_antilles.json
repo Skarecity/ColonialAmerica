@@ -1,14 +1,14 @@
 {
  "id": "dutch_antilles",
  "id_counter": {
-  "obs": 52,
+  "obs": 62,
   "eco": 10,
   "life": 14,
-  "rel": 15,
+  "rel": 16,
   "moc": 6,
-  "flw": 12,
-  "evt": 15,
-  "quo": 6
+  "flw": 15,
+  "evt": 18,
+  "quo": 7
  },
  "name": "Curacao and St Eustatius",
  "kind": "colony",
@@ -791,6 +791,171 @@
    "evidence": "9,445 2,469 1.095 3.714 846 12,864 20.988 ( 11.8%) ( 5.2%) ( 17.7%) ( 4.0%) ( 61.3%)",
    "derived": true,
    "formula": "2,469 + 1,095"
+  },
+  {
+   "id": "dutch_antilles/obs/053",
+   "metric": "sugar grown on St Eustatius",
+   "group": "n/a",
+   "year": 1737,
+   "low": 500,
+   "high": 600,
+   "unit": "English hogsheads a year",
+   "scope": "St Eustatius",
+   "note": "Governor Mathew of the Leeward Islands was arguing that the island’s big sugar trade could not be its own. The Dutch, he said, only collected the duties. General Fleming put the crop at 500,000 pounds in 1740.",
+   "source_ids": [
+    "gapb_dac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "“The pretence of the Dutch buying of the English and then selling to the French is a mere fallacy. The produce of all St. Eustatius is not above 500 or 600 of our hogsheads of sugar a year... The English and French vessels meet there and deal together as principals, or they have their agents, Steward and Sagran, for the purpose. The Dutch have no concern but to receive the company's duties"
+  },
+  {
+   "id": "dutch_antilles/obs/054",
+   "metric": "share of Curaçao’s French sugar that came from Saint-Domingue",
+   "group": "n/a",
+   "year": 1745,
+   "value": 90,
+   "unit": "percent (almost)",
+   "scope": "Curaçao, 1736-1755",
+   "note": "Traders sent mules from the Venezuelan coast to Saint-Domingue, and planters there paid in sugar. Klooster gives no weight and says figures for later years are missing.",
+   "source_ids": [
+    "gapb_dac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The mules' main destination was Saint-Domingue, whose planters paid in cash crops, their sugar shipments accounting for almost 9o percent of Curacao's French West Indian sugar imports in the period 1736—1755"
+  },
+  {
+   "id": "dutch_antilles/obs/055",
+   "metric": "population",
+   "group": "european",
+   "year": 1740,
+   "value": 706,
+   "unit": "people",
+   "scope": "St Eustatius",
+   "note": "From the Company's lists. The four parts add up to the total he prints.",
+   "derived": true,
+   "formula": "183 men + 129 women + 173 boys + 221 girls = 706",
+   "source_ids": [
+    "knappert13"
+   ],
+   "verification": "read_in_source",
+   "evidence": "blanken 183 m. 129 vr. 173 j. 221 m. slaven 319m. 260 vr. 352 j. 346 m."
+  },
+  {
+   "id": "dutch_antilles/obs/056",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1740,
+   "value": 1277,
+   "unit": "people",
+   "scope": "St Eustatius",
+   "note": "From the Company's lists. They rose to 1,586 at the start of 1742 and fell to 1,377 a year later. Knappert blames part of the fall on famine.",
+   "derived": true,
+   "formula": "319 men + 260 women + 352 boys + 346 girls = 1,277",
+   "source_ids": [
+    "knappert13"
+   ],
+   "verification": "read_in_source",
+   "evidence": "blanken 183 m. 129 vr. 173 j. 221 m. slaven 319m. 260 vr. 352 j. 346 m."
+  },
+  {
+   "id": "dutch_antilles/obs/057",
+   "metric": "population",
+   "group": "european",
+   "year": 1747,
+   "value": 1002,
+   "unit": "people",
+   "scope": "St Eustatius",
+   "note": "White numbers nearly doubled in twelve years, as people who had left came back and others settled.",
+   "source_ids": [
+    "hartog_boven"
+   ],
+   "verification": "read_in_source",
+   "evidence": "in 1735 telde dit eiland 517 blanken, in 1747 1002"
+  },
+  {
+   "id": "dutch_antilles/obs/058",
+   "metric": "population",
+   "group": "european",
+   "year": 1742,
+   "value": 476,
+   "unit": "people",
+   "scope": "St Martin, Dutch side",
+   "note": "List of 9 March 1742, under the heading \"blanken\" (whites). Free people of colour may be counted among them: Hartog reads the list of 1740 that way. Down from 570 in 1739.",
+   "source_ids": [
+    "gapc_knappert14",
+    "knappert13"
+   ],
+   "verification": "read_in_source",
+   "evidence": "9 Maart 1742 blanken 119. 106. 132. 119 t.z. 476 en slaven 290, 277, 223. 198 t.z. 988",
+   "evidence_2": "1739. St. Maarten 570"
+  },
+  {
+   "id": "dutch_antilles/obs/059",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1742,
+   "value": 988,
+   "unit": "people",
+   "scope": "St Martin, Dutch side",
+   "note": "List of 9 March 1742. Earlier lists go up and down: 1,382 in 1736, 1,100 in 1738, 1,294 in 1739. From then on each is lower: 1,239 in 1740 and 1,108 in 1741. The size of the fall is uncertain, because 1738 is out of line with the years on either side. Hartog also says the population was falling in 1740.",
+   "source_ids": [
+    "gapc_knappert14",
+    "knappert13",
+    "hartog_boven"
+   ],
+   "verification": "read_in_source",
+   "evidence": "9 Maart 1742 blanken 119. 106. 132. 119 t.z. 476 en slaven 290, 277, 223. 198 t.z. 988",
+   "evidence_2": "Op St. Maarten 16 Febr. 1741 blanken 131. 116. 122, 114 t.z, 473 en Slaven 383. 289. 236, 200 t.z. 1108",
+   "evidence_3": "1736. St. Maarten 579 1736. St. Eustatius 530 1738. St. Maarten 520 1739. St. Maarten 570 1740. St. Eustatius 706 ” ” ” 1382 1066 1100 1294 1277",
+   "evidence_4": "Toch was in 1740 nog geen derde van het eiland bewoond en liep de bevolking al weer terug. Blanken en vrijheden samen waren er maar 539, waarvan 143 mannen, verder slaven 1239"
+  },
+  {
+   "id": "dutch_antilles/obs/060",
+   "metric": "population",
+   "group": "european",
+   "year": 1750,
+   "value": 3000,
+   "unit": "people",
+   "scope": "Curaçao",
+   "note": "A historian's estimate, not a count. About half of these people were Jewish.",
+   "source_ids": [
+    "hartog_tula"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Omstreeks 1750 woonden er ongeveer 18.000 mensen op Curacao, 3000 blanken, waarvan omstreeks de helft joden, verder een kleine 3000 vrijlieden, mulatten en vrije negers die de tezamen de ambachts- stand vormden, en tenslotte een goede 12.000 slaven."
+  },
+  {
+   "id": "dutch_antilles/obs/061",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1750,
+   "value": 3000,
+   "unit": "people",
+   "scope": "Curaçao",
+   "note": "A historian's estimate, \"just under 3,000\". Free Black people and people of mixed descent; they were the island's craftsmen.",
+   "source_ids": [
+    "hartog_tula"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Omstreeks 1750 woonden er ongeveer 18.000 mensen op Curacao, 3000 blanken, waarvan omstreeks de helft joden, verder een kleine 3000 vrijlieden, mulatten en vrije negers die de tezamen de ambachts- stand vormden, en tenslotte een goede 12.000 slaven."
+  },
+  {
+   "id": "dutch_antilles/obs/062",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1750,
+   "low": 8000,
+   "high": 13000,
+   "unit": "people",
+   "scope": "Curaçao",
+   "note": "An estimate of the usual number, made for the time of the 1750 revolt. Hartog puts it at a good 12,000 about 1750, in a total of about 18,000 people. More than 2,700 captives landed between early 1748 and the middle of 1750, though an unknown number were probably shipped out again.",
+   "source_ids": [
+    "jordaan",
+    "hartog_tula"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Wanneer er van uit wordt gegaan dat er op Curagao gemiddeld naar schatting tussen de 8.000 en 13.000 slaven waren",
+   "evidence_2": "Omstreeks 1750 woonden er ongeveer 18.000 mensen op Curacao, 3000 blanken, waarvan omstreeks de helft joden, verder een kleine 3000 vrijlieden, mulatten en vrije negers die de tezamen de ambachts- stand vormden, en tenslotte een goede 12.000 slaven."
   }
  ],
  "economy": [
@@ -1001,11 +1166,11 @@
    "id": "dutch_antilles/life/006",
    "aspect": "work",
    "period": "about 1740",
-   "text": "The sea was a main employer of Black men, free and enslaved. About two-thirds of Curaçao's sailors were not white around 1740.",
+   "text": "Many free Black men and men of mixed descent on Curaçao worked as sailors. Around 1740 about two-thirds of the island's sailors were not white.",
    "source_ids": [
     "klooster94"
    ],
-   "evidence": "Around 1740, two- thirds of the Curac.aoan mariners were made up of non-whites",
+   "evidence": "A substantial num- ber of male freedmen worked as artisans and sailors. Around 1740, two- thirds of the Curac.aoan mariners were made up of non-whites",
    "recalled_part": "Capture by a Spanish coastguard could mean being sold as a slave (Jordaan, from Klooster).",
    "verification": "read_in_source"
   },
@@ -1213,11 +1378,11 @@
    "from": 1644,
    "to": 1644,
    "nature": "flight",
-   "text": "Escape by sea was older than that. In 1644 three or four captives described as 'Negroes and Mulattoes' had almost finished a raft to reach the mainland when they were caught.",
+   "text": "People tried to escape Curaçao by sea from early on. In 1644 three or four captives described as 'Negroes and Mulattoes' had almost finished a raft to reach the mainland when they were caught. Officials wrote that the captives meant to report there that the Dutch force had sailed and how weak the fort was. The officials had them whipped severely and sent off to be traded for provisions.",
    "source_ids": [
     "curpapers"
    ],
-   "evidence": "3 to 4 captured Negroes and Mulattoes who had begun to build a raft near the east point while we were on a cruise, and had almost completed it in order to go to the mainland",
+   "evidence": "3 to 4 captured Negroes and Mulattoes who had begun to build a raft near the east point while we were on a cruise, and had almost completed it in order to go to the mainland to reveal our departure and the weakness of the fort: although there was sufficient proof, we did not sentence them to death, which they well deserved, but found it most profitable for the Company, after whipping them severely, to send them off to St. Cruis or other Caribbean islands to be traded for provisions",
    "verification": "read_in_source"
   },
   {
@@ -1277,15 +1442,15 @@
     "enslaved women and children",
     "slaveholders"
    ],
-   "from": 1741,
+   "from": 1722,
    "to": 1800,
    "nature": "law",
-   "text": "Most people freed on Curaçao were women and children. In the surviving letters of 1741-1800, men were about 14 percent of those freed.",
+   "text": "Most people freed on Curaçao were women and children. In the letters of freedom that survive from 1722 to 1800, some years missing, men were about 14 percent of 3,310 people.",
    "source_ids": [
     "jordaan"
    ],
    "evidence": "Totalen 459 13,9% 1.266 38,2% 1.584 47,9% 3.310",
-   "recalled_part": "Women in domestic work had better chances to earn money or win an owner's favour. Many children were freed with their mothers or by their fathers.",
+   "recalled_part": "The table leaves out 165 freedoms given for form's sake, nearly all to men. Women in domestic work had better chances to earn money or win an owner's favour. Many children were freed with their mothers or by their fathers.",
    "verification": "read_in_source"
   },
   {
@@ -1354,6 +1519,22 @@
    ],
    "evidence": "they were given but a day's notice for their de- parture, and were told that they were to go without their wives and children. They assembled the next day, to the number of 101. Forthwith they were confined in the weigh-house and strictly guarded. They were stripped, and the linings of their clothes ripped up in search of money. Eight thousand pounds sterling were obtained",
    "verification": "read_in_source"
+  },
+  {
+   "id": "dutch_antilles/rel/016",
+   "parties": [
+    "Native people of Aruba",
+    "Dutch West India Company"
+   ],
+   "from": 1636,
+   "to": 1754,
+   "nature": "law",
+   "text": "The Company barred colonists from Aruba until 1754. It let Native people live there if they helped round up its livestock. A few hundred of them shared the island with a commander, a handful of officials and now and then an enslaved person.",
+   "source_ids": [
+    "gapc_alofs_slaven"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Wel werd aan indianen die na de Nederlandse verovering naar Aruba kwamen verblijf toegestaan mits men hielp bij het vangen van gouvernementsvee. Verdere kolonisatie werd verboden en tot 1754 woonden een paar honderd indianen, een commandeur, enkele bestuursambtenaren en sporadisch een enkele slaaf op het eiland."
   }
  ],
  "mother_country": [
@@ -1622,6 +1803,58 @@
    "evidence": "4.350 300 543.710 3.300 17.900 2.500 500 49.700 622.260",
    "note": "The destination is read from the column heading of the table.",
    "verification": "read_in_source"
+  },
+  {
+   "id": "dutch_antilles/flw/013",
+   "commodity": "sugar, foreign (resale)",
+   "from_place": "st_eustatius",
+   "to_place": "british_north_america",
+   "from": 1768,
+   "to": 1768,
+   "value": 890607,
+   "unit": "lb",
+   "text": "The clerks wrote down foreign and home-grown sugar apart, because the tax differed. Three pounds in four that went to North America were foreign, mostly French; the other 286,912 were entered as grown on the island. Two years later the foreign part was 2,006,215.",
+   "note": "Same table as the export totals already held. In the scan, places and amounts stand in separate columns. We matched them by order; the entries for 1768 add up exactly to the printed total.",
+   "source_ids": [
+    "menkman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Suiker naar Nederland . » Ostende, vreemde : » de Noordamerikaansche Sta- ten, vreemde inlandsche … 1768 383 . lb/7.526.315)}10.672.013]/24.270.000 » -\"” 7 -_ = » - 890.607} 2.006.215 286.912",
+   "recalled_part": "That most of the foreign sugar was French is not in this table."
+  },
+  {
+   "id": "dutch_antilles/flw/014",
+   "commodity": "sugar, foreign and island-grown together",
+   "from_place": "st_eustatius",
+   "to_place": "netherlands",
+   "from": 1770,
+   "to": 1770,
+   "value": 10672013,
+   "unit": "lb",
+   "text": "Up from 7,526,315 in 1768 and on the way to 24,270,000 in 1779. The Gazette de Leyde said in 1781 that the island grew no more than 600 barrels of sugar a year, so nearly all of this was resale.",
+   "note": "The book says shipments to the Netherlands could not be split into island-grown and foreign. In the scan, places and amounts stand in separate columns. We matched them by order; the entries for 1768 add up exactly to the printed total.",
+   "source_ids": [
+    "menkman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1768 383 . lb/7.526.315)}10.672.013]/24.270.000 » -\"” 7 -_ = » - 890.607} 2.006.215 286.912 … ne produit pas au dela de 600 Barrils de sucre par an"
+  },
+  {
+   "id": "dutch_antilles/flw/015",
+   "commodity": "sugar, French (resale, passed off as British)",
+   "from_place": "st_eustatius",
+   "to_place": "leeward_islands",
+   "from": 1737,
+   "to": 1737,
+   "value": 6000,
+   "unit": "casks, at least",
+   "text": "Governor Mathew of the Leeward Islands reported, at second hand, that at least this much sugar had been moved into English hogsheads at St Eustatius. It was meant to pass through his islands to the British markets. Pitman takes it for French sugar from Saint-Domingue.",
+   "note": "The source gives 6,000 in words. Mathew wrote to the Board of Trade on 14 June 1737. His informant, a Mr Arbuthnot, had it from leading people at St Eustatius. Mathew was fighting this trade. It tells what was intended, not what reached Britain. We read “these Islands” as those Mathew governed.",
+   "source_ids": [
+    "gapb_pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "secured great quantities of French sugar from Santo Domingo through St. Eustatius. ^^The S^ Eusta- tia Bay is coverd with them Rhode Islanders, and persons of best Distinction there, without the Least Reserve, averred . . . that no fewer than Six Thousand Cask Shifted into English Hogsheads, were Disignd through these Islands for the British Marketts … June 14, 1737, CO. 152 : 23, X 8. Mathew was informed of the St. Eustatius trade by a Mr. Arbuthnot who had just returned from there"
   }
  ],
  "events": [
@@ -1794,6 +2027,39 @@
    ],
    "evidence": "Kort daarop arriveerden twee Amerikaanse oorlogsschepen, waarna de Fransen overhaast het eiland verlieten. Curacao kwam onder Brits bestuur en bleef dat tot 1803",
    "verification": "read_in_source"
+  },
+  {
+   "id": "dutch_antilles/evt/016",
+   "year": 1747,
+   "title": "Amsterdam defends island sugar",
+   "text": "France invaded Dutch territory and the States General answered by banning the export of \"French\" refined sugar. More than 100 Amsterdam merchants signed a request to spare sugar that had come through the Dutch islands. They were almost the whole merchant elite of the city.",
+   "source_ids": [
+    "gapb_dac"
+   ],
+   "verification": "read_in_source",
+   "evidence": "When the French army invaded Dutch territory in 1747 in the closing stages of the War of the Austrian Succession, the States General responded by banning the export of “French” refined sugar. More than 100 Amsterdam merchants, virtually making up the entire merchant elite, then signed a request to exempt the sugar that entered the Republic by way of the Dutch Caribbean islands"
+  },
+  {
+   "id": "dutch_antilles/evt/017",
+   "year": 1742,
+   "title": "Smallpox on Curaçao",
+   "text": "Smallpox broke out soon after the slave ship Duijnvliet came in. Governor Faesch reckoned that about 1,000 enslaved people died.",
+   "source_ids": [
+    "jordaan"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Er had zich ook in 1742 al een pokkenepidemie voorgedaan kort na aankomst van het slavenschip Duijnvliet, waaraan in de kolonie volgens een schatting van Faesch ongeveer 1.000 slaven waren bezweken."
+  },
+  {
+   "id": "dutch_antilles/evt/018",
+   "year": 1740,
+   "title": "Aruba's commander killed",
+   "text": "Native people on Aruba killed the Company's commander, Pieter Boer. His harsh rule was probably the reason.",
+   "source_ids": [
+    "gapc_alofs_peasant"
+   ],
+   "verification": "read_in_source",
+   "evidence": "In 1740, Indians murdered commander Pieter Boer, probably because of the harsh regime he imposed on them."
   }
  ],
  "primary_quotes": [
@@ -1875,6 +2141,19 @@
     "jameson"
    ],
    "verification": "read_in_source"
+  },
+  {
+   "id": "dutch_antilles/quo/007",
+   "text": "There is but a small part of this Island fitt for Canes, and they don’t make above 500,000 lb. Sugar, and 200 Hogsheads of Rum. … and there comes 2 or 3 large Ships from Guinea every year with Slaves, most of them are sold to the French, for Sugar, and Molasses, and great part of the Sugar is put into English Casks and Shipt for English Sugar.",
+   "author": "General Fleming",
+   "work": "Report to the Board of Trade, quoted in Pitman, The Development of the British West Indies (1917)",
+   "year": 1740,
+   "context": "A British officer describes St Eustatius. Enslaved Africans were sold there to the French, and much of the French sugar that paid for them was shipped on in English casks as if it were British.",
+   "source_ids": [
+    "gapb_pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "There is but a small part of this Island fitt for Canes, and they don 't make above 500,000 lb. Sugar, and 200 Hogsheads of Bum. There is one Town of pretty great trade Containing about 150 Houses having very large Shops of Dry Goods from Holland, and there comes 2 or 3 large Ships from Guinea every year with Slaves, most of them are sold to the French, for Sugar, and Molasses, and great part of the Sugar is put into English Casks and Shipt for English Sugar"
   }
  ],
  "sources": [
@@ -1975,11 +2254,46 @@
    "type": "dataset",
    "ref": "local:slavevoyages_estimates",
    "url": "https://www.slavevoyages.org/assessment/estimates"
+  },
+  {
+   "id": "gapb_dac",
+   "citation": "Gert Oostindie and Jessica V. Roitman (eds.), Dutch Atlantic Connections, 1680-1800: Linking Empires, Bridging Borders (Leiden: Brill, 2014).",
+   "type": "secondary",
+   "ref": "ia:oapen-20.500.12657-32183",
+   "url": "https://archive.org/details/oapen-20.500.12657-32183"
+  },
+  {
+   "id": "gapb_pitman",
+   "citation": "Frank Wesley Pitman, The Development of the British West Indies, 1700-1763 (New Haven, 1917).",
+   "type": "secondary",
+   "ref": "ia:developmentofbri00pitmuoft",
+   "url": "https://archive.org/details/developmentofbri00pitmuoft"
+  },
+  {
+   "id": "gapc_knappert14",
+   "citation": "L. Knappert, 'De Nederlandsche Bovenwindsche eilanden in de 18de eeuw', De West-Indische Gids (1930-31)",
+   "type": "secondary",
+   "ref": "ia:DLOC-DIG-NWIG-00014",
+   "url": "https://archive.org/details/DLOC-DIG-NWIG-00014"
+  },
+  {
+   "id": "gapc_alofs_peasant",
+   "citation": "Luc Alofs, 'The Peasant and the Rebel: Indian Aruba in the historical age', Proceedings of the XIXth International Congress for Caribbean Archaeology, vol. 2 (Aruba, 2003), 240-256",
+   "type": "secondary",
+   "ref": "ia:BNADIGARTIKELALOFS2003b",
+   "url": "https://archive.org/details/BNADIGARTIKELALOFS2003b"
+  },
+  {
+   "id": "gapc_alofs_slaven",
+   "citation": "Luc Alofs, Slaven zonder plantage: (kinder-)slavernij en emancipatie op Aruba (Aruba: Charuba, digital edition 2017)",
+   "type": "secondary",
+   "ref": "ia:BNADIGARUBIANA1409",
+   "url": "https://archive.org/details/BNADIGARUBIANA1409"
   }
  ],
  "disputes": [
   "How many captives came. SlaveVoyages estimates 150,074 people landed in the whole Dutch Caribbean. Jordaan counts 102,627 for Curaçao alone. The two cover different areas, and the first is a statistical estimate. Do not subtract one from the other to get St Eustatius. For the first Company's years alone, Jordaan's text gives Postma's total of 24,555, while Jordaan's own table adds up to 22,652.",
-  "Curaçao's enslaved population before 1789. Jordaan's dissertation gives 8,000 to 13,000 privately owned people for the first decades of the 1700s in one place, and 7,000 to 12,000 enslaved people for the century in another. He warns that the head-tax lists behind such figures are unreliable.",
+  "Curaçao's enslaved population before 1789. Jordaan's dissertation gives 8,000 to 13,000 privately owned people for the first decades of the 1700s in one place, and 7,000 to 12,000 enslaved people for the century in another. A third passage uses 8,000 to 13,000 again, for the time of the revolt of 1750, and Hartog (1973) has a good 12,000 about then. Jordaan warns that the head-tax lists behind such figures are unreliable.",
   "St Eustatius around 1779-1780. Tax lists give 2,098 people in 1768 and 3,056 in 1779, but about a third may have gone unreported. The 1790 count is 7,830. The often repeated figure of 20,000 to 25,000 has no support in the documents, according to Hartog.",
   "St Eustatius in 1742. Hartog's table has 860 whites and 1,586 enslaved people. Knappert prints the same total for 1742 but 883 and 1,377 for the start of 1743, so the lists were not consistent from year to year.",
   "Executions after the 1750 revolt. Klooster counts 34 executed and 13 exiled. Hartog counts 39 (25 men and 14 women) and 13 exiled.",
@@ -1988,16 +2302,21 @@
   "The 'first salute' to the American flag. Jameson points out that an American vessel had already been saluted at Danish St Croix in October 1776, before the Andrew Doria reached St Eustatius.",
   "The hurricane of October 1780. A report that it killed four to five thousand people on St Eustatius is hard to square with a population of a few thousand, and should not be charted.",
   "The last slave ship to Curaçao. Hartog says 1778. Jordaan lists a ship with 98 captives in 1792.",
-  "Tobacco through St Eustatius in 1779. An English observer quoted by Jameson says 12,000 hogsheads came in from North America. The official list in Menkman has only 3,668,485 lb going out, 1,200,610 lb of it to the Netherlands. At roughly 1,000 lb a hogshead the first figure is about three times the second. The list may miss smuggled goods, or the observer may have exaggerated."
+  "Tobacco through St Eustatius in 1779. An English observer quoted by Jameson says 12,000 hogsheads came in from North America. The official list in Menkman has only 3,668,485 lb going out, 1,200,610 lb of it to the Netherlands. At roughly 1,000 lb a hogshead the first figure is about three times the second. The list may miss smuggled goods, or the observer may have exaggerated.",
+  "Dutch St Martin in 1740 and 1741. Hartog's text says 539 white and free people in 1740, his table 533. Only 533 fits his total of 1,772. For 1741 Knappert prints 473 whites, but his four parts add up to 483. We chart 1742, where the parts and totals agree."
  ],
  "gaps": [
-  "Curaçao's total population between 1665 and 1789. No reliable census survives. The tax lists of 1702-1719 in the West India Company archive (Nationaal Archief, 1.05.01.02) would give households, not people.",
+  "Curaçao's total population between 1665 and 1789. No reliable census survives. Hartog's 18,000 or so for about 1750 is a historian's estimate. The tax lists of 1702-1719 in the West India Company archive (Nationaal Archief, 1.05.01.02) would give households, not people.",
   "The value and volume of Curaçao's contraband with Venezuela. Klooster, Illicit Riches (1998), and the dataset 'Dutch trade with Curaçao, 1701-1762' hold figures; neither could be opened here.",
   "How many captives were sent on from Curaçao to Spanish America. Jordaan says the export records are incomplete: under 5,000 are documented for 1700-1730, and the real number was much higher.",
   "The number of Native people on Curaçao, Aruba and Bonaire before 1634, and their later history. Spanish records for Coro and Caracas would be the place to look. In 1779 Hering reported only five or six Native families on Bonaire.",
   "St Eustatius's arms trade. The official lists do not show it, so the shipping figures understate the real traffic.",
-  "Who the free people of colour on St Eustatius were. Counts before 1790 leave them out or mark them unknown.",
+  "Who the free people of colour on St Eustatius and Dutch St Martin were. Counts before 1790 leave them out, mark them unknown, or put them with the whites without saying so.",
   "Birth and death rates for either island. Only the Company's own enslaved workforce has yearly deaths, in Jordaan's table 1.2.",
-  "Several figures come from machine-read scans of Dutch tables. Totals were checked by addition where the table allowed it. The total for tobacco sent out in 1779 scans as 13.668.485, but its rows add up to 3,668,485 lb, so the leading 1 is a scanning error."
+  "Several figures come from machine-read scans of Dutch tables. Totals were checked by addition where the table allowed it. The total for tobacco sent out in 1779 scans as 13.668.485, but its rows add up to 3,668,485 lb, so the leading 1 is a scanning error.",
+  "No weight of sugar passing through Curaçao before 1775 was found, only Klooster’s share for 1736-55. His book Illicit Riches (1998) is the likeliest place. It could not be opened. The West India Company’s Curaçao papers are in the National Archives, The Hague.",
+  "The records do not show how much of the sugar resold at St Eustatius was raw and how much clayed.",
+  "Saba, Bonaire and Aruba near 1750. Saba's lists found run to 1715 (512 people). Bonaire has no number at all; it was a Company estate worked by enslaved people and Native families. Aruba has \"a few hundred\" Native people before 1754, then 120 households in 1767, of which 100 were Native. The Company's letters from the islands (Nationaal Archief, 1.05.01.02) are the source to search.",
+  "Relations between Dutch and other settlers, Native people and Africans on St Eustatius, Saba and St Martin from 1636 to 1700. The published document collections and histories we searched gave rulers and dates, with almost nothing on servants, the enslaved or the Kalinago. The papers of the Zeeland chamber of the West India Company, at The Hague and Middelburg, are the place to look."
  ]
 }

@@ -1,7 +1,7 @@
 {
  "id": "imperial_systems",
  "id_counter": {
-  "obs": 50,
+  "obs": 61,
   "eco": 8,
   "life": 12,
   "rel": 14,
@@ -278,37 +278,39 @@
   },
   {
    "id": "imperial_systems/obs/016",
-   "metric": "Native tribute (head tax)",
-   "group": "indigenous",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
    "year": 1771,
    "value": 803422,
    "unit": "pesos a year",
    "scope": "New Spain",
-   "note": "Yearly mean of the 13 years 1765-77, from the printed total of 10,444,485.",
+   "note": "Yearly mean of the 13 years 1765-77, from the printed total of 10,444,485, before the cost of collection. Humboldt calls it a tax on Native people. Fonseca and Urrutia say free people of African descent paid it too. Their total for 1765-78, less the year 1778, is two pesos less.",
    "series": "native_tribute_new_spain",
    "derived": true,
    "formula": "10,444,485 / 13 = 803,422",
    "source_ids": [
-    "humboldt5"
+    "humboldt5",
+    "fonseca"
    ],
    "verification": "read_in_source",
-   "evidence": "La capitation des Indiens, de 1765 à 1 777, a étéportée sur les registres à 10, 444, 485 piastres; et de 1778 à 1790, à n,5o6,6o2 piastres"
+   "evidence": "La capitation des Indiens, de 1765 à 1 777, a étéportée sur les registres à 10, 444, 485 piastres; et de 1778 à 1790, à n,5o6,6o2 piastres [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres [...] 177S 900.741 0 1 1 11.345.224 3 1"
   },
   {
    "id": "imperial_systems/obs/017",
-   "metric": "Native tribute (head tax)",
-   "group": "indigenous",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
    "year": 1790,
    "value": 1057715,
    "unit": "pesos a year",
    "scope": "New Spain",
-   "note": "Average of 1788-92, from Humboldt. The central_mexico dossier has 815,437 for a common year in the late 1780s, from Fonseca, for a smaller area. Do not join the two.",
+   "note": "Average of 1788-92. Humboldt calls it a tax on Native people. Fonseca and Urrutia say free people of African descent paid it too. The central_mexico dossier has 815,437 a year, from Fonseca. That is the average of 1785-89, which includes the collapse of 1786 and 1787. Both are right for their years. See disputes.",
    "series": "native_tribute_new_spain",
    "source_ids": [
-    "humboldt5"
+    "humboldt5",
+    "fonseca"
    ],
    "verification": "read_in_source",
-   "evidence": "De 1788 à 1792, la capitation des indigènes sélevoit, année moyenne, à 1,057,715 piastres"
+   "evidence": "De 1788 à 1792, la capitation des indigènes sélevoit, année moyenne, à 1,057,715 piastres [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres"
   },
   {
    "id": "imperial_systems/obs/018",
@@ -869,6 +871,184 @@
    ],
    "verification": "read_in_source",
    "evidence": "Finally in 1724 the Com- « 5. <fe D., 17U-17 (April 29, 1716). ^^ See above, p. 196. \" s, p jfyr St. Th. (July 9, 1714). \" B. <fe D.. 17U-17 (August 10, 1714). \" Martfeldt MSS., Vol. VI, 170S-1709 (April 2. 1708). THE PLANTER AND THE COMPANY 195 pany gave up its monopoly of all trade at St. Thomas except that in slaves, permitting the ships of all nations to buy and sell there on payment of the six per cent, export and five per cent, import tax fixed in the royal edict of August 24, 1716"
+  },
+  {
+   "id": "imperial_systems/obs/051",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
+   "year": 1785,
+   "value": 833761,
+   "unit": "pesos",
+   "scope": "New Spain, without Nueva Vizcaya, Sonora and other districts the source leaves out",
+   "note": "Gross. The table puts costs at 91,225. Paid by Native people and by free people of African descent; the source does not split them.",
+   "series": "crown_tribute_new_spain_yearly",
+   "source_ids": [
+    "fonseca"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estrarto general de los valores y gastos que ha tenido la renta de tributos, desde el año de 1779 hasta el de 1789 inclusive. [...] 1785 833.761 091.225 742.536 1786 551.227 115.703 435.569 1787 644.887 120.159 524.72S 1788 1.095.295 139.589 955.706 1789 931.969 126.576 825.395 9.629.023 1.190.317 S. 438.704 [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres de todo el reino (esceptas las provincias de Nueva- Vizcaya, Sonora, &c.)"
+  },
+  {
+   "id": "imperial_systems/obs/052",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
+   "year": 1786,
+   "value": 551227,
+   "unit": "pesos",
+   "scope": "New Spain, without Nueva Vizcaya, Sonora and other districts the source leaves out",
+   "note": "The lowest year in the table, about half of 1788. Fonseca and Urrutia say hunger and disease were afflicting the kingdom in January 1786. The print disagrees with itself by about 45 pesos. The total of the column needs 551,227. The net amount in this row, and the printed total for 1785-89, need about 551,272. Gross. The table puts costs at 115,703. Paid by Native people and by free people of African descent; the source does not split them.",
+   "series": "crown_tribute_new_spain_yearly",
+   "source_ids": [
+    "fonseca"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estrarto general de los valores y gastos que ha tenido la renta de tributos, desde el año de 1779 hasta el de 1789 inclusive. [...] 1785 833.761 091.225 742.536 1786 551.227 115.703 435.569 1787 644.887 120.159 524.72S 1788 1.095.295 139.589 955.706 1789 931.969 126.576 825.395 9.629.023 1.190.317 S. 438.704 [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres de todo el reino (esceptas las provincias de Nueva- Vizcaya, Sonora, &c.) [...] producen en el quinquenio 4.077>185 ps. [...] las plagas de ham- bre y enfermedad afligían á este reino [...] con fechas de 26 y 30 de Enero del espresado año de 786"
+  },
+  {
+   "id": "imperial_systems/obs/053",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
+   "year": 1787,
+   "value": 644887,
+   "unit": "pesos",
+   "scope": "New Spain, without Nueva Vizcaya, Sonora and other districts the source leaves out",
+   "note": "Gross. The table puts costs at 120,159. Paid by Native people and by free people of African descent; the source does not split them.",
+   "series": "crown_tribute_new_spain_yearly",
+   "source_ids": [
+    "fonseca"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estrarto general de los valores y gastos que ha tenido la renta de tributos, desde el año de 1779 hasta el de 1789 inclusive. [...] 1785 833.761 091.225 742.536 1786 551.227 115.703 435.569 1787 644.887 120.159 524.72S 1788 1.095.295 139.589 955.706 1789 931.969 126.576 825.395 9.629.023 1.190.317 S. 438.704 [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres de todo el reino (esceptas las provincias de Nueva- Vizcaya, Sonora, &c.)"
+  },
+  {
+   "id": "imperial_systems/obs/054",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
+   "year": 1788,
+   "value": 1095295,
+   "unit": "pesos",
+   "scope": "New Spain, without Nueva Vizcaya, Sonora and other districts the source leaves out",
+   "note": "The highest year in the table, which runs from 1779 to 1789. Gross. The table puts costs at 139,589. Paid by Native people and by free people of African descent; the source does not split them.",
+   "series": "crown_tribute_new_spain_yearly",
+   "source_ids": [
+    "fonseca"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estrarto general de los valores y gastos que ha tenido la renta de tributos, desde el año de 1779 hasta el de 1789 inclusive. [...] 1785 833.761 091.225 742.536 1786 551.227 115.703 435.569 1787 644.887 120.159 524.72S 1788 1.095.295 139.589 955.706 1789 931.969 126.576 825.395 9.629.023 1.190.317 S. 438.704 [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres de todo el reino (esceptas las provincias de Nueva- Vizcaya, Sonora, &c.)"
+  },
+  {
+   "id": "imperial_systems/obs/055",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
+   "year": 1789,
+   "value": 951969,
+   "unit": "pesos",
+   "scope": "New Spain, without Nueva Vizcaya, Sonora and other districts the source leaves out",
+   "note": "One scan of the book reads 931.969. A second scan reads 951.969, and the total of the column needs it. Gross. The table puts costs at 126,576. Paid by Native people and by free people of African descent; the source does not split them.",
+   "series": "crown_tribute_new_spain_yearly",
+   "source_ids": [
+    "fonseca",
+    "fonseca_b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estrarto general de los valores y gastos que ha tenido la renta de tributos, desde el año de 1779 hasta el de 1789 inclusive. [...] 1785 833.761 091.225 742.536 1786 551.227 115.703 435.569 1787 644.887 120.159 524.72S 1788 1.095.295 139.589 955.706 1789 931.969 126.576 825.395 9.629.023 1.190.317 S. 438.704 [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres de todo el reino (esceptas las provincias de Nueva- Vizcaya, Sonora, &c.) [...] 1789. / 951.969 126.576 825.395."
+  },
+  {
+   "id": "imperial_systems/obs/056",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
+   "year": 1779,
+   "value": 955863,
+   "unit": "pesos",
+   "scope": "New Spain, without Nueva Vizcaya, Sonora and other districts the source leaves out",
+   "note": "The net amount printed beside it is 30 pesos too high. Gross. The table puts costs at 75,008. Paid by Native people and by free people of African descent; the source does not split them.",
+   "series": "crown_tribute_new_spain_yearly",
+   "source_ids": [
+    "fonseca"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estrarto general de los valores y gastos que ha tenido la renta de tributos, desde el año de 1779 hasta el de 1789 inclusive. [...] 1779 955.863 075.008 880.885 1780 811.769 121.519 690.250 1781 957.391 096.369 801.022 1782 969.258 104.359 864.8^» 1783, 958.649 095.966 862.683 1784 S98.954 103.846 795.108 [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres de todo el reino (esceptas las provincias de Nueva- Vizcaya, Sonora, &c.)"
+  },
+  {
+   "id": "imperial_systems/obs/057",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
+   "year": 1780,
+   "value": 811769,
+   "unit": "pesos",
+   "scope": "New Spain, without Nueva Vizcaya, Sonora and other districts the source leaves out",
+   "note": "Gross. The table puts costs at 121,519. Paid by Native people and by free people of African descent; the source does not split them.",
+   "series": "crown_tribute_new_spain_yearly",
+   "source_ids": [
+    "fonseca"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estrarto general de los valores y gastos que ha tenido la renta de tributos, desde el año de 1779 hasta el de 1789 inclusive. [...] 1779 955.863 075.008 880.885 1780 811.769 121.519 690.250 1781 957.391 096.369 801.022 1782 969.258 104.359 864.8^» 1783, 958.649 095.966 862.683 1784 S98.954 103.846 795.108 [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres de todo el reino (esceptas las provincias de Nueva- Vizcaya, Sonora, &c.)"
+  },
+  {
+   "id": "imperial_systems/obs/058",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
+   "year": 1781,
+   "value": 957391,
+   "unit": "pesos",
+   "scope": "New Spain, without Nueva Vizcaya, Sonora and other districts the source leaves out",
+   "note": "Gross. The table puts costs at 96,369. Paid by Native people and by free people of African descent; the source does not split them.",
+   "series": "crown_tribute_new_spain_yearly",
+   "source_ids": [
+    "fonseca"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estrarto general de los valores y gastos que ha tenido la renta de tributos, desde el año de 1779 hasta el de 1789 inclusive. [...] 1779 955.863 075.008 880.885 1780 811.769 121.519 690.250 1781 957.391 096.369 801.022 1782 969.258 104.359 864.8^» 1783, 958.649 095.966 862.683 1784 S98.954 103.846 795.108 [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres de todo el reino (esceptas las provincias de Nueva- Vizcaya, Sonora, &c.)"
+  },
+  {
+   "id": "imperial_systems/obs/059",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
+   "year": 1782,
+   "value": 969258,
+   "unit": "pesos",
+   "scope": "New Spain, without Nueva Vizcaya, Sonora and other districts the source leaves out",
+   "note": "Gross. The table puts costs at 104,359. Paid by Native people and by free people of African descent; the source does not split them.",
+   "series": "crown_tribute_new_spain_yearly",
+   "source_ids": [
+    "fonseca"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estrarto general de los valores y gastos que ha tenido la renta de tributos, desde el año de 1779 hasta el de 1789 inclusive. [...] 1779 955.863 075.008 880.885 1780 811.769 121.519 690.250 1781 957.391 096.369 801.022 1782 969.258 104.359 864.8^» 1783, 958.649 095.966 862.683 1784 S98.954 103.846 795.108 [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres de todo el reino (esceptas las provincias de Nueva- Vizcaya, Sonora, &c.)"
+  },
+  {
+   "id": "imperial_systems/obs/060",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
+   "year": 1783,
+   "value": 958649,
+   "unit": "pesos",
+   "scope": "New Spain, without Nueva Vizcaya, Sonora and other districts the source leaves out",
+   "note": "Gross. The table puts costs at 95,966. Paid by Native people and by free people of African descent; the source does not split them.",
+   "series": "crown_tribute_new_spain_yearly",
+   "source_ids": [
+    "fonseca"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estrarto general de los valores y gastos que ha tenido la renta de tributos, desde el año de 1779 hasta el de 1789 inclusive. [...] 1779 955.863 075.008 880.885 1780 811.769 121.519 690.250 1781 957.391 096.369 801.022 1782 969.258 104.359 864.8^» 1783, 958.649 095.966 862.683 1784 S98.954 103.846 795.108 [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres de todo el reino (esceptas las provincias de Nueva- Vizcaya, Sonora, &c.)"
+  },
+  {
+   "id": "imperial_systems/obs/061",
+   "metric": "Crown tribute (head tax)",
+   "group": "n/a",
+   "year": 1784,
+   "value": 898954,
+   "unit": "pesos",
+   "scope": "New Spain, without Nueva Vizcaya, Sonora and other districts the source leaves out",
+   "note": "One scan of the book reads S98.954. A second reads 898.954, and so do the net amount and costs added together. Gross. The table puts costs at 103,846. Paid by Native people and by free people of African descent; the source does not split them.",
+   "series": "crown_tribute_new_spain_yearly",
+   "source_ids": [
+    "fonseca",
+    "fonseca_b"
+   ],
+   "verification": "read_in_source",
+   "evidence": "Estrarto general de los valores y gastos que ha tenido la renta de tributos, desde el año de 1779 hasta el de 1789 inclusive. [...] 1779 955.863 075.008 880.885 1780 811.769 121.519 690.250 1781 957.391 096.369 801.022 1782 969.258 104.359 864.8^» 1783, 958.649 095.966 862.683 1784 S98.954 103.846 795.108 [...] se forma de lo que contribuyen á S. M. los indios, mu- latos y negros libres de todo el reino (esceptas las provincias de Nueva- Vizcaya, Sonora, &c.) [...] 898.954 ,. 103.846 . , ...^ • . .^ 795.108"
   }
  ],
  "economy": [
@@ -1627,7 +1807,7 @@
    "to": 1792,
    "value": 1826000,
    "unit": "pesos a year",
-   "text": "Average of 1788-92. About 500,000 of it bought Cuban tobacco for Spain. The same payment is in flow_silver_gold, from central_mexico: draw it once.",
+   "text": "Average of 1788-92. About 500,000 of it bought Cuban tobacco for Spain. This repeats flow_silver_gold/flw/011, which is the one to draw.",
    "source_ids": [
     "humboldt5"
    ],
@@ -1643,7 +1823,7 @@
    "to": 1792,
    "value": 151000,
    "unit": "pesos a year",
-   "text": "Average of 1788-92. The scan reads \"i5 1,000\". The same payment is in flow_silver_gold, from central_mexico: draw it once.",
+   "text": "Average of 1788-92. The scan reads \"i5 1,000\". This repeats flow_silver_gold/flw/015, which is the one to draw.",
    "source_ids": [
     "humboldt5"
    ],
@@ -1659,7 +1839,7 @@
    "to": 1792,
    "value": 577000,
    "unit": "pesos a year",
-   "text": "Puerto Rico 377,000 and Trinidad 200,000. Average of 1788-92. The same payment is in flow_silver_gold, from central_mexico: draw it once.",
+   "text": "Puerto Rico 377,000 and Trinidad 200,000. Average of 1788-92. This repeats flow_silver_gold/flw/013, which is the one to draw.",
    "derived": true,
    "formula": "377,000 + 200,000",
    "source_ids": [
@@ -1677,7 +1857,7 @@
    "to": 1792,
    "value": 274000,
    "unit": "pesos a year",
-   "text": "The Spanish part of the island. Average of 1788-92. The same payment is in flow_silver_gold, from central_mexico: draw it once.",
+   "text": "The Spanish part of the island. Average of 1788-92. This repeats flow_silver_gold/flw/014, which is the one to draw.",
    "source_ids": [
     "humboldt5"
    ],
@@ -1693,7 +1873,7 @@
    "to": 1792,
    "value": 557000,
    "unit": "pesos a year",
-   "text": "Average of 1788-92, when Spain held Louisiana. The same payment is in flow_silver_gold, from central_mexico: draw it once.",
+   "text": "Average of 1788-92, when Spain held Louisiana. This repeats flow_silver_gold/flw/012, which is the one to draw.",
    "source_ids": [
     "humboldt5"
    ],
@@ -1709,7 +1889,7 @@
    "to": 1792,
    "value": 250000,
    "unit": "pesos a year",
-   "text": "Average of 1788-92. The same payment is in flow_silver_gold, from central_mexico: draw it once.",
+   "text": "Average of 1788-92. This repeats flow_silver_gold/flw/016, which is the one to draw.",
    "source_ids": [
     "humboldt5"
    ],
@@ -2033,6 +2213,20 @@
    "url": "https://archive.org/details/essaipolitiquesu04humb"
   },
   {
+   "id": "fonseca",
+   "citation": "Fabián de Fonseca and Carlos de Urrutia, Historia general de real hacienda, vol. 1 (compiled c.1791; Mexico, 1845)",
+   "type": "primary",
+   "ref": "ia:historiagenerald01fons",
+   "url": "https://archive.org/details/historiagenerald01fons"
+  },
+  {
+   "id": "fonseca_b",
+   "citation": "The same volume, a second scan (Google copy), used where the first misreads a digit",
+   "type": "primary",
+   "ref": "ia:historiageneral02pbgoog",
+   "url": "https://archive.org/details/historiageneral02pbgoog"
+  },
+  {
    "id": "asiento",
    "citation": "The Assiento, or, Contract for Allowing to the Subjects of Great Britain the Liberty of Importing Negroes into the Spanish America (London, 1713), Spanish and English text",
    "type": "primary",
@@ -2218,7 +2412,8 @@
  "disputes": [
   "Customs on foreign goods in 1778. Haring says nine percent. The printed rules of 12 October 1778 say seven percent on leaving Spain and seven more on landing at a major port, or four and four at a minor one. Humboldt agrees with seven. Use the printed rules.",
   "New Spain's revenue in 1790. Haring gives eighteen million pesos. Humboldt's treasury table gives 19,400,213. The central_mexico dossier has about nineteen million. All are gross figures.",
-  "The yearly subsidy from Mexico to Cuba. Humboldt gives 1,826,000 pesos (1788-92). The central_mexico dossier, from Fonseca, has 1,285,978. The parts explain it: Humboldt adds about 500,000 for buying tobacco and 40,000 for ships on the Mosquito Coast. Without them the two nearly match. The cuba dossier has about 4.6 million a year for 1788-99, from Sagra's Havana accounts. Those sums include money passed on to other colonies, so they should not be mixed with these.",
+  "The yearly subsidies from Mexico. Humboldt (averages of 1788-92) and Fonseca and Urrutia (about 1791, in the central_mexico dossier) list the same payments. Cuba: 1,826,000 pesos against 1,285,978, because Humboldt adds 500,000 for buying tobacco and 40,000 for ships on the Mosquito Coast. Florida: 151,000 against 66,666, because the smaller sum was a part payment and 150,000 was thought necessary. Trinidad: 200,000 against 20,000. The smaller figure looks like a misprint in Fonseca, whose own total of 3,011,664 needs 200,000. The other colonies nearly agree. Show one list only: flow_silver_gold/flw/011 to flw/016. The cuba dossier has about 4.6 million a year for 1788-99, from Sagra's Havana accounts. That is all the money entering Havana, including sums passed on to other colonies.",
+  "Tribute in New Spain around 1790: 1,057,715 pesos a year (Humboldt) or 815,437 (Fonseca and Urrutia)? Both are right, for different years of the same account. Fonseca's average covers 1785-89. It includes 1786 and 1787, when tribute fell to 551,227 and 644,887, during and just after the famine that most historians date to 1785-86. (Humboldt dates the frost to 1784; see central_mexico/evt/014.) Humboldt's covers 1788-92, after it recovered. The two books used the same records: Humboldt's total for 1765-77 is 10,444,485, and Fonseca's total for 1765-78, less the year 1778, is two pesos less. Both are gross figures, and the records include tribute from free people of African descent. Fonseca's five yearly figures add up to 46 pesos less than his printed total for 1785-89, because of a slip in the print for 1786.",
   "What New Spain sent the king. Humboldt says five or six million pesos a year around 1803. Viceroy Revillagigedo said 4.8 million in 1794 (central_mexico dossier). Haring says about 3.5 million from the special funds alone in 1785-89. They cover different years and accounts.",
   "When Peru's silver tax fell from a fifth to a tenth. Haring says 1735. The charcas dossier, from Humboldt's Potosí table, has 20 July 1736. The order and its start in Potosí may be a year apart.",
   "The growth of trade after 1778. Haring repeats a claim of about 700 percent in ten years. The peru dossier shows roughly a threefold rise for Peru over the galleon years. The 700 percent claim is old and probably too high. Hides from Buenos Aires differ too. Haring's 800,000 a year matches Azara's ceiling in the rio_de_la_plata dossier, which also has 1.4 million registered in 1783.",
@@ -2229,7 +2424,7 @@
   "No like-for-like tax per head. The Spanish figure counts every royal income, including mining and tobacco profits. The British one counts only civil government. The gap between them is real but cannot be measured from these numbers.",
   "No total for what French, Dutch, Danish or Portuguese colonists paid across all taxes. Only rates, single taxes and one colony's bill (Martinique, 1778) were found.",
   "Smuggling is known from complaints, court cases and guesses. Modern estimates by historians such as Klooster, Pares and Morineau were not open to read here.",
-  "Tax by group is thin. Tribute is recorded for Native people. What free people of African descent paid is mostly missing. Head taxes on enslaved people were paid by planters out of the work of those they held.",
+  "Tax by group is thin. New Spain's tribute totals put Native people and free people of African descent together. What each paid is not given. Head taxes on enslaved people were paid by planters out of the work of those they held.",
   "The full 1660, 1696 and 1786 English laws were not read. MacDonald prints extracts. The 1727 French rules are known here only from Satineau's summary.",
   "Several rates have only one date. Colonial taxes changed often, so a rate should be shown with its year and not stretched over a century."
  ]

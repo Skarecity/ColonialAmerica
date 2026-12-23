@@ -1,18 +1,18 @@
 {
  "id": "south_carolina",
  "id_counter": {
-  "obs": 50,
+  "obs": 54,
   "eco": 8,
   "life": 15,
   "rel": 15,
   "moc": 7,
-  "flw": 10,
+  "flw": 11,
   "evt": 15,
   "quo": 6
  },
  "name": "South Carolina",
  "kind": "colony",
- "summary": "South Carolina was the only mainland British colony where most people were Black for most of its history. Settlers, some from Barbados, arrived in 1670 on land of the Kiawah and their neighbours. They first grew rich on Native trade: deerskins, and thousands of Native captives sold to other colonies. In 1715 the Yamasee and their allies struck back and nearly broke the colony. By then rice had taken hold. Planters bought Africans in growing numbers, and by about 1708 Black people already matched whites; by 1720 they were roughly seven in ten. Most rice went on to Holland and Germany. In 1739 Angolans at Stono marched for freedom in Spanish Florida. The Assembly answered with a harsh code in 1740. Indigo joined rice in the 1740s. On the eve of the Revolution Charles Town was one of the richest ports in British America, resting on some 75,000 enslaved people. In the war thousands of them fled, died or were carried away.",
+ "summary": "South Carolina was the only mainland British colony where most people were Black for most of its history. Settlers, some from Barbados, arrived in 1670 on land of the Kiawah and their neighbours. They first grew rich on Native trade: deerskins, and thousands of Native captives sold to other colonies. In 1715 the Yamasee and their allies struck back and nearly broke the colony. By then rice had taken hold. Planters bought Africans in growing numbers, and by about 1708 Black people already matched whites; by 1720 they were roughly seven in ten. Most rice went on to Holland and Germany. In 1739 Angolans at Stono marched for freedom in Spanish Florida. The Assembly answered with a harsh code in 1740. Indigo joined rice in the 1740s. On the eve of the Revolution Charles Town was one of the richest ports in British America, resting on at least 75,000 enslaved people. In the war thousands of them fled, died or were carried away.",
  "observations": [
   {
    "id": "south_carolina/obs/001",
@@ -358,7 +358,7 @@
    "value": 57334,
    "unit": "people",
    "scope": "whole colony, non-Native",
-   "note": "Historical Statistics column headed \"Negro\": enslaved and free together. Nearly all were enslaved.",
+   "note": "Historical Statistics column headed \"Negro\": enslaved and free together. Nearly all were enslaved. Dr Milligen guessed about 70,000 three years later: see disputes.",
    "source_ids": [
     "hs_b",
     "hs_z"
@@ -374,13 +374,14 @@
    "value": 75178,
    "unit": "people",
    "scope": "whole colony, non-Native",
-   "note": "Historical Statistics column headed \"Negro\": enslaved and free together. Nearly all were enslaved.",
+   "note": "Historical Statistics column headed \"Negro\": enslaved and free together. Nearly all were enslaved. The same number appears as \"negroes returned in the last tax\" in Lieutenant Governor Bull's report of 30 March 1770, so it counts people declared for tax and may be low.",
    "source_ids": [
     "hs_b",
-    "hs_z"
+    "hs_z",
+    "mccrady2"
    ],
    "verification": "read_in_source",
-   "evidence": "South Carolina2 97,000 75,178 57,334 39,000"
+   "evidence": "South Carolina2 97,000 75,178 57,334 39,000 [...] On the 30th of March, 1770, Lieutenant Governor Bull reports to the Board of Trade that the number of negroes returned in the last tax was 75,178"
   },
   {
    "id": "south_carolina/obs/024",
@@ -480,7 +481,7 @@
     "donnan4"
    ],
    "verification": "read_in_source",
-   "evidence": "In the account of taxpayers for this year, the number of slaves was given as 11,828"
+   "evidence": "In the eleven parishes there were 1^305 tax-payers, and 11,828 slaves [...] as the same was delivered by the Inquisitors upon their oaths to the C^m\" for receiving the said tax in Charles Town, the 14th day of March, Ano Domini 1720"
   },
   {
    "id": "south_carolina/obs/030",
@@ -495,7 +496,7 @@
     "hewatt2"
    ],
    "verification": "read_in_source",
-   "evidence": "great number of negroes that are now among us, who amount at least to twenty-two thousand persons, and are three to one of all your Majesty's white subjects in this province",
+   "evidence": "bearing date April 9th, 1734, and signed by the Governor, the President of the Council, and the Speaker of the Commons House of Assembly [...] great number of negroes that are now among us, who amount at least to twenty-two thousand persons, and are three to one of all your Majesty's white subjects in this province",
    "derived": true,
    "formula": "\"twenty-two thousand\" written as a number"
   },
@@ -635,12 +636,13 @@
    "value": 65664.9,
    "unit": "thousand lb",
    "scope": "South Carolina ports only (Charles Town, Beaufort, Georgetown)",
+   "text": "Rice shipped from South Carolina. The Charles Town count comes from Lewis C. Gray, History of Agriculture in the Southern United States to 1860 (1933). Historical Statistics of the United States reprinted it.",
    "note": "Thousand lb of clean rice. Georgia taken out. Evidence shows the Charles Town barrels; the other two ports and barrel weight are in the same table.",
    "source_ids": [
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "118,482 126,940 104,821 125,151 131,805 115,582 125,538 104,125 74,031 107,292 91,960 104,800 79,652 101,389",
+   "evidence": "118,482 126,940 104,821 125,151 131,805 115,582 125,538 104,125 74,031 107,292 91,960 104,800 79,652 101,389 [...] for 1773 and 1774, from Gray (cited above for series Z 432-435, p. 1022)",
    "derived": true,
    "formula": "(118,482 + 6,594 barrels) x 525 lb"
   },
@@ -703,7 +705,7 @@
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "1,122.2 747.2 720.6 ' 746.7 434.2 550.8 402.7"
+   "evidence": "1,122.2 747.2 720.6 ' 746.7 434.2 550.8 402.7 [...] months ending Feb. 24"
   },
   {
    "id": "south_carolina/obs/044",
@@ -722,33 +724,33 @@
   },
   {
    "id": "south_carolina/obs/045",
-   "metric": "deerskins exported to England",
+   "metric": "deerskins exported",
    "group": "n/a",
    "year": 1716,
    "value": 4702,
    "unit": "skins",
-   "scope": "Carolina",
-   "note": "Skins, year from Christmas to Christmas, from English customs books. (Christmas 1715 to 1716.) The Yamasee War all but stopped the trade.",
+   "scope": "South Carolina",
+   "note": "Skins, Christmas 1715 to Christmas 1716. From Crane's table of exports from South Carolina, which the customs commissioners supplied. It is not his table of English imports from Carolina for 1699-1715, and it names no destination. The Yamasee War all but stopped the trade.",
    "source_ids": [
     "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "From Christmas, 1715, to Christmas, 1716, . 4702 “ ” 1716 ” ” 1717 . 21713"
+   "evidence": "Exports of deerskins from South Carolina, Christmas, 1715, to Christmas, 1724.1 Deerskins (number) From Christmas, 1715, to Christmas, 1716, . 4702 [...] 1 From table of South Carolina exports sent by Governor Nicholson to Arthur Middle- July 23, 1726 (copy of paper furnished by Commissioners of Customs)"
   },
   {
    "id": "south_carolina/obs/046",
-   "metric": "deerskins exported to England",
+   "metric": "deerskins exported",
    "group": "n/a",
    "year": 1723,
    "value": 64315,
    "unit": "skins",
-   "scope": "Carolina",
-   "note": "Skins, year from Christmas to Christmas, from English customs books. (Christmas 1722 to 1723.) Trade restored within seven years.",
+   "scope": "South Carolina",
+   "note": "Skins, Christmas 1722 to Christmas 1723. From Crane's table of exports from South Carolina, which the customs commissioners supplied. It is not his table of English imports from Carolina for 1699-1715, and it names no destination. Trade restored within seven years.",
    "source_ids": [
     "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "1721 ” ” 1722 . 59827 2 ” ” 1722 ” ” 1723 . 64315 ” ” 1723 ” ” 1724 . 61124"
+   "evidence": "Exports of deerskins from South Carolina, Christmas, 1715, to Christmas, 1724.1 [...] 1722 ” ” 1723 . 64315"
   },
   {
    "id": "south_carolina/obs/047",
@@ -774,12 +776,13 @@
    "value": 3526,
    "unit": "people",
    "scope": "Charles Town",
-   "note": "Peak before the Stono Rebellion; 3,500 came straight from Africa. Year fixed by counting rows, because the scan lost the year labels.",
+   "note": "Peak before the Stono Rebellion; 3,500 came straight from Africa. From 1735 the books counted only people imported for sale.",
    "source_ids": [
+    "hs_b",
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "740 2,017 2,508 1,063 3,526 2,723 1,805 179 996 1,766"
+   "evidence": "1736 3,526 24 3,500 19 25 4 1 1 1735 2,723 28 2,641 11 80 15 2 2 [...] for 1735 to 1775, the recorded number was of Negroes imported for sale"
   },
   {
    "id": "south_carolina/obs/049",
@@ -789,12 +792,13 @@
    "value": 6520,
    "unit": "people",
    "scope": "Charles Town",
-   "note": "Rush before a three-year ban. 4,415 came straight from Africa, 2,032 by way of the Caribbean. Year fixed by counting rows. Lieutenant Governor Bull put the year at more than 8,000 in a letter of 17 December 1765; the two figures have not been reconciled.",
+   "note": "Rush before a three-year ban. 4,415 came straight from Africa, 2,032 by way of the Caribbean. Counts only people imported for sale, and some port figures for 1749-67 are worked out from the duty paid. Lieutenant Governor Bull put the year at above 8,000: see disputes.",
    "source_ids": [
+    "hs_b",
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "6,520 106 4,415 37 2.032 65 73 4"
+   "evidence": "1765 6,520 106 4,415 37 2,032 65 73 4 _ _ 1764 2,604 65 2,068 13 [...] for 1735 to 1775, the recorded number was of Negroes imported for sale [...] Data for number of slaves for 1740-1745, 1749-1767, and 1770-1771 for some ports are projections based upon a division of the average duty per slave over time into the total annual duty paid"
   },
   {
    "id": "south_carolina/obs/050",
@@ -804,12 +808,78 @@
    "value": 7845,
    "unit": "people",
    "scope": "Charles Town",
-   "note": "Highest year in the series. 7,246 came straight from Africa. Year fixed by counting rows.",
+   "note": "Highest year in the series. 7,246 came straight from Africa. Counts only people imported for sale.",
    "source_ids": [
+    "hs_b",
     "hs_z"
    ],
    "verification": "read_in_source",
-   "evidence": "7,845 97 7,246 47 553 29 40 19"
+   "evidence": "1774 4,592 87 4,261 49 213 28 115 9 3 i 1773 7,845 97 7,246 47 553 29 40 19 6 2 [...] for 1735 to 1775, the recorded number was of Negroes imported for sale"
+  },
+  {
+   "id": "south_carolina/obs/051",
+   "metric": "population",
+   "group": "african_enslaved",
+   "year": 1763,
+   "value": 70000,
+   "unit": "people",
+   "scope": "whole colony, a resident's estimate",
+   "note": "Dr George Milligen's round guess: \"about seventy thousand\", some 40,000 of them workers. He put whites at 30,000 to 40,000. Historical Statistics has 57,334 for 1760.",
+   "derived": true,
+   "formula": "\"about seventy thousand\" written as a number",
+   "source_ids": [
+    "carroll2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the white are between thirty and forty thousand [...] The Negro slaves are about seventy thousand ; they, with a few exceptions, do all the labour or hard work in the country, and are a considerable part of the riches of the province [...] And the annual labour of the working slaves, who may be about forty thousand"
+  },
+  {
+   "id": "south_carolina/obs/052",
+   "metric": "population",
+   "group": "african_all",
+   "year": 1765,
+   "low": 80000,
+   "high": 90000,
+   "unit": "people",
+   "scope": "whole colony, an early historian's estimate",
+   "note": "Hewatt, printed in 1779: \"not less than eighty or ninety thousand\", beside nearly 40,000 whites. Higher than the tax return of 75,178 reported in 1770.",
+   "derived": true,
+   "formula": "\"eighty or ninety thousand\" written as numbers",
+   "source_ids": [
+    "hewatt2"
+   ],
+   "verification": "read_in_source",
+   "evidence": "the whole inhabitants in the province might amount to near forty thousand. But the number of negroes was not less than eighty or ninety thousand."
+  },
+  {
+   "id": "south_carolina/obs/053",
+   "metric": "population",
+   "group": "african_all",
+   "year": 1769,
+   "value": 80000,
+   "unit": "people",
+   "scope": "whole colony, governor's estimate",
+   "note": "Lieutenant Governor Bull's figure, given by Donnan in a note, beside 45,000 whites. Months later he reported 75,178 taxed.",
+   "source_ids": [
+    "donnan4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "for 1769 Governor Bull reported for South Carolina 45,000 whites and 80,000 negroes"
+  },
+  {
+   "id": "south_carolina/obs/054",
+   "metric": "enslaved Africans imported, governor's round figure",
+   "group": "african_enslaved",
+   "year": 1765,
+   "value": 8000,
+   "unit": "people",
+   "scope": "South Carolina",
+   "note": "Lieutenant Governor Bull, 17 December 1765: \"above 8000\" that year. The customs series has 6,520, counting only people for sale. The two are not reconciled.",
+   "source_ids": [
+    "donnan4"
+   ],
+   "verification": "read_in_source",
+   "evidence": "as above 8000 have been im¬ ported this year, being nearly equal to three years importation"
   }
  ],
  "economy": [
@@ -827,7 +897,7 @@
     "rivers1874"
    ],
    "verification": "read_in_source",
-   "evidence": "9,115 barrels of rice, 12,475 barrels of pitch, 15,052 barrels of tar, 80 chests of deer skins, besides staves, cedar, &c. ; and to the other Colonies, 3,953 barrels of rice, 4,406 barrels of pitch, 6,273 barrels of tar"
+   "evidence": "Between January, 1719, and ) EARLY HISTORY OP SOUTH CAROLINA. 21 Januar}^ 1720, there were exported to Great Britain, 9,115 barrels of rice, 12,475 barrels of pitch, 15,052 barrels of tar, 80 chests of deer skins, besides staves, cedar, &c. ; and to the other Colonies, 3,953 barrels of rice, 4,406 barrels of pitch, 6,273 barrels of tar"
   },
   {
    "id": "south_carolina/eco/002",
@@ -869,12 +939,12 @@
    "rank": "second crop",
    "labour": "enslaved people, who also made rice later in the year",
    "destination": "england",
-   "text": "Glen reckoned 80 lb of dye an acre and two acres or more for each enslaved worker. The summer work fitted around rice.",
+   "text": "Glen reckoned 80 lb of dye an acre and two acres or more for each enslaved worker. The work on indigo ended in the summer months, and the same people could then process the rice.",
    "source_ids": [
     "glen1761"
    ],
    "verification": "read_in_source",
-   "evidence": "An Acre of good Land may produce about Eighty Pounds weight of good Indigo ; and one Slave may manage two Acres and upwards"
+   "evidence": "An Acre of good Land may produce about Eighty Pounds weight of good Indigo ; and one Slave may manage two Acres and upwards [...] both Indigo and Rice may be managed by the fame Perfons ; for the Labour attending Indigo being over in the Summer Months, thofe who were employed in it may afterwards manufacture Rice, in the enfuing Part of the Year"
   },
   {
    "id": "south_carolina/eco/005",
@@ -901,12 +971,12 @@
    "labour": "captives taken by Native allies armed by Carolina",
    "destination": "massachusetts, new_york, pennsylvania and the Caribbean",
    "text": "A 1710 promotion tract lists \"Slaves taken by the Indians in War\" among ordinary goods sent to the northern colonies, between rice and tar.",
-   "recalled_part": "Dates and rank are general knowledge.",
+   "recalled_part": "Dates, rank, the Caribbean market and who armed the captors are general knowledge.",
    "source_ids": [
     "nairne1710"
    ],
    "verification": "read_in_source",
-   "evidence": "them tan’d. Hides, fmall Deer-skins; Gloves, Rice, Slaves taken by the Iv- _aians in War, fome Tar and Pitch"
+   "evidence": "From New-England, New-York, and» Penfilvania, we have Wheat-flower, Bisket, firong Beer, Cyder, falc Fifh, Onions, Apples, Hops ; and return them —— = > eee LF): them tan’d. Hides, fmall Deer-skins; Gloves, Rice, Slaves taken by the Iv- _aians in War, fome Tar and Pitch"
   },
   {
    "id": "south_carolina/eco/007",
@@ -922,7 +992,7 @@
     "nairne1710"
    ],
    "verification": "read_in_source",
-   "evidence": "Beef, Pork, .Butter, Candles, Soap, Tallow, Myrtle-wax Candles, Rice, fome Pitch and Tar, Cedar and Pine- boards, Shingles, Hoop-ftaves"
+   "evidence": "From famaica, St. Thomas’s, Curraffo, Barbadoes, and the Leward Ilands, we have Sugar, Rum, Molofles, Cotton, Chocolate made up,Coco-nuts, Negroes, and Mony. Inreturn whereof we fend Beef, Pork, .Butter, Candles, Soap, Tallow, Myrtle-wax Candles, Rice, fome Pitch and Tar, Cedar and Pine- boards, Shingles, Hoop-ftaves, and Heads for Barrels"
   },
   {
    "id": "south_carolina/eco/008",
@@ -979,13 +1049,13 @@
    "id": "south_carolina/life/004",
    "aspect": "work",
    "period": "1740",
-   "text": "The 1740 law capped enslaved work at fifteen hours a day in spring and summer. That was the limit, not the norm.",
+   "text": "The 1740 law capped enslaved work at fifteen hours a day in spring and summer and fourteen in the rest of the year. The same clause says many owners left people too little time for sleep.",
    "recalled_part": "Many rice workers had set daily tasks rather than set hours; not confirmed here.",
    "source_ids": [
     "statutes7"
    ],
    "verification": "read_in_source",
-   "evidence": "more than fifteen hours in four and twenty hours, from the twenty-fifth day of March to the twenty-fifth day of September"
+   "evidence": "many owners of slaves, and others who have the care, management and overseeing of slaves, do confine them so closely to hard Nor to be over- labor, that they have not sufficient time for natural rest; Be it therefore e/j- worked. acted by the authority aforesaid, That if any owner of slaves, or other person who shall have the care, management or overseeing of any slaves, shall work or put to labor any such slave or slaves, more than fifteen hours in four and twenty hours, from the twenty-fifth day of March to the twenty-fifth day of September, or more than fourteen hours in four and twenty hours, from the twenty-fifth day of September to the twenty-fifth day of March, every such person"
   },
   {
    "id": "south_carolina/life/005",
@@ -996,7 +1066,7 @@
     "statutes7"
    ],
    "verification": "read_in_source",
-   "evidence": "several owners of slaves have permitted them to keep canoes, and to breed and raise horses, neat cattle and hogs, and to"
+   "evidence": "several owners of slaves have permitted them to keep canoes, and to breed and raise horses, neat cattle and hogs, and to Slaves prohib- traffic and barter in several parts of this Province, for the particular and J[||||,|^''||J.\",^p''^'' peculiar benefit of such slaves, by which means they have not only an in<r boni?, opportunity of receiving and concealing stolen goods, but to plot and con- ''\"j^^es. latile, federate together, and form conspiracies dangerous to the peace and safety of the whole Province; Be it there/ore enacted b}^ the authority aforesaid. That it shall not be lawful for any slave so to buy, sell, trade, traffic, deal or barter for any goods or commodities, (except as before excepted,) nor shall any slave be permitted to keep any boat, perriauger or canoe, or to raise and breed, for the use and benefit of such slave, any horses, mares, neat cattle, sheep or hogs"
   },
   {
    "id": "south_carolina/life/006",
@@ -1024,25 +1094,24 @@
    "id": "south_carolina/life/008",
    "aspect": "health",
    "period": "1738-39",
-   "note": "McCrady also writes: \"There was scarcely a house in which there had not been one or more deaths\" and \"1739, yellow fever again appeared\".",
-   "text": "Smallpox came in 1738 with a slave ship from Guinea. Hardly a house escaped a death, and yellow fever followed in 1739.",
+   "text": "Smallpox came in 1738 in a ship from Guinea, in West Africa. Hardly a house escaped a death, and yellow fever followed in 1739.",
    "source_ids": [
     "mccrady2"
    ],
    "verification": "read_in_source",
-   "evidence": "In 1738 smallpox was imported in a ship from Guinea"
+   "evidence": "In 1738 smallpox was imported in a ship from Guinea, and spread so extensively that there were not a sufficient number of persons in health to attend the sick, and many persons perished from neglect and want. There was scarcely a house in which there had not been one or more deaths. Inoculation was at this time first attempted with some success, and the disease soon after abated. The next year, 1739, yellow fever again appeared"
   },
   {
    "id": "south_carolina/life/009",
    "aspect": "health",
    "period": "1763",
-   "text": "Doctors blamed standing water: planters built close to rice fields and indigo dams.",
+   "text": "Dr Milligen blamed summer epidemics on heat and damp air. They were milder in Charles Town, he wrote, than in the country, where people built close to rice fields and indigo dams with their standing water.",
    "recalled_part": "Mosquitoes there spread malaria and yellow fever, which nobody knew then.",
    "source_ids": [
     "milligen1770"
    ],
    "verification": "read_in_source",
-   "evidence": "build their Houfes near their Rice- Fields, or Indigo-Dams, where they mult al¬ ways keep ftagnating Water"
+   "evidence": "The great Heat, in the Summer Time, con- fpires with the Moifture to relax the Solids, and difpofe the Humours to Putrefaction ; and, ac¬ cording to the various Degrees of Heat andMoif- ture of the Seafon, the Epidemics appear [...] thefe Difeafes are proportionably lefs frequent, and milder than in theCountry*, for here we are pretty clear of Trees, have a large Opening to the Sea, a Kind of Ventilation in the Streets, befides a Thoufand culinary Fires in thehotteft Seafon to dry the Air: In theCoun¬ try they have none of thofe Advantages, and the Inhabitants in general (being more careful to ac¬ quire fplendid Fortunes, than to preferve their Healths) build their Houfes near their Rice- Fields, or Indigo-Dams, where they mult al¬ ways keep ftagnating Water"
   },
   {
    "id": "south_carolina/life/010",
@@ -1064,7 +1133,7 @@
     "klingberg"
    ],
    "verification": "read_in_source",
-   "evidence": "invited the negroes and Indian slaves to stay for half an hour. The invitation, to my great comfort has been joyfully received by about 50 of them"
+   "evidence": "I have upon Sundays, after our divine service, invited the negroes and Indian slaves to stay for half an hour. The invitation, to my great comfort has been joyfully received by about 50 of them; we begin and end our particular assembly with the Collect Prevent us O Lord etc. I teach them the Creed, the Lord’s Prayer, and the Command- ments"
   },
   {
    "id": "south_carolina/life/012",
@@ -1076,7 +1145,7 @@
     "brooks"
    ],
    "verification": "read_in_source",
-   "evidence": "Brother Palmer formed us into a church, and gave us the Lord's Supper at Silver Bluff"
+   "evidence": "Brother Palmer came again and wished us to beg Master to let him preach to us ; and he came frequently. . . . There were eight of us now, who had found the great blessing and mercy from the Lord [...] Brother Palmer formed us into a church, and gave us the Lord's Supper at Silver Bluff [...] I continued preaching at Silver Bluff, till the church, constituted with eight, increased to thirty or more"
   },
   {
    "id": "south_carolina/life/013",
@@ -1087,7 +1156,7 @@
     "statutes7"
    ],
    "verification": "read_in_source",
-   "evidence": "shall hereafter teach, or cause any slave or slaves to be taught, to write"
+   "evidence": "who shall hereafter teach, or cause any slave or slaves to be taught, to write, or shall use or employ any slave as a scribe in any manner of writing whatsoever, hereafter taught to write, every such person and persons, shall, for every such offence, forfeit the sum of one hundred pounds current money"
   },
   {
    "id": "south_carolina/life/014",
@@ -1098,7 +1167,7 @@
     "mccrady2"
    ],
    "verification": "read_in_source",
-   "evidence": "the inhabitants of this section found it necessary to form an association, which was called Regulation, and the persons composing it Regulators"
+   "evidence": "in the absence of courts of justice within their reach the inhabitants of this section found it necessary to form an association, which was called Regulation, and the persons composing it Regulators. Against these the horse thieves, their associates, and other criminals made com- mon cause [...] illegally tried, condemned, and punished many persons"
   },
   {
    "id": "south_carolina/life/015",
@@ -1122,13 +1191,13 @@
    "from": 1675,
    "to": 1684,
    "nature": "land_loss",
-   "text": "In March 1675 colonists got the land of Great and Lesser Casor for cloth, hatchets, beads and other goods. More coastal nations signed away land from 1682.",
+   "text": "In March 1675 colonists got the land of Great and Lesser Casor for cloth, hatchets, beads and other goods. From 1682 the leaders of other coastal nations, among them the Stono, Combahee, Edisto and St. Helena, gave up land too.",
    "recalled_part": "The end year is general knowledge.",
    "source_ids": [
     "rivers1856"
    ],
    "verification": "read_in_source",
-   "evidence": "for and in consideration of a valuable parcel of cloth, hatchets, beads, and other goods and manufac- tures"
+   "evidence": "The first deed of transfer on record was made in March, 1675, by Andrew Percival, for the Earl of Shaftesbury and the rest of the lords proprietors, “for and in consideration of a valuable parcel of cloth, hatchets, beads, and other goods and manufac- tures.” The territory ceded was that of “ Great and Lesser Casor, lying on the river Kyewaw, the river of Stono, and the fresher of the river of Edisto.” Perhaps to strengthen the deed of conveyance, the signatures were taken of an odd assemblage of the Indians, there being the marks and seals of four ca- ciques, the marks of eleven war-captains, and of four- teen “women captains!” In 1682 and subsequently, lands were ceded by the caciques of Wimbce, Stono, Combahee, Kussah, Edisto, Ashepoo, Witcheaw, and by the queen and captains of St. Helena"
   },
   {
    "id": "south_carolina/rel/002",
@@ -1145,7 +1214,7 @@
     "salley"
    ],
    "verification": "read_in_source",
-   "evidence": "they truck drest deare skins furrs^ and young Indian Slaves"
+   "evidence": "They are well provided with arms, amunition, tradeing cloath and other trade from the northward for which at set times of the year they truck drest deare skins furrs^ and young Indian Slaves. [...] whom I againe expect in March w*^ deare skins, furrs and younge slaves"
   },
   {
    "id": "south_carolina/rel/003",
@@ -1157,13 +1226,13 @@
    "from": 1680,
    "to": 1682,
    "nature": "war",
-   "text": "The Westo were beaten and driven from the Savannah River. Their rivals took their place in the trade.",
-   "recalled_part": "Dates, Carolina's backing of the Savannah and the change of partner are general knowledge. Rivers wrongly equates the Savannah with the Yamasee.",
+   "text": "After a bloody war with the Savannah, the Westo were beaten and driven from their land.",
+   "recalled_part": "Dates, and that Carolina backed the Savannah, who then took the Westo's place in the trade, are general knowledge. Rivers wrongly equates the Savannah with the Yamasee.",
    "source_ids": [
     "rivers1856"
    ],
    "verification": "read_in_source",
-   "evidence": "were vanquished and driven from their territory"
+   "evidence": "The Westoes at length, after a bloody war with the Sarannas, or Yamassees, who lived on the Savannah River, were vanquished and driven from their territory"
   },
   {
    "id": "south_carolina/rel/004",
@@ -1177,13 +1246,13 @@
    "from": 1702,
    "to": 1710,
    "nature": "enslavement",
-   "text": "Carolina and its Native allies destroyed the mission towns of Florida and marched captives away for sale.",
-   "recalled_part": "The captives' sale is documented elsewhere in this dossier.",
+   "text": "Carolina and its Native allies destroyed the Apalachee mission towns of Florida and carried people away as slaves: 325 men, by James Moore's report, and far more women and children.",
+   "recalled_part": "The dates are general knowledge.",
    "source_ids": [
     "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "the rich province with its flourishing missions was almost completely ravaged and subdued"
+   "evidence": "The invaders thereafter marched through Apa- lache, taking one fortified village after another, until the rich province with its flourishing missions was almost completely ravaged and subdued [...] Besides many Indians killed in battle, or captured and carried away as slaves (325 men, by Moore’s report, and a much greater number of women and children)"
   },
   {
    "id": "south_carolina/rel/005",
@@ -1194,9 +1263,10 @@
    "from": 1670,
    "to": 1715,
    "nature": "enslavement",
-   "text": "Historian Alan Gallay puts the southeastern Native people sold into slavery at 24,000 to 51,000.",
+   "text": "Alan Gallay's book is the standard estimate. One review reports 24,000 to 51,000 southeastern Native people exported from Carolina, another 30,000 to 50,000 captured for sale.",
    "source_ids": [
-    "gallay_rev"
+    "gallay_rev",
+    "gallay_whc"
    ],
    "verification": "search_snippet"
   },
@@ -1214,7 +1284,7 @@
     "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "All of Granville county with the exception of the sea-islands was thus set apart for the ten towns of the Yamasee"
+   "evidence": "All of Granville county with the exception of the sea-islands was thus set apart for the ten towns of the Yamasee. [...] In July the Yamasee chiefs complained to the Indian commissioners that certain persons had taken up land within their reservation"
   },
   {
    "id": "south_carolina/rel/007",
@@ -1251,13 +1321,13 @@
    "from": 1715,
    "to": 1720,
    "nature": "war",
-   "text": "Governor Johnson wrote that war and sickness had utterly destroyed small nations near the settlements and left Carolina with half its former Native trade.",
+   "text": "Governor Johnson wrote that war and sickness had utterly destroyed small nations such as the Congaree and Santee, and left Carolina with half its former Native trade.",
    "recalled_part": "Some survivors joined the Catawba, so \"utterly\" overstates it.",
    "source_ids": [
     "rivers1874"
    ],
    "verification": "read_in_source",
-   "evidence": "has lessened their numbers and utterly exterpating some little Tribes, as the Con- garees, Santees, Sea wees, Pedees, Waxaw8,and some Cors-aboys"
+   "evidence": "has lessened their numbers and utterly exterpating some little Tribes, as the Con- garees, Santees, Sea wees, Pedees, Waxaw8,and some Cors-aboys, 80 that by Warr, Pestilence, and Civill Warr amongst them- selves, the Charokees may be computed reduced to ab' 10,000 souls, and the Northern Indians to 2,500 souls [...] so we may safely conclude that we have not above half of the Trade and number of Indians subject to this Gov- ornm' as we had 1715"
   },
   {
    "id": "south_carolina/rel/009",
@@ -1268,12 +1338,12 @@
    "from": 1730,
    "to": 1759,
    "nature": "treaty",
-   "text": "Seven Cherokee signed a treaty in London in 1730. Carolina would pay a gun and a coat for each runaway from slavery they brought back.",
+   "text": "Seven Cherokee went to England in 1730, and six of them put their marks to a treaty. It promised a gun and a coat for each person who had run away from slavery and whom they brought back.",
    "source_ids": [
     "hewatt2"
    ],
    "verification": "read_in_source",
-   "evidence": "for every slave so apprehended and brought back, the Indian that brings him shall receive a gun and a watch-coat"
+   "evidence": "Accordingly six of them agreed, and accompanied Sir Alexander to Charlestown, where being joined by another, they embarked for England in the Fox man of war, and arrived at Dover in June 1730 [...] A treaty was accordingly drawn up, and signed by Alured Popple, secretary to the Lords Commissioners of trade and plantations, on one side; and by the marks of the six chiefs, on the other [...] if any negroes shall run away into the woods from their English masters, the Cherokees shall endeavour to apprehend them, and bring them to the plantation from whence they run away, or to the Governor, and for every slave so apprehended and brought back, the Indian that brings him shall receive a gun and a watch-coat"
   },
   {
    "id": "south_carolina/rel/010",
@@ -1289,7 +1359,7 @@
     "logan"
    ],
    "verification": "read_in_source",
-   "evidence": "The traders are very cross with us Indians. We dare not speak to them."
+   "evidence": "The traders are very cross with us Indians. We dare not speak to them. [...] white people will cheat iis in our weights and measures — they will make them less"
   },
   {
    "id": "south_carolina/rel/011",
@@ -1306,7 +1376,7 @@
     "carroll2"
    ],
    "verification": "read_in_source",
-   "evidence": "where we arrived November the 7th, when the Indians were all made prisoners, very unexpectedly"
+   "evidence": "The Indian chiefs who had consented to march with the army, left Charles-town, October 26th, v/ith the re- gulars and provincials, and behaved very quietly, and, to appearance, with content, to the Congarees ; where we arrived November the 7th, when the Indians were all made prisoners, very unexpectedly [...] being heartily tired of the war, in which they had suffered much, and were generally worsted, they sued for peace"
   },
   {
    "id": "south_carolina/rel/012",
@@ -1318,12 +1388,13 @@
    "from": 1700,
    "to": 1770,
    "nature": "law",
-   "text": "Officials wanted the two peoples to fear each other. Milligen called their \"natural dislike\" lucky, and wanted Native nations kept in place as a barrier to runaways.",
+   "text": "Colonists set the two peoples against each other. In the 1720s the missionary Richard Ludlam described \"a wile for our present security to make the Indians and negros a check upon each other\". In 1763 Dr Milligen called their \"natural dislike\" lucky, and wanted Native nations left on their land because runaways would soon fill it.",
    "source_ids": [
-    "carroll2"
+    "carroll2",
+    "klingberg"
    ],
    "verification": "read_in_source",
-   "evidence": "their ground would be soon taken up by runaway Negroes from our settlements"
+   "evidence": "a natural dislike and antipathy, that subsists between them and our Indian neighbours, is a very lucky circum- stance, and for this reason: In our quarrels with the Indians however proper and necessary it may be to give them correction, it can never be our interest to extirpate them, or to force them from their lands ; their ground would be soon taken up by runaway Negroes from our settlements [...] we make use of a wile for our present security to make the Indians and negros a check upon each other lest by their vastly superior numbers we should be crushed by one or the other"
   },
   {
    "id": "south_carolina/rel/013",
@@ -1334,13 +1405,13 @@
    "from": 1693,
    "to": 1763,
    "nature": "flight",
-   "text": "Spain offered freedom to people who escaped from the English colonies. Carolina planters saw this as a cause of the Stono Rebellion.",
+   "text": "Spain's king promised \"Protection and Freedom\" to people who escaped from slavery in the English colonies. The account of the Stono Rebellion that General Oglethorpe sent to London begins with that offer, and says news of it had led others to try to escape.",
    "recalled_part": "Dates are general knowledge.",
    "source_ids": [
     "ga22"
    ],
    "verification": "read_in_source",
-   "evidence": "his Orders from the Court of Spain, by which he was to receive all Run away Negroes"
+   "evidence": "Inclosed acco’. [of the] Insurrection of the Carolina Negroes inserted in some News papers [...] Sometime since there was a Proclamation published at Augustine, in which the King of Spain (then at Peace with Great Britain) . promised Protection and Freedom to all Ne- groes Slaves that would resort thither [...] The good reception of the Negroes at Au- gustine was spread about, Several attempted to escape to the Spaniards"
   },
   {
    "id": "south_carolina/rel/014",
@@ -1372,7 +1443,7 @@
     "statutes7"
    ],
    "verification": "read_in_source",
-   "evidence": "every such slave who shall not depart this Province within six months after such manumission or freedom given"
+   "evidence": "every such slave who shall not depart this Province within six months after such manumission or freedom given, (being at liberty so to do,) or who shall return into this Province within seven years after such departure, shall lose the benefit of such manumission and freedom, and continue to be a slave to all intents"
   }
  ],
  "mother_country": [
@@ -1380,13 +1451,13 @@
    "id": "south_carolina/moc/001",
    "from": 1663,
    "to": 1719,
-   "text": "The colony belonged to eight Lords Proprietors in England. Settlers threw out their government in December 1719 and asked for the king's rule.",
+   "text": "The colony belonged to eight Lords Proprietors in England. In December 1719 settlers threw out their government and set up a governor of their own in the king's name.",
    "recalled_part": "Number of proprietors and the 1663 charter are general knowledge.",
    "source_ids": [
     "mccrady1"
    ],
    "verification": "read_in_source",
-   "evidence": "recognized that the government of the Proprietors was totally overthrown"
+   "evidence": "obey maintain assist and support the same James Moore in the administration of all affairs civil and military within the settle¬ ment as well as in the execution of all his functions aforesaid as Governor for his sacred Majesty King George [...] Given under our hand at this convention this 218t day of December 1719.” Governor Johnson, after this solemn and public decla¬ ration, recognized that the government of the Proprietors was totally overthrown"
   },
   {
    "id": "south_carolina/moc/002",
@@ -1439,24 +1510,24 @@
    "id": "south_carolina/moc/006",
    "from": 1715,
    "to": 1760,
-   "text": "Britain sold Carolina its trade goods: cloth, guns, powder, bullets and ironware, paid for in skins.",
+   "text": "Britain sold Carolina its manufactures: clothing, furniture and ironware. Cloth, guns, powder and bullets went on to Native hunters, who paid in skins.",
+   "recalled_part": "Both papers describe about 1715 to 1720. That the pattern lasted to 1760 is general knowledge.",
    "source_ids": [
     "rivers1874"
    ],
    "verification": "read_in_source",
-   "evidence": "which traded for above £10,000 sterling yearly in cloth, guns, powder, bullets and iron ware, and made returns in Buck Skins"
+   "evidence": "which traded for above £10,000 sterling yearly in cloth, guns, powder, bullets and iron ware, and made returns in Buck Skins [...] We receive Cloathing, Furniture, Iron Ware, and every other thing that is necessary for the con- veniency of the life of man from Great Britain, whose Merchants are the only Traders with us"
   },
   {
    "id": "south_carolina/moc/007",
    "from": 1759,
    "to": 1761,
    "text": "British regulars fought Carolina's Cherokee war, first under Montgomery and then under Grant.",
-   "recalled_part": "Grant's 1761 campaign is described in Milligen.",
    "source_ids": [
     "hewatt2"
    ],
    "verification": "read_in_source",
-   "evidence": "Colonel Montgomery arrives._ _And marches against the Cherokees._ _Chastises them near Etchoe._"
+   "evidence": "_Colonel Montgomery arrives._ _And marches against the Cherokees._ _Chastises them near Etchoe._ _And returns to Fort Prince George._ _The consternation of the inhabitants from Indians._ _Great distress of the garrison at Fort Loudon._ _The terms obtained for the garrison._ _Treacherously broken by the savages._ _A proposal for attacking Fort Prince George._ _Captain Stuart escapes to Virginia._ _The war continues._ _The Highlanders return to Carolina._ _Colonel Grant marches against the Cherokees._"
   }
  ],
  "flows": [
@@ -1469,7 +1540,7 @@
    "to": 1725,
    "value": 5472,
    "unit": "people landed",
-   "text": "SlaveVoyages estimate for the Carolinas and Georgia together, placed here because no region id exists.",
+   "text": "SlaveVoyages estimate for the Carolinas and Georgia, counted together. It cannot be split by colony.",
    "source_ids": [
     "sv"
    ],
@@ -1486,7 +1557,7 @@
    "to": 1750,
    "value": 35673,
    "unit": "people landed",
-   "text": "SlaveVoyages estimate for the Carolinas and Georgia together, placed here because no region id exists.",
+   "text": "SlaveVoyages estimate for the Carolinas and Georgia, counted together. It cannot be split by colony.",
    "source_ids": [
     "sv"
    ],
@@ -1502,7 +1573,7 @@
    "to": 1775,
    "value": 75530,
    "unit": "people landed",
-   "text": "SlaveVoyages estimate for the Carolinas and Georgia together, so it already contains the two Georgia ships in the Georgia dossier. Placed here because no region id exists.",
+   "text": "SlaveVoyages estimate for the Carolinas and Georgia, counted together. It cannot be split by colony, and it already contains the two Georgia ships in the Georgia dossier.",
    "source_ids": [
     "sv"
    ],
@@ -1540,7 +1611,7 @@
     "glen1761"
    ],
    "verification": "read_in_source",
-   "evidence": "83>379"
+   "evidence": "Barrds 83>379 95 » 3*57° 9,50° To Portugal , in all"
   },
   {
    "id": "south_carolina/flw/006",
@@ -1556,7 +1627,7 @@
     "rivers1874"
    ],
    "verification": "read_in_source",
-   "evidence": "9,115 barrels of rice, 12,475 barrels of pitch, 15,052 barrels of tar, 80 chests of deer skins"
+   "evidence": "Between January, 1719, and ) EARLY HISTORY OP SOUTH CAROLINA. 21 Januar}^ 1720, there were exported to Great Britain, 9,115 barrels of rice, 12,475 barrels of pitch, 15,052 barrels of tar, 80 chests of deer skins, besides staves, cedar, &c. ; and to the other Colonies, 3,953 barrels of rice, 4,406 barrels of pitch, 6,273 barrels of tar"
   },
   {
    "id": "south_carolina/flw/007",
@@ -1567,12 +1638,12 @@
    "to": 1719,
    "value": 3953,
    "unit": "barrels",
-   "text": "To \"the other Colonies\", which here includes the British West Indies.",
+   "text": "To \"the other Colonies\", which the source does not name. It says elsewhere that rice went to the northern colonies and provisions to the West Indies.",
    "source_ids": [
     "rivers1874"
    ],
    "verification": "read_in_source",
-   "evidence": "to the other Colonies, 3,953 barrels of rice, 4,406 barrels of pitch, 6,273 barrels of tar"
+   "evidence": "Payment for these was made with money received from the shipping of provisions to the West India Islands, and by exporting rice, peltry, timber and naval stores to England and the northern colo- nies» Two hundred vessels of all sorts w^ere annually freighted at Charleston. Between January, 1719, and ) EARLY HISTORY OP SOUTH CAROLINA. 21 Januar}^ 1720, there were exported to Great Britain, 9,115 barrels of rice, 12,475 barrels of pitch, 15,052 barrels of tar, 80 chests of deer skins, besides staves, cedar, &c. ; and to the other Colonies, 3,953 barrels of rice, 4,406 barrels of pitch, 6,273 barrels of tar"
   },
   {
    "id": "south_carolina/flw/008",
@@ -1588,7 +1659,7 @@
     "rivers1874"
    ],
    "verification": "read_in_source",
-   "evidence": "9,115 barrels of rice, 12,475 barrels of pitch, 15,052 barrels of tar, 80 chests of deer skins"
+   "evidence": "Between January, 1719, and ) EARLY HISTORY OP SOUTH CAROLINA. 21 Januar}^ 1720, there were exported to Great Britain, 9,115 barrels of rice, 12,475 barrels of pitch, 15,052 barrels of tar, 80 chests of deer skins, besides staves, cedar, &c. ; and to the other Colonies, 3,953 barrels of rice, 4,406 barrels of pitch, 6,273 barrels of tar"
   },
   {
    "id": "south_carolina/flw/009",
@@ -1618,11 +1689,28 @@
    "low": 24000,
    "high": 51000,
    "unit": "people",
-   "text": "Gallay's range for all southeastern Native people enslaved in this trade. Many were shipped on to the Caribbean and the northern colonies. It probably already contains the captives counted in the North Carolina and Florida dossiers; do not add them.",
+   "text": "Gallay's range for southeastern Native people sold through Carolina, seen only in a review of his book. Many were shipped on to the Caribbean and the northern colonies. It probably already contains the captives counted in the North Carolina and Florida dossiers; do not add them.",
    "source_ids": [
     "gallay_rev"
    ],
    "verification": "search_snippet"
+  },
+  {
+   "id": "south_carolina/flw/011",
+   "commodity": "enslaved people",
+   "from_place": "african_origins",
+   "to_place": "south_carolina",
+   "from": 1776,
+   "to": 1800,
+   "value": 26728,
+   "unit": "people landed",
+   "text": "SlaveVoyages estimate for the Carolinas and Georgia, counted together. It cannot be split by colony.",
+   "recalled_part": "Few ships came during the war. Most of these people landed after 1783, in the new states.",
+   "source_ids": [
+    "sv"
+   ],
+   "verification": "read_in_source",
+   "evidence": "1776-1800: 26,728 people landed in Carolinas / Georgia"
   }
  ],
  "events": [
@@ -1630,24 +1718,24 @@
    "id": "south_carolina/evt/001",
    "year": 1670,
    "title": "Charles Town founded",
-   "text": "English settlers, many with Barbados ties, settled on the Ashley River in April 1670, where the chief of Kiawah had invited them.",
+   "text": "English settlers, many with Barbados ties, settled on the Ashley River in April 1670. A chief of Kiawah had urged the English in 1666 to come to his country.",
    "recalled_part": "The Barbados ties are general knowledge.",
    "source_ids": [
     "salley"
    ],
    "verification": "read_in_source",
-   "evidence": "at Ashley (Kiawah) River, where a settlement was made in April, 1670"
+   "evidence": "at Ashley (Kiawah) River, where a settlement was made in April, 1670 [...] Hee belongeth to the Country of Kiwaha/ and was very earnest with mee to goe with my Vessell' thither, assuring mee a broad deep entrance,^ and promising a large welcome and plentiful entertainment and trade [...] The pride which the cassique of Kiawah took in his harbor and his country was responsible for the settling there of the first English colony in South Carolina"
   },
   {
    "id": "south_carolina/evt/002",
    "year": 1698,
    "title": "Assembly fears a Black majority",
-   "text": "A law warned that the \"great number of negroes\" lately brought in could endanger the colony, and paid for white servants to come.",
+   "text": "A law warned that the \"great number of negroes\" lately brought in could endanger the colony. To bring in white servants, it made every planter who held six or more enslaved men buy one servant when his turn came.",
    "source_ids": [
     "donnan4"
    ],
    "verification": "read_in_source",
-   "evidence": "the great number of negroes which of late have been imported into this Collony may endanger the safety thereof"
+   "evidence": "Whereas, the great number of negroes which of late have been imported into this Collony may endanger the safety thereof if speedy care be not taken and encouragement given for the importation of white servants. III. And be it further enacted, that every owner of every planta¬ tion to which doth belong six men negro slaves above sixteen years old, shall take from the Receiver one servant, when it shall happen to be his lot to have one, and shall within three months pay the Receiver so much money for the said servant as the Receiver gave to the person from whom he received the same"
   },
   {
    "id": "south_carolina/evt/003",
@@ -1659,31 +1747,30 @@
     "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "the rich province with its flourishing missions was almost completely ravaged and subdued"
+   "evidence": "The invaders thereafter marched through Apa- lache, taking one fortified village after another, until the rich province with its flourishing missions was almost completely ravaged and subdued [...] Besides many Indians killed in battle, or captured and carried away as slaves (325 men, by Moore’s report, and a much greater number of women and children)"
   },
   {
    "id": "south_carolina/evt/004",
    "year": 1715,
    "title": "Yamasee War begins",
    "text": "On Good Friday, 15 April, the Yamasee killed the agent Thomas Nairne and traders at Pocotaligo. About 100 settlers fell into their hands in the first raids.",
-   "note": "Crane on the raids: \"about one hundred settlers fell into the hands of the Indians\".",
    "source_ids": [
     "crane"
    ],
    "verification": "read_in_source",
-   "evidence": "On Good Friday, April 15, the blow fell at Pocotaligo Town. There Bray and Warner had joined Captain Thomas Nairne, the Indian agent, and several traders."
+   "evidence": "On Good Friday, April 15, the blow fell at Pocotaligo Town. There Bray and Warner had joined Captain Thomas Nairne, the Indian agent, and several traders. The Yamasee headmen had seemed pleased with their assurances of redress, and on the night of April 14 the Carolinians had retired without thought of imminent dan¬ ger. But at break of day they were awakened by the war-whoop, to meet the attack of Indians horrible as ‘demons risen from Hell’ in their red and black war-paint. Some were slain outright. For others — among these Thomas Nairne, veteran of the war¬ path and the council house, the ablest frontiersman of his day in the South — fiendish torments were prepared [...] reported, was burned at the stake ‘a petit feu,’ a refinement of torture which was protracted several days [...] Here about one hundred settlers fell into the hands of the Indians"
   },
   {
    "id": "south_carolina/evt/005",
    "year": 1719,
    "title": "Settlers overthrow the Proprietors",
-   "text": "A convention backed by armed militia took over the government in December. War debts and lack of help lay behind it.",
-   "recalled_part": "Militia and month are in McCrady.",
+   "text": "In December a convention, with armed militia drawn up in the market-place, named its own governor. The Yamasee War and the Proprietors' opposition to the colony's recovery measures lay behind it.",
    "source_ids": [
-    "crane"
+    "crane",
+    "mccrady1"
    ],
    "verification": "read_in_source",
-   "evidence": "A direct result of the war, and of the Proprietors’ opposition to provincial measures of reconstruction, was the overthrow of their discredited gov¬ ernment"
+   "evidence": "A direct result of the war, and of the Proprietors’ opposition to provincial measures of reconstruction, was the overthrow of their discredited gov¬ ernment [...] he found the militia drawn up in the market-place, with colors flying at the forts and on UNDER THE PROPRIETARY GOVERNMENT 655 all tlie ships in the harbor, and the people, with great solemnity, preparing for proclaiming their Governor [...] On Monday, the 21st of December, 1719, Governor Johnson, having been informed that the Convention in¬ tended to proclaim their Governor in the King’s name"
   },
   {
    "id": "south_carolina/evt/006",
@@ -1701,12 +1788,11 @@
    "year": 1739,
    "title": "Stono Rebellion",
    "text": "On Sunday 9 September about twenty Angolans led by Jemmy took arms and marched for Spanish Florida. About 40 Black and 20 white people were killed.",
-   "note": "Same account: \"On the 9. day of September last being Sunday ... Some Angola Negroes assembled, to the number of Twenty; and one who was called Jemmy was their Captain\".",
    "source_ids": [
     "ga22"
    ],
    "verification": "read_in_source",
-   "evidence": "In the whole action about 40 Negroes and 20 whites were killed."
+   "evidence": "On the 9. day of September last being Sun- day which is the day the Planters allow them to work for themselves, Some Angola Negroes assembled, to the number of Twenty; and one who was called Jemmy was their Captain [...] They then turned back and marched Southward along Pons Pons, which is the Road through Georgia to Augustine [...] In the whole action about 40 Negroes and 20 whites were killed."
   },
   {
    "id": "south_carolina/evt/008",
@@ -1717,7 +1803,7 @@
     "statutes7"
    ],
    "verification": "read_in_source",
-   "evidence": "absolute slaves, and shall follow the condi- tion of the mother"
+   "evidence": "are hereby declared to be, and remain forever hereafter, absolute slaves, and shall follow the condi- tion of the mother [...] who shall hereafter teach, or cause any slave or slaves to be taught, to write, or shall use or employ any slave as a scribe in any manner of writing whatsoever, hereafter taught to write, every such person and persons, shall, for every such offence, forfeit the sum of one hundred pounds current money"
   },
   {
    "id": "south_carolina/evt/009",
@@ -1729,42 +1815,41 @@
     "gray1"
    ],
    "verification": "read_in_source",
-   "evidence": "Miss Lucas devoted the crop of 1744 largely to seed, which she distributed among a number of planters"
+   "evidence": "Miss Lucas devoted the crop of 1744 largely to seed, which she distributed among a number of planters [...] in the year 1747-48 exports of indigo from Charleston amounted to 138,334 pounds"
   },
   {
    "id": "south_carolina/evt/010",
    "year": 1759,
    "title": "Cherokee War",
-   "text": "Governor Lyttelton imprisoned Cherokee chiefs who had come to talk peace. Two years of war followed.",
+   "text": "Governor Lyttelton imprisoned Cherokee chiefs who had come to talk peace, after promising them a safe return. War followed. In 1761, after an army under Colonel Grant had marched through their country, the Cherokee sued for peace.",
    "source_ids": [
     "carroll2"
    ],
    "verification": "read_in_source",
-   "evidence": "when the Indians were all made prisoners, very unexpectedly ; a captain's guard was mounted over them"
+   "evidence": "as they came to Charles-Town to treat with him as friends, they should go home with safety, and not a hair of their head should be touched [...] the Indians were all made prisoners, very unexpectedly [...] He entered the Cherokee country some time in May, 1761 [...] Colonel Grant returned to Fort-Prince-George, sometime in July; and incamped there to wait the effects of this last chastise- ment. The Indians now despaired of help from the French, Who had flattered them with hopes of assist- ance; and, being heartily tired of the war, in which they had suffered much, and were generally worsted, they sued for peace"
   },
   {
    "id": "south_carolina/evt/011",
    "year": 1766,
    "title": "Three-year stop on slave imports",
-   "text": "A duty closed the trade for 1766-68 after a rush of arrivals in 1765: 6,520 people by the customs series, above 8,000 by Lieutenant Governor Bull. Bull reported word of planned risings.",
-   "recalled_part": "The three-year ban and the 6,520 are from Historical Statistics.",
+   "text": "A duty of £100 a head closed the trade for three years from 1 January 1766. It followed a rush of arrivals in 1765: 6,520 people by the customs series, above 8,000 by Lieutenant Governor Bull. Bull reported word of planned risings.",
    "source_ids": [
-    "donnan4"
+    "donnan4",
+    "hs_b"
    ],
    "verification": "read_in_source",
-   "evidence": "as above 8000 have been im¬ ported this year, being nearly equal to three years importation.2 whether this sudden addition to a number already beyond a prudent proportion 3 will be productive of unhappy consequences, cannot be certainly foreseen, but I have a few days ago received intimation that some plots are forming"
+   "evidence": "as above 8000 have been im¬ ported this year, being nearly equal to three years importation.2 whether this sudden addition to a number already beyond a prudent proportion 3 will be productive of unhappy consequences, cannot be certainly foreseen, but I have a few days ago received intimation that some plots are forming [...] The act imposing an additional duty of £100 on all negroes imported, to be paid by the first purchaser, went into effect Jan. 1, 1766, to be in operation for three years. [...] With the South Carolina market closed by the duty Charleston merchants turned to Georgia and Florida [...] 1765 6,520 106 4,415 37 2,032 65 73 4"
   },
   {
    "id": "south_carolina/evt/012",
    "year": 1767,
    "title": "Regulators in the backcountry",
-   "text": "With no courts near, settlers formed armed bands against thieves. Circuit courts came in 1769.",
-   "recalled_part": "The court date is general knowledge.",
+   "text": "With no courts near, backcountry settlers formed bands called Regulators and punished horse thieves and others themselves. An act of 1769 set up circuit courts, but they did not open until 1772.",
    "source_ids": [
     "mccrady2"
    ],
    "verification": "read_in_source",
-   "evidence": "the inhabitants of this section found it necessary to form an association, which was called Regulation"
+   "evidence": "in the absence of courts of justice within their reach the inhabitants of this section found it necessary to form an association, which was called Regulation, and the persons composing it Regulators. Against these the horse thieves, their associates, and other criminals made com- mon cause [...] illegally tried, condemned, and punished many persons [...] the act of 1769 establishing circuit courts, which did not, how- ever, go into effect until 1772"
   },
   {
    "id": "south_carolina/evt/013",
@@ -1775,7 +1860,7 @@
     "ramsay1785"
    ],
    "verification": "read_in_source",
-   "evidence": "burnt the pefthoufe, and broke up that afylum of fugitive flaves"
+   "evidence": "While the royal veftels lay near Sullivan’s-Hland, negroes had been encouraged to defert from their mafters, and were there harboured under royal protection. Captain Coachman, at the head of a, party q se) party of riflemen, landed on the ifland, burnt the pefthoufe, and broke up that afylum of fugitive flaves"
   },
   {
    "id": "south_carolina/evt/014",
@@ -1786,19 +1871,19 @@
     "ramsay1858"
    ],
    "verification": "read_in_source",
-   "evidence": "The slaves a second time flocked to the British army, and, being crowded together, were visited by the camp fever"
+   "evidence": "The slaves a second time flocked to the British army, and, being crowded together, were visited by the camp fever. The small pox, which had not been in the province for seventeen years, broke out among them, and spread rap- idly. From these two diseases, and the impossibility of their being provided with proper accommodations and attendance in the British encampments, great numbers of them died"
   },
   {
    "id": "south_carolina/evt/015",
    "year": 1782,
    "title": "British leave Charles Town",
-   "text": "The army sailed on 14 December with thousands of Black people, some free, many still enslaved. Ramsay put losses in the war at 25,000.",
-   "recalled_part": "The year and the mix of free and enslaved are general knowledge; the reprint misprints 1783.",
+   "text": "The army sailed on 14 December. More than 800 enslaved people who had worked for its engineers were shipped to the West Indies, and Ramsay says they were only a small part of those taken away then. He put losses in the war at 25,000.",
+   "recalled_part": "Several thousand Black people left with the army, some free and many still enslaved. The year is general knowledge; the reprint misprints 1783.",
    "source_ids": [
     "ramsay1858"
    ],
    "verification": "read_in_source",
-   "evidence": "It has been computed by good judges, that between the years 1775 and 1783, the State of South Carolina lost twenty- five thousand negroes"
+   "evidence": "On their departure from Charlestown upwards of eight hundred slaves, who had been employed in the engineer department, were shipped off\" for the West Indies. It was said, and believed, that these were taken by the direction and sold for the benefit of Lieutenant-Colonel Moncrieif. The slaves carrit3d off\" by the chief engineer were but a small part of the whole taken- away at the evacuation, but their number is very inconsiderable when compared with 272 HISTORY OF THE REVOLUTION. the thousands that were lost from the first to the last of the war. It has been computed by good judges, that between the years 1775 and 1783, the State of South Carolina lost twenty- five thousand negroes. The evacuation, though officially announced by General Leslie on the 7th of Augustas a measure soon to be adopted, did not take place till the 14th of December, 1783."
   }
  ],
  "primary_quotes": [
@@ -1891,7 +1976,7 @@
   },
   {
    "id": "hs_b",
-   "citation": "The same volume of Historical Statistics (1975), second scan with separate text, series Z 1-19",
+   "citation": "The same volume of Historical Statistics (1975), second scan with separate text, series Z 1-19 and Z 155-164",
    "type": "dataset",
    "ref": "ia:historicalstatis00unit_0",
    "url": "https://archive.org/details/historicalstatis00unit_0"
@@ -2069,13 +2154,21 @@
    "citation": "Review of Alan Gallay, The Indian Slave Trade (2002), Commonplace: The Great Indian Slave Caper",
    "type": "secondary",
    "url": "https://commonplace.online/article/great-indian-slave-caper/?print=pdf"
+  },
+  {
+   "id": "gallay_whc",
+   "citation": "Christopher Strobel, review of Alan Gallay, The Indian Slave Trade (2002), World History Connected (search result only)",
+   "type": "secondary",
+   "url": "https://worldhistoryconnected.press.uillinois.edu/4.1/br_strobel.html"
   }
  ],
  "disputes": [
   "How many Black people lived here in the 1720s? Historical Statistics gives 12,000 in 1720 and 20,000 in 1730; the 1720 tax return has 11,828. Governor Glen, writing about 1749, claimed about 32,000 enslaved people for 1724. We use the lower series, which matches the tax return and the Assembly's \"at least\" 22,000 in 1734.",
   "How many whites in 1720? Governor Johnson worked out 6,400. Another report to London said 9,000 (Donnan, vol. 4). Historical Statistics implies about 5,000.",
+  "How many Black people lived here in the 1760s? Historical Statistics gives 57,334 for 1760 and 75,178 for 1770. The second is a tax return, which leaves out anyone owners did not declare. People on the spot guessed higher: Milligen about 70,000 in 1763, Hewatt 80,000 to 90,000 in 1765, Lieutenant Governor Bull 80,000 in 1769. A Census Bureau history of 1909 prints 110,000 for 1773, with no source we could check. We use the table and treat it as a low figure.",
+  "How many people were brought in as slaves in 1765? The customs series has 6,520, all imported for sale, and some of its figures for these years are worked out from the duty paid. Lieutenant Governor Bull wrote on 17 December that \"above 8000\" had come that year. His is a round number. Nothing we found reconciles the two.",
   "The 1708 count is often quoted as 2,900 Africans. That leaves out 1,200 children: the full number is 4,100, level with 4,080 whites.",
-  "How many Native people were sold? Gallay's 24,000 to 51,000 is an estimate, because few sales were recorded. We saw it only in a review of the book.",
+  "How many Native people were sold? Reviews of Alan Gallay's book do not agree on his total. One gives 24,000 to 51,000 exported from Carolina; another gives 30,000 to 50,000 captured for sale, and says his detailed table is on page 299. We could not open the book, so we have not checked which nations the range covers. Few sales were recorded, so any total is an estimate.",
   "What caused the Yamasee War? Crane (1928) stresses abuse by traders. Swanton (1922) adds the growing enslavement of Native people. Contemporaries blamed Spain. Later historians add land loss, debt and fear of being enslaved next.",
   "Did Africans bring the skill to grow rice? Peter Wood, Daniel Littlefield and Judith Carney argue yes; David Eltis and others say planters' demand mattered more. (Recalled; not checked here.)",
   "Deaths at Stono vary. The account in the Georgia records says about 40 Black and 20 white people in the whole action.",
@@ -2085,7 +2178,6 @@
  "gaps": [
   "Deerskin exports for 1739-65: Crane's table exists but is printed sideways and the scan text cannot be read. Look at the page image.",
   "Native population inside modern South Carolina by date. Peter Wood's 1989 table (Powhatan's Mantle) is the standard source and was not reachable. The detailed census of 1715 is printed in Rivers (1874), p. 94, but the scan text is broken.",
-  "Year labels in the Historical Statistics slave import table (Z 155) were lost in the scan. Years here come from counting rows and matching Donnan's list; check them on the page image.",
   "Numbers of enslaved Native people after 1708. They fade from the records, partly because they were counted as \"negroes\".",
   "Free Black people before the 1790 census.",
   "First-hand words by enslaved South Carolinians before 1770. David George's story is the best found. Boston King's memoir would add to it.",
