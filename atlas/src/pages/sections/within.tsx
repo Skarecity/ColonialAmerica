@@ -30,12 +30,15 @@ export function OnTheirPages({ file, year, what, when = 'for that year', placeOf
 }
 
 export type Links = Pick<SectionProps, 'nameOf' | 'openPlace'>;
+/** A name that holds several places. In a list of names a semicolon parts it from the others. */
+export const isList = (name: string): boolean => /,| and /.test(name);
+
 /** Places in a sentence, each a way to its page, which opens at the same year. `mark` ends the list. No comma or stop is free to begin a line: as in PlaceLink, a long
  *  name, which may break over two lines, takes it inside. */
 export function Places({ ids, mark, nameOf, openPlace }: Links & { ids: string[]; mark: string }) {
   const names = ids.map((id) => the(nameOf(id)));
-  // One name is itself a list with commas: "Dominica, St Lucia, St Vincent, Grenada and Tobago".
-  const between = names.length > 1 && names.some((name) => name.includes(',')) ? ';' : ',';
+  // One name is itself a list: "Dominica, St Lucia, St Vincent, Grenada and Tobago", "Martinique and Guadeloupe".
+  const between = names.length > 1 && names.some(isList) ? ';' : ',';
   return <>{names.map((name, i) => {
     const stop = i === ids.length - 1 ? mark : i === ids.length - 2 && between === ',' ? '' : between;
     const long = name.length > 28;

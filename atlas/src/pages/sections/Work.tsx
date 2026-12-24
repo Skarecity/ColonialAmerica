@@ -4,6 +4,7 @@ import { Cited } from '../cite.tsx';
 import { span } from '../SourceDrawer.tsx';
 import { spanOf } from '../../model/periods.ts';
 import type { SectionProps } from '../types.ts';
+import { tieNamesGoods } from './trade-ribbons.ts';
 import { OnTheirPages } from './within.tsx';
 import './Work.css';
 
@@ -14,6 +15,8 @@ const said = (text: string | undefined) => (text && !/^n\/a$/i.test(text.trim())
 
 /** Headings of daily life that tell of work: `Women’s work and standing`, `Fishing and hunting`, `House servants and craftsmen`. */
 const NAMES_WORK = /\bwork\b|servants|seamen|sailors|fishing|canoes|buying and selling/i;
+/** And of trade in goods. `Landing and sale` tells of people. */
+const NAMES_TRADE = /^trade$|buying and selling/i;
 
 export function Work({ file, story, year, nameOf, placeOf, openPlace }: SectionProps) {
   const order = [...file.economy].sort((a, b) => a.yearFrom - b.yearFrom || (a.rank ?? 99) - (b.rank ?? 99));
@@ -28,10 +31,14 @@ export function Work({ file, story, year, nameOf, placeOf, openPlace }: SectionP
   // A written page has headings of its own: they name the work, or the lines under them rest on a record of it.
   const daily = story?.day.length ? story.day.some(({ aspect, from = -Infinity, to = Infinity, lines }) => from <= year && year <= to && (NAMES_WORK.test(aspect) || lines.some(({ cites }) => cites.some((item) => ofWork.has(item)))))
     : file.life.some(({ id, period }) => { const span = spanOf(period); return ofWork.has(id) && span !== null && span[0] <= year && year <= span[1]; });
+  const traded = story?.day.some(({ aspect, from = -Infinity, to = Infinity }) => NAMES_TRADE.test(aspect) && from <= year && year <= to);
+  const tie = !traded && tieNamesGoods(file, year);
+  const told = [(daily || traded) && `What is on record of the ${daily && traded ? 'work and trade' : daily ? 'work' : 'trade'} of that time is under A day here.`, tie && 'A record of goods that changed hands is under Who dealt with whom.'].filter(Boolean).join(' ');
+  const none = traded || tie ? `We have no entry here for the goods made or traded in ${year}.` : daily ? `No record found here of the goods made or traded in ${year}.` : `No record found here of the work done in ${year}.`;
   return (
     <section className="pg-work">
       <h3>Work</h3>
-      {goods.length > 0 && now.length === 0 && <p>{daily ? `No record found here of the goods made or traded in ${year}. What is on record of the work of that time is under A day here.` : `No record found here of the work done in ${year}.`}<OnTheirPages {...{ file, year, nameOf, placeOf, openPlace }} what="economy" /></p>}
+      {goods.length > 0 && now.length === 0 && <p>{none}{told && ` ${told}`}<OnTheirPages {...{ file, year, nameOf, placeOf, openPlace }} what="economy" /></p>}
       {now.length > 0 && <Rows rows={now} />}
       {then.length > 0 && <details open={now.length === 0}><summary>At other times ({then.length})</summary><Rows rows={then} faint /></details>}
       {people.length > 0 && <div className="pg-work-people">

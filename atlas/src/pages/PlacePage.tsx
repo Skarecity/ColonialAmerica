@@ -22,7 +22,7 @@ import { Relations } from './sections/Relations.tsx';
 import { Sources } from './sections/Sources.tsx';
 import { Timeline } from './sections/Timeline.tsx';
 import { Trade } from './sections/Trade.tsx';
-import { asOne, hasGoodsIn, isGoods, measureName } from './sections/trade-ribbons.ts';
+import { asOne, hasGoodsIn, isGoods, measureName, tieNamesGoods } from './sections/trade-ribbons.ts';
 import { Unknown } from './sections/Unknown.tsx';
 import { Voices } from './sections/Voices.tsx';
 import { OnTheirPages, Places, placesWith, withTheirPages } from './sections/within.tsx';
@@ -176,6 +176,7 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
         : hasGoodsIn(file, year) ? <p>We have no summary of the main goods and trades for {year}. What is on record is under Trade.{theirGoods.length > 0 && thePages(theirGoods)}</p>
         : theirGoods.length > 0 ? <p>Main goods and trades: no record found for {asOne(place.name)} in {year}.{thePages(theirGoods)}</p>
         : goodsWithOthers(file, year) ? <p>Main goods and trades: no record found for {place.name} alone in {year}. What was counted with others is under Trade.</p>
+        : tieNamesGoods(file, year) ? <p>We have no summary of the main goods and trades for {year}. A record of goods that changed hands is under Who dealt with whom.</p>
         : <p>Main goods and trades: no record found for {year}.</p>}
     </>}
     <p className="pg-status">{!place.built

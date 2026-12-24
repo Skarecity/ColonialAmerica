@@ -55,6 +55,11 @@ const daily = ({ place, life }: PlaceFile, onlyWork: boolean): Dated[] => {
   if (told.length === 0) return periods(life.filter(({ id }) => !onlyWork || ofWork.has(id)));
   return told.filter(({ aspect, lines }) => !onlyWork || /\bwork\b|fishing|servants/i.test(aspect) || lines.some(({ cites }) => cites.some((id) => ofWork.has(id)))).map(({ aspect, from = FIRST, to = LAST }) => ({ id: aspect, from, to }));
 };
+/** Trade in goods that the page tells in words: among daily life, and in a tie that names what changed hands. */
+const goodsInWords = ({ place, ties }: PlaceFile): Dated[] => [
+  ...(stories.get(place.id)?.day ?? []).filter(({ aspect }) => /trade|buying/i.test(aspect)).map(({ aspect, from = FIRST, to = LAST }) => ({ id: aspect, from, to })),
+  ...dated(ties.filter(({ nature, cite }) => nature === 'trade' && /\b(sugar|tobacco|cotton|cloth|hammocks|turtles?|fish|game|hides|salt|cattle)\b/i.test(cite.text))),
+];
 const populations = (file: PlaceFile): PageFact[] => file.facts.filter((fact) => fact.metric === 'population' && fact.basis === 'people' && range(fact) !== null);
 const reachOf = ({ id, year, reach }: PageFact): Dated => ({ id, from: reach?.[0] ?? year - 12, to: reach?.[1] ?? year + 12 });
 const itsYears = (item: PageFact | PageFlow): Dated => ({ id: item.id, from: yearsOf(item)[0], to: yearsOf(item)[1] });
@@ -65,6 +70,7 @@ const makes = (file: PlaceFile, not: RegExp) => dated(file.economy.filter(({ com
 const HAS = {
   goods: having((file) => makes(file, /captive|enslaved (africans|people (as|for))/i)),
   work: having((file) => makes(file, /captive|runaway|enslaved (africans|people (as|for))/i)),
+  goodsInWords: having(goodsInWords),
   dailyWork: having((file) => daily(file, true)),
   day: having((file) => daily(file, false)),
   rule: having((file) => (file.place.kind === 'nation' ? [] : dated(file.motherCountry))),
@@ -109,7 +115,7 @@ function askPage(id: string, file: PlaceFile, year: number) {
   const card = sections.get('pg-card'), section = sections.get('pg-people'), ask = against;
   const data_ = peopleOf(file), own = HAS.people(id, year), shared = HAS.peopleTogether(id, year), inside = HAS.people;
   ask('card: how many people', id, year, saying(card, /^People: (.*[;:.] )?(no|for \d+ itself no) (record|figure).* (found|near)/i), { own, shared, inside });
-  ask('card: main goods', id, year, saying(card, /^Main goods and trades: no record found/), { own: HAS.goods(id, year), shared: HAS.goodsTogether(id, year), inside: HAS.goods, up: HAS.goods });
+  ask('card: main goods', id, year, saying(card, /^Main goods and trades: no record found/), { own: [...HAS.goods(id, year), ...HAS.goodsInWords(id, year)], shared: HAS.goodsTogether(id, year), inside: HAS.goods, up: HAS.goods });
   ask('card: main goods, only trade', id, year, saying(card, /^We have no summary of the main goods/), { own: HAS.goods(id, year), inside: HAS.goods, up: HAS.goods });
   if (section !== undefined) {
     const beside = people.looksBeside(place) ? people.beside(data, id, year) : null;
@@ -126,6 +132,7 @@ function askPage(id: string, file: PlaceFile, year: number) {
     }
   }
   ask('page: work', id, year, saying(sections.get('pg-work'), /No record found here of/), { own: /under A day here/.test(html) ? [] : HAS.dailyWork(id, year), inside: HAS.work, up: HAS.work });
+  ask('page: work', id, year, saying(sections.get('pg-work'), /No record found here of the goods/), { own: HAS.goodsInWords(id, year) });
   ask('page: a day', id, year, saying(sections.get('pg-day'), /^No record found for/), { own: HAS.day(id, year), inside: HAS.day, up: HAS.day });
   ask('page: rule', id, year, saying(sections.get('pg-mother'), /No record found here for/), { own: HAS.rule(id, year), inside: HAS.rule, up: HAS.rule });
   ask('page: ties', id, year, saying(sections.get('pg-rel'), /No record found of a tie(?! between)/), { own: HAS.ties(id, year), inside: HAS.ties, up: HAS.ties });

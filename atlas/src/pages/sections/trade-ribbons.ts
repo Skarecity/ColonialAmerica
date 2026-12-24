@@ -252,6 +252,10 @@ export function toldWithin(file: PlaceFile, year: number, ways: ('from' | 'to' |
 export const hasGoodsIn = (file: PlaceFile, year: number): boolean => file.flows.some((flow) => isGoods(flow.good) && away(flow, year) === 0)
   || file.facts.some((fact) => fact.basis === 'not_people' && fact.show === 'line' && measureName(fact.metric) !== null && away(fact, year) === 0);
 
+/** Whether a tie of the year tells of goods that changed hands: `They brought hammocks, turtles, pigs and fruit`. Trade in captives names none. */
+export const tieNamesGoods = ({ ties }: PlaceFile, year: number): boolean =>
+  ties.some(({ nature, yearFrom, yearTo, cite }) => nature === 'trade' && yearFrom <= year && year <= (yearTo ?? yearFrom) && /\b(sugar|tobacco|cotton|cloth|hammocks|turtles?|fish|game|hides|salt|cattle)\b/i.test(cite.text));
+
 /** The figures to print for a year: the nearest within reach, and any others of the same year. An average stands for every year that it covers. */
 export function nearestFigures(facts: PageFact[], year: number): PageFact[] {
   const middleFirst = [...facts].sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year) || a.year - b.year);

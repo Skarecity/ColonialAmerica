@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react';
 import { type Beside, type Told, theBefore } from '../../map/layers/people.ts';
 import type { PlaceRow } from '../../model/data.ts';
+import { isList } from './within.tsx';
 
 interface Says {
   year: number;
@@ -26,8 +27,9 @@ export function besideWords({ told, passed, some, takenAway, lists, members, pla
   if (told) return <>{told.lead && first(told.lead)}{each(told.told, 'mark', !told.lead)}{counts}</>;
   if (places) {
     if (places.length === 0) return null;
+    const between = places.length > 1 && places.some(({ name }) => isList(name)) ? ';' : ',';
     const pages = <>There {places.length > 1 ? 'are records on the pages' : 'is a record on the page'} of {places.map((row, i) =>
-      <span key={row.id}>{theBefore(row)}{link(row, i === places.length - 1 ? '.' : i === places.length - 2 ? ' and' : ',')}{i < places.length - 1 && ' '}</span>)}{together.map((row) => <span key={row.id}> The page of {theBefore(row)}{link(row, '')} has a record of some of them together.</span>)}</>;
+      <span key={row.id}>{theBefore(row)}{link(row, i === places.length - 1 ? '.' : i < places.length - 2 ? between : between === ';' ? '; and' : ' and')}{i < places.length - 1 && ' '}</span>)}{together.map((row) => <span key={row.id}> The page of {theBefore(row)}{link(row, '')} has a record of some of them together.</span>)}</>;
     return own ? pages : <>{first('no figure for all of these places together was found')} within twelve years of {year}. {pages}</>;
   }
   if (own) return null;
