@@ -58,7 +58,8 @@ export const atlas = {
   /** Call once with the ids of places.json. Reads the address, and follows it from then on. */
   start(isPlace: (id: string) => boolean) {
     known = isPlace;
-    const read = () => { clearTimeout(writing); writing = undefined; set(fromHash(location.hash)); };
+    // An address that is right as it stands is not written again: a later one, followed in the meantime, would be lost under it.
+    const read = () => { clearTimeout(writing); writing = undefined; const next = fromHash(location.hash); set(next, location.hash !== toHash(next)); };
     read();
     addEventListener('hashchange', read);
     return () => removeEventListener('hashchange', read);
