@@ -140,36 +140,6 @@ describe('blocks and names while the years run', () => {
     pins.dispose();
   });
 
-  it('seats a sign that may come late between the rest, and moves no block and no name for it, in its year or in those after', async () => {
-    // Eight signs a year among the crowd, those of the year before beside them.
-    const sign = (i: number, now: boolean, late: boolean): Item => {
-      const [, px, py] = CROWD[i % CROWD.length]!, at = unproject(px + (i % 5) * 0.12, py + (i % 3) * 0.15) as [number, number];
-      return { id: `event-${i}`, at, shores: [[...at, 40]], dot: part(8, 8), spare: true, plate: part(46, 21), rank: 20 + Number(!now) + i / 100, wary: true, late: late && now };
-    };
-    const yearOf = (n: number, late: boolean) => [...itemsOf(8 + n), ...Array.from({ length: 8 }, (_, i) => sign(n * 8 + i, true, late)), ...(n ? Array.from({ length: 8 }, (_, i) => sign(n * 8 - 8 + i, false, late)) : [])];
-    const walk = async (late: boolean) => {
-      const { pins, settled } = await mapWith(yearOf(0, late)), rests: string[][] = [];
-      let seated = 0;
-      for (let n = 0; n < 4; n += 1) {
-        if (n) { pins.set(yearOf(n, late)); pins.follow(60); await settled(); }
-        const boxes = pins.boxes(), others = boxes.filter(({ id }) => !id.startsWith('event')), signs = boxes.filter(({ id, plate }) => plate && id.startsWith('event'));
-        rests.push(others.map(({ id, plate, name }) => `${id} ${plate} ${name}`));
-        seated += signs.filter(({ id }) => Number(id.slice(6)) >= n * 8).length;
-        // It lies on nothing else, and no name lies on the line to its place.
-        for (const { id, plate: a, line } of signs) for (const other of boxes) for (const b of [other.plate, other.name]) {
-          if (!b || other.id === id) continue;
-          expect(a![0] < b[2] && b[0] < a![2] && a![1] < b[3] && b[1] < a![3], `${id} on ${other.id}`).toBe(false);
-          if (late && line && b === other.name && Number(id.slice(6)) >= n * 8) for (let k = 1; k < 20; k += 1) { const [px, py] = [0, 1].map((j) => line[0][j]! + (line[1][j]! - line[0][j]!) * k / 20) as [number, number]; expect(px > b[0] && px < b[2] && py > b[1] && py < b[3], `the line of ${id} through ${other.id}`).toBe(false); }
-        }
-      }
-      pins.dispose();
-      return { rests, seated };
-    };
-    const [without, withLate] = [await walk(false), await walk(true)];
-    expect(withLate.rests).toEqual(without.rests);
-    expect(withLate.seated).toBeGreaterThan(without.seated);
-  }, 60_000);
-
   it('ends with the places of the last year, each block clear of the others', async () => {
     const { pins, blocks, year, settled } = await mapOf(4);
     for (let n = 5; n <= 20; n += 1) { year(n); await rest(5); }

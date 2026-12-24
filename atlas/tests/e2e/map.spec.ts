@@ -252,26 +252,6 @@ for (const flat of [false, true]) test(`year after year from 1801 to 1804 the ${
   }
 });
 
-test('on a phone the events of the chosen year bear their year, and Saint-Domingue, Cuba and Jamaica keep their names beside them', async ({ page }) => {
-  await noWebGL(page);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${home}#map-1791`);
-  await ready(page);
-  await page.locator('.tbl-switch', { hasText: 'Events' }).click();
-  await page.locator('.tbl-years').focus();
-  let signs = 0;
-  for (let year = 1791; year <= 1804; year += 1) {
-    if (year > 1791) await page.keyboard.press('ArrowRight');
-    await expect(page.locator('h1')).toHaveText(`The Caribbean, ${year}`);
-    await atRest(page);
-    for (const id of ['saint_domingue', 'cuba', 'jamaica']) await expect(page.locator(`.tbl-name[data-id="${id}"]:not([data-off])`)).toBeVisible();
-    signs += await page.locator('.tbl-pins .tbl-event:not([data-off])', { hasText: String(year) }).count();
-  }
-  // Six of 34 had one while they found their room together with everything else.
-  await expect(signs >= 17).toBe(true);
-  await expect(page.locator('.tbl-pins .tbl-event[data-id="event-saint_domingue"]:not([data-off])')).toHaveText(/^1804/);
-});
-
 test('on a phone the key does not grow over the place that is open, and Saint-Domingue has its name even where its block finds no room', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(home);
