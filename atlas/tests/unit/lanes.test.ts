@@ -243,7 +243,9 @@ describe('ways between places', () => {
       const [a, b] = [curve(from, to), curve(from2, to2)];
       const ends = [a[0]!, a.at(-1)!, b[0]!, b.at(-1)!];
       const open = a.filter((p, i) => i % 6 === 0 && ends.every((end) => apart(p, end) > 1.5));
-      const same = open.filter((p) => beside(p, b).far < 0.03).length;
+      // A point outside the box round the other way does not lie on it, and need not be measured.
+      const [xs, ys] = [b.map(([x]) => x), b.map(([, y]) => y)], [x0, x1, y0, y1] = [Math.min(...xs) - 0.03, Math.max(...xs) + 0.03, Math.min(...ys) - 0.03, Math.max(...ys) + 0.03];
+      const same = open.filter((p) => p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1 && beside(p, b).far < 0.03).length;
       if (same > open.length / 2) wrong.push(`${from} to ${to} and ${from2} to ${to2}`);
     }));
     expect(wrong.filter((names) => !oneRecord.has(names))).toEqual([]);
