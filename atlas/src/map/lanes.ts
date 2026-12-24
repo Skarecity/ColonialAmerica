@@ -307,8 +307,8 @@ function join(a: string, b: string): void {
 for (const chain of CHAINS) chain.split(' ').forEach((id, i, all) => { if (i) join(all[i - 1]!, id); });
 for (const water of OPEN) for (const a of water.split(' ')) for (const b of water.split(' ')) if (a !== b) join(a, b);
 
-/** The shortest way over the net, with both ends. */
-function shortest(from: string, to: string, at: (id: string) => Point): string[] {
+/** The shortest way over the net, with both ends. `beside` are the points that `to` lies next to, if it is not on the net itself. */
+function shortest(from: string, to: string, at: (id: string) => Point, beside?: ReadonlySet<string>): string[] {
   const far = new Map([[from, 0]]);
   const before = new Map<string, string>();
   const open = new Set([from]);
@@ -317,7 +317,7 @@ function shortest(from: string, to: string, at: (id: string) => Point): string[]
     if (here === to) break;
     open.delete(here);
     if (here !== from && (here in PORTS || GROUPS.includes(here))) continue; // a port is no thoroughfare
-    for (const next of near.get(here) ?? []) {
+    for (const next of beside?.has(here) ? [...near.get(here) ?? [], to] : near.get(here) ?? []) {
       const long = far.get(here)! + apart(at(here), at(next));
       if (long < (far.get(next) ?? Infinity)) { far.set(next, long); before.set(next, here); open.add(next); }
     }
@@ -421,18 +421,20 @@ const STEP = 0.022;
 const [SEATS, SEAT] = [6, 0.09];
 const ORDER = [...Object.keys(PORT_OF), ...Object.keys(PORTS), ...GROUPS];
 
+/** The port of a place, or the group or part of Africa that it stands for. */
+function portOf(id: string, places: readonly Spot[]): string {
+  if (id in AFRICA) return id;
+  const known = PORT_OF[id] ?? id;
+  if (known in PORTS || GROUPS.includes(known) || known in AFRICA) return known;
+  const spot = places.find((p) => p.id === id);
+  if (!spot) throw new Error(`no such place: ${id}`);
+  const here = onMap([spot.lon, spot.lat]);
+  return Object.keys(PORTS).reduce((a, b) => (apart(onMap(PORTS[b]!), here) < apart(onMap(PORTS[a]!), here) ? b : a));
+}
+
 function draw(from: string, to: string, places: readonly Spot[], offset: number): Point[] {
   const place = (id: string) => places.find((p) => p.id === id);
-  const port = (id: string): string => {
-    if (id in AFRICA) return id;
-    const known = PORT_OF[id] ?? id;
-    if (known in PORTS || GROUPS.includes(known) || known in AFRICA) return known;
-    const spot = place(id);
-    if (!spot) throw new Error(`no such place: ${id}`);
-    const here = onMap([spot.lon, spot.lat]);
-    return Object.keys(PORTS).reduce((a, b) => (apart(onMap(PORTS[b]!), here) < apart(onMap(PORTS[a]!), here) ? b : a));
-  };
-  const [start, end] = PORTS_OF_PAIR[key(from, to)] ?? PORTS_OF_PAIR[key(to, from)]?.toReversed() as [string, string] | undefined ?? [port(from), port(to)];
+  const [start, end] = PORTS_OF_PAIR[key(from, to)] ?? PORTS_OF_PAIR[key(to, from)]?.toReversed() as [string, string] | undefined ?? [portOf(from, places), portOf(to, places)];
   if (start === end) throw new Error(`${from} and ${to} share one port`);
 
   const region = REGIONS.indexOf(start);
@@ -502,4 +504,21 @@ export function lane(from: string, to: string, places: readonly Spot[], offset =
     known.set(name, way);
   }
   return way.map(([lon, lat]) => [lon, lat]);
+}
+
+/**
+ * The way between the port of a place and a point in open water, in the direction from the point. A number that a record gives for several
+ * islands together has no port of its own: its line sets out from such a point, and thin lines lead there from each of the islands.
+ */
+export function laneFrom(sea: LonLat, to: string, places: readonly Spot[]): LonLat[] {
+  const port = portOf(to, places), here = onMap(sea);
+  // It is reached from every point in whose clear water it lies, or else from the nearest.
+  const all = Object.entries(SEA).map(([id, [lon, lat, clear]]) => ({ id, over: apart(onMap([lon, lat]), here) - clear / 100 })).sort((a, b) => a.over - b.over);
+  const beside = new Set(all.filter(({ over }, i) => i === 0 || over < 0).map(({ id }) => id));
+  // The points that only stand for a group, or for Africa, are no water to sail through.
+  const at = (id: string): Point => { const known = PORTS[id] ?? SEA[id]; return id === 'here' ? here : known ? onMap([known[0], known[1]]) : [Infinity, 0]; };
+  let way = shortest(port, 'here', at, beside);
+  // Europe lies beyond the map: stop at its edge.
+  if (EUROPE.has(port)) way = way.slice(Math.max(0, way.findLastIndex((id) => id.startsWith('gate_'))));
+  return bend(way.map(at), way.map((id) => (SEA[id]?.[2] ?? 0) / 100)).reverse().map((p) => unproject(...p)!.map((v) => Math.round(v * 1000) / 1000) as LonLat);
 }

@@ -18,8 +18,10 @@ const markOf = (place: string, year: number) => people.view(data, year).find((ma
 
 it('names a line of goods as its page does, and never calls Native captives "sold on"', () => {
   let [goods, native] = [0, 0];
-  for (const year of YEARS) for (const { trade, mark, name } of linesOf(sceneAt(data, year, null), data, true, false).lines) {
-    if (trade === 'goods') { goods += 1; expect(name).toBe(titleOf(mark as RouteMark)); }
+  for (const year of YEARS) for (const { trade, mark, name, stem, detail } of linesOf(sceneAt(data, year, null), data, true, false).lines) {
+    // A thin way tells of its island first, and then, in the words of the line, that nobody knows its share.
+    if (stem) { expect(name).toBe(`${data.places.find(({ id }) => id === stem)!.name}, counted with others`); expect(detail).toBe((mark as RouteMark).label); }
+    else if (trade === 'goods') { goods += 1; expect(name).toBe(titleOf(mark as RouteMark)); }
     else if ((mark as { who?: string }).who === 'native_captives') { native += 1; expect(name).toMatch(/^Native people taken captive, from .+ to .+/); }
   }
   expect(goods).toBeGreaterThan(1000);

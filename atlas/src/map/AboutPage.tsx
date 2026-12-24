@@ -1,5 +1,5 @@
 // The page beside the map for what is not a place: a line of goods, a line of people, events, or a piece of ground.
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { Fragment, type ReactNode, useEffect, useRef, useState } from 'react';
 import { type AtlasData, loadPlace, loadTrade } from '../data/load.ts';
 import type { PlaceFile } from '../model/data.ts';
 import { type OpenSource, Cited, SourceContext } from '../pages/cite.tsx';
@@ -55,12 +55,14 @@ function contents({ subject, scene, data, openPlace, about }: Omit<Props, 'close
   }
   if (subject.type === 'goods') {
     const now = scene.routes.find(({ id }) => id === subject.mark.id), mark = now ?? subject.mark;
-    const { from, to, label, kind, model, item, legal } = mark;
+    const { from, to, label, kind, model, item, legal, ends } = mark;
+    const leave = !!ends?.from?.length, islands = ends?.from?.length ? ends.from : ends?.to ?? [];
     return { name: titleOf(mark), body: <>
       {!now && <p className="pg-status">This record is not for {year}, so its line is not on the map now.</p>}
       <p>{label} <Cited items={[item]} about={label} /></p>
       <p><KindMark kind={kind} model={model} unread={!!mark.unread} /></p>
       {legal !== 'recorded' && <p>{legal === 'smuggled' ? 'Smuggled: the law of the time did not allow this trade.' : 'Partly smuggled: some of this trade was against the law of the time.'}</p>}
+      {islands.length > 0 && <p>One figure for several islands together: it does not say how much {leave ? 'came from' : 'went to'} each. The thin lines, all alike, {leave ? 'come from' : 'lead to'} {islands.map((id, i) => <Fragment key={id}>{i > 0 && (i === islands.length - 1 ? ' and ' : ', ')}{link(id)}</Fragment>)}.</p>}
       <p className="tbl-note">The way the line takes over the sea is ours. No source here gives the course of a voyage.</p>
       <p className="tbl-links">{[from, to].map(link)}</p>
     </> };

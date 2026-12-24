@@ -55,7 +55,7 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
     ] },
     { layer: 'trade', about: 'Key to Trade', marks: [
       line(people(), 'People brought from Africa.', ...either('A stroke is 100 landed in an average year, by SlaveVoyages’ model.', 'Wider: more landed in an average year, by SlaveVoyages’ model.'), el('span', { class: 'tbl-native-taken' }, native(), ' Native people taken captive')),
-      line(el('span', { class: 'tbl-goods' }, sugar(64), menu), 'Goods shipped away.', ...either(`A thread is ${number(THREAD)} tonnes a year. Hatched: estimated. Dashed: worked out. Dotted: weight unknown, not small. Two threads apart: sold on. Fainter: another year.`, 'The wider, the more. Hatched: estimated, and widened so that it shows. Dashed: weight unknown or worked out, or sold on. Fainter: another year.')),
+      line(el('span', { class: 'tbl-goods' }, sugar(64), menu), 'Goods shipped away.', ...either(`A thread is ${number(THREAD)} tonnes a year. Hatched: estimated. Dashed: worked out. Dotted: weight unknown, not small. Two threads apart: sold on. Hair: one island of a group. Fainter: another year.`, 'The wider, the more. Hatched: estimated, and widened so that it shows. Dashed: weight unknown or worked out, or sold on. Hair: one island of a group. Fainter: another year.')),
     ] },
     { layer: 'land', about: 'Key to Land', marks: [
       list(...Object.keys(METAL).map(crown), row(swatch(OWN), 'Native, Maroon'), row(swatch(OTHER), 'Others, named'), row(swatch(METAL.spain!.color, 0, true), 'Only claimed, by the crown of that colour'), row(el('i', { class: 'tbl-metal tbl-blurred' }), 'Blurred edge: we infer where it ran')),

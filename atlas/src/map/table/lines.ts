@@ -4,7 +4,7 @@ import type { Crossing } from '../layers/crossings.ts';
 import { titleOf } from '../layers/trade.ts';
 import type { CrossingMark, RouteMark, Scene } from '../marks.ts';
 import { listed, number } from './dom.ts';
-import { goodsWays, waysOf } from './ways.ts';
+import { shipment, waysOf } from './ways.ts';
 
 /**
  * The two trades are made of different stuff, so that nobody can take one for the other.
@@ -16,6 +16,8 @@ export const THREAD = 5000;
 /** Pixels from thread to thread, and of glow beside the outer ones. */
 export const PITCH = 2;
 const HALO = 5;
+/** A thin way from one island of several is a hair, one pixel wide whatever was shipped, and paler than any thread. */
+const STEM = 0.5;
 
 const hex = (...bytes: number[]) => `#${bytes.map((b) => Math.max(0, Math.min(255, Math.round(b))).toString(16).padStart(2, '0')).join('')}`;
 
@@ -35,6 +37,7 @@ vec4 sugar(Ribbon r) {
   else if (how > 170.) core *= clamp((5. - abs(fract(r.along / 16.) - .5) * 16.) * uDense + .5, 0., 1.);       // modelled: dashed
   else if (how > 100.) core = clamp((1. - abs(fract((r.along + x * 1.2) / 6.) - .5) * 6.) * uDense + .5, 0., 1.) * step(abs(x), max(inner, 2.4)); // estimated: hatched
   else if (how > 50.) core *= step(.5, step(i, .5) + step(n - 1.5, i));                                         // sold on: only the two outer threads
+  if (how > 30. && how < 50.) return vec4(.80, .875, .90, clamp((.5 - abs(x)) * uDense + .5, 0., 1.) * uColor.a);   // from one island of several: a hair, no thread
   float glow = .22 * exp(-max(abs(x) - inner, 0.) / 1.5);
   float glint = pow(.5 + .5 * sin((r.along - r.time * r.moving) * .021 + i * 2.4), 12.);
   float source = exp(-r.along / 60.);
@@ -64,7 +67,7 @@ vec4 ribbon(vec4 color, Ribbon r) { return uColor.b > .5 ? sugar(r) : people(r);
 export const threadsOf = (tonnes: number): number => Math.max(1, Math.round(tonnes / THREAD));
 
 /** What the shader is told of a line: 0 counted, 80 sold on, 128 estimated, 200 modelled, 255 no weight known. */
-const HOW = { counted: 0, resale: 80, estimated: 128, modelled: 200, unknown: 255 };
+const HOW = { counted: 0, stem: 40, resale: 80, estimated: 128, modelled: 200, unknown: 255 };
 
 export interface Line extends RibbonSpec {
   trade: 'goods' | 'people'; mark: RouteMark | CrossingMark; away: boolean;
@@ -72,6 +75,8 @@ export interface Line extends RibbonSpec {
   from: number; until: number;
   /** Half of what is really seen of its width, in pixels, and how much of a file, back from its port, is strokes. */
   room: number; file?: number;
+  /** The island whose thin way to the line of its group this is. */
+  stem?: string;
 }
 
 /** Every line on the map this year. One that has no way we could draw, because its source names no island, is in `unplaced`. */
@@ -95,7 +100,16 @@ export function linesOf(scene: Scene, data: AtlasData, flat: boolean, narrow: bo
     });
   }
   for (const mark of scene.routes) {
-    const ways = goodsWays(mark.from, mark.to, data);
+    const { ways, stems } = shipment(mark, data);
+    for (const { place, path } of stems) {
+      // Several records of the same islands share their thin ways.
+      const id = `stem-${mark.from}>${mark.to}-${place}`;
+      if (lines.some((line) => line.id === id)) continue;
+      lines.push({
+        id, stem: place, silent: true, trade: 'goods', mark, away: mark.when === 'near', from: 0, until: 1, name: `${name.get(place) ?? place}, counted with others`, detail: mark.label,
+        path, cap: 'flat', room: 1, file: 0, opacity: STEM, ...(flat ? { color: '#e6eef0', width: 1, form: 'solid' as const } : { color: hex(HOW.stem, 1, 255), width: PITCH + HALO * 2 }),
+      });
+    }
     ways.forEach((path, i) => {
       const known = mark.width !== 'unknown', threads = known ? Math.max(1, Math.round(mark.width[0] as number / ways.length / THREAD)) : 1;
       const sold = mark.leg !== 'first', faint = mark.when === 'near';

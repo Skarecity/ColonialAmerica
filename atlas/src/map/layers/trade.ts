@@ -4,6 +4,8 @@ import type { MapFlow, PlaceRow, Span } from '../../model/data.ts';
 import { perYear } from '../../model/flows.ts';
 import { isUnread, UNREAD } from '../../model/rules.ts';
 import type { RouteMark } from '../marks.ts';
+import { GROUPS } from '../places.ts';
+import { isHeldBy } from './land.ts';
 
 /** Every good the atlas knows, in the order of the reader's menu. People bought, sold or moved are not goods and are not on it. */
 export const GOODS: readonly { id: string; name: string }[] = [
@@ -38,13 +40,13 @@ const KINDS: Record<string, string> = {
   molasses: 'molasses', rum: 'rum', syrup: 'syrup', cloth: 'cloth', annatto: 'annatto, a red dye,',
 };
 /** Or one shipper, port or district that has no place of its own on the map. */
-const PARTS: Record<string, { at: 'from' | 'to'; name: string }> = {
+const PARTS: Record<string, { at: 'from' | 'to'; name: string; places?: string[] }> = {
   company: { at: 'from', name: 'one company' },
   crown: { at: 'from', name: 'the crown’s share' },
   fleet: { at: 'from', name: 'one fleet' },
   ship: { at: 'from', name: 'one ship' },
   five_towns: { at: 'from', name: 'five towns' },
-  essequibo_demerara: { at: 'from', name: 'Essequibo and Demerara' },
+  essequibo_demerara: { at: 'from', name: 'Essequibo and Demerara', places: ['essequibo', 'demerara'] },
   hamburg: { at: 'to', name: 'Hamburg' },
 };
 /** One cargo, where the source says that it went in one ship or one fleet. A plan or a rumour is only a total. */
@@ -53,12 +55,12 @@ const CARGOES: Record<string, string> = { ship: 'in one ship', fleet: 'in one fl
  * Flows whose overlap name does not say all of it, though their own source names one island (`part`) or one kind of the good (`kind`),
  * or counts only some islands of a group (`from`, as it stands in a sentence).
  */
-const NAMED_IN_SOURCE: Record<string, { part?: string; kind?: string; from?: string; to?: string }> = {
+const NAMED_IN_SOURCE: Record<string, { part?: string; kind?: string; from?: string; to?: string; places?: string[] }> = {
   'puerto_rico_trinidad/flw/008': { kind: 'cloth' },
   'danish_west_indies/flw/010': { part: 'puerto_rico' },
   'bermuda_bahamas/flw/002': { part: 'bermuda' },
   'ceded_islands/flw/007': { kind: 'rum' },
-  'ceded_islands/flw/010': { from: 'Dominica, St Vincent, Grenada and Tobago' },
+  'ceded_islands/flw/010': { from: 'Dominica, St Vincent, Grenada and Tobago', places: ['dominica', 'st_vincent', 'grenada', 'tobago'] },
   'flow_sugar/flw/014': { kind: 'molasses' },
   'flow_sugar/flw/018': { kind: 'rum' },
   'leeward_islands/flw/009': { kind: 'rum' },
@@ -81,6 +83,33 @@ function namedIn(id: string): (typeof NAMED_IN_SOURCE)[string] | undefined {
 /** Where the goods went, when the source counts more than the place at the end of the line. */
 export const boughtBy = ({ id }: Pick<RouteMark, 'id'>): string | undefined => namedIn(id)?.to;
 
+/**
+ * Names that stand for several islands at the end of a line: the crown whose islands they were, and the groups they are taken from. The islands
+ * that Britain gained in 1763 have a group of their own, and the customs of either crown counted those it held with the rest.
+ */
+const CROWN: Record<string, { holder: string; of: string[] }> = {
+  british_west_indies: { holder: 'england', of: ['british_west_indies', 'ceded_islands'] }, french_caribbean: { holder: 'france', of: ['french_caribbean', 'ceded_islands'] },
+  leeward_islands: { holder: 'england', of: ['leeward_islands'] }, martinique_guadeloupe: { holder: 'france', of: ['martinique_guadeloupe'] },
+  danish_west_indies: { holder: 'denmark', of: ['danish_west_indies'] }, ceded_islands: { holder: 'england', of: ['ceded_islands'] }, guianas: { holder: 'england', of: ['guianas'] },
+};
+/**
+ * What a source counts at an end of a line that stands for a group. `at` is the one island that it names. `ends` are several: those that it
+ * names, or else those of the group that its crown held both in the middle of the record's years and in the year of the map.
+ */
+function countedAt(side: 'from' | 'to', flow: MapFlow, year: number, data: AtlasData, { places }: Lookup): string | string[] | undefined {
+  if (!GROUPS.has(flow[side])) return undefined;
+  const named = namedIn(flow.id), word = named?.part ?? fourthWord(flow), place = places.get(word);
+  if (place && place.id !== flow.from && place.id !== flow.to) return (place.partOf === flow.to ? 'to' : 'from') === side ? place.id : undefined;
+  const few = named?.places ?? PARTS[word]?.places;
+  if (few && side === 'from') return few;
+  const crown = CROWN[flow[side]], middle = Math.floor((flow.yearFrom + flow.yearTo) / 2);
+  if (!crown) return undefined;
+  const isIn = (id: string | undefined): boolean => id !== undefined && (crown.of.includes(id) || (GROUPS.has(id) && isIn(places.get(id)?.partOf)));
+  const held = (when: number) => data.places.filter(({ id, kind, partOf: group }) => kind === 'colony' && !GROUPS.has(id) && isIn(group) && isHeldBy(data, id, crown.holder, when)).map(({ id }) => id);
+  const then = held(middle), still = year === middle ? then : held(year).filter((id) => then.includes(id));
+  return still.length ? still : then;
+}
+
 /** The lines of a year, of one good or, for null, of all. */
 export function view(data: AtlasData, year: number, good: string | null): RouteMark[] {
   const flows = data.flows.flows.filter((flow) => NAMES.has(flow.good) && (good === null || flow.good === good) && isIn(year, flow.drawn));
@@ -90,10 +119,13 @@ export function view(data: AtlasData, year: number, good: string | null): RouteM
     const when = year >= flow.yearFrom && year <= flow.yearTo ? 'exact' : 'near';
     const width = tonnesAYear(flow) ?? 'unknown';
     const amount = amountOf(flow);
+    const counted = (['from', 'to'] as const).map((side) => [side, countedAt(side, flow, year, data, atlas)] as const);
+    const [at, ends] = [counted.filter(([, places]) => typeof places === 'string'), counted.filter(([, places]) => Array.isArray(places))].map((some) => some.length ? Object.fromEntries(some) : undefined) as [RouteMark['at'], RouteMark['ends']];
     return {
       id: flow.id, good: flow.good, from: flow.from, to: flow.to, years: [flow.yearFrom, flow.yearTo], when, width, amount, kind: flow.kind,
       ...(flow.model !== undefined && { model: flow.model }), ...(isUnread(flow) && { unread: true as const }),
       leg: flow.leg, legal: flow.legal,
+      ...(at && { at }), ...(ends && { ends }),
       ...(flow.warn !== undefined && { warn: flow.warn }),
       item: flow.id,
       label: labelOf(flow, year, when, width, amount, atlas),
@@ -168,7 +200,7 @@ function labelOf(flow: MapFlow, year: number, when: RouteMark['when'], width: Ro
   else if (width === 'unknown') sentences.push('This record gives no weight, so the thin line does not mean a small amount.');
   if (flow.leg !== 'first') sentences.push('Sold on after an earlier voyage, so never add it to first shipments.');
   if (flow.legal === 'mixed') sentences.push('Legal and smuggled trade together.');
-  if (groups.has(flow.from) && !partOfGroup) sentences.push(`This line stands for ${from} as a group, not for any one place in it.`);
+  if (groups.has(flow.from) && !partOfGroup) sentences.push(`This line stands for ${from} as a group, not for any one place in it: the figure does not say how much came from each.`);
   // Last, and always: this is where a record admits that its destination is a guess or that something is missing.
   if (flow.warn !== undefined) sentences.push(flow.warn);
   return sentences.join(' ');

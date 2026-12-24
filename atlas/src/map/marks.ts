@@ -80,6 +80,10 @@ export interface RouteMark {
   /** Drawn the same width as the first shipment's share, in its own style, and never added to it. */
   leg: 'first' | 'resale' | 'onward';
   legal: 'recorded' | 'smuggled' | 'mixed';
+  /** At an end that stands for a group: the one island that the source counts there, */
+  at?: { from?: string; to?: string };
+  /** or several counted together: those that the source names, or those that the group's crown held then. */
+  ends?: { from?: string[]; to?: string[] };
   warn?: string;
   item: string;
   label: string;

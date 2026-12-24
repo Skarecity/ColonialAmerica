@@ -18,6 +18,8 @@ export interface RibbonSpec extends RibbonStyle {
   id: string; name: string; detail?: string;
   /** Longitude and latitude of points on the way, in the order of travel. The line curves smoothly through them. */
   path: LonLat[];
+  /** Drawn and picked, but left out of the list for the keyboard, because another route there tells the same. */
+  silent?: boolean;
 }
 /** What is under the pointer, tapped, or reached with the keyboard. x and y are pixels in the container. Over land, `held` and `claim`
  *  tell who held it and who claimed it; either may be missing. 'undrawn' is land that no area covers: this map does not show who held
@@ -315,7 +317,7 @@ export function createMap(container: HTMLElement, options: MapOptions) {
       const ribbon: Ribbon = { ...spec, ...way, drift: calm.matches ? 0 : spec.drift ?? 0, lit: active().has(spec.id) };
       ribbons.set(spec.id, { spec, ribbon });
       stage.setRibbon(ribbon);
-      if (!before || change.name || change.detail) list.set('Routes', spec);
+      if (!spec.silent && (!before || change.name || change.detail)) list.set('Routes', spec);
       redraw();
     },
     removeRibbon(id: string) { ribbons.delete(id); strips.delete(id); stage.dropRibbon(id); list.drop(id); redraw(); },

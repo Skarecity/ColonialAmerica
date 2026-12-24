@@ -6,7 +6,7 @@ import * as trade from '../../src/map/layers/trade.ts';
 import { lookOf, UNREAD } from '../../src/model/rules.ts';
 
 const read = (file: string) => JSON.parse(readFileSync(new URL(`../../public/data/${file}`, import.meta.url), 'utf8'));
-const data = { places: read('places.json'), facts: read('facts-map.json'), flows: read('flows.json'), events: read('events.json') } as AtlasData;
+const data = { places: read('places.json'), facts: read('facts-map.json'), flows: read('flows.json'), holdings: read('holdings.json'), areas: read('areas/caribbean.geojson'), events: read('events.json') } as AtlasData;
 const cite = { item: 'test/obs/001', text: 'Made up for testing.', sourceIds: ['test/s'], verification: 'read_in_source' as const };
 
 describe('a figure seen only in a search result', () => {

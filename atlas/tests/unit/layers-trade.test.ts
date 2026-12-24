@@ -190,7 +190,7 @@ describe('label: what kind of trade it was', () => {
   });
 
   test('a group of islands is called a group, and a single island is not', () => {
-    const group = 'This line stands for the British West Indies as a group, not for any one place in it.';
+    const group = 'This line stands for the British West Indies as a group, not for any one place in it: the figure does not say how much came from each.';
     expect(mark(1769, 'flow_sugar/flw/015').label).toContain(group);
     expect(only(BARBADOS_1730, 1730).label).not.toContain('group');
     expect(mark(1768, 'martinique_guadeloupe/flw/020').label).not.toContain('group');
@@ -199,7 +199,7 @@ describe('label: what kind of trade it was', () => {
   test('a group line names only the islands that the record holds', () => {
     const { label } = mark(1804, 'ceded_islands/flw/010');
     expect(label).toMatch(/^Sugar from Dominica, St Vincent, Grenada and Tobago to England, 1805: 51,127 hogsheads of 13 cwt a year/);
-    expect(label).toContain('This line stands for Dominica, St Vincent, Grenada and Tobago as a group, not for any one place in it.');
+    expect(label).toContain('This line stands for Dominica, St Vincent, Grenada and Tobago as a group, not for any one place in it: the figure does not say how much came from each.');
     // St Lucia comes only in the record's own caution, which says that it is left out.
     expect(label.replace('added together, without St Lucia;', '')).not.toContain('St Lucia');
   });

@@ -164,6 +164,10 @@ function holding(rows: HeldRow[]): HeldRow[] {
   return alone ? [alone] : rows.filter((row) => row.shared);
 }
 
+/** Whether this holder held the area in a year, alone or with others. A claim is not enough. */
+export const isHeldBy = (data: AtlasData, area: string, holder: string, year: number): boolean =>
+  holding(indexOf(data).grounds.find((ground) => ground.area.area === area)?.held.filter((row) => row.from <= year && year <= row.to) ?? []).some((row) => row.holder === holder);
+
 type HeldBy = Holder & { row: HeldRow };
 const leads = (row: Holding): boolean => LEAD.has(`${row.area} ${row.from} ${row.holder}`);
 /**

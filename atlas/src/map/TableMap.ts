@@ -169,7 +169,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     if (next.type === 'ribbon') { 
       const line = lines.find(({ id }) => id === next.id);
       if (!line) return;
-      map.select(line.id);
+      map.select(line.stem ? `goods-${line.mark.id}-0` : line.id);
       return on.about?.(line.trade === 'goods' ? { type: 'goods', mark: line.mark as RouteMark } : { type: 'people', mark: line.mark as CrossingMark });
     }
     map.select(null);
@@ -326,7 +326,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     if (layers.has('land')) for (const { id, text, at } of HOMELANDS) if (grounds.has(id)) items.push({ id: `name-${id}`, at, spots: [at], rank: 40, mute: true, name: el('div', { class: 'tbl-name', 'data-own': true }, el('b', {}, text)) });
     pins.set(items);
     const drawn = layers.has('trade') ? lines : [];
-    pins.routes(drawn.map(({ path, room, file, trade }) => ({ path, half: room, file: trade === 'people' ? file : undefined })), drawn.map(({ id, room, file }) => `${id} ${room} ${file ?? ''}`).join());
+    pins.routes(drawn.map(({ path, room, file }) => ({ path, half: room, file })), drawn.map(({ id, room, file }) => `${id} ${room} ${file ?? ''}`).join());
     if (ready) pins.follow(60); else pins.solve();
   }
   /** Every place and event is in the kit's list, for the keyboard and for screen readers. What is seen of it is drawn by `pins`. */
