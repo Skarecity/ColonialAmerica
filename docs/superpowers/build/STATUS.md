@@ -21,10 +21,10 @@ A release is built from a commit, never from the working folder.
 |---|---|---|
 | 1 | ad85dc5 | 23 December |
 | 1.1 | fd8b93a | on the owner's page since 23 December, 23:29 UTC |
-| 1.2 | 6c9f74f | on the owner's page since 24 December, 02:22 UTC (version 1798078973-1b84) |
+| 1.2 | 6c9f74f | on the owner's page from 24 December, 02:22 to 08:51 UTC (version 1798078973-1b84) |
 | 1.3, first candidate | 1acd0e5 | turned down on 24 December: on a phone the open place could lose its name, and the last reader found 6 important and 6 minor points (`z_eyes.js`) |
 | 1.3, second candidate | 1aac108 | withdrawn within the hour: a table added in that commit hid the short names of places ("Santo Domingo (Hispaniola)" on the map); a test holds them now |
-| 1.3, third candidate | 357fb05 | passed its tests and the walk on 24 December; not yet on the owner's page |
+| 1.3, third candidate | 357fb05 | on the owner's page since 24 December, 08:51 UTC (version 1798102296-0cd5) |
 
 New in 1.3:
 - What stands on the map stays where it is when the year changes. Moved over 16 steps of a year around 1784 (blocks, names), 1.2 and now: desk 76, 91 and 8, 27; phone 84, 95 and 33, 49 raised, 72, 92 and 38, 52 flat. In the first candidate less moved on the phone (27, 39 and 14, 29): the rule that the open place and the great colonies keep their names comes before standing still.
