@@ -2,7 +2,7 @@
 import type { AtlasData } from '../../data/load.ts';
 import type { MapFlow, PlaceRow, Span } from '../../model/data.ts';
 import { perYear } from '../../model/flows.ts';
-import { isUnread, UNREAD } from '../../model/rules.ts';
+import { isUnread, UNREAD, upTo } from '../../model/rules.ts';
 import type { RouteMark } from '../marks.ts';
 import { GROUPS } from '../places.ts';
 import { isHeldBy } from './land.ts';
@@ -171,8 +171,9 @@ const digits = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 3 });
 const rounded = new Intl.NumberFormat('en-GB', { maximumSignificantDigits: 2 });
 
 function amountOf(flow: MapFlow): string {
-  const figure = figureOf(flow);
-  if (figure === null) return 'amount not recorded';
+  const number = figureOf(flow);
+  if (number === null) return 'amount not recorded';
+  const figure = upTo(flow, number);
   const unit = flow.unit.replace(/, (.*not stated)$/, ' ($1)');
   const cargo = flow.per === 'once' ? CARGOES[fourthWord(flow)] : undefined;
   return `${figure} ${unit} ${flow.per === 'year' ? 'a year' : cargo ?? `in all, ${spanOf(flow)}`}`;
@@ -241,7 +242,7 @@ function madeBy({ kind, model, cite }: MapFlow): string {
 function weightIn(flow: MapFlow, width: RouteMark['width']): string {
   if (width === 'unknown') return '';
   const [low, high] = width.map((tonnes) => rounded.format(tonnes));
-  return `, about ${low === high ? low : `${low} to ${high}`} tonnes a year${flow.per === 'period' ? ' on average' : ''}`;
+  return `, ${flow.limit ? 'at most' : 'about'} ${low === high ? low : `${low} to ${high}`} tonnes a year${flow.per === 'period' ? ' on average' : ''}`;
 }
 
 const capital = (words: string): string => words.charAt(0).toUpperCase() + words.slice(1);

@@ -2,6 +2,7 @@
 import type { PeopleMark, PeoplePart } from '../marks.ts';
 import { number } from './dom.ts';
 import { undividedOf } from './marks.ts';
+import { upTo } from '../../model/rules.ts';
 
 const GROUPS: Record<string, string> = {
   african_enslaved: 'enslaved people', african_free: 'free people of colour', african_all: 'Black people, enslaved and free', mixed: 'people of mixed descent',
@@ -16,9 +17,10 @@ const COUNTED: Record<string, (who: string | undefined, group: string) => string
 
 export const upper = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 
-/** `405,564`, `about 20,000` for an estimate, `20 to 30` for a range. */
-export function amountOf({ low, high, value, kind }: Pick<PeoplePart, 'low' | 'high' | 'value' | 'kind'>): string {
-  if (low !== high) return `${number(Math.round(low))} to ${number(Math.round(high))}`;
+/** `405,564`, `about 20,000` for an estimate, `20 to 30` for a range, `at most 95,000` for a limit. */
+export function amountOf({ low, high, value, kind, limit }: Pick<PeoplePart, 'low' | 'high' | 'value' | 'kind' | 'limit'>): string {
+  if (low !== high) return upTo({ limit }, `${number(Math.round(low))} to ${number(Math.round(high))}`);
+  if (limit) return upTo({ limit }, number(Math.round(value ?? low)));
   return `${kind === 'counted' ? '' : 'about '}${number(Math.round(value ?? low))}`;
 }
 

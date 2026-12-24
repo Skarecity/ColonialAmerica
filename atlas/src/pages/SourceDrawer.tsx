@@ -2,7 +2,7 @@
 import { type KeyboardEvent, useEffect, useMemo, useRef } from 'react';
 import type { AtlasEvent, FullCite, PlaceFile, Source, Span } from '../model/data.ts';
 import type { Kind } from '../model/types.ts';
-import { isUnread, range, UNREAD } from '../model/rules.ts';
+import { isUnread, range, UNREAD, upTo } from '../model/rules.ts';
 import type { StoryFile } from './types.ts';
 import './SourceDrawer.css';
 
@@ -20,13 +20,13 @@ export interface Found {
   warn?: string;
 }
 
-interface Amount { value: number | null; low?: number; high?: number; unit: string }
+interface Amount { value: number | null; low?: number; high?: number; limit?: 'upper'; unit: string }
 const number = (n: number) => n.toLocaleString('en-GB', { maximumFractionDigits: 2 });
 
 /** The figure in words, or null where the record gives none. An open range says so: `at least 500 people`. */
 export function amount(f: Amount): string | null {
   const band = range(f);
-  if (band) return `${band[0] === band[1] ? number(band[0]) : `${number(band[0])} to ${number(band[1])}`} ${f.unit}`;
+  if (band) return upTo(f, `${band[0] === band[1] ? number(band[0]) : `${number(band[0])} to ${number(band[1])}`} ${f.unit}`);
   if (f.low !== undefined && f.high === undefined) return `at least ${number(f.low)} ${f.unit}`;
   if (f.high !== undefined && f.low === undefined) return `at most ${number(f.high)} ${f.unit}`;
   return null;

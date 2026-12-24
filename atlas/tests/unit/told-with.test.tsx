@@ -125,7 +125,7 @@ describe('a mark of people who were counted with a neighbour', () => {
     // In 1690 the mark of Martinique has them within another number, so it is told of that year of 1687 only.
     expect(markOf('kalinago', 1687).label).toContain('119 people inside the French colony, counted in 1687, on the mark of Martinique; 43 people');
     expect(markOf('kalinago', 1690).label).toBe('only for single islands: about 2,000 people, estimated for 1700, on the mark of Dominica; 43 people inside the French colony, without Marie-Galante, counted in 1687, on the mark of Guadeloupe');
-    expect(markOf('kalinago', 1791).label).toBe('only for single islands: 20 to 30 households, estimated for 1791, on the mark of Dominica');
+    expect(markOf('kalinago', 1791).label).toBe('only for single islands: at most 20 to 30 households, estimated for 1791, on the mark of Dominica');
     // Their own record of 1674 goes first.
     expect(markOf('kalinago', 1674).state).toBe('exact');
   });
@@ -262,7 +262,7 @@ describe('the page of these people', () => {
 
   it('says of the Taíno how many were estimated on Hispaniola, beside the lower estimate of their own page', () => {
     for (const text of [words(partIn('taino', 1500)), words(cardIn('taino', 1500))]) expect(text).toContain('200,000 to 300,000 people on Hispaniola, estimated for 1492, on the mark of Santo Domingo (Hispaniola).');
-    expect(words(partIn('taino', 1500))).toContain('The nearest on this page, 1492, only Hispaniola and Puerto Rico: 15,300 to 81,500 Native people');
+    expect(words(partIn('taino', 1500))).toContain('The nearest on this page, 1492, only Hispaniola and Puerto Rico: at most 15,300 to 81,500 Native people');
   });
 });
 

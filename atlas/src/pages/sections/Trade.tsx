@@ -170,7 +170,7 @@ function RibbonRow({ row, label, year, first, nearer, warned, twins }: { row: Ri
       <span>{label}</span>
       <Cited items={[flow, ...twins].flatMap(itemsOf)} about={`${label}, ${span([flow.yearFrom, flow.yearTo])}`}><b>{amountOf(flow, first)}</b></Cited>
       <i className="pg-band" data-kind={lookOf(flow)} data-look={look} data-way={flow.to === row.other ? 'out' : 'in'} style={height ? { height: `${height.toFixed(1)}px` } : undefined} aria-hidden="true" />
-      <small><Kind of={flow} />, {whenOf(flow)}{gap > 0 && (nearer ? `, with a nearer figure below, of ${span(nearer.years ?? [nearer.year, nearer.year])}` : `, the nearest record ${row.whole ? 'of the whole trade ' : ''}to ${year}`)}{flow.tonnes && `, ${weight(flow.tonnes)}`}{more && `, ${more}`}.</small>
+      <small><Kind of={flow} />, {whenOf(flow)}{gap > 0 && (nearer ? `, with a nearer figure below, of ${span(nearer.years ?? [nearer.year, nearer.year])}` : `, the nearest record ${row.whole ? 'of the whole trade ' : ''}to ${year}`)}{flow.tonnes && `, ${flow.limit ? weight(flow.tonnes).replace('about', 'at most') : weight(flow.tonnes)}`}{more && `, ${more}`}.</small>
       {flow.good === 'other' || flow.good === 'manufactures' ? <small>{flow.cite.text}</small> : null}
       {flow.warn && !warned && <small>{flow.warn}</small>}
       {twins.map(({ id }) => FIGURE_SAYS[id] && <small key={id}>{FIGURE_SAYS[id]}</small>)}

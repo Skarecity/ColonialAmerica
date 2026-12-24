@@ -21,6 +21,8 @@ export interface PeoplePart {
   when: When;
   kind: Kind;
   model?: string;
+  /** The source gives the number as a limit. */
+  limit?: 'upper';
   /** Seen only in a search result, never in the source: drawn open, whatever its kind. */
   unread?: true;
   unit: string;

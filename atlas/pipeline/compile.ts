@@ -902,7 +902,7 @@ class Compiler {
     const shown: PageFact = tidy({
       id: item.id, place: this.atlas.get(judged.place).id, scope: judged.scope, group: item.group, basis: judged.basis, metric: judged.series,
       year: item.year, years: several ? years : undefined, ...amount(item), unit: unitOf(item, judged, this.rules), kind: judged.kind,
-      model: judged.model ?? undefined, warn: judged.why || undefined, ...unread(item), show: series.show, cite,
+      model: judged.model ?? undefined, limit: judged.limit, warn: judged.why || undefined, ...unread(item), show: series.show, cite,
     });
     return { dossier, item, judged, shown, within: [judged.within ?? []].flat(), overlap: judged.overlap, years };
   }
@@ -914,7 +914,7 @@ class Compiler {
     const shown: PageFlow = tidy({
       id: item.id, good: judged.good, from: this.atlas.get(from).id, to: this.atlas.get(to).id, yearFrom: item.from, yearTo: item.to,
       per: judged.per, ...amount(item), unit: unitOf(item, judged, this.rules), tonnes: judged.tonnes, leg: judged.leg, legal: judged.legal,
-      kind: judged.kind, model: judged.model ?? undefined, warn: judged.why || undefined, ...unread(item), overlap: judged.overlap,
+      kind: judged.kind, model: judged.model ?? undefined, limit: judged.limit, warn: judged.why || undefined, ...unread(item), overlap: judged.overlap,
       cite: this.cite(dossier, item, judged.text ?? item.text, judged.text === undefined ? item.note : undefined),
     });
     return { dossier, item, judged, shown, within: [judged.within ?? []].flat(), overlap: judged.overlap, years: [item.from, item.to] };
@@ -1483,12 +1483,15 @@ class Compiler {
     const byItem = new Map(facts.map((kept) => [kept.item.id, kept]));
     // An average gives way to the yearly figures it was worked out from.
     const isAverageOfRun = (kept: KeptFact): boolean => kept.shown.years !== undefined && facts.some((year) => year.run && year.shown.metric === kept.shown.metric && holdsInTime(kept, year));
-    const joinable = facts.filter((kept) => kept.shown.show === 'line' && kept.judged.alone !== true && !isAverageOfRun(kept)).map(({ shown }) => shown);
+    // A limit is no point that a line can run through: how far below it the number was, nobody said.
+    const joinable = facts.filter((kept) => kept.shown.show === 'line' && kept.judged.alone !== true && !kept.judged.limit && !isAverageOfRun(kept)).map(({ shown }) => shown);
     return segments(joinable).filter(({ from, to }) => {
       const [a, b] = [must(byItem.get(from.id), from.id), must(byItem.get(to.id), to.id)];
       const reach = seriesOf(from.metric, this.rules).join_years ?? 0;
+      // No line runs through a break: the two figures are of two states of a place, and nobody recorded a change from the one to the other.
+      const isCut = this.inputs.breaks.some((row) => a.years[1] < row.year && row.year <= b.years[0] && [a, b].some(({ item, shown }) => this.touches({ id: item.id, at: [shown.place], kept: { fact: shown } }, row)));
       // An average and a year inside it are not two moments.
-      return to.year - from.year <= reach && a.years[1] < b.years[0] && !holds(a, b) && !holds(b, a);
+      return !isCut && to.year - from.year <= reach && a.years[1] < b.years[0] && !holds(a, b) && !holds(b, a);
     }).map(({ from, to, style }) => ({ from: from.id, to: to.id, style })).sort((a, b) => byText(a.from, b.from) || byText(a.to, b.to));
   }
 

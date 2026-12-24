@@ -5,6 +5,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import type { AtlasData } from '../../src/data/load.ts';
 import type { PageFact, PlaceFile } from '../../src/model/data.ts';
+import * as people from '../../src/map/layers/people.ts';
+import { livedOf } from '../../src/map/table/words.ts';
 import { reaches } from '../../src/model/rules.ts';
 import type { StoryFile } from '../../src/pages/types.ts';
 
@@ -71,6 +73,25 @@ describe('every figure of every place file', () => {
     expect(rows.length).toBeGreaterThan(1480);
     expect(rows.filter(({ id, shown }) => shown.length === 0 && !(id in LEFT_OUT)).map(({ place, id, metric, year }) => `${place} ${year}: ${id} (${metric})`)).toEqual([]);
     expect(Object.keys(LEFT_OUT).filter((id) => !rows.some((row) => row.id === id && row.shown.length === 0)), 'left out and shown all the same').toEqual([]);
+  });
+
+  it('is told as a limit wherever the source gives a limit: on the map, on the short card, on the page and on its chart', () => {
+    const limits = rows.filter(({ fact }) => fact.limit);
+    expect(limits.length).toBeGreaterThan(14);
+    for (const { place, id, year, fact, file } of limits) {
+      const words = [fact.value ?? fact.low!, ...(fact.value === null ? [fact.high!] : [])].map((n) => n.toLocaleString('en-GB')).join(' to ');
+      const said = spots(print(file, year)).filter(({ ids, section }) => ids.includes(id) && section !== 'sources').filter(({ words: text }) => holds(text, words));
+      expect(said.length, id).toBeGreaterThan(0);
+      expect(said.filter(({ words: text }) => !text.includes(`at most ${words}`) && !text.includes(`no more than ${words}`)).map(({ section, words: text }) => `${id} ${section}: ${text}`)).toEqual([]);
+      const mark = people.view(data, year).find((one) => one.place === place), onMap = [...(mark?.parts ?? []), ...(mark?.total ? [mark.total] : [])].some(({ item }) => item === id);
+      if (onMap) expect(livedOf(mark), id).toContain(`at most ${words} `);
+      // No line of the chart runs to or from it.
+      expect(file.lines.filter(({ from, to }) => [from, to].includes(id)), id).toEqual([]);
+    }
+    // The two that the map once told as plain estimates.
+    const lived = (place: string, year: number) => livedOf(people.view(data, year).find((one) => one.place === place));
+    expect(lived('santo_domingo', 1802)).toBe('at most 95,000 people. Estimated for 1802.');
+    expect(lived('cuba', 1763)).toContain('at most 32,000 enslaved people');
   });
 
   const listed = rows.flatMap(({ fact, file, ...row }) => { const told = toldAs(fact); return told ? [{ ...row, fact, file, told }] : []; });

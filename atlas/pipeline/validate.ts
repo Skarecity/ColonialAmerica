@@ -57,6 +57,8 @@ export interface JudgedFact {
   text?: string;
   /** Shown as a point: no line joins it to any other figure. */
   alone?: true;
+  /** `upper`: the source gives the number as a limit, "did not exceed", "fewer than", "at most". The atlas then says "at most" wherever it says the number. */
+  limit?: 'upper';
   /** The name of this count, `population-antigua-1774-european`: the same in every dossier that holds it. */
   overlap?: string;
   /** Marks, among the figures that share an overlap, the one the atlas draws. */
@@ -81,6 +83,8 @@ export interface JudgedFlow {
   tonnes?: [number, number];
   unit?: string;
   text?: string;
+  /** As for a figure. */
+  limit?: 'upper';
 }
 
 export interface FactsFile {
@@ -329,10 +333,10 @@ const ITEM_ID = /\/(obs|flw|evt|q)\/\d/;
 const SCOPE = /^(whole|(only|with) (?!.*\d{4})[^;.()]{2,70})$/u;
 
 const FACT_FIELDS = {
-  needed: ['kind', 'model', 'rule', 'why', 'place', 'scope', 'basis', 'series'], may: ['unit', 'text', 'alone', 'overlap', 'draw', 'within'],
+  needed: ['kind', 'model', 'rule', 'why', 'place', 'scope', 'basis', 'series'], may: ['unit', 'text', 'alone', 'limit', 'overlap', 'draw', 'within'],
 };
 const FLOW_FIELDS = {
-  needed: ['good', 'per', 'leg', 'legal', 'kind', 'rule', 'why', 'overlap'], may: ['model', 'within', 'tonnes', 'unit', 'text'],
+  needed: ['good', 'per', 'leg', 'legal', 'kind', 'rule', 'why', 'overlap'], may: ['model', 'within', 'tonnes', 'unit', 'text', 'limit'],
 };
 
 /** Every fault in one sorted dossier, in plain words. An empty list means the file follows the rulebook. */
@@ -365,6 +369,7 @@ function factFaults(item: Item, j: JudgedFact, dossier: Dossier, rules: Rules): 
   if (!rules.places.has(j.place)) faults.push(`place "${j.place}" is not in curation/places.json`);
   if (!SCOPE.test(j.scope)) faults.push(`scope "${j.scope}" must be "whole", "only …" or "with …", short and without a year`);
   if (j.alone !== undefined && j.alone !== true) faults.push('alone is either true or left out');
+  if (j.limit !== undefined && (j.limit !== 'upper' || j.kind === 'counted')) faults.push('limit is "upper" or left out, and a count is no limit');
   faults.push(...countNameFaults(j, rules));
   if (manyYears(item) && j.rule !== 'never' && (j.rule === 'ok' || !/\d{4}/.test(j.why))) {
     faults.push('an average or total of several years needs a warning, with the years in its why');

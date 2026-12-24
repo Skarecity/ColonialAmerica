@@ -2,7 +2,7 @@
 // which record stands for which year is settled in facts-map.json (`drawn`), and a place without one says so.
 import type { AtlasData } from '../../data/load.ts';
 import type { MapFact, PlaceRow } from '../../model/data.ts';
-import { isUnread, nearest, range, UNREAD } from '../../model/rules.ts';
+import { isUnread, nearest, range, UNREAD, upTo } from '../../model/rules.ts';
 import type { Basis } from '../../model/types.ts';
 import type { PeopleMark, PeoplePart } from '../marks.ts';
 import { GROUPS as SEVERAL, isActive } from '../places.ts';
@@ -95,7 +95,7 @@ function partOf(fact: MapFact, year: number): PeoplePart {
   const warn = warnOf(fact);
   return {
     group: fact.group, basis: fact.basis, value: fact.value, low, high, blur: high > low ? (high - low) / (high + low) : 0,
-    year: fact.year, when: fact.year === year ? 'exact' : 'near', kind: fact.kind, ...(fact.model && { model: fact.model }), ...(isUnread(fact) && { unread: true as const }),
+    year: fact.year, when: fact.year === year ? 'exact' : 'near', kind: fact.kind, ...(fact.model && { model: fact.model }), ...(fact.limit && { limit: fact.limit }), ...(isUnread(fact) && { unread: true as const }),
     unit: fact.unit, ...(fact.scope !== 'whole' && { scope: fact.scope }), ...(warn && { warn }), item: fact.id,
   };
 }
@@ -471,10 +471,10 @@ function whoIsIn(facts: MapFact[]): string {
   return facts.some(isPartial) && !facts.some(isTotal) ? 'not everyone' : '';
 }
 
-/** `938`, `about 5,000` for what is not a count, and a range as a range. */
-function howMany({ low, high, kind }: PeoplePart): string {
+/** `938`, `about 5,000` for what is not a count, a range as a range, and `at most 95,000` for a limit. */
+function howMany({ low, high, kind, limit }: PeoplePart): string {
   const [least, most] = [low, high].map((n) => Math.round(n).toLocaleString('en-GB'));
-  return low < high ? `${least} to ${most}` : `${kind === 'counted' ? '' : 'about '}${least}`;
+  return low < high ? upTo({ limit }, `${least} to ${most}`) : limit ? upTo({ limit }, least!) : `${kind === 'counted' ? '' : 'about '}${least}`;
 }
 
 function wordsFor({ kind, model }: Pick<MapFact, 'kind' | 'model'>): [how: string, when: string] {

@@ -36,6 +36,8 @@ export interface Fact {
   kind: Kind;
   /** Whose model, when `kind` is `modelled`. */
   model?: string;
+  /** The source gives the number as a limit: "did not exceed", "fewer than", "at most". */
+  limit?: 'upper';
   /** A caution shown to readers beside the figure. */
   warn?: string;
   /** Nobody read this number in its source: we saw it only in a search result, a summary or another writer's book. */
@@ -64,6 +66,8 @@ export interface Flow {
   legal: 'recorded' | 'smuggled' | 'mixed';
   kind: Kind;
   model?: string;
+  /** As for a figure. */
+  limit?: 'upper';
   warn?: string;
   /** As for a figure: nobody read this number in its source. */
   unread?: true;

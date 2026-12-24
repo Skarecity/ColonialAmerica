@@ -2,7 +2,7 @@
 // said for the chosen year. No drawing here. Nothing is added up.
 import { scaleLinear } from 'd3-scale';
 import type { CountedWith, Line, PageFact, PageFlow, PlaceFile, Span } from '../../model/data.ts';
-import { isUnread, nearest, range, reaches, UNREAD } from '../../model/rules.ts';
+import { isUnread, nearest, range, reaches, UNREAD, upTo } from '../../model/rules.ts';
 import type { Cite, Kind } from '../../model/types.ts';
 
 /** The order everywhere on the page, the same as on the map. `noun` follows a number. */
@@ -118,9 +118,9 @@ export const number = (n: number): string => n.toLocaleString('en-GB');
 export const span = ([from, to]: Span): string => (from === to ? String(from) : `${from} to ${to}`);
 export const listed = (words: string[], last = 'and'): string => (words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} ${last} ${words.at(-1)}`);
 
-export function amount({ value, low, high }: { value: number | null; low?: number; high?: number }): string {
-  if (value !== null) return number(value);
-  if (low !== undefined && high !== undefined) return low === high ? number(low) : `${number(low)} to ${number(high)}`;
+export function amount({ value, low, high, limit }: { value: number | null; low?: number; high?: number; limit?: 'upper' }): string {
+  if (value !== null) return upTo({ limit }, number(value));
+  if (low !== undefined && high !== undefined) return upTo({ limit }, low === high ? number(low) : `${number(low)} to ${number(high)}`);
   if (low !== undefined) return `at least ${number(low)}`;
   return high === undefined ? 'no number given' : `at most ${number(high)}`;
 }

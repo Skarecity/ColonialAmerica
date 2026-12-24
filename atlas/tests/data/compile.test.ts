@@ -689,15 +689,45 @@ describe('lines and coverage', () => {
       const facts = new Map(data.facts.map((f) => [f.id, f]));
       return data.lines.filter(({ from, to }) => {
         const [a, b] = [facts.get(from), facts.get(to)];
-        const [ra, rb] = [from, to].map((id) => factRules.get(id) ?? (runRows.has(id) ? { ...runRows.get(id)!, alone: undefined } : undefined));
+        const [ra, rb] = [from, to].map((id) => factRules.get(id) ?? (runRows.has(id) ? { ...runRows.get(id)!, alone: undefined, limit: undefined } : undefined));
         if (!a || !b || !ra || !rb) return true;
         const act = inputs.rules.series[a.metric] ?? inputs.rules.acts[a.metric.slice(a.metric.lastIndexOf('_') + 1)]!;
-        return ra.alone || rb.alone || act.show !== 'line' || b.year - a.year > (act.join_years ?? 0) || a.year >= b.year
+        return ra.alone || rb.alone || ra.limit || rb.limit || act.show !== 'line' || b.year - a.year > (act.join_years ?? 0) || a.year >= b.year
           || (['place', 'group', 'basis', 'scope', 'metric', 'unit'] as const).some((k) => a[k] !== b[k]) || (a.holds ?? []).includes(b.id) || (b.holds ?? []).includes(a.id);
       }).map((l) => `${path}: ${l.from} to ${l.to}`);
     });
     expect(wrong).toEqual([]);
     expect(page('barbados').lines.length).toBeGreaterThan(0);
+  });
+
+  it('draws no line through a break: from the figures before a conquest, a rising or the end of slavery to those after it', () => {
+    const breaks: { places: string[]; year: number; groups?: string[]; items?: string[] }[] = JSON.parse(readFileSync(join(root, 'curation/breaks.json'), 'utf8'));
+    const crossed = everyPage.flatMap(([path, { facts, lines }]) => lines.flatMap(({ from, to }) => {
+      const ends = [from, to].map((id) => facts.find((f) => f.id === id)!), [last, first] = [(ends[0]!.years ?? [0, ends[0]!.year])[1], (ends[1]!.years ?? [ends[1]!.year])[0]];
+      return breaks.filter(({ places, year, groups, items }) => last < year && year <= first && ends.some(({ id, place, group }) => (items ? items.includes(id) : places.includes(place) && (!groups || groups.includes(group)))))
+        .map(({ year }) => `${path}: ${from} to ${to} runs through ${year}`);
+    }));
+    expect(crossed).toEqual([]);
+    // Lines on the two sides of a break stay: Guadeloupe before 1790, Saint-Domingue 1802 to 1803.
+    expect(page('guadeloupe').lines.length).toBeGreaterThan(5);
+    expect(page('saint_domingue').lines).toContainEqual({ from: 'saint_domingue/obs/079', to: 'saint_domingue/obs/080', style: 'dashed' });
+  });
+
+  it('knows every number that its own words call a limit', () => {
+    /** What the words of these call a limit is not the number itself. */
+    const OF_ANOTHER = new Set([
+      // Another writer's number, another year's, another place's, or a part of this one.
+      'santo_domingo/obs/004', 'santo_domingo/obs/053', 'santo_domingo/obs/054', 'santo_domingo/obs/056', 'leeward_islands/obs/042', 'suriname/obs/004', 'suriname/obs/091', 'maroons/obs/025', 'guianas/obs/010',
+      'guianas/obs/033', 'ceded_islands/obs/022', 'ceded_islands/obs/081', 'puerto_rico_trinidad/obs/008', 'puerto_rico_trinidad/obs/010', 'barbados/obs/040', 'suriname/obs/049',
+      // The top of a range only, whose other end is no limit.
+      'barbados/obs/004', 'suriname/obs/017', 'maroons/obs/035',
+      // A price that was fixed, and the largest crew that one man saw.
+      'taino_kalinago/obs/009', 'taino_kalinago/obs/007',
+    ]);
+    const LIMIT = /upper limit|\bceiling\b|at most|(not|n't) (have )?exceed|(no|not) (more than|above)|do not reach|fewer than (an? |\d|(one|two|five|six|ten|\w+ty) (hundred|thousand))|les limites/i;
+    const told = [...factRules, ...flowRules].filter(([, j]) => j.rule !== 'never').map(([id, j]) => { const item = (observations.get(id) ?? movements.get(id))! as { note?: string; text?: string; unit: string }; return { id, limit: j.limit, words: [j.why, j.text, item.note, item.unit].join(' ') }; });
+    expect(told.filter(({ id, limit, words }) => !limit && LIMIT.test(words) && !OF_ANOTHER.has(id)).map(({ id }) => id)).toEqual([]);
+    expect(told.filter(({ limit }) => limit).length).toBeGreaterThan(15);
   });
 
   it('counts for 1788 what the dossiers hold for 1788', () => {
