@@ -371,12 +371,19 @@
    "value": 1756,
    "unit": "persons",
    "scope": "Puerto Rico",
-   "note": "From the first of the yearly counts ordered in 1776. The rows of that column add up to 70,001, but the printed total is 70,210, so one figure in it may be misprinted. A fuller table for the end of 1776 puts the whole island at 80,246 (puerto_rico_trinidad dossier), so this count may have missed people.",
+   "note": "From the first of the yearly counts ordered in 1776. Miller, whose page we have seen in a picture, quotes the same 1,756 from Brau, so this number holds. In the machine-read copy of Brau that we used, the rows of the column add up to 70,001, but he prints 70,210 as their total: one of the other five numbers may be misprinted or misread. A fuller table for the end of 1776 puts the whole island at 80,246 (puerto_rico_trinidad dossier), so this count may have missed people.",
    "source_ids": [
-    "brau"
+    "brau",
+    "miller1922"
    ],
    "verification": "read_in_source",
-   "evidence": "CEMSO DE POBLACION Año de 1777 año de 1787 SÍANICOS: > 1 A 31,951 46,756 Indios. . a 1,756 2,302"
+   "evidence": "CEMSO DE POBLACION Año de 1777 año de 1787 SÍANICOS: > 1 A 31,951 46,756 Indios. . a 1,756 2,302",
+   "more_evidence": [
+    {
+     "source_id": "miller1922",
+     "evidence": "Dice Brau que en 1777 \"los indios, de todas edades y sexos, no cruzados aun con las otras dos razas, alcanzaron una totalidad individual de 1756. Esta cifra se elevó á 2302 en el censo de 1787, pero quedó limitada solamente á 2312 en el año 1797.\""
+    }
+   ]
   },
   {
    "id": "taino_kalinago/obs/024",
@@ -2114,6 +2121,13 @@
    "type": "secondary",
    "ref": "ia:brau-salvador-historia-de-puerto-rico",
    "url": "https://archive.org/details/brau-salvador-historia-de-puerto-rico"
+  },
+  {
+   "id": "miller1922",
+   "citation": "Paul G. Miller, Historia de Puerto Rico (1922), p. 90, read on a picture of the page",
+   "type": "secondary",
+   "ref": "ia:historiadepuerto00mill",
+   "url": "https://archive.org/details/historiadepuerto00mill"
   },
   {
    "id": "bachiller",

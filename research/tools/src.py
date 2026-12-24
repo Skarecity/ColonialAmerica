@@ -9,6 +9,8 @@
 import tempfile
 import html, json, os, re, sys, urllib.parse, urllib.request
 CACHE = os.environ.get("SRC_CACHE", os.path.join(tempfile.gettempdir(), "atlas-sources"))
+# Printed pages and tables that were typed from a picture, because the machine-read text of the book has their numbers wrong.
+PAGES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pages")
 UA = {"User-Agent": "research-text-reader/1.0"}
 
 # Hosts that a request may be sent on to. Full texts come from archive.org itself; its numbered servers are closed to us
@@ -31,7 +33,8 @@ def path_for(ref):
     if kind not in ("ia", "gut", "local") or not re.fullmatch(r"[A-Za-z0-9._\-]+", key):
         sys.exit(f"bad source ref: {ref}")
     if kind == "local":
-        return os.path.join(CACHE, key + ".txt")
+        here = os.path.join(CACHE, key + ".txt")
+        return here if os.path.exists(here) else os.path.join(PAGES, key + ".txt")
     return os.path.join(CACHE, "cache", f"{kind}_{key}.txt")
 
 def text(ref):

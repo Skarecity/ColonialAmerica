@@ -69,7 +69,7 @@
    "value": 300,
    "unit": "persons per year, or more",
    "scope": "Panama: out of a thousand Africans who landed each year",
-   "note": "The bishop’s claim, in a letter of 15 March 1571 that argues against landing more captives. One scan garbles the number; a second scan of the same page prints \"300 or more\".",
+   "note": "The bishop’s claim, in a letter of 15 March 1571 that argues against landing more captives.",
    "source_ids": [
     "wright_b"
    ],
@@ -430,13 +430,19 @@
    "value": 664,
    "unit": "persons",
    "scope": "Jamaica: four treaty towns",
-   "note": "Long’s table, adding men, women, boys and girls. Writing in 1774 and giving no dates, he says the Maroons were \"diminished in their number by deaths, and cohabitation with slaves on the plantations\". Scott’s Hall and Furry’s Town have no figures because they were \"not then formed\". The scan quoted here reads 79 for Moore Town, but the total of 664 requires 70.",
+   "note": "Long’s table, adding men, women, boys and girls. Writing in 1774 and giving no dates, he says on p. 347 that the Maroons were \"diminished in their number by deaths, and cohabitation with slaves on the plantations\". Scott’s Hall and Furry’s Town have no figures because they were \"not then formed\".",
    "source_ids": [
-    "long2b",
+    "long2_p350",
     "long2"
    ],
    "verification": "read_in_source",
-   "evidence": "276 Trelawny Town, St. James, 112 85 40 39 85 Accompong’s, St. Elizabeth, 31 25 13 16 233 Crawford, or Charles Town, St. George, 102 80 26 Phy 79 Nanny, or Moore Town, Portland, 28 2 9 12 664 f e Scot’s Hall, in St. Mary, } not then formed.” 273 244 88 Q2"
+   "evidence": "276 Trelawny Town, St. James, 112 85 40 39 85 Accompong's, St. Elizabeth, 31 25 13 16 233 Crawford, or Charles Town, St. George, 102 80 26 25 70 Nanny, or Moore Town, Portland, 28 21 9 12 664 273 211 88 92 N. B. Scot's Hall, in St. Mary, Furry's, in St. James, not then formed",
+   "more_evidence": [
+    {
+     "source_id": "long2",
+     "evidence": "diminished in their number by deaths, and cohabitation with slaves on the plantations"
+    }
+   ]
   },
   {
    "id": "maroons/obs/027",
@@ -461,13 +467,12 @@
    "value": 233,
    "unit": "persons",
    "scope": "Jamaica: Crawford or Charles Town",
-   "note": "Long’s table: 102 men, 80 women, 26 boys and 25 girls. A second copy prints the 233 clearly. The 25 is damaged in the copies we read, but the total of 233 fixes it.",
+   "note": "Long’s table: 102 men, 80 women, 26 boys and 25 girls.",
    "source_ids": [
-    "long2b",
-    "long2"
+    "long2_p350"
    ],
    "verification": "read_in_source",
-   "evidence": "276 Trelawny Town, St. James, 112 85 40 39 85 Accompong’s, St. Elizabeth, 31 25 13 16 233 Crawford, or Charles Town, St. George, 102 80 26 Phy"
+   "evidence": "276 Trelawny Town, St. James, 112 85 40 39 85 Accompong's, St. Elizabeth, 31 25 13 16 233 Crawford, or Charles Town, St. George, 102 80 26 25 70 Nanny, or Moore Town, Portland, 28 21 9 12 664 273 211 88 92 N. B. Scot's Hall, in St. Mary, Furry's, in St. James, not then formed"
   },
   {
    "id": "maroons/obs/029",
@@ -492,13 +497,12 @@
    "value": 70,
    "unit": "persons",
    "scope": "Jamaica: Nanny or Moore Town",
-   "note": "Long’s table: 28 men, 21 women, 9 boys and 12 girls. The scan of a second copy reads 79, but the row and the total of 664 for the four towns both require 70.",
+   "note": "Long’s table: 28 men, 21 women, 9 boys and 12 girls.",
    "source_ids": [
-    "long2",
-    "long2b"
+    "long2_p350"
    ],
    "verification": "read_in_source",
-   "evidence": "276 Tielav^'ny Tawn, St. James, 112 8^ 40 ^g 85 Accompong's, St. Elizabeth, 31 2: 13 16 i}3 Crawford, or Charles Town, St. George, 102 80 26 2C 70 Nanny, or Moore Town, Portland, 28 21"
+   "evidence": "276 Trelawny Town, St. James, 112 85 40 39 85 Accompong's, St. Elizabeth, 31 25 13 16 233 Crawford, or Charles Town, St. George, 102 80 26 25 70 Nanny, or Moore Town, Portland, 28 21 9 12 664 273 211 88 92 N. B. Scot's Hall, in St. Mary, Furry's, in St. James, not then formed"
   },
   {
    "id": "maroons/obs/031",
@@ -573,12 +577,12 @@
    "high": 9000,
    "unit": "persons",
    "scope": "Suriname: Ndyuka and Saramaka together",
-   "note": "The authors reckon about 1,000 armed men at most, times five or six, or nearly 6,000 people. The scan garbles that number, but the sum fixes it: six times 1,000 is 6,000, and a third more is 8,000. They add that third \"if one likes\" to reach 8,000 or 9,000, so the top figure is deliberate padding.",
+   "note": "The authors reckon about 1,000 armed men at most, times five or six, or nearly 6,000 people. They add a third \"if one likes\" to reach 8,000 or 9,000, so the top figure is deliberate padding.",
    "source_ids": [
-    "essai"
+    "essai_p121"
    ],
    "verification": "read_in_source",
-   "evidence": "que le nombre de ceux de Juca en général en état de porter les armes , ne mon- toit alors que de 350 ou 400, & ceux de Saramaca de 550 à 600. Ce qui fait le nombre tout a plus de 1000 hommes, & en donnant encore â chacuo 5 ou 6 perfonnes pour leurs familles., le réfultat ne montera que presque â tfcoo : ajoutons encore le tiers fil* on veut, & on ne trouvera que presque 8 à 9000 ames"
+   "evidence": "le nombre de ceux de Juca en général en état de porter les armes, ne montoit alors que de 350 ou 400, & ceux de Saramaca de 550 à 600. Ce qui fait le nombre tout a plus de 1000 hommes, & en donnant encore à chacun 5 ou 6 personnes pour leurs familles, le résultat ne montera que presque à 6000: ajoutons encore le tiers si l'on veut, & on ne trouvera que presque 8 à 9000 ames"
   },
   {
    "id": "maroons/obs/036",
@@ -1965,6 +1969,13 @@
    "url": "https://archive.org/details/historyofjamaica02long"
   },
   {
+   "id": "long2_p350",
+   "citation": "Edward Long, The History of Jamaica, vol. 2 (London, 1774), p. 350, table of the Maroon towns, read on a picture of the page",
+   "type": "primary",
+   "ref": "local:long_1774_v2_p350",
+   "url": "https://archive.org/details/historyofjamaica02long"
+  },
+  {
    "id": "long2b",
    "citation": "Edward Long, The History of Jamaica, vols 2-3 (London, 1774), second scan, used where the first is unreadable",
    "type": "primary",
@@ -2018,6 +2029,13 @@
    "citation": "[David Nassy and the regents of the Portuguese Jewish community], Essai historique sur la colonie de Surinam (Paramaribo, 1788)",
    "type": "primary",
    "ref": "ia:bub_gb_1-cKAQAAIAAJ_2",
+   "url": "https://archive.org/details/bub_gb_1-cKAQAAIAAJ_2"
+  },
+  {
+   "id": "essai_p121",
+   "citation": "[David Nassy and the regents of the Portuguese Jewish community], Essai historique sur la colonie de Surinam (Paramaribo, 1788), first part, p. 121, read on a picture of the page",
+   "type": "primary",
+   "ref": "local:essai_1788_p121",
    "url": "https://archive.org/details/bub_gb_1-cKAQAAIAAJ_2"
   },
   {
@@ -2147,7 +2165,7 @@
   "Only the men’s towns that fought or signed treaties left numbers. Small camps, and people who stayed away for weeks or months, are almost uncounted.",
   "Esmeraldas has no population figure here. The late 1500s agreements with Quito were seen only in search summaries.",
   "Left out for space: the Great Dismal Swamp, Louisiana, Cuba, Dominica, French Guiana, Minas Gerais and the Seminole towns. Some are in the colony dossiers.",
-  "The scans are rough, and we could not open page images. Second scans confirm the bishop’s \"300\" of 1571 and the 233 of Charles Town. The Essai’s \"6,000\" rests on the sum around it, because the scan garbles the number itself. The cost of the war on Bioho does not add up in the 1892 print; Simón’s manuscript or a modern edition would show where the slip lies.",
+  "Most of the old books were read in rough machine-read copies. We have seen pictures of only three pages: they print the bishop’s \"300\" of 1571, the 233 of Charles Town and the Essai’s \"6,000\" as we give them. The cost of the war on Bioho does not add up in the 1892 print; Simón’s manuscript or a modern edition would show where the slip lies.",
   "The two portraits most useful for an atlas were not checked for rights: Don Francisco de Arobe and his sons (Andrés Sánchez Galque, 1599) and the engraving of Leonard Parkinson, a Maroon captain (1796).",
   "No text or terms were found for the peace with the Coppename Maroons in the 1680s, and it may not have existed. It is known here from one sentence each in Hartsinck (1770) and Wolbers (1861), and from Arends (2017). He reports that Van der Meiden (1987) found no archival evidence for the treaty; that book was not opened. The papers of the Society of Suriname in the National Archives at The Hague are the place to look."
  ]

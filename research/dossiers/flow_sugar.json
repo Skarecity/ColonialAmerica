@@ -214,10 +214,10 @@
    "place": "england",
    "note": "Direct imports only. Edwards prints the same total.",
    "source_ids": [
-    "report1789"
+    "report1789_imports"
    ],
    "verification": "read_in_source",
-   "evidence": "Total — 15,926,121 — 3 2,635,686 1 6 2,065,700 — t2 2,824,264 9 3",
+   "evidence": "Total 1,926,121 3 | 2,065,700 12",
    "normalized": {
     "value": 104942,
     "unit": "tonnes a year",
@@ -382,10 +382,10 @@
    "place": "jamaica",
    "note": "54 per cent of all British West India sugar. The year before was 824,706 cwt.",
    "source_ids": [
-    "report1789"
+    "report1789_imports"
    ],
    "verification": "read_in_source",
-   "evidence": "ſamaica wit 824,706 2 25 | 1,128,877 19 2 | 1,124,017 — 41,538,594 3 4 1,890,549",
+   "evidence": "Jamaica 824,706 2 25 | 1,124,017 4",
    "normalized": {
     "value": 57103,
     "unit": "tonnes a year",
@@ -397,20 +397,20 @@
    "metric": "sugar imported into Great Britain, by colony of origin",
    "group": "n/a",
    "year": 1788,
-   "value": 110965,
+   "value": 110955,
    "unit": "hundredweight a year",
    "scope": "Barbados",
    "place": "barbados",
    "note": "Less than half of its 1730 figure.",
    "source_ids": [
-    "report1789"
+    "report1789_imports"
    ],
    "verification": "read_in_source",
-   "evidence": "Barbadoes — 130,242 — 16 178,186 12 2 110,965 — 19",
+   "evidence": "Barbadoes 130,242 16 | 110,955 19",
    "normalized": {
     "value": 5637,
     "unit": "tonnes a year",
-    "formula": "110,965 cwt x 0.0508023 t"
+    "formula": "110,955 cwt x 0.0508023 t"
    }
   },
   {
@@ -424,10 +424,10 @@
    "place": "ceded_islands",
    "note": "Well ahead of Barbados. France gave the island up to Britain in 1763.",
    "source_ids": [
-    "report1789"
+    "report1789_imports"
    ],
    "verification": "read_in_source",
-   "evidence": "Grenada — 172,880 — 9 275,240 4 7 193,783 — 25 | 264,013 2 7",
+   "evidence": "Grenada 172,880 9 | 193,783 25",
    "normalized": {
     "value": 9845,
     "unit": "tonnes a year",
@@ -439,20 +439,20 @@
    "metric": "sugar imported into Great Britain, by colony of origin",
    "group": "n/a",
    "year": 1788,
-   "value": 84583,
+   "value": 84513,
    "unit": "hundredweight a year",
    "scope": "Tortola and the Virgin Islands",
    "place": "leeward_islands",
-   "note": "1787 was 73,749 cwt. The scan drops the comma in the 1788 figure.",
+   "note": "1787 was 78,749 cwt.",
    "source_ids": [
-    "report1789"
+    "report1789_imports"
    ],
    "verification": "read_in_source",
-   "evidence": "Tortola — T3,749 1 © I07,2IT 11; 3 84583 3 22 114,239 6 10",
+   "evidence": "Tortola 78,749 1 6 | 84,513 3 22",
    "normalized": {
-    "value": 4297,
+    "value": 4293,
     "unit": "tonnes a year",
-    "formula": "84,583 cwt x 0.0508023 t"
+    "formula": "84,513 cwt x 0.0508023 t"
    }
   },
   {
@@ -843,21 +843,35 @@
    "metric": "sugar re-exported",
    "group": "n/a",
    "year": 1788,
-   "value": 133069000,
+   "value": 133039000,
    "unit": "French pounds a year",
    "scope": "France, sent out again; the buyers are not named",
    "place": "france",
-   "note": "71 per cent of what came in. The source does not name the buyers.",
+   "note": "71 per cent of what came in. The source does not name the buyers. We have not seen the page itself, only three machine-read copies of it. All three have 188,350,000 brought in. For the sugar sent out again they have 133,069,000, 133,039,000 and 135,059,000; for the sugar kept, 55,311,000 once and 55,511,000 twice. No copy adds up by itself. Of all these numbers only 133,039,000 and 55,311,000 together make 188,350,000, so we use them.",
    "source_ids": [
-    "moreau_jonnes"
+    "moreau_jonnes",
+    "moreau_jonnes_b",
+    "moreau_jonnes_c"
    ],
    "verification": "read_in_source",
    "evidence": "La France reçut par l’importation française et étrangère, en 1788 , une masse de sucres pesant i88,35o,ooo livres; elle en exporta 1 33, 069, 000; il lui en resta, pour sa consommation, 55,3n,ooo livres",
    "normalized": {
-    "value": 65137,
+    "value": 65123,
     "unit": "tonnes a year",
-    "formula": "133,069,000 French pounds x 0.4895 kg"
-   }
+    "formula": "133,039,000 French pounds x 0.4895 kg"
+   },
+   "more_evidence": [
+    {
+     "source_id": "moreau_jonnes_b",
+     "evidence": "reçut par l'importation trançaîse et étrangère, en 1788., une masse de çucres pesant i88,35o,ooo livres; elle en exporta i33,o39,ooo; il lui en resta, pour sa consommation, 55,511,000 livres"
+    },
+    {
+     "source_id": "moreau_jonnes_c",
+     "evidence": "La France reçut par rimportation française et étrangère, en 1788, une masse de sucres pesant i88,35o,ooo livres; elle en exporta 1 35,059,000; il lui en resta» pour sa consommation, 55,5 11,000 livres"
+    }
+   ],
+   "derived": true,
+   "formula": "188,350,000 brought in - 55,311,000 kept for use"
   },
   {
    "id": "flow_sugar/obs/040",
@@ -1048,10 +1062,10 @@
    "scope": "whole colony",
    "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight, so no conversion is given.",
    "source_ids": [
-    "essaib"
+    "essai_table"
    ],
    "verification": "read_in_source",
-   "evidence": "1701 10550",
+   "evidence": "1701 | 10550",
    "from_dossier": "suriname",
    "place": "suriname"
   },
@@ -1065,10 +1079,10 @@
    "scope": "whole colony",
    "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight, so no conversion is given.",
    "source_ids": [
-    "essai"
+    "essai_table"
    ],
    "verification": "read_in_source",
-   "evidence": "1750 30754*",
+   "evidence": "1750 | 30754¾ | 3,536,339 | 338882 | 114",
    "from_dossier": "suriname",
    "place": "suriname"
   },
@@ -1082,10 +1096,10 @@
    "scope": "whole colony",
    "note": "From the export table in the Essai historique (1788). Hogsheads were not of fixed weight, so no conversion is given.",
    "source_ids": [
-    "essai"
+    "essai_table"
    ],
    "verification": "read_in_source",
-   "evidence": "1787 15744 i 2 >i*9,750* 802724 925967",
+   "evidence": "1787 | 15744 | 12,129,756 | 802724 | 925967",
    "from_dossier": "suriname",
    "place": "suriname"
   },
@@ -1326,10 +1340,10 @@
    "place": "british_west_indies",
    "note": "After independence. Sugar in the same year was 19,921 cwt, down from 47,595 in 1784.",
    "source_ids": [
-    "report1789"
+    "report1789_rum"
    ],
    "verification": "read_in_source",
-   "evidence": "16,900[1,399,040|35,801 —— 1,330 386 43.3802 — 12 -- - | 3,246 - - |. 3,000 — 285 5 ö 101.4 v0. 6,450] 1,620, 205 19,921",
+   "evidence": "1784 | 2,742,277 | 47,595 1785 | 2,188,000 | 46,116 1786 | 1,399,040 | 35,801 1787 | 1,620,205 | 19,921",
    "recalled_part": "American ships were barred from the British islands from 1783.",
    "normalized": {
     "value": 6132476,
@@ -1372,10 +1386,10 @@
    "place": "england",
    "note": "Evidence of a Grenada and St Kitts agent to the Privy Council. It fell to 31s in 1716-22 and 27s 9d in the 1720s.",
    "source_ids": [
-    "report1789"
+    "report1789_spooner"
    ],
    "verification": "read_in_source",
-   "evidence": "For 7 Years, from 1709 to 1715, the medium Price was 35 8. per Cwi. 1716 to 1722, it was — 31s. 1723 to 172, it was — 278. 9 d. 1730 to 1736, it was ſunk to 248"
+   "evidence": "For 7 Years, from 1709 to 1715, the medium Price was 35 s. per Cwt. 1716 to 1722, it was 31 s. 1723 to 1729, it was 27 s. 9 d. 1730 to 1736, it was sunk to 24 s."
   },
   {
    "id": "flow_sugar/obs/065",
@@ -1386,12 +1400,12 @@
    "unit": "shillings per hundredweight",
    "scope": "average of 1730-36",
    "place": "england",
-   "note": "Down from 35s in 1709-15. The scan prints \"24s\" as \"248\".",
+   "note": "Down from 35s in 1709-15.",
    "source_ids": [
-    "report1789"
+    "report1789_spooner"
    ],
    "verification": "read_in_source",
-   "evidence": "For 7 Years, from 1709 to 1715, the medium Price was 35 8. per Cwi. 1716 to 1722, it was — 31s. 1723 to 172, it was — 278. 9 d. 1730 to 1736, it was ſunk to 248"
+   "evidence": "For 7 Years, from 1709 to 1715, the medium Price was 35 s. per Cwt. 1716 to 1722, it was 31 s. 1723 to 1729, it was 27 s. 9 d. 1730 to 1736, it was sunk to 24 s."
   },
   {
    "id": "flow_sugar/obs/066",
@@ -2369,10 +2383,10 @@
    "unit": "hundredweight a year",
    "text": "Sugar that Great Britain took in from Jamaica: over half of all its sugar from the British West Indies.",
    "source_ids": [
-    "report1789"
+    "report1789_imports"
    ],
    "verification": "read_in_source",
-   "evidence": "ſamaica wit 824,706 2 25 | 1,128,877 19 2 | 1,124,017 — 41,538,594 3 4 1,890,549",
+   "evidence": "Jamaica 824,706 2 25 | 1,124,017 4",
    "normalized": {
     "value": 57103,
     "unit": "tonnes a year",
@@ -2414,10 +2428,10 @@
    "unit": "hundredweight a year",
    "text": "To Great Britain, from Grenada only.",
    "source_ids": [
-    "report1789"
+    "report1789_imports"
    ],
    "verification": "read_in_source",
-   "evidence": "Grenada — 172,880 — 9 275,240 4 7 193,783 — 25 | 264,013 2 7",
+   "evidence": "Grenada 172,880 9 | 193,783 25",
    "normalized": {
     "value": 9845,
     "unit": "tonnes a year",
@@ -2431,18 +2445,18 @@
    "to_place": "england",
    "from": 1788,
    "to": 1788,
-   "value": 110965,
+   "value": 110955,
    "unit": "hundredweight a year",
    "text": "To Great Britain. In 1730 England took in about 250,000 from the island.",
    "source_ids": [
-    "report1789"
+    "report1789_imports"
    ],
    "verification": "read_in_source",
-   "evidence": "Barbadoes — 130,242 — 16 178,186 12 2 110,965 — 19",
+   "evidence": "Barbadoes 130,242 16 | 110,955 19",
    "normalized": {
     "value": 5637,
     "unit": "tonnes a year",
-    "formula": "110,965 cwt x 0.0508023 t"
+    "formula": "110,955 cwt x 0.0508023 t"
    }
   },
   {
@@ -2502,20 +2516,35 @@
    "to_place": "northern_europe",
    "from": 1788,
    "to": 1788,
-   "value": 133069000,
+   "value": 133039000,
    "unit": "French pounds a year",
    "text": "Seven tenths of what France took in went out again. This is the same sugar as the two flows above, so do not add them. The source does not name the buyers.",
    "source_ids": [
-    "moreau_jonnes"
+    "moreau_jonnes",
+    "moreau_jonnes_b",
+    "moreau_jonnes_c"
    ],
    "verification": "read_in_source",
    "evidence": "La France reçut par l’importation française et étrangère, en 1788 , une masse de sucres pesant i88,35o,ooo livres; elle en exporta 1 33, 069, 000; il lui en resta, pour sa consommation, 55,3n,ooo livres",
    "recalled_part": "Hamburg and other northern ports were the chief buyers.",
    "normalized": {
-    "value": 65137,
+    "value": 65123,
     "unit": "tonnes a year",
-    "formula": "133,069,000 French pounds x 0.4895 kg"
-   }
+    "formula": "133,039,000 French pounds x 0.4895 kg"
+   },
+   "more_evidence": [
+    {
+     "source_id": "moreau_jonnes_b",
+     "evidence": "reçut par l'importation trançaîse et étrangère, en 1788., une masse de çucres pesant i88,35o,ooo livres; elle en exporta i33,o39,ooo; il lui en resta, pour sa consommation, 55,511,000 livres"
+    },
+    {
+     "source_id": "moreau_jonnes_c",
+     "evidence": "La France reçut par rimportation française et étrangère, en 1788, une masse de sucres pesant i88,35o,ooo livres; elle en exporta 1 35,059,000; il lui en resta» pour sa consommation, 55,5 11,000 livres"
+    }
+   ],
+   "derived": true,
+   "formula": "188,350,000 brought in - 55,311,000 kept for use",
+   "note": "We have not seen the page itself, only three machine-read copies of it. All three have 188,350,000 brought in. For the sugar sent out again they have 133,069,000, 133,039,000 and 135,059,000; for the sugar kept, 55,311,000 once and 55,511,000 twice. No copy adds up by itself. Of all these numbers only 133,039,000 and 55,311,000 together make 188,350,000, so we use them."
   },
   {
    "id": "flow_sugar/flw/008",
@@ -2726,10 +2755,10 @@
    "unit": "gallons a year",
    "text": "Under half of the 1770 amount, after independence.",
    "source_ids": [
-    "report1789"
+    "report1789_rum"
    ],
    "verification": "read_in_source",
-   "evidence": "16,900[1,399,040|35,801 —— 1,330 386 43.3802 — 12 -- - | 3,246 - - |. 3,000 — 285 5 ö 101.4 v0. 6,450] 1,620, 205 19,921",
+   "evidence": "1784 | 2,742,277 | 47,595 1785 | 2,188,000 | 46,116 1786 | 1,399,040 | 35,801 1787 | 1,620,205 | 19,921",
    "recalled_part": "American ships were barred from the British islands from 1783.",
    "normalized": {
     "value": 6132476,
@@ -3099,6 +3128,27 @@
    "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
   },
   {
+   "id": "report1789_imports",
+   "citation": "Great Britain, Privy Council, Report of the Lords of the Committee of Council ... for Trade and Foreign Plantations (London, 1789), part IV, produce of each island imported into Great Britain in 1787 and 1788, read on a picture of the page (the book has no page numbers)",
+   "type": "primary",
+   "ref": "local:report_1789_leaf813",
+   "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
+  },
+  {
+   "id": "report1789_rum",
+   "citation": "Great Britain, Privy Council, Report of the Lords of the Committee of Council ... for Trade and Foreign Plantations (London, 1789), part IV, no. 21, exports from the British West Indies to the United States, read on a picture of the page (the book has no page numbers)",
+   "type": "primary",
+   "ref": "local:report_1789_leaf806",
+   "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
+  },
+  {
+   "id": "report1789_spooner",
+   "citation": "Great Britain, Privy Council, Report of the Lords of the Committee of Council ... for Trade and Foreign Plantations (London, 1789), part V, Grenada and St. Christopher, C. no. 8, evidence of the agent Mr. Spooner, read on a picture of the page (the book has no page numbers)",
+   "type": "primary",
+   "ref": "local:report_1789_leaf835",
+   "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
+  },
+  {
    "id": "pitman",
    "citation": "Frank Wesley Pitman, The Development of the British West Indies, 1700-1763 (New Haven, 1917)",
    "type": "secondary",
@@ -3146,6 +3196,20 @@
    "type": "secondary",
    "ref": "ia:lecommerceaudixn00more",
    "url": "https://archive.org/details/lecommerceaudixn00more"
+  },
+  {
+   "id": "moreau_jonnes_b",
+   "citation": "Alexandre Moreau de Jonnès, Le commerce au dix-neuvième siècle, vol. 1 (Paris, 1825), second machine-read copy.",
+   "type": "secondary",
+   "ref": "ia:lecommerceaudix02jonngoog",
+   "url": "https://archive.org/details/lecommerceaudix02jonngoog"
+  },
+  {
+   "id": "moreau_jonnes_c",
+   "citation": "Alexandre Moreau de Jonnès, Le commerce au dix-neuvième siècle, vol. 1 (Paris, 1825), third machine-read copy.",
+   "type": "secondary",
+   "ref": "ia:lecommerceaudix01jonngoog",
+   "url": "https://archive.org/details/lecommerceaudix01jonngoog"
   },
   {
    "id": "acosta",
@@ -3310,6 +3374,13 @@
    "citation": "[David Nassy and the regents of the Portuguese Jewish community], Essai historique sur la colonie de Surinam (Paramaribo, 1788), with export tables for 1700-1787",
    "type": "primary",
    "ref": "ia:bub_gb_1-cKAQAAIAAJ_2",
+   "url": "https://archive.org/details/bub_gb_1-cKAQAAIAAJ_2"
+  },
+  {
+   "id": "essai_table",
+   "citation": "[David Nassy and the regents of the Portuguese Jewish community], Essai historique sur la colonie de Surinam (Paramaribo, 1788), table of exports at the end of the second part, read on pictures of the pages",
+   "type": "primary",
+   "ref": "local:essai_1788_table",
    "url": "https://archive.org/details/bub_gb_1-cKAQAAIAAJ_2"
   },
   {

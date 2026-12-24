@@ -171,7 +171,7 @@
    "year": 1670,
    "unit": "persons",
    "scope": "whole island",
-   "note": "Governor Modyford's survey of September 1670, white and black together. The low figure is the Handbook's copy from the state papers, which includes 2,500 privateers, hunters and boatmen. The high figure is Long's table, which reads: \"17298 * N.B. Thefe four parifhes were computed\". See disputes.",
+   "note": "Governor Modyford's survey of September 1670, white and black together. The low figure is the Handbook's copy from the state papers (p. 37, read on a picture of the page; its nine rows add up to the total), which includes 2,500 privateers, hunters and boatmen. The high figure is Long's table, which reads: \"17298 * N.B. Thefe four parifhes were computed\". See disputes.",
    "source_ids": [
     "hb",
     "long1"
@@ -290,7 +290,7 @@
    "year": 1730,
    "unit": "persons",
    "scope": "whole island",
-   "note": "Sum of the parish returns. More than half were indentured servants. The printed table gives 7,658.",
+   "note": "Sum of the four numbers that Pitman prints from the parish returns (p. 375). More than half were indentured servants. His table (p. 373) has 7,658, and its total for the whole island, 83,048, fits only that: 7,658 white, 74,525 enslaved and 865 free people of colour. So one of the four numbers is probably ten too low.",
    "value": 7648,
    "derived": true,
    "formula": "2171 + 3009 + 984 + 1484",
@@ -2059,16 +2059,15 @@
    "unit": "people re-exported in the period",
    "text": "Island customs accounts list 497,736 people brought in and 137,014 sent out again between 1702 and 1775, more than one in four. The accounts do not say where they went, so the arrow to Spanish America is an assumption.",
    "recalled_part": "Most are thought to have gone to Spanish America, some to French and other British colonies.",
-   "note": "The scan breaks up 497,736; a second scan of the same page prints it whole. The Report's yearly exports add up to 137,014 exactly: 114,286 to 1755 and 22,728 after. This takes 1725 as 3,388, as the second scan has it. The first scan's text reads 3,488, which would give 137,114; the printed subtotal of 114,286 supports 3,388. The figure 137,114 is already in Macpherson's Annals of Commerce (1805) and is repeated by Pitman (1917). We use the Report's total because its own yearly figures add up to it. Three historians reckon that Spanish America took 95 per cent of the people sold on from Jamaica in the first half of the century and 60 per cent in the second. On those shares about 120,000 of the 137,014 are also in flow_slave_trade/flw/003 (178,900 from all the British islands). Do not add.",
+   "note": "The Report's yearly numbers of people sent out add up to 137,014 exactly: 114,286 to 1755 and 22,728 after. Its numbers of people brought in add up to 497,726, ten fewer than the 497,736 it prints. The figure 137,114 is already in Macpherson's Annals of Commerce (1805) and is repeated by Pitman (1917). We use the Report's total because its own yearly figures add up to it. Three historians reckon that Spanish America took 95 per cent of the people sold on from Jamaica in the first half of the century and 60 per cent in the second. On those shares about 120,000 of the 137,014 are also in flow_slave_trade/flw/003 (178,900 from all the British islands). Do not add.",
    "source_ids": [
-    "report1789",
-    "report1789b",
+    "report1789_list",
     "pit",
     "macp",
     "bew_notes"
    ],
    "verification": "read_in_source",
-   "evidence": "49717 36 Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto Ditto 25511 137,014 RETURN of MAROONS"
+   "evidence": "1,453 | 343,751 | 114,286 637 | 153,975 | 22,728 … 2,090 | 497,736 | 137,014"
   },
   {
    "id": "jamaica/flw/009",
@@ -2244,7 +2243,7 @@
    ],
    "verification": "read_in_source",
    "evidence": "Account of Sugar, Rum and Molasses exported from Jamaica to H.M. Northern Colonies in America, Ladyday 1726-1730. Sugar. teirces. barrels. 188 75 221 101 hhds. 212 200 259 214",
-   "ocr": "Pitman's scan has 292 hogsheads for 1726-27. His printed total of 885 needs the calendar's 212.",
+   "ocr": "Pitman's page prints 292 hogsheads for 1726-27. That is his misprint: his own total of 885 needs the calendar's 212.",
    "more_evidence": [
     {
      "source_id": "pit",
@@ -2609,6 +2608,13 @@
    "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
   },
   {
+   "id": "report1789_list",
+   "citation": "Report of the Lords of the Committee of Council … concerning the Present State of the Trade to Africa (London, 1789), part III, Jamaica: people imported from Africa and exported again, year by year, 1702 to 1775, read on pictures of the pages (the book has no page numbers)",
+   "type": "primary",
+   "ref": "local:report_1789_leaf272_273",
+   "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
+  },
+  {
    "id": "long1",
    "citation": "Edward Long, The History of Jamaica, vol. 1 (London, 1774)",
    "type": "primary",
@@ -2875,7 +2881,7 @@
   "Modyford's 1670 survey: Long's table adds up to 17,298. The Handbook, from the state papers, prints parish figures that add up to 15,198 with 2,500 privateers and hunters. Blome has 15,298 for seven parishes plus about 2,000 elsewhere. Pitman copies Long as 17,280 under 1665.",
   "Whites in the 1770s: 12,737 in 1775 (Handbook) or 18,420 in 1778 (census cited by Pitman). The same Handbook table counts 4,093 free people of colour. We use the 1778 census for whites and for the enslaved.",
   "Enslaved people about 1787-91: 210,894 on the tax rolls of 1787, or 240,000 to 250,000 after an Assembly committee added about a seventh for people owners had not declared and Edwards added later arrivals. Governor Hunter also thought the 1730 returns far too low. Every count of enslaved people here is probably too low.",
-  "Captives landed 1702-1775: island customs accounts give 497,736. SlaveVoyages, which adds voyages missing from the records, gives 555,425 for 1701-1775. Pitman's yearly list (1917), printed from a copy attached to a memorial of 1778, has the same total, but its years add up to only 488,765. For 1717 it has 1,775 and for 1722 3,469, where the 1789 Report has 7,551 and 8,469. We cannot tell who made the slips. Macpherson (1805) says that no year after 1702 fell as low as 2,200, which fits the Report and not Pitman. With the Report's figures the years come within about 300 of the printed total, which we use.",
+  "Captives landed 1702-1775: island customs accounts give 497,736. SlaveVoyages, which adds voyages missing from the records, gives 555,425 for 1701-1775. Pitman's yearly list (1917), printed from a copy attached to a memorial of 1778, has the same total, but its years add up to only 488,765. For 1717 it has 1,775 and for 1722 3,469, where the 1789 Report has 7,551 and 8,469. We cannot tell who made the slips. Macpherson (1805) says that no year after 1702 fell as low as 2,200, which fits the Report and not Pitman. With the Report's figures the years come to 497,726, ten short of the printed total, which we use.",
   "Tacky's Revolt: Long counts 300 to 400 rebels killed or dead by suicide and about 1,000 killed, executed or transported in all. Vincent Brown (2020, seen only in a search result) gives more than 500 killed in battle, executed or driven to suicide, and another 500 transported. Whether it was one planned war or several linked risings is argued over.",
   "Sugar in 1768: 55,761 hogsheads (Edwards and Stewart) or 68,160 (Long).",
   "Taino population at contact: 60,000 is often repeated in reference works, but we found no evidence behind it and give no figure.",

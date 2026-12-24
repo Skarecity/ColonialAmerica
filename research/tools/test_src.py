@@ -20,5 +20,10 @@ class SentOn(unittest.TestCase):
         self.addCleanup(src.OPEN.discard, "ia000001.us.archive.org")
         self.assertEqual(self.follow("https://ia000001.us.archive.org/1/items/some-book/x.txt").host, "ia000001.us.archive.org")
 
+class TypedPages(unittest.TestCase):
+    def test_a_page_typed_from_a_picture_is_found_in_the_repository(self):
+        with open(src.text("local:report_1789_leaf813")) as page:
+            self.assertIn("110,955", page.read())
+
 if __name__ == "__main__":
     unittest.main()

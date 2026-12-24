@@ -53,11 +53,11 @@
    "scope": "whole island",
    "region_id": "cuba",
    "source_ids": [
-    "sagra1831"
+    "sagra1831_censuses"
    ],
    "verification": "read_in_source",
-   "evidence": "103.652 j i' 1 28.771 47.424 124.324 . 183.290 ■fw.1 30.847 54.152 114.056 106494",
-   "note": "Census of 1792. The scan is a broken table; the row order was worked out in the cuba dossier.",
+   "evidence": "1792 | 72.299 | 61.260 | 133.559 | 25.211 | 28.941 | 54.152 | 47.424 | 37.166 | 84.590 | 138.742 | 272.301",
+   "note": "Census of 1792.",
    "comparability": "A",
    "category_in_source": "libres de color",
    "total_population": 272301,
@@ -480,11 +480,10 @@
    "scope": "Guadeloupe and its dependent islands",
    "region_id": "martinique_guadeloupe",
    "source_ids": [
-    "boyer1823"
+    "boyer1823_tables"
    ],
    "verification": "read_in_source",
-   "evidence": "13,969 5,125 92,545 nn 109,659",
-   "note": "The scan reads 5,125 and a total of 109,659. The martinique_guadeloupe dossier reads the total as 109,639, which gives 3,125; with 109,659 the row would give 3,145.",
+   "evidence": "Totaux 13,969 | 3,125 | 92,545 | 109,639",
    "comparability": "A",
    "category_in_source": "gens de couleur libres",
    "total_population": 109639,
@@ -492,8 +491,6 @@
    "enslaved_population": 92545,
    "pct_of_african_descended_free": 3.3,
    "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
-   "derived": true,
-   "formula": "109,639 total - 13,969 whites - 92,545 enslaved",
    "same_figure_in_dossier": "martinique_guadeloupe"
   },
   {
@@ -602,11 +599,10 @@
    "scope": "St Kitts",
    "region_id": "leeward_islands",
    "source_ids": [
-    "pc1789"
+    "pc1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "there were in 1788 23,255 In- habitants, of which 1,912 Whites, go8 Free coloured, 20,435 Negroes",
-   "note": "The scan prints 908 as \"go8\"; the row sum confirms it.",
+   "evidence": "In St Christopher's there were in 1788 23,255 Inhabitants, of which 1,912 Whites, 908 Free coloured, 20,435 Negroes",
    "comparability": "A",
    "category_in_source": "free coloured",
    "total_population": 23255,
@@ -614,8 +610,6 @@
    "enslaved_population": 20435,
    "pct_of_african_descended_free": 4.3,
    "share_formula": "pct_of_total = value / total_population; pct_of_african_descended_free = value / (value + enslaved_population). Shares computed here.",
-   "derived": true,
-   "formula": "23,255 - 1,912 - 20,435 = 908",
    "same_figure_in_dossier": "leeward_islands"
   },
   {
@@ -724,11 +718,10 @@
    "scope": "St. Croix",
    "region_id": "danish_west_indies",
    "source_ids": [
-    "west1794"
+    "west1794_p159"
    ],
    "verification": "read_in_source",
-   "evidence": "Srepneger unb SWulattfen » = 926",
-   "note": "The scan of the German type is badly garbled, but the figure is clear.",
+   "evidence": "Freyneger und Mulattten 926",
    "comparability": "A",
    "category_in_source": "free negroes and mulattoes",
    "same_figure_in_dossier": "danish_west_indies"
@@ -1895,6 +1888,13 @@
    "url": "https://archive.org/details/historiaeconomi00sagrgoog"
   },
   {
+   "id": "sagra1831_censuses",
+   "citation": "Ramón de la Sagra, Historia económico-política y estadística de la isla de Cuba (Havana, 1831), chapter on the population, table of the four censuses, read on a picture of the page",
+   "type": "primary",
+   "ref": "local:sagra_1831_censuses",
+   "url": "https://archive.org/details/historiaeconomic00sagr"
+  },
+  {
    "id": "middeldyk1903",
    "citation": "R. A. Van Middeldyk, The History of Puerto Rico (New York, 1903)",
    "type": "secondary",
@@ -1986,6 +1986,13 @@
    "url": "https://archive.org/details/lesantillesfranc02boye"
   },
   {
+   "id": "boyer1823_tables",
+   "citation": "E.-E. Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 2 (Paris, 1823), table 2 at the end, read on a picture of the page",
+   "type": "primary",
+   "ref": "local:boyer_1823_v2_table2_3",
+   "url": "https://archive.org/details/lesantillesfranc02boye"
+  },
+  {
    "id": "robertson1911",
    "citation": "J. A. Robertson, ed., Louisiana under the Rule of Spain, France, and the United States, vol. 1 (Cleveland, 1911)",
    "type": "primary",
@@ -2035,6 +2042,13 @@
    "url": "https://archive.org/details/british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-2_202507"
   },
   {
+   "id": "pc1789_lists",
+   "citation": "Report of the Lords of the Committee of Council (London, 1789), part IV, supplement to no. 15, no. 2, The Leeward Islands, read on pictures of the pages (the book has no page numbers)",
+   "type": "primary",
+   "ref": "local:report_1789_leaf784_786",
+   "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
+  },
+  {
    "id": "southey2",
    "citation": "Thomas Southey, Chronological History of the West Indies, vol. 2 (London, 1827)",
    "type": "secondary",
@@ -2067,6 +2081,13 @@
    "citation": "Hans West, Beyträge zur Beschreibung von St. Croix (Copenhagen, 1794)",
    "type": "primary",
    "ref": "ia:beytrgezurbeschr00west",
+   "url": "https://archive.org/details/beytrgezurbeschr00west"
+  },
+  {
+   "id": "west1794_p159",
+   "citation": "Hans West, Beyträge zur Beschreibung von St. Croix (Copenhagen, 1794), p. 159, read on a picture of the page",
+   "type": "primary",
+   "ref": "local:west_1794_p159_p255_p259",
    "url": "https://archive.org/details/beytrgezurbeschr00west"
   },
   {

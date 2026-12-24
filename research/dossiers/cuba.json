@@ -248,14 +248,12 @@
    "value": 133559,
    "unit": "persons",
    "scope": "whole island",
-   "note": "Census of las Casas, which Humboldt dates 1791. White men plus white women, from Sagra's table of four censuses (1774, 1792, 1817, 1827). Humboldt thought this census far too low.",
-   "derived": true,
-   "formula": "72299 + 61260 = 133559",
+   "note": "Census of las Casas, which Humboldt dates 1791. 72,299 white men and 61,260 white women, from Sagra's table of four censuses (1774, 1792, 1817, 1827). Humboldt thought this census far too low.",
    "source_ids": [
-    "sagra"
+    "sagra1831_censuses"
    ],
    "verification": "read_in_source",
-   "evidence": "15.562 37.166 74.821 103.652 j i' 1 28.771 47.424 124.324 . 183.290 ■fw.1 30.847 54.152 114.056 106494 ii i 1 14.60;; 28.941 55.173 54.532 16.152 25.211 58.885 51.962 s g 1 = 1 40.864 61.260 109.311 142.398 > 55.576 72.299 130.519 168.653"
+   "evidence": "1792 | 72.299 | 61.260 | 133.559 | 25.211 | 28.941 | 54.152 | 47.424 | 37.166 | 84.590 | 138.742 | 272.301"
   },
   {
    "id": "cuba/obs/017",
@@ -265,12 +263,12 @@
    "value": 54152,
    "unit": "persons",
    "scope": "whole island",
-   "note": "'Free coloured', the census category, from Sagra's table. Humboldt dates the census 1791.",
+   "note": "'Free coloured', the census category, from Sagra's table: 25,211 men and 28,941 women. Humboldt dates the census 1791.",
    "source_ids": [
-    "sagra"
+    "sagra1831_censuses"
    ],
    "verification": "read_in_source",
-   "evidence": "15.562 37.166 74.821 103.652 j i' 1 28.771 47.424 124.324 . 183.290 ■fw.1 30.847 54.152 114.056 106494 ii i 1 14.60;; 28.941 55.173 54.532 16.152 25.211 58.885 51.962 s g 1 = 1 40.864 61.260 109.311 142.398 > 55.576 72.299 130.519 168.653"
+   "evidence": "1792 | 72.299 | 61.260 | 133.559 | 25.211 | 28.941 | 54.152 | 47.424 | 37.166 | 84.590 | 138.742 | 272.301"
   },
   {
    "id": "cuba/obs/018",
@@ -281,13 +279,11 @@
    "unit": "persons",
    "scope": "whole island",
    "note": "47,424 men and 37,166 women. The slave count nearly doubled in eighteen years. Humboldt dates the census 1791.",
-   "derived": true,
-   "formula": "47424 + 37166 = 84590",
    "source_ids": [
-    "sagra"
+    "sagra1831_censuses"
    ],
    "verification": "read_in_source",
-   "evidence": "15.562 37.166 74.821 103.652 j i' 1 28.771 47.424 124.324 . 183.290 ■fw.1 30.847 54.152 114.056 106494 ii i 1 14.60;; 28.941 55.173 54.532 16.152 25.211 58.885 51.962 s g 1 = 1 40.864 61.260 109.311 142.398 > 55.576 72.299 130.519 168.653"
+   "evidence": "1792 | 72.299 | 61.260 | 133.559 | 25.211 | 28.941 | 54.152 | 47.424 | 37.166 | 84.590 | 138.742 | 272.301"
   },
   {
    "id": "cuba/obs/019",
@@ -297,14 +293,12 @@
    "value": 272301,
    "unit": "persons",
    "scope": "whole island",
-   "note": "Sum of the classes. Humboldt dates the census 1791, gives 272,141 and believed the truth could not be less than 362,700.",
-   "derived": true,
-   "formula": "133559 + 54152 + 84590 = 272301",
+   "note": "The total Sagra prints, and the sum of his classes. Humboldt dates the census 1791, gives 272,141 and believed the truth could not be less than 362,700.",
    "source_ids": [
-    "sagra"
+    "sagra1831_censuses"
    ],
    "verification": "read_in_source",
-   "evidence": "15.562 37.166 74.821 103.652 j i' 1 28.771 47.424 124.324 . 183.290 ■fw.1 30.847 54.152 114.056 106494 ii i 1 14.60;; 28.941 55.173 54.532 16.152 25.211 58.885 51.962 s g 1 = 1 40.864 61.260 109.311 142.398 > 55.576 72.299 130.519 168.653"
+   "evidence": "1792 | 72.299 | 61.260 | 133.559 | 25.211 | 28.941 | 54.152 | 47.424 | 37.166 | 84.590 | 138.742 | 272.301"
   },
   {
    "id": "cuba/obs/020",
@@ -734,7 +728,7 @@
    "value": 30487,
    "unit": "boxes (cajas)",
    "scope": "port of Havana",
-   "note": "From loose papers Sagra found; the customs house kept no yearly record before 1786. He also gives 34,374 boxes for 1770 and 31,703 for 1771. The last digit of 1771 differs between scans.",
+   "note": "From loose papers Sagra found; the customs house kept no yearly record before 1786. He also gives 34,374 boxes for 1770 and 31,703 for 1771.",
    "source_ids": [
     "gapb_sagra1831"
    ],
@@ -779,12 +773,12 @@
    "value": 269,
    "unit": "people",
    "scope": "El Cobre copper mines",
-   "note": "Men and women taken over by Francisco Salazar with the mines. The scan prints the year as “4639”.",
+   "note": "Men and women taken over by Francisco Salazar with the mines.",
    "source_ids": [
-    "gape_pezueladicc2"
+    "pezueladicc2_p10"
    ],
    "verification": "read_in_source",
-   "evidence": "tomó las minas en adminis- traeion en 4639. obligándose á pagar al fisco los 35,400 ducados que le debía la sucesión de Eguiluz. Posesionó- sele entonces de 269 esclavos de ambos sexos"
+   "evidence": "tomó las minas en administracion en 1639. obligándose á pagar al fisco los 35,400 ducados que le debia la sucesion de Eguiluz. Posesionósele entonces de 269 esclavos de ambos sexos"
   }
  ],
  "economy": [
@@ -1756,7 +1750,7 @@
    "value": 36140518,
    "unit": "pesos in the period",
    "text": "All the Mexican subsidy money entered at Havana, not Cuba's own income. The peak was 8,468,973 pesos in 1783, during the war against Britain. Sagra says most of the great sums of 1779-84 paid for the expeditions of Bernardo de Gálvez and other generals.",
-   "note": "The fourteen yearly figures add up exactly to 36,140,641, the total printed under them, when two scans are read together; the summary below prints 36,140,518. Overlaps flow_silver_gold/flw/009 (1766-78) and flw/010 (1779-91), which give what Veracruz shipped to Havana, Puerto Rico and Louisiana. They are much larger for these years; the silver dossier's disputes compare them. Draw one source or the other and never add them. Do not add subsidies of Puerto Rico, Santo Domingo, Florida or Louisiana from other dossiers either, such as puerto_rico_trinidad/flw/006 (1778): Sagra's total already includes money for other provinces.",
+   "note": "The fourteen yearly figures add up exactly to 36,140,641, the total printed under them; the summary below them prints 36,140,518 (p. 280, read on a picture of the page). Overlaps flow_silver_gold/flw/009 (1766-78) and flw/010 (1779-91), which give what Veracruz shipped to Havana, Puerto Rico and Louisiana. They are much larger for these years; the silver dossier's disputes compare them. Draw one source or the other and never add them. Do not add subsidies of Puerto Rico, Santo Domingo, Florida or Louisiana from other dossiers either, such as puerto_rico_trinidad/flw/006 (1778): Sagra's total already includes money for other provinces.",
    "from": 1775,
    "to": 1788,
    "recalled_part": "Gálvez's campaigns took British West Florida.",
@@ -2297,6 +2291,13 @@
    "url": "https://archive.org/details/historiaeconomic00sagr"
   },
   {
+   "id": "sagra1831_censuses",
+   "citation": "Ramón de la Sagra, Historia económico-política y estadística de la isla de Cuba (Havana, 1831), chapter on the population, table of the four censuses, read on a picture of the page",
+   "type": "secondary",
+   "ref": "local:sagra_1831_censuses",
+   "url": "https://archive.org/details/historiaeconomic00sagr"
+  },
+  {
    "id": "gapc_leiseca",
    "citation": "Juan Martín Leiseca, Apuntes para la historia eclesiástica de Cuba (Havana, 1938)",
    "type": "secondary",
@@ -2315,6 +2316,13 @@
    "citation": "Jacobo de la Pezuela, Diccionario geográfico, estadístico, histórico de la isla de Cuba, vol. 2. Madrid, 1863.",
    "type": "secondary",
    "ref": "ia:diccionariogeog00pezugoog",
+   "url": "https://archive.org/details/diccionariogeog00pezugoog"
+  },
+  {
+   "id": "pezueladicc2_p10",
+   "citation": "Jacobo de la Pezuela, Diccionario geográfico, estadístico, histórico de la isla de Cuba, vol. 2 (Madrid, 1863), p. 10, article Cobre, read on a picture of the page",
+   "type": "secondary",
+   "ref": "local:pezuela_1863_v2_p10",
    "url": "https://archive.org/details/diccionariogeog00pezugoog"
   },
   {

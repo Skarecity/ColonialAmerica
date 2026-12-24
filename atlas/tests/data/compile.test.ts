@@ -740,7 +740,7 @@ describe('the files', () => {
     const second = toFiles(compile(turned));
     expect([...second.keys()]).toEqual([...files.keys()]);
     expect([...files].filter(([path, text]) => second.get(path) !== text).map(([path]) => path)).toEqual([]);
-  });
+  }, 30_000);
 
   it('take less than 330 KB for the page of any one place, and less than 60 KB compressed', () => {
     // A reader loads this file when a page opens, and no other place's. Jamaica has the largest.

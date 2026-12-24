@@ -87,7 +87,7 @@
    "high": 1000,
    "unit": "people",
    "scope": "Puerto Rico, two towns",
-   "note": "Part of a count ordered by Governor Lando and taken from late 1530 to March 1531. It lists settlers and the workers they held, so it is not a full population and should not be joined to the censuses. Low: Miller (1922). High: Fernández Méndez, 774 people in the district of San Juan and 226 in that of San Germán, brought from other islands as well as Puerto Rico. Moscoso and Damiani Cósimi are quoted for 1,040 and 1,043, in search results only. Brau’s 1,148 is his total for all the Native people listed, free and enslaved, as Alegría also says. We read these numbers in machine-read text.",
+   "note": "Part of a count ordered by Governor Lando and taken from late 1530 to March 1531. It lists settlers and the workers they held, so it is not a full population and should not be joined to the censuses. Low: Miller (1922). High: Fernández Méndez, 774 people in the district of San Juan and 226 in that of San Germán, brought from other islands as well as Puerto Rico. Moscoso and Damiani Cósimi are quoted for 1,040 and 1,043, in search results only. Brau’s 1,148 is his total for all the Native people listed, free and enslaved, as Alegría also says. We read Miller’s numbers on a picture of the page, and the others in machine-read text.",
    "source_ids": [
     "miller1922",
     "fernandez_mendez",
@@ -731,12 +731,19 @@
    "value": 2361,
    "unit": "people counted as white",
    "scope": "Trinidad",
-   "note": "Six years into British rule. Groups add up to the printed total. Fraser also prints 2,261, with 505 Spanish instead of 605. See disputes.",
+   "note": "Six years into British rule. Groups add up to the printed total. On p. 119 Fraser also prints 2,261, from McCallum’s Travels in Trinidad, with 505 Spanish instead of 605. See disputes.",
    "source_ids": [
+    "fraser1_p149",
     "fraser1"
    ],
    "verification": "read_in_source",
-   "evidence": "French 1^093 2,361 FREE COLOURED. English ... 599 Spanish ... ... ... ... 1,751 French ... ... 2,925 5,275 Indians ... ... ... ... ... \\ 154 Slaves ... ... ... ... ... 20 464 Total 29,254"
+   "evidence": "WHITES. English 663 | Spanish 605 | French 1,093 | 2,361 FREE COLOURED. English 599 | Spanish 1,751 | French 2,925 | 5,275 Indians 1,154 Slaves 20,464 Total 29,254",
+   "more_evidence": [
+    {
+     "source_id": "fraser1",
+     "evidence": "February, 1803, six years after the conquest, the figures stood thus : — Whites. Coloured (free). English ... 663 ... 599 Spanish ... 505 ... 1,751 French ... 1,093 ... 2,925 2,261 ... 5.275 ... 7,536 Negroes 20,464 28,000"
+    }
+   ]
   },
   {
    "id": "puerto_rico_trinidad/obs/038",
@@ -748,10 +755,10 @@
    "scope": "Trinidad",
    "note": "Six years into British rule. Groups add up to the printed total.",
    "source_ids": [
-    "fraser1"
+    "fraser1_p149"
    ],
    "verification": "read_in_source",
-   "evidence": "French 1^093 2,361 FREE COLOURED. English ... 599 Spanish ... ... ... ... 1,751 French ... ... 2,925 5,275 Indians ... ... ... ... ... \\ 154 Slaves ... ... ... ... ... 20 464 Total 29,254"
+   "evidence": "WHITES. English 663 | Spanish 605 | French 1,093 | 2,361 FREE COLOURED. English 599 | Spanish 1,751 | French 2,925 | 5,275 Indians 1,154 Slaves 20,464 Total 29,254"
   },
   {
    "id": "puerto_rico_trinidad/obs/039",
@@ -761,14 +768,12 @@
    "value": 1154,
    "unit": "people",
    "scope": "Trinidad",
-   "note": "Six years into British rule. Groups add up to the printed total. The first digit is damaged in the scan; the sum confirms 1,154.",
+   "note": "Six years into British rule. Groups add up to the printed total.",
    "source_ids": [
-    "fraser1"
+    "fraser1_p149"
    ],
    "verification": "read_in_source",
-   "evidence": "French 1^093 2,361 FREE COLOURED. English ... 599 Spanish ... ... ... ... 1,751 French ... ... 2,925 5,275 Indians ... ... ... ... ... \\ 154 Slaves ... ... ... ... ... 20 464 Total 29,254",
-   "derived": true,
-   "formula": "29,254 - 2,361 - 5,275 - 20,464 = 1,154"
+   "evidence": "WHITES. English 663 | Spanish 605 | French 1,093 | 2,361 FREE COLOURED. English 599 | Spanish 1,751 | French 2,925 | 5,275 Indians 1,154 Slaves 20,464 Total 29,254"
   },
   {
    "id": "puerto_rico_trinidad/obs/040",
@@ -780,10 +785,10 @@
    "scope": "Trinidad",
    "note": "Six years into British rule. Groups add up to the printed total.",
    "source_ids": [
-    "fraser1"
+    "fraser1_p149"
    ],
    "verification": "read_in_source",
-   "evidence": "French 1^093 2,361 FREE COLOURED. English ... 599 Spanish ... ... ... ... 1,751 French ... ... 2,925 5,275 Indians ... ... ... ... ... \\ 154 Slaves ... ... ... ... ... 20 464 Total 29,254"
+   "evidence": "WHITES. English 663 | Spanish 605 | French 1,093 | 2,361 FREE COLOURED. English 599 | Spanish 1,751 | French 2,925 | 5,275 Indians 1,154 Slaves 20,464 Total 29,254"
   },
   {
    "id": "puerto_rico_trinidad/obs/041",
@@ -795,10 +800,10 @@
    "scope": "Trinidad",
    "note": "Six years into British rule. Groups add up to the printed total.",
    "source_ids": [
-    "fraser1"
+    "fraser1_p149"
    ],
    "verification": "read_in_source",
-   "evidence": "French 1^093 2,361 FREE COLOURED. English ... 599 Spanish ... ... ... ... 1,751 French ... ... 2,925 5,275 Indians ... ... ... ... ... \\ 154 Slaves ... ... ... ... ... 20 464 Total 29,254"
+   "evidence": "WHITES. English 663 | Spanish 605 | French 1,093 | 2,361 FREE COLOURED. English 599 | Spanish 1,751 | French 2,925 | 5,275 Indians 1,154 Slaves 20,464 Total 29,254"
   },
   {
    "id": "puerto_rico_trinidad/obs/042",
@@ -2554,6 +2559,13 @@
    "url": "https://archive.org/details/historyoftrinida01fras"
   },
   {
+   "id": "fraser1_p149",
+   "citation": "Lionel M. Fraser, History of Trinidad, vol. 1 (Port of Spain, 1891), p. 149, the count of 1803, read on a picture of the page",
+   "type": "secondary",
+   "ref": "local:fraser_1891_p149",
+   "url": "https://archive.org/details/historyoftrinida01fras"
+  },
+  {
    "id": "borde1",
    "citation": "Pierre-Gustave-Louis Borde, Histoire de l'île de la Trinidad sous le gouvernement espagnol, vol. 1 (Paris, 1876)",
    "type": "secondary",
@@ -2637,7 +2649,7 @@
   },
   {
    "id": "miller1922",
-   "citation": "Paul G. Miller, Historia de Puerto Rico (1922), p. 90, read in machine-read text",
+   "citation": "Paul G. Miller, Historia de Puerto Rico (1922), p. 90, read on a picture of the page",
    "type": "secondary",
    "ref": "ia:historiadepuerto00mill",
    "url": "https://archive.org/details/historiadepuerto00mill"

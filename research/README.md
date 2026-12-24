@@ -7,6 +7,7 @@
 - `dossiers/`: one JSON file per colony, people, trade flow or theme
 - `reviews/`: what the independent fact-checkers found, changed and left open
 - `data/`: reconciled tables
+- `pages/`: printed pages and tables typed from a picture of the page, each with its address; `local:<name>` in a dossier names one
 - `tools/`: `src.py` fetches and searches public texts; `check.py` confirms that quoted evidence is in the cited text
 - `tools/stamp_ids.py` gives new items their ids
 - `tools/merge_additions.py` appends new items from a file to the dossiers; run `stamp_ids.py` afterwards

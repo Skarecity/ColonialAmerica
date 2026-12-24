@@ -680,10 +680,10 @@
     "formula": "Dutch pounds x 0.494 kg"
    },
    "source_ids": [
-    "essai"
+    "essai_table"
    ],
    "verification": "read_in_source",
-   "evidence": "24228 4,971.246"
+   "evidence": "1740 | 24228 | 4,971,246 | 77853"
   },
   {
    "id": "flow_cacao_coffee_cotton_hides/obs/033",
@@ -700,10 +700,10 @@
     "formula": "Dutch pounds x 0.494 kg"
    },
    "source_ids": [
-    "essaib"
+    "essai_table"
    ],
    "verification": "read_in_source",
-   "evidence": "16981 16315.138"
+   "evidence": "1773 | 16981 | 16,315,138 | | 185457"
   },
   {
    "id": "flow_cacao_coffee_cotton_hides/obs/034",
@@ -720,10 +720,10 @@
     "formula": "Dutch pounds x 0.494 kg"
    },
    "source_ids": [
-    "essaib"
+    "essai_table"
    ],
    "verification": "read_in_source",
-   "evidence": "9,787*300"
+   "evidence": "1785 | 16176 | 9,787,300 | 670136 | 930413"
   },
   {
    "id": "flow_cacao_coffee_cotton_hides/obs/035",
@@ -1762,24 +1762,20 @@
    "metric": "coffee_exports",
    "group": "n/a",
    "year": 1775,
-   "low": 13000000,
-   "high": 13900000,
+   "value": 13300000,
    "unit": "Dutch pounds",
    "scope": "Suriname",
-   "note": "The scans print 13,?00,000: one digit cannot be read in either copy, so this is a range of readings, not an estimate. The year is garbled too; the row falls between 1774 and 1776. Raynal gives more for the same year; see disputes.",
+   "note": "From the export table in the Essai historique (1788). Raynal gives more for the same year; see disputes.",
    "normalized": {
-    "low": 6422,
-    "high": 6867,
+    "value": 6570,
     "unit": "tonnes per year",
     "formula": "Dutch pounds x 0.494 kg"
    },
-   "derived": true,
-   "formula": "13,?00,000 with any digit from 0 to 9 in the gap",
    "source_ids": [
-    "essaib"
+    "essai_table"
    ],
    "verification": "read_in_source",
-   "evidence": "I3>joo^ooo 733338"
+   "evidence": "1775 | 20255 | 13,300,000 | 733338 | 144428"
   }
  ],
  "economy": [
@@ -2745,7 +2741,7 @@
    "value": 15387000,
    "unit": "French livres weight in that year",
    "text": "From 430 plantations. Sold in Holland for 8.6 million livres, a little more than their sugar.",
-   "note": "Raynal's figure. The colony's own export table gives less for 1775: between 13.0 and 13.9 million Dutch pounds, or 6,400 to 6,900 tonnes. See disputes.",
+   "note": "Raynal's figure. The colony's own export table gives less for 1775: 13.3 million Dutch pounds, about 6,600 tonnes. See disputes.",
    "normalized": {
     "value": 7532,
     "unit": "tonnes per year",
@@ -3814,6 +3810,13 @@
    "url": "https://archive.org/details/bub_gb_1-cKAQAAIAAJ_2"
   },
   {
+   "id": "essai_table",
+   "citation": "[David Nassy and the regents of the Portuguese Jewish community], Essai historique sur la colonie de Surinam (Paramaribo, 1788), table of exports at the end of the second part, read on pictures of the pages",
+   "type": "primary",
+   "ref": "local:essai_1788_table",
+   "url": "https://archive.org/details/bub_gb_1-cKAQAAIAAJ_2"
+  },
+  {
    "id": "essaib",
    "citation": "Essai historique sur la colonie de Surinam (Paramaribo, 1788), second scan, used where the first is unreadable",
    "type": "primary",
@@ -4038,7 +4041,7 @@
   "Maranhão cotton, 1760-1771. Gaioso has 651 arrobas for 1760. Dias prints 6,510, ten times as much, probably a slip: another table has 130 bags for that year, and a bag held about 5 arrobas. For 1771 Gaioso's 4,055 seems to be the cargo of the one ship he counts. Dias, from the Company's own papers, names three ships and has 12,015. He also has 25,470 for 1769 and 15,542 for 1770. Simonsen's 25,473 for 1771, seen only in a search result, may be a misplaced year. We use Gaioso for 1760 and Dias for 1769 to 1777. The full series and its doubts are in the maranhao_para dossier.",
   "Health at Almadén. Bowles (1775), writing for the Spanish government, said the convicts did light work and enjoyed 'robust health'. A search result gives 24 percent dead before release in 1566-1593. Bowles wrote about a later time, but his is an official defence.",
   "Caracas cacao, 1789-1793: landed in Spain, or shipped from La Guaira? Humboldt prints both from customs registers. The ports of Spain counted 78,406 fanegas in 1789 and 87,656 in 1792, and 77,719 a year on average. The one port of La Guaira counted 103,855 leaving in 1789 (another volume prints 103,655) and 100,592 in 1792. The 1789 figure does not say where the cargoes went, so it proves little. The 1792 figure is for Spain alone, so about 13,000 fanegas, an eighth of what was shipped, do not appear on arrival that year. Humboldt saw the mismatch himself and gave no cause. Cargo still at sea when the year ended may be part of it, but that is our guess. Do not put the two on one line.",
-  "Suriname coffee in 1775. Raynal says the colony sent 15,387,000 French pounds to Holland, about 7,500 tonnes. The export table in the Essai historique, printed in the colony in 1788, has between 13.0 and 13.9 million Dutch pounds for that year, about 6,400 to 6,900 tonnes; one digit cannot be read in either scan. So Raynal is 10 to 17 percent higher. He also has more cacao (790,854 pounds against 733,338) and far more cotton (970,000 against about 144,000). The passages we read do not explain it. Use one source per line; the Essai is the only long series here."
+  "Suriname coffee in 1775. Raynal says the colony sent 15,387,000 French pounds to Holland, about 7,500 tonnes. The export table in the Essai historique, printed in the colony in 1788, has 13,300,000 Dutch pounds for that year, about 6,600 tonnes. So Raynal is about 15 percent higher. He also has more cacao (790,854 pounds against 733,338) and far more cotton (970,000 against about 144,000). The passages we read do not explain it. Use one source per line; the Essai is the only long series here."
  ],
  "gaps": [
   "No poundage for cacao shipped from Curaçao to Amsterdam. Wim Klooster's dataset of cacao ships, 1701-1755, was found but could not be opened. It would measure the largest smuggled flow here.",

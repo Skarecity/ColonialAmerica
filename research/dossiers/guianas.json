@@ -492,10 +492,10 @@
    "note": "Official report when France took the colony back from Portugal. After our period.",
    "value": 15000,
    "source_ids": [
-    "ternaux"
+    "ternaux_p133"
    ],
    "verification": "read_in_source",
-   "evidence": "la po« pulation de la colonie ne s'élevait alors qu'à 169600 âmes, dont 700 blancs 9 800 affranchis et 1 5,000 esclaves"
+   "evidence": "D'après les rapports officiels qui furent envoyés à cette époque, la population de la colonie ne s'élevait alors qu'à 16,500 âmes, dont 700 blancs, 800 affranchis et 15,000 esclaves"
   },
   {
    "id": "guianas/obs/031",
@@ -504,15 +504,13 @@
    "year": 1817,
    "unit": "persons",
    "scope": "Cayenne colony, Native nations not counted",
-   "note": "700 whites, 800 freed people, 15,000 enslaved. The printed total scans as \"169600\", which looks like 16,600, or 100 more than its parts.",
+   "note": "700 whites, 800 freed people and 15,000 enslaved, which add up to the printed total.",
    "value": 16500,
    "source_ids": [
-    "ternaux"
+    "ternaux_p133"
    ],
    "verification": "read_in_source",
-   "evidence": "la po« pulation de la colonie ne s'élevait alors qu'à 169600 âmes, dont 700 blancs 9 800 affranchis et 1 5,000 esclaves",
-   "derived": true,
-   "formula": "700 + 800 + 15000"
+   "evidence": "D'après les rapports officiels qui furent envoyés à cette époque, la population de la colonie ne s'élevait alors qu'à 16,500 âmes, dont 700 blancs, 800 affranchis et 15,000 esclaves"
   },
   {
    "id": "guianas/obs/032",
@@ -649,10 +647,10 @@
    "note": "Official shipping return printed in 1807. ",
    "value": 3338,
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "1772} 9| 3338 550| 4740] 128 1773| 12) 3775 | 1001} 8613) 181 1774) 17| 52254] 1327) 14649} 307 1775| 21] 49374] 2317]"
+   "evidence": "1772 9 3338 550 4740 128"
   },
   {
    "id": "guianas/obs/040",
@@ -661,13 +659,13 @@
    "year": 1776,
    "unit": "hogsheads",
    "scope": "Essequibo and Demerara together, legal exports to the Netherlands",
-   "note": "Official shipping return printed in 1807. Half hogshead dropped; the scan reads the half as '4'.",
+   "note": "Official shipping return printed in 1807. Half hogshead dropped.",
    "value": 3965,
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "1776} 15} . 39654} 1081] 10134! 1012 1777| 17} 31423] 1866] 20309! 1166 1778| 27| 69204} 1839] 32634] 1754. 1779] 241 58992} 9"
+   "evidence": "1776 15 3965½ 1081 10134 1012"
   },
   {
    "id": "guianas/obs/041",
@@ -679,10 +677,10 @@
    "note": "Official shipping return printed in 1807. Half hogshead dropped.",
    "value": 4000,
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "1780} 22} 40003] 1437] 40023] 2730 1781} 7} 16024] 460} 10250! 756 1784] 241 3980 | 703] 28078] 1883 1785} 15} 49953) 440! 1"
+   "evidence": "1780 22 4000½ 1437 40023 2730"
   },
   {
    "id": "guianas/obs/042",
@@ -694,10 +692,10 @@
    "note": "Official shipping return printed in 1807. First full year after the British and French occupations.",
    "value": 3980,
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "1784] 241 3980 | 703] 28078] 1883 1785} 15} 49953) 440! 12383] 1039 223} 55909 |145801229675'14175 ~~ 1134) 53363 | 1467| 1"
+   "evidence": "1784 24 3980 703 28078 1883"
   },
   {
    "id": "guianas/obs/043",
@@ -706,13 +704,20 @@
    "year": 1762,
    "unit": "bags",
    "scope": "Essequibo and Demerara together, legal exports to the Netherlands",
-   "note": "Tierces of coffee are extra (43 that year). Bags varied in weight.",
+   "note": "Tierces of coffee are extra (43 that year). Bags varied in weight. The official return printed in 1807 has the same numbers. It has no bags for 1760, only 45 tierces, and 274 bags for 1761.",
    "value": 238,
    "source_ids": [
-    "rodway1"
+    "rodway1",
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "In 1762, ten vessels arrived, and took away 2988} hhds. sugar, 43 bris. and 238 bags coffee, and 10 bales cotton."
+   "evidence": "In 1762, ten vessels arrived, and took away 2988} hhds. sugar, 43 bris. and 238 bags coffee, and 10 bales cotton.",
+   "more_evidence": [
+    {
+     "source_id": "bolingbroke_p397",
+     "evidence": "1760 | 7 | 878 | 45 | | 28 1761 | 6 | 1177 | | 274 | 50 1762 | 10 | 2988¾ | 43 | 238 | 10"
+    }
+   ]
   },
   {
    "id": "guianas/obs/044",
@@ -724,10 +729,10 @@
    "note": "Official shipping return printed in 1807. Tierces of coffee are extra.",
    "value": 4740,
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "1772} 9| 3338 550| 4740] 128 1773| 12) 3775 | 1001} 8613) 181 1774) 17| 52254] 1327) 14649} 307 1775| 21] 49374] 2317]"
+   "evidence": "1772 9 3338 550 4740 128"
   },
   {
    "id": "guianas/obs/045",
@@ -739,10 +744,10 @@
    "note": "Official shipping return printed in 1807. Tierces of coffee are extra.",
    "value": 10134,
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "1776} 15} . 39654} 1081] 10134! 1012 1777| 17} 31423] 1866] 20309! 1166 1778| 27| 69204} 1839] 32634] 1754. 1779] 241 58992} 9"
+   "evidence": "1776 15 3965½ 1081 10134 1012"
   },
   {
    "id": "guianas/obs/046",
@@ -754,10 +759,10 @@
    "note": "Official shipping return printed in 1807. Tierces of coffee are extra.",
    "value": 40023,
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "1780} 22} 40003] 1437] 40023] 2730 1781} 7} 16024] 460} 10250! 756 1784] 241 3980 | 703] 28078] 1883 1785} 15} 49953) 440! 1"
+   "evidence": "1780 22 4000½ 1437 40023 2730"
   },
   {
    "id": "guianas/obs/047",
@@ -769,10 +774,10 @@
    "note": "Official shipping return printed in 1807. Tierces of coffee are extra.",
    "value": 28078,
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "1784] 241 3980 | 703] 28078] 1883 1785} 15} 49953) 440! 12383] 1039 223} 55909 |145801229675'14175 ~~ 1134) 53363 | 1467| 1"
+   "evidence": "1784 24 3980 703 28078 1883"
   },
   {
    "id": "guianas/obs/048",
@@ -784,10 +789,10 @@
    "note": "Official shipping return printed in 1807. Bales varied in weight.",
    "value": 128,
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "1772} 9| 3338 550| 4740] 128 1773| 12) 3775 | 1001} 8613) 181 1774) 17| 52254] 1327) 14649} 307 1775| 21] 49374] 2317]"
+   "evidence": "1772 9 3338 550 4740 128"
   },
   {
    "id": "guianas/obs/049",
@@ -799,10 +804,10 @@
    "note": "Official shipping return printed in 1807. Bales varied in weight.",
    "value": 1012,
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "1776} 15} . 39654} 1081] 10134! 1012 1777| 17} 31423] 1866] 20309! 1166 1778| 27| 69204} 1839] 32634] 1754. 1779] 241 58992} 9"
+   "evidence": "1776 15 3965½ 1081 10134 1012"
   },
   {
    "id": "guianas/obs/050",
@@ -814,10 +819,10 @@
    "note": "Official shipping return printed in 1807. Bales varied in weight.",
    "value": 2730,
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "1780} 22} 40003] 1437] 40023] 2730 1781} 7} 16024] 460} 10250! 756 1784] 241 3980 | 703] 28078] 1883 1785} 15} 49953) 440! 1"
+   "evidence": "1780 22 4000½ 1437 40023 2730"
   },
   {
    "id": "guianas/obs/051",
@@ -1691,10 +1696,10 @@
    "unit": "hogsheads, total for the period",
    "text": "Essequibo and Demerara, legal exports, all to Zeeland. No return survives for 1755 and 1759.",
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": " 10250! 756 1784] 241 3980 | 703] 28078] 1883 1785} 15} 49953) 440! 12383] 1039 223} 55909 |145801229675'14175 ~~ 1134) 53363 | 1467| 14381| 1021 357|109272 |16056]244056| 15196 In 1781"
+   "evidence": "Total 223 55909 14589 229675 14175 Total from 1745 to 1770 134 53363 1467 14381 1021 Grand total 357 109272 16056 244056 15196"
   },
   {
    "id": "guianas/flw/007",
@@ -1707,10 +1712,10 @@
    "unit": "bags, total for the period",
    "text": "Essequibo and Demerara, legal exports to Zeeland and Holland, besides about 14,589 tierces. In the 26 years before 1771 the total was 14,381 bags. Nothing is recorded for 1782 and 1783.",
    "source_ids": [
-    "bolingbroke"
+    "bolingbroke_p397"
    ],
    "verification": "read_in_source",
-   "evidence": "0 1781} 7} 16024] 460} 10250! 756 1784] 241 3980 | 703] 28078] 1883 1785} 15} 49953) 440! 12383] 1039 223} 55909 |145801229675'14175 ~~ 1134) 53363 | 1467| 14381| 1021 357|109272 |16056]"
+   "evidence": "Total 223 55909 14589 229675 14175 Total from 1745 to 1770 134 53363 1467 14381 1021 Grand total 357 109272 16056 244056 15196"
   },
   {
    "id": "guianas/flw/008",
@@ -2179,6 +2184,13 @@
    "url": "https://archive.org/details/b33519833"
   },
   {
+   "id": "bolingbroke_p397",
+   "citation": "Henry Bolingbroke, A Voyage to the Demerary (London, 1807), p. 397, official shipping returns, read on a picture of the page",
+   "type": "primary",
+   "ref": "local:bolingbroke_1807_p397",
+   "url": "https://archive.org/details/b33519833"
+  },
+  {
    "id": "rodway1",
    "citation": "James Rodway, History of British Guiana, vol. 1 (Georgetown, 1891)",
    "type": "secondary",
@@ -2211,6 +2223,13 @@
    "citation": "Henri Ternaux-Compans, Notice historique sur la Guyane française (Paris, 1843)",
    "type": "secondary",
    "ref": "ia:bub_gb_Bh9hYhlxvogC",
+   "url": "https://archive.org/details/bub_gb_Bh9hYhlxvogC"
+  },
+  {
+   "id": "ternaux_p133",
+   "citation": "Henri Ternaux-Compans, Notice historique sur la Guyane française (Paris, 1843), p. 133, read on a picture of the page",
+   "type": "secondary",
+   "ref": "local:ternaux_1843_p133",
    "url": "https://archive.org/details/bub_gb_Bh9hYhlxvogC"
   },
   {
@@ -2339,7 +2358,7 @@
   "Cayenne in 1752 and 1753. Raynal credits the exports of 1752 to 90 French families, 125 Native people and 1,500 Black people. These are the numbers Barrère had printed in 1743, the last two from an older census. Barrère's 125 were Native people held as slaves, and his 1,500 were working Africans on whom head tax was paid. Southey (1827) gives 500 whites, 1,500 Black people and 1,200 Native people for 1753. His line is a rounded copy of Raynal's for 1752: the exports of dye, sugar, cotton, coffee and cocoa match one by one. So his 1,200 looks like a slip for 125, and none of these numbers describes the 1750s. We use the census of 1749. A footnote to that census table says it leaves out 700 to 800 Native people, but gives no year, so we do not chart it.",
   "Berbice deaths. Netscher's archive figures show about 1,700 to 1,800 fewer enslaved people after the rising, from disease, hunger, battle, flight and execution.",
   "First Dutch fort on the Essequibo. Hartsinck dates Kijkoveral before 1613, and an English manuscript by John Scott says 1616. Netscher rejected Scott; Edmundson later defended him from the archives.",
-  "The export table. We added up the printed yearly rows. Coffee bags and cotton agree with the printed totals. The sugar rows for 1771-1785 come to 1,000 hogsheads less than the printed 55,909, because 1771 reads 3,127. Rodway has 4,127 for that year, which closes the gap.",
+  "The export table. We added up the printed yearly rows. Coffee and cotton agree with the printed totals, but for one bag of coffee in the years to 1770. The sugar rows for 1771-1785 come to 1,000 hogsheads less than the printed 55,909, because 1771 reads 3,127. Rodway has 4,127 for that year, which closes the gap.",
   "Storm's plantation registers. He thought planters under-reported slaves to avoid tax, and mocked the returns. All Dutch counts here are floors."
  ],
  "gaps": [

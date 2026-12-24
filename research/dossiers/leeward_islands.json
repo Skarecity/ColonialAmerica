@@ -22,12 +22,19 @@
    "value": 3184,
    "unit": "persons",
    "scope": "St Kitts, Nevis, Antigua and Montserrat together",
-   "note": "Official count of the English islands. The scan breaks the sentence with a footnote; the word \"negros\" follows it. The 1789 Privy Council report gives the parts: St Kitts 352, Nevis 1,739, Montserrat 523, Antigua 570. Higham warns that the return does not say whether women and children are included, though it seems so.",
+   "note": "Official count of the English islands. The scan breaks the sentence with a footnote; the word \"negros\" follows it. The 1789 Privy Council report prints the same total, made up of St Kitts 352, Nevis 1,739, Montserrat 523, Antigua 570. Higham warns that the return does not say whether women and children are included, though it seems so.",
    "source_ids": [
-    "oliver1"
+    "oliver1",
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "96,988 acres, 3583 men able to bear arms, 3679 anned men, 230 horse, and 3184"
+   "evidence": "96,988 acres, 3583 men able to bear arms, 3679 anned men, 230 horse, and 3184",
+   "more_evidence": [
+    {
+     "source_id": "report1789_lists",
+     "evidence": "1672 | Slaves 3,184 … St. Christopher's 496 | 352 Nevis 1,411 | 1,739 Montserrat 1,175 | 523 Antigua | 570 Anguilla 500 | 3,582 | 3,184"
+    }
+   ]
   },
   {
    "id": "leeward_islands/obs/002",
@@ -139,16 +146,15 @@
    "value": 10626,
    "unit": "persons",
    "scope": "St Kitts, Nevis, Antigua and Montserrat together",
-   "note": "Columns run: white men, women, children, then enslaved. The scan garbles several figures (it reads 3,281 as \"35281\"). The columns add up to their printed totals if Nevis men are 373, not 473, and a second scan prints the total, 10,626. Pitman's own table has the same 4,088 whites on Antigua as the report; the 1,124 children in his appendix leaves about 500 out. The one real difference is Montserrat; see disputes.",
+   "note": "Columns run: white men, women, children, then enslaved. Each column adds up to its printed total. Pitman's own table has the same 4,088 whites on Antigua as the report; the 1,124 children in his appendix leaves about 500 out. The one real difference is Montserrat; see disputes.",
    "derived": true,
    "formula": "3,281 men + 2,794 women + 4,551 children",
    "source_ids": [
-    "report1789",
-    "report1789b",
+    "report1789_lists",
     "pitman"
    ],
    "verification": "read_in_source",
-   "evidence": "1,117 994 1,586 14,663 Nevis} —\" 473 390 533 53646 Antigua 15337 1,096 1,655 22,611 Montferrat 4.54 314 777 5,616 Fae Se —— -—— 35281 2,794 = 4,551 48,536"
+   "evidence": "1729 | White Inhabitants 10,626 | Slaves 48,536 … St Kitt's 1,117 | 994 | 1,586 | 14,663 Nevis 373 | 390 | 533 | 5,646 Antigua 1,337 | 1,096 | 1,655 | 22,611 Montserrat 454 | 314 | 777 | 5,616 3,281 | 2,794 | 4,551 | 48,536"
   },
   {
    "id": "leeward_islands/obs/009",
@@ -160,10 +166,10 @@
    "scope": "St Kitts, Nevis, Antigua and Montserrat together",
    "note": "Printed total of the official table.",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "1,117 994 1,586 14,663 Nevis} —\" 473 390 533 53646 Antigua 15337 1,096 1,655 22,611 Montferrat 4.54 314 777 5,616 Fae Se —— -—— 35281 2,794 = 4,551 48,536"
+   "evidence": "1729 | White Inhabitants 10,626 | Slaves 48,536 … St Kitt's 1,117 | 994 | 1,586 | 14,663 Nevis 373 | 390 | 533 | 5,646 Antigua 1,337 | 1,096 | 1,655 | 22,611 Montserrat 454 | 314 | 777 | 5,616 3,281 | 2,794 | 4,551 | 48,536"
   },
   {
    "id": "leeward_islands/obs/010",
@@ -213,14 +219,14 @@
    "value": 8696,
    "unit": "persons",
    "scope": "St Kitts, Nevis, Antigua and Montserrat together",
-   "note": "Return of 1755-56. Columns run: white men, women, boys, girls, then enslaved. We corrected two scan digits so that the columns meet their printed totals (Montserrat men 480, Nevis girls 177). The governor blamed a fever in 1755 for the fall in whites.",
+   "note": "Return of 1755-56. Columns run: white men, women, boys, girls, then enslaved. The report prints 117 girls on Nevis, but its own total of 1,416 needs 177, and Pitman's copy has 177, so we use that. The governor blamed a fever in 1755 for the fall in whites.",
    "derived": true,
    "formula": "3,435 Antigua + 1,118 Nevis + 2,713 St Kitts + 1,430 Montserrat",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua = 15392 — 1,117 — 458 — 468 315428 Nevis — 394 — 369 — 178 —~ 117 8,380 S* Kita’s —- 922 — 15253 — 265 — 273 21,891 Montferrat —- 489 —~ 412 — 268 — 270 8,853 Virgin Hlands — 481 — 314 — 240— 228 6,121 - — 3669 — 35455 — 1,409 — 1416 — 76,673"
+   "evidence": "Antigua 1,392 | 1,117 | 458 | 468 | 31,428 Nevis 394 | 369 | 178 | 117 | 8,380 St Kitt's 922 | 1,253 | 265 | 273 | 21,891 Montserrat 480 | 412 | 268 | 270 | 8,853 Virgin Islands 481 | 314 | 240 | 228 | 6,121 3,669 | 3,465 | 1,409 | 1416 | 76,673"
   },
   {
    "id": "leeward_islands/obs/013",
@@ -234,10 +240,10 @@
    "derived": true,
    "formula": "76,673 printed total - 6,121 Virgin Islands",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua = 15392 — 1,117 — 458 — 468 315428 Nevis — 394 — 369 — 178 —~ 117 8,380 S* Kita’s —- 922 — 15253 — 265 — 273 21,891 Montferrat —- 489 —~ 412 — 268 — 270 8,853 Virgin Hlands — 481 — 314 — 240— 228 6,121 - — 3669 — 35455 — 1,409 — 1416 — 76,673"
+   "evidence": "Antigua 1,392 | 1,117 | 458 | 468 | 31,428 Nevis 394 | 369 | 178 | 117 | 8,380 St Kitt's 922 | 1,253 | 265 | 273 | 21,891 Montserrat 480 | 412 | 268 | 270 | 8,853 Virgin Islands 481 | 314 | 240 | 228 | 6,121 3,669 | 3,465 | 1,409 | 1416 | 76,673"
   },
   {
    "id": "leeward_islands/obs/014",
@@ -251,10 +257,10 @@
    "derived": true,
    "formula": "2,590 Antigua + 1,300 Montserrat + 1,000 Nevis + 1,900 St Kitts",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua — 2,590 373808 Montferrat — 1,300 19,000 Nevis — 1,000 10,000 S' Chriftopher’s 1,g00 23,462"
+   "evidence": "Antigua 2,590 | 37,808 Montserrat 1,300 | 10,000 Nevis 1,000 | 10,000 St Christopher's 1,900 | 23,462"
   },
   {
    "id": "leeward_islands/obs/015",
@@ -264,14 +270,14 @@
    "value": 81270,
    "unit": "persons",
    "scope": "St Kitts, Nevis, Antigua and Montserrat together",
-   "note": "Governor Payne's return. The scan reads Antigua as \"373808\" and Montserrat as \"19,000\"; Bryan Edwards prints the same return as 37,808 and about ten thousand.",
+   "note": "Governor Payne's return. Bryan Edwards prints the same return, with 37,808 for Antigua and about ten thousand for Montserrat.",
    "derived": true,
    "formula": "37,808 Antigua + 10,000 Montserrat + 10,000 Nevis + 23,462 St Kitts",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua — 2,590 373808 Montferrat — 1,300 19,000 Nevis — 1,000 10,000 S' Chriftopher’s 1,g00 23,462"
+   "evidence": "Antigua 2,590 | 37,808 Montserrat 1,300 | 10,000 Nevis 1,000 | 10,000 St Christopher's 1,900 | 23,462"
   },
   {
    "id": "leeward_islands/obs/016",
@@ -462,10 +468,10 @@
    "derived": true,
    "formula": "1,392 men + 1,117 women + 458 boys + 468 girls",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua = 15392 — 1,117 — 458 — 468 315428 Nevis — 394 — 369 — 178 —~ 117 8,380 S* Kita’s —- 922 — 15253 — 265 — 273 21,891 Montferrat —- 489 —~ 412 — 268 — 270 8,853 Virgin Hlands — 481 — 314 — 240— 228 6,121 - — 3669 — 35455 — 1,409 — 1416 — 76,673"
+   "evidence": "Antigua 1,392 | 1,117 | 458 | 468 | 31,428 Nevis 394 | 369 | 178 | 117 | 8,380 St Kitt's 922 | 1,253 | 265 | 273 | 21,891 Montserrat 480 | 412 | 268 | 270 | 8,853 Virgin Islands 481 | 314 | 240 | 228 | 6,121 3,669 | 3,465 | 1,409 | 1416 | 76,673"
   },
   {
    "id": "leeward_islands/obs/029",
@@ -475,14 +481,12 @@
    "value": 31428,
    "unit": "persons",
    "scope": "Antigua",
-   "note": "The scan reads \"315428\". The figure is confirmed by taking the other islands from the printed total.",
-   "derived": true,
-   "formula": "76,673 - 8,380 - 21,891 - 8,853 - 6,121",
+   "note": "Return of 1755-56.",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua = 15392 — 1,117 — 458 — 468 315428 Nevis — 394 — 369 — 178 —~ 117 8,380 S* Kita’s —- 922 — 15253 — 265 — 273 21,891 Montferrat —- 489 —~ 412 — 268 — 270 8,853 Virgin Hlands — 481 — 314 — 240— 228 6,121 - — 3669 — 35455 — 1,409 — 1416 — 76,673"
+   "evidence": "Antigua 1,392 | 1,117 | 458 | 468 | 31,428 Nevis 394 | 369 | 178 | 117 | 8,380 St Kitt's 922 | 1,253 | 265 | 273 | 21,891 Montserrat 480 | 412 | 268 | 270 | 8,853 Virgin Islands 481 | 314 | 240 | 228 | 6,121 3,669 | 3,465 | 1,409 | 1416 | 76,673"
   },
   {
    "id": "leeward_islands/obs/030",
@@ -566,10 +570,10 @@
    "scope": "Nevis",
    "note": "Rounded.",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua — 2,590 373808 Montferrat — 1,300 19,000 Nevis — 1,000 10,000 S' Chriftopher’s 1,g00 23,462"
+   "evidence": "Antigua 2,590 | 37,808 Montserrat 1,300 | 10,000 Nevis 1,000 | 10,000 St Christopher's 1,900 | 23,462"
   },
   {
    "id": "leeward_islands/obs/036",
@@ -581,10 +585,10 @@
    "scope": "Nevis",
    "note": "Rounded.",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua — 2,590 373808 Montferrat — 1,300 19,000 Nevis — 1,000 10,000 S' Chriftopher’s 1,g00 23,462"
+   "evidence": "Antigua 2,590 | 37,808 Montserrat 1,300 | 10,000 Nevis 1,000 | 10,000 St Christopher's 1,900 | 23,462"
   },
   {
    "id": "leeward_islands/obs/037",
@@ -596,10 +600,10 @@
    "scope": "Montserrat",
    "note": "Rounded.",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "Antigua — 2,590 373808 Montferrat — 1,300 19,000 Nevis — 1,000 10,000 S' Chriftopher’s 1,g00 23,462"
+   "evidence": "Antigua 2,590 | 37,808 Montserrat 1,300 | 10,000 Nevis 1,000 | 10,000 St Christopher's 1,900 | 23,462"
   },
   {
    "id": "leeward_islands/obs/038",
@@ -609,12 +613,12 @@
    "value": 10000,
    "unit": "persons",
    "scope": "Montserrat",
-   "note": "Rounded. Another scan of the 1789 report reads \"19,000\"; its other returns for the island (8,853 in 1756, 8,310 in 1788) fit 10,000.",
+   "note": "Rounded.",
    "source_ids": [
-    "report1789b"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "Whites. Negroes. Antigua — 2,590 — 375,808 Montſerrat — 1, 300 — 10,000"
+   "evidence": "Antigua 2,590 | 37,808 Montserrat 1,300 | 10,000 Nevis 1,000 | 10,000 St Christopher's 1,900 | 23,462"
   },
   {
    "id": "leeward_islands/obs/039",
@@ -625,10 +629,10 @@
    "unit": "persons",
    "scope": "St Kitts",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "there were in 1788 23,255 In- habitants, of which 1,912 Whites, go8 Free coloured, 20,435 Negroes"
+   "evidence": "In St Christopher's there were in 1788 23,255 Inhabitants, of which 1,912 Whites, 908 Free coloured, 20,435 Negroes"
   },
   {
    "id": "leeward_islands/obs/040",
@@ -639,10 +643,10 @@
    "unit": "persons",
    "scope": "St Kitts",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "there were in 1788 23,255 In- habitants, of which 1,912 Whites, go8 Free coloured, 20,435 Negroes"
+   "evidence": "In St Christopher's there were in 1788 23,255 Inhabitants, of which 1,912 Whites, 908 Free coloured, 20,435 Negroes"
   },
   {
    "id": "leeward_islands/obs/041",
@@ -652,14 +656,12 @@
    "value": 908,
    "unit": "persons",
    "scope": "St Kitts",
-   "note": "The source says \"Free coloured\". The scan reads \"go8\".",
-   "derived": true,
-   "formula": "23,255 - 1,912 - 20,435",
+   "note": "The source says \"Free coloured\".",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "there were in 1788 23,255 In- habitants, of which 1,912 Whites, go8 Free coloured, 20,435 Negroes"
+   "evidence": "In St Christopher's there were in 1788 23,255 Inhabitants, of which 1,912 Whites, 908 Free coloured, 20,435 Negroes"
   },
   {
    "id": "leeward_islands/obs/042",
@@ -670,10 +672,10 @@
    "unit": "persons",
    "scope": "Nevis",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "In Nevis there were in 1778 2,050 — 9,100 in 1788 1,514. — 8,420"
+   "evidence": "In Nevis there were in 1778 2,050 Whites | 9,100 Blacks in 1788 1,514 | 8,420"
   },
   {
    "id": "leeward_islands/obs/043",
@@ -684,10 +686,10 @@
    "unit": "persons",
    "scope": "Nevis",
    "source_ids": [
-    "report1789"
+    "report1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "In Nevis there were in 1778 2,050 — 9,100 in 1788 1,514. — 8,420"
+   "evidence": "In Nevis there were in 1778 2,050 Whites | 9,100 Blacks in 1788 1,514 | 8,420"
   },
   {
    "id": "leeward_islands/obs/044",
@@ -1784,11 +1786,11 @@
    "derived": true,
    "formula": "922 + 1,253 + 265 + 273 = 2,713",
    "source_ids": [
-    "report1789b",
+    "report1789_lists",
     "pitman"
    ],
    "verification": "read_in_source",
-   "evidence": "8 Kitt's — 922 1,253 — 265 — 273 — 21,891",
+   "evidence": "St Kitt's 922 | 1,253 | 265 | 273 | 21,891",
    "evidence_2": "1744 1755 3222 2713 19174 21891 1755 1118 8380"
   },
   {
@@ -1801,11 +1803,11 @@
    "scope": "St Kitts",
    "note": "The list does not name free people of colour. In 1745 there were 19,174 enslaved people.",
    "source_ids": [
-    "report1789b",
+    "report1789_lists",
     "pitman"
    ],
    "verification": "read_in_source",
-   "evidence": "8 Kitt's — 922 1,253 — 265 — 273 — 21,891",
+   "evidence": "St Kitt's 922 | 1,253 | 265 | 273 | 21,891",
    "evidence_2": "Antigua 3538 27892 1417 St. Christopher Nevis 2377 857 19174 6511 845 309 Montserrat 1117 5945 411"
   },
   {
@@ -3516,6 +3518,13 @@
    "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
   },
   {
+   "id": "report1789_lists",
+   "citation": "Report of the Lords of the Committee of Council … concerning the Present State of the Trade to Africa (London, 1789), part IV, supplement to no. 15, no. 2, lists of the people of the Leeward Islands, read on pictures of the pages (the book has no page numbers)",
+   "type": "primary",
+   "ref": "local:report_1789_leaf784_786",
+   "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
+  },
+  {
    "id": "csp1677",
    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1677-1680, no. 741 (Stapleton's census of 1678)",
    "type": "primary",
@@ -3809,7 +3818,7 @@
   "Philip Warner on Dominica, 1674-75: one deposition says he murdered his Kalinago allies at a feast; others, gathered by his friends, say \"Indian\" Warner died in open fight. They also disagree on whether the two men were half-brothers.",
   "St Kitts about 1790: the 1788 official return gives 1,912 whites and 20,435 enslaved. Edwards says about 4,000 whites and taxes on 26,000 enslaved. We chart the return.",
   "Nevis about 1790: the 1788 return gives 1,514 whites and 8,420 enslaved; Edwards says no more than 600 whites and about 10,000 enslaved. His 600 may count only men, but he does not say so.",
-  "The 1707-08 lists: the 1789 report gives St Kitts 1,416 whites and 2,861 enslaved; Higham, from the manuscripts, gives 1,670 and 3,258. The scan of the report is unreadable for Antigua, so we use the 1706 tax list instead.",
+  "The 1707-08 lists: the 1789 report gives St Kitts 1,416 whites and 2,861 enslaved; Higham, from the manuscripts, gives 1,670 and 3,258. For Antigua the report has 2,892 whites and 12,943 enslaved people. That is close to the round 13,000 of the tax list of 1706, which we use.",
   "Montserrat in 1729: the 1789 report has 1,545 whites and 5,616 enslaved people. Pitman has 1,053 whites and 5,855 enslaved, and Higham puts the same 5,855 under 1727, with 1,143 whites, so Pitman's figures probably come from another list. The report's island totals, 10,626 whites and 48,536 enslaved, need its own figures, and we use them.",
   "Antigua in 1734, settled: Governor Mathew's own report gives 58,342 taxed acres and lists \"slaves, 24,408\" beside 1,242 men, 1,336 women and 1,194 children. The 24,408 are people, as the 1789 report says, not acres as Pitman read it.",
   "Nevis sugar in 1730: Pitman (1917) prints 66,059 cwt. The Calendar of State Papers prints the same account with 60,059, and only that makes the column add up to its total. We use 60,059.",
@@ -3834,7 +3843,7 @@
   "The printed calendars also have single quarters from Naval Officers' lists: Nevis from April to December 1705, Montserrat in 1704-05, Antigua in 1704 and 1712. They miss parts of the year, so we do not chart them.",
   "Antigua's casks by year (1721-1729) overlap the customs weights (1722-1729). Together they could give the weight of a cask year by year. This was not worked out.",
   "Anguilla near 1750. It is missing from the returns of 1745 and 1756. We found only two round numbers that lump it with Tortola and Virgin Gorda (3,000 enslaved in 1743, about 8,000 in 1751). S. B. Jones, Annals of Anguilla, could only be borrowed, not read. C.O. 152 at Kew is the place to look.",
-  "Free people of colour in the Leeward Islands in 1745 and 1756. The returns count whites and enslaved people only. The headings of the last four columns of the Virgin Islands table of 1756 could not be read in either scan; one of them may be free people.",
+  "Free people of colour in the Leeward Islands in 1745 and 1756. The returns count whites and enslaved people only. The last four columns of the Virgin Islands table of 1756 count small arms and cannon, not people.",
   "The text of Antigua's act of 1644 against sex between “Christian and heathen”, and its penalties, were not found. The original is in Colonial Entry Book 49 at Kew. An online collection of slave laws at the University of New Brunswick could not be reached.",
   "What became of the 22 people still free in Antigua's hills in March 1687 was not found, nor whether the council's orders of that month were carried out. The Antigua council minutes at Kew (CO 155) should tell.",
   "We found no source that says whether any of the Africans armed by the French on St Kitts about 1635 were freed. Du Tertre is silent."

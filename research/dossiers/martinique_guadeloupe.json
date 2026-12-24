@@ -235,12 +235,12 @@
    "value": 83965,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "Declared number from the official returns, so probably too low. The scan prints the table column by column: the tenth entry goes with the tenth year, and the row adds up to the printed total of 100,909.",
+   "note": "Declared number from the official returns, so probably too low. The row adds up to the printed total of 100,909.",
    "source_ids": [
-    "moreaujonnes_b"
+    "moreaujonnes_pages"
    ],
    "verification": "read_in_source",
-   "evidence": "1636. 1696. 1700. 1767. 1770. 1776. 1784. 1788. 1789. 1790. … » 15,000 14,566 70,553 71,142 71,268 78,598 83,416 83,414 83,965"
+   "evidence": "1790 11,171 | 5,773 | 83,965 | 100,909"
   },
   {
    "id": "martinique_guadeloupe/obs/012",
@@ -326,12 +326,12 @@
    "value": 11171,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "Whites, from the official returns. The scan prints the table column by column: the tenth entry goes with the tenth year, and the row adds up to the printed total of 100,909.",
+   "note": "Whites, from the official returns. The row adds up to the printed total of 100,909.",
    "source_ids": [
-    "moreaujonnes_b"
+    "moreaujonnes_pages"
    ],
    "verification": "read_in_source",
-   "evidence": "1636. 1696. 1700. 1767. 1770. 1776. 1784. 1788. 1789. 1790. … 100 5,000 6,597 12,450 11,588 11,619 10,150 10,603 10,634 11,171"
+   "evidence": "1790 11,171 | 5,773 | 83,965 | 100,909"
   },
   {
    "id": "martinique_guadeloupe/obs/017",
@@ -402,12 +402,12 @@
    "value": 5773,
    "unit": "persons",
    "scope": "Martinique",
-   "note": "Free people of colour, from the official returns. The scan prints the table column by column: the tenth entry goes with the tenth year, and the row adds up to the printed total of 100,909.",
+   "note": "Free people of colour, from the official returns. The row adds up to the printed total of 100,909.",
    "source_ids": [
-    "moreaujonnes_b"
+    "moreaujonnes_pages"
    ],
    "verification": "read_in_source",
-   "evidence": "1636. 1696. 1700. 1767. 1770. 1776. 1784. 1788. 1789. 1790. … » » 507 1,814 2,524 2,892 3,472 4,851 5,236 5,773"
+   "evidence": "1790 11,171 | 5,773 | 83,965 | 100,909"
   },
   {
    "id": "martinique_guadeloupe/obs/021",
@@ -485,14 +485,19 @@
    "value": 9706,
    "unit": "persons",
    "scope": "Guadeloupe",
-   "note": "The scan misreads the last digit as G; the total of 14,975 confirms 9,706.",
+   "note": "Moreau de Jonnès prints the same row in 1842, in a table of Guadeloupe with its small islands.",
    "source_ids": [
-    "satineau"
+    "satineau",
+    "moreaujonnes_pages"
    ],
    "verification": "read_in_source",
-   "evidence": "alors que la population n'était encore quo de 14.975 habitants dont 4.689 blancs, 580 libres et 9.70G esclaves",
-   "derived": true,
-   "formula": "14,975 total - 4,689 whites - 580 free people of colour"
+   "evidence": "1710 4,689 | 580 | 9,706 | 14,975",
+   "more_evidence": [
+    {
+     "source_id": "satineau",
+     "evidence": "alors que la population n'était encore quo de 14.975 habitants dont 4.689 blancs, 580 libres et 9.70G esclaves"
+    }
+   ]
   },
   {
    "id": "martinique_guadeloupe/obs/026",
@@ -551,10 +556,10 @@
    "scope": "Guadeloupe and its dependent islands",
    "note": "From a table built on official returns. Nearly double the number of 1759; British traders landed thousands during the occupation of 1759-63.",
    "source_ids": [
-    "boyer2g"
+    "boyer2_table1"
    ],
    "verification": "read_in_source",
-   "evidence": "177a ...737 .,.75 77.957 91.869"
+   "evidence": "1772 12,737 | 1,175 | 77,957 | 91,869"
   },
   {
    "id": "martinique_guadeloupe/obs/030",
@@ -599,10 +604,10 @@
    "scope": "Guadeloupe and its dependent islands",
    "note": "Declared numbers, last return before the Revolution reached the plantations.",
    "source_ids": [
-    "boyer2"
+    "boyer2_tables"
    ],
    "verification": "read_in_source",
-   "evidence": "13,969 5,125 92,545 nn 109,659"
+   "evidence": "Totaux 13,969 | 3,125 | 92,545 | 109,639"
   },
   {
    "id": "martinique_guadeloupe/obs/032",
@@ -614,10 +619,10 @@
    "scope": "Guadeloupe and its dependent islands",
    "note": "Listed under 'esclaves' in a year when slavery was abolished until July. Boyer calls it the first return of 1802.",
    "source_ids": [
-    "boyer2"
+    "boyer2_tables"
    ],
    "verification": "read_in_source",
-   "evidence": "11,960! 14,610] 87,156 115,726"
+   "evidence": "1802 11,960 | 14,610 | 87,156 | 113,726"
   },
   {
    "id": "martinique_guadeloupe/obs/033",
@@ -687,14 +692,12 @@
    "value": 12737,
    "unit": "persons",
    "scope": "Guadeloupe and its dependent islands",
-   "note": "The scan drops the first digits; the row total of 91,869 confirms 12,737.",
+   "note": "Whites. The row adds up to its printed total of 91,869.",
    "source_ids": [
-    "boyer2g"
+    "boyer2_table1"
    ],
    "verification": "read_in_source",
-   "evidence": "177a ...737 .,.75 77.957 91.869",
-   "derived": true,
-   "formula": "91,869 total - 77,957 enslaved - 1,175 free people of colour"
+   "evidence": "1772 12,737 | 1,175 | 77,957 | 91,869"
   },
   {
    "id": "martinique_guadeloupe/obs/038",
@@ -706,10 +709,10 @@
    "scope": "Guadeloupe and its dependent islands",
    "note": "Whites.",
    "source_ids": [
-    "boyer2"
+    "boyer2_tables"
    ],
    "verification": "read_in_source",
-   "evidence": "13,969 5,125 92,545 nn 109,659"
+   "evidence": "Totaux 13,969 | 3,125 | 92,545 | 109,639"
   },
   {
    "id": "martinique_guadeloupe/obs/039",
@@ -721,10 +724,10 @@
    "scope": "Guadeloupe and its dependent islands",
    "note": "Whites after eight years of war, executions and emigration.",
    "source_ids": [
-    "boyer2"
+    "boyer2_tables"
    ],
    "verification": "read_in_source",
-   "evidence": "11,960! 14,610] 87,156 115,726"
+   "evidence": "1802 11,960 | 14,610 | 87,156 | 113,726"
   },
   {
    "id": "martinique_guadeloupe/obs/040",
@@ -749,14 +752,12 @@
    "value": 1175,
    "unit": "persons",
    "scope": "Guadeloupe and its dependent islands",
-   "note": "The scan drops the first digits; read from the table with the help of the row total.",
+   "note": "Free people of colour. The row adds up to its printed total of 91,869.",
    "source_ids": [
-    "boyer2g"
+    "boyer2_table1"
    ],
    "verification": "read_in_source",
-   "evidence": "177a ...737 .,.75 77.957 91.869",
-   "derived": true,
-   "formula": "91,869 total - 77,957 enslaved - 12,737 whites"
+   "evidence": "1772 12,737 | 1,175 | 77,957 | 91,869"
   },
   {
    "id": "martinique_guadeloupe/obs/042",
@@ -766,14 +767,12 @@
    "value": 3125,
    "unit": "persons",
    "scope": "Guadeloupe and its dependent islands",
-   "note": "The scan prints 5,125, but the row total of 109,639 only fits 3,125.",
+   "note": "Free people of colour. The row adds up to its printed total of 109,639.",
    "source_ids": [
-    "boyer2"
+    "boyer2_tables"
    ],
    "verification": "read_in_source",
-   "evidence": "13,969 5,125 92,545 nn 109,659",
-   "derived": true,
-   "formula": "109,639 total - 13,969 whites - 92,545 enslaved"
+   "evidence": "Totaux 13,969 | 3,125 | 92,545 | 109,639"
   },
   {
    "id": "martinique_guadeloupe/obs/043",
@@ -785,10 +784,10 @@
    "scope": "Guadeloupe and its dependent islands",
    "note": "Headed 'libres'. More than four times the number of 1790.",
    "source_ids": [
-    "boyer2"
+    "boyer2_tables"
    ],
    "verification": "read_in_source",
-   "evidence": "11,960! 14,610] 87,156 115,726"
+   "evidence": "1802 11,960 | 14,610 | 87,156 | 113,726"
   },
   {
    "id": "martinique_guadeloupe/obs/044",
@@ -800,10 +799,10 @@
    "scope": "Guadeloupe and its dependent islands",
    "note": "After slavery returned, only people holding a government deed of liberty were counted as free. The number fell by more than half in one or two years: thousands lost their freedom on paper.",
    "source_ids": [
-    "boyer2"
+    "boyer2_tables"
    ],
    "verification": "read_in_source",
-   "evidence": "12,174 14,912 88,205 119,291 pour'affranchis, ana a qui avaient re- | çu un acte de liberté du gouvernement, b4 | 11,288] 6,705 94912 112,904"
+   "evidence": "1803 12,174 | 14,912 | 88,205 | 115,291 1804 11,288 | 6,705 | 94,912 | 112,904 … on ne reconnut pour affranchis, que ceux qui avaient reçu un acte de liberté du gouvernement, et leur nombre se trouva considérablement réduit"
   },
   {
    "id": "martinique_guadeloupe/obs/045",
@@ -999,12 +998,12 @@
    "value": 622500,
    "unit": "hundredweight (112 lb)",
    "scope": "Martinique, Guadeloupe and the smaller French islands together, kind of sugar not stated",
-   "note": "From essays by British sugar planters and merchants fighting a new import duty, and customs accounts laid before Parliament in 1748. A rival’s estimate, not a French count. The scan drops a digit; a second scan and the printed total of 1,470,500 confirm 622,500.",
+   "note": "From essays by British sugar planters and merchants fighting a new import duty, and customs accounts laid before Parliament in 1748. A rival’s estimate, not a French count.",
    "source_ids": [
-    "gapb_macpherson3"
+    "macpherson3_p262"
    ],
    "verification": "read_in_source",
-   "evidence": "Sugars produced in the French Weft-India iflands in 1742, viz. Cwt. In Martin ico, Guadaloupe, and the other lefl'er iflands 622,^00 In Hifpaniola (or St. Domingo) - - 848,000 Total, 1,470,500"
+   "evidence": "Sugars produced in the French West-India islands in 1742, viz. In Martinico, Guadaloupe, and the other lesser islands 622,500 Cwt. In Hispaniola (or St. Domingo) 848,000 Total, 1,470,500"
   },
   {
    "id": "martinique_guadeloupe/obs/064",
@@ -1016,10 +1015,10 @@
    "scope": "Guadeloupe with Marie-Galante, La Désirade, Les Saintes and part of St Martin",
    "note": "From a table of the colony's censuses. The islands included are named in a note under it.",
    "source_ids": [
-    "moreaujonnes"
+    "moreaujonnes_pages"
    ],
    "verification": "read_in_source",
-   "evidence": "1753. 9,134 1,300 1767. 11,863 1,162"
+   "evidence": "1753 9,134 | 1,300 | 40,525 | 50,959"
   },
   {
    "id": "martinique_guadeloupe/obs/065",
@@ -1031,10 +1030,10 @@
    "scope": "Guadeloupe with Marie-Galante, La Désirade, Les Saintes and part of St Martin",
    "note": "The table's word is \"affranchis\", free people of colour. The number looks rounded.",
    "source_ids": [
-    "moreaujonnes"
+    "moreaujonnes_pages"
    ],
    "verification": "read_in_source",
-   "evidence": "1753. 9,134 1,300 1767. 11,863 1,162"
+   "evidence": "1753 9,134 | 1,300 | 40,525 | 50,959"
   },
   {
    "id": "martinique_guadeloupe/obs/066",
@@ -1044,13 +1043,12 @@
    "value": 40525,
    "unit": "persons",
    "scope": "Guadeloupe with Marie-Galante, La Désirade, Les Saintes and part of St Martin",
-   "note": "The scan prints this column apart from the years. It is the seventh entry, as 1753 is the seventh year, and with the 9,134 whites and 1,300 free people of colour it makes the printed total of 50,959.",
+   "note": "With the 9,134 whites and 1,300 free people of colour it makes the printed total of 50,959.",
    "source_ids": [
-    "moreaujonnes"
+    "moreaujonnes_pages"
    ],
    "verification": "read_in_source",
-   "evidence": "6,725 9,706 13,271 17,184 31,539 26 801 40,525 71,751 77,957 80,000",
-   "evidence_2": "43,815 35,496 50,959 84,876 91,869"
+   "evidence": "1753 9,134 | 1,300 | 40,525 | 50,959"
   },
   {
    "id": "martinique_guadeloupe/obs/067",
@@ -1060,12 +1058,12 @@
    "value": 94912,
    "unit": "persons",
    "scope": "Guadeloupe and its dependent islands",
-   "note": "From a table of the returns after 1802. The scan cuts off the year, but the row stands between 1803 and 1805.",
+   "note": "From a table of the returns after 1802.",
    "source_ids": [
-    "boyer2"
+    "boyer2_tables"
    ],
    "verification": "read_in_source",
-   "evidence": "b4 | 11,288] 6,705 94912 112,904"
+   "evidence": "1804 11,288 | 6,705 | 94,912 | 112,904"
   },
   {
    "id": "martinique_guadeloupe/obs/068",
@@ -2833,10 +2831,24 @@
    "url": "https://archive.org/details/lesantillesfranc02boye"
   },
   {
+   "id": "boyer2_tables",
+   "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 2 (Paris, 1823), tables 2 and 3 at the end, population in 1790 and from 1802, read on pictures of the pages",
+   "type": "secondary",
+   "ref": "local:boyer_1823_v2_table2_3",
+   "url": "https://archive.org/details/lesantillesfranc02boye"
+  },
+  {
    "id": "boyer2g",
    "citation": "Boyer-Peyreleau, Les Antilles françaises, vol. 2, second scan holding the 1700-1790 population table",
    "type": "secondary",
    "ref": "ia:lesantillesfran00peygoog",
+   "url": "https://archive.org/details/lesantillesfran00peygoog"
+  },
+  {
+   "id": "boyer2_table1",
+   "citation": "Eugène-Édouard Boyer-Peyreleau, Les Antilles françaises, particulièrement la Guadeloupe, vol. 2 (Paris, 1823), table 1 at the end, population from 1700 to 1790, read on a picture of the page",
+   "type": "secondary",
+   "ref": "local:boyer_1823_v2_table1",
    "url": "https://archive.org/details/lesantillesfran00peygoog"
   },
   {
@@ -2963,10 +2975,24 @@
    "url": "https://archive.org/details/recherchesstati00jonngoog"
   },
   {
+   "id": "moreaujonnes_pages",
+   "citation": "Alexandre Moreau de Jonnès, Recherches statistiques sur l'esclavage colonial et sur les moyens de le supprimer (Paris, 1842), tables of the censuses of Martinique (p. 17) and Guadeloupe (p. 19), read on pictures of the pages",
+   "type": "secondary",
+   "ref": "local:moreau_1842_p17_p19",
+   "url": "https://archive.org/details/recherchesstatis00more"
+  },
+  {
    "id": "gapb_macpherson3",
    "citation": "David Macpherson, Annals of Commerce, vol. 3 (London, 1805).",
    "type": "primary",
    "ref": "ia:annalsofcommerce03macpuoft",
+   "url": "https://archive.org/details/annalsofcommerce03macpuoft"
+  },
+  {
+   "id": "macpherson3_p262",
+   "citation": "David Macpherson, Annals of Commerce, vol. 3 (London, 1805), p. 262, read on a picture of the page",
+   "type": "primary",
+   "ref": "local:macpherson_1805_v3_p262",
    "url": "https://archive.org/details/annalsofcommerce03macpuoft"
   },
   {

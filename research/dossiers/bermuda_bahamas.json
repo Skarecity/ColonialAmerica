@@ -146,12 +146,19 @@
    "value": 4778,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "Lists of October 1723.",
+   "note": "Lists of October 1723, as Lieutenant Governor Hope gave them in January 1724. The government report of 1789 prints the list under 1724, with 4,678 white people. See disputes.",
    "source_ids": [
-    "csp1724"
+    "csp1724",
+    "lords1789_lists_1724"
    ],
    "verification": "read_in_source",
-   "evidence": "By the lists given in Oct. 1723, there are 4778 white and 3657 black inhabitants; (ix) An increase since 1721 of 71"
+   "evidence": "By the lists given in Oct. 1723, there are 4778 white and 3657 black inhabitants; (ix) An increase since 1721 of 71",
+   "more_evidence": [
+    {
+     "source_id": "lords1789_lists_1724",
+     "evidence": "The next Account was the List of 1724 | 4,678 | 3,657 Men 1,040 | 831 Women 1,626 | 1,030 Boys 1,074 | 933 Girls 938 | 863 4,678 | 3,657"
+    }
+   ]
   },
   {
    "id": "bermuda_bahamas/obs/009",
@@ -161,12 +168,19 @@
    "value": 3657,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "Lists of October 1723. Free and enslaved not separated.",
+   "note": "Lists of October 1723: 831 men, 1,030 women, 933 boys and 863 girls. Free and enslaved not separated. The government report of 1789 repeats the same total.",
    "source_ids": [
-    "csp1724"
+    "csp1724",
+    "lords1789_lists_1724"
    ],
    "verification": "read_in_source",
-   "evidence": "By the lists given in Oct. 1723, there are 4778 white and 3657 black inhabitants; (ix) An increase since 1721 of 71"
+   "evidence": "By the lists given in Oct. 1723, there are 4778 white and 3657 black inhabitants; (ix) An increase since 1721 of 71",
+   "more_evidence": [
+    {
+     "source_id": "lords1789_lists_1724",
+     "evidence": "The next Account was the List of 1724 | 4,678 | 3,657 Men 1,040 | 831 Women 1,626 | 1,030 Boys 1,074 | 933 Girls 938 | 863 4,678 | 3,657"
+    }
+   ]
   },
   {
    "id": "bermuda_bahamas/obs/010",
@@ -287,16 +301,14 @@
    "value": 5462,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "Lists of 1783, printed by parish in the report of 1789. Bryan Edwards later printed the same number without a date.",
+   "note": "Lists of 1783, printed in the report of 1789: 1,325 men, 1,076 boys, and 3,061 women and girls. Bryan Edwards later printed the same number without a date.",
    "source_ids": [
-    "lords1789b",
+    "lords1789_lists",
     "edwards1"
    ],
    "verification": "read_in_source",
-   "evidence": "® Men — 15325 1,193 Boys — 1,076 1,153 Women & Girls 3,061 23573 ” 52462 4919 Mem, Governor Brown remarked, when he tranfimitted the Lifts of 1783, that the Number of Free Negroes were quite inconfiderable",
-   "evidence_2": "Tue number of white people of all ages in Bermudas is five thoufand four hundred and fixty-two ; of blacks four thoufand nine hun- dred and nineteen",
-   "derived": true,
-   "formula": "1,325 men + 1,076 boys + 3,061 women and girls. The scan prints the men as \"15325\" and the total as \"52462\", where the comma was read as a digit; Edwards gives it in words as 5,462"
+   "evidence": "1783 | 5,462 | 4,919 Men 1,325 | 1,193 Boys 1,076 | 1,153 Women & Girls 3,061 | 2,573 5,462 | 4,919 Governor Brown remarked, when he transmitted the Lists of 1783, that the Number of Free Negroes were quite inconsiderable",
+   "evidence_2": "Tue number of white people of all ages in Bermudas is five thoufand four hundred and fixty-two ; of blacks four thoufand nine hun- dred and nineteen"
   },
   {
    "id": "bermuda_bahamas/obs/018",
@@ -306,13 +318,13 @@
    "value": 4919,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "Lists of 1783, printed by parish in the report of 1789. Bryan Edwards later printed the same number without a date. Free and enslaved are not separated, but the governor said the free were \"quite inconsiderable\" in number.",
+   "note": "Lists of 1783, printed in the report of 1789: 1,193 men, 1,153 boys, and 2,573 women and girls. Bryan Edwards later printed the same number without a date. Free and enslaved are not separated, but the governor said the free were \"quite inconsiderable\" in number.",
    "source_ids": [
-    "lords1789b",
+    "lords1789_lists",
     "edwards1"
    ],
    "verification": "read_in_source",
-   "evidence": "Boys — 1,076 1,153 Women & Girls 3,061 23573 ” 52462 4919 Mem, Governor Brown remarked, when he tranfimitted the Lifts of 1783, that the Number of Free Negroes were quite inconfiderable",
+   "evidence": "1783 | 5,462 | 4,919 Men 1,325 | 1,193 Boys 1,076 | 1,153 Women & Girls 3,061 | 2,573 5,462 | 4,919 Governor Brown remarked, when he transmitted the Lists of 1783, that the Number of Free Negroes were quite inconsiderable",
    "evidence_2": "Tue number of white people of all ages in Bermudas is five thoufand four hundred and fixty-two ; of blacks four thoufand nine hun- dred and nineteen"
   },
   {
@@ -827,12 +839,10 @@
    "scope": "Bermuda, whole colony",
    "note": "List of 1756, printed in the report of 1789. The four parts add up to the total.",
    "source_ids": [
-    "lords1789b",
-    "lords1789"
+    "lords1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "Whites. * Men — 1,857 Women — = 2,130 1,569 Boys — 1,317 1,151 Girls — 1,098 1,031 6,402 - 4,900",
-   "evidence_2": "1756] 64402 | * The next Account is the Liſt of | Whites, Blacks. 4900"
+   "evidence": "1756 | 6,402 | 4,900 Men 1,857 | 1,149 Women 2,130 | 1,569 Boys 1,317 | 1,151 Girls 1,098 | 1,031 6,402 | 4,900"
   },
   {
    "id": "bermuda_bahamas/obs/052",
@@ -844,12 +854,10 @@
    "scope": "Bermuda, whole colony",
    "note": "List of 1756, printed in the report of 1789: 1,149 men, 1,569 women, 1,151 boys and 1,031 girls. Free and enslaved not separated.",
    "source_ids": [
-    "lords1789b",
-    "lords1789"
+    "lords1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "Whites. * Men — 1,857 Women — = 2,130 1,569 Boys — 1,317 1,151 Girls — 1,098 1,031 6,402 - 4,900",
-   "evidence_2": "1756] 64402 | * The next Account is the Liſt of | Whites, Blacks. 4900"
+   "evidence": "1756 | 6,402 | 4,900 Men 1,857 | 1,149 Women 2,130 | 1,569 Boys 1,317 | 1,151 Girls 1,098 | 1,031 6,402 | 4,900"
   },
   {
    "id": "bermuda_bahamas/obs/053",
@@ -859,12 +867,12 @@
    "value": 5823,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "List of 1764, printed in the report of 1789. The scan shows 5,823 as the sum and 5,825 in the margin. The number of boys cannot be read, so we could not test it.",
+   "note": "List of 1764, printed in the report of 1789: 1,539 men, 2,198 women, 1,120 boys and 966 girls. The four parts add up to the total.",
    "source_ids": [
-    "lords1789"
+    "lords1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "1764] 5,825 | | Whites, Blacks. | Men 29 1,539 _ 1,225 Women — 2,198 — 1813 Boys — 1 — 1,328 Girls — 966 — 1135 5,823 57201"
+   "evidence": "1764 | 5,823 | 5,201 Men 1,539 | 1,225 Women 2,198 | 1,513 Boys 1,120 | 1,328 Girls 966 | 1,135 5,823 | 5,201"
   },
   {
    "id": "bermuda_bahamas/obs/054",
@@ -874,14 +882,12 @@
    "value": 5201,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "List of 1764, printed in the report of 1789. Free and enslaved not separated.",
+   "note": "List of 1764, printed in the report of 1789: 1,225 men, 1,513 women, 1,328 boys and 1,135 girls. Free and enslaved not separated.",
    "source_ids": [
-    "lords1789"
+    "lords1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "1764] 5,825 | | Whites, Blacks. | Men 29 1,539 _ 1,225 Women — 2,198 — 1813 Boys — 1 — 1,328 Girls — 966 — 1135 5,823 57201",
-   "derived": true,
-   "formula": "1,225 men + 1,513 women + 1,328 boys + 1,135 girls = 5,201. The scan garbles two of these (\"1813\", \"57201\"); only these readings add up"
+   "evidence": "1764 | 5,823 | 5,201 Men 1,539 | 1,225 Women 2,198 | 1,513 Boys 1,120 | 1,328 Girls 966 | 1,135 5,823 | 5,201"
   },
   {
    "id": "bermuda_bahamas/obs/055",
@@ -893,11 +899,10 @@
    "scope": "Bermuda, whole colony",
    "note": "List of 1774, printed in the report of 1789. The four parts add up to the total: 1,356 men, 2,003 women, 1,199 boys and 1,074 girls.",
    "source_ids": [
-    "lords1789",
-    "lords1789b"
+    "lords1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "1774] 5,632 | Whites Blacks. | 5 Men — 1,356 — 17273 | Women — 2,003 — 1,431 Boys — 15199 — 1,226 Girls — 1,074 — 1,093 | 57632 5503 8"
+   "evidence": "1774 | 5,632 | 5,023 Men 1,356 | 1,273 Women 2,003 | 1,431 Boys 1,199 | 1,226 Girls 1,074 | 1,093 5,632 | 5,023"
   },
   {
    "id": "bermuda_bahamas/obs/056",
@@ -907,14 +912,12 @@
    "value": 5023,
    "unit": "people",
    "scope": "Bermuda, whole colony",
-   "note": "List of 1774, printed in the report of 1789. Free and enslaved not separated.",
+   "note": "List of 1774, printed in the report of 1789: 1,273 men, 1,431 women, 1,226 boys and 1,093 girls. Free and enslaved not separated.",
    "source_ids": [
-    "lords1789"
+    "lords1789_lists"
    ],
    "verification": "read_in_source",
-   "evidence": "1774] 5,632 | Whites Blacks. | 5 Men — 1,356 — 17273 | Women — 2,003 — 1,431 Boys — 15199 — 1,226 Girls — 1,074 — 1,093 | 57632 5503 8",
-   "derived": true,
-   "formula": "1,273 men + 1,431 women + 1,226 boys + 1,093 girls = 5,023. The scan garbles the total (\"5503 8\") and the men (\"17273\")"
+   "evidence": "1774 | 5,632 | 5,023 Men 1,356 | 1,273 Women 2,003 | 1,431 Boys 1,199 | 1,226 Girls 1,074 | 1,093 5,632 | 5,023"
   },
   {
    "id": "bermuda_bahamas/obs/057",
@@ -2377,6 +2380,20 @@
    "url": "https://archive.org/details/british-documents-on-slave-holding-and-the-slave-trade-1788-1793-vol-2_202507"
   },
   {
+   "id": "lords1789_lists",
+   "citation": "Report of the Lords of the Committee of Council on the trade to Africa and the slave trade (London, 1789), part IV, supplement to no. 15, no. 8, lists of the people of Bermuda, read on a picture of the page (the book has no page numbers)",
+   "type": "primary",
+   "ref": "local:report_1789_leaf795",
+   "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
+  },
+  {
+   "id": "lords1789_lists_1724",
+   "citation": "Report of the Lords of the Committee of Council on the trade to Africa and the slave trade (London, 1789), part IV, supplement to no. 15, no. 8, lists of the people of Bermuda from 1698 to 1727, read on a picture of the page (the book has no page numbers)",
+   "type": "primary",
+   "ref": "local:report_1789_leaf794",
+   "url": "https://archive.org/details/bim_eighteenth-century_report-of-the-lords-of-t_great-britain-parliamen_1789"
+  },
+  {
    "id": "csp1731b",
    "citation": "Calendar of State Papers, Colonial Series, America and West Indies, 1731, no. 439 i (Bahamas), p. 298, a clearer scan",
    "type": "primary",
@@ -2403,6 +2420,7 @@
   "Bahamas after the Loyalists: Craton's figures (8,957 people in 1786 and 11,300 in 1789) are known to us only from an article of 2019 that copies his table. The agent Anthony Stokes put the whole colony at nearly 11,000 in February 1788, which supports their size but not the split between Black and white people. Northcroft has 3,500 white and 6,500 Black people after the immigration. Governor Dunmore wrote in July 1788 that no regular returns had yet been made.",
   "Bermuda and the Bahamas both claimed the Turks Islands and their salt. Lefroy says Bermudians raked there from about 1678. The Bahamas government later taxed them (from general knowledge, not checked here).",
   "Shattuck's volume dates the American raid on Nassau to 1775. It is normally dated March 1776 (from general knowledge, not checked here).",
+  "Bermuda, 1723: Lieutenant Governor Hope gives 4,778 white and 3,657 Black people, and says that this is 71 more than in 1721, which fits only 4,778. The report of 1789 prints the same list under 1724 with 4,678 white people, and its 1,040 men, 1,626 women, 1,074 boys and 938 girls add up to that. If the parts are right, Hope’s total is 100 too high, and there were 29 fewer people than in 1721. We keep Hope’s number, which was written at the time.",
   "Bermuda, 1729: Governor Pitt says the population fell by about 2,000 in four years. The counts do not show it: 8,435 in 1723, 8,947 in 1727 and 8,774 in 1729.",
   "Bermuda's law against bringing in Black, Native and mixed-race people: Lefroy prints it in full as enacted in 1674, and again in summary among enactments of 23 June 1675. The full text stands between papers of November 1674 and January 1675, so we date it 1674. The Company may have confirmed it, or only sent it out, in June 1675."
  ],
