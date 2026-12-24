@@ -289,6 +289,21 @@ describe('a figure that is near and does not stand for the year', () => {
     expect([...met].sort()).toEqual(['ceded_islands/obs/035', 'jamaica/obs/033', 'maroons/flw/003', 'taino_kalinago/obs/031']);
   });
 
+  it('names the rival figures for those who were taken away, as people taken away, where no figure tells how many lived there', () => {
+    const [many, few] = ['taino_kalinago/flw/001', 'santo_domingo/flw/002'].map((item) => load('bahamas').flows.find(({ id }) => id === item)!);
+    expect([many!.good, few!.good, many!.value, few!.value]).toEqual(['native_captives', 'native_captives', 40000, 15000]);
+    expect([many!.cite.text, few!.cite.text, few!.warn].join(' ')).toMatch(/More than 40,000 people, says Las Casas.*for the same raids, not more people.*Up to 15,000 people.*names no island/);
+    const said = 'Two estimates say how many were taken away as captives: more than 40,000 people, by Las Casas, for about 1509 to 1514; and up to 15,000 people, by the judge Zuazo, who wrote in 1518 and names no island. '
+      + 'They are rival figures for the same raids, never to be added up. Both are on the page of the Bahamas.';
+    for (const { year } of all) {
+      const told = beside('lucayan', year).takenAway;
+      expect(told.map(({ item }) => item), String(year)).toEqual(year >= 1505 && year <= 1520 ? [many!.id, few!.id] : []);
+      if (told.length === 0) continue;
+      expect(words(partIn('lucayan', year))).toBe(`No record found of how many they were within twelve years of ${year}. ${said}`);
+      expect(words(cardIn('lucayan', year))).toContain(`People: no record found of how many they were within twelve years of ${year}. ${said}`);
+    }
+  });
+
   it('is owned up to on the page and on the card in the same words, and never said to be the nearest where one is nearer', () => {
     const PRISONERS = '4,633 people who had surrendered, counted in 1796, on the page of St Vincent';
     const LANDED = '1,362 women and children among 2,026 people landed on Roatán, counted in 1797 (numbers we have only from a search result), on the page of Roatán';
@@ -339,7 +354,7 @@ describe('pages that speak of others', () => {
     expect(words(partIn('maroons', 1788))).toBe(`N${maroons.slice(1)}`);
     expect(words(cardIn('taino_kalinago', 1787))).toContain('There are figures for some of them on their own pages: Garifuna and Kalinago.');
     for (const place of ['maroons', 'taino_kalinago']) for (const { year, marks } of all) {
-      const has = marks.filter((mark) => row(mark.place).partOf === place && mark.state !== 'none').map((mark) => row(mark.place));
+      const has = marks.filter((mark) => row(mark.place).partOf === place && (mark.state !== 'none' || mark.label.includes('on their own page'))).map((mark) => row(mark.place));
       expect(beside(place, year).members, `${place} ${year}`).toEqual(has);
       if (has.length === 0) expect(words(partIn(place, year))).toBe(`No record found of how many they were in all within twelve years of ${year}.`);
     }

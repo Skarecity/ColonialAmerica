@@ -1,8 +1,10 @@
 import { type ReactNode, useState } from 'react';
 import type { Cite } from '../../model/types.ts';
 import type { FullCite, Life, Span } from '../../model/data.ts';
+import { spanOf } from '../../model/periods.ts';
 import { Cited } from '../cite.tsx';
 import type { Line, SectionProps, StoryFile } from '../types.ts';
+import { OnTheirPages } from './within.tsx';
 import './Day.css';
 
 /** The compiled facts name their aspects in one word. This is what a reader sees, and the order of a day. */
@@ -17,7 +19,7 @@ const NEAREST = 4;
 
 interface Entry { key: string; aspect: string; when: string; span: Span | null; lines?: Line[]; life?: Life }
 
-export function Day({ file, story, year }: SectionProps) {
+export function Day({ file, story, year, nameOf, placeOf, openPlace }: SectionProps) {
   const entries = story?.day.length ? fromStory(story) : fromFacts(file.life);
   const nearest = (records: Entry[]) => Math.min(...records.map(({ span }) => away(span, year)));
   // The parts of life nearest to the chosen year stand first; those equally near keep the order they were written in.
@@ -32,7 +34,7 @@ export function Day({ file, story, year }: SectionProps) {
   return (
     <section className="pg-day">
       <h3>A day here</h3>
-      {entries.every(({ span }) => span !== null && away(span, year) > 0) && <p className="pg-note">No record found for {year}. These are from other years.</p>}
+      {entries.every(({ span }) => span !== null && away(span, year) > 0) && <p className="pg-note">No record found for {year}. These are from other years.<OnTheirPages {...{ file, year, nameOf, placeOf, openPlace }} what="life" /></p>}
       <dl>
         {(all ? aspects : aspects.slice(0, few)).map(({ aspect, entries: records }) => (
           <div key={aspect}>
@@ -101,25 +103,4 @@ const nearer = (a: number, b: number) => (a === b ? 0 : a - b);
 /** Years between a record and the chosen year. A record without a year comes last. */
 function away(span: Span | null, year: number): number {
   return span === null ? Infinity : Math.max(0, span[0] - year, year - span[1]);
-}
-
-/**
- * The years that a printed period names: `1640s-1650s`, `c. 1650`, `Antigua, 1787`, `from 1661`, `17th-18th centuries`. It decides only
- * what comes first and what is fainter; the period itself is always printed. Null where it names no year.
- */
-export function spanOf(period: string): Span | null {
-  const found: Span[] = [];
-  for (const [, digits, plural, short, century] of period.matchAll(/(\d{4})(s?)(?:[-–](\d{2})(?!\d))?|(\d{2})(?:st|nd|rd|th)\b/g)) {
-    if (century) {
-      found.push([(Number(century) - 1) * 100, Number(century) * 100 - 1]);
-      continue;
-    }
-    const from = Number(digits);
-    found.push([from, short ? Number(digits!.slice(0, 2) + short) : plural ? from + (from % 100 === 0 ? 99 : 9) : from]);
-  }
-  if (found.length === 0) return null;
-  const about = /\bc\.|\babout\b/.test(period) ? 5 : 0;
-  // Only `from` and `onward` say that a thing went on. `After 1750` does not say for how long.
-  const open = /\bfrom\b|\bonward\b/.test(period);
-  return [Math.min(...found.map(([from]) => from)) - about, open ? Infinity : Math.max(...found.map(([, to]) => to)) + about];
 }

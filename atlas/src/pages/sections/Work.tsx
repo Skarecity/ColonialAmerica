@@ -2,7 +2,9 @@
 import type { Economy } from '../../model/data.ts';
 import { Cited } from '../cite.tsx';
 import { span } from '../SourceDrawer.tsx';
+import { spanOf } from '../../model/periods.ts';
 import type { SectionProps } from '../types.ts';
+import { OnTheirPages } from './within.tsx';
 import './Work.css';
 
 /** Rows that tell of trade in people, or of people reckoned as property. They are told apart from the goods, and never ranked with them. */
@@ -10,7 +12,7 @@ const ABOUT_PEOPLE = /captive|runaway|enslaved (africans|people (as|for))/i;
 const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const said = (text: string | undefined) => (text && !/^n\/a$/i.test(text.trim()) ? upper(text.trim()) : null);
 
-export function Work({ file, year }: SectionProps) {
+export function Work({ file, story, year, nameOf, placeOf, openPlace }: SectionProps) {
   const order = [...file.economy].sort((a, b) => a.yearFrom - b.yearFrom || (a.rank ?? 99) - (b.rank ?? 99));
   const goods = order.filter(({ commodity }) => !ABOUT_PEOPLE.test(commodity));
   const people = order.filter(({ commodity }) => ABOUT_PEOPLE.test(commodity));
@@ -18,10 +20,13 @@ export function Work({ file, year }: SectionProps) {
   const holds = (row: Economy) => row.yearFrom <= year && year <= row.yearTo;
   const now = goods.filter(holds).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.yearFrom - b.yearFrom);
   const then = goods.filter((row) => !holds(row));
+  // How the work was done may be told among the records of daily life, further down.
+  const daily = (story?.day.length ? story.day.map(({ aspect, from = -Infinity, to = Infinity }) => ({ aspect, span: [from, to] })) : file.life.map(({ aspect, period }) => ({ aspect, span: spanOf(period) })))
+    .some(({ aspect, span }) => aspect === 'work' && span !== null && span[0]! <= year && year <= span[1]!);
   return (
     <section className="pg-work">
       <h3>Work</h3>
-      {goods.length > 0 && now.length === 0 && <p>No record found here of the work done in {year}.</p>}
+      {goods.length > 0 && now.length === 0 && <p>{daily ? `No record found here of the goods made or traded in ${year}. What is on record of the work of that time is under A day here.` : `No record found here of the work done in ${year}.`}<OnTheirPages {...{ file, year, nameOf, placeOf, openPlace }} what="economy" /></p>}
       {now.length > 0 && <Rows rows={now} />}
       {then.length > 0 && <details open={now.length === 0}><summary>At other times ({then.length})</summary><Rows rows={then} faint /></details>}
       {people.length > 0 && <div className="pg-work-people">

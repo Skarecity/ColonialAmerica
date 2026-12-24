@@ -194,8 +194,8 @@ describe('a movement has two ends', () => {
     }
     expect(wrong).toEqual([]);
     expect(led).toBeGreaterThan(40);
-    expect(words(card('dutch_antilles', 1768))).toContain('Main goods and trades: no record found for the Dutch Caribbean islands as a whole in 1768. There is a record for that year on the page of St Eustatius.');
-    expect(words(card('dutch_antilles', 1700))).toContain('Main goods and trades: no record found for 1700.');
+    expect(words(card('dutch_antilles', 1768))).toContain('Main goods and trades: no record found for the Dutch Caribbean islands as a whole in 1768. There are records for that year on the pages of Curaçao and St Eustatius.');
+    expect(words(card('dutch_antilles', 1630))).toContain('Main goods and trades: no record found for 1630.');
   }, 60_000);
 
   it('and no stop after a link is free to begin a line', () => {

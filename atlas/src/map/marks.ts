@@ -31,7 +31,7 @@ export interface PeoplePart {
 }
 export interface PeopleMark {
   place: string;
-  /** `counted_with`: only the group of islands named in `with` was counted. `none`: we looked and found nothing within 12 years. */
+  /** `counted_with`: only the group of islands named in `with` was counted. `none`: the map has no figure for the year; where a page has one that may speak for it, the label says so. */
   state: When | 'counted_with' | 'none' | 'not_built';
   /** Groups that may stand side by side. A total stands apart in `total` and is never added to them. */
   parts: PeoplePart[];
@@ -39,6 +39,8 @@ export interface PeopleMark {
   /** The total and the groups are of two different counts, so what one has more than the other says nothing. */
   apart?: true;
   with?: string;
+  /** Where the mark has no figure: the wider place whose page has one that counts these people too and may speak for the year. The label names it. */
+  elsewhere?: string;
   /** One plain sentence for the label, the hover text and screen readers: "no record found", "counted in 1773", "counted with ...". */
   label: string;
 }

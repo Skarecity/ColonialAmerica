@@ -62,7 +62,8 @@ export function placeCounts({ places, facts, coverage }: Pick<AtlasData, 'places
  * the same year may have records of other things. It never begins with "people", because it stands after the year.
  */
 export function sentence({ counted, together, outOf }: PlaceCount, short = false): string {
-  if (counted === 0) return short ? (together > 0 ? 'only groups record people' : 'no record of how many lived') : `no record found of how many people lived in any of ${outOf} places`;
+  if (counted === 0 && together > 0) return short ? 'only groups record people' : `no record found of how many people lived in any one of ${outOf} places, only of a group of them together`;
+  if (counted === 0) return short ? 'no record of how many lived' : `no record found of how many people lived in any of ${outOf} places`;
   const places = `${counted} of ${outOf} places`;
   if (short) return `${places} ${counted === 1 ? 'records' : 'record'} people`;
   return `${places} ${counted === 1 ? 'has' : 'have'} a count or an estimate of how many people lived there`;

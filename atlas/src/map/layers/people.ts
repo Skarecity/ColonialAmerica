@@ -45,7 +45,7 @@ function markOf(entry: Entry, index: Map<string, Entry>, year: number): PeopleMa
   if (drawn.length === 0) {
     const group = countedWith(entry, index, year), beside = group ? null : toldAt(place, index, year);
     if (beside) return { place, state: 'counted_with', parts: [], with: beside.told[0]!.at.id, label: beside.label };
-    return group ?? { place, state: 'none', parts: [], label: onPage(entry, year) ?? 'no record found' };
+    return group ?? { place, state: 'none', parts: [], ...withoutFigure(entry, index, year) };
   }
   // A record without a number is still a record, though nothing can be drawn from it.
   const facts = withoutLeftOver(withoutOverlap(drawn.filter((fact) => range(fact) !== null), entry.overlaps, year), entry.facts);
@@ -191,15 +191,15 @@ const LISTS: Record<string, { items: string[]; who: string; more: string }> = {
   san_juan: { items: from('puerto_rico_trinidad', '003', '005', '006'), who: 'in lists of two towns together, San Juan and San Germán', more: 'Historians who add up these lists give some numbers for the district of San Juan' },
 };
 
-/** The nearest group whose record takes this place in. It gives the group's name and year, never its number: nobody knows this place's share. */
-function countedWith({ row, groups }: Entry, index: Map<string, Entry>, year: number): PeopleMark | null {
+/** The nearest group whose record takes this place in: one that the map draws in the year, unless `told` gives others. It gives the group's name and year, never its number: nobody knows this place's share. */
+function countedWith({ row, groups }: Entry, index: Map<string, Entry>, year: number, told = (group: Entry): MapFact[] => drawnIn(group, year)): PeopleMark | null {
   for (const [i, group] of groups.entries()) {
     const entry = index.get(group.id);
     if (!entry) continue;
     // A town is in the count wherever its island is named. A small island near a larger one is not.
     const names = (row.kind === 'town' ? [row, ...groups.slice(0, i)] : [row]).map(({ name }) => name);
     // Nobody was counted in a town before there was one.
-    const facts = drawnIn(entry, year).filter((fact) => takesIn(fact, row, names) && (row.kind !== 'town' || fact.year >= row.active[0]));
+    const facts = told(entry).filter((fact) => takesIn(fact, row, names) && (row.kind !== 'town' || fact.year >= row.active[0]));
     const people = facts.filter(({ basis }) => basis === 'people');
     // `drawn` has already settled how far a record reaches.
     const near = nearest(people.length > 0 ? people : facts, year, Infinity);
@@ -226,6 +226,8 @@ interface Elsewhere {
   rivalUntil?: number;
   /** Records that stand on its page and on no mark, in words: facts-map.json does not have them, and the test holds the words to the page file. `of`: whom they count, where that is not the whole people. */
   page?: { item: string; year: number; figure: string; of?: string }[];
+  /** Figures on its page of how many were taken away as captives, told from the first year that has no figure for how many lived there. They are rivals for the same raids. */
+  takenAway?: { from: number; figures: { item: string; year: number; figure: string }[] };
 }
 const TOWNS: Elsewhere[] = [{
   at: 'jamaica', items: from('maroons', '025', '031', '032', '043'), who: ' in all the Maroon towns together', shared: true,
@@ -239,7 +241,13 @@ const TOLD_AT: Record<string, Elsewhere[]> = {
     at: 'santo_domingo', items: from('santo_domingo', '004', '005', '006', '007', '009', '011', '012', '013'), who: ' on Hispaniola', rivalUntil: 1504,
     only: { 'santo_domingo/obs/007': ', only people listed in the allotment', 'santo_domingo/obs/013': ", only descendants of the island's own people" },
   }],
-  lucayan: [{ at: 'bahamas', items: from('bermuda_bahamas', '019'), who: ', with the Turks and Caicos Islands' }],
+  lucayan: [{
+    at: 'bahamas', items: from('bermuda_bahamas', '019'), who: ', with the Turks and Caicos Islands',
+    takenAway: { from: 1505, figures: [
+      { item: 'taino_kalinago/flw/001', year: 1509, figure: 'more than 40,000 people, by Las Casas, for about 1509 to 1514' },
+      { item: 'santo_domingo/flw/002', year: 1518, figure: 'up to 15,000 people, by the judge Zuazo, who wrote in 1518 and names no island' },
+    ] },
+  }],
   // The records of 1654 on St Vincent and of 1700, 1732 and 1791 on Dominica give the whole island, where their passages find only the Kalinago.
   kalinago: [
     { at: 'st_vincent', items: from('ceded_islands', '033', '078', '079') },
@@ -292,6 +300,8 @@ export interface Beside {
   passed: Told | null;
   /** Counts of only some of these people, such as prisoners, from the year of the count on. They are on a page and on no mark, and never pass for all. */
   some: Told[];
+  /** Rival figures for how many were taken away as captives. They are never added up, and never pass for how many lived there. */
+  takenAway: Told[];
   /** Lists that count a town only together with others, in the words of its mark, and what more they have of it. */
   lists: { at: PlaceRow; label: string; more: string } | null;
   /** On the page of several peoples: those of them that have a figure in the year, on their own mark or on that of a neighbour. Nobody counted them together. */
@@ -307,17 +317,18 @@ export const looksBeside = ({ id }: PlaceRow): boolean => id in TOLD_AT || id in
 
 export function beside(data: AtlasData, place: string, year: number): Beside {
   const index = indexOf(data), entry = index.get(place);
-  const none: Beside = { told: null, passed: null, some: [], lists: null, members: null, places: null };
+  const none: Beside = { told: null, passed: null, some: [], takenAway: [], lists: null, members: null, places: null };
   if (!entry || !looksBeside(entry.row) || !isActive(entry.row, year)) return none;
   if (TOGETHER.has(place)) {
-    const has = ({ row }: Entry): boolean => row.partOf === place && row.built && isActive(row, year) && markOf(index.get(row.id)!, index, year).state !== 'none';
+    const has = ({ row }: Entry): boolean => row.partOf === place && row.built && isActive(row, year) && (markOf(index.get(row.id)!, index, year).state !== 'none' || onPage(index.get(row.id)!, year) !== null);
     return { ...none, members: [...index.values()].filter(has).map(({ row }) => row) };
   }
   if (SEVERAL.has(place)) {
     // Their figures are of different years and kinds, and nobody adds them up.
     if (drawnIn(entry, year).length > 0 || countedWith(entry, index, year)) return none;
+    // An island without one may have it for its town.
     const inside = (id: string): PlaceRow[] => [...index.values()].filter(({ row }) => row.partOf === id && (row.built || row.partial) && isActive(row, year)).flatMap((one) =>
-      markOf(one, index, year).parts.some(({ basis }) => basis === 'people') ? [one.row] : SEVERAL.has(one.row.id) ? inside(one.row.id) : []);
+      markOf(one, index, year).parts.some(({ basis }) => basis === 'people') || onPage(one, year) ? [one.row] : inside(one.row.id));
     return { ...none, places: inside(place) };
   }
   const ownMark = drawnIn(entry, year).length > 0, group = ownMark ? null : countedWith(entry, index, year), lists = LISTS[place];
@@ -330,8 +341,9 @@ export function beside(data: AtlasData, place: string, year: number): Beside {
     for (const fact of other.facts) if (one.items.includes(fact.id)) onMarks.push(toldOf(partOf(fact, year), one, entry.row, other));
     for (const record of one.page ?? []) onPages.push({ at: other.row, the: theBefore(other.row), ...record });
   }
+  const takenAway = TOLD_AT[place]!.flatMap(({ at, takenAway }) => { const other = index.get(at); return other && takenAway && year >= takenAway.from ? takenAway.figures.map((one) => ({ at: other.row, the: theBefore(other.row), ...one })) : []; });
   const near = ownMark || group || told ? null : nearest([...onMarks, ...onPages.filter((one) => !one.of)], year, YEARS);
-  return { ...none, told, passed: near && near.state !== 'none' ? near.item : null, some: onPages.filter((one) => one.of && one.year <= year && year - one.year <= YEARS) };
+  return { ...none, told, takenAway, passed: near && near.state !== 'none' ? near.item : null, some: onPages.filter((one) => one.of && one.year <= year && year - one.year <= YEARS) };
 }
 
 /** Only what the other mark shows this year is told, so it reaches as far as it does there, and no further than a break. The figure stays on that mark. */
@@ -362,15 +374,42 @@ function toldOf(part: PeoplePart, { who = '', only = {}, shared }: Elsewhere, ro
 const whenOf = (part: PeoplePart): string => `${wordsFor(part).join(' ')} ${part.year}${part.unread ? ` (${FOUND})` : ''}`;
 export const theBefore = ({ name }: PlaceRow): string => (/(islands|indies|bahamas)$/i.test(name) ? 'the ' : '');
 
-/** A figure that their own page tells for years in which the map draws none, because another that takes in some of them is nearer to the year. The mark then has it in words. */
-const ON_PAGE: Record<string, string> = { kalinago: 'taino_kalinago/obs/029' };
+// ---- A figure on a page that no mark draws in the year
 
-/** `about 4,000 people, estimated for 1674, on their own page; for 1663 itself no record found`. The map goes on: "of how many people lived here". */
+/** Counts of a part of the people that stand on the page of the place alone: facts-map.json does not have them, and tests/unit/denials.test.tsx holds the words to the page file. */
+const ON_PAGE: Record<string, { item: string; year: number; figure: string }[]> = {
+  cuba: [{ item: 'cuba/obs/050', year: 1745, figure: '12,403 people, only Puerto Príncipe, counted in 1745' }],
+  santo_domingo: [
+    { item: 'santo_domingo/obs/030', year: 1764, figure: 'about 8,000 people, only Santiago and its district, estimated for 1764' },
+    { item: 'santo_domingo/obs/031', year: 1789, figure: 'about 27,000 people, only Santiago and its district, estimated for 1789' },
+  ],
+  santo_domingo_city: [{ item: 'santo_domingo/obs/032', year: 1789, figure: '20,000 to 25,000 people, with the district around the city, estimated for 1789' }],
+};
+const WHOM: Record<string, string> = { african_enslaved: 'enslaved people', african_free: 'free people of colour', african_all: 'Black people, enslaved and free', mixed: 'people of mixed descent', european: 'white people' };
+
+/** Whether a record may speak for a year in which the map draws another in its place, or none. No further than a break, as on the page. */
+const mayTell = ({ year: own, reach }: Pick<MapFact, 'year' | 'reach'>, year: number): boolean => Math.abs(own - year) <= YEARS && (!reach || (reach[0] <= year && year <= reach[1]));
+
+/** What the page of the place tells for a year in which its mark has no figure, the nearest first: `about 4,000 people, estimated for 1674`. */
 function onPage({ row, facts }: Entry, year: number): string | null {
-  const fact = facts.find(({ id }) => id === ON_PAGE[row.id]);
-  if (!fact || Math.abs(fact.year - year) > YEARS) return null;
-  const part = partOf(fact, year);
-  return `${howMany(part)} people, ${whenOf(part)}, on their own page; for ${year} itself no record found`;
+  const able = facts.filter((fact) => fact.basis === 'people' && fact.metric === 'population' && range(fact) !== null && mayTell(fact, year));
+  const own = [...able].sort((a, b) => Number(b.group === 'total') - Number(a.group === 'total')).map((fact) => {
+    const part = partOf(fact, year);
+    return { year: fact.year, figure: `${howMany(part)} ${WHOM[fact.group] ?? 'people'}${fact.scope === 'whole' ? '' : `, ${fact.scope}`}, ${whenOf(part)}` };
+  });
+  const near = nearest([...own, ...(ON_PAGE[row.id] ?? []).filter((one) => mayTell(one, year))], year, YEARS);
+  return near.state === 'none' ? null : near.item.figure;
+}
+
+/**
+ * The words of a mark without a figure. Where a page has one that may speak for the year, they say so, and for the year itself that no record was found:
+ * `about 4,000 people, estimated for 1674, on their own page; for 1663 itself no record found`. The map goes on: "of how many people lived here".
+ */
+function withoutFigure(entry: Entry, index: Map<string, Entry>, year: number): Pick<PeopleMark, 'label' | 'elsewhere'> {
+  const own = onPage(entry, year), none = `for ${year} itself no record found`;
+  if (own) return { label: `${own}, on ${entry.row.kind === 'nation' ? 'their' : 'its'} own page; ${none}` };
+  const wider = countedWith(entry, index, year, ({ facts }) => facts.filter((fact) => mayTell(fact, year)));
+  return wider ? { label: `${wider.label}; ${none}`, elsewhere: wider.with! } : { label: 'no record found' };
 }
 
 function takesIn({ id, place, scope }: MapFact, row: PlaceRow, names: string[]): boolean {

@@ -14,7 +14,7 @@ interface Says {
   cite?: (one: Told, words: ReactNode) => ReactNode;
 }
 /** What the page and its card say of figures for these people on other marks and pages, in the words of their own mark, or null where there is nothing to say. */
-export function besideWords({ told, passed, some, lists, members, places }: Beside, { year, own, openPlace, lower, cite = (_, words) => words }: Says): ReactNode {
+export function besideWords({ told, passed, some, takenAway, lists, members, places }: Beside, { year, own, openPlace, lower, cite = (_, words) => words }: Says): ReactNode {
   const first = (text: string) => (lower ? text : text.charAt(0).toUpperCase() + text.slice(1));
   const link = ({ id, name }: PlaceRow, stop: string) => <span className="pg-keep"><button type="button" className="tbl-link" onClick={() => openPlace(id)}>{name}</button>{stop}</span>;
   const each = (all: Told[], on: 'mark' | 'page', begins = false) => all.map((one, i) => {
@@ -35,6 +35,8 @@ export function besideWords({ told, passed, some, lists, members, places }: Besi
   const none = first('no record found of how many they were');
   if (members) return <>{none} in all within twelve years of {year}.{members.length > 0 && <> There are figures for {members.length > 1 ? 'some of them on their own pages' : 'one people among them, on its own page'}: {members.map((row, i) =>
     <span key={row.id}>{link(row, i === members.length - 1 ? '.' : i === members.length - 2 ? ' and' : ',')}{i < members.length - 1 && ' '}</span>)}</>}</>;
+  if (takenAway.length > 0) return <>{none} within twelve years of {year}. {takenAway.length === 2 ? 'Two estimates say' : 'An estimate says'} how many were taken away as captives: {takenAway.map((one, i) =>
+    <span key={one.item}>{i > 0 && '; and '}{cite(one, one.figure)}</span>)}. {takenAway.length > 1 && 'They are rival figures for the same raids, never to be added up. '}{takenAway.length > 1 ? 'Both are' : 'It is'} on the page of {takenAway[0]!.the}{link(takenAway[0]!.at, '.')}</>;
   if (!passed && !counts) return null;
   return <>{none} in {year}.{passed && <> The nearest figure that counts them{counts && ' all'}, {cite(passed, <>{passed.figure},</>)} does not stand for this year; it is on the page of {passed.the}{link(passed.at, '.')}</>}{counts}</>;
 }

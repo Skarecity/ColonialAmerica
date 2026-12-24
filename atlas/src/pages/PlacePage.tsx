@@ -22,9 +22,10 @@ import { Relations } from './sections/Relations.tsx';
 import { Sources } from './sections/Sources.tsx';
 import { Timeline } from './sections/Timeline.tsx';
 import { Trade } from './sections/Trade.tsx';
-import { asOne, hasGoodsIn, the, toldWithin } from './sections/trade-ribbons.ts';
+import { asOne, hasGoodsIn, isGoods, measureName } from './sections/trade-ribbons.ts';
 import { Unknown } from './sections/Unknown.tsx';
 import { Voices } from './sections/Voices.tsx';
+import { OnTheirPages, Places, placesWith, withTheirPages } from './sections/within.tsx';
 import { Work } from './sections/Work.tsx';
 import { amount, itemsOf, KindMark, SourceDrawer, span } from './SourceDrawer.tsx';
 import { goBack, KeepPlace, type Spot, spotOf } from './Spot.tsx';
@@ -134,6 +135,10 @@ export function cardPeople(file: PlaceFile, year: number, onMap: string[]): Page
   return [...groupsOf(told).flatMap((group) => told.filter((fact) => fact.group === group)), ...file.facts.filter(({ id, basis }) => basis !== 'people' && onMap.includes(id))];
 }
 
+/** Whether goods of the year stand under Trade in a figure for this place and others together. */
+const goodsWithOthers = (file: PlaceFile, year: number): boolean =>
+  (file.countedWith ?? []).some(({ of, way, years }) => years[0] <= year && year <= years[1] && (way ? isGoods(of) : measureName(of) !== null));
+
 /** What a place without a written page shows first: its people, its goods, and how far the work on it has come. */
 function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFile; data: AtlasData }) {
   const { place } = file;
@@ -141,9 +146,13 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
   const facts = useMemo(() => cardPeople(file, year, (mark?.parts ?? []).map(({ item }) => item)), [file, year, mark]);
   const cut = cutOff(peopleOf(file).rows, year);
   const goods = mainGoods(file, year);
-  const inside = toldWithin(file, year, ['from', 'to', 'made'], (id) => placeOf(id)?.partOf, 'of');
-  const group = mark?.with ? placeOf(mark.with) : undefined;
-  const beside = people.beside(data, place.id, year), own = facts.length > 0 || cut !== null, elsewhere = besideWords(beside, { year, own, openPlace, lower: facts.length === 0 });
+  const partOf = (id: string) => placeOf(id)?.partOf;
+  const theirGoods = placesWith(file, year, 'economy', partOf, goods.length > 0 || hasGoodsIn(file, year) ? [] : ['from', 'to', 'made']);
+  const wide = mark?.with ?? mark?.elsewhere, group = wide ? placeOf(wide) : undefined;
+  const joint = peopleOf(file).joint.some(({ of, years }) => of === 'people' && years.some(([from, to]) => from - 12 <= year && year <= to + 12));
+  const theirPeople = { file, year, placeOf, openPlace, nameOf: (id: string) => placeOf(id)?.name ?? id, what: 'people', when: 'near that year' } as const;
+  const thePages = (ids: string[]) => <> There {ids.length > 1 ? 'are records' : 'is a record'} for that year on the page{ids.length > 1 && 's'} of <Places ids={ids} mark="." nameOf={(id) => placeOf(id)?.name ?? id} openPlace={openPlace} /></>;
+  const beside = withTheirPages(people.beside(data, place.id, year), file, year, placeOf), own = facts.length > 0 || cut !== null, elsewhere = besideWords(beside, { year, own, openPlace, lower: facts.length === 0 });
   const nation = place.kind === 'nation';
   return <section className="pg-card" aria-labelledby="pg-card-title">
     <h3 id="pg-card-title">{place.built ? 'In short' : 'Partly built'}</h3>
@@ -158,14 +167,15 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
             </tr>;
           })}</tbody></table>{elsewhere && !beside.places && <p>{elsewhere}</p>}</>
         : elsewhere && !(beside.places && cut !== null) ? <p>People: {elsewhere}{beside.told?.told[0]!.alone && ` No figure for ${beside.told.told[0]!.alone} alone was found near ${year}.`}</p>
-        : group ? <p>People: {mark!.label}. No figure for {place.name} alone was found near {year}. See <PlaceLink row={group} open={openPlace} mark="." /></p>
-        : cut !== null ? <p>People: no record found of how many {nation ? 'they were' : 'lived here'} in {year}. The nearest figure, of {cut}, does not stand for this year: too much changed in between.{elsewhere && <> {elsewhere}</>}</p>
-        : <p>People: no record found of how many {nation ? 'they were' : 'lived here'} within twelve years of {year}.</p>}
+        : group ? <p>People: {mark!.label}. No figure for {place.name} alone was found near {year}. See <PlaceLink row={group} open={openPlace} mark="." /><OnTheirPages {...theirPeople} /></p>
+        : cut !== null ? <p>People: no record found of how many {nation ? 'they were' : 'lived here'} in {year}. The nearest figure, of {cut}, does not stand for this year: too much changed in between.{elsewhere ? <> {elsewhere}</> : <OnTheirPages {...theirPeople} />}</p>
+        : joint ? <p>People: no figure for {place.name} alone was found within twelve years of {year}. What was counted with others is under People.</p>
+        : <p>People: no record found of how many {nation ? 'they were' : 'lived here'} within twelve years of {year}.<OnTheirPages {...theirPeople} /></p>}
       {goods.length > 0
         ? <p>Main goods and trades in {year}: {goods.map((row, i) => <span key={row.id}>{i > 0 && ' '}<Cited items={[row.id]} about={row.commodity}>{row.commodity}{i < goods.length - 1 ? ',' : '.'}</Cited></span>)}</p>
-        : hasGoodsIn(file, year) ? <p>We have no summary of the main goods and trades for {year}. What is on record is under Trade.</p>
-        : inside.length > 0 ? <p>Main goods and trades: no record found for {asOne(place.name)} in {year}. There {inside.length > 1 ? 'are records' : 'is a record'} for that year on the page{inside.length > 1 && 's'} of {inside.map((id, i) => <span key={id}>
-            {i > 0 && (i === inside.length - 1 ? ' and ' : ' ')}<PlaceLink row={placeOf(id)!} name={the(placeOf(id)!.name)} open={openPlace} mark={i < inside.length - 2 ? ',' : i === inside.length - 1 ? '.' : ''} /></span>)}</p>
+        : hasGoodsIn(file, year) ? <p>We have no summary of the main goods and trades for {year}. What is on record is under Trade.{theirGoods.length > 0 && thePages(theirGoods)}</p>
+        : theirGoods.length > 0 ? <p>Main goods and trades: no record found for {asOne(place.name)} in {year}.{thePages(theirGoods)}</p>
+        : goodsWithOthers(file, year) ? <p>Main goods and trades: no record found for {place.name} alone in {year}. What was counted with others is under Trade.</p>
         : <p>Main goods and trades: no record found for {year}.</p>}
     </>}
     <p className="pg-status">{!place.built

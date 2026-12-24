@@ -6,10 +6,11 @@ import { dirname, join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import type {
   AtlasEvent, CountedWith, CoverageFile, CrossingPeriod, Crossings, FlowsFile, FullCite, Holding, HoldingsFile, Line, MapFact, MapFlow,
-  PageData, PageFact, PageFlow, PageTie, PlaceFile, PlaceRow, Source, Span, TradeFile,
+  PageData, PageFact, PageFlow, PageTie, PlaceFile, PlaceRow, Source, Span, TradeFile, Within,
 } from '../src/model/data.ts';
 import { APART } from '../src/map/layers/land.ts';
-import { segments } from '../src/model/rules.ts';
+import { spanOf as yearsNamed } from '../src/model/periods.ts';
+import { range, segments } from '../src/model/rules.ts';
 import type { Cite, Fact } from '../src/model/types.ts';
 import { load } from './load.ts';
 import type { CuratedPlace, Entry, FullDossier, Happening, Inputs, Movement, Observation, PrintedTable, Relation, Transfer, VoyagePeriod } from './load.ts';
@@ -626,6 +627,8 @@ const holds = (whole: { overlap?: string }, part: { within: string[] }): boolean
 
 const isOfPeople = ({ shown }: KeptFact | KeptFlow): boolean => 'basis' in shown && shown.basis !== 'not_people';
 
+/** The years of several spans, each once, within those of the slider. */
+const joinedYears = (all: Span[]): Span[] => spans(unique(all.map(([from, to]): Span => [Math.max(from, FIRST), Math.min(to, LAST)]).flatMap(([from, to]) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i))).sort((a, b) => a - b));
 /** The years for which a shipment may speak on a page. */
 const speaksFor = ({ yearFrom, yearTo, reach }: PageFlow): Span => reach ?? [Math.max(yearFrom - REACH, FIRST), Math.min(yearTo + REACH, LAST)];
 
@@ -1575,10 +1578,9 @@ class Compiler {
       ...facts.flatMap(({ metric, place, year, years: [from, to] = [year, year] }) => (/_imported$/.test(metric) ? ['to' as const] : /_(exported|reexported)$|^exports_value$/.test(metric) ? ['from' as const] : /_made$|^ships$/.test(metric) ? ['made' as const] : [])
         .map((way) => ({ place, way, of: [from, to] as Span, years: [from - REACH, to + REACH] as Span }))),
     ];
-    const joined = (all: Span[]): Span[] => spans(unique(all.flatMap(([from, to]) => Array.from({ length: to - from + 1 }, (_, i) => from + i))).filter((year) => year >= FIRST && year <= LAST).sort((a, b) => a - b));
     return [...groupBy(ends, ({ place, way }) => `${place} ${way}`).values()].map((some) => {
       const { place, way } = must(some[0], 'an empty group');
-      return { place, way, of: joined(some.map(({ of }) => of)), years: joined(some.map(({ years }) => years)) };
+      return { place, way, of: joinedYears(some.map(({ of }) => of)), years: joinedYears(some.map(({ years }) => years)) };
     }).sort((a, b) => byText(a.place, b.place) || byText(a.way, b.way));
   }
 
@@ -1628,7 +1630,31 @@ class Compiler {
       });
       pages.set(place.id, { ...page, sources: this.sourcesOf(page) });
     }
+    for (const [id, page] of pages) {
+      const within = this.within(id, pages);
+      if (within.length > 0) page.within = within;
+    }
     return pages;
+  }
+
+  /** What the finished pages of the places within a place hold, by kind, with the years. A nation is ruled by nobody in Europe, so its page has no such section. */
+  private within(region: string, pages: Map<string, PlaceFile>): NonNullable<PlaceFile['within']> {
+    const whole = must(pages.get(region), region);
+    return [...pages.values()].filter(({ place }) => this.atlas.regionsOf(place.id).has(region)).sort((a, b) => byText(a.place.id, b.place.id)).flatMap(({ place, facts, flows, economy, life, motherCountry, ties }) => {
+      const people = facts.filter((fact) => fact.metric === 'population' && fact.basis === 'people' && range(fact) !== null);
+      const all: [Within, Span[]][] = [
+        ['economy', economy.filter(({ commodity }) => !/captive|runaway|enslaved (africans|people (as|for))/i.test(commodity)).map(({ yearFrom, yearTo }) => [yearFrom, yearTo])],
+        ['rule', place.kind === 'nation' ? [] : motherCountry.map(({ yearFrom, yearTo }) => [yearFrom, yearTo])],
+        ['life', life.flatMap(({ period }) => { const years = yearsNamed(period); return years ? [years] : []; })],
+        ['ties', ties.map(({ yearFrom, yearTo }) => [yearFrom, yearTo ?? yearFrom])],
+        ['landed', flows.filter(({ good, from, to, leg, unit }) => good === 'captives' && from === 'african_origins' && to === place.id && leg === 'first' && unit === 'people').map(({ yearFrom, yearTo }) => [yearFrom, yearTo])],
+        // Nobody looks for people at a place before or after it was one.
+        ['people', people.map(({ year, reach }): Span => reach ?? [year - REACH, year + REACH]).map(([from, to]): Span => [Math.max(from, place.active[0]), Math.min(to, place.active[1])]).filter(([from, to]) => from <= to)],
+        ['counted', people.map(({ year, years }) => years ?? [year, year])],
+      ];
+      // A page that is not built has no card and none of these sections but the one for people.
+      return all.filter(([what]) => whole.place.built || ['landed', 'people', 'counted'].includes(what)).map(([what, years]) => ({ place: place.id, what, of: joinedYears(years) })).filter(({ of }) => of.length > 0);
+    });
   }
 
   /**
@@ -1751,13 +1777,13 @@ export function compile(inputs: Inputs, runs: Run[] = readRuns()): Compiled {
   const events = compiler.events();
   const shown = events.map(({ event }) => event).filter(({ year }) => year >= FIRST && year <= LAST);
   const drawn = compiler.drawnYears();
-  const pages = compiler.pages(events);
+  const pages = compiler.pages(events), reach = new Map([...pages.values()].flatMap(({ facts }) => facts.map((fact) => [fact.id, fact.reach])));
   return {
     places: compiler.atlas.rows.map((place) => pages.get(place.id)?.place ?? compiler.row(place, false)),
     factsMap: drawn.flatMap(({ mark: { kept: { fact } }, drawn: years }): MapFact[] => {
       if (!fact) return [];
       const { show: _show, cite, ...rest } = fact;
-      return [{ ...rest, drawn: years, cite: light(cite) }];
+      return [tidy({ ...rest, drawn: years, reach: reach.get(fact.id), cite: light(cite) })];
     }),
     flows: {
       flows: drawn.flatMap(({ mark: { kept: { flow } }, drawn: years }): MapFlow[] => (flow ? [{ ...flow, drawn: years, cite: light(flow.cite) }] : [])),

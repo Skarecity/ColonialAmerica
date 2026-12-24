@@ -69,6 +69,8 @@ export interface Drawn {
 export interface MapFact extends Fact, Drawn {
   /** Given where the figure is an average or a total of several years. */
   years?: Span;
+  /** As on its page: the years for which it may speak, where a break or the place itself allows less than twelve to each side. In some of them the map draws another figure, or none. */
+  reach?: Span;
 }
 
 export interface MapFlow extends Flow, Drawn {}
@@ -311,9 +313,16 @@ export interface PlaceFile extends PageData {
    * years, or of goods made there and ships that called (`made`). `of` are the years that those records are for, and `years` those for which they may speak.
    */
   tradeWithin?: { place: string; way: 'from' | 'to' | 'made'; of: Span[]; years: Span[] }[];
+  /**
+   * What the pages of the places within this one hold, and for which years, so that this page never says that no record was found beside one of
+   * theirs. `people` are the years for which one of their figures may speak, `counted` the years that those figures are for.
+   */
+  within?: { place: string; what: Within; of: Span[] }[];
   /** The passages behind the rows of holdings.json that tell who held this place. */
   land?: { cites: Record<string, FullCite> };
 }
+
+export type Within = 'economy' | 'rule' | 'life' | 'ties' | 'landed' | 'people' | 'counted';
 
 /** trade/<id>.json: a dossier about a trade, which belongs to no one place. */
 export interface TradeFile extends PageData {

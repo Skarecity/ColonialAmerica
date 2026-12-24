@@ -6,6 +6,7 @@ import { isUnread, lookOf, range } from '../../model/rules.ts';
 import { Cited } from '../cite.tsx';
 import { amount, KindMark, span } from '../SourceDrawer.tsx';
 import type { SectionProps } from '../types.ts';
+import { type Links, Places } from './within.tsx';
 import {
   asOne, away, beside, cautionsByYear, closest, cutShipment, FIGURE_SAYS, goodName, groupBy, isGoods, isShipment, leftOut, type Measure, measureName, measures, metricOf, nearerFigure, nearestFigures, ownRecord, partOf, REACH, type Ribbon, ribbons, type Series, shipped,
   tellsOf, the, toldWithin, underCautions, type Way, weight, whenOf, yearsIn,
@@ -117,20 +118,6 @@ export function Trade({ file, year, nameOf, placeOf, openPlace }: SectionProps) 
 }
 
 const titleOf = ({ name }: Measure, { unit }: Series) => `${name}${unit !== 'vessels' ? `, in ${inFull(unit)}` : ''}`;
-
-type Links = Pick<SectionProps, 'nameOf' | 'openPlace'>;
-/** Places in a sentence, each a way to its page, which opens at the same year. `mark` ends the list. No comma or stop is free to begin a line: as in PlaceLink, a long
- *  name, which may break over two lines, takes it inside. */
-function Places({ ids, mark, nameOf, openPlace }: Links & { ids: string[]; mark: string }) {
-  const names = ids.map((id) => the(nameOf(id)));
-  // One name is itself a list with commas: "Dominica, St Lucia, St Vincent, Grenada and Tobago".
-  const between = names.length > 1 && names.some((name) => name.includes(',')) ? ';' : ',';
-  return <>{names.map((name, i) => {
-    const stop = i === ids.length - 1 ? mark : i === ids.length - 2 && between === ',' ? '' : between;
-    const long = name.length > 28;
-    return <Fragment key={ids[i]}>{i > 0 && (i === ids.length - 1 ? ' and ' : ' ')}<span className={long ? undefined : 'pg-keep'}><button type="button" className="tbl-link" onClick={() => openPlace(ids[i]!)}>{name}{long && stop}</button>{!long && stop}</span></Fragment>;
-  })}</>;
-}
 
 /** What stands on the page of a region or of an island in it, and may be a part or the whole of a trade in the list. */
 function LeftOut({ some, ...links }: Links & { some: ReturnType<typeof leftOut> }) {

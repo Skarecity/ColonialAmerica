@@ -3,7 +3,7 @@ import { area, line } from 'd3-shape';
 import { type PointerEvent, type ReactNode, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { type AtlasData, loadAtlas, loadPlace } from '../../data/load.ts';
 import * as people from '../../map/layers/people.ts';
-import type { PageFact, PageFlow, PlaceFile, PlaceRow } from '../../model/data.ts';
+import type { PageFact, PageFlow, PlaceFile, PlaceRow, Within } from '../../model/data.ts';
 import { type Look, lookOf, range, UNREAD } from '../../model/rules.ts';
 import { Cited, SourceContext } from '../cite.tsx';
 import { SourceDrawer } from '../SourceDrawer.tsx';
@@ -12,6 +12,8 @@ import { besideWords } from './people-beside.tsx';
 import {
   amount, type Beside, cutOff, FOOT, groupsOf, how, isChart, isFlow, isWhole, type Joint, journey, labelOf, type Layout, layout, listed, number, type PeopleData, peopleOf, per, type Picked, repick, span, toldFor, TOP, unrecorded, who, withArticle, yearsOf,
 } from './people-chart.ts';
+import { asOne } from './trade-ribbons.ts';
+import { OnTheirPages, placesWith, withTheirPages } from './within.tsx';
 import './People.css';
 
 const COLOURS: Record<string, string> = { african_enslaved: 'conch', african_free: 'straw', european: 'blue', indigenous: 'sea' };
@@ -23,7 +25,7 @@ const [REACH, RIGHT_AT] = [26, 7];
 type Item = PageFact | PageFlow;
 const said = (item: Item) => ({ years: span(yearsOf(item)), ...(isFlow(item) ? { label: 'People landed from Africa', part: '' } : who(item)) });
 
-export function People({ file, year, nameOf, openPlace }: SectionProps) {
+export function People({ file, year, nameOf, placeOf, openPlace }: SectionProps) {
   const data = useMemo(() => peopleOf(file), [file]);
   const [open, setOpen] = useState(false);
   const id = useId().replace(/\W/g, '');
@@ -36,7 +38,8 @@ export function People({ file, year, nameOf, openPlace }: SectionProps) {
 
   const chart = isChart(data);
   const { place } = file;
-  const missing = rows.length > 0 && place.built && place.kind === 'colony' ? unrecorded(data) : [];
+  const missing = rows.length > 0 && place.built && place.kind === 'colony' ? unrecorded(file.facts) : [];
+  const links = { file, year, nameOf, placeOf, openPlace };
   const twin = <>
     <Rows items={rows} hatch={id} />
     {landed.length > 0 && <><h4>People landed from Africa</h4><Rows items={landed} hatch={id} /></>}
@@ -50,14 +53,13 @@ export function People({ file, year, nameOf, openPlace }: SectionProps) {
     <section className="pg-people">
       <h3>People</h3>
       <Hatches id={id} />
-      {beside && <ToldBeside beside={beside} own={ownIn(data, year)} year={year} openPlace={openPlace} openSource={(at, item) => setSource({ at, item })} />}
-      {map !== 'waiting' && <Year data={data} year={year} place={place} beside={map === 'failed' ? map : beside} />}
+      {map !== 'waiting' && <OfTheYear {...links} data={data} beside={map === 'failed' ? map : beside} openSource={(at, item) => setSource({ at, item })} />}
       {map === 'failed' && <p className="pg-status" role="alert">The figures for these people that stand on other pages could not be loaded. Check the connection and try again.</p>}
       {data.beside.length > 0 && <Elsewhere beside={data.beside} nameOf={nameOf} openPlace={openPlace} />}
       {joint.map((one) => <CountedWith key={`${one.of} ${one.place}`} joint={one} nameOf={nameOf} openPlace={openPlace} />)}
-      {chart && <Chart data={data} year={year} built={place.built} hatch={id} />}
+      {chart && <Chart data={data} year={year} built={place.built} hatch={id} elsewhere={placesWith(file, year, 'landed', (id) => placeOf(id)?.partOf).length > 0 && <> in {asOne(place.name)} in {year}.<OnTheirPages {...links} what="landed" /></>} />}
       {!chart && landed.length > 0 && <Caution />}
-      {missing.length > 0 && <p className="pg-people-note">No separate record found for {listed(missing, 'or')}.</p>}
+      {missing.length > 0 && <p className="pg-people-note">No separate record found for {listed(missing, 'or')}{file.within?.some(({ what }) => what === 'counted') && ` in ${asOne(place.name)}`}.</p>}
       {chart
         ? <>
           <button type="button" className="tbl-button" aria-expanded={open} aria-controls={`${id}-table`} onClick={() => setOpen(!open)}>
@@ -109,7 +111,7 @@ export function ToldBeside({ beside, own, year, openPlace, openSource }: { besid
   const words = besideWords(beside, { year, own, openPlace, cite: (one, words) => <Cited items={[one.item]} about={`${one.at.name}, ${one.year}`}>{words}</Cited> });
   // A group's own figure stands alone, and so do the words for one that does not reach the year.
   if (words === null || (own && beside.places)) return null;
-  const all = [...told, ...beside.some, ...(beside.passed ? [beside.passed] : [])];
+  const all = [...told, ...beside.some, ...beside.takenAway, ...(beside.passed ? [beside.passed] : [])];
   return (
     <SourceContext.Provider value={([item]) => { const one = all.find((other) => other.item === item); if (one) openSource(one.at.id, one.item); }}>
       <p className="pg-people-year" data-away={(told.length > 0 && told.every((one) => one.year !== year)) || undefined}>{words}</p>
@@ -126,6 +128,18 @@ function Elsewhere({ beside, nameOf, openPlace }: { beside: Beside[]; nameOf: (i
   })}.</p>;
 }
 
+/** All that the section says of the chosen year: the figures for these people elsewhere, its own, and the pages of the places within it that have some. */
+export function OfTheYear({ data, beside: found, openSource, ...links }: Pick<SectionProps, 'file' | 'year' | 'nameOf' | 'placeOf' | 'openPlace'> & {
+  data: PeopleData; beside: people.Beside | 'failed' | null; openSource: (at: string, item: string) => void;
+}) {
+  const { file, year, placeOf, openPlace } = links, beside = found && found !== 'failed' ? withTheirPages(found, file, year, placeOf) : found;
+  const theirs = (what: Within) => placesWith(file, year, what, (id) => placeOf(id)?.partOf).length > 0;
+  return <>
+    {beside && beside !== 'failed' && <ToldBeside beside={beside} own={ownIn(data, year)} year={year} openPlace={openPlace} openSource={openSource} />}
+    <Year data={data} year={year} place={file.place} beside={beside} near={theirs('people') && <OnTheirPages {...links} what="people" when="near that year" />} then={theirs('counted') && <OnTheirPages {...links} what="counted" />} />
+  </>;
+}
+
 /** The passage is in the file of the place that has the figure. */
 function SourceOf({ at, item, close }: { at: string; item: string; close: () => void }) {
   const [file, setFile] = useState<PlaceFile | 'failed' | null>(null);
@@ -139,21 +153,25 @@ function SourceOf({ at, item, close }: { at: string; item: string; close: () => 
 }
 
 /** What was counted in the chosen year, or the nearest record under its own year. `beside`: what stands above of figures for these people elsewhere,
- *  which this must not deny: null where the page asks for none. */
-export function Year({ data, year, place, beside }: { data: PeopleData; year: number; place: PlaceRow; beside: people.Beside | 'failed' | null }) {
+ *  which this must not deny: null where the page asks for none. `near` and `then` lead to the pages of the places within this one that have a figure
+ *  near the year or of the year itself. */
+export function Year({ data, year, place, beside, near, then }: { data: PeopleData; year: number; place: PlaceRow; beside: people.Beside | 'failed' | null; near?: ReactNode; then?: ReactNode }) {
   const nearby = beside === 'failed' ? null : beside, alone = nearby?.told?.told[0]?.alone;
   const told = toldFor(data.rows, year);
+  const withOthers = (reach: number) => data.joint.some(({ of, years }) => of === 'people' && years.some(([from, to]) => from - reach <= year && year <= to + reach));
   // Without the map nothing can be said of a year that the page has no figure for.
   if (told.length === 0 && (beside === 'failed' || (data.rows.length === 0 && !(nearby && data.beside.length > 0)))) return null;
   if (told.length === 0) {
     const cut = cutOff(data.rows, year);
-    if (cut !== null) return <p className="pg-people-year">No record found of how many people there were in {year}. The nearest figure, of {cut}, does not stand for this year: too much changed in between.</p>;
+    if (cut !== null) return <p className="pg-people-year">No record found of how many people there were in {year}. The nearest figure, of {cut}, does not stand for this year: too much changed in between.{near}</p>;
     if (alone) return <p className="pg-people-year">No figure for {alone} alone was found within 12 years of {year}.</p>;
-    if (nearby && (nearby.told || nearby.passed || nearby.some.length > 0 || nearby.places?.length)) return null;
+    if (nearby && (nearby.told || nearby.passed || nearby.some.length > 0 || nearby.takenAway.length > 0 || nearby.places?.length)) return null;
     // A nation has no single "here". Only the Native nations of the islands are also counted island by island.
     if (place.kind === 'nation') return <p className="pg-people-year">No record found, within 12 years of {year}, of how many there were in all.{data.rows.some(({ group }) => group === 'indigenous') && ' Numbers for single islands are on the pages of those islands.'}</p>;
+    if (place.built && (withOthers(12) || near)) return <p className="pg-people-year">No figure for {withOthers(12) ? `${withArticle(place.name)} alone` : asOne(place.name)} was found for {year}, or within 12 years of it.{near}</p>;
     return <p className="pg-people-year">{place.built ? `No record found of how many people lived here in ${year}, or within 12 years of it.` : `Nothing we have sorted so far says how many people lived here around ${year}.`}</p>;
   }
+  const there = ofTheYear(data, year);
   // One caution may stand on several figures of a count: it is said once, for all of them.
   const cautions = new Map<string, { warn: string; year: number; labels: string[] }>();
   for (const fact of told.flatMap(({ facts }) => facts)) {
@@ -165,7 +183,10 @@ export function Year({ data, year, place, beside }: { data: PeopleData; year: nu
   }
   return <>
     {told[0]!.year !== year && (alone ? <p className="pg-people-year">No figure for {alone} alone was found for {year}.</p>
-      : !nearby?.told?.told.some((one) => one.year === year) && <p className="pg-people-year">No record found for {year} itself.</p>)}
+      : !nearby?.told?.told.some((one) => one.year === year) && <p className="pg-people-year">{
+        there.length > 0 ? `For ${year} itself there is ${there.every((fact) => !isWhole(fact)) ? 'a record of only some of the people' : 'another figure for the same people'}. The table has it.`
+          : withOthers(0) ? `No figure for ${withArticle(place.name)} alone was found for ${year} itself.`
+          : then ? `No figure for ${asOne(place.name)} was found for ${year} itself.` : `No record found for ${year} itself.`}{then}</p>)}
     {told.map(({ year: own, scope, facts, text }) => (
       <p key={facts[0]!.id} className="pg-people-year" data-away={own !== year || undefined}>
         <strong>{own === year ? `In ${own}` : `${alone ? 'The nearest' : data.beside.length > 0 ? 'The nearest on this page' : 'Nearest record'}, ${own}`}{scope && `, ${scope}`}:</strong> <Cited items={facts.map((fact) => fact.id)} about={`${text}, ${own}`}>{text}.</Cited>
@@ -174,6 +195,10 @@ export function Year({ data, year, place, beside }: { data: PeopleData; year: nu
     {cautions.size > 0 && <ul className="pg-people-warn">{[...cautions].map(([key, { warn, year: own, labels }]) => <li key={key}><b>{labels.join(', ')}, {own}.</b> {warn}</li>)}</ul>}
   </>;
 }
+
+/** The records that the page has of the very year, though others speak for it. */
+const ofTheYear = ({ rows, within }: PeopleData, year: number): PageFact[] =>
+  [...rows, ...within.filter((item): item is PageFact => !isFlow(item) && item.metric === 'population')].filter((fact) => yearsOf(fact)[0] <= year && year <= yearsOf(fact)[1]);
 
 const JOINT_WORDS = { people: 'the people here were', landed: 'people landed as captives were', men: 'fighting men were', sent: 'people sent or sold on from here as captives were', left: 'people who left were', came: 'people who came were' };
 
@@ -196,7 +221,8 @@ const Caution = () => <p className="pg-people-note">People landed are not people
 
 // ---- The chart ----------------------------------------------------------------------------------------------------------------------
 
-function Chart({ data, year, built, hatch }: { data: PeopleData; year: number; built: boolean; hatch: string }) {
+/** `elsewhere` ends the sentence that nobody is on record as landed here, where the page of a place within this one has a record. */
+function Chart({ data, year, built, hatch, elsewhere }: { data: PeopleData; year: number; built: boolean; hatch: string; elsewhere: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(340);
   const [picked, setPicked] = useState<Picked>(null);
@@ -229,7 +255,7 @@ function Chart({ data, year, built, hatch }: { data: PeopleData; year: number; b
       {landed.length > 0 && <>
         <h4>People landed from Africa</h4>
         {current.map((one) => <p key={one.id}><Cited items={[one.id]} about={landing(one)}>{landing(one)}.</Cited>{one.warn && <small> {one.warn}</small>}</p>)}
-        {current.length === 0 && <p>{built ? 'No record found' : 'Nothing sorted so far tells'} of people landed here from Africa in {year}.</p>}
+        {current.length === 0 && <p>{built ? 'No record found' : 'Nothing sorted so far tells'} of people landed {elsewhere ? <>from Africa{elsewhere}</> : `here from Africa in ${year}.`}</p>}
         <p className="pg-people-note">People landed are not people alive here: some died, some were sold on. Each bar is everyone landed in its years{rows.length > 0 && ', on the same scale as the people above'}.</p>
         <Plot at={at} part={at.arrivals} year={year} label={`People landed from Africa, ${landed[0]!.yearFrom} to ${landed.at(-1)!.yearTo}. The table below gives every figure.`} pick={(x, y, by) => setPicked((before) => repick(before, landed.find(({ yearFrom, yearTo }) => y <= at.arrivals.base && at.x(yearFrom) <= x && x <= at.x(yearTo + 1)) ?? null, by))}>
           {landed.map((one) => {

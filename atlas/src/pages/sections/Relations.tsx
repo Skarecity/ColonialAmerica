@@ -1,9 +1,10 @@
 // The relations diagram: the parties of a place, joined by the ties recorded for the chosen year.
-import { Fragment, useCallback, useId, useMemo, useState } from 'react';
+import { Fragment, type ReactNode, useCallback, useId, useMemo, useState } from 'react';
 import { atlas, FIRST, LAST } from '../../ui/state.ts';
 import { Cited } from '../cite.tsx';
 import type { SectionProps } from '../types.ts';
 import { activeIn, type Bond, byRecord, draw, frame, gather, headed, nearestYears, others, type Rec, SIDES, upper, yearsOf } from './relations.ts';
+import { OnTheirPages, placesWith } from './within.tsx';
 import './Relations.css';
 
 /** The room in Table's panel, until the page has measured its own. */
@@ -11,7 +12,7 @@ const PANEL = 327;
 const kindClass = (nature: string) => `pg-rel-${nature.replace(/[^a-z]+/g, '-')}`;
 const pair = (b: Bond) => `${b.a.label} and ${b.b.label}`;
 
-export function Relations({ file, story, year, nameOf }: SectionProps) {
+export function Relations({ file, story, year, nameOf, placeOf, openPlace }: SectionProps) {
   const relations = useMemo(() => gather(file, story, nameOf), [file, story, nameOf]);
   const { bonds, aside, undated } = relations;
   if (bonds.length + aside.length + undated.length === 0) return null;
@@ -26,7 +27,7 @@ export function Relations({ file, story, year, nameOf }: SectionProps) {
     <section className="pg-rel">
       <h3>{`Who dealt with whom in ${year}`}</h3>
       {now.length > 0 ? <Diagram relations={relations} now={now} year={year} />
-        : <NoTie what={nothing ? 'a tie' : `a tie${among}`} near={nothing ? [...bonds, ...aside] : bonds} year={year} />}
+        : <NoTie what={nothing ? 'a tie' : `a tie${among}`} near={nothing ? [...bonds, ...aside] : bonds} year={year} theirs={nothing && placesWith(file, year, 'ties', (id) => placeOf(id)?.partOf).length > 0 && <OnTheirPages {...{ file, year, nameOf, placeOf, openPlace }} what="ties" />} />}
       {headed(beside, year).map(({ id, title, list }) => <Fragment key={id}><h4>{title}</h4><Records list={list} /></Fragment>)}
       {rest && <p className="pg-rel-note">{rest}</p>}
       {more.length > 0 && (
@@ -50,12 +51,12 @@ export function Relations({ file, story, year, nameOf }: SectionProps) {
 
 const Records = ({ list }: { list: Rec[] }) => <ul className="pg-rel-list">{list.map((record) => <li key={record.tie} data-aside={record.tie}><Told record={record} /></li>)}</ul>;
 
-/** `near` holds the records whose years are offered instead. */
-function NoTie({ what, near: records, year }: { what: string; near: Rec[]; year: number }) {
+/** `near` holds the records whose years are offered instead, `theirs` leads to the pages of the places within this one. */
+function NoTie({ what, near: records, year, theirs }: { what: string; near: Rec[]; year: number; theirs: ReactNode }) {
   const near = nearestYears(records, year, FIRST, LAST);
   return (
     <>
-      <p>No record found of {what} in {year}.{near.length > 0 && ` The nearest ${near.length > 1 ? 'are' : 'is'} from:`}</p>
+      <p>No record found of {what} in {year}.{theirs}{near.length > 0 && ` The nearest ${theirs ? 'here ' : ''}${near.length > 1 ? 'are' : 'is'} from:`}</p>
       {near.length > 0 && (
         <p className="pg-rel-near">
           {near.map((y) => <button key={y} type="button" aria-label={`Go to ${y}`} onClick={() => atlas.setYear(y)}>{y}</button>)}
