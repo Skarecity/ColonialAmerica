@@ -42,7 +42,8 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
   const plain = 'mainland, not drawn for this year', bare = [el('ul', { class: 'tbl-list tbl-bare' }, Object.assign(row(swatch('#64786f'), `Plain: ${plain}`), { className: 'tbl-tall' })), el('span', { class: 'tbl-bare' }, swatch('#64786f'), ` ${plain}`)] as const;
 
   const menu = el('select', { 'aria-label': 'Goods on the map', onchange: () => goods.choose(menu.value || null) });
-  const sampleYear = el('span', {}, '1788');
+  /** The sample of an event bears the year of the board, in the key and in its short form. */
+  const sampleYears = [el('span', {}), el('span', {})] as const;
 
   /** The columns of the key, in the order they lie in. The first of them stays in sight for as long as its layer is on. */
   const columns: { layer: Layer; about: string; marks: Node[] }[] = [
@@ -62,7 +63,7 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
       bare[0],
     ] },
     { layer: 'events', about: 'Key to Events', marks: [
-      list(Object.assign(row(el('span', { class: 'tbl-event' }, sampleYear), 'This year and the five before. Choose one to read it'), { className: 'tbl-tall' }), Object.assign(row(el('span', { class: 'tbl-peg', 'data-event': '' }), 'An event with no room for its year'), { className: 'tbl-tall' })),
+      list(Object.assign(row(el('span', { class: 'tbl-event' }, sampleYears[0]), 'This year and the five before. Choose one to read it'), { className: 'tbl-tall' }), Object.assign(row(el('span', { class: 'tbl-peg', 'data-event': '' }), 'An event with no room for its year'), { className: 'tbl-tall' })),
     ] },
   ];
   const shipped = el('span', {}, 'goods shipped away');
@@ -70,7 +71,7 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
     people: [el('span', {}, one('enslaved'), ' 1,000 enslaved people')],
     trade: [el('span', {}, sugar(32), ' ', shipped), el('span', {}, people(23), ' people brought from Africa, SlaveVoyages\u2019 model')],
     land: [el('span', {}, swatch(METAL.spain!.color, 0, true), ' only claimed'), el('span', {}, swatch(OWN), ' Native or Maroon ground'), bare[1]],
-    events: [el('span', {}, el('span', { class: 'tbl-event' }, '1788'), ' an event')],
+    events: [el('span', {}, el('span', { class: 'tbl-event' }, sampleYears[1]), ' an event')],
   };
   const switches = new Map(NAMES.map(([layer, name]) => [layer, el('button', { type: 'button', role: 'switch', class: 'tbl-switch', onclick: () => toggle(layer) }, name)]));
   const cells = columns.map(({ layer, about, marks }) => ({ layer, box: el('div', { class: 'tbl-marks', 'data-layer': layer, role: 'group', 'aria-label': about }, ...marks) }));
@@ -78,7 +79,11 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
   const shelf = el('div', { class: 'tbl-shelf' }, ...cells.map(({ box }) => box));
   /** Where the key is longer than the table is wide it is laid out in turns, always of whole columns: no word is ever cut off. */
   let [turns, turn] = [[] as (typeof cells)[], 0];
-  const further = el('button', { type: 'button', class: 'tbl-further', onclick: () => { turn = (turn + 1) % turns.length; lay(); } });
+  /** The column that came first when the reader last turned the key, beside the colours of the people, which stay. The key may be laid out
+   *  anew, and then that column is still in sight. */
+  let sought: (typeof cells)[number] | undefined;
+  const turnTo = (next: number) => { turn = next; sought = turns[turn]!.find((cell) => cell !== cells[0]); lay(); };
+  const further = el('button', { type: 'button', class: 'tbl-further', onclick: () => turnTo((turn + 1) % turns.length) });
   const reveal = el('button', { type: 'button', class: 'tbl-reveal', 'aria-expanded': 'false', onclick: () => open(element.dataset.open !== 'true') }, 'Key');
   const element = el('section', { class: 'tbl-key', 'aria-label': 'Layers and key' },
     el('div', { class: 'tbl-switches' }, ...switches.values(), reveal), el('p', { class: 'tbl-short' }, ...NAMES.flatMap(([layer]) => short[layer])), shelf, further);
@@ -99,7 +104,7 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
       if (last && long([...last, cell]) <= left) last.push(cell); else turns.push(long([...stays, cell]) <= left ? [...stays, cell] : [cell]);
     }
     if (stays.length && !turns.some((list) => list.includes(first))) turns.unshift(stays);
-    turn = Math.min(turn, turns.length - 1);
+    turn = Math.max(0, turns.findIndex((list) => list.includes(sought!)));
     lay();
   }
   function lay() {
@@ -115,7 +120,7 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
     menu.value = good ?? '';
     const chosen = goods.list.find(({ id }) => id === good);
     shipped.textContent = chosen ? say(chosen, ' shipped away') : 'goods shipped away';
-    sampleYear.textContent = String(year);
+    for (const sample of sampleYears) sample.textContent = String(year);
     england.lastChild!.textContent = year < UNION ? 'England' : METAL.england!.name;
     const drawn = YEARS[0] <= year && year <= YEARS[1];
     if (bare[0].hidden !== drawn) { for (const part of bare) part.hidden = drawn; edge(); }
@@ -131,7 +136,7 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
     }
     edge();
     // The marks of a layer that was just laid on come into view.
-    if (fresh && turns.length > 1) { turn = Math.max(0, turns.findIndex((list) => list.some(({ layer, box }) => layer === fresh && box !== cells[1]!.box))); lay(); }
+    if (fresh && turns.length > 1) turnTo(Math.max(0, turns.findIndex((list) => list.some(({ layer, box }) => layer === fresh && box !== cells[1]!.box))));
   }
   return { element, set, edge, time, /** Close the key if it lies open over the map. */ shut() { const was = element.dataset.open === 'true'; if (was) { open(false); reveal.focus(); } return was; } };
 }

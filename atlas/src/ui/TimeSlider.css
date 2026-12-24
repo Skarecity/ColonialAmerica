@@ -42,7 +42,9 @@ div.tbl-rail { container: rail / inline-size; padding: 7px 28px 0 26px; }
 .tbl-rail .tbl-strip .tbl-now { stroke: var(--ink); stroke-width: 4px; vector-effect: non-scaling-stroke; }
 /* 44px high for a finger: it lies over the foot of the bars, the thumb and the years below. */
 .tbl-rail .tbl-years { position: absolute; left: -11px; top: 5px; width: calc(100% + 22px); height: 44px; margin: 0; padding: 0; appearance: none; background: none; cursor: pointer; touch-action: pan-y; }
-.tbl-rail .tbl-years:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; }
+/* The frame of the cursor ends above the numbers of the years. It is drawn on the scale, since the slider itself lies over them. */
+.tbl-rail .tbl-years:focus-visible { outline: none; }
+.tbl-rail .tbl-scale:has(.tbl-years:focus-visible)::after { content: ""; box-sizing: border-box; position: absolute; inset: 6px -10px 14px; border: 3px solid var(--ink); pointer-events: none; }
 .tbl-rail .tbl-years::-webkit-slider-runnable-track { height: 44px; background: linear-gradient(var(--lit), var(--lit)) center / calc(100% - 22px) 1px no-repeat; }
 .tbl-rail .tbl-years::-moz-range-track { height: 1px; margin: 0 11px; background: var(--lit); }
 .tbl-rail .tbl-years::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: 11px; border: 0; background: var(--ink); clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%); }
@@ -92,9 +94,13 @@ div.tbl-rail { container: rail / inline-size; padding: 7px 28px 0 26px; }
   .tbl-rail .tbl-years { top: -5px; }
   .tbl-rail .tbl-strip { top: 0; height: 15px; }
   .tbl-rail .tbl-ticks { display: none; }
+  /* Here there are no numbers below, but the line of counts comes close from above. */
+  .tbl-rail .tbl-scale:has(.tbl-years:focus-visible)::after { inset: 8px -10px 1px; }
 }
 @media (forced-colors: active) {
   .tbl-rail .tbl-years::-webkit-slider-thumb { forced-color-adjust: none; background: CanvasText; }
   .tbl-rail .tbl-years::-moz-range-thumb { forced-color-adjust: none; background: CanvasText; }
   .tbl-rail .tbl-strip path { stroke: CanvasText; }
+  /* The wood keeps its colour, so the frame has a light and a dark line: one of them can always be seen. */
+  .tbl-rail .tbl-scale:has(.tbl-years:focus-visible)::after { border-color: CanvasText; outline: 2px solid Canvas; }
 }

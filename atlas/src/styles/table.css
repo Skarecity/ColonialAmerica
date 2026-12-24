@@ -294,9 +294,10 @@
   .tbl-shelf { display: none; }
   .tbl .tbl-further { display: none; }
   .tbl .tbl-key .tbl-shelf { margin-right: 0; }
-  .tbl-key[data-open="true"] { max-height: calc(100cqh - var(--title)); overflow-y: auto; z-index: 7; }
+  /* The open key ends where the row of years begins, however high that row is: App.tsx measures it. */
+  .tbl-key[data-open="true"] { max-height: calc(100cqh - var(--title) - var(--years)); overflow-y: auto; z-index: 7; }
   .tbl-key[data-open="true"] .tbl-short { display: none; }
-  .tbl-key[data-open="true"] .tbl-shelf { display: grid; gap: 16px; padding: 14px 0 8px; overflow: visible; }
+  .tbl-key[data-open="true"] .tbl-shelf { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 14px 0 8px; overflow: visible; }
   .tbl-marks[data-on="true"] { flex-wrap: wrap; gap: 0 26px; font-size: 14.5px; }
   .tbl-list li { height: auto; min-height: 24px; white-space: normal; line-height: 19px; }
   .tbl .tbl-line { width: min(300px, 100%); line-height: 19px; padding: 3px 0; }
