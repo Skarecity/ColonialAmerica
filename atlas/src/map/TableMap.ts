@@ -212,7 +212,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
   /** Who held the ground, as it stands under a name. Where nobody lived, the land layer's own words, which name the people taken from there. */
   const holderOf = (mark: LandMark) => mark.holder ? bare(mark.holderName) : mark.holderName === 'nobody' ? mark.label.slice(mark.name.length + 2) : 'holder not known';
   /** On a phone, for the last years: the full names of these governments are wider than the name of the place, and would have to go. */
-  const SHORT: Record<string, string> = { 'Dessalines’s government in Haiti': 'Haiti', 'Toussaint Louverture’s government': 'Toussaint Louverture' };
+  const SHORT_HOLDER: Record<string, string> = { 'Dessalines’s government in Haiti': 'Haiti', 'Toussaint Louverture’s government': 'Toussaint Louverture' };
   const holderLine = (words: string | undefined) => words ? el('span', { class: 'tbl-holder', 'data-long': words.length > 28 }, words) : null;
   /** The marks whose holders the name of a place tells. Of a place in parts, only the parts that had a holder, if any had. */
   const allHeld = ({ id, kind }: PlaceRow) => layers.has('land') && kind !== 'nation' && kind !== 'town' && !GROUPS.has(id) ? underName(id, GROUND[id] ?? id, (area) => grounds.get(area)?.held) : [];
@@ -238,7 +238,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     // another, for one whose record counts something else than people, or for any place while the people are laid aside.
     const dot = el('span', { class: nation ? 'tbl-ring' : plate ? 'tbl-cross' : !showing || partner || aside || mark?.state === 'not_built' ? 'tbl-peg' : 'tbl-none' });
     const held = heldAt(place), native = ofNation(held);
-    const holder = [...new Set(allHeld(place).map(holderOf).map((words) => (narrow() && SHORT[words]) || words))].join(', ') || undefined;
+    const holder = [...new Set(allHeld(place).map(holderOf).map((words) => (narrow() && SHORT_HOLDER[words]) || words))].join(', ') || undefined;
     const name = el('div', { class: 'tbl-name', 'data-own': nation }, el('b', {}, named(place)),
       showing && when && when !== year ? el('span', { class: 'tbl-when' }, ` ${when}`) : null,
       aside ? el('span', { class: 'tbl-when tbl-families' }, near ? ` ${groupOf(aside)}, ${aside.year}` : ` ${aside.year}`) : null,

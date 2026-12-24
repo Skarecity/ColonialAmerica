@@ -4,6 +4,7 @@ import { type Server, createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import type { AddressInfo } from 'node:net';
 import { extname, join } from 'node:path';
+import { SHORT } from '../../src/map/table/where.ts';
 
 // Playwright is installed beside the project, not in it, so only what is used here is described.
 interface Box { x: number; y: number; width: number; height: number }
@@ -183,6 +184,19 @@ test('from page to page on a phone, the open place has its name, no sign lies on
     }, at.split('-')[0]!)).map((fault) => `${at}: ${fault}`));
   }
   await expect(wrong).toEqual([]);
+});
+
+test('on the map a place has its short name, on a phone too', async ({ page }) => {
+  for (const [width, height] of [[1440, 900], [390, 844]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('about:blank');
+    await page.goto(`${home}#map-1788`);
+    await ready(page);
+    const names = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll<HTMLElement>('.tbl-pins .tbl-name[data-id]')].map((name) => [name.dataset.id!, name.querySelector('b')!.textContent])));
+    const short = Object.entries(SHORT).filter(([id]) => id in names);
+    await expect(short.map(([id]) => id)).toContain('santo_domingo');
+    await expect(short.map(([id]) => `${id}: ${names[id]}`)).toEqual(short.map(([id, name]) => `${id}: ${name}`));
+  }
 });
 
 test('no name on the map says that a Native nation or a Maroon town was counted with an island', async ({ page }) => {
