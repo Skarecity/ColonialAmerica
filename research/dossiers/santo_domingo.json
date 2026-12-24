@@ -1,7 +1,7 @@
 {
  "id": "santo_domingo",
  "id_counter": {
-  "obs": 60,
+  "obs": 61,
   "eco": 10,
   "life": 16,
   "rel": 21,
@@ -947,6 +947,21 @@
    ],
    "verification": "read_in_source",
    "evidence": "siendo las ciudades más pobladas la capital, con 14.059 en toda su jurisdicción, Santiago de los Caballeros con 12.024, y Con- cepción de la Vega con 11.839"
+  },
+  {
+   "id": "santo_domingo/obs/061",
+   "metric": "population",
+   "group": "total",
+   "year": 1802,
+   "value": 95000,
+   "unit": "persons",
+   "scope": "Spanish part of the island",
+   "note": "An upper limit: Franklin says that the number \"did not exceed\" it in the time of Toussaint, and names nobody who counted. He uses it to argue that the Haitian census of 1824 was made up.",
+   "source_ids": [
+    "franklin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "And in the Spanish part it did not exceed 95,000"
   }
  ],
  "economy": [
@@ -2389,6 +2404,13 @@
    "citation": "Richard Lee Turits, Enslaved New World (Cambridge University Press, 2026). Abstract only.",
    "type": "secondary",
    "url": "https://consensus.app/papers/details/w:d0e3214e-5558-4430-b7a5-d9c3371c1ea0/"
+  },
+  {
+   "id": "franklin",
+   "citation": "James Franklin, The Present State of Hayti (London, 1828)",
+   "type": "secondary",
+   "ref": "ia:presentstateofha00fran",
+   "url": "https://archive.org/details/presentstateofha00fran"
   }
  ],
  "disputes": [

@@ -105,7 +105,7 @@ describe('every figure of every place file', () => {
           const [from, to] = fact.years ?? [fact.year, fact.year];
           expect(Math.max(from - year, year - to), `${fact.id} in ${year}`).toBeLessThanOrEqual(12);
           expect(reaches(fact, year), `${fact.id} in ${year}`).toBe(true);
-          expect(breaks.filter(({ places, year: at, groups, items }) => (items ? items.includes(fact.id) : places.includes(file.place.id) && (!groups || groups.includes(fact.group))) && ((to < at && year >= at) || (from >= at && year < at))), `${fact.id} in ${year} crosses a break`).toEqual([]);
+          expect(breaks.filter(({ places, year: at, groups, items }) => (items ? items.includes(fact.id) : places.includes(file.place.id) && (!groups || groups.includes(fact.group))) && ((to < at && year >= at) || (from >= at && year < at) || (from < at && at <= to && year < from))), `${fact.id} in ${year} crosses a break`).toEqual([]);
         }
       }
     }

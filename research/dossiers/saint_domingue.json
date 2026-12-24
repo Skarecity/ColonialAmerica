@@ -1,7 +1,7 @@
 {
  "id": "saint_domingue",
  "id_counter": {
-  "obs": 78,
+  "obs": 80,
   "eco": 9,
   "life": 16,
   "rel": 28,
@@ -1248,6 +1248,46 @@
    ],
    "verification": "read_in_source",
    "evidence": "Par le récenfement de l’année précédente il s’y étoittrouvé 7000. perfonnes,dont il y en avoit au moins 3000. fur lefquels on pouvoit compter"
+  },
+  {
+   "id": "saint_domingue/obs/079",
+   "metric": "population",
+   "group": "total",
+   "year": 1802,
+   "value": 375000,
+   "unit": "persons",
+   "scope": "the French part of the island",
+   "note": "Humboldt's estimate, as James Franklin reports it: 290,000 cultivators, 47,700 domestics, sailors and others, and 37,300 soldiers. The source writes the numbers in words. A later page of the same book prints 375,000 for \"the ancient French part\" in 1802.",
+   "source_ids": [
+    "franklin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The entire population in 1802, as esti- mated by M. Humboldt, was three hundred and seventy-five thousand ; of which two hundred and ninety thousand were cultivators, forty-seven thou- sand seven hundred domestics, sailors, &c. and thirty- seven thousand three hundred soldiers",
+   "more_evidence": [
+    {
+     "source_id": "franklin",
+     "evidence": "In the ancient French part was, according to Hum- boldt, about 375,000"
+    }
+   ],
+   "derived": true,
+   "formula": "number written in words in the source"
+  },
+  {
+   "id": "saint_domingue/obs/080",
+   "metric": "population",
+   "group": "total",
+   "year": 1803,
+   "value": 348000,
+   "unit": "persons",
+   "scope": "the former French colony, right after the French were driven out",
+   "note": "From a note given to Franklin by somebody who was about the person of Dessalines: 272,000 cultivators, 35,000 soldiers, and the rest domestics, artisans and a few sailors. Franklin writes \"the population of the island\", but sets it against Humboldt's 375,000, which he gives elsewhere as the French part alone. The source writes the numbers in words.",
+   "source_ids": [
+    "franklin"
+   ],
+   "verification": "read_in_source",
+   "evidence": "immediately after the expulsion of the French, and of which a note was given to me by an individual who was about the person of Dessalines at the time of his accession to the chief command, the number appears to have been about three hun- dred and forty-eight thousand, of which two hun- dred and seventy-two thousand were cultivators, thirty-five thousand soldiers, and the remainder were composed of domestics, artisans, and a few sailors",
+   "derived": true,
+   "formula": "number written in words in the source"
   }
  ],
  "economy": [

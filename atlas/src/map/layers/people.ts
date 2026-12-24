@@ -389,8 +389,7 @@ const ON_PAGE: Record<string, { item: string; year: number; figure: string }[]> 
   santo_domingo_city: [{ item: 'santo_domingo/obs/032', year: 1789, figure: '20,000 to 25,000 people, with the district around the city, estimated for 1789' }],
 };
 /** Counts of some of the people only, which stand on the page of a place for years without any figure for all: they are told, and the words still say that none was found. */
-const SOME_ON_PAGE: Record<string, { item: string; year: number; reach?: [number, number]; figure: string }[]> = {
-  saint_domingue: [{ item: 'saint_domingue/obs/046', year: 1802, reach: [1802, 1804], figure: 'about 290,000 workers on the plantations, estimated for 1802' }],
+const SOME_ON_PAGE: Record<string, { item: string; year: number; figure: string }[]> = {
   turks_islands: [{ item: 'bermuda_bahamas/obs/050', year: 1776, figure: 'about 800 salt rakers, estimated for 1776' }],
 };
 const WHOM: Record<string, string> = { african_enslaved: 'enslaved people', african_free: 'free people of colour', african_all: 'Black people, enslaved and free', mixed: 'people of mixed descent', european: 'white people' };

@@ -43,7 +43,7 @@ export function Work({ file, story, year, nameOf, placeOf, openPlace }: SectionP
       {goods.length > 0 && now.length === 0 && <p>{none}{told && ` ${told}`}<OnTheirPages {...{ file, year, nameOf, placeOf, openPlace }} what="economy" /></p>}
       {now.length > 0 && <Rows rows={now} />}
       {then.length > 0 && <details open={now.length === 0}><summary>At other times ({then.length})</summary><Rows rows={then} faint /></details>}
-      <Figures file={file} year={year} parts={['works', 'income']} />
+      <Figures file={file} year={year} parts={['needed', 'works', 'income']} />
       {(people.length > 0 || hasFigures(file, ['prices'])) && <div className="pg-work-people">
         <h4>People bought, sold and priced as property</h4>
         {people.map(({ id, yearFrom, yearTo, warn, cite }) => <p key={id} data-away={!holds({ yearFrom, yearTo } as Economy) || undefined}><strong>{span([yearFrom, yearTo])}.</strong> <Cited items={[id]} about={`people sold, ${yearFrom}`}>{cite.text}</Cited>{warn && <small>{warn}</small>}</p>)}

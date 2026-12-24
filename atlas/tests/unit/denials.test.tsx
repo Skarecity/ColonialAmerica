@@ -183,7 +183,7 @@ describe('no sentence denies a record that the atlas has', () => {
     const met = new Set<string>();
     for (let year = FIRST; year <= LAST; year++) for (const { place, state, label, elsewhere } of people.view(data, year)) {
       const [, told] = /^(.*), on (?:its|their) own page; for \d+ itself no record found$/.exec(label) ?? [];
-      if (state !== 'none' || !told) { if (state === 'none') expect(label, `${place} ${year}`).toMatch(elsewhere ? /; for \d+ itself no record found$/ : /^(no record found|a record without a usable number|about 800 salt rakers, estimated for 1776, on its own page; no record found|about 290,000 workers on the plantations, estimated for 1802, on its own page; no record found)$/); continue; }
+      if (state !== 'none' || !told) { if (state === 'none') expect(label, `${place} ${year}`).toMatch(elsewhere ? /; for \d+ itself no record found$/ : /^(no record found|a record without a usable number|about 800 salt rakers, estimated for 1776, on its own page; no record found)$/); continue; }
       const fact = populations(files.get(place)!).filter(({ id }) => HAS.people(place, year).includes(id)).find((one) => {
         const [low, high] = range(one)!.map((n) => Math.round(n).toLocaleString('en-GB')), number = low === high ? `${one.kind === 'counted' ? '' : 'about '}${low} ` : `${low} to ${high} `;
         return told.startsWith(number) && told.includes(`${one.kind === 'counted' ? 'counted in' : one.kind === 'estimated' ? 'estimated for' : 'worked out'}`) && told.includes(String(one.year)) && (one.scope === 'whole' || told.includes(`, ${one.scope}`));

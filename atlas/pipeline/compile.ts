@@ -1124,6 +1124,8 @@ class Compiler {
       if (!this.touches(mark, row)) continue;
       if (years[1] < row.year) last = Math.min(last, row.year - 1);
       if (years[0] >= row.year) first = Math.max(first, row.year);
+      // A figure for several years with the break among them is in part of the new state, so it is not carried back into the old one.
+      if (mark.kept.fact && years[0] < row.year && row.year <= years[1]) first = years[0];
     }
     return [Math.min(first, years[0]), Math.max(last, years[1])];
   }

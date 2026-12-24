@@ -17,9 +17,10 @@ export const PARTS = {
   on: { title: 'People sent on, as a share' },
   promised: { title: 'Contracts to bring captives', note: 'What was allowed, promised or claimed. None of these figures is a count of people landed.' },
   // Work
+  needed: { title: 'People needed for the work' },
   works: { title: 'Sugar works, plantations and herds' },
   income: { title: 'Incomes' },
-  prices: { title: 'People bought, sold and priced as property', note: 'These are prices of people, in the money of the source.' },
+  prices: { title: 'People bought, sold and priced as property', note: 'These are prices of people, in the money or goods of the source.' },
   // Trade
   terms: { title: 'Prices, weights and debts' },
   // Rule from Europe
@@ -28,7 +29,7 @@ export const PARTS = {
 } satisfies Record<string, { title: string; note?: string }>;
 export type Part = keyof typeof PARTS;
 export const IN = {
-  people: ['some', 'lives', 'free', 'houses'], moved: ['on', 'promised'], work: ['works', 'income', 'prices'], trade: ['terms'], rule: ['taxes', 'land'],
+  people: ['some', 'lives', 'free', 'houses'], moved: ['on', 'promised'], work: ['needed', 'works', 'income', 'prices'], trade: ['terms'], rule: ['taxes', 'land'],
 } satisfies Record<string, Part[]>;
 
 /** By the metric: the scope is printed after the words. */
@@ -86,7 +87,7 @@ const BY_RECORD: Record<string, [Part, string]> = {
   'flow_slave_trade/obs/056': ['on', 'Sold to French buyers, of the captives newly landed'],
   'flow_slave_trade/obs/074': ['promised', 'What the French Guinea Company said it had delivered under the whole contract'],
 
-  'santo_domingo/obs/038': ['works', 'Enslaved workers needed for one large water-powered mill'],
+  'santo_domingo/obs/038': ['needed', 'Enslaved workers needed for one large water-powered mill'],
   'santo_domingo/obs/039': ['works', 'Cost of building and equipping one large water-powered mill'],
   'flow_sugar/obs/068': ['works', 'Sugar made in a year for each enslaved person, on one model estate'],
   'jamaica/obs/056': ['income', 'How unequal incomes were, from 0, where all have the same, to 1, where one person has everything'],
