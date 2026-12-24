@@ -22,12 +22,12 @@ export interface Goods { list: { id: string; name: string; years: Span[]; lines:
 export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
   const some = (part: Piece['part'], people: number, kind: Piece['kind'] = 'counted'): Piece => ({ part, low: people, high: people, kind, year: 1788 });
   const one = (part: Piece['part'], people = 1000, kind: Piece['kind'] = 'counted') => block([some(part, people, kind)], people > 1000 ? 3 : 1)!;
-  const native = () => svg('svg', { viewBox: '0 0 34 12', width: 34, height: 12, class: 'tbl-cuts tbl-taken' }, svg('path', { d: Array.from({ length: 8 }, (_, i) => `M${1 + i * 4} 1v10`).join('') }));
+  const native = () => svg('svg', { viewBox: '0 0 34 12', width: 34, height: 12, class: 'tbl-cuts tbl-taken', 'aria-hidden': 'true' }, svg('path', { d: Array.from({ length: 8 }, (_, i) => `M${1 + i * 4} 1v10`).join('') }));
   const row = (mark: Node | Node[], ...text: (Node | string)[]) => el('li', {}, el('span', { class: 'tbl-sample' }, ...[mark].flat()), el('span', {}, ...text));
-  const strokes = (wide = 130) => svg('svg', { viewBox: `0 0 ${wide} 12`, width: wide, height: 12, class: 'tbl-cuts' }, svg('path', { d: Array.from({ length: Math.floor(wide / 4.4) }, (_, i) => `M${1 + i * 4 + Math.floor(i / 10) * 4} 1v10`).join('') }));
-  const threads = (wide = 160) => svg('svg', { viewBox: `0 0 ${wide} 14`, width: wide, height: 14, class: 'tbl-skein' }, svg('path', { d: Array.from({ length: 6 }, (_, i) => `M0 7C10 7 11 ${2 + i * 2} 24 ${2 + i * 2}H${wide}`).join('') }));
+  const strokes = (wide = 130) => svg('svg', { viewBox: `0 0 ${wide} 12`, width: wide, height: 12, class: 'tbl-cuts', 'aria-hidden': 'true' }, svg('path', { d: Array.from({ length: Math.floor(wide / 4.4) }, (_, i) => `M${1 + i * 4 + Math.floor(i / 10) * 4} 1v10`).join('') }));
+  const threads = (wide = 160) => svg('svg', { viewBox: `0 0 ${wide} 14`, width: wide, height: 14, class: 'tbl-skein', 'aria-hidden': 'true' }, svg('path', { d: Array.from({ length: 6 }, (_, i) => `M0 7C10 7 11 ${2 + i * 2} 24 ${2 + i * 2}H${wide}`).join('') }));
   // Without WebGL the lines are plain: the frame says so in `data-flat`, and the key shows what is really on the map.
-  const sample = (sculpted: Element, d: string, name: string) => el('span', {}, el('span', { class: 'tbl-sculpted' }, sculpted), el('span', { class: 'tbl-plain' }, svg('svg', { viewBox: '0 0 44 14', width: 44, height: 14, class: name }, svg('path', { d }))));
+  const sample = (sculpted: Element, d: string, name: string) => el('span', {}, el('span', { class: 'tbl-sculpted' }, sculpted), el('span', { class: 'tbl-plain' }, svg('svg', { viewBox: '0 0 44 14', width: 44, height: 14, class: name, 'aria-hidden': 'true' }, svg('path', { d }))));
   const people = (wide?: number) => sample(strokes(wide), 'M2 7H42', 'tbl-cuts'), sugar = (wide?: number) => sample(threads(wide), 'M0 7H44', 'tbl-skein');
   const either = (sculpted: string, plain: string) => [el('span', { class: 'tbl-sculpted' }, sculpted), el('span', { class: 'tbl-plain' }, plain)];
   const swatch = (color: string, punch = 0, claimed = false) => el('i', { class: 'tbl-metal', style: `--metal:${color}`, 'data-punch': punch, 'data-claimed': claimed });
@@ -55,7 +55,7 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
     ] },
     { layer: 'trade', about: 'Key to Trade', marks: [
       line(people(), 'People brought from Africa.', ...either('A stroke is 100 landed in an average year, by SlaveVoyages’ model.', 'Wider: more landed in an average year, by SlaveVoyages’ model.'), el('span', { class: 'tbl-native-taken' }, native(), ' Native people taken captive')),
-      line(el('span', { class: 'tbl-goods' }, sugar(64), menu), 'Goods shipped away.', ...either(`A thread is ${number(THREAD)} tonnes a year. Hatched: estimated. Dashed: worked out. Dotted: weight unknown, not small. Two threads apart: sold on. Hair: one island of a group. Fainter: another year.`, 'The wider, the more. Hatched: estimated, and widened so that it shows. Dashed: weight unknown or worked out, or sold on. Hair: one island of a group. Fainter: another year.')),
+      line(el('span', { class: 'tbl-goods' }, sugar(64), menu), 'Goods shipped away.', ...either(`A thread is ${number(THREAD)} tonnes a year. Hatched: estimated. Dashed: worked out. Dotted: weight unknown, not small. Two threads apart: sold on. Thin line: one island of a group. Fainter: another year.`, 'The wider, the more. Hatched: estimated, and widened so that it shows. Dashed: weight unknown or worked out, or sold on. Thin line: one island of a group. Fainter: another year.')),
     ] },
     { layer: 'land', about: 'Key to Land', marks: [
       list(...Object.keys(METAL).map(crown), row(swatch(OWN), 'Native, Maroon'), row(swatch(OTHER), 'Others, named'), row(swatch(METAL.spain!.color, 0, true), 'Only claimed, by the crown of that colour'), row(el('i', { class: 'tbl-metal tbl-blurred' }), 'Blurred edge: we infer where it ran')),

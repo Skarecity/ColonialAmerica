@@ -214,7 +214,7 @@ function Plot({ at, part, year, label, pick, children }: { at: Layout; part: Lay
         </g>
       ))}
       <line className="pg-people-base" x1={at.left} x2={at.width - 10} y1={part.base} y2={part.base} />
-      {at.years.map((tick) => <text key={tick} x={at.x(tick)} y={part.base + FOOT - 5} textAnchor="middle">{tick}</text>)}
+      {at.years.map((tick) => { const late = at.x(tick) + 17 > at.width; return <text key={tick} x={late ? at.width : at.x(tick)} y={part.base + FOOT - 5} textAnchor={late ? 'end' : 'middle'}>{tick}</text>; })}
       {inside && <line className="pg-people-now" x1={x} x2={x} y1={TOP - 4} y2={part.base} />}
       <text className="pg-people-now-year" x={early ? Math.max(at.left, x - 16) : Math.min(at.width - 10, x + 16)} y={12} textAnchor={early ? 'start' : 'end'}>
         {inside ? year : year < at.first ? `${year} is earlier than this chart` : `${year} is later than this chart`}

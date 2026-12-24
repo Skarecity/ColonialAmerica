@@ -27,9 +27,8 @@
 .pg-card { display: grid; gap: 10px; }
 .pg-card h3:first-child { margin-top: 4px; }
 .pg-card tr[data-away] td b, .pg-card tr[data-away] .tbl-swatch { opacity: .72; }
-.pg-card td :is(b, button) { white-space: nowrap; }
-/* In the narrow column a long source goes on the next line; it never pushes the figure off the page. */
-.pg-card td small, .pg-card td .pg-kind { white-space: normal; }
+/* In the narrow column a long amount or source goes on the next line; it never pushes the figure off the page. */
+.pg-card td b, .pg-card td small, .pg-card td .pg-kind { white-space: normal; }
 .pg-card th { min-width: 9.5em; overflow-wrap: break-word; }
 .pg-page h2 { overflow-wrap: break-word; }
 .pg-page h2 small { font-size: .72em; }

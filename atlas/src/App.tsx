@@ -29,7 +29,7 @@ export function App() {
 
 function Table({ data }: { data: AtlasData }) {
   const { year, place, layers, good } = useAtlas();
-  const [subject, setSubject] = useState<Subject | null>(null), [flat, setFlat] = useState(false);
+  const [subject, setSubject] = useState<Subject | null>(null), [flat, setFlat] = useState(false), [tries, setTries] = useState(0);
   const frame = useRef<HTMLElement>(null), host = useRef<HTMLDivElement>(null), map = useRef<TableMap | null>(null);
   const scene = useMemo(() => sceneAt(data, year, good), [data, year, good]);
   const paged = place !== null || subject !== null;
@@ -57,16 +57,16 @@ function Table({ data }: { data: AtlasData }) {
   }, []);
 
   useEffect(() => {
-    const made = mountMap(host.current!, data, { open: (id) => atlas.open(id), about: (next) => { atlas.close(); setSubject(next); }, kind: (kind) => setFlat(kind === 'flat') });
+    const made = mountMap(host.current!, data, { open: (id) => atlas.open(id), about: (next) => { atlas.close(); setSubject(next); }, kind: (kind) => setFlat(kind === 'flat'), again: () => setTries((n) => n + 1) });
     map.current = made;
     cover();
     const watch = new ResizeObserver(cover);
     for (const part of [frame.current!, ...frame.current!.querySelectorAll('.tbl-title, .tbl-key')]) watch.observe(part);
     return () => { watch.disconnect(); made.dispose(); map.current = null; };
-  }, [data, cover]);
-  useEffect(() => map.current?.setScene(scene, layers), [scene, layers]);
+  }, [data, cover, tries]);
+  useEffect(() => map.current?.setScene(scene, layers), [scene, layers, tries]);
   useLayoutEffect(cover, [paged, cover]);
-  useEffect(() => { if (!subject) map.current?.select(place); }, [place, subject]);
+  useEffect(() => { if (!subject) map.current?.select(place); }, [place, subject, tries]);
 
   const close = useCallback(() => { if (atlas.get().place) atlas.close(); setSubject(null); }, []);
   // The whole document listens, since the cursor may be nowhere once a place is opened from the search.

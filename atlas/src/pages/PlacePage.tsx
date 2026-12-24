@@ -5,6 +5,7 @@ import { type AtlasData, loadAtlas, loadPlace } from '../data/load.ts';
 import * as people from '../map/layers/people.ts';
 import type { Economy, PageFact, PlaceFile, PlaceRow } from '../model/data.ts';
 import { isUnread, lookOf } from '../model/rules.ts';
+import { NARROW, useCovers, useNarrow } from '../ui/covers.ts';
 import { atlas } from '../ui/state.ts';
 import { Cited, SourceContext } from './cite.tsx';
 import { type Ground, groundOf, hasPage, type Held, heldIn, RULE, whoseLand } from './held.ts';
@@ -148,7 +149,7 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
             const when = span(fact.years ?? [fact.year, fact.year]);
             return <tr key={fact.id} data-away={fact.year !== year || undefined}>
               <th scope="row"><i className={`tbl-swatch tbl-${SWATCHES[fact.group] ?? 'undivided'}`} data-kind={lookOf(fact)} />{label}{part && <small>{part}</small>}</th>
-              <td><Cited items={[fact.id]} about={[label, part, when].filter(Boolean).join(', ')}><b>{fact.unit === 'people' ? amount(fact)!.replace(/ people$/, '') : amount(fact)}</b></Cited><small><KindMark kind={fact.kind} model={fact.model} unread={isUnread(fact)} />, {when}</small></td>
+              <td><Cited items={[fact.id]} about={[label, part, when].filter(Boolean).join(', ')}><b>{fact.unit === 'people' ? amount(fact)!.replace(/ people$/, '') : amount(fact)!.replace(/(\d) (?!to )/, '$1\u00a0')}</b></Cited><small><KindMark kind={fact.kind} model={fact.model} unread={isUnread(fact)} />, {when}</small></td>
             </tr>;
           })}</tbody></table>
         : group ? <p>People: {mark!.label}. No figure for {place.name} alone was found near {year}. See <PlaceLink row={group} open={openPlace} mark="." /></p>
@@ -287,12 +288,6 @@ async function loadAll(id: string, given: AtlasData | undefined, named: (place: 
   return { id, at: 'ready', file, story, data };
 }
 
-/** On a narrow screen the page is a sheet from below, as in table.css. */
-const NARROW = '(max-width: 1199px)';
-const useNarrow = () => useSyncExternalStore(
-  (changed) => { const query = matchMedia(NARROW); query.addEventListener('change', changed); return () => query.removeEventListener('change', changed); },
-  () => matchMedia(NARROW).matches, () => false);
-
 /** `data`: the atlas's loaded files, if the caller has them. Without them the page loads its own copy. */
 export function PlacePage({ id, year, data }: { id: string; year: number; data?: AtlasData }) {
   const [state, setState] = useState<State>({ id, at: 'loading' });
@@ -310,6 +305,7 @@ export function PlacePage({ id, year, data }: { id: string; year: number; data?:
     return () => { live = false; };
   }, [id, data, tries]);
 
+  useCovers(page, narrow && wide);
   // Whoever opened the page is remembered first, and gets the focus back when it closes.
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;

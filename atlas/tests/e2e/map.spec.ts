@@ -344,6 +344,62 @@ test('the place that is open stays in view when its page is widened, and the map
   }
 });
 
+test('a page read in full on a phone leaves nothing behind it that the Tab key could reach', async ({ page }) => {
+  await noWebGL(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${home}#barbados-1788`);
+  await ready(page);
+  const behind = () => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.tbl-switch, .map-list button, .tbl-zoom button')].filter((part) => { part.focus(); return document.activeElement === part; }).length);
+  await expect(await behind()).toBeGreaterThan(100);
+  await page.locator('.tbl-close', { hasText: 'Read on' }).click();
+  await expect(page.locator('.tbl-page[data-full="true"]')).toHaveCount(1);
+  await expect(await behind()).toBe(0);
+  await page.locator('.tbl-close', { hasText: 'Close' }).click();
+  await expect(page.locator('.tbl-page')).toHaveCount(0);
+  await expect(await behind()).toBeGreaterThan(100);
+});
+
+test('what counts closes with Escape, and only that', async ({ page }) => {
+  await noWebGL(page);
+  await page.goto(`${home}#barbados-1788`);
+  await ready(page);
+  await page.locator('.tbl-counts summary').click();
+  await expect(page.locator('.tbl-counts[open]')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.tbl-counts[open]')).toHaveCount(0);
+  await expect(page.locator('.tbl-counts summary')).toBeFocused();
+  await expect(page.locator('.tbl-page')).toHaveCount(1);
+});
+
+test('without the pictures of the ground the places come as a list that can be read, and the map can be asked for again', async ({ page }) => {
+  await noWebGL(page);
+  // A picture that never arrives, as on a line that breaks. The page is told so, and reports nothing as an error of its own.
+  await page.addInitScript(() => {
+    const decode = HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode = function (this: HTMLImageElement) { return (window as { mended?: boolean }).mended ? decode.call(this) : Promise.reject(new Error('no picture')); };
+  });
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(home);
+    await page.evaluate(() => { (window as { mended?: boolean }).mended = false; });
+    await page.evaluate(() => location.reload());
+    await expect(page.locator('.tbl-failed')).toBeVisible({ timeout: 15_000 });
+    const entry = page.locator('.map-list button[data-id="barbados"]');
+    await entry.focus();
+    const look = await page.evaluate(() => { const { color, backgroundColor } = getComputedStyle(document.activeElement!), wood = getComputedStyle(document.querySelector('.tbl')!).color; return [color === wood, backgroundColor]; });
+    await expect(look).toEqual([true, 'rgba(0, 0, 0, 0)']);
+    await entry.click();
+    await expect(page.locator('.tbl-page h2').first()).toHaveText('Barbados');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.tbl-page')).toHaveCount(0);
+    await page.evaluate(() => { (window as { mended?: boolean }).mended = true; });
+    await page.locator('.tbl-failed button').click();
+    await ready(page);
+    await expect(page.locator('.tbl-failed')).toHaveCount(0);
+    await expect(await places(page).then((names) => names.length)).toBeGreaterThan(40);
+  }
+});
+
 test('the slider runs through every year with all layers on and nothing fails', async ({ page }) => {
   await noWebGL(page);
   await page.goto(home);

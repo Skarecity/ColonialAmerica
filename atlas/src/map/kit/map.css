@@ -14,4 +14,5 @@
   /* The list lies unseen behind the map, which shows where the focus is. It comes into view if no map can be drawn. */
   .map-list { position: absolute; inset: 0; overflow: auto; }
   .map-kit:not([data-state="failed"]) > .map-list { opacity: 0; }
+  .map-kit[data-state="failed"] > :is(canvas, .map-stage) { display: none; }
 }

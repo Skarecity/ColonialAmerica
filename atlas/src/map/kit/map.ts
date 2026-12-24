@@ -93,6 +93,8 @@ export function createMap(container: HTMLElement, options: MapOptions) {
     if (areas) stage.setAreas(areas);
     for (const { ribbon } of ribbons.values()) stage.setRibbon(ribbon);
     const here = stage;
+    // Whoever waits for `full` hears of it there. The map itself does without the finer ground.
+    here.full.catch(() => {});
     here.ready.then(() => redraw(), (error) => {
       if (here.kind === '3d') fallBack(error); else { container.dataset.state = 'failed'; failed(error); }
     });

@@ -27,6 +27,8 @@ export interface MapEvents {
   about?(subject: Subject): void;
   /** The map has fallen back to its flat form, or told for the first time which form it has. */
   kind?(kind: '3d' | 'flat'): void;
+  /** No map could be drawn, and the reader asks for another try: throw this one away and mount a new one. */
+  again?(): void;
 }
 export interface TableMap {
   setScene(scene: Scene, layers: ReadonlySet<Layer>): void;
@@ -487,7 +489,11 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
   const watch = new ResizeObserver(() => { if (gone) return; room(); if (was && was.narrow !== narrow()) flush(); });
   watch.observe(host);
 
-  map.ready.then(() => { if (!gone) { ready = true; on.kind?.(map.kind); room(); stand(); begin(); } }, () => { host.dataset.failed = 'true'; });
+  map.ready.then(() => { if (!gone) { ready = true; on.kind?.(map.kind); room(); stand(); begin(); } }, () => {
+    // Without a picture of the ground the kit shows its list of places in place of the map.
+    host.querySelector('.map-list')!.prepend(el('div', { class: 'tbl-failed', role: 'alert' }, el('p', {}, 'The map could not be drawn. Its places are listed here.'),
+      el('button', { type: 'button', class: 'tbl-button', onclick: () => on.again?.() }, 'Try again')));
+  });
   void map.full.then(() => { if (!gone) pins.settle(); }, () => {});
   if (import.meta.env.MODE !== 'production') Object.assign(host, { atlasMap: { map, pins } });
 
@@ -507,7 +513,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
       if (spot) void map.flyTo({ lon: spot[0], lat: spot[1] }, { width: Math.min(map.view.width, narrow() ? 5 : 7.5) });
     },
     roof(pixels) { map.roof(pixels); },
-    setPadding(padding, now = padding) { covers = whole(now); cover(whole(padding)); room(); },
+    setPadding(padding, now = padding) { covers = whole(now); host.style.setProperty('--roof', `${covers.top}px`); cover(whole(padding)); room(); },
     get kind() { return map.kind; },
     dispose() {
       if (gone) return;

@@ -231,7 +231,13 @@ export function TimeSlider({ coverage, data }: { coverage: Coverage; data: Atlas
   return (
     <div className="tbl-rail">
       <div className="tbl-railhead">
-        <details className="tbl-counts">
+        <details className="tbl-counts" onKeyDown={(event) => {
+          // This Escape is for the card, not for the page that is open beside it.
+          if (event.key !== 'Escape' || !event.currentTarget.open) return;
+          event.preventDefault();
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector('summary')!.focus();
+        }}>
           <summary data-none={total(records) === 0 || undefined}>
             <span className="tbl-told"><strong>{year}</strong> <InTwoLengths full={sentence(count)} brief={sentence(count, true)} /></span>
             <span className="tbl-tally" data-apart={records.people !== undefined || undefined}>

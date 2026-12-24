@@ -4,6 +4,7 @@ import { type AtlasData, loadPlace, loadTrade } from '../data/load.ts';
 import type { PlaceFile } from '../model/data.ts';
 import { type OpenSource, Cited, SourceContext } from '../pages/cite.tsx';
 import { itemsOf, KindMark, SourceDrawer } from '../pages/SourceDrawer.tsx';
+import { useCovers, useNarrow } from '../ui/covers.ts';
 import type { Subject } from './TableMap.ts';
 import { CrossingsPanel } from './layers/CrossingsPanel.tsx';
 import type { Crossing } from './layers/crossings.ts';
@@ -21,6 +22,7 @@ export function AboutPage({ subject, scene, data, openPlace, about, close }: Pro
   const title = useRef<HTMLHeadingElement>(null), page = useRef<HTMLElement>(null);
   const { name, body } = contents({ subject, scene, data, openPlace, about }, setItems);
 
+  useCovers(page, useNarrow() && full);
   // A reader on the keyboard is taken to the page, and back to where they were when it closes.
   useEffect(() => { page.current!.scrollTop = 0; setFull(false); setItems(null); if (document.activeElement?.matches(':focus-visible')) title.current!.focus({ preventScroll: true }); }, [subject]);
   useEffect(() => {
