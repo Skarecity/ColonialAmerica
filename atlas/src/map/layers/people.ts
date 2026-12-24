@@ -63,7 +63,7 @@ function markOf(entry: Entry, index: Map<string, Entry>, year: number): PeopleMa
 /**
  * A total goes with the groups beside it only where no other total of the place stands nearer to one of them in time. If it does not, they are
  * two counts, and the nearer to the year stands alone, the total at the same distance. Nor do groups stand beside a total of another year that
- * is smaller than they are together. Maroons and the nations of the interior are in no count of the colony, and stay.
+ * is clearly smaller than they are together. Maroons and the nations of the interior are in no count of the colony, and stay.
  */
 function oneCount(facts: MapFact[], all: MapFact[], year: number): { facts: MapFact[]; apart?: true } {
   const total = facts.find(isTotal);
@@ -71,7 +71,9 @@ function oneCount(facts: MapFact[], all: MapFact[], year: number): { facts: MapF
   if (!total || groups.every((group) => group.year === total.year)) return { facts };
   const between = (a: MapFact, b: MapFact) => Math.abs(a.year - b.year), away = (fact: MapFact) => Math.abs(fact.year - year);
   const apart = groups.some((group) => all.some((other) => isTotal(other) && range(other) && between(other, group) < between(total, group)));
-  const over = groups.reduce((sum, group) => sum + range(group)![0], 0) > range(total)![1];
+  const [low, high] = range(total)!, sum = groups.reduce((all, group) => all + range(group)![0], 0);
+  // Not for a rounding: the 11,300 people of the Bahamas in 1789 are the "about 11,000" of 1788, and the enslaved among them stay named.
+  const over = sum > high && sum > low * 1.05;
   const nearer = groups.every((group) => away(total) < away(group) || (apart && away(total) === away(group)));
   if (nearer && (apart || over)) return { facts: facts.filter((fact) => !groups.includes(fact)) };
   if (over) return { facts: facts.filter((fact) => fact !== total) };

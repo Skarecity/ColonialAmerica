@@ -171,7 +171,21 @@ describe('people: nobody stands twice', () => {
     for (const year of [1762, 1764]) expect(mark('cuba', year), String(year)).not.toHaveProperty('total');
     // The Maroons of the mountains are in no count of Jamaica, so they neither make the groups more than everyone nor go away with them.
     expect(mark('jamaica', 1680).total).toMatchObject({ value: 18068 });
+    // 18,068 people of 1673 are more than either end of the 15,198 to 17,298 of 1670.
     expect(groupsOf(mark('jamaica', 1668))).toEqual([]);
+  });
+
+  test('a rounding takes no group away: the enslaved people of the Bahamas in 1788 and of the Danish islands in 1796 stay named', () => {
+    // 11,300 people of 1789 beside "about 11,000", and 36,693 of 1797 beside 36,657.
+    expect(groupsOf(mark('bahamas', 1788))).toEqual(['african_all 1789', 'european 1789']);
+    expect(mark('bahamas', 1788).total).toMatchObject({ value: 11000, year: 1788 });
+    expect(groupsOf(mark('danish_west_indies', 1796))).toEqual(['african_enslaved 1797', 'african_free 1797', 'european 1797']);
+    expect(mark('danish_west_indies', 1796).total).toMatchObject({ value: 36657, year: 1796 });
+    // A made-up place, a hair on either side of five in a hundred.
+    for (const [people, named] of [[1050, true], [1051, false]] as const) {
+      const m = markOf(atlasOf([place()], [fact({ group: 'total', value: 1000, year: 1700 }), fact({ group: 'african_enslaved', value: people, year: 1702 })]), 'isle', 1700);
+      expect([m.parts.length > 0, m.total?.value], String(people)).toEqual([named, 1000]);
+    }
   });
 
   test('Puerto Rico from 1798: the three groups of 1802 are everyone, so no group of 1787 stands beside them', () => {
@@ -417,15 +431,15 @@ describe('people: every year of the slider', () => {
         const least = (f: MapFact): number => f.value ?? f.low!, whole = due.map((id) => byId.get(id)!).find((f) => f.group === 'total' && f.basis === 'people' && !f.scope.startsWith('only '));
         const inIt = due.map((id) => byId.get(id)!).filter((f) => f !== whole && f.basis === 'people' && !/Maroon|of the interior/.test(f.scope));
         if (missing.length > 0) {
-          const alone = missing.every((f) => inIt.includes(f)) && missing.length === inIt.length && m.total !== undefined;
-          const tooFew = missing.length === 1 && missing[0] === whole && inIt.reduce((sum, f) => sum + least(f), 0) > (whole!.value ?? whole!.high!);
+          const alone = missing.every((f) => inIt.includes(f)) && missing.length === inIt.length && m.total !== undefined, sum = inIt.reduce((all, f) => all + least(f), 0);
+          const tooFew = missing.length === 1 && missing[0] === whole && sum > (whole!.value ?? whole!.high!) * 1.05;
           expect(alone || tooFew, `${m.place} ${year}: ${missing.map(({ id }) => id).join()}`).toBe(true);
           expect(inIt.some((f) => f.year !== whole!.year), `${m.place} ${year}`).toBe(true);
           if (alone) for (const f of missing) expect(Math.abs(whole!.year - year), `${m.place} ${year}`).toBeLessThanOrEqual(Math.abs(f.year - year));
         }
-        // Whatever stands side by side adds up: the groups are never more than the total named with them, but for rounding within one count.
+        // Whatever stands side by side adds up: the groups are never more than the total named with them, but for a rounding.
         if (m.total?.basis === 'people' && inIt.some((f) => f.year !== whole!.year)) {
-          expect(inIt.filter((f) => items.has(f.id)).reduce((sum, f) => sum + least(f), 0), `${m.place} ${year}`).toBeLessThanOrEqual(m.total.high);
+          expect(inIt.filter((f) => items.has(f.id)).reduce((sum, f) => sum + least(f), 0), `${m.place} ${year}`).toBeLessThanOrEqual(Math.max(m.total.high, m.total.low * 1.05));
         }
         const dated = shown.some((p) => p.basis === 'people') ? shown.filter((p) => p.basis === 'people') : shown;
         const states = { exact: dated.some((p) => p.when === 'exact'), near: dated.length > 0 && dated.every((p) => p.when === 'near') };
