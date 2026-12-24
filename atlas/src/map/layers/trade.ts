@@ -64,10 +64,20 @@ const NAMED_IN_SOURCE: Record<string, { part?: string; kind?: string; from?: str
   'leeward_islands/flw/009': { kind: 'rum' },
   'martinique_guadeloupe/flw/011': { kind: 'syrup' },
   'saint_domingue/flw/017': { kind: 'syrup' },
+  'jamaica/flw/012': { from: 'Great Britain' },
 };
 /** The customs figures of the British sugar run take in Scotland from 1755 on. */
 const WITH_SCOTLAND = /^flow_sugar\/ser\/british_sugar_customs_1699_1775\/17(5[5-9]|[67]\d)$/;
-const namedIn = (id: string): (typeof NAMED_IN_SOURCE)[string] | undefined => (WITH_SCOTLAND.test(id) ? { to: 'England and Scotland' } : NAMED_IN_SOURCE[id]);
+/** Lines that end at England on the map, where the source counts what came into Great Britain, Scotland included. */
+const GREAT_BRITAIN = new Set([
+  ...['001', '002', '003', '004', '022'].map((n) => `flow_sugar/flw/${n}`), 'barbados/flw/012', 'ceded_islands/flw/009', 'ceded_islands/flw/015', 'guianas/flw/008', 'guianas/flw/009',
+  ...['013', '014', '016'].map((n) => `jamaica/flw/${n}`), ...['013', '014', '015', '016'].map((n) => `leeward_islands/flw/${n}`),
+]);
+const INTO_GREAT_BRITAIN = /^flow_sugar\/ser\/dominica_sugar_into_great_britain_/;
+function namedIn(id: string): (typeof NAMED_IN_SOURCE)[string] | undefined {
+  if (WITH_SCOTLAND.test(id)) return { to: 'England and Scotland' };
+  return GREAT_BRITAIN.has(id) || INTO_GREAT_BRITAIN.test(id) ? { ...NAMED_IN_SOURCE[id], to: 'Great Britain' } : NAMED_IN_SOURCE[id];
+}
 /** Where the goods went, when the source counts more than the place at the end of the line. */
 export const boughtBy = ({ id }: Pick<RouteMark, 'id'>): string | undefined => namedIn(id)?.to;
 

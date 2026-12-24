@@ -69,6 +69,28 @@ describe('one line, as the map gets it', () => {
     for (const year of [1755, 1760, 1775]) expect([boughtBy(line(year)), titleOf(line(year))], `${year}`).toEqual(['England and Scotland', 'Sugar from the British West Indies to England and Scotland']);
   });
 
+  it('says Great Britain where the source counts Great Britain, and only there', () => {
+    // England on the map is where the line ends; "imported into Great Britain" takes in Scotland.
+    const root = join(import.meta.dirname, '../../../research/dossiers');
+    type Row = { id: string; text: string; evidence: string };
+    const dossiers = new Map<string, { flows: Row[]; series?: Record<string, { about: string }> }>();
+    const dossier = (id: string) => { if (!dossiers.has(id)) dossiers.set(id, JSON.parse(readFileSync(join(root, `${id}.json`), 'utf8'))); return dossiers.get(id)!; };
+    let named = 0;
+    for (const flow of data.flows.flows.filter(({ from, to }) => from === 'england' || to === 'england')) {
+      const [year] = flow.drawn[0] ?? []; if (year === undefined) continue;
+      const m = view(data, year, null).find(({ item }) => item === flow.id); if (!m) continue;
+      const [of, kind, name] = flow.id.split('/') as [string, string, string];
+      const row = kind === 'ser' ? undefined : dossier(of).flows.find(({ id }) => id === flow.id)!;
+      const [said, whole] = row ? [row.text, `${row.text} ${row.evidence}`] : [dossier(of).series![name]!.about, dossier(of).series![name]!.about];
+      const title = titleOf(m);
+      // The customs run has its own words, "England and Scotland", in the test above.
+      if (/\b(to|into|from) Great Britain|Great Britain took in/i.test(said)) expect(title, flow.id).toMatch(/ (to|from) Great Britain( |$)/);
+      if (title.includes('Great Britain')) { expect(whole, flow.id).toMatch(/Great\.? ?Britain|Great BrU? ?tain/); named += 1; if (flow.to === 'england') expect(boughtBy(m), flow.id).toBe('Great Britain'); }
+    }
+    expect(named).toBeGreaterThan(20);
+    expect(titleOf(mark(1788, 'flow_sugar/flw/001'))).toBe('Sugar from Jamaica to Great Britain');
+  });
+
   it('carries the caution of the record', () => {
     expect(only(BARBADOS_1730, 1730).warn).toMatch(/^Not a count/);
     expect(mark(1801, 'guianas/flw/008')).not.toHaveProperty('warn');
