@@ -21,7 +21,7 @@ import { Relations } from './sections/Relations.tsx';
 import { Sources } from './sections/Sources.tsx';
 import { Timeline } from './sections/Timeline.tsx';
 import { Trade } from './sections/Trade.tsx';
-import { hasGoodsIn } from './sections/trade-ribbons.ts';
+import { asOne, hasGoodsIn, the, toldWithin } from './sections/trade-ribbons.ts';
 import { Unknown } from './sections/Unknown.tsx';
 import { Voices } from './sections/Voices.tsx';
 import { Work } from './sections/Work.tsx';
@@ -140,6 +140,7 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
   const facts = useMemo(() => cardPeople(file, year, (mark?.parts ?? []).map(({ item }) => item)), [file, year, mark]);
   const cut = cutOff(peopleOf(file).rows, year);
   const goods = mainGoods(file, year);
+  const inside = toldWithin(file, year, ['from', 'to', 'made'], (id) => placeOf(id)?.partOf, 'of');
   const group = mark?.with ? placeOf(mark.with) : undefined;
   const nation = place.kind === 'nation';
   return <section className="pg-card" aria-labelledby="pg-card-title">
@@ -160,6 +161,8 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
       {goods.length > 0
         ? <p>Main goods and trades in {year}: {goods.map((row, i) => <span key={row.id}>{i > 0 && ' '}<Cited items={[row.id]} about={row.commodity}>{row.commodity}{i < goods.length - 1 ? ',' : '.'}</Cited></span>)}</p>
         : hasGoodsIn(file, year) ? <p>We have no summary of the main goods and trades for {year}. What is on record is under Trade.</p>
+        : inside.length > 0 ? <p>Main goods and trades: no record found for {asOne(place.name)} in {year}. There {inside.length > 1 ? 'are records' : 'is a record'} for that year on the page{inside.length > 1 && 's'} of {inside.map((id, i) => <span key={id}>
+            {i > 0 && (i === inside.length - 1 ? ' and ' : ' ')}<PlaceLink row={placeOf(id)!} name={the(placeOf(id)!.name)} open={openPlace} mark={i < inside.length - 2 ? ',' : i === inside.length - 1 ? '.' : ''} /></span>)}</p>
         : <p>Main goods and trades: no record found for {year}.</p>}
     </>}
     <p className="pg-status">{!place.built

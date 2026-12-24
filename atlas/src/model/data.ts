@@ -4,7 +4,7 @@ import type { Basis, Cite, Fact, Flow, Tie } from './types.ts';
 /**
  * Source ids in these files carry their dossier, `barbados/ligon1657`, because two dossiers may use one short name for two books.
  * The sources themselves, and the passages (`evidence`), are only in the files under `place` and `trade`: what the map shows about
- * a place is there in full, under the same item id. For a flow, open the file of the end that is `built`; if neither is, of either.
+ * a place is there in full, under the same item id. A flow is in the files of both its ends.
  */
 export interface Source {
   id: string;
@@ -294,7 +294,7 @@ export interface PageData {
 }
 
 /**
- * place/<id>.json. For a place that is not built it holds only facts, events and flows that no built place tells.
+ * place/<id>.json. For a place that is not built it holds only what the built places say of it: facts, events, and flows from it or to it.
  *
  * What the dossiers tell of a whole group of islands (its laws, a gap in all its records) is on the page of the group, which `partOf`
  * names, and not on the pages of the islands: say there "of the Leeward Islands together" and lead on to it. A group's own page is a
@@ -304,6 +304,13 @@ export interface PlaceFile extends PageData {
   place: PlaceRow;
   summary?: string;
   countedWith?: CountedWith[];
+  /** Trades of a region on this page, by their `overlap`, and those `of` places within it that may count some of the same goods. A list has the one or the other. */
+  sameGoods?: { overlap: string; of: string[] }[];
+  /**
+   * For a region: the places within it whose own pages tell of goods sent out (`from`) or brought in (`to`), as shipments or as figures over the
+   * years, or of goods made there and ships that called (`made`). `of` are the years that those records are for, and `years` those for which they may speak.
+   */
+  tradeWithin?: { place: string; way: 'from' | 'to' | 'made'; of: Span[]; years: Span[] }[];
   /** The passages behind the rows of holdings.json that tell who held this place. */
   land?: { cites: Record<string, FullCite> };
 }

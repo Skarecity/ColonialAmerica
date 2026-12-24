@@ -7,13 +7,12 @@ import { Cited } from '../cite.tsx';
 import { amount, KindMark, span } from '../SourceDrawer.tsx';
 import type { SectionProps } from '../types.ts';
 import {
-  away, beside, cautionsByYear, closest, cutShipment, FIGURE_SAYS, goodName, groupBy, isGoods, isShipment, type Measure, measureName, measures, metricOf, nearerFigure, nearestFigures, ownRecord, partOf, REACH, type Ribbon, ribbons, type Series, shipped,
-  tellsOf, underCautions, type Way, weight, whenOf, yearsIn,
+  asOne, away, beside, cautionsByYear, closest, cutShipment, FIGURE_SAYS, goodName, groupBy, isGoods, isShipment, leftOut, type Measure, measureName, measures, metricOf, nearerFigure, nearestFigures, ownRecord, partOf, REACH, type Ribbon, ribbons, type Series, shipped,
+  tellsOf, the, toldWithin, underCautions, type Way, weight, whenOf, yearsIn,
 } from './trade-ribbons.ts';
 import './Trade.css';
 
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
-const the = (name: string) => (/^(The|Foreign) /.test(name) ? `${name.startsWith('The') ? '' : 'the '}${lower(name)}` : /^Bahamas$|\b(islands|indies|guianas|states|caribbean)\b/i.test(name) ? `the ${name}` : name);
 const listed = (words: string[]) => (words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`);
 const itemsOf = (record: { id: string; also?: { id: string }[] }) => [record.id, ...(record.also ?? []).map(({ id }) => id)];
 
@@ -29,17 +28,22 @@ const WAYS: [Way, string, string][] = [
   ['on', 'Sold on again', 'These goods had already been shipped once. This is their second journey, so it is never added to the first.'],
 ];
 
-export function Trade({ file, year, nameOf, openPlace }: SectionProps) {
+const MOVED = { out: 'sent out', in: 'brought in' };
+
+export function Trade({ file, year, nameOf, placeOf, openPlace }: SectionProps) {
   const rows = ribbons(file, year);
   const all = measures(file);
   const figures = shipped(all);
   const near = figures.filter(({ fact }) => away(fact, year) <= REACH);
   const far = rows.length === 0 && near.length === 0 ? closest(file, year) : null;
   const { only: joint, also } = countedTogether(file, year);
-  if (rows.length === 0 && !far && all.length === 0 && joint.size === 0) return null;
   const here = file.place.name;
-  // Where the record has a figure for a group only, we say that none is found for this place alone.
-  const alone = (...moved: string[]) => ([...joint.values()].some((some) => [...some].some((what) => moved.some((word) => what.includes(word)))) ? ` for ${the(here)} alone` : '');
+  /** The places within this one that have a record of goods moved in one of these ways, which only their own pages tell. */
+  const inside = (...moved: string[]) => toldWithin(file, year, moved.map((word) => (word === MOVED.out ? 'from' : 'to')), (id) => placeOf(id)?.partOf);
+  if (rows.length === 0 && !far && all.length === 0 && joint.size === 0 && inside(MOVED.out, MOVED.in).length === 0) return null;
+  // Where the record has a figure for a group only, we say that none is found for this place alone, and of a group that none is found for all of it.
+  const alone = (...moved: string[]) => ([...joint.values()].some((some) => [...some].some((what) => moved.some((word) => what.includes(word)))) ? ` for ${the(here)} alone`
+    : inside(...moved).length > 0 ? ` for ${asOne(here)}` : '');
   const inReach = (fact: PageFact) => away(fact, year) <= REACH;
   // A chart that has nothing near the year is folded, and stands after all that has.
   const drawn = all.flatMap((measure) => measure.charts.map((series) => ({ measure, series })));
@@ -57,11 +61,22 @@ export function Trade({ file, year, nameOf, openPlace }: SectionProps) {
   // The first amount in hundredweight, in the order of the page. The title of a chart explains the word by itself.
   const first = [...WAYS.flatMap(([way]) => rows.filter((row) => row.way === way).map(({ flow }) => flow)), ...(charted.some(({ series: { unit } }) => inFull(unit) !== unit) ? [] : lone)]
     .find(({ unit }) => inFull(unit) !== unit)?.id;
+  // The ways of which no shipment is in the list, and among them those of which the section has no figure either.
+  const unlisted = (['out', 'in'] as const).filter((way) => !rows.some(({ flow }) => (way === 'out' ? flow.from : flow.to) === file.place.id));
+  const within = inside(...unlisted.filter((way) => !near.some((figure) => figure.way === way)).map((way) => MOVED[way]));
+  const besides = leftOut(file, year);
+  /** The shipments of the list that figures for all that came in count already, in the same unit: "sugar from Jamaica and Barbados". */
+  const parts = (facts: PageFact[]) => {
+    const some = rows.filter(({ flow }) => facts.some(({ metric, unit, holds }) => metric.endsWith('_imported') && flow.unit === unit && holds?.includes(flow.id)));
+    return some.length > 0 ? `${lower(goodName(some[0]!.flow.good))} from ${listed(some.map(({ other }) => the(nameOf(other))))}` : '';
+  };
+  /** A figure for all that came in of a good is no nearer record of what one place sent, where several sent it. */
+  const isOneOfSome = ({ flow: { good, to }, other }: Ribbon) => to === file.place.id && (rows.some((row) => row.flow.good === good && row.flow.to === to && row.other !== other) || besides.some((one) => one.good === good && one.from));
   const label = ({ flow, way, other }: Ribbon) => `${flow.unit === 'vessels' ? 'Ships' : goodName(flow.good)} ${flow.to === other ? 'to' : 'from'} ${the(nameOf(other))}${way === 'on' ? ', sold on' : ''}`;
   return (
     <section className="pg-trade">
       <h3>Trade</h3>
-      {file.flows.some(({ good }) => !isGoods(good)) && <p className="pg-trade-note">People who came, were brought or were taken away are not goods, and are not in this list: <button type="button" className="tbl-link" onClick={() => toPeople()}>see People</button>.</p>}
+      {file.flows.some(({ good }) => !isGoods(good)) && <p className="pg-trade-note">People who came, were brought or were taken away are not goods, and are not in this list: <span className="pg-keep"><button type="button" className="tbl-link" onClick={() => toPeople()}>see People</button>.</span></p>}
       {WAYS.map(([way, title, note]) => {
         const some = rows.filter((row) => row.way === way);
         if (some.length === 0) return null;
@@ -71,35 +86,60 @@ export function Trade({ file, year, nameOf, openPlace }: SectionProps) {
           {underCautions(some, ({ flow }) => flow.warn).map(({ id, warn, records }) => <Fragment key={id}>
             {warn && <SharedCaution warn={warn} of={records.length} />}
             {[...groupBy(records, ({ flow }) => flow.good)].map(([good, list]) => <ul key={good} className="pg-good">
-              {list.map((row) => <RibbonRow key={row.flow.id} row={row} label={label(row)} year={year} first={first} nearer={nearerFigure(row, below, year)} warned={warn !== undefined} twins={twins(row.flow)} />)}
+              {list.map((row) => <RibbonRow key={row.flow.id} row={row} label={label(row)} year={year} first={first} nearer={isOneOfSome(row) ? null : nearerFigure(row, below, year)} warned={warn !== undefined} twins={twins(row.flow)} />)}
             </ul>)}
           </Fragment>)}
+          <LeftOut some={besides.filter((one) => one.way === way)} nameOf={nameOf} openPlace={openPlace} />
         </div>;
       })}
       {rows.length > 0 && <Key rows={rows} here={the(here)} />}
-      {rows.length + near.length > 0 && (['out', 'in'] as const).filter((way) => !rows.some(({ flow }) => (way === 'out' ? flow.from : flow.to) === file.place.id)).map((way) => {
-        const moved = way === 'out' ? 'sent out' : 'brought in';
+      {rows.length + near.length > 0 && unlisted.map((way) => {
+        const moved = MOVED[way];
         const cut = cutShipment(file, year, way);
         return <p key={way} className="pg-trade-note">{near.some((figure) => figure.way === way) ? `What was ${moved} near ${year} is in the figures below.`
           : cut ? `No record found${alone(moved)}, for ${year}, of how much was ${moved}. The nearest, for ${span([cut.yearFrom, cut.yearTo])}, does not stand for this year: too much changed in between.`
           : `No record found${alone(moved)}, within ${REACH} years of ${year}, of how much was ${moved}.`}</p>;
       })}
       {far && <p>No record of a shipment{alone('sent out', 'brought in')} found {away(far.record, year) > REACH ? `within ${REACH} years of ${year}` : `for ${year}`}. The nearest is for {span(far.years)}: <Cited items={itemsOf(far.record)} about={`${far.what}, ${span(far.years)}`}>{lower(far.what)}</Cited>.{away(far.record, year) <= REACH && ' It does not stand for this year: too much changed in between.'}</p>}
-      {rows.length + near.length + joint.size === 0 && !far && <p>No record found of goods sent out or brought in.</p>}
+      {rows.length + near.length + joint.size === 0 && !far && <p>No record found{alone('sent out', 'brought in')} of goods sent out or brought in.</p>}
+      {within.length > 0 && <p>There {within.length > 1 ? 'are records' : 'is a record'} near {year} on the page{within.length > 1 && 's'} of <Places ids={within} mark="." nameOf={nameOf} openPlace={openPlace} /></p>}
       {[...also].map(([place, what]) => <p key={place}>Also counted in one figure with others: {listed([...what])}. <button type="button" className="tbl-link" onClick={() => openPlace(place)}>See {the(nameOf(place))}</button></p>)}
       {[...joint].map(([place, what]) => <p key={place}>Counted only together with others, not for {the(here)} alone: {listed([...what])}. <button type="button" className="tbl-link" onClick={() => openPlace(place)}>See {the(nameOf(place))}</button></p>)}
       {rows.length > 0 && <RibbonTable rows={rows} label={label} first={first} twins={twins} />}
-      {charted.map(({ measure, series }) => <div key={`${measure.metric} ${series.unit}`} className="pg-series"><h4>{titleOf(measure, series)}</h4><Chart name={measure.name} series={series} year={year} others={false} above={above} /></div>)}
+      {charted.map(({ measure, series }) => <div key={`${measure.metric} ${series.unit}`} className="pg-series"><h4>{titleOf(measure, series)}</h4><Chart name={measure.name} series={series} year={year} others={false} above={above} parts={parts} /></div>)}
       <Others measures={left} year={year} first={first} open={drawn.length === 0 || nearestInTable} />
       {folded.map(({ measure, series }) => <details key={`${measure.metric} ${series.unit}`} className="pg-twin">
         <summary><h4>{titleOf(measure, series)}</h4> <small>{yearsIn(series.facts)}</small></summary>
-        <div className="pg-series"><Chart name={measure.name} series={series} year={year} others={beside(file, measure, series, year)} above={above} /></div>
+        <div className="pg-series"><Chart name={measure.name} series={series} year={year} others={beside(file, measure, series, year)} above={above} parts={parts} /></div>
       </details>)}
     </section>
   );
 }
 
 const titleOf = ({ name }: Measure, { unit }: Series) => `${name}${unit !== 'vessels' ? `, in ${inFull(unit)}` : ''}`;
+
+type Links = Pick<SectionProps, 'nameOf' | 'openPlace'>;
+/** Places in a sentence, each a way to its page, which opens at the same year. `mark` ends the list. No comma or stop is free to begin a line: as in PlaceLink, a long
+ *  name, which may break over two lines, takes it inside. */
+function Places({ ids, mark, nameOf, openPlace }: Links & { ids: string[]; mark: string }) {
+  const names = ids.map((id) => the(nameOf(id)));
+  // One name is itself a list with commas: "Dominica, St Lucia, St Vincent, Grenada and Tobago".
+  const between = names.length > 1 && names.some((name) => name.includes(',')) ? ';' : ',';
+  return <>{names.map((name, i) => {
+    const stop = i === ids.length - 1 ? mark : i === ids.length - 2 && between === ',' ? '' : between;
+    const long = name.length > 28;
+    return <Fragment key={ids[i]}>{i > 0 && (i === ids.length - 1 ? ' and ' : ' ')}<span className={long ? undefined : 'pg-keep'}><button type="button" className="tbl-link" onClick={() => openPlace(ids[i]!)}>{name}{long && stop}</button>{!long && stop}</span></Fragment>;
+  })}</>;
+}
+
+/** What stands on the page of a region or of an island in it, and may be a part or the whole of a trade in the list. */
+function LeftOut({ some, ...links }: Links & { some: ReturnType<typeof leftOut> }) {
+  if (some.length === 0) return null;
+  const one = some.length === 1 && some[0]!.others.length === 1;
+  return <p className="pg-trade-note">{one ? 'Another record may cover some of the same trade, so it is not in this list' : 'Other records may cover some of the same trade, so they are not in this list'}: {some.map(({ good, years, from, others }, i) => <Fragment key={`${good} ${years.join()}`}>
+    {i > 0 && ' '}{lower(goodName(good))} of {span(years)} {from ? 'from' : 'to'} <Places ids={others} mark={i < some.length - 1 ? ';' : '.'} {...links} />
+  </Fragment>)} {one ? 'The page of that place gives the amount.' : 'The pages of those places give the amounts.'}</p>;
+}
 
 /** A caution that the next few records share, said once over them. */
 const SharedCaution = ({ warn, of }: { warn: string; of: number }) => <p className="pg-trade-note">The next {of} figures share this caution. {warn}</p>;
@@ -179,8 +219,9 @@ const short = (n: number) => (n >= 1e6 ? `${n / 1e6} million` : n.toLocaleString
 
 const [HEIGHT, TOP, FOOT] = [158, 12, 132];
 
-/** `others`: the section has another record of these goods near the year, so the chart speaks of itself alone. `above`: the shipment that has the same figure. */
-function Chart({ name, series: { facts, lines }, year, others, above }: { name: string; series: Series; year: number; others: boolean; above: (fact: PageFact) => PageFlow | undefined }) {
+/** `others`: the section has another record of these goods near the year, so the chart speaks of itself alone. `above`: the shipment that has the same figure. `parts`: the
+ *  shipments of the list that a figure takes in. */
+function Chart({ name, series: { facts, lines }, year, others, above, parts }: { name: string; series: Series; year: number; others: boolean; above: (fact: PageFact) => PageFlow | undefined; parts: (facts: PageFact[]) => string }) {
   const hatch = useId();
   const spans = facts.flatMap((fact) => fact.years ?? [fact.year]);
   const [first, last] = [Math.min(...spans), Math.max(...spans)];
@@ -191,6 +232,7 @@ function Chart({ name, series: { facts, lines }, year, others, above }: { name: 
   const byId = new Map(facts.map((fact) => [fact.id, fact]));
   const near = nearestFigures(facts, year);
   const [told, now] = [near.flatMap((fact) => above(fact) ?? []), near.filter((fact) => !above(fact))];
+  const inside = parts(now);
   const ticks = y.ticks(3);
   const cautions = cautionsByYear(facts);
   const warned = new Set(cautions.flatMap(({ records }) => records));
@@ -200,6 +242,7 @@ function Chart({ name, series: { facts, lines }, year, others, above }: { name: 
         {told.length > 0 && `The figure${told.length > 1 ? 's' : ''} for ${yearsIn(told)} ${told.length > 1 ? 'are' : 'is'} in the list above.`}
         {now.map((fact, i) => <span key={fact.id} data-away={away(fact, year) > 0 || undefined}>{(i > 0 || told.length > 0) && ' '}
           <Cited items={itemsOf(fact)} about={`${name}, ${fact.year}`}><b>{figure(fact, 'number not known')}</b>, {yearsOf(fact)}{scopeOf(fact) && `, ${scopeOf(fact)}`}, <Kind of={fact} /></Cited></span>)}</p>
+      {inside && <p className="pg-trade-note">The {inside}, in the list above, is part of this figure.</p>}
       <div className="pg-line" aria-hidden="true">
         <div className="pg-line-y" style={{ width: `${Math.max(...ticks.map((tick) => short(tick).length))}ch`, height: HEIGHT }}>{ticks.map((tick) => <span key={tick} style={{ top: y(tick) }}>{short(tick)}</span>)}</div>
         <svg width="100%" height={HEIGHT}>

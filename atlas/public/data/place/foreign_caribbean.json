@@ -1,0 +1,22 @@
+{
+"place": {"id":"foreign_caribbean","name":"Foreign Caribbean islands","also":["Danish, Dutch and English islands"],"kind":"colony","lon":-64.22,"lat":17.86,"page":"card","active":[1671,1804],"built":false,"partial":true},
+"facts": [],
+"lines": [],
+"flows": [
+{"id":"puerto_rico_trinidad/flw/008","good":"manufactures","from":"foreign_caribbean","to":"puerto_rico","yearFrom":1765,"yearTo":1765,"per":"year","value":319955,"unit":"pesos","leg":"resale","legal":"smuggled","kind":"estimated","warn":"Not a trade record: the royal inspector O'Reilly multiplied the people he had counted by a set cost of clothes, such as 10 pesos for a free man and 14 for a free woman.","overlap":"manufactures-foreign_caribbean-puerto_rico_trinidad-cloth","cite":{"item":"puerto_rico_trinidad/flw/008","text":"O'Reilly worked out what the clothes of Puerto Rico's people must cost each year. Almost all came through smugglers, Dutch and English as well as Danish. An estimate from headcounts, not a trade record.","evidence":"160,958 799 13,756 319,955 Nota: Que no está comprendido en la cuenta anteceden- te el importe de la pólvora","note":"O'Reilly names Curaçao, St Eustatius, St Thomas, St Croix and the nearby English islands, and gives no split. Do not add this to any Danish, Dutch or British total.","sourceIds":["puerto_rico_trinidad/tapia"],"verification":"read_in_source","more":[{"sourceId":"puerto_rico_trinidad/tapia","evidence":"El tra- to ilícito se hace con los holandeses de Curazao y San Eusta- quio, dinamarqueses, de Santo Thomas y Santa Cruz, ingle- ses de las Islas inmediatas, y muchos de esta nación que hay avecindados en las de Dinamarca"}]}},
+{"id":"martinique_guadeloupe/flw/011","good":"molasses_rum","from":"martinique_guadeloupe","to":"foreign_caribbean","yearFrom":1787,"yearTo":1788,"per":"year","value":2400000,"unit":"French lb","tonnes":[1174.8,1175.5],"leg":"first","legal":"smuggled","kind":"estimated","warn":"A round estimate, since nobody could count goods that were smuggled.","overlap":"molasses_rum-martinique_guadeloupe-foreign_caribbean-guadeloupe","cite":{"item":"martinique_guadeloupe/flw/011","text":"From Guadeloupe alone, in 1787 to 1788: syrup smuggled to English, Dutch and Danish islands. The source does not split the three.","evidence":"2.400.000 livres furent vendues en contrebande dans les îles anglaises, hollandaises et danoises, pour la somme de 1.500.000 francs","sourceIds":["martinique_guadeloupe/satineau"],"verification":"read_in_source"}},
+{"id":"puerto_rico_trinidad/flw/007","good":"other","from":"puerto_rico","to":"foreign_caribbean","yearFrom":1765,"yearTo":1765,"per":"year","value":117376,"unit":"pesos","leg":"first","legal":"smuggled","kind":"estimated","warn":"A royal inspector’s reckoning of a hidden trade in five towns only, so the whole island sold more; it is an average of five years that he does not name, and 1765 is the year of his report.","overlap":"other-puerto_rico_trinidad-foreign_caribbean-five_towns","cite":{"item":"puerto_rico_trinidad/flw/007","text":"What five towns of Puerto Rico (San Germán, Añasco, Ponce, Coamo and Guayama) sold illegally. The buyers were Danish, Dutch and English together; the total is not split by nation.","evidence":"Total impor- te en los cin- co pueblos. Pesos. 29.752 117,376","note":"O'Reilly names Curaçao, St Eustatius, St Thomas, St Croix and the nearby English islands, and gives no split. Do not add this to any Danish, Dutch or British total.","sourceIds":["puerto_rico_trinidad/tapia"],"verification":"read_in_source","more":[{"sourceId":"puerto_rico_trinidad/tapia","evidence":"El tra- to ilícito se hace con los holandeses de Curazao y San Eusta- quio, dinamarqueses, de Santo Thomas y Santa Cruz, ingle- ses de las Islas inmediatas, y muchos de esta nación que hay avecindados en las de Dinamarca"}]}}
+],
+"ties": [],
+"life": [],
+"economy": [],
+"motherCountry": [],
+"events": [],
+"quotes": [],
+"disputes": [],
+"gaps": [],
+"sources": [
+{"id":"martinique_guadeloupe/satineau","citation":"Maurice Satineau, Histoire de la Guadeloupe sous l'Ancien Régime, 1635-1789 (Paris, 1928); prints the 1699, 1730 and 1739 censuses","type":"secondary","url":"https://archive.org/details/SatineauQ23009944"},
+{"id":"puerto_rico_trinidad/tapia","citation":"Alejandro Tapia y Rivera (ed.), Biblioteca histórica de Puerto-Rico (Puerto Rico, 1854), a collection of old reports and letters","type":"primary","url":"https://archive.org/details/bibliotecahistor00tapi"}
+]
+}

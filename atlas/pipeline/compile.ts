@@ -626,6 +626,9 @@ const holds = (whole: { overlap?: string }, part: { within: string[] }): boolean
 
 const isOfPeople = ({ shown }: KeptFact | KeptFlow): boolean => 'basis' in shown && shown.basis !== 'not_people';
 
+/** The years for which a shipment may speak on a page. */
+const speaksFor = ({ yearFrom, yearTo, reach }: PageFlow): Span => reach ?? [Math.max(yearFrom - REACH, FIRST), Math.min(yearTo + REACH, LAST)];
+
 /**
  * The years of a run share one name, and a total holds only those years that lie in its own. The people of a town in 1749 are named within
  * a count of 1739 so that the map never carries both into one year, but the older number does not hold the younger.
@@ -990,9 +993,7 @@ class Compiler {
     if (!a.goods.some((good) => b.goods.includes(good))) return false;
     const [flow, second] = [a.kept.flow ?? b.kept.flow, a.kept.flow && b.kept.flow];
     if (flow && second) {
-      // Two named parts of one trade, such as raw and white sugar, may stand side by side.
-      const parts = flow.from === second.from && flow.to === second.to && [flow, second].every(({ overlap }) => overlap.split('-').length > 3);
-      return flow.leg === second.leg && !parts && !this.unlike(flow, second) && this.meetsAtSea(flow.from, second.from) && this.meetsAtSea(flow.to, second.to);
+      return this.isOneTrade(flow, second);
     }
     const fact = one ?? other;
     const step = one ? a.step : b.step;
@@ -1001,6 +1002,13 @@ class Compiler {
     const end = endOf(fact.scope, this.rules);
     if (step === 'in') return this.atlas.meets(flow.to, fact.place) && (end?.way !== 'from' || this.meetsAtSea(flow.from, end.place));
     return step === flow.leg && this.atlas.meets(flow.from, fact.place) && (end === undefined || end.way === 'from' || this.meetsAtSea(flow.to, end.place));
+  }
+
+  /** True when two lines of one good may count the same goods: they are at the same step, and their ends meet. */
+  private isOneTrade(a: PageFlow, b: PageFlow): boolean {
+    // Two named parts of one trade, such as raw and white sugar, may stand side by side.
+    const parts = a.from === b.from && a.to === b.to && [a, b].every(({ overlap }) => overlap.split('-').length > 3);
+    return a.leg === b.leg && !parts && !this.unlike(a, b) && this.meetsAtSea(a.from, b.from) && this.meetsAtSea(a.to, b.to);
   }
 
   /** Where a line starts. Its name may be finer than its first place: `sugar-cuba-spain-havana` is what the port of Havana sent. */
@@ -1541,10 +1549,37 @@ class Compiler {
     }));
   }
 
-  /** Whether the page of `place`, one end of a flow, tells that flow. */
-  isToldAt(place: string, from: string, to: string): boolean {
-    const isBuilt = (id: string): boolean => this.built.some((dossier) => dossier.id === this.atlas.get(id).dossier);
-    return isBuilt(place) || !(isBuilt(from) || isBuilt(to));
+  /**
+   * Trades on the page of `here` that one record gives for a region and another for a place within it, where some year may have both. Barbados
+   * sent some of the sugar that the customs in England counted for all the British islands, so a list has the one or the other.
+   */
+  private sameGoods(here: string, flows: PageFlow[]): NonNullable<PlaceFile['sameGoods']> {
+    const goods = flows.filter(({ good }) => !MOVED_PEOPLE.includes(good));
+    const other = ({ from, to }: PageFlow): string => (from === here ? to : from);
+    const inOneYear = (a: Span, b: Span): boolean => a[0] <= b[1] && b[0] <= a[1];
+    const pairs = goods.flatMap((wide) => goods
+      .filter((part) => part.good === wide.good && this.atlas.regionsOf(other(part)).has(other(wide)) && this.isOneTrade(wide, part) && inOneYear(speaksFor(wide), speaksFor(part)))
+      .map((part) => ({ overlap: wide.overlap, part: part.overlap })));
+    return [...groupBy(pairs, ({ overlap }) => overlap)].map(([overlap, of]) => ({ overlap, of: unique(of.map(({ part }) => part)).sort() })).sort((a, b) => byText(a.overlap, b.overlap));
+  }
+
+  /** The places within a region that sent out, took in or made goods, each with the years that its records are for and those for which they may speak on its own page. */
+  private tradeWithin(region: string): NonNullable<PlaceFile['tradeWithin']> {
+    const isIn = (place: string): boolean => this.atlas.regionsOf(place).has(region);
+    const { facts, flows } = this.figures(
+      this.facts.filter(({ shown }) => isIn(shown.place) && shown.basis === 'not_people' && shown.show === 'line'),
+      this.flows.filter(({ shown: { good, from, to } }) => !MOVED_PEOPLE.includes(good) && (isIn(from) || isIn(to))),
+    );
+    const ends = [
+      ...flows.flatMap((flow) => (['from', 'to'] as const).filter((way) => isIn(flow[way])).map((way) => ({ place: flow[way], way, of: [flow.yearFrom, flow.yearTo] as Span, years: speaksFor(flow) }))),
+      ...facts.flatMap(({ metric, place, year, years: [from, to] = [year, year] }) => (/_imported$/.test(metric) ? ['to' as const] : /_(exported|reexported)$|^exports_value$/.test(metric) ? ['from' as const] : /_made$|^ships$/.test(metric) ? ['made' as const] : [])
+        .map((way) => ({ place, way, of: [from, to] as Span, years: [from - REACH, to + REACH] as Span }))),
+    ];
+    const joined = (all: Span[]): Span[] => spans(unique(all.flatMap(([from, to]) => Array.from({ length: to - from + 1 }, (_, i) => from + i))).filter((year) => year >= FIRST && year <= LAST).sort((a, b) => a - b));
+    return [...groupBy(ends, ({ place, way }) => `${place} ${way}`).values()].map((some) => {
+      const { place, way } = must(some[0], 'an empty group');
+      return { place, way, of: joined(some.map(({ of }) => of)), years: joined(some.map(({ years }) => years)) };
+    }).sort((a, b) => byText(a.place, b.place) || byText(a.way, b.way));
   }
 
   /** The pages of all built places, and a part of a page for any other place that they say something about. */
@@ -1569,8 +1604,8 @@ class Compiler {
       const data = {
         ...this.figures(
           this.facts.filter(({ shown }) => shown.place === place.id),
-          // A flow is told in full at each end that has a page. England's file holds only what no such page tells.
-          this.flows.filter(({ shown: { from, to } }) => (from === place.id || to === place.id) && this.isToldAt(place.id, from, to)),
+          // A flow is told in full at each of its ends, so that neither page says that there is no record of it.
+          this.flows.filter(({ shown: { from, to } }) => from === place.id || to === place.id),
         ),
         // From other dossiers come only the relations in which this place's people are a party, not each one that mentions it.
         ties: [...(parts?.ties ?? []), ...(tied ?? []).flatMap((dossier) => this.ties(dossier, ({ parties }) => names(parties.join('. '))))].filter(isOwn).sort((a, b) => a.yearFrom - b.yearFrom || byId(a, b)),
@@ -1584,10 +1619,12 @@ class Compiler {
       const held = rows && { cites: Object.fromEntries(unique(rows.flatMap(({ cites }) => cites)).filter((id) => !there.has(id)).sort().map((id) => [id, this.holdingCite(id)])) };
       if (!home && data.facts.length + data.flows.length + data.events.length === 0 && !held) continue;
       const counted = home ? this.countedWith(place) : [];
+      const [sameGoods, tradeWithin] = [this.sameGoods(place.id, data.flows), this.tradeWithin(place.id)];
       const page = tidy({
         place: home ? row : { ...row, partial: true as const },
         summary: isHome && home.summary ? forReaders(home.summary, this.names) : undefined,
         ...data, countedWith: counted.length > 0 ? counted : undefined, land: held,
+        sameGoods: sameGoods.length > 0 ? sameGoods : undefined, tradeWithin: tradeWithin.length > 0 ? tradeWithin : undefined,
       });
       pages.set(place.id, { ...page, sources: this.sourcesOf(page) });
     }
@@ -1647,7 +1684,7 @@ class Compiler {
     const flows = (['from', 'to'] as const).flatMap((way) => this.flows.filter((kept) => {
       const { shown, years } = kept;
       const own = this.flows.some((other) => other.shown.good === shown.good && other.shown[way] === place.id && meets(other.years, years));
-      return regions.has(shown[way]) && isThere(years) && !own && this.isToldAt(shown[way], shown.from, shown.to) && shares(kept, shown[way]);
+      return regions.has(shown[way]) && isThere(years) && !own && shares(kept, shown[way]);
     }).map(({ shown, years }): CountedWith => ({ place: shown[way], item: shown.id, of: shown.good, way, years })));
     const key = ({ item: _item, ...rest }: CountedWith): string => JSON.stringify(rest);
     return [...groupBy([...figures, ...flows], key).values()].flatMap(([first]) => first ?? [])

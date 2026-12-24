@@ -29,6 +29,12 @@ export function partOf(flow: PageFlow): string | null {
   return PARTS[part] ?? 'a part of this trade only';
 }
 
+/** A name inside a sentence: `the Leeward Islands`, but `Barbados`, and `Tortola and the Virgin Islands`. */
+export const the = (name: string): string => (/^(The|Foreign) /.test(name) ? `${name.startsWith('The') ? '' : 'the '}${name.charAt(0).toLowerCase()}${name.slice(1)}`
+  : !/ and /.test(name) && /^Bahamas$|\b(islands|indies|guianas|states|caribbean|homelands)\b/i.test(name) ? `the ${name}` : name);
+/** A region, as against the places within it. One name goes on after a comma: "West Indies, islands not named". A name that is a list of places means all of them. */
+export const asOne = (name: string): string => `${the(name.replace(/, islands not named$/, ''))} ${/ and /.test(name) ? 'together' : 'as a whole'}`;
+
 export type Way = 'out' | 'in' | 'on';
 export interface Ribbon {
   flow: PageFlow;
@@ -62,21 +68,56 @@ export function away(record: PageFact | PageFlow, year: number): number {
   return Math.max(from - year, year - to, 0);
 }
 
-/** The records to show for a year: for each good and each pair of places the nearest within 12 years, and nothing twice. */
-export function ribbons(file: PlaceFile, year: number): Ribbon[] {
+interface Row { flow: PageFlow; gap: number; whole: boolean }
+
+/**
+ * The records to show for a year: for each good and each pair of places the nearest within 12 years, and nothing twice. `out` are those from
+ * or to another place that may cover some of the same trade as one that is shown.
+ */
+function chosen(file: PlaceFile, year: number): { rows: Row[]; out: PageFlow[] } {
   const goods = file.flows.filter((flow) => isGoods(flow.good));
   const near = [...groupBy(goods, (flow) => flow.overlap).values()].flatMap((same) => nearestOf(same, year));
   const held = new Set(near.flatMap((flow) => flow.holds ?? []));
-  const rows: { flow: PageFlow; gap: number; whole: boolean }[] = [];
-  for (const flows of groupBy(near, (flow) => [flow.good, flow.from, flow.to, flow.leg].join(' ')).values()) {
-    const free = flows.filter((flow) => !held.has(flow.id));
-    const gap = Math.min(...free.map((flow) => away(flow, year)));
+  const route = (flow: PageFlow) => [flow.good, flow.from, flow.to, flow.leg].join(' ');
+  const free: Row[] = [];
+  for (const flows of groupBy(near, route).values()) {
+    const all = flows.filter((flow) => !held.has(flow.id));
+    const gap = Math.min(...all.map((flow) => away(flow, year)));
     const whole = flows.some((flow) => away(flow, year) < gap);
-    for (const flow of free) if (away(flow, year) === gap) rows.push({ flow, gap, whole });
+    for (const flow of all) if (away(flow, year) === gap) free.push({ flow, gap, whole });
   }
+  // A record for a region may cover the trade of an island in it, so the two never stand side by side: the nearer to the year stands, and of two
+  // equally near the one for the region.
+  const partsOfRegion = (flow: PageFlow) => file.sameGoods?.find(({ overlap }) => overlap === flow.overlap)?.of ?? [];
+  const rows: Row[] = [];
+  for (const row of [...free].sort((a, b) => a.gap - b.gap || partsOfRegion(b.flow).length - partsOfRegion(a.flow).length))
+    if (!rows.some(({ flow }) => partsOfRegion(flow).includes(row.flow.overlap) || partsOfRegion(row.flow).includes(flow.overlap))) rows.push(row);
+  // Of what is left out, too, the nearest is named, which is what the page of the other place shows for this year.
+  const told = new Set(rows.map(({ flow }) => route(flow)));
+  const out = [...groupBy(near.filter((flow) => !told.has(route(flow))), route).values()].flatMap((flows) => {
+    const gap = Math.min(...flows.map((flow) => away(flow, year)));
+    return flows.filter((flow) => away(flow, year) === gap);
+  });
+  return { rows, out };
+}
+
+const wayOf = (flow: PageFlow, here: string): Way => (flow.leg !== 'first' ? 'on' : flow.from === here ? 'out' : 'in');
+
+/** What the list of a year leaves out because some of that trade may be in it already, by the way it went, the good and the years. */
+export function leftOut(file: PlaceFile, year: number): { way: Way; good: string; years: Span; from: boolean; others: string[] }[] {
+  const here = file.place.id;
+  const groups = groupBy(chosen(file, year).out, (flow) => [wayOf(flow, here), flow.from === here, flow.good, flow.yearFrom, flow.yearTo].join(' '));
+  return [...groups.values()].map(([flow, ...more]) => ({
+    way: wayOf(flow!, here), good: flow!.good, years: yearsOf(flow!), from: flow!.from !== here, others: [...new Set([flow!, ...more].map(({ from, to }) => (from === here ? to : from)))],
+  })).sort((a, b) => goodName(a.good).localeCompare(goodName(b.good)) || a.years[0] - b.years[0] || a.years[1] - b.years[1]);
+}
+
+/** The records to show for a year, each with its place in the list and the look of its ribbon. */
+export function ribbons(file: PlaceFile, year: number): Ribbon[] {
+  const { rows } = chosen(file, year);
   return rows.map(({ flow, gap, whole }): Ribbon => {
     const out = flow.from === file.place.id;
-    const base = { flow, gap, whole, way: flow.leg === 'first' ? (out ? 'out' as const : 'in' as const) : 'on' as const, other: out ? flow.to : flow.from };
+    const base = { flow, gap, whole, way: wayOf(flow, file.place.id), other: out ? flow.to : flow.from };
     const weights = rows.filter((row) => row.flow.good === flow.good && scaled(row.flow)).map((row) => row.flow.tonnes![0]);
     if (!scaled(flow) || weights.length === 1) return { ...base, look: range(flow) ?? flow.low ?? flow.high ? 'plain' : 'unknown' };
     return { ...base, look: 'scale', height: Math.max(2, (flow.tonnes![0] / Math.max(...weights)) * TALLEST) };
@@ -198,6 +239,13 @@ export function ownRecord(file: PlaceFile, { of, way, years }: CountedWith): boo
   const same = (record: PageFact | PageFlow) => { const [from, to] = yearsOf(record); return from <= years[1] && years[0] <= to; };
   return file.facts.some((fact) => fact.basis === 'not_people' && fact.show === 'line' && metrics.includes(fact.metric) && same(fact))
     || file.flows.some((flow) => metrics.includes(metricOf(flow, here)) && same(flow));
+}
+
+/** The places within a region whose own pages tell of goods sent out, brought in or made: near the year, or in that very year (`of`). A group stands for the islands in it. */
+export function toldWithin(file: PlaceFile, year: number, ways: ('from' | 'to' | 'made')[], partOf: (id: string) => string | undefined, when: 'years' | 'of' = 'years'): string[] {
+  const near = new Set((file.tradeWithin ?? []).filter((row) => ways.includes(row.way) && row[when].some(([from, to]) => from <= year && year <= to)).map(({ place }) => place));
+  const inOneOf = (id: string | undefined): boolean => id !== undefined && (near.has(id) || inOneOf(partOf(id)));
+  return [...near].filter((id) => !inOneOf(partOf(id)));
 }
 
 /** Whether the Trade section holds a figure or a shipment of goods for this very year. */

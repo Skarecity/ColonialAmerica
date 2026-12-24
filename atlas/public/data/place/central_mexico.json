@@ -1,0 +1,23 @@
+{
+"place": {"id":"central_mexico","name":"Central Mexico","also":["Kingdom of Mexico"],"kind":"colony","lon":-98.67,"lat":19.24,"partOf":"new_spain","page":"full","active":[1519,1804],"built":false,"partial":true},
+"facts": [],
+"lines": [],
+"flows": [
+{"id":"puerto_rico_trinidad/flw/005","good":"royal_subsidy","from":"central_mexico","to":"puerto_rico","yearFrom":1765,"yearTo":1765,"per":"year","value":80000,"unit":"pesos","leg":"first","legal":"recorded","kind":"estimated","warn":"The royal inspector wrote only that more than 80,000 pesos came to Puerto Rico each year, so take this as a minimum.","overlap":"royal_subsidy-central_mexico-puerto_rico_trinidad-puerto_rico","cite":{"item":"puerto_rico_trinidad/flw/005","text":"Mexico paid the costs of the island. This was about seven times what the crown raised on Puerto Rico itself.","evidence":"vienen anualmente de México, mas de 80,000 pesos para Jos gastos de esta Isla","sourceIds":["puerto_rico_trinidad/tapia"],"verification":"read_in_source"}},
+{"id":"puerto_rico_trinidad/flw/006","good":"royal_subsidy","from":"central_mexico","to":"puerto_rico","yearFrom":1778,"yearTo":1778,"per":"year","value":487858,"unit":"pesos","leg":"first","legal":"recorded","kind":"counted","warn":"The year is only about 1778, and Humboldt's total for Havana, Puerto Rico and Louisiana already counts this money, so never add the two.","overlap":"royal_subsidy-central_mexico-puerto_rico_trinidad-puerto_rico","cite":{"item":"puerto_rico_trinidad/flw/006","text":"Six times the 1765 figure, after Spain rebuilt the defences. Abbad says even this was not enough in some years.","evidence":"487858 pesos y siete reales de plata , que se llevan todos los años de México","recalledPart":"The rebuilding of the defences is general knowledge.","sourceIds":["puerto_rico_trinidad/abbad"],"verification":"read_in_source"}},
+{"id":"santo_domingo/flw/006","good":"royal_subsidy","from":"central_mexico","to":"santo_domingo","yearFrom":1690,"yearTo":1790,"per":"period","value":22000000,"unit":"pesos","leg":"first","legal":"recorded","kind":"estimated","warn":"Moreau de Saint-Méry's round claim of what the colony had cost Spain in a hundred years, not a treasury account; he does not say how much came from Mexico.","overlap":"royal_subsidy-central_mexico-santo_domingo","cite":{"item":"santo_domingo/flw/006","text":"What Moreau says the colony had cost Spain over the previous hundred years. A round claim about losses, not a treasury account.","evidence":"for a century paft, it has coft the date more than twenty- \"two millions of dollars","recalledPart":"That most of it came as cash from Mexico (the situado). The dates are approximate.","note":"Moreau's round total, \"more than\". The source writes the number in words.","sourceIds":["santo_domingo/moreau1"],"verification":"read_in_source"}}
+],
+"ties": [],
+"life": [],
+"economy": [],
+"motherCountry": [],
+"events": [],
+"quotes": [],
+"disputes": [],
+"gaps": [],
+"sources": [
+{"id":"puerto_rico_trinidad/abbad","citation":"Íñigo Abbad y Lasierra, Historia geográfica, civil y política de la isla de S. Juan Bautista de Puerto Rico (Madrid, 1788)","type":"primary","url":"https://archive.org/details/historiageogrfic00abba"},
+{"id":"puerto_rico_trinidad/tapia","citation":"Alejandro Tapia y Rivera (ed.), Biblioteca histórica de Puerto-Rico (Puerto Rico, 1854), a collection of old reports and letters","type":"primary","url":"https://archive.org/details/bibliotecahistor00tapi"},
+{"id":"santo_domingo/moreau1","citation":"M. L. E. Moreau de Saint-Méry, A Topographical and Political Description of the Spanish Part of Saint-Domingo, trans. William Cobbett, vol. 1 (Philadelphia, 1798 issue). Much of it is taken from Sánchez Valverde","type":"primary","url":"https://archive.org/details/topographicalpol01more"}
+]
+}

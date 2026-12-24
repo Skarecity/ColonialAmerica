@@ -63,7 +63,7 @@ export function People({ file, year, nameOf, openPlace }: SectionProps) {
       {moved.length > 0 && <>
         <h4>People brought from, or sent to, other places</h4>
         <MovedNote data={data} />
-        <Rows items={moved} hatch={id} say={(item) => ({ ...said(item), ...(isFlow(item) && { label: journey(item, place.id, nameOf), part: item.legal === 'smuggled' ? 'smuggled' : '' }) })} />
+        <Moved items={moved} year={year} hatch={id} say={(item) => ({ ...said(item), ...(isFlow(item) && { label: journey(item, place.id, nameOf), part: item.legal === 'smuggled' ? 'smuggled' : '' }) })} />
       </>}
     </section>
   );
@@ -301,6 +301,19 @@ function Key({ data: { rows, lines }, hatch }: { data: PeopleData; hatch: string
 
 /** What a flow stands for, by its good. People of whom the record does not say who they were stay undivided. */
 const groupOf = (item: Item) => (!isFlow(item) ? item.group : item.good === 'captives' ? 'african_enslaved' : item.good === 'native_captives' ? 'indigenous' : 'total');
+
+/** A long list opens at the records nearest to the chosen year, those for the fewest years first; the others are folded up below them. */
+const LONG = 12;
+function Moved({ items, year, ...how }: { items: Item[]; year: number; hatch: string; say: typeof said }) {
+  const away = (item: Item) => { const [from, to] = yearsOf(item); return Math.max(from - year, year - to, 0); };
+  const width = (item: Item) => { const [from, to] = yearsOf(item); return to - from; };
+  const least = Math.min(...items.map(away)), now = items.length > LONG ? items.filter((item) => away(item) === least).sort((a, b) => width(a) - width(b)) : items, then = items.filter((item) => !now.includes(item));
+  return <>
+    {least > 0 && now !== items && <p className="pg-people-year">No record found for {year}. The nearest {now.length > 1 ? 'are' : 'is'} for other years.</p>}
+    <Rows items={now} {...how} />
+    {then.length > 0 && <details><summary>At other times ({then.length})</summary><Rows items={then} {...how} /></details>}
+  </>;
+}
 
 function Rows({ items, hatch, say = said }: { items: Item[]; hatch: string; say?: typeof said }) {
   if (items.length === 0) return null;
