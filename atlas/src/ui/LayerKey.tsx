@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import type { AtlasData } from '../data/load.ts';
 import { menu } from '../map/layers/trade.ts';
+import { othersHold } from '../map/table/ground-of.ts';
 import { keyOf } from '../map/table/key.ts';
 import { goodsWays } from '../map/table/ways.ts';
 import { useAtlas } from './state.ts';
@@ -26,7 +27,7 @@ export function LayerKey({ data }: { data: AtlasData }) {
     return () => { watch.disconnect(); key.element.remove(); };
   }, [key]);
   useEffect(() => key.set(layers), [key, layers]);
-  useEffect(() => key.time(year, good), [key, year, good]);
+  useEffect(() => key.time(year, good, othersHold(data, year)), [key, data, year, good]);
 
   return <div ref={host} className="tbl-keyhost" onKeyDown={(event) => { if (event.key === 'Escape' && key.shut()) { event.stopPropagation(); event.preventDefault(); } }} />;
 }

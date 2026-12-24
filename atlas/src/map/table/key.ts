@@ -41,6 +41,9 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
   /** The mainland is drawn for a few years only. In all others it is plain, and the key says why. */
   const plain = 'mainland, not drawn for this year', bare = [el('ul', { class: 'tbl-list tbl-bare' }, Object.assign(row(swatch('#64786f'), `Plain: ${plain}`), { className: 'tbl-tall' })), el('span', { class: 'tbl-bare' }, swatch('#64786f'), ` ${plain}`)] as const;
 
+  /** The short key names the colour of anyone else's ground only in the years that have such ground. */
+  const others = el('span', { class: 'tbl-bare' }, swatch(OTHER), ' others');
+
   const menu = el('select', { 'aria-label': 'Goods on the map', onchange: () => goods.choose(menu.value || null) });
   /** The sample of an event bears the year of the board, in the key and in its short form. */
   const sampleYears = [el('span', {}), el('span', {})] as const;
@@ -70,7 +73,7 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
   const short: Record<Layer, Node[]> = {
     people: [el('span', {}, one('enslaved'), ' 1,000 enslaved people')],
     trade: [el('span', {}, sugar(32), ' ', shipped), el('span', {}, people(23), ' people brought from Africa, SlaveVoyages\u2019 model')],
-    land: [el('span', {}, swatch(METAL.spain!.color, 0, true), ' only claimed'), el('span', {}, swatch(OWN), ' Native or Maroon ground'), bare[1]],
+    land: [el('span', {}, swatch(METAL.spain!.color, 0, true), ' only claimed'), el('span', {}, swatch(OWN), ' Native or Maroon ground'), others, bare[1]],
     events: [el('span', {}, el('span', { class: 'tbl-event' }, sampleYears[1]), ' an event')],
   };
   const switches = new Map(NAMES.map(([layer, name]) => [layer, el('button', { type: 'button', role: 'switch', class: 'tbl-switch', onclick: () => toggle(layer) }, name)]));
@@ -111,8 +114,8 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
     for (const cell of cells) cell.box.toggleAttribute('data-aside', !turns[turn]!.includes(cell));
     further.textContent = turn === turns.length - 1 ? 'Start of the key' : 'Rest of the key';
   }
-  /** The goods with a line in this year, and those without: they say so, and can still be chosen. */
-  function time(year: number, good: string | null) {
+  /** The goods with a line in this year, and those without: they say so, and can still be chosen. `other`: whether anyone else held ground. */
+  function time(year: number, good: string | null, other: boolean) {
     const has = (years: Span[]) => years.some(([from, to]) => from <= year && year <= to);
     const say = ({ name, years, lines }: Goods['list'][number], more = '') => has(lines) ? `${name}${more}` : has(years) ? `${name}: none on this map in ${year}` : `${name}: no record in ${year}`;
     const options = goods.list.map((good) => el('option', { value: good.id }, upper(say(good))));
@@ -122,6 +125,7 @@ export function keyOf(goods: Goods, toggle: (layer: Layer) => void) {
     shipped.textContent = chosen ? say(chosen, ' shipped away') : 'goods shipped away';
     for (const sample of sampleYears) sample.textContent = String(year);
     england.lastChild!.textContent = year < UNION ? 'England' : METAL.england!.name;
+    others.hidden = !other;
     const drawn = YEARS[0] <= year && year <= YEARS[1];
     if (bare[0].hidden !== drawn) { for (const part of bare) part.hidden = drawn; edge(); }
   }

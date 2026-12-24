@@ -46,6 +46,24 @@ test('the sample of an event in the short key bears the year of the board', asyn
   await expect(sample).toHaveText('1669');
 });
 
+for (const width of [390, 360]) test(`on a phone ${width} wide the short key names the colour of ground that others held, in their years alone, and is no higher for it`, async ({ page }) => {
+  await visit(page, [width, 844], '#map-1802');
+  await layer(page, 'Land');
+  const short = page.locator('.tbl-short'), others = page.locator('.tbl-short > span:not([hidden])', { hasText: 'others' });
+  await expect(others).toHaveCount(0);
+  const high = (await short.boundingBox())!.height;
+  // Toussaint Louverture's government, the armies of the war of independence, and Haiti. France held Saint-Domingue in 1800 and 1802.
+  for (const [year, names] of [[1800, 0], [1801, 1], [1802, 0], [1803, 1], [1804, 1]] as const) {
+    await page.evaluate((hash) => { location.hash = hash; }, `#map-${year}`);
+    await expect(page.locator('h1')).toHaveText(`The Caribbean, ${year}`);
+    await expect(others).toHaveCount(names);
+    if (names) await expect((await others.boundingBox())!.width).toBeGreaterThan(60);
+    await expect((await short.boundingBox())!.height).toBeLessThan(high + 1);
+  }
+  // The last picture of the atlas says whose ground it is.
+  await expect(page.locator('.tbl-pins .tbl-name[data-id="saint_domingue"]:not([data-off]):not([data-brief]) .tbl-holder')).toHaveText('Haiti');
+});
+
 test('a reader who has turned the key to a later part keeps it when the key is laid out anew', async ({ page }) => {
   await visit(page, [1440, 900], '#map-1774');
   for (const name of ['Land', 'Events']) await layer(page, name);

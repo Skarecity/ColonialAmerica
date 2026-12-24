@@ -6,7 +6,7 @@ import type { AddressInfo } from 'node:net';
 import { extname, join } from 'node:path';
 
 // Playwright is installed beside the project, not in it, so only what is used here is described.
-export interface Locator { first(): Locator; click(): Promise<void>; focus(): Promise<void>; count(): Promise<number>; textContent(): Promise<string | null> }
+export interface Locator { boundingBox(): Promise<{ x: number; y: number; width: number; height: number } | null>; first(): Locator; click(): Promise<void>; focus(): Promise<void>; count(): Promise<number>; textContent(): Promise<string | null> }
 /** The atlas, on a page of its own or in a frame. */
 export interface Frame {
   locator(css: string, how?: { hasText?: string | RegExp }): Locator; url(): string;

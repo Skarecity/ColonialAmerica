@@ -2,6 +2,7 @@
 import type { AtlasData } from '../../data/load.ts';
 import type { AreaData, AreaPaint, AreaProperties, PaintArea } from '../kit/map.ts';
 import { type Drawn, YEARS, view as mainland } from '../layers/mainland.ts';
+import { view } from '../layers/land.ts';
 import type { LandMark } from '../marks.ts';
 import drawnText from './drawn-1788.geojson?raw';
 import { METAL, OTHER, OWN } from './holders.ts';
@@ -53,6 +54,9 @@ export const markOf = (properties: AreaProperties | undefined, side: 'held' | 'c
   const entry = properties && areas.get(properties.id ?? properties.place);
   return side === 'held' ? entry?.held : entry?.claims[0];
 };
+
+/** Whether some ground was held in a year by none of those who have a colour of their own: by settlers, by rebels, by the government of Haiti. */
+export const othersHold = (data: AtlasData, year: number): boolean => [...groundsOf(view(data, year), data, year).values()].some(({ held }) => held?.holderKind === 'other');
 
 export const colours = (areas: Map<string, Held>): PaintArea => (properties, side) => {
   const { id, both, level } = properties;
