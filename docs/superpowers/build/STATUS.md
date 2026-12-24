@@ -26,8 +26,8 @@ A release is built from a commit, never from the working folder.
 | 1.3, second candidate | 1aac108 | withdrawn within the hour: a table added in that commit hid the short names of places ("Santo Domingo (Hispaniola)" on the map); a test holds them now |
 | 1.3, third candidate | 357fb05 | on the owner's page from 24 December, 08:51 to 11:16 UTC (version 1798102296-0cd5) |
 | 1.4 | 85d780e | on the owner's page from 24 December, 11:16 to 13:35 UTC (version 1798110966-80ea) |
-| 1.5 | 305c53f | on the owner's page since 24 December, 13:35 UTC |
-| 1.6 | 66a2b9c | on the owner's page since 24 December, 16:08 UTC |
+| 1.5 | 305c53f | on the owner's page from 24 December, 13:35 to 16:08 UTC |
+| 1.6 | 66a2b9c | on the owner's page since 24 December, 16:08 UTC (version 1798128494-52b1) |
 
 New in 1.3:
 - What stands on the map stays where it is when the year changes. Moved over 16 steps of a year around 1784 (blocks, names), 1.2 and now: desk 76, 91 and 8, 27; phone 84, 95 and 33, 49 raised, 72, 92 and 38, 52 flat. In the first candidate less moved on the phone (27, 39 and 14, 29): the rule that the open place and the great colonies keep their names comes before standing still.
