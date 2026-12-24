@@ -146,6 +146,67 @@ test('blocks and names stay where they stand while the year changes, and never l
   await expect(strayed).toEqual([]);
 });
 
+test('from page to page on a phone, the open place has its name, no sign lies on a name, and no block hides the line to its place', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${home}#map-1788`);
+  await ready(page);
+  const wrong: string[] = [];
+  for (const at of ['suriname-1775', 'tortola-1788', 'st_eustatius-1779', 'st_lucia-1777', 'tobago-1788', 'barbados-1788', 'saint_domingue-1789', 'guadeloupe-1801', 'martinique-1740', 'curacao-1789', 'st_vincent-1787', 'saint_domingue-1777', 'anguilla-1788']) {
+    await page.evaluate((hash) => { location.hash = hash; }, `#${at}`);
+    await page.waitForTimeout(900);
+    await expect(page.locator('.tbl-pins[data-seeking]')).toHaveCount(0);
+    await page.waitForTimeout(300);
+    wrong.push(...(await page.evaluate((open) => {
+      const map = document.querySelector('.tbl-map')!.getBoundingClientRect(), found: string[] = [];
+      const shown = (css: string) => [...document.querySelectorAll<HTMLElement>(css)].filter((part) => !part.hasAttribute('data-off')).map((part) => { const { left, top, right, bottom } = part.getBoundingClientRect(); return { id: part.dataset.id!, left: left - map.left, top: top - map.top, right: right - map.left, bottom: bottom - map.top }; });
+      const names = shown('.tbl-pins .tbl-name'), blocks = shown('.tbl-pins .tbl-plate'), signs = shown('.tbl-pins :is(.tbl-peg, .tbl-ring, .tbl-cross, .tbl-none)');
+      if (!names.some(({ id }) => id === open)) found.push(`${open} has no name`);
+      for (const name of names) for (const sign of signs) if (sign.id !== name.id && Math.min(name.right, sign.right) - Math.max(name.left, sign.left) > 2 && Math.min(name.bottom, sign.bottom) - Math.max(name.top, sign.top) > 2) found.push(`the sign of ${sign.id} lies on the name of ${name.id}`);
+      const inside = (x: number, y: number, box: (typeof names)[number], edge = 0) => x > box.left - edge && x < box.right + edge && y > box.top - edge && y < box.bottom + edge;
+      for (const [, ...ends] of (document.querySelector('.tbl-tie')?.getAttribute('d') ?? '').matchAll(/M(\S+) (\S+)L(\S+) (\S+)/g)) {
+        const [ax, ay, bx, by] = ends.map(Number) as [number, number, number, number], long = Math.hypot(bx - ax, by - ay), block = blocks.find((box) => inside(bx, by, box, 1.5));
+        if (!block || long < 16) continue;
+        const seen = Array.from({ length: 41 }, (_, i) => i / 40).filter((k) => ![...names, ...blocks].some((box) => inside(ax + (bx - ax) * k, ay + (by - ay) * k, box)));
+        if (seen.length < 18) found.push(`only ${Math.round(seen.length / 0.41)} % of the line of ${block.id} can be seen`);
+      }
+      return found;
+    }, at.split('-')[0]!)).map((fault) => `${at}: ${fault}`));
+  }
+  await expect(wrong).toEqual([]);
+});
+
+test('when the Garifuna are taken to Roat\u00e1n their name goes with them, and no line crosses the sea', async ({ page }) => {
+  await page.goto(`${home}#map-1796`);
+  await ready(page);
+  await page.waitForTimeout(2500);
+  await page.evaluate(() => {
+    const worst = { long: 0 };
+    Object.assign(window, { worst });
+    const look = () => {
+      for (const [, ...ends] of (document.querySelector('.tbl-tie')?.getAttribute('d') ?? '').matchAll(/M(\S+) (\S+)L(\S+) (\S+)/g)) { const [ax, ay, bx, by] = ends.map(Number) as [number, number, number, number]; worst.long = Math.max(worst.long, Math.hypot(bx - ax, by - ay)); }
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await page.locator('.tbl-years').focus();
+  for (let year = 1797; year <= 1799; year += 1) { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(1500); }
+  await expect(page.locator('h1')).toHaveText('The Caribbean, 1799');
+  const longest = await page.evaluate(() => (window as unknown as { worst: { long: number } }).worst.long);
+  // A block may stand 172 pixels from its shore; its line, from the middle of a sign to the edge of a name, is a little longer at most.
+  if (longest > 190) throw new Error(`a line of ${Math.round(longest)} pixels`);
+  const [ring, name] = [await page.locator('.tbl-ring[data-id="garifuna"]').boundingBox(), await page.locator('.tbl-name[data-id="garifuna"]').boundingBox()];
+  if (!ring || !name || Math.hypot(ring.x - name.x, ring.y - name.y) > 260) throw new Error('the name of the Garifuna does not stand beside their sign');
+});
+
+test('in the year of Haiti\u2019s independence the phone names Saint-Domingue, with the land laid on', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${home}#map-1804`);
+  await ready(page);
+  await page.locator('.tbl-switch', { hasText: 'Land' }).click();
+  await page.waitForTimeout(1500);
+  await expect(page.locator('.tbl-name[data-id="saint_domingue"]:not([data-off])')).toBeVisible();
+});
+
 test('with a page open, nothing that stands on the map lies under the search box', async ({ page }) => {
   await page.goto(home);
   await ready(page);

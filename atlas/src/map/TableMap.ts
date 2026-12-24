@@ -245,9 +245,11 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     // On a narrow screen, and for a group of islands, the great blocks look for their room before any other. Great is where many people were
     // counted, even if the block can draw only some of them, as in Santo Domingo in 1788.
     const great = Math.max(list.reduce((sum, { low }) => sum + low, 0), showing ? mark?.total?.low ?? 0 : 0) > MANY && (narrow() || rank < 0);
+    // A people that had to leave has no shore of its own at its new home, and stands on the ground of others there.
+    const [away, home] = [spot[0] !== place.lon || spot[1] !== place.lat, GROUND[id]];
     return {
-      id, at: spot, shores: shoresOf(id), dot, spare: !nation && !!plate, plate, name: nation && !plate && !wanted && told.has(id) ? undefined : name,
-      rank: 10 + (great ? rank < 0 ? 2 : rank / 20 : rank < 0 ? town ? 75 : 60 : native && !plate ? Math.min(rank, 9) : rank), side: SIDE[id], ground: GROUND[id],
+      id, at: spot, shores: away ? undefined : shoresOf(id), dot, spare: !nation && !!plate, plate, name: nation && !plate && !wanted && told.has(id) ? undefined : name,
+      rank: 10 + (great ? rank < 0 ? 2 : rank / 20 : rank < 0 ? town ? 75 : 60 : native && !plate ? Math.min(rank, 9) : rank), side: SIDE[id], ground: away ? undefined : home,
       island: outlines.has(id) && !nation && spot[1] > 9, partner, beside: BESIDE[id], sure, must: sure || MUST.has(id) || (!plate && ((rank >= 0 && rank < 8) || native)), town, within: town ? TOWNS : small && !(plate && !narrow()) ? 14.5 : undefined,
     };
   }

@@ -19,8 +19,10 @@ class Part {
   setAttribute(name: string) { this.marks.add(name); }
   removeAttribute(name: string) { this.marks.delete(name); }
   toggleAttribute(name: string, on = !this.marks.has(name)) { if (on) this.marks.add(name); else this.marks.delete(name); }
-  getContext() { return { canvas: this, beginPath() {}, fill() {}, getImageData: (_x: number, _y: number, w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }) }; }
+  getContext() { return { canvas: this, beginPath() {}, moveTo() {}, lineTo() {}, closePath() {}, fill() {}, getImageData: (_x: number, _y: number, w: number, h: number) => ({ data: Uint8ClampedArray.from({ length: w * h * 4 }, (_, i) => { const ground = groundAt((i >> 2) % w * 4, Math.floor((i >> 2) / w) * 4); return i % 4 === 0 ? ground * 3 : i % 4 === 3 && ground ? 255 : 0; }) }) }; }
 }
+/** Whose ground a point of the screen is, as the number of the outline it lies in, from 1; 0 for the sea. */
+let groundAt: (x: number, y: number) => number = () => 0;
 const part = (width: number, height: number) => new Part(width, height) as unknown as HTMLElement;
 const rest = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
@@ -42,7 +44,7 @@ describe('blocks and names while the years run', () => {
     vi.stubGlobal('requestAnimationFrame', (f: () => void) => setTimeout(f, 16));
     vi.stubGlobal('cancelAnimationFrame', clearTimeout);
   });
-  afterEach(() => { vi.unstubAllGlobals(); });
+  afterEach(() => { vi.unstubAllGlobals(); groundAt = () => 0; });
 
   /** A map with the first `count` places, all of them settled. */
   async function mapOf(count: number) {
@@ -93,6 +95,50 @@ describe('blocks and names while the years run', () => {
     }
     pins.dispose();
   }, 30_000);
+
+  /** A map of these places alone, each with its block and its name, settled. */
+  async function mapWith(items: Item[], areas = NOWHERE) {
+    const stage = part(W, H), pins = pinsOver(stage, areas, () => true, () => 0, () => 172), busy = () => (pins.element as unknown as Part).marks.has('data-seeking');
+    const settled = async () => { do await rest(200); while (busy()); };
+    pins.room({ left: 0, top: 0, right: W, bottom: H }, []);
+    pins.move({ x, y, width: 18, tilt: 0, bearing: 0 }, { w: W, h: H, pad: { left: 0, top: 0, right: 0, bottom: 0 } });
+    pins.set(items);
+    pins.solve();
+    await settled();
+    return { pins, settled, of: (id: string) => pins.boxes().find((one) => one.id === id)! };
+  }
+  const placed = (id: string, dx: number, dy: number, more: Partial<Item> = {}): Item => {
+    const at = unproject(x + dx, y + dy) as [number, number];
+    return { id, at, shores: [[...at, 180]], dot: part(8, 8), spare: true, plate: part(58, 44), name: part(74, 18), rank: 13, ...more };
+  };
+
+  it('gives a block a line to its place where it would lie on the ground of another, and does not hide the line under its own name', async () => {
+    // The small place lies in a bay: wherever its block stands, it stands on the ground of the other one.
+    const { features } = { features: ['small', 'large'].map((place) => ({ type: 'Feature', properties: { place, level: 'documented' }, geometry: { type: 'Polygon', coordinates: [[[-70, 18], [-70, 18.1], [-69.9, 18]]] } })) };
+    groundAt = (px, py) => Math.hypot(px - W / 2, py - H / 2) < 8 ? 1 : Math.hypot(px - W / 2, py - H / 2) < 290 ? 2 : 0;
+    const { pins, of } = await mapWith([placed('small', 0, 0, { rank: 11 }), placed('large', -5, 3)], { type: 'FeatureCollection', features } as unknown as AreaData);
+    const { plate, name, line } = of('small');
+    expect(plate, 'the block').toBeTruthy();
+    expect(line, 'the line').toBeTruthy();
+    const [[ax, ay], [bx, by]] = line!;
+    const hidden = Array.from({ length: 21 }, (_, i) => [ax + (bx - ax) * i / 20, ay + (by - ay) * i / 20] as const).filter(([px, py]) => name && px > name[0] && px < name[2] && py > name[1] && py < name[3]);
+    expect(hidden.length).toBeLessThan(10);
+    pins.dispose();
+  });
+
+  it('names the place that is open, whatever stood round it before, and lets the rest stand', async () => {
+    // Its neighbours have taken every spot close to it before it is opened.
+    const ring = Array.from({ length: 14 }, (_, i) => placed(`near${i}`, Math.cos(i * Math.PI / 7) * 0.7, Math.sin(i * Math.PI / 7) * 0.6, { rank: 11 + i / 10 }));
+    const apart = placed('far', -6, -3), own = placed('open', 0, 0, { plate: undefined, spare: false, rank: 70 });
+    const { pins, settled, of } = await mapWith([...ring, apart, own]);
+    const round = (box: number[] | null) => box?.map(Math.round), before = round(of('far').plate);
+    expect(of('open').name).toBeFalsy();
+    pins.choose('open');
+    await settled();
+    expect(of('open').name).toBeTruthy();
+    expect(round(of('far').plate)).toEqual(before);
+    pins.dispose();
+  });
 
   it('ends with the places of the last year, each block clear of the others', async () => {
     const { pins, blocks, year, settled } = await mapOf(4);
