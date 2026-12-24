@@ -1,7 +1,7 @@
 // What the pages of the places within this one hold for a year. A section that finds nothing of its own leads there, and never says that no record was found beside one of them.
 import { Fragment } from 'react';
 import type { Beside } from '../../map/layers/people.ts';
-import type { PlaceFile, Within } from '../../model/data.ts';
+import type { PlaceFile, PlaceRow, Within } from '../../model/data.ts';
 import type { SectionProps } from '../types.ts';
 import { the, toldWithin } from './trade-ribbons.ts';
 
@@ -13,12 +13,14 @@ export function placesWith(file: PlaceFile, year: number, what: Within, partOf: 
   return [...found].filter((id) => !inOneOf(partOf(id)));
 }
 
-/** The same, with the places within a group of islands whose page tells a figure of theirs that no mark shows. */
+/** The same, with the places and groups within a group of islands whose page tells a figure of theirs that no mark shows. */
 export function withTheirPages(beside: Beside, file: PlaceFile, year: number, placeOf: SectionProps['placeOf']): Beside {
   if (!beside.places) return beside;
   const partOf = (id: string) => placeOf(id)?.partOf, there = new Set(beside.places.map(({ id }) => id));
   const isIn = (id: string | undefined): boolean => id !== undefined && (there.has(id) || isIn(partOf(id)));
-  return { ...beside, places: [...beside.places, ...placesWith(file, year, 'people', partOf).filter((id) => !isIn(id)).flatMap((id) => placeOf(id) ?? [])] };
+  const more = placesWith(file, year, 'people', partOf).filter((id) => !isIn(id)).flatMap((id) => placeOf(id) ?? []);
+  const holdsOne = ({ id }: PlaceRow): boolean => beside.places!.some((row) => { for (let up = row.partOf; up !== undefined; up = partOf(up)) if (up === id) return true; return false; });
+  return { ...beside, places: [...beside.places, ...more.filter((row) => !holdsOne(row))], together: more.filter(holdsOne) };
 }
 
 /** `There are records for that year on the pages of Guadeloupe and Martinique.`, or nothing. */

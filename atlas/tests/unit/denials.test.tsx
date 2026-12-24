@@ -17,6 +17,7 @@ import { PlaceView } from '../../src/pages/PlacePage.tsx';
 import { OfTheYear } from '../../src/pages/sections/People.tsx';
 import { isFlow, peopleOf, toldFor, yearsOf } from '../../src/pages/sections/people-chart.ts';
 import { isGoods, measureName } from '../../src/pages/sections/trade-ribbons.ts';
+import type { StoryFile } from '../../src/pages/types.ts';
 import { goodsOf } from '../../src/ui/LayerKey.tsx';
 import { placeCounts, sentence } from '../../src/ui/TimeSlider.tsx';
 
@@ -24,6 +25,8 @@ vi.setConfig({ testTimeout: 1_200_000 });
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../../public/data/${name}`, import.meta.url), 'utf8'));
 const data: AtlasData = { places: read('places.json'), facts: read('facts-map.json'), flows: read('flows.json'), holdings: read('holdings.json'), events: read('events.json'), coverage: read('coverage.json'), areas: read('areas/caribbean.geojson') };
 const files = new Map<string, PlaceFile>(readdirSync(new URL('../../public/data/place/', import.meta.url)).map((name) => read(`place/${name}`)).map((file: PlaceFile) => [file.place.id, file]));
+/** The three written pages are asked as the reader sees them, with their story. */
+const stories = new Map<string, StoryFile>(readdirSync(new URL('../../public/data/story/', import.meta.url)).map((name) => read(`story/${name}`)).map((story: StoryFile) => [story.id, story]));
 const rowOf = (id: string) => data.places.find((row) => row.id === id);
 const nameOf = (id: string) => rowOf(id)?.name ?? id;
 const above = (id: string): string[] => { const up = rowOf(id)?.partOf; return up ? [up, ...above(up)] : []; };
@@ -46,6 +49,12 @@ const having = (of: (file: PlaceFile) => Dated[]): Has => {
 };
 const dated = (rows: { id: string; yearFrom: number; yearTo: number | null }[]): Dated[] => rows.map(({ id, yearFrom, yearTo }) => ({ id, from: yearFrom, to: yearTo ?? yearFrom }));
 const periods = (life: PlaceFile['life']): Dated[] => life.flatMap(({ id, period }) => { const span = spanOf(period); return span ? [{ id, from: span[0], to: span[1] }] : []; });
+/** Daily life as the page tells it: from the story where there is one, and of work where its heading or its records say so. */
+const daily = ({ place, life }: PlaceFile, onlyWork: boolean): Dated[] => {
+  const told = stories.get(place.id)?.day ?? [], ofWork = new Set(life.filter(({ aspect }) => aspect === 'work').map(({ id }) => id));
+  if (told.length === 0) return periods(life.filter(({ id }) => !onlyWork || ofWork.has(id)));
+  return told.filter(({ aspect, lines }) => !onlyWork || /\bwork\b|fishing|servants/i.test(aspect) || lines.some(({ cites }) => cites.some((id) => ofWork.has(id)))).map(({ aspect, from = FIRST, to = LAST }) => ({ id: aspect, from, to }));
+};
 const populations = (file: PlaceFile): PageFact[] => file.facts.filter((fact) => fact.metric === 'population' && fact.basis === 'people' && range(fact) !== null);
 const reachOf = ({ id, year, reach }: PageFact): Dated => ({ id, from: reach?.[0] ?? year - 12, to: reach?.[1] ?? year + 12 });
 const itsYears = (item: PageFact | PageFlow): Dated => ({ id: item.id, from: yearsOf(item)[0], to: yearsOf(item)[1] });
@@ -56,10 +65,11 @@ const makes = (file: PlaceFile, not: RegExp) => dated(file.economy.filter(({ com
 const HAS = {
   goods: having((file) => makes(file, /captive|enslaved (africans|people (as|for))/i)),
   work: having((file) => makes(file, /captive|runaway|enslaved (africans|people (as|for))/i)),
-  dailyWork: having(({ life }) => periods(life.filter(({ aspect }) => aspect === 'work'))),
-  day: having(({ life }) => periods(life)),
+  dailyWork: having((file) => daily(file, true)),
+  day: having((file) => daily(file, false)),
   rule: having((file) => (file.place.kind === 'nation' ? [] : dated(file.motherCountry))),
   ties: having(({ ties }) => dated(ties)),
+  events: having(({ events }) => events.map(({ id, year }) => ({ id, from: year, to: year }))),
   landed: having((file) => { const { landed, moved, within } = peopleOf(file); return [...landed, ...within.filter(isFlow), ...moved.filter((item) => (isFlow(item) ? item.good === 'captives' && item.leg === 'first' && item.to === file.place.id : item.metric === 'captives_landed'))].map(itsYears); }),
   moved: having((file) => { const { landed, moved, within } = peopleOf(file); return [...landed, ...moved, ...within.filter((item) => isFlow(item) || item.metric !== 'population')].map(itsYears); }),
   soldFrom: having(({ place, flows }) => flows.filter(({ good, leg, from }) => good === 'captives' && leg !== 'first' && from === place.id).map(itsYears)),
@@ -93,7 +103,7 @@ function against(kind: string, id: string, year: number, html: string | undefine
 }
 
 function askPage(id: string, file: PlaceFile, year: number) {
-  const { place } = file, openPlace = () => {}, html = print(<PlaceView file={file} story={null} data={data} year={year} openPlace={openPlace} />);
+  const { place } = file, openPlace = () => {}, html = print(<PlaceView file={file} story={stories.get(id) ?? null} data={data} year={year} openPlace={openPlace} />);
   const sections = new Map([...html.matchAll(/<section class="(pg-[a-z]+)[^"]*".*?>(.*?)<\/section>/gs)].map(([, name, body]) => [name!, body!]));
   const saying = (html: string | undefined, denial: RegExp) => [...(html ?? '').matchAll(/<p[^>]*>.*?<\/p>/gs)].map(([paragraph]) => paragraph).find((paragraph) => denial.test(textOf(paragraph)));
   const card = sections.get('pg-card'), section = sections.get('pg-people'), ask = against;
@@ -108,8 +118,8 @@ function askPage(id: string, file: PlaceFile, year: number) {
     ask('page: how many people, near the year', id, year, denies && !told ? said : undefined, { own, shared, inside });
     ask('page: how many people, in the year itself', id, year, denies && told ? said : undefined, { own: HAS.counted(id, year), shared: HAS.countedTogether(id, year), inside: HAS.counted });
     ask('page: people landed', id, year, saying(section, /(No record found|Nothing sorted so far tells) of people landed/), { own: HAS.landed(id, year), inside: HAS.landed, up: HAS.landed });
-    ask('page: people brought or sent', id, year, saying(section, /^No record found for \d+\. The nearest/), { own: HAS.moved(id, year) });
-    const missing = textOf(saying(section, /^No separate record found/) ?? '');
+    ask('page: people brought or sent', id, year, saying(section, /^No record found for \d+\. The nearest/), { own: HAS.moved(id, year), inside: HAS.moved });
+    const missing = textOf(saying(section, /^No separate figure found/) ?? '');
     if (missing && year === FIRST) for (const [name, group] of [['enslaved people', 'african_enslaved'], ['free people of colour', 'african_free'], ['white people', 'european'], ['Native people', 'indigenous']] as const) {
       const of = ({ facts }: PlaceFile) => facts.filter((fact) => fact.group === group && !/captives|migrants|deported/.test(fact.metric)).map((fact) => fact.id);
       if (missing.includes(name)) ask('page: groups without a record', id, year, missing, { own: of(file), shared: / as a whole| together/.test(missing) ? [] : within.get(id)!.flatMap((one) => of(files.get(one)!)) });
@@ -119,6 +129,17 @@ function askPage(id: string, file: PlaceFile, year: number) {
   ask('page: a day', id, year, saying(sections.get('pg-day'), /^No record found for/), { own: HAS.day(id, year), inside: HAS.day, up: HAS.day });
   ask('page: rule', id, year, saying(sections.get('pg-mother'), /No record found here for/), { own: HAS.rule(id, year), inside: HAS.rule, up: HAS.rule });
   ask('page: ties', id, year, saying(sections.get('pg-rel'), /No record found of a tie(?! between)/), { own: HAS.ties(id, year), inside: HAS.ties, up: HAS.ties });
+  ask('page: timeline', id, year, /<li class="pg-thisyear">.*?<\/li>/s.exec(sections.get('pg-timeline') ?? '')?.[0].match(/.*no event found.*/s)?.[0], { own: HAS.events(id, year), inside: HAS.events, up: HAS.events });
+  // Goods of the places within, by the way that the sentence speaks of. Of a place's own shipments and figures tests/unit/page-trade.test.tsx asks the same.
+  for (const paragraph of (sections.get('pg-trade') ?? '').match(/<p[^>]*>.*?<\/p>/gs) ?? []) {
+    const said = textOf(paragraph);
+    // `No record found within 12 years of 1750` by itself stands under one chart, and speaks of its one measure.
+    if (!/No record (of a shipment|found[ ,].*how much was).* within 12 years of|No record found.* within 12 years of .*how much was/.test(said)) continue;
+    // Said of a group as a whole, it is true beside a record of one place in it.
+    if (/ as a whole| together/.test(said)) continue;
+    const led = linksIn(sections.get('pg-trade')!), ways = / how much was sent out/.test(said) ? ['from'] : / how much was brought in/.test(said) ? ['to'] : ['from', 'to'];
+    ask('page: trade', id, year, paragraph, { own: (file.tradeWithin ?? []).filter(({ place, way, of }) => ways.includes(way) && ![place, ...above(place)].some((one) => led.has(nameOf(one).replace(/^The /, ''))) && of.some(([from, to]) => from - 12 <= year && year <= to + 12)).map(({ place, way }) => `${place} ${way}`) });
+  }
   // A record of the wider place is not of this one alone. The head of the page leads there.
   if (wider.some((one) => one.id === id && one.year === year)) expect(above(id).some((up) => linksIn(html).has(nameOf(up).replace(/^The /, ''))) || id === 'st_martin', `${id} leads to the wider place`).toBe(true);
 }

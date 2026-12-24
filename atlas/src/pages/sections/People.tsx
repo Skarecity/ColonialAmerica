@@ -59,7 +59,7 @@ export function People({ file, year, nameOf, placeOf, openPlace }: SectionProps)
       {joint.map((one) => <CountedWith key={`${one.of} ${one.place}`} joint={one} nameOf={nameOf} openPlace={openPlace} />)}
       {chart && <Chart data={data} year={year} built={place.built} hatch={id} elsewhere={placesWith(file, year, 'landed', (id) => placeOf(id)?.partOf).length > 0 && <> in {asOne(place.name)} in {year}.<OnTheirPages {...links} what="landed" /></>} />}
       {!chart && landed.length > 0 && <Caution />}
-      {missing.length > 0 && <p className="pg-people-note">No separate record found for {listed(missing, 'or')}{file.within?.some(({ what }) => what === 'counted') && ` in ${asOne(place.name)}`}.</p>}
+      {missing.length > 0 && <p className="pg-people-note">No separate figure found for {listed(missing, 'or')}{file.within?.some(({ what }) => what === 'counted') && ` in ${asOne(place.name)}`}.</p>}
       {chart
         ? <>
           <button type="button" className="tbl-button" aria-expanded={open} aria-controls={`${id}-table`} onClick={() => setOpen(!open)}>
@@ -76,7 +76,7 @@ export function People({ file, year, nameOf, placeOf, openPlace }: SectionProps)
       {moved.length > 0 && <>
         <h4>People brought from, or sent to, other places</h4>
         <MovedNote data={data} />
-        <Moved items={moved} year={year} hatch={id} say={(item) => ({ ...said(item), ...(isFlow(item) && { label: journey(item, place.id, nameOf), part: item.legal === 'smuggled' ? 'smuggled' : '' }) })} />
+        <Moved items={moved} year={year} hatch={id} theirs={<OnTheirPages {...links} what="moved" />} say={(item) => ({ ...said(item), ...(isFlow(item) && { label: journey(item, place.id, nameOf), part: item.legal === 'smuggled' ? 'smuggled' : '' }) })} />
       </>}
     </section>
     {source && <SourceOf key={source.item} {...source} close={() => setSource(null)} />}
@@ -405,12 +405,12 @@ const groupOf = (item: Item) => (!isFlow(item) ? item.group : item.good === 'cap
 
 /** A long list opens at the records nearest to the chosen year, those for the fewest years first; the others are folded up below them. */
 const LONG = 12;
-function Moved({ items, year, ...how }: { items: Item[]; year: number; hatch: string; say: typeof said }) {
+function Moved({ items, year, theirs, ...how }: { items: Item[]; year: number; theirs: ReactNode; hatch: string; say: typeof said }) {
   const away = (item: Item) => { const [from, to] = yearsOf(item); return Math.max(from - year, year - to, 0); };
   const width = (item: Item) => { const [from, to] = yearsOf(item); return to - from; };
   const least = Math.min(...items.map(away)), now = items.length > LONG ? items.filter((item) => away(item) === least).sort((a, b) => width(a) - width(b)) : items, then = items.filter((item) => !now.includes(item));
   return <>
-    {least > 0 && now !== items && <p className="pg-people-year">No record found for {year}. The nearest {now.length > 1 ? 'are' : 'is'} for other years.</p>}
+    {least > 0 && now !== items && <p className="pg-people-year">No record found for {year}. The nearest {now.length > 1 ? 'are' : 'is'} for other years.{theirs}</p>}
     <Rows items={now} {...how} />
     {then.length > 0 && <details><summary>At other times ({then.length})</summary><Rows items={then} {...how} /></details>}
   </>;

@@ -175,7 +175,7 @@ describe('CrossingsPanel', () => {
 
   it('names the wider line that counts a place, and never says that nobody was landed there', () => {
     for (const [id, name] of [['berbice', 'Berbice'], ['demerara', 'Demerara'], ['essequibo', 'Essequibo'], ['suriname', 'Suriname']] as const) {
-      expect(words(html(1760, id))).toContain(`No record found in the SlaveVoyages table. The SlaveVoyages table has no number for ${name} alone in these years. `
+      expect(words(html(1760, id))).toContain(`No record found in the SlaveVoyages table. It has no number for ${name} alone in these years. `
         + 'It has one number for the Dutch Guianas (101,932), and does not say how many of those people were landed here.');
       for (const { years: [year], destinations } of periods) {
         if (destinations.some((d) => d.id === 'dutch_guianas' && d.landed > 0)) expect(words(html(year, id)), `${id} ${year}`).not.toMatch(/shows nobody|no line for this place/);
@@ -189,7 +189,7 @@ describe('CrossingsPanel', () => {
         const within = inside(data, period.years[0], id);
         if (within.length === 0 && !period.destinations.some((d) => d.landed > 0 && d.places.includes(id))) continue;
         const text = words(html(period.years[0], id));
-        expect(text).not.toMatch(/shows nobody|No record found( in the SlaveVoyages table)?\. The|no line for this place/);
+        expect(text).not.toMatch(/shows nobody|No record found( in the SlaveVoyages table)?\. (The|It)|no line for this place/);
         for (const { name } of within) expect(text).toContain(name);
       }
     }

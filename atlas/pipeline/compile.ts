@@ -1640,20 +1640,25 @@ class Compiler {
   /** What the finished pages of the places within a place hold, by kind, with the years. A nation is ruled by nobody in Europe, so its page has no such section. */
   private within(region: string, pages: Map<string, PlaceFile>): NonNullable<PlaceFile['within']> {
     const whole = must(pages.get(region), region);
-    return [...pages.values()].filter(({ place }) => this.atlas.regionsOf(place.id).has(region)).sort((a, b) => byText(a.place.id, b.place.id)).flatMap(({ place, facts, flows, economy, life, motherCountry, ties }) => {
+    return [...pages.values()].filter(({ place }) => this.atlas.regionsOf(place.id).has(region)).sort((a, b) => byText(a.place.id, b.place.id)).flatMap(({ place, facts, flows, economy, life, motherCountry, ties, events }) => {
       const people = facts.filter((fact) => fact.metric === 'population' && fact.basis === 'people' && range(fact) !== null);
       const all: [Within, Span[]][] = [
         ['economy', economy.filter(({ commodity }) => !/captive|runaway|enslaved (africans|people (as|for))/i.test(commodity)).map(({ yearFrom, yearTo }) => [yearFrom, yearTo])],
         ['rule', place.kind === 'nation' ? [] : motherCountry.map(({ yearFrom, yearTo }) => [yearFrom, yearTo])],
         ['life', life.flatMap(({ period }) => { const years = yearsNamed(period); return years ? [years] : []; })],
         ['ties', ties.map(({ yearFrom, yearTo }) => [yearFrom, yearTo ?? yearFrom])],
+        ['events', events.map(({ year }) => [year, year])],
         ['landed', flows.filter(({ good, from, to, leg, unit }) => good === 'captives' && from === 'african_origins' && to === place.id && leg === 'first' && unit === 'people').map(({ yearFrom, yearTo }) => [yearFrom, yearTo])],
         // Nobody looks for people at a place before or after it was one.
+        ['moved', [
+          ...flows.filter(({ good }) => ['captives', 'native_captives', 'migrants', 'deported'].includes(good)).map(({ yearFrom, yearTo }): Span => [yearFrom, yearTo]),
+          ...facts.filter(({ metric, basis }) => basis === 'people' && /^(captives_(landed|shipped_on|embarked)|people_deported|migrants_landed)$/.test(metric)).map(({ year, years }): Span => years ?? [year, year]),
+        ]],
         ['people', people.map(({ year, reach }): Span => reach ?? [year - REACH, year + REACH]).map(([from, to]): Span => [Math.max(from, place.active[0]), Math.min(to, place.active[1])]).filter(([from, to]) => from <= to)],
         ['counted', people.map(({ year, years }) => years ?? [year, year])],
       ];
-      // A page that is not built has no card and none of these sections but the one for people.
-      return all.filter(([what]) => whole.place.built || ['landed', 'people', 'counted'].includes(what)).map(([what, years]) => ({ place: place.id, what, of: joinedYears(years) })).filter(({ of }) => of.length > 0);
+      // A page that is not built has no card and none of these sections but those for people and events.
+      return all.filter(([what]) => whole.place.built || ['landed', 'moved', 'people', 'counted', 'events'].includes(what)).map(([what, years]) => ({ place: place.id, what, of: joinedYears(years) })).filter(({ of }) => of.length > 0);
     });
   }
 

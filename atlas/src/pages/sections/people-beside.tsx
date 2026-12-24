@@ -14,7 +14,7 @@ interface Says {
   cite?: (one: Told, words: ReactNode) => ReactNode;
 }
 /** What the page and its card say of figures for these people on other marks and pages, in the words of their own mark, or null where there is nothing to say. */
-export function besideWords({ told, passed, some, takenAway, lists, members, places }: Beside, { year, own, openPlace, lower, cite = (_, words) => words }: Says): ReactNode {
+export function besideWords({ told, passed, some, takenAway, lists, members, places, together = [] }: Beside, { year, own, openPlace, lower, cite = (_, words) => words }: Says): ReactNode {
   const first = (text: string) => (lower ? text : text.charAt(0).toUpperCase() + text.slice(1));
   const link = ({ id, name }: PlaceRow, stop: string) => <span className="pg-keep"><button type="button" className="tbl-link" onClick={() => openPlace(id)}>{name}</button>{stop}</span>;
   const each = (all: Told[], on: 'mark' | 'page', begins = false) => all.map((one, i) => {
@@ -27,7 +27,7 @@ export function besideWords({ told, passed, some, takenAway, lists, members, pla
   if (places) {
     if (places.length === 0) return null;
     const pages = <>There {places.length > 1 ? 'are records on the pages' : 'is a record on the page'} of {places.map((row, i) =>
-      <span key={row.id}>{theBefore(row)}{link(row, i === places.length - 1 ? '.' : i === places.length - 2 ? ' and' : ',')}{i < places.length - 1 && ' '}</span>)}</>;
+      <span key={row.id}>{theBefore(row)}{link(row, i === places.length - 1 ? '.' : i === places.length - 2 ? ' and' : ',')}{i < places.length - 1 && ' '}</span>)}{together.map((row) => <span key={row.id}> The page of {theBefore(row)}{link(row, '')} has a record of some of them together.</span>)}</>;
     return own ? pages : <>{first('no figure for all of these places together was found')} within twelve years of {year}. {pages}</>;
   }
   if (own) return null;

@@ -12,6 +12,9 @@ const ABOUT_PEOPLE = /captive|runaway|enslaved (africans|people (as|for))/i;
 const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const said = (text: string | undefined) => (text && !/^n\/a$/i.test(text.trim()) ? upper(text.trim()) : null);
 
+/** Headings of daily life that tell of work: `Women’s work and standing`, `Fishing and hunting`, `House servants and craftsmen`. */
+const NAMES_WORK = /\bwork\b|servants|seamen|sailors|fishing|canoes|buying and selling/i;
+
 export function Work({ file, story, year, nameOf, placeOf, openPlace }: SectionProps) {
   const order = [...file.economy].sort((a, b) => a.yearFrom - b.yearFrom || (a.rank ?? 99) - (b.rank ?? 99));
   const goods = order.filter(({ commodity }) => !ABOUT_PEOPLE.test(commodity));
@@ -21,8 +24,10 @@ export function Work({ file, story, year, nameOf, placeOf, openPlace }: SectionP
   const now = goods.filter(holds).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.yearFrom - b.yearFrom);
   const then = goods.filter((row) => !holds(row));
   // How the work was done may be told among the records of daily life, further down.
-  const daily = (story?.day.length ? story.day.map(({ aspect, from = -Infinity, to = Infinity }) => ({ aspect, span: [from, to] })) : file.life.map(({ aspect, period }) => ({ aspect, span: spanOf(period) })))
-    .some(({ aspect, span }) => aspect === 'work' && span !== null && span[0]! <= year && year <= span[1]!);
+  const ofWork = new Set(file.life.filter(({ aspect }) => aspect === 'work').map(({ id }) => id));
+  // A written page has headings of its own: they name the work, or the lines under them rest on a record of it.
+  const daily = story?.day.length ? story.day.some(({ aspect, from = -Infinity, to = Infinity, lines }) => from <= year && year <= to && (NAMES_WORK.test(aspect) || lines.some(({ cites }) => cites.some((item) => ofWork.has(item)))))
+    : file.life.some(({ id, period }) => { const span = spanOf(period); return ofWork.has(id) && span !== null && span[0] <= year && year <= span[1]; });
   return (
     <section className="pg-work">
       <h3>Work</h3>

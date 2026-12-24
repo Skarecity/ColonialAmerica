@@ -31,7 +31,7 @@ export function CrossingsPanel({ data, year, destination, native = false, openSo
           <p className="crossings-over">{destination === null ? 'Taken captive and carried across the ocean' : 'People brought from Africa'}</p>
           <h2>{name}</h2>
         </header>
-        {landings.length === 0 && !listed && <p><strong>No record found{destination !== null && ' in the SlaveVoyages table'}.</strong> {whyNone(data, year, destination)}</p>}
+        {landings.length === 0 && !listed && <p><strong>No record found{destination !== null && ' in the SlaveVoyages table'}.</strong> {destination === null ? whyNone(data, year, destination) : whyNone(data, year, destination).replace(/^The SlaveVoyages table/, 'It')}</p>}
         {landings.map((landing) => <LandingPart key={landing.id} landing={landing} titled={destination !== null && landing.name !== name} />)}
         {destination !== null && listed && <Narrower name={name} years={periodAt(data, year)!.years} within={within} partly={partly} alone={landings.length === 0} />}
         {destination === null && <Destinations data={data} year={year} />}

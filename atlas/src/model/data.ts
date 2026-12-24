@@ -322,7 +322,7 @@ export interface PlaceFile extends PageData {
   land?: { cites: Record<string, FullCite> };
 }
 
-export type Within = 'economy' | 'rule' | 'life' | 'ties' | 'landed' | 'people' | 'counted';
+export type Within = 'economy' | 'rule' | 'life' | 'ties' | 'events' | 'landed' | 'moved' | 'people' | 'counted';
 
 /** trade/<id>.json: a dossier about a trade, which belongs to no one place. */
 export interface TradeFile extends PageData {

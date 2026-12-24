@@ -46,6 +46,8 @@ export function Trade({ file, year, nameOf, placeOf, openPlace }: SectionProps) 
   const alone = (...moved: string[]) => ([...joint.values()].some((some) => [...some].some((what) => moved.some((word) => what.includes(word)))) ? ` for ${the(here)} alone`
     : inside(...moved).length > 0 ? ` for ${asOne(here)}` : '');
   const inReach = (fact: PageFact) => away(fact, year) <= REACH;
+  /** `within 12 years of 1750`, or `for 1750` where a place within this one has a record that near, which does not stand for the year, so that nothing leads there. */
+  const when = (...moved: string[]) => (inside(...moved).length === 0 && (file.tradeWithin ?? []).some(({ way, of }) => moved.includes(way === 'from' ? MOVED.out : way === 'to' ? MOVED.in : '') && of.some(([from, to]) => from - REACH <= year && year <= to + REACH)) ? `for ${year}` : `within ${REACH} years of ${year}`);
   // A chart that has nothing near the year is folded, and stands after all that has.
   const drawn = all.flatMap((measure) => measure.charts.map((series) => ({ measure, series })));
   const [charted, folded] = [drawn.filter(({ series }) => series.facts.some(inReach)), drawn.filter(({ series }) => !series.facts.some(inReach))];
@@ -99,9 +101,9 @@ export function Trade({ file, year, nameOf, placeOf, openPlace }: SectionProps) 
         const cut = cutShipment(file, year, way);
         return <p key={way} className="pg-trade-note">{near.some((figure) => figure.way === way) ? `What was ${moved} near ${year} is in the figures below.`
           : cut ? `No record found${alone(moved)}, for ${year}, of how much was ${moved}. The nearest, for ${span([cut.yearFrom, cut.yearTo])}, does not stand for this year: too much changed in between.`
-          : `No record found${alone(moved)}, within ${REACH} years of ${year}, of how much was ${moved}.`}</p>;
+          : `No record found${alone(moved)}, ${when(moved)}, of how much was ${moved}.`}</p>;
       })}
-      {far && <p>No record of a shipment{alone('sent out', 'brought in')} found {away(far.record, year) > REACH ? `within ${REACH} years of ${year}` : `for ${year}`}. The nearest is for {span(far.years)}: <Cited items={itemsOf(far.record)} about={`${far.what}, ${span(far.years)}`}>{lower(far.what)}</Cited>.{away(far.record, year) <= REACH && ' It does not stand for this year: too much changed in between.'}</p>}
+      {far && <p>No record of a shipment{alone('sent out', 'brought in')} found {away(far.record, year) > REACH ? when(MOVED.out, MOVED.in) : `for ${year}`}. The nearest is for {span(far.years)}: <Cited items={itemsOf(far.record)} about={`${far.what}, ${span(far.years)}`}>{lower(far.what)}</Cited>.{away(far.record, year) <= REACH && ' It does not stand for this year: too much changed in between.'}</p>}
       {rows.length + near.length + joint.size === 0 && !far && <p>No record found{alone('sent out', 'brought in')} of goods sent out or brought in.</p>}
       {within.length > 0 && <p>There {within.length > 1 ? 'are records' : 'is a record'} near {year} on the page{within.length > 1 && 's'} of <Places ids={within} mark="." nameOf={nameOf} openPlace={openPlace} /></p>}
       {[...also].map(([place, what]) => <p key={place}>Also counted in one figure with others: {listed([...what])}. <button type="button" className="tbl-link" onClick={() => openPlace(place)}>See {the(nameOf(place))}</button></p>)}

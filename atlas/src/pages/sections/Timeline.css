@@ -10,7 +10,7 @@
 .pg-event > div { max-width: calc(68ch + var(--years) + 14px); padding-left: calc(var(--years) + 14px); overflow-wrap: anywhere; }
 .pg-thisyear { position: relative; display: grid; grid-template-columns: var(--years) minmax(0, 1fr); align-items: center; padding: 3px 0; background: var(--ink); color: var(--cut); line-height: 1.35; }
 .pg-thisyear b { padding-left: 8px; font-weight: 650; font-variant-numeric: lining-nums tabular-nums; }
-.pg-thisyear span { padding: 0 8px 0 14px; font-size: 15px; }
+.pg-thisyear > span { padding: 0 8px 0 14px; font-size: 15px; }
 
 .pg-chapter ol { margin-top: 4px; }
 /* Events that belong to no chapter stand between the chapters, under a rule of their own. */

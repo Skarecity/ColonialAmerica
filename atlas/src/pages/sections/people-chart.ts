@@ -269,7 +269,7 @@ function amountsOf(facts: PageFact[], withScope: boolean): string {
   return listed([...amounts].map(([name, values]) => `${[...new Set(values)].join(' or ')} ${name}`));
 }
 
-/** Groups that no record of a colony tells of by themselves, in people, households or words, so that their absence from the chart is not read as nobody. */
+/** Groups for which a colony has no figure of their own, of people or of households, so that their absence from the chart is not read as nobody. Records in words may tell of them. */
 export function unrecorded(facts: PageFact[]): string[] {
   const has = (group: string) => facts.some((row) => row.group === group && !(row.metric in MOVED));
   return ['african_enslaved', 'african_free', 'european', 'indigenous'].filter((group) => !has(group) && !(group.startsWith('african') && has('african_all'))).map((group) => GROUPS[group]!.noun);

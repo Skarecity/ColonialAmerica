@@ -308,6 +308,8 @@ export interface Beside {
   members: PlaceRow[] | null;
   /** On the page of a group of islands or colonies, for a year in which no figure speaks for all of them: those with a figure for people of their own. */
   places: PlaceRow[] | null;
+  /** Groups within that group whose page has a figure for some of those places together. Only a page knows of them: see withTheirPages. */
+  together?: PlaceRow[];
 }
 
 /** Several peoples under one name, each with a page of its own. */
@@ -372,7 +374,8 @@ function toldOf(part: PeoplePart, { who = '', only = {}, shared }: Elsewhere, ro
 }
 
 const whenOf = (part: PeoplePart): string => `${wordsFor(part).join(' ')} ${part.year}${part.unread ? ` (${FOUND})` : ''}`;
-export const theBefore = ({ name }: PlaceRow): string => (/(islands|indies|bahamas)$/i.test(name) ? 'the ' : '');
+/** Not before a name of several parts: `Tortola and the Virgin Islands`. */
+export const theBefore = ({ name }: PlaceRow): string => (!/ and /.test(name) && /(islands|indies|bahamas)$/i.test(name) ? 'the ' : '');
 
 // ---- A figure on a page that no mark draws in the year
 
