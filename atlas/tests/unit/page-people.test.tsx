@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 import type { PageFact, PlaceFile, PlaceRow } from '../../src/model/data.ts';
+import { IN, toldAs } from '../../src/pages/sections/other-figures.ts';
 import { cutOff, layout, peopleOf, repick, toldFor } from '../../src/pages/sections/people-chart.ts';
 import { People } from '../../src/pages/sections/People.tsx';
 
@@ -35,11 +36,14 @@ describe.each(FIVE)('the people of %s', (id) => {
     const { rows, landed, within, others, moved } = peopleOf(file);
     const drawn = itemsIn(markup, 'g');
     const listed = itemsIn(markup, 'tr');
+    // Deaths, shares, people at one kind of work and the like stand in lists of their own: see tests/unit/every-figure.test.tsx.
+    const inLists = file.facts.filter((fact) => ['sea', ...IN.people, ...IN.moved].includes(toldAs(fact)?.part ?? '')).map((fact) => fact.id);
     const told = [...rows, ...landed].map((item) => item.id).sort();
     if (id === 'kalinago') expect(drawn).toEqual([]);
     else expect(drawn).toEqual(told);
-    expect(listed).toEqual([...told, ...within.map((item) => item.id), ...others.map((item) => item.id), ...moved.map((item) => item.id)].sort());
-    expect(markup.match(/<tr .*?<\/tr>/gs)!.every((row) => row.includes('class="cite"'))).toBe(true);
+    expect(listed).toEqual([...told, ...within.map((item) => item.id), ...others.map((item) => item.id), ...moved.map((item) => item.id), ...inLists].sort());
+    // The line over several figures of one kind has their words and no figure.
+    expect(markup.match(/<tr .*?<\/tr>/gs)!.filter((row) => !row.startsWith('<tr class="pg-figures-of"')).every((row) => row.includes('class="cite"'))).toBe(true);
   });
 });
 

@@ -14,7 +14,9 @@ import { SceneView } from './SceneView.tsx';
 import { Chapter, chapterOf } from './sections/Chapter.tsx';
 import { Day } from './sections/Day.tsx';
 import { Disputes } from './sections/Disputes.tsx';
+import { SomeOf } from './sections/Figures.tsx';
 import { MotherCountry } from './sections/MotherCountry.tsx';
+import { someOf } from './sections/other-figures.ts';
 import { People } from './sections/People.tsx';
 import { besideWords } from './sections/people-beside.tsx';
 import { cutOff, groupsOf, peopleOf, toldFor, who } from './sections/people-chart.ts';
@@ -153,7 +155,7 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
   const theirPeople = { file, year, placeOf, openPlace, nameOf: (id: string) => placeOf(id)?.name ?? id, what: 'people', when: 'near that year' } as const;
   const thePages = (ids: string[]) => <> There {ids.length > 1 ? 'are records' : 'is a record'} for that year on the page{ids.length > 1 && 's'} of <Places ids={ids} mark="." nameOf={(id) => placeOf(id)?.name ?? id} openPlace={openPlace} /></>;
   const beside = withTheirPages(people.beside(data, place.id, year), file, year, placeOf), own = facts.length > 0 || cut !== null, elsewhere = besideWords(beside, { year, own, openPlace, lower: facts.length === 0 });
-  const nation = place.kind === 'nation';
+  const nation = place.kind === 'nation', some = facts.length > 0 ? [] : someOf(file, year), instead = some.length > 0 && <> On record instead: <SomeOf some={some} /></>;
   return <section className="pg-card" aria-labelledby="pg-card-title">
     <h3 id="pg-card-title">{place.built ? 'In short' : 'Partly built'}</h3>
     {place.built && <>
@@ -166,10 +168,11 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
               <td><Cited items={[fact.id]} about={[label, part, when].filter(Boolean).join(', ')}><b>{fact.unit === 'people' ? amount(fact)!.replace(/ people$/, '') : amount(fact)!.replace(/(\d) (?!to )/, '$1\u00a0')}</b></Cited><small><KindMark kind={fact.kind} model={fact.model} unread={isUnread(fact)} />, {when}</small></td>
             </tr>;
           })}</tbody></table>{elsewhere && !beside.places && <p>{elsewhere}</p>}</>
-        : elsewhere && !(beside.places && cut !== null) ? <p>People: {elsewhere}{beside.told?.told[0]!.alone && ` No figure for ${beside.told.told[0]!.alone} alone was found near ${year}.`}</p>
-        : group ? <p>People: {mark!.label}. No figure for {place.name} alone was found near {year}. See <PlaceLink row={group} open={openPlace} mark="." /><OnTheirPages {...theirPeople} /></p>
-        : cut !== null ? <p>People: no record found of how many {nation ? 'they were' : 'lived here'} in {year}. The nearest figure, of {cut}, does not stand for this year: too much changed in between.{elsewhere ? <> {elsewhere}</> : <OnTheirPages {...theirPeople} />}</p>
-        : joint ? <p>People: no figure for {place.name} alone was found within twelve years of {year}. What was counted with others is under People.</p>
+        : elsewhere && !(beside.places && cut !== null) ? <p>People: {elsewhere}{beside.told?.told[0]!.alone && ` No figure for ${beside.told.told[0]!.alone} alone was found near ${year}.`}{!beside.told && instead}</p>
+        : group ? <p>People: {mark!.label}. No figure for {place.name} alone was found near {year}. See <PlaceLink row={group} open={openPlace} mark="." /><OnTheirPages {...theirPeople} />{instead}</p>
+        : cut !== null ? <p>People: no record found of how many {nation ? 'they were' : 'lived here'} in {year}. The nearest figure, of {cut}, does not stand for this year: too much changed in between.{elsewhere ? <> {elsewhere}</> : <OnTheirPages {...theirPeople} />}{instead}</p>
+        : joint ? <p>People: no figure for {place.name} alone was found within twelve years of {year}. What was counted with others is under People.{instead}</p>
+        : some.length > 0 ? <p>People: <SomeOf some={some} /> No record found of how many {nation ? 'they were' : 'lived here'} in all within twelve years of {year}.<OnTheirPages {...theirPeople} /></p>
         : <p>People: no record found of how many {nation ? 'they were' : 'lived here'} within twelve years of {year}.<OnTheirPages {...theirPeople} /></p>}
       {goods.length > 0
         ? <p>Main goods and trades in {year}: {goods.map((row, i) => <span key={row.id}>{i > 0 && ' '}<Cited items={[row.id]} about={row.commodity}>{row.commodity}{i < goods.length - 1 ? ',' : '.'}</Cited></span>)}</p>

@@ -388,6 +388,11 @@ const ON_PAGE: Record<string, { item: string; year: number; figure: string }[]> 
   ],
   santo_domingo_city: [{ item: 'santo_domingo/obs/032', year: 1789, figure: '20,000 to 25,000 people, with the district around the city, estimated for 1789' }],
 };
+/** Counts of some of the people only, which stand on the page of a place for years without any figure for all: they are told, and the words still say that none was found. */
+const SOME_ON_PAGE: Record<string, { item: string; year: number; reach?: [number, number]; figure: string }[]> = {
+  saint_domingue: [{ item: 'saint_domingue/obs/046', year: 1802, reach: [1802, 1804], figure: 'about 290,000 workers on the plantations, estimated for 1802' }],
+  turks_islands: [{ item: 'bermuda_bahamas/obs/050', year: 1776, figure: 'about 800 salt rakers, estimated for 1776' }],
+};
 const WHOM: Record<string, string> = { african_enslaved: 'enslaved people', african_free: 'free people of colour', african_all: 'Black people, enslaved and free', mixed: 'people of mixed descent', european: 'white people' };
 
 /** Whether a record may speak for a year in which the map draws another in its place, or none. No further than a break, as on the page. */
@@ -412,7 +417,9 @@ function withoutFigure(entry: Entry, index: Map<string, Entry>, year: number): P
   const own = onPage(entry, year), none = `for ${year} itself no record found`;
   if (own) return { label: `${own}, on ${entry.row.kind === 'nation' ? 'their' : 'its'} own page; ${none}` };
   const wider = countedWith(entry, index, year, ({ facts }) => facts.filter((fact) => mayTell(fact, year)));
-  return wider ? { label: `${wider.label}; ${none}`, elsewhere: wider.with! } : { label: 'no record found' };
+  if (wider) return { label: `${wider.label}; ${none}`, elsewhere: wider.with! };
+  const some = nearest((SOME_ON_PAGE[entry.row.id] ?? []).filter((one) => mayTell(one, year)), year, YEARS);
+  return { label: some.state === 'none' ? 'no record found' : `${some.item.figure}, on its own page; no record found` };
 }
 
 function takesIn({ id, place, scope }: MapFact, row: PlaceRow, names: string[]): boolean {

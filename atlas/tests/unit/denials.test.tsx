@@ -61,6 +61,8 @@ const goodsInWords = ({ place, ties }: PlaceFile): Dated[] => [
   ...dated(ties.filter(({ nature, cite }) => nature === 'trade' && /\b(sugar|tobacco|cotton|cloth|hammocks|turtles?|fish|game|hides|salt|cattle)\b/i.test(cite.text))),
 ];
 const populations = (file: PlaceFile): PageFact[] => file.facts.filter((fact) => fact.metric === 'population' && fact.basis === 'people' && range(fact) !== null);
+/** Counts of some of the people only: they do not answer how many lived here, but a page or mark that says that no record was found names them. */
+const ofSome = (file: PlaceFile): PageFact[] => file.facts.filter(({ metric }) => ['workers', 'servants', 'church_members', 'landowners', 'tributaries', 'households', 'fighting_men'].includes(metric));
 const reachOf = ({ id, year, reach }: PageFact): Dated => ({ id, from: reach?.[0] ?? year - 12, to: reach?.[1] ?? year + 12 });
 const itsYears = (item: PageFact | PageFlow): Dated => ({ id: item.id, from: yearsOf(item)[0], to: yearsOf(item)[1] });
 /** Figures for a group that this place is counted in, by the page that has them. */
@@ -82,6 +84,7 @@ const HAS = {
   soldTo: having(({ place, flows }) => flows.filter(({ good, leg, to }) => good === 'captives' && leg !== 'first' && to === place.id).map(itsYears)),
   people: having((file) => populations(file).map(reachOf)),
   counted: having((file) => populations(file).map(itsYears)),
+  some: having((file) => ofSome(file).map(reachOf)),
   peopleTogether: having((file) => together(file, reachOf)),
   countedTogether: having((file) => together(file, itsYears)),
   goodsTogether: having((file) => (file.countedWith ?? []).filter(({ of, way }) => (way ? isGoods(of) : measureName(of) !== null)).map(({ item, years }) => ({ id: item, from: years[0], to: years[1] }))),
@@ -115,6 +118,10 @@ function askPage(id: string, file: PlaceFile, year: number) {
   const card = sections.get('pg-card'), section = sections.get('pg-people'), ask = against;
   const data_ = peopleOf(file), own = HAS.people(id, year), shared = HAS.peopleTogether(id, year), inside = HAS.people;
   ask('card: how many people', id, year, saying(card, /^People: (.*[;:.] )?(no|for \d+ itself no) (record|figure).* (found|near)/i), { own, shared, inside });
+  // No figure for all beside one for some of the people: the card and the section name the nearest of each kind.
+  const unnamed = (html: string | undefined) => { const some = ofSome(file).filter((one) => HAS.some(id, year).includes(one.id)), text = textOf(html ?? ''); return some.filter((one) => !some.some((other) => other.metric === one.metric && other.group === one.group && text.includes(range(other)![1].toLocaleString('en-GB')))).map((one) => one.id); };
+  const denied = saying(card, /^People: (.*[;:.] )?(no|for \d+ itself no) (record|figure).* (found|near)/i);
+  ask('card: how many people, beside a count of some', id, year, denied, { own: unnamed(denied) });
   ask('card: main goods', id, year, saying(card, /^Main goods and trades: no record found/), { own: [...HAS.goods(id, year), ...HAS.goodsInWords(id, year)], shared: HAS.goodsTogether(id, year), inside: HAS.goods, up: HAS.goods });
   ask('card: main goods, only trade', id, year, saying(card, /^We have no summary of the main goods/), { own: HAS.goods(id, year), inside: HAS.goods, up: HAS.goods });
   if (section !== undefined) {
@@ -122,6 +129,7 @@ function askPage(id: string, file: PlaceFile, year: number) {
     const said = print(<OfTheYear {...{ file, year, nameOf, placeOf: rowOf, openPlace }} data={data_} beside={beside} openSource={() => {}} />), text = textOf(said);
     const denies = /\bno (record|figure)\b/i.test(text), told = toldFor(data_.rows, year).length > 0;
     ask('page: how many people, near the year', id, year, denies && !told ? said : undefined, { own, shared, inside });
+    ask('page: how many people, beside a count of some', id, year, denies && !told && place.kind !== 'nation' ? said : undefined, { own: unnamed(said) });
     ask('page: how many people, in the year itself', id, year, denies && told ? said : undefined, { own: HAS.counted(id, year), shared: HAS.countedTogether(id, year), inside: HAS.counted });
     ask('page: people landed', id, year, saying(section, /(No record found|Nothing sorted so far tells) of people landed/), { own: HAS.landed(id, year), inside: HAS.landed, up: HAS.landed });
     ask('page: people brought or sent', id, year, saying(section, /^No record found for \d+\. The nearest/), { own: HAS.moved(id, year), inside: HAS.moved });
@@ -166,6 +174,7 @@ describe('no sentence denies a record that the atlas has', () => {
       if (!onMap.has(mark.place) || mark.state !== 'none') continue;
       const said = livedOf(mark), own = HAS.people(mark.place, year);
       // The words may tell the figure and deny it for the year itself alone.
+      if (/^no record found$/i.test(mark.label)) against('mark, beside a count of some', mark.place, year, said, { own: ofSome(files.get(mark.place)!).filter(({ basis, id }) => basis === 'people' && HAS.some(mark.place, year).includes(id)).map(({ id }) => id) });
       against('mark', mark.place, year, said, { own: /own page; for \d+ itself/.test(said) ? HAS.counted(mark.place, year) : own, shared: (/; for \d+ itself/.test(said) ? HAS.countedTogether : HAS.peopleTogether)(mark.place, year).filter((id) => id !== ONLY_MEN) });
     }
   });
@@ -174,7 +183,7 @@ describe('no sentence denies a record that the atlas has', () => {
     const met = new Set<string>();
     for (let year = FIRST; year <= LAST; year++) for (const { place, state, label, elsewhere } of people.view(data, year)) {
       const [, told] = /^(.*), on (?:its|their) own page; for \d+ itself no record found$/.exec(label) ?? [];
-      if (state !== 'none' || !told) { if (state === 'none') expect(label, `${place} ${year}`).toMatch(elsewhere ? /; for \d+ itself no record found$/ : /^(no record found|a record without a usable number)$/); continue; }
+      if (state !== 'none' || !told) { if (state === 'none') expect(label, `${place} ${year}`).toMatch(elsewhere ? /; for \d+ itself no record found$/ : /^(no record found|a record without a usable number|about 800 salt rakers, estimated for 1776, on its own page; no record found|about 290,000 workers on the plantations, estimated for 1802, on its own page; no record found)$/); continue; }
       const fact = populations(files.get(place)!).filter(({ id }) => HAS.people(place, year).includes(id)).find((one) => {
         const [low, high] = range(one)!.map((n) => Math.round(n).toLocaleString('en-GB')), number = low === high ? `${one.kind === 'counted' ? '' : 'about '}${low} ` : `${low} to ${high} `;
         return told.startsWith(number) && told.includes(`${one.kind === 'counted' ? 'counted in' : one.kind === 'estimated' ? 'estimated for' : 'worked out'}`) && told.includes(String(one.year)) && (one.scope === 'whole' || told.includes(`, ${one.scope}`));

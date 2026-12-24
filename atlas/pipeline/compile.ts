@@ -689,6 +689,7 @@ interface Field { marks: Mark[]; slots: Map<string, Mark[]>; rivals: Map<Mark, S
 
 /** A figure for goods. The map leaves these out and draws the trade as lines (src/map/layers/people.ts), so no line ever gives way to one. */
 const isGoods = ({ kept: { fact } }: Mark): boolean => fact?.basis === 'not_people';
+const GOODS_OVER_YEARS = /_(exported|imported|made|reexported)$|^(exports_value|ships)$/;
 
 /** The two sides to which a figure is carried from its own year. */
 const SIDES = [0, 1] as const;
@@ -1468,7 +1469,8 @@ class Compiler {
   /** The years for which a figure for people or a shipment may speak on a page, where that is less than twelve to each side. The map keeps to the same years. */
   private shortReach({ shown, item, years }: KeptFact | KeptFlow): Span | undefined {
     const isFlow = 'good' in shown;
-    if (!isFlow && shown.basis === 'not_people') return undefined;
+    // Goods over the years are drawn as a chart, which shows every figure in its own year.
+    if (!isFlow && shown.basis === 'not_people' && GOODS_OVER_YEARS.test(shown.metric)) return undefined;
     const [at, kept] = isFlow ? [[shown.from, shown.to], { flow: shown }] : [[shown.place], { fact: shown }];
     const inside = ([from, to]: Span): Span => [Math.max(from, FIRST), Math.min(to, LAST)];
     const [own, full] = [inside(this.reachOf({ id: item.id, at, kept, years, once: false }, this.inputs.breaks)), inside([years[0] - REACH, years[1] + REACH])];

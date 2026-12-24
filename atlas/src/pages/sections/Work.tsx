@@ -4,6 +4,8 @@ import { Cited } from '../cite.tsx';
 import { span } from '../SourceDrawer.tsx';
 import { spanOf } from '../../model/periods.ts';
 import type { SectionProps } from '../types.ts';
+import { Figures, hasFigures } from './Figures.tsx';
+import { IN } from './other-figures.ts';
 import { tieNamesGoods } from './trade-ribbons.ts';
 import { OnTheirPages } from './within.tsx';
 import './Work.css';
@@ -22,7 +24,7 @@ export function Work({ file, story, year, nameOf, placeOf, openPlace }: SectionP
   const order = [...file.economy].sort((a, b) => a.yearFrom - b.yearFrom || (a.rank ?? 99) - (b.rank ?? 99));
   const goods = order.filter(({ commodity }) => !ABOUT_PEOPLE.test(commodity));
   const people = order.filter(({ commodity }) => ABOUT_PEOPLE.test(commodity));
-  if (order.length === 0) return null;
+  if (order.length === 0 && !hasFigures(file, IN.work)) return null;
   const holds = (row: Economy) => row.yearFrom <= year && year <= row.yearTo;
   const now = goods.filter(holds).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.yearFrom - b.yearFrom);
   const then = goods.filter((row) => !holds(row));
@@ -41,9 +43,11 @@ export function Work({ file, story, year, nameOf, placeOf, openPlace }: SectionP
       {goods.length > 0 && now.length === 0 && <p>{none}{told && ` ${told}`}<OnTheirPages {...{ file, year, nameOf, placeOf, openPlace }} what="economy" /></p>}
       {now.length > 0 && <Rows rows={now} />}
       {then.length > 0 && <details open={now.length === 0}><summary>At other times ({then.length})</summary><Rows rows={then} faint /></details>}
-      {people.length > 0 && <div className="pg-work-people">
+      <Figures file={file} year={year} parts={['works', 'income']} />
+      {(people.length > 0 || hasFigures(file, ['prices'])) && <div className="pg-work-people">
         <h4>People bought, sold and priced as property</h4>
         {people.map(({ id, yearFrom, yearTo, warn, cite }) => <p key={id} data-away={!holds({ yearFrom, yearTo } as Economy) || undefined}><strong>{span([yearFrom, yearTo])}.</strong> <Cited items={[id]} about={`people sold, ${yearFrom}`}>{cite.text}</Cited>{warn && <small>{warn}</small>}</p>)}
+        <Figures file={file} year={year} parts={['prices']} bare />
       </div>}
     </section>
   );

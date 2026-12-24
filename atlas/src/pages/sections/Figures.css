@@ -1,0 +1,11 @@
+/* Dated figures in rows: the year and what was counted on the left, the amount on the right. */
+.pg-figures { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; }
+.pg-figures > p { font-size: 14px; line-height: 1.4; color: var(--soft); max-width: 62ch; }
+.pg-figures table { width: 100%; table-layout: fixed; }
+.pg-figures th > b { display: block; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+.pg-figures td { width: 38%; }
+.tbl .pg-figures :is(th, td, td b, small, .pg-kind) { white-space: normal; overflow-wrap: break-word; }
+.pg-figures tr[data-away] :is(th, b) { color: var(--soft); }
+.pg-figures summary { padding: 8px 0; font-size: 15px; cursor: pointer; }
+.tbl .pg-figures-of + tr > * { border-top: 0; }
+.tbl .pg-figures-of th { padding-bottom: 2px; }

@@ -27,7 +27,7 @@ const OTHER_COUNTS: Record<string, string> = {
 /** Counts of people on the move. They tell how many went, never how many lived here. */
 const MOVED: Record<string, string> = {
   captives_landed: 'Enslaved people landed or brought in', captives_shipped_on: 'Enslaved people sent or sold on to other places',
-  captives_embarked: 'Enslaved people put aboard in Africa', people_deported: 'People deported or taken prisoner', migrants_landed: 'People who came to settle',
+  captives_embarked: 'Enslaved people put aboard in Africa', people_enslaved: 'People taken away as slaves', people_deported: 'People deported or taken prisoner', migrants_landed: 'People who came to settle',
 };
 const PEOPLE = ['captives', 'native_captives', 'migrants', 'deported'];
 

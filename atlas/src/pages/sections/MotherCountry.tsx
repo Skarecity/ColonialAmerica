@@ -4,6 +4,8 @@ import { Cited } from '../cite.tsx';
 import { RULE, ruledBy, were } from '../held.ts';
 import { span } from '../SourceDrawer.tsx';
 import type { SectionProps } from '../types.ts';
+import { Figures, hasFigures } from './Figures.tsx';
+import { IN } from './other-figures.ts';
 import { withArticle } from './people-chart.ts';
 import { OnTheirPages } from './within.tsx';
 import './MotherCountry.css';
@@ -17,7 +19,8 @@ export const FOR_SEVERAL = new Set(['guianas/moc/001', 'guianas/moc/002']);
 export function MotherCountry({ file, year, held, nameOf, placeOf, openPlace }: SectionProps) {
   const { place, motherCountry } = file;
   // No country in Europe ruled a nation of its own. What others did to it is told under relations.
-  if (place.kind === 'nation' || motherCountry.length === 0) return null;
+  const told = hasFigures(file, IN.rule);
+  if (place.kind === 'nation' || (motherCountry.length === 0 && !told)) return null;
   const order = [...motherCountry].sort((a, b) => a.yearFrom - b.yearFrom || a.yearTo - b.yearTo);
   const now = order.filter((row) => row.yearFrom <= year && year <= row.yearTo);
   const then = order.filter((row) => !now.includes(row));
@@ -30,8 +33,9 @@ export function MotherCountry({ file, year, held, nameOf, placeOf, openPlace }: 
       <p className="pg-mother-note">How {name} {were(name)} ruled from Europe: government, tax, trade law and defence.</p>
       {/* Where no record says who held the place, a record of the year itself says more than that sentence. */}
       {ruled && !(ruled.by === 'unknown' && now.length > 0) && <p>{ruled.text}{several > 0 && ` The record${several > 1 ? 's' : ''} below ${several > 1 ? 'tell' : 'tells'} of several colonies together, and ${several > 1 ? 'their' : 'its'} years are not those of ${name} alone.`}</p>}
-      {now.length > 0 ? <Rows rows={now} /> : (!ruled || ruled.by === 'europe') && <p>No record found here for {year}.<OnTheirPages {...{ file, year, nameOf, placeOf, openPlace }} what="rule" /></p>}
+      {now.length > 0 ? <Rows rows={now} /> : motherCountry.length > 0 && (!ruled || ruled.by === 'europe') && <p>No record found here for {year}.<OnTheirPages {...{ file, year, nameOf, placeOf, openPlace }} what="rule" /></p>}
       {then.length > 0 && <details open={now.length === 0}><summary>At other times ({then.length})</summary><Rows rows={then} faint /></details>}
+      <Figures file={file} year={year} parts={IN.rule} />
     </section>
   );
 }

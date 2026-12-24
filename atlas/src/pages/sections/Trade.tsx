@@ -6,6 +6,8 @@ import { isUnread, lookOf, range } from '../../model/rules.ts';
 import { Cited } from '../cite.tsx';
 import { amount, KindMark, span } from '../SourceDrawer.tsx';
 import type { SectionProps } from '../types.ts';
+import { Figures, hasFigures } from './Figures.tsx';
+import { IN } from './other-figures.ts';
 import { type Links, Places } from './within.tsx';
 import {
   asOne, away, beside, cautionsByYear, closest, cutShipment, FIGURE_SAYS, goodName, groupBy, isGoods, isShipment, leftOut, type Measure, measureName, measures, metricOf, nearerFigure, nearestFigures, ownRecord, partOf, REACH, type Ribbon, ribbons, type Series, shipped,
@@ -41,7 +43,8 @@ export function Trade({ file, year, nameOf, placeOf, openPlace }: SectionProps) 
   const here = file.place.name;
   /** The places within this one that have a record of goods moved in one of these ways, which only their own pages tell. */
   const inside = (...moved: string[]) => toldWithin(file, year, moved.map((word) => (word === MOVED.out ? 'from' : 'to')), (id) => placeOf(id)?.partOf);
-  if (rows.length === 0 && !far && all.length === 0 && joint.size === 0 && inside(MOVED.out, MOVED.in).length === 0) return null;
+  const terms = hasFigures(file, IN.trade) && <Figures file={file} year={year} parts={IN.trade} />;
+  if (rows.length === 0 && !far && all.length === 0 && joint.size === 0 && inside(MOVED.out, MOVED.in).length === 0) return terms && <section className="pg-trade"><h3>Trade</h3>{terms}</section>;
   // Where the record has a figure for a group only, we say that none is found for this place alone, and of a group that none is found for all of it.
   const alone = (...moved: string[]) => ([...joint.values()].some((some) => [...some].some((what) => moved.some((word) => what.includes(word)))) ? ` for ${the(here)} alone`
     : inside(...moved).length > 0 ? ` for ${asOne(here)}` : '');
@@ -115,6 +118,7 @@ export function Trade({ file, year, nameOf, placeOf, openPlace }: SectionProps) 
         <summary><h4>{titleOf(measure, series)}</h4> <small>{yearsIn(series.facts)}</small></summary>
         <div className="pg-series"><Chart name={measure.name} series={series} year={year} others={beside(file, measure, series, year)} above={above} parts={parts} /></div>
       </details>)}
+      {terms}
     </section>
   );
 }
@@ -262,7 +266,8 @@ function Chart({ name, series: { facts, lines }, year, others, above, parts }: {
 function FactRow({ fact, label, about, more, unit, faint, warned }: { fact: PageFact; label: string; about: string; more?: string; unit?: string; faint?: boolean; warned: boolean }) {
   const small = [scopeOf(fact), more].filter(Boolean).join('; ');
   return <tr data-item={fact.id} data-away={faint || undefined}>
-    <th scope="row">{label}{small && <small>{small}</small>}{fact.warn && !warned && <small>{fact.warn}</small>}</th>
+    <th scope="row">{label}{small && <small>{small}</small>}{fact.warn && !warned && <small>{fact.warn}</small>}
+      {fact.also?.filter((other) => other.unit !== fact.unit || other.value !== fact.value).map((other) => <small key={other.id}>Another record of the same: {figure(other, 'number not known')}</small>)}</th>
     <td><Cited items={itemsOf(fact)} about={`${about}, ${fact.year}`}><b>{figure(fact, 'number not known', unit)}</b></Cited><small><Kind of={fact} /></small></td>
   </tr>;
 }
