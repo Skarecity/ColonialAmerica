@@ -276,6 +276,74 @@ test('the line of counts ends before the buttons that move the years, at every w
   await expect(over).toEqual([]);
 });
 
+test('a choice in the search takes the reader to the head of the page, and closing the page takes them back', async ({ page }) => {
+  await noWebGL(page);
+  for (const [width, back] of [[1440, '.tbl-search input'], [390, '.tbl-search-button']] as const) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(home);
+    await ready(page);
+    // The second time the page of that place is open already.
+    for (const name of ['jamaica', 'jamaica', 'barbados']) {
+      await page.keyboard.press('/');
+      await page.keyboard.type(name);
+      await page.keyboard.press('Enter');
+      await expect(page.locator('.tbl-page h2').first()).toHaveText(name[0]!.toUpperCase() + name.slice(1));
+      await expect(page.locator('.tbl-page h2').first()).toBeFocused();
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.tbl-page')).toHaveCount(0);
+    await expect(page.locator(back)).toBeFocused();
+  }
+});
+
+test('on the smallest phones nothing at the head of the screen lies over anything else or runs off it', async ({ page }) => {
+  await noWebGL(page);
+  await page.goto(home);
+  await ready(page);
+  const wrong: string[] = [];
+  for (let width = 320; width <= 420; width += 10) for (const year of [1788, 1500]) {
+    await page.setViewportSize({ width, height: 640 });
+    await page.evaluate((hash) => { location.hash = hash; }, `#map-${year}`);
+    await expect(page.locator('h1')).toHaveText(`The Caribbean, ${year}`);
+    wrong.push(...(await page.evaluate(() => {
+      const text = document.createRange();
+      text.selectNodeContents(document.querySelector('h1')!);
+      const boxes = [{ name: 'title', box: text.getBoundingClientRect() }, ...[...document.querySelectorAll('.tbl-search-button, .tbl-switch, .tbl-reveal')].map((part) => ({ name: part.textContent!, box: part.getBoundingClientRect() }))];
+      return boxes.flatMap(({ name, box }, i) => [
+        ...(box.left < 8 || box.right > innerWidth - 8 ? [`${name} ends at ${Math.round(box.right)}`] : []),
+        ...boxes.slice(i + 1).filter((other) => box.left < other.box.right + 4 && other.box.left < box.right + 4 && box.top < other.box.bottom && other.box.top < box.bottom).map((other) => `${name} and ${other.name}`)]);
+    })).map((what) => `${width} wide, ${year}: ${what}`));
+  }
+  await expect(wrong).toEqual([]);
+});
+
+test('the place that is open stays in view when its page is widened, and the map comes back with the narrow page', async ({ page }) => {
+  await noWebGL(page);
+  /** Whether the block of the open place is clear of the page and the edge of the map. */
+  const stands = (id: string) => page.evaluate((id) => {
+    const block = document.querySelector(`.tbl-plate[data-id="${id}"]:not([data-off])`)?.getBoundingClientRect(), beside = document.querySelector('.tbl-page')!.getBoundingClientRect();
+    return block ? `${block.left > 0 && block.right < beside.left ? 'seen' : 'hidden'} ${Math.round(block.left)} ${Math.round(block.top)}` : 'none';
+  }, id);
+  /** Where the map itself lies: the Maroon towns and Native nations are marked by rings that never leave their ground. */
+  const lies = () => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.tbl-ring[data-id]:not([data-off])')].map((ring) => { const { left, top } = ring.getBoundingClientRect(); return `${ring.dataset.id} ${Math.round(left)} ${Math.round(top)}`; }).sort());
+  const settled = async (id: string) => { let was = ''; await expect.poll(async () => { const now = await stands(id), same = now === was && await page.locator('[data-seeking]').count() === 0; was = now; return same; }, { timeout: 15_000 }).toBe(true); return was; };
+  for (const [width, id] of [[1440, 'barbados'], [1440, 'saint_domingue'], [1200, 'cuba'], [1920, 'curacao']] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${home}#${id}-1788`);
+    await ready(page);
+    await expect(page.locator('.tbl-close', { hasText: 'Wider' })).toBeVisible({ timeout: 15_000 });
+    await expect(await settled(id)).toContain('seen');
+    const before = await lies();
+    await expect(before.length).toBeGreaterThan(2);
+    await page.locator('.tbl-close', { hasText: 'Wider' }).click();
+    await expect(page.locator('.tbl-close', { hasText: 'Narrower' })).toBeVisible();
+    await expect(await settled(id)).toContain('seen');
+    await page.locator('.tbl-close', { hasText: 'Narrower' }).click();
+    await expect(await settled(id)).toContain('seen');
+    await expect(await lies()).toEqual(before);
+  }
+});
+
 test('the slider runs through every year with all layers on and nothing fails', async ({ page }) => {
   await noWebGL(page);
   await page.goto(home);

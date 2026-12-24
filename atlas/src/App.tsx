@@ -45,8 +45,9 @@ function Table({ data }: { data: AtlasData }) {
    *  their blocks have the sea above. When the sheet opens or closes, the map holds the picture still under the reader's hand. */
   const cover = useCallback(() => {
     const table = frame.current!, title = table.querySelector<HTMLElement>('.tbl-title')!, key = table.querySelector<HTMLElement>('.tbl-key');
-    const [w, h] = [table.clientWidth, table.clientHeight], open = table.querySelector('.tbl-page') !== null;
-    if (w >= 1200) { map.current?.roof(0); const right = open ? parseFloat(getComputedStyle(table).getPropertyValue('--page')) || 0 : 0; map.current?.setPadding({ top: 10, right, bottom: 6, left: 0 }, { right }); return; }
+    const [w, h] = [table.clientWidth, table.clientHeight], page = table.querySelector<HTMLElement>('.tbl-page'), open = page !== null;
+    // A page that is widened covers more. The key under it changes its width at the same time, which brings us here.
+    if (w >= 1200) { map.current?.roof(0); const right = page?.offsetWidth ?? 0; map.current?.setPadding({ top: 10, right, bottom: 6, left: 0 }, { right }); return; }
     const sheet = h < 560 ? 56 : w < 520 ? 218 : 180;
     table.style.setProperty('--title', `${title.offsetHeight}px`);
     table.style.setProperty('--sheet', `${sheet}px`);

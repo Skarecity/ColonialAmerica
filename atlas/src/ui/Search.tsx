@@ -182,8 +182,11 @@ export function Search({ places }: { places: PlaceRow[] }) {
   function choose(place: PlaceRow | undefined) {
     if (!place || !canOpen(place)) return;
     setTyped('');
-    leave();
-    open(place.id);
+    // On a phone the field goes away, and its button is what the page gives the cursor back to when it closes.
+    if (button.current?.offsetParent) leave();
+    // The page takes the cursor as it opens. One that was open already does not, so it is put there.
+    flushSync(() => open(place.id));
+    document.querySelector<HTMLElement>('.tbl-page h2')?.focus({ preventScroll: true });
   }
 
   function onKeyDown(event: KeyboardEvent) {

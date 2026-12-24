@@ -3,7 +3,7 @@ import type { AtlasData } from '../data/load.ts';
 import type { PlaceRow } from '../model/data.ts';
 import { project, unproject } from '../model/projection.ts';
 import type { Layer } from '../ui/state.ts';
-import { type Hit, type LonLat, type Padding, createMap } from './kit/map.ts';
+import { type Hit, type LonLat, type Padding, type View, createMap } from './kit/map.ts';
 import { Eye, type Frame } from './kit/view.ts';
 import { boughtBy } from './layers/trade.ts';
 import type { CrossingMark, EventMark, LandMark, PeopleMark, RouteMark, Scene } from './marks.ts';
@@ -415,15 +415,18 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
   }
 
   // ---- Moving about ----
-  /** Slide the map if the page or the sheet has just covered the place it is about. */
+  /** Slide the map if the page or the sheet has just covered the place it is about, or leaves no room beside it for its block. True if it had to. */
   function uncover(id: string) {
     const spot = here.get(id);
-    if (!spot) return;
+    if (!spot) return false;
     const { x, y } = map.screen(...spot);
-    const edge = narrow() ? 60 : 10;
-    if (x > edge && x < host.clientWidth - covered.right - edge && y > covered.top + 6 && y < host.clientHeight - covered.bottom - 6) return;
+    const edge = 60;
+    if (x > edge && x < host.clientWidth - covered.right - edge && y > covered.top + 6 && y < host.clientHeight - covered.bottom - 6) return false;
     void map.flyTo({ lon: spot[0], lat: spot[1] }, { width: map.view.width });
+    return true;
   }
+  /** The picture that a widened page made the map leave, for when the page is narrow again. Forgotten as soon as the reader moves the map. */
+  let earlier: { edges: Edges; view: View } | null = null;
   /** Closer or further, about the middle of the open window. If the reader has just chosen a place, it is kept well inside. */
   function zoomBy(by: number) {
     const going = bound && performance.now() < bound.until ? bound : null, view = { ...map.view, ...(going && { x: going.x, y: going.y, width: going.width }) };
@@ -438,6 +441,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
       const under = eye.toGround(inner(now.x, left, right), inner(now.y, top, bottom));
       if (under) { view.x += at[0] - under[0]; view.y += at[1] - under[1]; }
     }
+    earlier = null;
     bound = { x: view.x, y: view.y, width: view.width, until: performance.now() + 500 };
     const to = unproject(view.x, view.y);
     if (to) void map.flyTo({ lon: to[0], lat: to[1] }, { width: view.width, seconds: 0.5 });
@@ -459,6 +463,11 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     let width = view.width * share;
     for (let i = 0; i < 3; i += 1) width *= unit(width, next, { x, y }) / was;
     void map.flyTo({ lon: under[0], lat: under[1] }, { width, tilt: view.tilt, bearing: view.bearing, seconds: 0 });
+    if (narrow() || !chosen) return;
+    if (next.right > before.right) { if (uncover(chosen)) earlier = { edges: before, view: { ...view } }; return; }
+    const back = earlier && aim === chosen && earlier.edges.right === next.right && unproject(earlier.view.x, earlier.view.y);
+    if (back) void map.flyTo({ lon: back[0], lat: back[1] }, { width: earlier!.view.width });
+    earlier = null;
   }
   /** The part of the window where blocks and names may stand. */
   function room() {
@@ -486,6 +495,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     setScene(next, on) { scene = next; layers = on; flushing ||= requestAnimationFrame(flush); },
     select(id) {
       chosen = aim = id;
+      earlier = null;
       map.select(id);
       stand();
       pins.choose(id);
