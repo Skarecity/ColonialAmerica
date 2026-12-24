@@ -54,6 +54,10 @@ div.tbl-rail { container: rail / inline-size; padding: 7px 28px 0 26px; }
 .tbl-rail .tbl-spoken { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 
 /* Too narrow for every word: some of each line goes, and the panel still has it. */
+@container rail (max-width: 780px) {
+  .tbl-rail .tbl-told .tbl-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tbl-rail .tbl-told .tbl-brief { display: inline; }
+}
 @container rail (min-width: 656px) and (max-width: 860px) {
   .tbl-rail [data-apart] .tbl-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tbl-rail [data-apart] .tbl-brief { display: inline; text-decoration: none; }

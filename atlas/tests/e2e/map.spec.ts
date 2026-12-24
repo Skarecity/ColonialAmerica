@@ -254,6 +254,28 @@ test('when the browser takes the graphics context away, the flat map comes with 
   await expect.poll(() => onTop('1787'), { timeout: 20_000 }).toBeGreaterThan(15);
 });
 
+test('the line of counts ends before the buttons that move the years, at every width, with a page open and without', async ({ page }) => {
+  await noWebGL(page);
+  await page.goto(home);
+  await ready(page);
+  const over: string[] = [];
+  for (const [place, year] of [[null, 1788], ['saint_domingue', 1788], ['barbados', 1680]] as const) {
+    await page.evaluate((hash) => { location.hash = hash; }, `#${place ?? 'map'}-${year}`);
+    await expect(page.locator('.tbl-page')).toHaveCount(place ? 1 : 0);
+    for (let width = 360; width <= 1640; width += 20) {
+      await page.setViewportSize({ width, height: 900 });
+      const gap = await page.evaluate(() => {
+        const text = document.createRange();
+        const ends = [...document.querySelectorAll('.tbl-told, .tbl-tally')].flatMap((line) => [...line.querySelectorAll('strong, .tbl-full, .tbl-brief, .tbl-what')]).filter((part) => part.getBoundingClientRect().width > 2)
+          .map((part) => { text.selectNodeContents(part); return text.getBoundingClientRect().right; });
+        return document.querySelector('.tbl-jumps')!.getBoundingClientRect().left - Math.max(...ends);
+      });
+      if (gap < 4) over.push(`${place ?? 'no page'}, ${year}, ${width} wide: ${Math.round(gap)}`);
+    }
+  }
+  await expect(over).toEqual([]);
+});
+
 test('the slider runs through every year with all layers on and nothing fails', async ({ page }) => {
   await noWebGL(page);
   await page.goto(home);
