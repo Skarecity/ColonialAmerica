@@ -76,6 +76,7 @@
 .tbl-name b { font-weight: 580; }
 .tbl-when { color: #dccfd5; }
 .tbl-holder, .tbl-inside { display: block; font-size: 13px; }
+.tbl-name[data-brief] .tbl-holder { display: none; }
 .tbl-holder[data-long] { width: 176px; white-space: normal; }
 .tbl-sea { font-size: 19px; font-weight: 350; font-style: oblique 10deg; color: #d0bfc8; }
 .tbl-sign { max-width: 244px; padding: 1px 5px 2px; font-size: 14px; line-height: 1.3; }

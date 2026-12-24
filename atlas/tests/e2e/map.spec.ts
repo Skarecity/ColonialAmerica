@@ -17,12 +17,12 @@ interface Page {
   evaluate<T>(run: () => T): Promise<T>; evaluate<T, G>(run: (given: G) => T, given: G): Promise<T>; addInitScript(run: () => void): Promise<void>; waitForTimeout(ms: number): Promise<void>; emulateMedia(media: { reducedMotion: 'no-preference' }): Promise<void>;
   keyboard: { press(key: string): Promise<void>; type(text: string): Promise<void> }; mouse: { move(x: number, y: number, how?: { steps: number }): Promise<void>; down(): Promise<void>; up(): Promise<void>; click(x: number, y: number): Promise<void> };
 }
-interface Expect { toBe(value: unknown): Promise<void>; toEqual(value: unknown): Promise<void>; toContain(value: unknown): Promise<void>; toHaveText(value: string | RegExp): Promise<void>; toHaveCount(n: number): Promise<void>; toHaveURL(value: RegExp): Promise<void>; toBeVisible(how?: { timeout: number }): Promise<void>; toBeFocused(): Promise<void>; toBeGreaterThan(n: number): Promise<void>; toBeLessThan(n: number): Promise<void> }
+interface Expect { toBe(value: unknown): Promise<void>; toEqual(value: unknown): Promise<void>; toContain(value: unknown): Promise<void>; toHaveText(value: string | RegExp): Promise<void>; toHaveCount(n: number): Promise<void>; toHaveURL(value: RegExp): Promise<void>; toBeVisible(how?: { timeout: number; intervals?: number[] }): Promise<void>; toBeFocused(): Promise<void>; toBeGreaterThan(n: number): Promise<void>; toBeLessThan(n: number): Promise<void> }
 interface Test {
   (name: string, run: (given: { page: Page }) => Promise<void>): void;
   beforeAll(run: () => Promise<void>): void; afterAll(run: () => void): void; beforeEach(run: (given: { page: Page }) => Promise<void>): void; afterEach(run: () => void): void;
 }
-const { test, expect } = createRequire(import.meta.url)('playwright/test') as { test: Test; expect: ((value: unknown) => Expect) & { poll(read: () => Promise<unknown>, how?: { timeout: number }): Expect } };
+const { test, expect } = createRequire(import.meta.url)('playwright/test') as { test: Test; expect: ((value: unknown) => Expect) & { poll(read: () => Promise<unknown>, how?: { timeout: number; intervals?: number[] }): Expect } };
 
 const DIST = join(import.meta.dirname, '../../dist'), FOLDER = '/some/folder/';
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary' };
@@ -146,6 +146,17 @@ test('blocks and names stay where they stand while the year changes, and never l
   await expect(strayed).toEqual([]);
 });
 
+/** Waits until the map has flown where it is going, has looked for its spots, and nothing on it has moved for half a second. */
+async function atRest(page: Page) {
+  let was = '';
+  await expect.poll(async () => {
+    const now = await page.evaluate(() => (document.querySelector('.tbl-pins[data-seeking]') ? '' : [...document.querySelectorAll<HTMLElement>('.tbl-pins .tbl-pin')].map((pin) => `${pin.dataset.id} ${pin.hasAttribute('data-off')} ${pin.style.transform}`).join()));
+    const same = now !== '' && now === was;
+    was = now;
+    return same;
+  }, { intervals: [500], timeout: 20_000 }).toBe(true);
+}
+
 test('from page to page on a phone, the open place has its name, no sign lies on a name, and no block hides the line to its place', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${home}#map-1788`);
@@ -153,9 +164,8 @@ test('from page to page on a phone, the open place has its name, no sign lies on
   const wrong: string[] = [];
   for (const at of ['suriname-1775', 'tortola-1788', 'st_eustatius-1779', 'st_lucia-1777', 'tobago-1788', 'barbados-1788', 'saint_domingue-1789', 'guadeloupe-1801', 'martinique-1740', 'curacao-1789', 'st_vincent-1787', 'saint_domingue-1777', 'anguilla-1788']) {
     await page.evaluate((hash) => { location.hash = hash; }, `#${at}`);
-    await page.waitForTimeout(900);
-    await expect(page.locator('.tbl-pins[data-seeking]')).toHaveCount(0);
-    await page.waitForTimeout(300);
+    await expect(page.locator('h1')).toHaveText(`The Caribbean, ${at.slice(-4)}`);
+    await atRest(page);
     wrong.push(...(await page.evaluate((open) => {
       const map = document.querySelector('.tbl-map')!.getBoundingClientRect(), found: string[] = [];
       const shown = (css: string) => [...document.querySelectorAll<HTMLElement>(css)].filter((part) => !part.hasAttribute('data-off')).map((part) => { const { left, top, right, bottom } = part.getBoundingClientRect(); return { id: part.dataset.id!, left: left - map.left, top: top - map.top, right: right - map.left, bottom: bottom - map.top }; });
@@ -198,13 +208,33 @@ test('when the Garifuna are taken to Roat\u00e1n their name goes with them, and 
   if (!ring || !name || Math.hypot(ring.x - name.x, ring.y - name.y) > 260) throw new Error('the name of the Garifuna does not stand beside their sign');
 });
 
-test('in the year of Haiti\u2019s independence the phone names Saint-Domingue, with the land laid on', async ({ page }) => {
+for (const flat of [false, true]) test(`year after year from 1801 to 1804 the ${flat ? 'flat' : 'raised'} phone map names Saint-Domingue, Cuba and Jamaica, with the land laid on`, async ({ page }) => {
+  if (flat) await noWebGL(page);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${home}#map-1804`);
+  await page.goto(`${home}#map-1801`);
   await ready(page);
   await page.locator('.tbl-switch', { hasText: 'Land' }).click();
-  await page.waitForTimeout(1500);
-  await expect(page.locator('.tbl-name[data-id="saint_domingue"]:not([data-off])')).toBeVisible();
+  await page.locator('.tbl-years').focus();
+  for (let year = 1801; year <= 1804; year += 1) {
+    if (year > 1801) await page.keyboard.press('ArrowRight');
+    await expect(page.locator('h1')).toHaveText(`The Caribbean, ${year}`);
+    await atRest(page);
+    for (const id of ['saint_domingue', 'cuba', 'jamaica']) await expect(page.locator(`.tbl-name[data-id="${id}"]:not([data-off])`)).toBeVisible();
+  }
+});
+
+test('on a phone the key does not grow over the place that is open, and Saint-Domingue has its name even where its block finds no room', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(home);
+  await ready(page);
+  await page.locator('.tbl-switch', { hasText: 'Land' }).click();
+  // The key of 1765 has a line more than that of 1740, and the Bahamas lie at the upper edge of the map.
+  for (const [hash, ...names] of [['curacao-1740', 'curacao'], ['bahamas-1765', 'bahamas'], ['st_croix-1784', 'st_croix', 'saint_domingue']] as const) {
+    await page.evaluate((to) => { location.hash = to; }, hash);
+    await expect(page.locator('h1')).toHaveText(`The Caribbean, ${hash.slice(-4)}`);
+    await atRest(page);
+    for (const id of names) await expect(page.locator(`.tbl-name[data-id="${id}"]:not([data-off])`)).toBeVisible();
+  }
 });
 
 test('with a page open, nothing that stands on the map lies under the search box', async ({ page }) => {

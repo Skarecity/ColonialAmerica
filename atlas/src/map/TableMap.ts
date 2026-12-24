@@ -240,7 +240,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
       aside ? el('span', { class: 'tbl-when tbl-families' }, near ? ` ${groupOf(aside)}, ${aside.year}` : ` ${aside.year}`) : null,
       showing && partner && !town && near ? el('span', { class: 'tbl-when tbl-inside' }, `counted with ${bare(byId.get(partner)?.name ?? partner)}`) : null,
       holderLine(holder));
-    const sure = year <= (SURE_UNTIL[id] ?? 0);
+    const sure = year <= (SURE_UNTIL[id] ?? 0), tail = !!holder;
     const small = !sure && (rank < 0 || (narrow() && (rank > 26 || spot[1] < 9)));
     // On a narrow screen, and for a group of islands, the great blocks look for their room before any other. Great is where many people were
     // counted, even if the block can draw only some of them, as in Santo Domingo in 1788.
@@ -250,7 +250,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     return {
       id, at: spot, shores: away ? undefined : shoresOf(id), dot, spare: !nation && !!plate, plate, name: nation && !plate && !wanted && told.has(id) ? undefined : name,
       rank: 10 + (great ? rank < 0 ? 2 : rank / 20 : rank < 0 ? town ? 75 : 60 : native && !plate ? Math.min(rank, 9) : rank), side: SIDE[id], ground: away ? undefined : home,
-      island: outlines.has(id) && !nation && spot[1] > 9, partner, beside: BESIDE[id], sure, must: sure || MUST.has(id) || (!plate && ((rank >= 0 && rank < 8) || native)), town, within: town ? TOWNS : small && !(plate && !narrow()) ? 14.5 : undefined,
+      island: outlines.has(id) && !nation && spot[1] > 9, partner, beside: BESIDE[id], sure, tail, must: sure || MUST.has(id) || (!plate && ((rank >= 0 && rank < 8) || native)), town, within: town ? TOWNS : small && !(plate && !narrow()) ? 14.5 : undefined,
     };
   }
 
@@ -419,13 +419,15 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
   }
 
   // ---- Moving about ----
+  /** How far down the title and the closed key reach on a phone. The key gains a line in some years, for what is new on the map, and so may grow. */
+  let eaves = 0, grown = false;
   /** Slide the map if the page or the sheet has just covered the place it is about, or leaves no room beside it for its block. True if it had to. */
   function uncover(id: string) {
     const spot = here.get(id);
     if (!spot) return false;
     const { x, y } = map.screen(...spot);
-    const edge = 60;
-    if (x > edge && x < host.clientWidth - covered.right - edge && y > covered.top + 6 && y < host.clientHeight - covered.bottom - 6) return false;
+    const edge = 60, top = Math.max(covered.top, eaves);
+    if (x > edge && x < host.clientWidth - covered.right - edge && y > top + 6 && y < host.clientHeight - covered.bottom - 6) return false;
     void map.flyTo({ lon: spot[0], lat: spot[1] }, { width: map.view.width });
     return true;
   }
@@ -514,8 +516,16 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
       aim = id;
       if (spot) void map.flyTo({ lon: spot[0], lat: spot[1] }, { width: Math.min(map.view.width, narrow() ? 5 : 7.5) });
     },
-    roof(pixels) { map.roof(pixels); },
-    setPadding(padding, now = padding) { covers = whole(now); host.style.setProperty('--roof', `${covers.top}px`); cover(whole(padding)); room(); },
+    roof(pixels) { grown = pixels > eaves; eaves = pixels; map.roof(pixels); },
+    setPadding(padding, now = padding) {
+      covers = whole(now);
+      host.style.setProperty('--roof', `${covers.top}px`);
+      cover(whole(padding));
+      room();
+      // The key has grown over the place that is open.
+      if (grown && ready && chosen && aim === chosen) uncover(chosen);
+      grown = false;
+    },
     get kind() { return map.kind; },
     dispose() {
       if (gone) return;
