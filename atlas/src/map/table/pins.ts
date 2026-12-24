@@ -76,12 +76,14 @@ interface Pin extends Item {
   moor: number;
   /** The point it is shown at, which follows `moor` when something new is shown, and whether its name lies on a line. */
   stands: number; crosses: boolean;
-  /** What it has chosen while a place is being found for everything, and where it stood when the last search ended. */
-  seat: Seat | null; spot: Spot | null; held: { moor: number; off: Point } | null;
+  /** What it has chosen while a place is being found for everything. */
+  seat: Seat | null; spot: Spot | null;
   /** Its turn in the search, and the number of its own ground. */
   no: number; soil: number;
   /** How far off, in pixels, the middles of its block and its name are shown, and while they glide to a new spot where from and where to. */
   from: [Point | null, Point | null]; to: [Point | null, Point | null]; shown: [Point | null, Point | null];
+  /** Where on the screen the middles of its block and its name were set down last, for as long as the view stays the same. */
+  stood: [Point | null, Point | null];
   /** Where its dot stands during a search, if it shows one. */
   mark: Rect | null;
   size: { dot: Point; plate: Point; name: Point };
@@ -102,6 +104,9 @@ const apart = (a: Rect, b: Rect) => { const x = Math.max(a[0] - b[2], b[0] - a[2
 const NEAR = 14.5;
 /** The price of lying on another thing: more than any other. */
 const NEVER = 20000;
+/** The price of leaving the spot where the reader saw it last, while the map itself lies still: `STIR` at least, and `STRAY` for a long way. A
+ *  slightly better spot is not worth it, an overlap or a block that would be misread is. */
+const [STIR, STRAY] = [220, 450];
 /** How many of the best spots for a block are tried for their name. */
 const MANY = 60;
 /** How many more tries a view is given in which something found no room. */
@@ -189,6 +194,8 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
   let [open, blocked] = [{ left: 0, top: 0, right: 0, bottom: 0 } as Open, [] as Rect[]];
   let [pointed, chosen] = [null as string | null, null as string | null];
   let [gliding, began, last, stale] = [0, 0, 0, true];
+  /** The view in which everything stands as it was last shown. */
+  let stoodAt = '';
   /** Since when new things wait for their first spot, and since when no search has come to its end; 0 if neither. */
   let [waiting, behind] = [0, 0];
   const work = turns();
@@ -213,7 +220,7 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
     for (const item of items) {
       const was = before.get(item.id);
       const points = (item.shores ?? []).map(([lon, lat]) => project(lon, lat) as Point);
-      const pin: Pin = { ...item, points: [...points, project(...item.at) as Point], shored: points.length, true: project(...item.at) as Point, high: lift(item.at), middles: (item.spots ?? []).map((at) => project(...at) as Point), moor: was?.moor ?? 0, stands: was?.stands ?? 0, crosses: was?.crosses ?? false, seat: null, spot: null, no: -1, soil: 0, held: was?.held ?? null, from: [null, null], to: was?.to ?? [null, null], shown: was?.to ?? [null, null], mark: null, size: { dot: [0, 0], plate: [0, 0], name: [0, 0] }, rects: { dot: null, plate: null, name: null } };
+      const pin: Pin = { ...item, points: [...points, project(...item.at) as Point], shored: points.length, true: project(...item.at) as Point, high: lift(item.at), middles: (item.spots ?? []).map((at) => project(...at) as Point), moor: was?.moor ?? 0, stands: was?.stands ?? 0, crosses: was?.crosses ?? false, seat: null, spot: null, no: -1, soil: 0, stood: was?.stood ?? [null, null], from: [null, null], to: was?.to ?? [null, null], shown: was?.to ?? [null, null], mark: null, size: { dot: [0, 0], plate: [0, 0], name: [0, 0] }, rects: { dot: null, plate: null, name: null } };
       if (pin.moor >= pin.points.length) pin.moor = 0;
       if (pin.stands >= pin.points.length) pin.stands = 0;
       pin.name?.toggleAttribute('data-over', pin.crosses);
@@ -286,6 +293,8 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
       return cells * CELL * CELL;
     };
     const close = eye.view.width <= NEAR, clear = w < SMALL ? BARE / 2 : BARE;
+    /** Only the year or a layer is new: what the reader sees should stay where it is. */
+    const here = JSON.stringify([eye.view, eye.frame, open]), still = here === stoodAt;
 
     /** What stands already, and the ties that lead to it. */
     let lines: Tie[] = [];
@@ -371,6 +380,13 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
       return cost;
     };
 
+    /** What it costs to stand elsewhere than before, for a block (0) or a name (1). A few pixels are no move: a block has grown by a row. */
+    const stirred = (pin: Pin, part: 0 | 1, [x, y]: Point) => {
+      const was = still ? pin.stood[part] : null;
+      if (!was) return 0;
+      const far = Math.hypot(x - was[0], y - was[1]);
+      return far < 3 ? 0 : Math.min(STRAY, STIR + far * 2);
+    };
     const event = (pin: Pin) => pin.id.startsWith('event');
     /** The greatest places, and where every place with a block truly lies. */
     const greatest = (pin: Pin) => pin.rank < 12.5 && !pin.mute && !!pin.plate;
@@ -400,17 +416,21 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
       pin.points.forEach((point, moor) => {
         if ((moor === pin.shored && shore) || !shows(point)) return;
         const at = seen(point), [, , like = 180, above = 0] = pin.shores?.[moor] ?? [];
-        for (const far of pin.wary ? FAR : fars) for (const way of WAYS) {
-          const u = HEADINGS.get(way)!, k = reach(u, size, far), off: Point = [Math.round(u[0] * k), Math.round(u[1] * k)], rect = boxAt([at[0] + off[0], at[1] + off[1]], size);
-          if (!inside(rect) || stuck(rect, pin.no, AIR)) continue;
+        const look = (way: number, far: number, u: Point, off: Point) => {
+          const rect = boxAt([at[0] + off[0], at[1] + off[1]], size);
+          if (!inside(rect) || stuck(rect, pin.no, AIR)) return;
           // The greatest places are what the eye starts from: they stay close to their own shore.
           let fixed = (far * 1.1 + Math.max(0, far - 17) * 1.2 + Math.max(0, far - 17) ** 2 * 0.055) * (pin.rank < 12.5 ? 3 : 1) + turn(way, like) * 0.22 + moor * 90 + (close || rect[3] > at[1] ? 0 : above);
-          if (fixed >= most) continue;
+          if (fixed >= most) return;
           fixed += strokes.under(grown(rect, 1)) * 25 + threads.under(grown(rect, 1)) * 5 + thin.under(rect) * 0.4 + land.under(rect) * (pin.wary ? 0.45 : 0.16);
-          if (fixed >= most) continue;
+          if (fixed >= most) return;
           if (!pin.wary) fixed += Math.min(2000, foreign(rect, land, own) * 0.6) + (foreign(grown(rect, clear), bare, own) || lone.some(({ rect: dot, partner }) => partner !== pin.id && apart(rect, dot) < clear * 0.75) ? 1200 : 0);
           if (fixed < most) found.push({ order: found.length, moor, far, off, rect, tie: tieOf(at, [at[0] + u[0] * far, at[1] + u[1] * far], pin.no), fixed });
-        }
+        };
+        for (const far of pin.wary ? FAR : fars) for (const way of WAYS) { const u = HEADINGS.get(way)!, k = reach(u, size, far); look(way, far, u, [Math.round(u[0] * k), Math.round(u[1] * k)]); }
+        // Where it stood is one more, though the block may have grown or shrunk by a row since.
+        const was = still && moor === pin.stands ? pin.stood[0] : null;
+        if (was) { const off: Point = [was[0] - at[0], was[1] - at[1]], long = Math.hypot(...off) || 1, u: Point = [off[0] / long, off[1] / long], far = long - reach(u, size, 0); if (far >= 2) look((Math.atan2(u[0], -u[1]) * 180 / Math.PI + 360) % 360, far, u, off); }
       });
       const all: Choice<Stand> = { list: found.sort((a, b) => a.fixed - b.fixed), around: found.reduce<Rect>((box, { rect, tie }) => join(box, join(rect, tie.box)), found[0]?.rect ?? [0, 0, 0, 0]), by: OTHERS };
       standing.set(pin, all);
@@ -439,21 +459,21 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
         if (stand.astray && greatest(pin)) cost += 300;
         if (stand.beyond) cost += 200;
       }
-      cost += swapped(rect, who);
+      cost += swapped(rect, who) + stirred(pin, 0, [(rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2]);
       if (cost < limit && far > 9) cost += (stand.toll ??= tollOf(tie, pin.soil)) + crossing(tie, near);
       return cost >= limit ? null : { stand, moor: stand.moor, off: stand.off, rect, cost, tie: far > 9 ? tie : null };
     };
+    /** The most that a block may cost before it is rather left out. */
+    const mostOf = (pin: Pin) => Math.min(greatest(pin) ? 7000 : 3000, out(pin) + left(pin));
     /** The best spots for a block, one after another, cheapest first. What the other blocks and names do to a spot is looked at only when
      *  nothing cheaper is left. */
     function* seats(pin: Pin): Generator<Seat, void> {
-      const most = Math.min(greatest(pin) ? 7000 : 3000, out(pin) + left(pin)), { list: stands, around, by } = standsOf(pin, most), near = nearby(around, by, pin.no), found: Seat[] = [];
+      const most = mostOf(pin), { list: stands, around, by } = standsOf(pin, most), near = nearby(around, by, pin.no), found: Seat[] = [];
       let next = 0;
       for (let given = 0; given < MANY; given += 1) {
         for (; next < stands.length && (!found.length || stands[next]!.fixed <= found[0]!.cost); next += 1) {
           const seat = priceSeat(pin, stands[next]!, most, near);
           if (!seat) continue;
-          // What stood here before stays, unless there is something better.
-          if (pin.held && seat.moor === pin.held.moor) seat.cost += Math.min(14, Math.hypot(seat.off[0] - pin.held.off[0], seat.off[1] - pin.held.off[1]) * 0.3);
           let i = found.length;
           while (i > 0 && (found[i - 1]!.cost > seat.cost || (found[i - 1]!.cost === seat.cost && found[i - 1]!.stand.order > seat.stand.order))) i -= 1;
           found.splice(i, 0, seat);
@@ -468,9 +488,9 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
     /** Its name goes only if there is truly no spot for it: every place with a block, and up close every place. */
     const vital = (pin: Pin) => !pin.mute && !event(pin) && (close || !!pin.plate || !!pin.must || pin.id === chosen);
     /** What it costs to leave a name out, and a block. Far off, a small island whose name finds no room is better shown by its cross
-     *  than by a block on a long tie that nobody can put a name to. */
-    const left = (pin: Pin) => pin.sure ? 2600 : pin.mute ? pin.must ? 9000 : pin.id.startsWith('year') ? 160 : 45 : event(pin) ? 150 : pin.id === chosen || pin.id === amid ? 6000 : close ? (pin.plate ? 2500 : 900) : pin.rank < 12.5 ? w < SMALL ? 6000 : 2600 : pin.rank < 21 ? 6000 - pin.rank * 160 : pin.plate ? w < SMALL ? 900 : 1400 : pin.must ? 900 : 45;
-    const out = (pin: Pin) => !pin.plate ? 0 : event(pin) ? 900 : pin.rank < 12.5 || pin.id === chosen || pin.id === amid ? 8000 : 0;
+     *  than by a block on a long tie that nobody can put a name to. What was there a moment ago is not dropped for a small gain. */
+    const left = (pin: Pin) => (still && pin.stood[1] && vital(pin) ? STRAY : 0) + (pin.sure ? 2600 : pin.mute ? pin.must ? 9000 : pin.id.startsWith('year') ? 160 : 45 : event(pin) ? 150 : pin.id === chosen || pin.id === amid ? 6000 : close ? (pin.plate ? 2500 : 900) : pin.rank < 12.5 ? w < SMALL ? 10000 : 2600 : pin.rank < 21 ? 6000 - pin.rank * 160 : pin.plate ? w < SMALL ? 900 : 1400 : pin.must ? 900 : 45);
+    const out = (pin: Pin) => !pin.plate ? 0 : (still && pin.stood[0] ? STRAY : 0) + (event(pin) ? 900 : pin.rank < 12.5 || pin.id === chosen || pin.id === amid ? 8000 : 0);
     /** What it costs a name to stand where it would be read as belonging to something else. */
     const misread = (pin: Pin, spot: Spot, plate: Rect | null, near: Near) => {
       const { rect } = spot, own = plate ?? pin.mark, clear = pin.mute && pin.must ? 3 : event(pin) ? 8 : OTHERS;
@@ -488,8 +508,8 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
       }
       return cost;
     };
-    /** The most that a name may cost before it is rather left out. */
-    const dearest = (pin: Pin) => pin.sure || pin.id === chosen || pin.id === amid || (w < SMALL && greatest(pin)) ? 2000 : vital(pin) || (pin.mute && pin.must) ? 700 : pin.mute ? 420 : 110;
+    /** The most that a name may cost before it is rather left out. On a phone the name of one of the greatest places may even lie across the lines. */
+    const dearest = (pin: Pin) => pin.sure || pin.id === chosen || pin.id === amid ? 2000 : w < SMALL && greatest(pin) ? 6000 : vital(pin) || (pin.mute && pin.must) ? 700 : pin.mute ? 420 : 110;
     /** Every spot for a name beside this stand of its block, or beside the dot, cheapest first as far as the lines and the land go. */
     const spotsOf = (pin: Pin, stand: Stand | null): Choice<Spot> => {
       const size = pin.size.name, plate = stand?.rect ?? null, dot = pin.mark, most = dearest(pin), found: Spot[] = [];
@@ -541,7 +561,8 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
       const { rect, tie } = spot;
       let cost = spot.fixed + crowd(spot, near, 2, limit);
       if (cost >= limit || (cost += tied(rect, near.ties) + hides(rect, near)) >= limit) return Infinity;
-      cost += misread(pin, spot, plate, near) + spot.own;
+      // A name that may only be there at little cost is not left out for having to move.
+      cost += misread(pin, spot, plate, near) + spot.own + stirred(pin, 1, spot.middle) * Math.min(1, dearest(pin) / 700);
       if (tie && cost < limit) cost += (spot.toll ??= tollOf(tie, pin.soil)) + crossing(tie, near);
       return cost;
     };
@@ -590,6 +611,27 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
       sit(pin, chosen?.seat ?? null);
       call(pin, chosen ? chosen.spot : nameSpot(pin, null)?.spot ?? null);
     };
+    /** The one of these that is nearest to where it stood before, if that is no more than a few pixels away. */
+    const nearest = <T extends { rect: Rect }>(list: T[], [x, y]: Point) => {
+      let [found, least] = [null as T | null, 12];
+      for (const one of list) { const { rect } = one, far = Math.hypot((rect[0] + rect[2]) / 2 - x, (rect[1] + rect[3]) / 2 - y); if (far < least) [found, least] = [one, far]; }
+      return found;
+    };
+    /** Set a block and its name down where they stood, as far as they still may stand there. True if neither of them wants a place. */
+    const stay = (pin: Pin) => {
+      const [block, tag] = pin.stood;
+      if (pin.plate && block) {
+        const stand = nearest(standsOf(pin, mostOf(pin)).list, block);
+        if (stand) sit(pin, priceSeat(pin, stand, mostOf(pin)));
+      }
+      if (pin.name && tag && (pin.seat || !block)) {
+        let spots = pin.seat ? pin.seat.stand.spots ??= spotsOf(pin, pin.seat.stand) : alone.get(pin);
+        if (!spots) alone.set(pin, spots = spotsOf(pin, null));
+        const spot = nearest(spots.list, tag);
+        if (spot && priceName(pin, pin.seat?.rect ?? null, spot, dearest(pin), nearName(pin, pin.seat?.rect ?? pin.mark, spot)) < dearest(pin)) call(pin, spot);
+      }
+      return (!pin.plate || !!pin.seat) && (!pin.name || !!pin.spot);
+    };
     const price = (pin: Pin) => {
       const { seat, spot } = pin;
       const block = !pin.plate ? 0 : seat ? priceSeat(pin, seat.stand)?.cost ?? NEVER : !pin.points.some((point) => inside(boxAt(seen(point), [0, 0]))) ? 0 : out(pin);
@@ -604,9 +646,8 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
     const restore = (to = kept) => { [taken.length, lines] = [always, []]; order.forEach((pin, i) => { sit(pin, to[i]!.seat); call(pin, to[i]!.spot); }); };
     /** Take the best that was found so far, */
     const take = () => { alone.clear(); order.forEach((pin, i) => {
-      const { seat, spot } = kept[i]!;
+      const { seat } = kept[i]!;
       if (seat) pin.moor = seat.moor;
-      pin.held = seat && { moor: seat.moor, off: seat.off };
     }); };
     /** and show it, or another picture. */
     const show = (list = kept) => {
@@ -617,9 +658,11 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
         pin.stands = seat?.moor ?? pin.moor;
         const base = seen(pin.middles[0] ?? pin.points[pin.stands]!);
         pin.to = [seat?.off ?? null, spot && [spot.middle[0] - base[0], spot.middle[1] - base[1]]];
+        pin.stood = [seat && [(seat.rect[0] + seat.rect[2]) / 2, (seat.rect[1] + seat.rect[3]) / 2], spot && spot.middle];
         if (spot) pin.crosses = strokes.under(spot.rect) + threads.under(spot.rect) + thin.under(spot.rect) > 0;
         pin.name?.toggleAttribute('data-over', pin.crosses);
       });
+      stoodAt = here;
       began = last = calm() || fresh ? 0 : performance.now();
       if (list === kept) fresh = false;
       cancelAnimationFrame(gliding);
@@ -657,7 +700,7 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
     stale = false;
     const again = JSON.stringify([eye.view, eye.frame, open, blocked, chosen, drawn, order.map(({ id, size }) => [id, size])], (_, v: unknown) => typeof v === 'number' ? Math.round(v * 1e3) / 1e3 : v);
     const remember = (done: boolean) => { if (!rounds) return; memory.set(again, { kept, done }); if (memory.size > 40) memory.delete(memory.keys().next().value!); };
-    const known = memory.get(again);
+    const known = still ? undefined : memory.get(again);
     order.forEach(free);
     const blank = [...pins.values()].every(({ to }) => !to[0] && !to[1]);
     waiting = 0;
@@ -665,13 +708,21 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
       if (!blank && rounds) { if (fill()) show(picture()); order.forEach(free); }
       yield false;
     }
-    // A view that was laid out before looks the same again.
+    // Whoever comes back to a view finds it as it was. Where the view never changed, what stands there now counts for more.
     if (known) { kept = known.kept; restore(); least = Infinity; keep(); }
     else {
-      for (const pin of first) { both(pin); yield false; }
-      for (const pin of rest) { sit(pin, best(pin)); yield false; }
-      for (const pin of rest) call(pin, pin.name ? nameSpot(pin, pin.seat)?.spot ?? null : null);
-      keep();
+      // Where only the year is new, start from what stands there: an empty map would be filled in another way.
+      if (still) {
+        const homeless = [...first, ...rest].filter((pin) => !stay(pin));
+        yield false;
+        for (const pin of homeless) { free(pin); both(pin); yield false; }
+        keep();
+      } else {
+        for (const pin of first) { both(pin); yield false; }
+        for (const pin of rest) { sit(pin, best(pin)); yield false; }
+        for (const pin of rest) call(pin, pin.name ? nameSpot(pin, pin.seat)?.spot ?? null : null);
+        keep();
+      }
       for (let round = 0; round < rounds; round += 1) { for (const pin of order) { free(pin); both(pin); yield false; } keep(); }
       if (rounds) {
         restore();
@@ -737,8 +788,8 @@ export function pinsOver(stage: HTMLElement, areas: AreaData, calm: () => boolea
     element.removeAttribute('data-seeking');
     behind = 0;
     remember(true);
-    // Only a picture that is clearly better is worth a change.
-    if (least < before - 250) take(); else if (blank) return; else kept = was;
+    // Only a picture that is clearly better is worth a change, and much better if the map lay still.
+    if (least < before - (still ? 1500 : 250)) take(); else if (blank) return; else kept = was;
     show();
   }
   /** Find a place for everything now, and go on afterwards if that was not the end of it. */

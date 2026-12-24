@@ -72,6 +72,28 @@ describe('blocks and names while the years run', () => {
     pins.dispose();
   });
 
+  it('leaves what stands there where it is when a place comes that chooses first, and when blocks grow or shrink by a row', async () => {
+    const { pins, settled, blocks } = await mapOf(8), before = blocks(), names = () => new Map(pins.boxes().flatMap(({ id, name }) => name && id.startsWith('p') ? [[id, name.join()] as const] : [])), called = names();
+    expect([before.size, called.size]).toEqual([8, 8]);
+    // Right beside each of three others, and before them in the order in which places choose.
+    const near = [1, 4, 6].map((i): Item => { const [, px, py] = PLACES[i]!, at = unproject(px + 0.35, py + 0.2) as [number, number]; return { id: `new${i}`, at, shores: [[...at, 180]], dot: part(8, 8), spare: true, plate: part(58, 44), name: part(74, 18), rank: 12.6 }; });
+    pins.set([...near, ...itemsOf(8)]);
+    pins.follow(60);
+    await settled();
+    for (const { id } of near) expect(pins.boxes().find((one) => one.id === id)?.plate, id).toBeTruthy();
+    expect([...blocks()]).toEqual([...before]);
+    expect([...names()]).toEqual([...called]);
+    // The middle of a block stays, whatever its height is now.
+    const middle = (box: string) => { const [x0, y0, x1, y1] = box.split(',').map(Number) as [number, number, number, number]; return [(x0 + x1) / 2, (y0 + y1) / 2]; };
+    for (const height of [40, 48]) {
+      pins.set([...near, ...itemsOf(8).map((item) => ({ ...item, plate: part(58, height) }))]);
+      pins.follow(60);
+      await settled();
+      for (const [id, box] of blocks()) { const [now, was] = [middle(box), middle(before.get(id)!)]; expect(Math.hypot(now[0]! - was[0]!, now[1]! - was[1]!), `${id}, ${height} high`).toBeLessThan(3); }
+    }
+    pins.dispose();
+  }, 30_000);
+
   it('ends with the places of the last year, each block clear of the others', async () => {
     const { pins, blocks, year, settled } = await mapOf(4);
     for (let n = 5; n <= 20; n += 1) { year(n); await rest(5); }
