@@ -35,7 +35,7 @@ function peopleCounted(facts: AtlasData['facts'], coverage?: Pick<Coverage, 'fir
   return facts.filter(({ metric }) => metric === 'population');
 }
 
-/** For each year from `first` to `last`: how many places have a record of how many people lived there. A town counts for its colony. */
+/** For each year from `first` to `last`: how many places have a count or an estimate of how many people lived there. A town counts for its colony. */
 export function placeCounts({ places, facts, coverage }: Pick<AtlasData, 'places' | 'facts'> & { coverage?: Pick<Coverage, 'first' | 'counted'> }, first: number, last: number): PlaceCount[] {
   const byId = new Map(places.map((place) => [place.id, place]));
   const counted = new Map<number, Set<string>>();
@@ -65,7 +65,7 @@ export function sentence({ counted, together, outOf }: PlaceCount, short = false
   if (counted === 0) return short ? (together > 0 ? 'only groups record people' : 'no record of how many lived') : `no record found of how many people lived in any of ${outOf} places`;
   const places = `${counted} of ${outOf} places`;
   if (short) return `${places} ${counted === 1 ? 'records' : 'record'} people`;
-  return `${places} ${counted === 1 ? 'has' : 'have'} a record of how many people lived there`;
+  return `${places} ${counted === 1 ? 'has' : 'have'} a count or an estimate of how many people lived there`;
 }
 
 /**

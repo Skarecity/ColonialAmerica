@@ -29,12 +29,24 @@ export function pieces(mark: PeopleMark | undefined): Piece[] {
   const rest = undividedOf(mark);
   return [...parts.map(piece), ...(rest ? [piece(rest)] : [])].sort((a, b) => PARTS.indexOf(a.part) - PARTS.indexOf(b.part));
 }
-/** Those whom the total of the same year has beside the groups drawn: the record says that they lived there, and not who they were. A total of
- *  another year never fills a block up. */
+const [HELD, FREE] = [['african_enslaved', 'african_all'], ['european', 'other']];
+/** Three figures of a number that is worked out from two others say enough. */
+const roughly = (v: number) => Number(v.toPrecision(3));
+/** Those whom the total has beside the groups drawn: the record says that they lived there, and not who they were. A total of another year
+ *  fills a block up only where the groups leave a whole side of the people out, the enslaved or the free: 14,000 enslaved people of 1785 are not
+ *  the 60,962 people counted in Santo Domingo in 1782. What is left then is worked out by us, and no count. Where the groups are everyone in
+ *  their own year, what a later total has more may be people born or landed since, and is not drawn. */
 export function undividedOf(mark: PeopleMark): PeoplePart | undefined {
   const { total } = mark, parts = mark.parts.filter(({ basis }) => basis === 'people');
-  if (total?.basis !== 'people' || !parts.length || parts.some(({ year }) => year !== total.year)) return undefined;
-  const [least, most] = [total.low - parts.reduce((sum, { low }) => sum + low, 0), total.high - parts.reduce((sum, { high }) => sum + high, 0)];
+  if (total?.basis !== 'people' || !parts.length) return undefined;
+  const [fewest, all] = [parts.reduce((sum, { low }) => sum + low, 0), parts.reduce((sum, { high }) => sum + high, 0)];
+  if (parts.some(({ year }) => year !== total.year)) {
+    const has = (side: string[]) => parts.some(({ group }) => side.includes(group));
+    if ((has(HELD) && has(FREE)) || all > total.low * 0.9) return undefined;
+    const [low, high] = [roughly(total.low - all), roughly(total.high - fewest)];
+    return { ...total, group: 'undivided', low, high, value: low === high ? low : null, when: 'near', kind: 'modelled', model: 'This atlas' };
+  }
+  const [least, most] = [total.low - fewest, total.high - all];
   const [low, high] = [Math.max(0, Math.min(least, most)), Math.max(least, most)];
   return high > 0 ? { ...total, group: 'undivided', low, high, value: low === high ? low : null } : undefined;
 }

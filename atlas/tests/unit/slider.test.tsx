@@ -88,8 +88,8 @@ describe('the words', () => {
   const whole = (counted: number) => sentence({ counted, together: 0, outOf: 55 });
   const narrow = (counted: number) => sentence({ counted, together: 0, outOf: 55 }, true);
   it('says how many places in one sentence', () => {
-    expect(whole(15)).toBe('15 of 55 places have a record of how many people lived there');
-    expect(whole(1)).toBe('1 of 55 places has a record of how many people lived there');
+    expect(whole(15)).toBe('15 of 55 places have a count or an estimate of how many people lived there');
+    expect(whole(1)).toBe('1 of 55 places has a count or an estimate of how many people lived there');
     expect(whole(0)).toBe('no record found of how many people lived in any of 55 places');
   });
   it('still says on a narrow screen that the record is of people', () => {
@@ -149,7 +149,7 @@ describe('the markup', () => {
     const html = draw(1788);
     const input = /<input[^>]*>/.exec(html)?.[0] ?? '';
     for (const part of ['type="range"', 'min="1492"', 'max="1804"', 'step="1"', 'value="1788"', 'aria-label="Year"']) expect(input).toContain(part);
-    expect(input).toMatch(/aria-valuetext="1788: \d+ of \d+ places have a record of how many people lived there\. .+"/);
+    expect(input).toMatch(/aria-valuetext="1788: \d+ of \d+ places have a count or an estimate of how many people lived there\. .+"/);
   });
   it('says in the panel why the movements have no number, and only until they are counted apart', () => {
     const why = 'not yet counted apart';

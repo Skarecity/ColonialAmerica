@@ -34,19 +34,50 @@ it('draws those whom a total of the same year has beside its groups as not divid
   expect(livedOf(mark)).toContain('of them not divided in the record');
 });
 
-it('never fills a block up from the total of another year, and never beyond the total of its own', () => {
+it('fills a block up from the total of another year only where a whole side of the people is left out, and never beyond a total', () => {
+  let filled = 0;
   for (const year of YEARS) for (const mark of people.view(data, year)) {
     const { total } = mark, parts = mark.parts.filter(({ basis }) => basis === 'people'), drawn = pieces(mark);
     if (!parts.length || drawn.length <= parts.length) continue;
-    expect(new Set([...parts, total!].map((part) => part.year)).size, `${mark.place} ${year}`).toBe(1);
+    if (parts.some((part) => part.year !== total!.year)) {
+      const rest = drawn.find((piece) => piece.part === 'undivided' && piece.kind === 'modelled')!, groups = parts.map(({ group }) => group);
+      expect(rest, `${mark.place} ${year}`).toMatchObject({ away: true, year: total!.year });
+      expect(groups.some((group) => /^african_(enslaved|all)$/.test(group)) && groups.some((group) => /^(european|other)$/.test(group)), `${mark.place} ${year}`).toBe(false);
+      expect(rest.high + parts.reduce((all, { low }) => all + low, 0), `${mark.place} ${year}`).toBeLessThanOrEqual(total!.high * 1.005);
+      filled += 1;
+      continue;
+    }
     expect(drawn.reduce((all, { high }) => all + high, 0), `${mark.place} ${year}`).toBe(Math.max(total!.high, parts.reduce((all, { high }) => all + high, 0)));
   }
+  // The block of Santo Domingo once showed 14,000 enslaved people in 1788, and not one more of the 60,962 people counted there in 1782.
+  expect(pieces(markOf('santo_domingo', 1788))).toEqual([
+    { part: 'enslaved', low: 12000, high: 14000, kind: 'estimated', year: 1785, away: true }, { part: 'undivided', low: 47000, high: 49000, kind: 'modelled', year: 1782, away: true }]);
+  expect(livedOf(markOf('santo_domingo', 1788))).toBe('12,000 to 14,000 enslaved people; 60,962 people in all, of another year, which leaves 47,000 to 49,000 not divided in these records. Estimated for 1785, counted in 1782.');
   // The total of Cuba is of 1755 and its count of enslaved people of 1763.
-  expect(pieces(markOf('cuba', 1758)).map(({ part }) => part)).toEqual(['enslaved']);
+  expect(pieces(markOf('cuba', 1758)).map(({ part, high }) => [part, high])).toEqual([['enslaved', 32000], ['undivided', 118000]]);
+  // The groups of 1765 are everyone in Puerto Rico in that year, so the greater count of 1772 fills nothing up.
+  expect(pieces(markOf('puerto_rico', 1769)).map(({ year }) => year)).toEqual([1765, 1765]);
+  expect(filled).toBeGreaterThan(20);
 });
 
 it('tells of the people landed where the table names no island or port', () => {
   expect(withoutLine(sceneAt(data, 1650, null), data)).toMatch(/from 1626 to 1650: .*Other Spanish lands around the Caribbean \(52,804\)/);
   expect(withoutLine(sceneAt(data, 1650, null), data)).not.toMatch(/Brazil|Bahia|Europe/);
   expect(withoutLine(sceneAt(data, 1492, null), data)).toBe('');
+});
+
+it('says of every number whom it counts, in plain words', () => {
+  // The free people of the Maroon towns are not those of the rest of Jamaica.
+  expect(livedOf(markOf('jamaica', 1788))).toBe('about 250,000 enslaved people; about 10,000 free people of colour; about 1,300 free people of colour (only the Maroon towns); about 30,000 white people (with soldiers and seamen); about 291,400 people (with soldiers and seamen). Estimated for 1787 and 1791.');
+  // What goes for all of them is said once.
+  expect(livedOf(markOf('guadeloupe', 1790))).toMatch(/^92,545 enslaved people; [^()]*\. Counted in 1790, with its dependent islands\.$/);
+  expect(livedOf(markOf('dominica', 1803))).toContain('20 to 30 Native households');
+  expect(livedOf(markOf('demerara', 1794))).toContain('12,559 enslaved people on tax lists');
+  for (let year = 1492; year <= 1804; year += 1) for (const mark of people.view(data, year)) {
+    const text = livedOf(mark);
+    expect(text, `${mark.place} ${year}`).not.toMatch(/ of (white|Native|enslaved)\b|enslaved and free,|undefined|\bnull\b/);
+    // Two numbers for the same group never stand side by side without a word on the difference.
+    const same = [...mark.parts, ...(mark.total ? [mark.total] : [])].map((part) => `${part.group} ${part.basis} ${part.scope ?? ''}`);
+    expect(new Set(same).size, `${mark.place} ${year}: ${text}`).toBe(same.length);
+  }
 });

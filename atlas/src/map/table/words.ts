@@ -4,10 +4,15 @@ import { number } from './dom.ts';
 import { undividedOf } from './marks.ts';
 
 const GROUPS: Record<string, string> = {
-  african_enslaved: 'enslaved people', african_free: 'free people of colour', african_all: 'Black people, enslaved and free,', mixed: 'people of mixed descent',
+  african_enslaved: 'enslaved people', african_free: 'free people of colour', african_all: 'Black people, enslaved and free', mixed: 'people of mixed descent',
   european: 'white people', indigenous: 'Native people', other: 'others', total: 'people',
 };
-const COUNTED: Record<string, string> = { fighting_men: 'fighting men', households: 'households', tributaries: 'people on tax lists' };
+/** Fighting men, households and people on a tax list, for each group in the words that go with them. */
+const COUNTED: Record<string, (who: string | undefined, group: string) => string> = {
+  fighting_men: (who, group) => ({ european: 'white fighting men', indigenous: 'Native fighting men', african_free: 'free fighting men of colour' })[group] ?? `fighting men${who ? ` among ${who}` : ''}`,
+  households: (who, group) => ({ european: 'white households', indigenous: 'Native households' })[group] ?? `households${who ? ` of ${who}` : ''}`,
+  tributaries: (who) => (who ? `${who} on tax lists` : 'people on tax lists'),
+};
 
 export const upper = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -17,11 +22,11 @@ export function amountOf({ low, high, value, kind }: Pick<PeoplePart, 'low' | 'h
   return `${kind === 'counted' ? '' : 'about '}${number(Math.round(value ?? low))}`;
 }
 
-/** `405,564 enslaved people` or `Native people: 20 to 30 households`. */
+/** `405,564 enslaved people` or `20 to 30 Native households`. */
 export function groupOf(part: PeoplePart): string {
   const who = GROUPS[part.group] ?? part.group;
   if (part.basis === 'people') return `${amountOf(part)} ${who}`;
-  return `${amountOf(part)} ${COUNTED[part.basis] ?? part.unit}${part.group === 'total' ? '' : ` of ${who.replace(/ ?people$/, '') || who}`}`;
+  return `${amountOf(part)} ${COUNTED[part.basis]?.(part.group === 'total' ? undefined : who, part.group) ?? part.unit}`;
 }
 
 /** One sentence for the whole mark. */
@@ -30,5 +35,11 @@ export function livedOf(mark: PeopleMark | undefined): string {
   const parts = [...mark.parts, ...(mark.total ? [mark.total] : [])];
   if (!parts.length) return mark.state === 'none' ? `${upper(mark.label)} of how many people lived here.` : `${upper(mark.label)}.`;
   const rest = undividedOf(mark);
-  return `${parts.map(groupOf).join('; ')}${rest ? ` in all, ${amountOf(rest)} of them not divided in the record` : ''}. ${upper(mark.label)}.`;
+  const more = !rest ? '' : mark.parts.some(({ basis, year }) => basis === 'people' && year !== rest.year)
+    ? ` in all, of another year, which leaves ${amountOf(rest)} not divided in these records` : ` in all, ${amountOf(rest)} of them not divided in the record`;
+  // Where the numbers do not all count the same part of the place, each says for itself whom it leaves out: the 1,300 free people of the Maroon towns of Jamaica are not
+  // the 10,000 of the rest of the island. The label has then no more to say of it.
+  const each = new Set(parts.map(({ scope }) => scope)).size > 1;
+  const told = each ? parts.reduce((label, { scope }) => (scope ? label.replaceAll(`, ${scope}`, '') : label), mark.label.replaceAll(', not everyone', '')) : mark.label;
+  return `${parts.map((part) => groupOf(part) + (each && part.scope ? ` (${part.scope})` : '')).join('; ')}${more}. ${upper(told)}.`;
 }

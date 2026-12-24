@@ -69,7 +69,7 @@ function partOf(fact: MapFact, year: number): PeoplePart {
   return {
     group: fact.group, basis: fact.basis, value: fact.value, low, high, blur: high > low ? (high - low) / (high + low) : 0,
     year: fact.year, when: fact.year === year ? 'exact' : 'near', kind: fact.kind, ...(fact.model && { model: fact.model }), ...(isUnread(fact) && { unread: true as const }),
-    unit: fact.unit, ...(warn && { warn }), item: fact.id,
+    unit: fact.unit, ...(fact.scope !== 'whole' && { scope: fact.scope }), ...(warn && { warn }), item: fact.id,
   };
 }
 

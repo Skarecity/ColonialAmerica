@@ -24,6 +24,8 @@ export interface PeoplePart {
   /** Seen only in a search result, never in the source: drawn open, whatever its kind. */
   unread?: true;
   unit: string;
+  /** Whom the number leaves out or takes in besides, as the record has it: "only the Maroon towns". Missing where it is everyone of the group. */
+  scope?: string;
   warn?: string;
   item: string;
 }
