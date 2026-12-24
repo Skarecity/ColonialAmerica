@@ -312,7 +312,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
       const shores = [...(shoresOf(place) ?? [])].map(([lon, lat, way]): [number, number, number] => [lon, lat, (way + 40) % 360]);
       return {
         id: `event-${place}`, at: spot, shores: shores.length ? shores : [[...spot, 330]], dot: el('span', { class: 'tbl-peg', 'data-event': '' }), spare: true, plate,
-        name: narrow() ? undefined : el('div', { class: 'tbl-happened' }, newest!.title), rank: 20 + newest!.ago + i / 100, wary: true,
+        name: narrow() ? undefined : el('div', { class: 'tbl-happened' }, newest!.title), rank: 20 + newest!.ago + i / 100, wary: true, late: narrow() && newest!.ago === 0,
       };
     });
   }
