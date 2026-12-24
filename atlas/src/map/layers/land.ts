@@ -100,6 +100,25 @@ export const LEAD = new Set([
   'trinidad 1591 Native nations of Trinidad',
 ]);
 
+/**
+ * Places whose own rows speak only for the rest of their ground, because islands in them are places with rows of their own: those islands, the
+ * chief one first. The page tells of each island and then of the rest. St Martin needs no entry: each of its two parts is an area of its page.
+ */
+export const APART: Record<string, readonly string[]> = { bahamas: ['new_providence', 'eleuthera'] };
+
+/**
+ * The marks whose holders stand under the name of a place on the map, `area` being its own ground: of the Bahamas one holder alone, that of the first
+ * part that had one, and their own mark, which says that none is known, only where no part had one. Of St Martin both parts, also where the
+ * holder of one is not known, but not a part where nobody lived.
+ */
+export function underName(place: string, area: string, heldAt: (area: string) => LandMark | undefined): LandMark[] {
+  const parts = place === 'st_martin' ? ['st_martin_french', 'st_martin_dutch'] : [...(APART[place] ?? []), area];
+  const own = heldAt(area), marks = parts.flatMap((part) => heldAt(part) ?? []), held = marks.filter(({ holder }) => holder !== null);
+  if (APART[place] && held.length > 0) return held.slice(0, 1);
+  const told = APART[place] ? [] : marks.filter(({ holderName }) => holderName !== 'nobody');
+  return told.length > 0 ? told : own ? [own] : [];
+}
+
 interface HeldRow extends Holding {
   /** First year of the unbroken run of rows in which this holder held the area. */
   since: number;
@@ -119,7 +138,10 @@ const indexes = new WeakMap<AtlasData, Index>();
 function indexOf(data: AtlasData): Index {
   const known = indexes.get(data);
   if (known) return known;
-  const grounds = new Map<string, Ground>(data.areas.features.map(({ properties }) => [properties.area, { area: properties, held: [], claims: [] }]));
+  const grounds = new Map<string, Ground>(data.areas.features.map(({ properties }) => {
+    const name = APART[properties.area] ? `The rest of ${properties.name.replace(/^The /, 'the ')}` : properties.name;
+    return [properties.area, { area: { ...properties, name }, held: [], claims: [] }];
+  }));
   for (const row of [...data.holdings.rows].sort((a, b) => a.from - b.from)) {
     const ground = grounds.get(row.area);
     if (row.level === 'claimed') ground?.claims.push(row);

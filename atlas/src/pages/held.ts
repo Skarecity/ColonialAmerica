@@ -8,7 +8,12 @@ import { listed, withArticle } from './sections/people-chart.ts';
 /** `id` is the holder as holdings.json writes it: the id of a place, or words. */
 export interface Owner { id: string; kind: land.Holder['kind']; name: string; sure: boolean }
 /** An area as the map marks it, with everyone whom its label names. An area may have more than one mark: a claim beside a holder. */
-export interface Ground { mark: LandMark; owners: Owner[] }
+export interface Ground {
+  mark: LandMark;
+  owners: Owner[];
+  /** Of a place in parts: the rows of all of them say the same, so this one speaks for the whole place. */
+  whole?: true;
+}
 
 type Find = (id: string) => PlaceRow | undefined;
 const pageOf = (data: AtlasData, area: string) => data.holdings.pages[area] ?? area;
@@ -25,6 +30,24 @@ function marked(data: AtlasData, year: number): Ground[] {
   });
 }
 
+/** What a mark says of its ground, without the name of it: `held by France`. */
+export const wordsOf = ({ mark }: Ground): string => mark.label.slice(mark.name.length + 2);
+
+/**
+ * The ground of a place in parts: first the islands that are places of their own, then the rest. What the rows of all of them say alike, as of
+ * the Lucayan people or of Spain’s claim, is said once. The page prints no note with a claim, so there the notes may differ.
+ */
+function inParts(all: Ground[], islands: readonly string[], rest: Ground[]): Ground[] {
+  const grounds = [...islands.flatMap((id) => all.filter(({ mark }) => mark.area === id)), ...rest];
+  const key = (ground: Ground) => `${wordsOf(ground)} ${ground.mark.level === 'claimed' ? '' : ground.mark.note}`;
+  const alike = (ground: Ground) => grounds.filter((other) => key(other) === key(ground));
+  return grounds.flatMap((ground): Ground[] => {
+    const same = alike(ground);
+    if (same.length <= islands.length) return [ground];
+    return ground === same.at(-1) ? [{ ...ground, whole: true, mark: { ...ground.mark, cites: [...new Set(same.flatMap(({ mark }) => mark.cites))] } }] : [];
+  });
+}
+
 export interface Held {
   /** The ground of the place itself, or of the island on which a town lies. Empty for a group of islands and for a nation. */
   own: Ground[];
@@ -36,8 +59,13 @@ export interface Held {
 
 export function heldIn(data: AtlasData, place: PlaceRow, year: number, find: Find): Held {
   const all = marked(data, year);
-  // A place may be drawn as two areas (St Martin). A town lies on the ground of the island it is part of.
-  const of = (id: string) => all.filter(({ mark: { area } }) => area === id || (data.holdings.pages[area] === id && area.startsWith(id)));
+  // A place may be drawn as two areas (St Martin), or its own rows speak only for the rest of it (the Bahamas). A town lies on the ground of the
+  // island it is part of.
+  const of = (id: string) => {
+    const ground = all.filter(({ mark: { area } }) => area === id || (data.holdings.pages[area] === id && area.startsWith(id)));
+    const islands = land.APART[id];
+    return islands ? inParts(all, islands, ground) : ground;
+  };
   let on = place;
   while (of(on.id).length === 0 && place.kind === 'town' && on.partOf) {
     const next = find(on.partOf);
@@ -89,7 +117,8 @@ export function ruledBy({ own, on, within }: Held, year: number): { text: string
   const unknown = ground.filter(({ mark }) => mark.holder === null && mark.holderName !== 'nobody');
   if (!owners.some(({ kind, id }) => kind === 'empire' || FOR_EUROPE.has(id))) {
     if (unknown.length === 0) return { text: `No European country ruled ${name} in ${year}.`, by: 'others' };
-    return own.length > 0 && unknown.length === ground.length ? { text: `No record says who held ${name} in ${year}.`, by: 'unknown' } : null;
+    // Where nobody was found on some islands of a place and nobody is known to have held the rest, no part had a holder.
+    return own.length > 0 && owners.length === 0 ? { text: `No record says who held ${name} in ${year}.`, by: 'unknown' } : null;
   }
   // The islands of a group often had two countries over them, each its own: their pages say which.
   if (own.length === 0) return null;

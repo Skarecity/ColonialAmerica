@@ -5,6 +5,7 @@ import { project, unproject } from '../model/projection.ts';
 import type { Layer } from '../ui/state.ts';
 import { type Hit, type LonLat, type Padding, type View, createMap } from './kit/map.ts';
 import { Eye, type Frame } from './kit/view.ts';
+import { underName } from './layers/land.ts';
 import { boughtBy } from './layers/trade.ts';
 import type { CrossingMark, EventMark, LandMark, PeopleMark, RouteMark, Scene } from './marks.ts';
 import { GROUPS, isActive, placesOn, spotOf } from './places.ts';
@@ -211,7 +212,9 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
   /** Who held the ground, as it stands under a name. Where nobody lived, the land layer's own words, which name the people taken from there. */
   const holderOf = (mark: LandMark) => mark.holder ? bare(mark.holderName) : mark.holderName === 'nobody' ? mark.label.slice(mark.name.length + 2) : 'holder not known';
   const holderLine = (words: string | undefined) => words ? el('span', { class: 'tbl-holder', 'data-long': words.length > 28 }, words) : null;
-  const heldAt = ({ id, kind }: PlaceRow) => layers.has('land') && kind !== 'nation' && kind !== 'town' && !GROUPS.has(id) ? grounds.get(GROUND[id] ?? id)?.held : undefined;
+  /** The marks whose holders the name of a place tells. Of a place in parts, only the parts that had a holder, if any had. */
+  const allHeld = ({ id, kind }: PlaceRow) => layers.has('land') && kind !== 'nation' && kind !== 'town' && !GROUPS.has(id) ? underName(id, GROUND[id] ?? id, (area) => grounds.get(area)?.held) : [];
+  const heldAt = (place: PlaceRow) => allHeld(place)[0];
   const ofNation = (mark: LandMark | undefined) => mark?.holderKind === 'nation' || mark?.holderKind === 'maroon';
   /** The nations that hold an island on the map this year. The island's name says so, and stands instead of the nation's own. */
   let told = new Set<string>();
@@ -233,8 +236,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     // another, for one whose record counts something else than people, or for any place while the people are laid aside.
     const dot = el('span', { class: nation ? 'tbl-ring' : plate ? 'tbl-cross' : !showing || partner || aside || mark?.state === 'not_built' ? 'tbl-peg' : 'tbl-none' });
     const held = heldAt(place), native = ofNation(held);
-    const other = id === 'st_martin' ? grounds.get('st_martin_dutch')?.held : undefined;
-    const holder = held && [...new Set([held, other].flatMap((one) => one ? [holderOf(one)] : []))].join(', ');
+    const holder = [...new Set(allHeld(place).map(holderOf))].join(', ') || undefined;
     const name = el('div', { class: 'tbl-name', 'data-own': nation }, el('b', {}, named(place)),
       showing && when && when !== year ? el('span', { class: 'tbl-when' }, ` ${when}`) : null,
       aside ? el('span', { class: 'tbl-when tbl-families' }, near ? ` ${groupOf(aside)}, ${aside.year}` : ` ${aside.year}`) : null,

@@ -8,7 +8,7 @@ import { isUnread, lookOf } from '../model/rules.ts';
 import { NARROW, useCovers, useNarrow } from '../ui/covers.ts';
 import { atlas } from '../ui/state.ts';
 import { Cited, SourceContext } from './cite.tsx';
-import { type Ground, groundOf, hasPage, type Held, heldIn, RULE, whoseLand } from './held.ts';
+import { type Ground, groundOf, hasPage, type Held, heldIn, RULE, whoseLand, wordsOf } from './held.ts';
 import { otherTime } from './pictures.ts';
 import { SceneView } from './SceneView.tsx';
 import { Chapter, chapterOf } from './sections/Chapter.tsx';
@@ -59,10 +59,10 @@ function PlaceLink({ row, open, mark, name = row.name }: { row: PlaceRow; open: 
 }
 
 /** The words of the map on who held the ground, `held by the Kalinago.`, where each holder that has a page of its own leads to it. */
-function HeldBy({ ground: { mark, owners }, here, placeOf, openPlace }: Pick<Shared, 'placeOf' | 'openPlace'> & { ground: Ground; here: string }) {
+function HeldBy({ ground, here, placeOf, openPlace }: Pick<Shared, 'placeOf' | 'openPlace'> & { ground: Ground; here: string }) {
   const parts: ReactNode[] = [];
-  let rest = `${mark.label.slice(mark.name.length + 2)}.`;
-  for (const { id, name } of owners.filter((owner) => hasPage(owner.id, placeOf, here))) {
+  let rest = `${wordsOf(ground)}.`;
+  for (const { id, name } of ground.owners.filter((owner) => hasPage(owner.id, placeOf, here))) {
     const bare = name.replace(/^the /, '');
     const at = rest.indexOf(name) + name.length - bare.length;
     const stop = /^[.,]/.exec(rest.slice(at + bare.length))?.[0];
@@ -75,13 +75,15 @@ function HeldBy({ ground: { mark, owners }, here, placeOf, openPlace }: Pick<Sha
 /** Who held the place in the year, in the words of the map, with the sources that this page has. */
 function Holder({ place, data, year, known, held: { own, on }, placeOf, openPlace }: Shared & { place: PlaceRow; data: AtlasData; known: (item: string) => boolean; held: Held }) {
   if (own.length > 0) {
-    const named = place.kind === 'town' || own.some(({ mark }) => mark.area !== own[0]!.mark.area);
+    const several = place.kind === 'town' || own.some(({ mark }) => mark.area !== own[0]!.mark.area);
     return <>{own.map((ground) => {
-      const { mark } = ground;
-      const whose = whoseLand(ground, year, named ? 'it' : groundOf(on), placeOf, place.id);
+      const { mark } = ground, name = !several ? '' : ground.whole ? `All of ${groundOf(on)}` : mark.name;
+      // `Eleuthera, held by Britain`, but `Eleuthera: no record says who held it`.
+      const stop = /^(probably )?(held|claimed) /.test(wordsOf(ground)) ? ',' : ':';
+      const whose = whoseLand(ground, year, several && !ground.whole ? 'it' : groundOf(on), placeOf, place.id);
       return (
         <p key={`${mark.area} ${mark.level} ${mark.holder}`} className="pg-holder">
-          <Cited items={mark.cites.filter(known)} about={`who held ${mark.name} in ${year}`}><strong>{year}:</strong> {named && `${mark.name}, `}<HeldBy ground={ground} here={place.id} placeOf={placeOf} openPlace={openPlace} /></Cited>
+          <Cited items={mark.cites.filter(known)} about={`who held ${ground.whole ? groundOf(on) : mark.name} in ${year}`}><strong>{year}:</strong> {name && `${name}${stop} `}<HeldBy ground={ground} here={place.id} placeOf={placeOf} openPlace={openPlace} /></Cited>
           {whose && <span className="pg-whose">{whose.text} {whose.pages}</span>}
           {mark.level !== 'claimed' && place.kind !== 'town' && <small>{mark.note}</small>}
         </p>

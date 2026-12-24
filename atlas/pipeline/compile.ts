@@ -8,6 +8,7 @@ import type {
   AtlasEvent, CountedWith, CoverageFile, CrossingPeriod, Crossings, FlowsFile, FullCite, Holding, HoldingsFile, Line, MapFact, MapFlow,
   PageData, PageFact, PageFlow, PageTie, PlaceFile, PlaceRow, Source, Span, TradeFile,
 } from '../src/model/data.ts';
+import { APART } from '../src/map/layers/land.ts';
 import { segments } from '../src/model/rules.ts';
 import type { Cite, Fact } from '../src/model/types.ts';
 import { load } from './load.ts';
@@ -154,6 +155,21 @@ const TOLD_WORDS: Record<string, { text?: string; labour?: string; warn?: string
   // The people sold are named by the text, never as what a ship carried.
   'ceded_islands/eco/006': { labour: 'Merchants and ship crews' },
   'flow_sugar/eco/010': { labour: 'Ship crews' },
+};
+
+/**
+ * Records of goods, and of dealings with others, that name a place and do not belong on its page: the copper, timber or trade was another
+ * place’s, which this one only bought from or depended on, or the name is that of a namesake. The page of the right place keeps each.
+ */
+const ONLY_NAMED: Record<string, string[]> = {
+  // Copper from El Cobre near Santiago, at the other end of Cuba. The gun foundries of Havana took some of it.
+  'cuba/eco/010': ['havana'],
+  // Martinique was the market, and Guadeloupe one of the islands that had to buy and sell there.
+  'martinique_guadeloupe/eco/008': ['guadeloupe'],
+  // The parish of St George in the east of Jamaica, not the town in Bermuda.
+  'maroons/rel/019': ['st_george_bermuda'],
+  // Cut on estates for building in the colony. The enslaved woodcutters could sell the offcuts in the town.
+  'suriname/eco/004': ['paramaribo'],
 };
 
 /** Areas of areas/caribbean.geojson that are no place of their own, and the place whose page tells who held them. */
@@ -1534,7 +1550,10 @@ class Compiler {
   /** The pages of all built places, and a part of a page for any other place that they say something about. */
   pages(events: { dossier: FullDossier; event: AtlasEvent }[]): Map<string, PlaceFile> {
     const homes = new Map(this.built.map((dossier) => [dossier.id, dossier]));
-    const land = groupBy(this.holdings().rows, ({ area }) => AREA_PAGES[area] ?? area);
+    const holdings = this.holdings().rows;
+    const land = groupBy(holdings, ({ area }) => AREA_PAGES[area] ?? area);
+    // The page of a place in parts tells who held each of them, so it needs the passages of them all.
+    for (const [id, islands] of Object.entries(APART)) land.set(id, holdings.filter(({ area }) => area === id || islands.includes(area)));
     const pages = new Map<string, PlaceFile>();
     for (const place of this.atlas.rows) {
       const home = place.dossier === null ? undefined : homes.get(place.dossier);
@@ -1545,6 +1564,7 @@ class Compiler {
       const family = isHome && place.page === 'card' ? this.atlas.rows.filter(({ dossier, page, id }) => dossier === home.id && page === 'full' && id !== place.id).map(({ id }) => id) : [];
       const told = (ids: string[]): boolean => (isHome ? !ids.some((id) => family.includes(id)) : ids.includes(place.id));
       const parts = home && this.told(home, (text) => told(this.atlas.named(text, home.id)));
+      const isOwn = ({ id }: { id: string }): boolean => !ONLY_NAMED[id]?.includes(place.id);
       const row = this.row(place, home !== undefined);
       const data = {
         ...this.figures(
@@ -1553,8 +1573,8 @@ class Compiler {
           this.flows.filter(({ shown: { from, to } }) => (from === place.id || to === place.id) && this.isToldAt(place.id, from, to)),
         ),
         // From other dossiers come only the relations in which this place's people are a party, not each one that mentions it.
-        ties: [...(parts?.ties ?? []), ...(tied ?? []).flatMap((dossier) => this.ties(dossier, ({ parties }) => names(parties.join('. '))))].sort((a, b) => a.yearFrom - b.yearFrom || byId(a, b)),
-        life: parts?.life ?? [], economy: parts?.economy ?? [], motherCountry: parts?.motherCountry ?? [],
+        ties: [...(parts?.ties ?? []), ...(tied ?? []).flatMap((dossier) => this.ties(dossier, ({ parties }) => names(parties.join('. '))))].filter(isOwn).sort((a, b) => a.yearFrom - b.yearFrom || byId(a, b)),
+        life: parts?.life ?? [], economy: (parts?.economy ?? []).filter(isOwn), motherCountry: parts?.motherCountry ?? [],
         events: events.filter(({ dossier, event }) => event.places.includes(place.id) || EVENT_PLACES[event.id]?.page === place.id || (dossier === home && told(event.places))).map(({ event }) => event),
         quotes: parts?.quotes ?? [], disputes: parts?.disputes ?? [], gaps: parts?.gaps ?? [],
       };

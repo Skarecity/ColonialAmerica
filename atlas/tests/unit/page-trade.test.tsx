@@ -449,7 +449,8 @@ describe('rule from Europe', () => {
       const area = rows.some((row) => row.area === place.id) ? place.id : place.kind === 'town' ? place.partOf! : null;
       if (!area) continue;
       for (const year of YEARS_ALL) {
-        const here = rows.filter((row) => (row.area === area || (pages[row.area] === area && row.area.startsWith(area))) && row.level !== 'claimed' && row.from <= year && year <= row.to);
+        // The rows of the Bahamas speak only for the rest of them: New Providence and Eleuthera, which lie in them, have rows of their own.
+        const here = rows.filter((row) => (row.area === area || (pages[row.area] === area && row.area.startsWith(area)) || (area === 'bahamas' && ['new_providence', 'eleuthera'].includes(row.area))) && row.level !== 'claimed' && row.from <= year && year <= row.to);
         const text = ruledBy(heldIn(data, place, year, placeOf), year)!.text;
         checked += 1;
         const held = here.filter((row) => row.holder in crowns);
