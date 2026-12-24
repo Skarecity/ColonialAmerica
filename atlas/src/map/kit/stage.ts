@@ -25,9 +25,10 @@ export interface RibbonStyle {
 export interface Ribbon extends RibbonStyle { id: string; points: [number, number][]; run: number[]; lit: boolean }
 
 export interface FlatArea { id: number; edge: number; kind: number; lit: number; paint: [red: number, green: number, blue: number, alpha: number] }
-/** The plain-JavaScript twin of the GLSL `Ground`, for the flat map. See glsl.ts for what each part means. */
+/** The plain-JavaScript twin of the GLSL `Ground`, for the flat map. See glsl.ts for what each part means. Which areas `flat` asks for may
+ *  depend on the point, never on their colours: a new year is asked for again only where an area was asked for before. */
 export interface FlatGround {
-  at: [number, number]; land: number; coast: number; elevation: number; depth: number; shade: number;
+  at: [number, number]; land: number; elevation: number; depth: number; shade: number;
   held: FlatArea; claim: FlatArea;
 }
 /** Colour one point of the flat map: red, green and blue, 0 to 255. */

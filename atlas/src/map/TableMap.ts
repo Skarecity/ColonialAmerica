@@ -327,7 +327,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     pins.set(items);
     const drawn = layers.has('trade') ? lines : [];
     pins.routes(drawn.map(({ path, room, file, trade }) => ({ path, half: room, file: trade === 'people' ? file : undefined })), drawn.map(({ id, room, file }) => `${id} ${room} ${file ?? ''}`).join());
-    if (ready) pins.settle(60); else pins.solve();
+    if (ready) pins.follow(60); else pins.solve();
   }
   /** Every place and event is in the kit's list, for the keyboard and for screen readers. What is seen of it is drawn by `pins`. */
   const listed = new Map<string, string>();
@@ -410,6 +410,8 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     was = { scene, layers, narrow: narrow() };
     list();
     stand();
+    // The card at the pointer tells of the year before.
+    if (tip.dataset.shown === 'true') { if (hit?.by === 'keyboard') hover(hit); else look(); }
   }
 
   // ---- Moving about ----
