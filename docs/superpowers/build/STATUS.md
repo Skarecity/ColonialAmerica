@@ -4,7 +4,7 @@ The look is settled: **Table** (`atlas/style-frames/table`). Two other looks wer
 
 ## Milestones
 Every script is in `jobs/`; `@WORK@` in them stands for a working folder outside the repository. `contract.md` says which file belongs to which job.
-| Milestone | Job | State at 04:10 UTC, 24 December |
+| Milestone | Job | State at 08:49 UTC, 24 December |
 |---|---|---|
 | M1 The real app in the Table look, 1788 | `a_map.js`, `k_mapreview.js`, `q_secondlook.js` | second look: 15 of 15 points closed or measured, its three last points mended |
 | M2 Slider 1492 to 1804 and the layers | `b_layers.js`, `j_mend.js` | reviewed and mended |
@@ -12,7 +12,7 @@ Every script is in `jobs/`; `@WORK@` in them stands for a working folder outside
 | M4 Full pages: Barbados, Saint-Domingue, Kalinago | `d_page.js`, `f_stories.js` | reviewed; wars of 1799 to 1803 added to Saint-Domingue and passed |
 | M5 The Barbados sugar works in 3D | `e_scene.js` | sheet, viewer and model passed their reviews; on the page of Barbados. The .blend file is not kept here: `blender/scenes/barbados_sugar_works.py` makes it again |
 | Data: second reader, fact check | `g_data.js`, `m_facts.js`, `n_facts_mend.js` | 120 claims drawn by a fixed seed: 89 supported, 25 worded too strongly, 2 not supported, 4 not opened; all 31 mended and looked at twice |
-| M6 Audit; then the owner decides about the rest of the hemisphere | `h_audit_facts.js`, `u_mend.js`, `s_years.js`, `v_chapter.js`, `h_audit_lists.js`, `x_mapsmall.js`, `h_audit_use.js`, `y_scans.js`, `z_eyes.js` | reading done: 2,224 statements held against their sources by eleven readers, 1,787 hold as they stand; 175 important and 176 minor points, most of them figures drawn over years they cannot speak for, and wordings stronger than the source. All mended and looked at twice: the words by dossier (`u_mend.js`), the years by rule (`s_years.js`, `curation/breaks.json`), what was left between them (`z_left.js`), the page so that the chapter of the chosen year comes first (`v_chapter.js`). After release 1.1: the lists of the place pages, 1,125 entries that nobody had read (`h_audit_lists.js`); the audit of use, 11 points, all mended (`h_audit_use.js`); what stands on the map stays where it is (`x_mapsmall.js`, point 0); 211 doubtful numbers held against pictures of their pages (`y_scans.js`). Left: the last pair of eyes on candidate 1.3 (`z_eyes.js`) |
+| M6 Audit; then the owner decides about the rest of the hemisphere | `h_audit_facts.js`, `u_mend.js`, `s_years.js`, `v_chapter.js`, `h_audit_lists.js`, `x_mapsmall.js`, `h_audit_use.js`, `y_scans.js`, `z_eyes.js`, `aa_eyes_mend.js` | reading done: 2,224 statements held against their sources by eleven readers, 1,787 hold as they stand; 175 important and 176 minor points, most of them figures drawn over years they cannot speak for, and wordings stronger than the source. All mended and looked at twice: the words by dossier (`u_mend.js`), the years by rule (`s_years.js`, `curation/breaks.json`), what was left between them (`z_left.js`), the page so that the chapter of the chosen year comes first (`v_chapter.js`). After release 1.1: the lists of the place pages, 1,125 entries that nobody had read (`h_audit_lists.js`); the audit of use, 11 points, all mended (`h_audit_use.js`); what stands on the map stays where it is (`x_mapsmall.js`, point 0); 211 doubtful numbers held against pictures of their pages (`y_scans.js`). Left: the last pair of eyes on candidate 1.3 (`z_eyes.js`) |
 
 A release is built from a commit, never from the working folder.
 
@@ -21,11 +21,13 @@ A release is built from a commit, never from the working folder.
 |---|---|---|
 | 1 | ad85dc5 | 23 December |
 | 1.1 | fd8b93a | on the owner's page since 23 December, 23:29 UTC |
-| 1.2 | 6c9f74f | given to the main session on 24 December for the owner's page |
-| 1.3, candidate | 1acd0e5 | tested as below; waits for the last pair of eyes |
+| 1.2 | 6c9f74f | on the owner's page since 24 December, 02:22 UTC (version 1798078973-1b84) |
+| 1.3, first candidate | 1acd0e5 | turned down on 24 December: on a phone the open place could lose its name, and the last reader found 6 important and 6 minor points (`z_eyes.js`) |
+| 1.3, second candidate | 1aac108 | withdrawn within the hour: a table added in that commit hid the short names of places ("Santo Domingo (Hispaniola)" on the map); a test holds them now |
+| 1.3, third candidate | 357fb05 | passed its tests and the walk on 24 December; not yet on the owner's page |
 
 New in 1.3:
-- What stands on the map stays where it is when the year changes. Moved over 16 steps of a year around 1784 (blocks, names): desk 96, 114 before, now 7, 33; phone 83, 95 before, now 27, 39 raised and 14, 29 flat.
+- What stands on the map stays where it is when the year changes. Moved over 16 steps of a year around 1784 (blocks, names), 1.2 and now: desk 76, 91 and 8, 27; phone 84, 95 and 33, 49 raised, 72, 92 and 38, 52 flat. In the first candidate less moved on the phone (27, 39 and 14, 29): the rule that the open place and the great colonies keep their names comes before standing still.
 - When the browser takes the graphics card away, the flat map comes with all its blocks and names. When no map can be drawn at all, its places come as a list, with a button to try again.
 - One sugar figure for several islands sets out from one place, with a thin line from each of them.
 - The open place stays in view beside a widened page. A choice in the search leads the cursor to the page, and closing the page leads it back.
@@ -33,13 +35,31 @@ New in 1.3:
 - Eight numbers were wrong and are mended after a look at the printed page: Barbados and Tortola sugar of 1788, people landed in Jamaica 1702 to 1725 and 1726 to 1750 with the shares sent on, Suriname coffee of 1775. The typed pages are in `research/pages`.
 - "Not in this atlas yet" in place of "Not built yet".
 
-Tests of 1acd0e5: 1,512 unit and data tests pass, 1 is a note for later. All 21 browser tests pass in one run alone on the machine (24 December, 03:54 to 03:59 UTC); eight of them are new since 1.2, and each failed on the build before its mend.
+New since the first candidate, for the points of the last reader (`z_eyes.js`, mended with `aa_eyes_mend.js` and by hand, each looked at by someone who did not make it):
+- On the map the open place always has its name, no sign lies on a name, and a block that hides its place has a line to it. Saint-Domingue, Cuba and Jamaica had their names at all but one of the stops of the last walk (below).
+- The Bahamas are told by their parts: New Providence, Eleuthera and the rest, each with who held it.
+- The browser's Back leads from page to page and to the map, also from the sheet about a line, an event or a piece of ground. Before, one step back left the atlas.
+- The key says what is on the map in the chosen year, and folds out no further than the row of years.
+- A movement of goods or people is on the pages of both its ends. No page says that no record was found where the data have one for that place and year; what is left of this stands below.
+- The Garifuna, the Kalinago, the Taíno, the Lucayan people, the Maroon towns and San Juan have figures under the names of islands: their own marks and pages now tell them. A group of islands without a figure of its own leads to those that have one (840 years of eight groups denied it before; the message of 22ea70a says ten, which is wrong).
+- On a phone the key names the colour of ground that others held, in the years that have such ground, and the map says "Haiti" in 1804.
+
+Tests of 357fb05: 1,590 unit and data tests pass, 1 is a note for later. All 56 browser tests pass in one run alone on the machine (24 December, 08:08 to 08:18 UTC). The test for the short names fails on 1aac108. A walk by someone who did not make it, 248 stops in one tab on phone and desk, raised and flat, with all layers, 1794 to 1804 among them: the open place always had its name and its sign, no sign lay on a name, no name or block on another, and every block on a strange island had its line. 144 pages at each of the two widths: nothing beyond the edge and no error.
 
 ## Known limits of 1.3
-- Speed was measured without a graphics card and without a real phone, by a processor that draws everything. The flat map in the middle case takes 22 ms a frame while it is dragged and 20 while it is zoomed at 1440x900 (1.2: 21 and 19), and 17 and 17 at 390x844 (1.2: the same); the longest frames are 76 and 94 ms (1.2: 64 and 89).
-- A map at rest after a new year, flat, all four layers, each year set from five years earlier, two runs: desk 481 and 485 ms in the middle case, 966 and 1,015 at worst (1750); 1.2 had 367 and 364, 764 and 818. Phone 317 and 397, 400 and 681 at worst; 1.2 had 265 and 281, 315 and 515. That is the price of letting stand what stands. While the slider moves, the map does not wait for it.
-- The raised map with motion off, one year on: 2,841 ms to rest on the desk and 957 on the phone, against 2,453 and 796 in 1.2.
-- Guadeloupe has no name on the flat phone map in 1801, and in 1740 when the atlas is opened in that year. Saint-Domingue and Guadeloupe have no block in 1801 on any map, and that is right: no count was found within reach.
+- Speed was measured without a graphics card and without a real phone, by a processor that draws everything. The flat map in the middle case takes 19 to 21 ms a frame while it is dragged and 18 to 20 while it is zoomed at 1440x900 (1.2: 17, and 17 to 18), so dragging is 2 to 4 ms a frame slower; it takes 17 and 17 at 390x844, as in 1.2. The longest frames are 76 and 83 ms (1.2: 123 and 101).
+- The flat map comes to rest after a new year, with all layers on, in 283 ms in the middle of 17 years at 1440x900 and 231 at 390x844; the longest took 481 and 364 (1.2: 354 and 265, the longest 651 and 332). On a phone the longest is 32 ms longer than in 1.2; the cause was not looked for.
+- On a phone some blocks stand with their line but without a name, for example Santo Domingo and Puerto Rico in 1777; there are about as many as in 1.2. The years on trade lines stay all the same, since they say which year a line is from. At 360x640 the word "Haiti" may find no room beside the name of Saint-Domingue in 1804; the key names the colour. Where two lines of goods leave the French islands together, "French Caribbean" can stand on the map twice, one above the other (Saint-Domingue 1777).
+- One stop breaks the rule for the great colonies: Trinidad 1779 on the phone, raised, with all four layers. The ground of Saint-Domingue lies at the left edge of the window; its block and line are there, its name is not. Demerara has no sign before 1745, when it was founded.
+- The open place has its name about 0.8 seconds after its page opens, and 1.2 on a machine four times slower: the map flies there first.
+- Some sentences still deny a record that stands elsewhere. The cards of groups say "Main goods and trades: no record found" in 711 years in which only an island's own summary covers the year. The page of the French Caribbean denies landings from 1626 to 1650 that an island in it has. The map says "no record found" for Willemstad 1663 to 1666, Santo Domingo city 1798 to 1801, Cuba 1733 to 1742, Berbice 1796 to 1804 and the Maroons of Panama 1595 to 1596, whose own pages have a figure. The Lucayan page does not name the two estimates of people carried off, 1505 to 1520. They come first in what is next, below.
+- A place that is closed at once leaves one step Forward. Going Forward to a sheet about a line, an event or a piece of ground shows the map, since the address does not say what the sheet was about. All tests ran in Chromium; Safari and Firefox are untested.
+- On a low screen (844x390) with all four layers on, the key covers a part of the Search button.
+- Six unit tests come near their limit of 5 seconds when other work loads the machine; alone they all pass.
+- The raised map with motion off, one year on: 2,841 ms to rest on the desk and 957 on the phone, against 2,453 and 796 in 1.2. That was measured on the first candidate. On 357fb05 the raised map was not measured to the end: one round on the desk, all layers, had a longest rest of 3,039 ms (1.2: 2,868).
+- Guadeloupe has no name on the flat phone map in 1740 when the atlas is opened in that year; after a walk through the years it has one. Saint-Domingue and Guadeloupe have no block in 1801 on any map, and that is right: no count was found within reach.
+- With all layers on, the event sign of 1780, which belongs to Barbados, covers St Lucia and the end of its line in 1783 on the desk.
+- On a phone with Events on, few events of the chosen year have a sign with their year; the others have a white square: 6 of 34 have it from 1791 to 1804 on the flat map, 5 raised. Haiti's independence in 1804 is one of those without, and so is the rising of 1791. The map has shown them this way since the first release, and the desk is right. One attempt gave them their room before the lesser islands: 21 of 34 flat and 24 raised, but Saint-Domingue lost its name at Grenada in 1795, one stop of 80, and the raised map moved twice as much. It was taken back.
 - Where a trade line crosses a line of people, which one lies on top depends on the years passed on the way.
 - The map remembers 40 views and holds about 5,000 page elements for them.
 - 59 of 211 doubtful numbers could not be held against their page, since it lies on a server that is closed to us; five whole books among them. They keep their mark. France's sugar sent on in 1788 (133,039,000 pounds) rests on three machine-read copies that differ, and says so.
@@ -49,8 +69,12 @@ Tests of 1acd0e5: 1,512 unit and data tests pass, 1 is a note for later. All 21 
 - The sugar works: a small open box at the south-east corner of the boiling house wall, a front leg that comes through one skirt, and a blurred side of the ripe cane from near. For the next build of the model.
 - If the owner shares the atlas by a public link, the 3D model of the sugar works does not reach visitors: the host serves no .glb file there. To settle before such a link is made (`atlas/src/pages/SceneView.tsx`).
 
+## Next, in this order
+1. The sentences that still deny a record that stands elsewhere: the cards of groups (711 years), the French Caribbean 1626 to 1650, the marks of Willemstad, Santo Domingo city, Cuba, Berbice and the Maroons of Panama, and the Lucayan page 1505 to 1520 (in the known limits above).
+2. The events of the chosen year on a phone: a sign with their year for each, without a loss for the names of the great colonies.
+
 ## Open
-- Size of `public/data`: the test guards what a reader waits for: 1.45 MB for the files loaded at the start, 330 KB for the page of any one place (Jamaica has the largest), 8 MB in all without stories (6.04 now). Before a job runs into one of them, `verification: read_in_source` can be left out of every record, since only the exceptions need saying.
+- Size of `public/data`: the test guards what a reader waits for: 1.45 MB for the files loaded at the start, 330 KB for the page of any one place (Jamaica has the largest), 8 MB in all without stories (6.3 now). Before a job runs into one of them, `verification: read_in_source` can be left out of every record, since only the exceptions need saying.
 - `curation/facts-unjudged/`: California and New France, sorted but not yet read by a second judge. The other 68 mainland files are not started (`jobs/sort_hemisphere.js`). Not needed for milestones 1 to 6; the owner decides after M6.
 
 ## Rulings so far
