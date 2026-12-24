@@ -155,9 +155,9 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
         : cut !== null ? <p>People: no record found of how many {nation ? 'they were' : 'lived here'} in {year}. The nearest figure, of {cut}, does not stand for this year: too much changed in between.</p>
         : <p>People: no record found of how many {nation ? 'they were' : 'lived here'} within twelve years of {year}.</p>}
       {goods.length > 0
-        ? <p>Main goods in {year}: {goods.map((row, i) => <span key={row.id}>{i > 0 && ' '}<Cited items={[row.id]} about={row.commodity}>{row.commodity}{i < goods.length - 1 ? ',' : '.'}</Cited></span>)}</p>
-        : hasGoodsIn(file, year) ? <p>We have no summary of the main goods for {year}. What is on record is under Trade.</p>
-        : <p>Main goods: no record found for {year}.</p>}
+        ? <p>Main goods and trades in {year}: {goods.map((row, i) => <span key={row.id}>{i > 0 && ' '}<Cited items={[row.id]} about={row.commodity}>{row.commodity}{i < goods.length - 1 ? ',' : '.'}</Cited></span>)}</p>
+        : hasGoodsIn(file, year) ? <p>We have no summary of the main goods and trades for {year}. What is on record is under Trade.</p>
+        : <p>Main goods and trades: no record found for {year}.</p>}
     </>}
     <p className="pg-status">{!place.built
       ? 'This place has not been researched yet. The page holds only what our other pages say of it, so a gap here does not mean that no record exists.'

@@ -172,5 +172,13 @@ export function load(root: string): Inputs {
   for (const id of inputs.sorted.keys()) {
     if (!inputs.dossiers.has(id)) throw new Error(`curation/facts/${id}.json sorts a dossier that does not exist.`);
   }
+  // Two entries under one id would share one judgement, and a link to the one could open the other.
+  for (const { observations, economy, life, relations, mother_country, flows, events, primary_quotes } of inputs.dossiers.values()) {
+    const seen = new Set<string>();
+    for (const { id } of [observations, economy, life, relations, mother_country, flows, events, primary_quotes].flat()) {
+      if (seen.has(id)) throw new Error(`${id} stands twice in its dossier.`);
+      seen.add(id);
+    }
+  }
   return inputs;
 }

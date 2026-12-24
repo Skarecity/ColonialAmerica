@@ -1,7 +1,7 @@
 {
  "id": "martinique_guadeloupe",
  "id_counter": {
-  "obs": 68,
+  "obs": 69,
   "eco": 9,
   "life": 17,
   "rel": 31,
@@ -142,6 +142,21 @@
    "unit": "persons",
    "scope": "Martinique",
    "note": "Same series as 1763. The source also mentions 400 to 500 maroons.",
+   "source_ids": [
+    "peytraud"
+   ],
+   "verification": "read_in_source",
+   "evidence": "donne pour cette île 65.939 esclaves en 1763, 69.164 en 1764, 70.110 en 1766, 71.473 en 1767, plus environ 2.000 gens de couleur libres et de 4 à 500 noirs marrons"
+  },
+  {
+   "id": "martinique_guadeloupe/obs/069",
+   "metric": "population",
+   "group": "african_free",
+   "year": 1767,
+   "value": 2000,
+   "unit": "persons",
+   "scope": "Martinique",
+   "note": "A round number beside the census of enslaved people.",
    "source_ids": [
     "peytraud"
    ],
@@ -1288,7 +1303,7 @@
    "id": "martinique_guadeloupe/life/007",
    "aspect": "learning",
    "period": "c. 1700",
-   "text": "The favourite dance was the calenda, which Labat, a slave-owning priest, traced to the Guinea coast. People left the sugar works at midnight on Saturday and walked three or four leagues to reach one.",
+   "text": "The favourite dance was the calenda, which Labat, a slave-owning priest, traced to the Guinea coast. People left the sugar works at midnight on Saturday and walked three or four leagues to a dance.",
    "source_ids": [
     "labat2"
    ],
@@ -1300,12 +1315,18 @@
    "id": "martinique_guadeloupe/life/008",
    "aspect": "religion",
    "period": "c. 1751-1756",
-   "text": "Some Africans held that the dead went home. Thibault de Chanvalon, a Martinique planter, wrote that when such people were wronged by a master they did not hesitate to take their own lives.",
+   "text": "Some Africans held that the dead went home. Thibault de Chanvalon, a Martinique planter, wrote that when such people were unhappy with their master they did not hesitate to take their own lives.",
    "source_ids": [
     "thibault"
    ],
    "verification": "read_in_source",
-   "evidence": "Ne- gres qui penfent que quand ils meurent ils s'en retournent chez eux. Ils ne font point lâches au travail"
+   "evidence": "Ne- gres qui penfent que quand ils meurent ils s'en retournent chez eux. Ils ne font point lâches au travail",
+   "more_evidence": [
+    {
+     "source_id": "thibault",
+     "evidence": "S'ils font mécontens de leurs maîtres, ou s'ils prennent uelques dégoûts, ils n’héfitent point à fe donner"
+    }
+   ]
   },
   {
    "id": "martinique_guadeloupe/life/009",
@@ -1593,12 +1614,19 @@
    "nature": "flight",
    "text": "In 1713 the governor-general himself wrote that most maroons were driven to it by the injustice, greed and harshness of their masters. Guadeloupe counted 351 absent in 1739, Martinique 400 to 500 in the 1760s.",
    "source_ids": [
-    "peytraud"
+    "peytraud",
+    "satineau"
    ],
    "verification": "read_in_source",
    "evidence": "la plupart des nègres marrons y ont été for- cés par l'injustice, l'avarice et la dureté de leurs maitres",
    "from": 1650,
-   "to": 1802
+   "to": 1802,
+   "more_evidence": [
+    {
+     "source_id": "satineau",
+     "evidence": "Nègres marons 351"
+    }
+   ]
   },
   {
    "id": "martinique_guadeloupe/rel/011",
@@ -1607,7 +1635,7 @@
     "White colonists"
    ],
    "nature": "resistance",
-   "text": "An official memoir says that in 1748 people in Martinique, most of them maroons, planned to seize the towns and their weapons during Christmas midnight mass. A colonist overheard them. We have only the officials' word for the plan.",
+   "text": "The minister wrote in March 1760 that in 1748 people in Martinique, most of them maroons, planned to seize the towns and their weapons during Christmas midnight mass. A colonist overheard them. We have only the officials' word for the plan.",
    "source_ids": [
     "peytraud"
    ],

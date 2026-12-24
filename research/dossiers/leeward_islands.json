@@ -4,7 +4,7 @@
   "obs": 104,
   "eco": 8,
   "life": 15,
-  "rel": 30,
+  "rel": 31,
   "moc": 5,
   "flw": 17,
   "evt": 15,
@@ -1992,7 +1992,7 @@
    "to": 1807,
    "rank": 2,
    "labour": "Enslaved distillers and boilers",
-   "destination": "The United States, Great Britain and Ireland",
+   "destination": "The United States, Great Britain and other colonies",
    "text": "Rum, made from the waste of sugar, tied the islands to North America. In 1787 the United States took about 665,600 gallons from the four islands, half of all they shipped.",
    "recalled_part": "The dates are general knowledge. Half: 665,600 of 1,340,231 gallons, our sum of the table.",
    "source_ids": [
@@ -2023,7 +2023,7 @@
    "from": 1784,
    "to": 1788,
    "rank": 1,
-   "labour": "Enslaved people, 8,310 by the 1788 return",
+   "labour": "Enslaved people. Of the 8,310 on the island in 1788 about a third worked the land",
    "destination": "Great Britain and the West Indies",
    "text": "On Montserrat in 1788 about 6,000 acres grew sugar, 2,000 cotton and 2,000 food; another 2,000 were pasture. Half the used land was in one crop.",
    "source_ids": [
@@ -2038,9 +2038,9 @@
    "from": 1675,
    "to": 1740,
    "rank": 4,
-   "labour": "Merchants, captains and customs men who looked away",
+   "labour": "Merchants and captains",
    "destination": "St Eustatius, a Dutch free port in sight of St Kitts",
-   "text": "Planters bought captives secretly from the Dutch at St Eustatius and often paid in sugar. That dodged the king's duties twice, in the islands and in England.",
+   "text": "Planters bought captives secretly from the Dutch at St Eustatius and paid more often in sugar than in coin. That dodged the king's duties twice, in the islands and in England.",
    "recalled_part": "The date range is approximate.",
    "source_ids": [
     "pitman"
@@ -2063,28 +2063,6 @@
    ],
    "verification": "read_in_source",
    "evidence": "their produce principally supplying the Sunday market (which is the greatest throughout the week, from being the negroes holiday) with vegetables. They are also allowed to raise pigs, goats, and fo'ivls, and it is by their attention to these articles, that the whites are prevented from starving"
-  },
-  {
-   "id": "leeward_islands/eco/008",
-   "commodity": "land",
-   "from": 1680,
-   "to": 1807,
-   "rank": 1,
-   "labour": "Not applicable",
-   "destination": "A few dozen large owners, more and more of them absent",
-   "text": "Governor Hart told the people of Antigua in 1724 that rich men had \"Ingross'd such vast Tracts of Land\" that poor settlers had no room.",
-   "recalled_part": "The dates and the destination line are general knowledge.",
-   "source_ids": [
-    "pitman"
-   ],
-   "verification": "read_in_source",
-   "evidence": "The real cause why there are so few White People is, that the wealthy Inhabitants of this Island have Ingross'd such vast Tracts of Land, that there is not Room for a Number of poorer Inhabi- tants",
-   "more_evidence": [
-    {
-     "source_id": "pitman",
-     "evidence": "Governor Hart, in 1724, told the Antiguans"
-    }
-   ]
   }
  ],
  "life": [
@@ -2227,7 +2205,7 @@
    "id": "leeward_islands/life/013",
    "aspect": "law",
    "period": "Montserrat, 1693",
-   "text": "On Montserrat a Black person who stole stock or food worth twelve pence could be put to death. For less, the penalty was a severe whipping and the loss of both ears; a second theft meant death.",
+   "text": "On Montserrat a Black person who stole stock or food worth twelve pence was to be put to death, in a manner that the governor and council chose. For less, the penalty was a severe whipping and the loss of both ears; a second theft meant death.",
    "source_ids": [
     "report1789"
    ],
@@ -2237,7 +2215,7 @@
   {
    "id": "leeward_islands/life/014",
    "aspect": "law",
-   "period": "Antigua, 1787",
+   "period": "Antigua, 1788",
    "text": "On Antigua a Black stranger found without work could be jailed and advertised as a runaway. If nobody claimed the prisoner, two magistrates could order a sale at auction, free or not.",
    "source_ids": [
     "oliver1"
@@ -2418,16 +2396,23 @@
     "Irish Catholics of Montserrat",
     "English crown"
    ],
-   "from": 1632,
-   "to": 1690,
+   "from": 1672,
+   "to": 1685,
    "nature": "law",
    "text": "Montserrat was seven tenths Irish in 1678. William Stapleton, an Irishman who governed all the Leewards, put only Irishmen in charge there.",
-   "recalled_part": "That Stapleton was Irish is general knowledge. Irish Catholics there were both suspect subjects of the crown and slaveholders. The dates are approximate.",
+   "recalled_part": "That Stapleton was Irish is general knowledge. Irish Catholics there were both suspect subjects of the crown and slaveholders. The years are those of his government.",
    "source_ids": [
-    "higham"
+    "higham",
+    "csp1677"
    ],
    "verification": "read_in_source",
-   "evidence": "Montserrat had only Irishmen as its governors : first Edmund Stapleton, Sir William's brother, then his comrade in arms, James Cottar, and on the latter 's return to England, Stapleton's younger brother Redmond"
+   "evidence": "Montserrat had only Irishmen as its governors : first Edmund Stapleton, Sir William's brother, then his comrade in arms, James Cottar, and on the latter 's return to England, Stapleton's younger brother Redmond",
+   "more_evidence": [
+    {
+     "source_id": "csp1677",
+     "evidence": "Total number of whites, men, women, and children, 2,682, of which 1,869 are Irish and 52 Scotch, and 992 negroes"
+    }
+   ]
   },
   {
    "id": "leeward_islands/rel/010",
@@ -2435,8 +2420,8 @@
     "Akan, Fante and Gbe-speaking captives",
     "Leeward planters"
    ],
-   "from": 1650,
-   "to": 1807,
+   "from": 1750,
+   "to": 1750,
    "nature": "enslavement",
    "text": "Planters knew captives by the coasts they came from. In 1750 the planters of Antigua wrote that they would be ruined for want of \"Caramantee, Fantee and Poppa\" people.",
    "recalled_part": "Coromantee meant mostly Akan people of the Gold Coast; Popo was a port on the Slave Coast.",
@@ -2665,7 +2650,6 @@
    "parties": [
     "Runaways in the hills of Antigua",
     "An enslaved woman who joined them",
-    "White inhabitants who sheltered runaways",
     "Antigua Council"
    ],
    "from": 1687,
@@ -2822,6 +2806,28 @@
    ],
    "from": 1626,
    "to": 1629
+  },
+  {
+   "id": "leeward_islands/rel/031",
+   "parties": [
+    "Wealthy landowners of Antigua",
+    "Poorer white settlers of Antigua"
+   ],
+   "from": 1724,
+   "to": 1724,
+   "nature": "land_loss",
+   "text": "Governor Hart told the people of Antigua in 1724 that rich men had \"Ingross'd such vast Tracts of Land\" that poor settlers had no room.",
+   "source_ids": [
+    "pitman"
+   ],
+   "verification": "read_in_source",
+   "evidence": "The real cause why there are so few White People is, that the wealthy Inhabitants of this Island have Ingross'd such vast Tracts of Land, that there is not Room for a Number of poorer Inhabi- tants",
+   "more_evidence": [
+    {
+     "source_id": "pitman",
+     "evidence": "Governor Hart, in 1724, told the Antiguans"
+    }
+   ]
   }
  ],
  "mother_country": [
@@ -3420,7 +3426,7 @@
    "author": "Governor Christopher Codrington",
    "work": "Letter to the Council of Trade, 30 December 1701, printed in Oliver, History of the Island of Antigua",
    "year": 1701,
-   "context": "He is explaining why Coromantee people killed the planter Samuel Martin. A slaveholder's praise, and a stereotype, but also an admission that cruelty had caused it. Spelling modernised.",
+   "context": "He is explaining why Coromantee people killed the planter Samuel Martin. A slaveholder's praise, and a stereotype, but he also suspected that some unusual severity or insult by Martin had caused it. Spelling modernised.",
    "source_ids": [
     "oliver1"
    ],
@@ -3810,7 +3816,7 @@
   "Antigua in 1770 and 1773: Bryan Edwards says there were \"no crops of any kind\" in 1770, 1773 and 1778 because of drought. Campbell, printing an account of 1770 a few years later, has 20,116 hogsheads shipped to Great Britain. British customs weighed 83,965 cwt from Antigua in 1773, less than half a good year but far from nothing. Young said in 1807 that Edwards's statement \"must certainly admit of qualification\". We use Campbell and the customs.",
   "Weight or casks: customs counted hundredweight, island officers counted casks, and the two cannot be joined safely. For 1728 the governor reports 12,351 hogsheads, 8,252 tierces and 4,099 barrels of brown sugar from Antigua, and English customs 187,260 cwt. That points to casks much lighter than the 16 cwt hogshead of the 1780s.",
   "Antigua's sugar in the early 1720s: 12,000 hogsheads a year, or about 6,000. In July 1724 Governor Hart wrote that Antigua sent out 12,000 hogsheads a year \"at a medium of seven years past\". The customs officer's account for 1721-1729 averages 6,145, and its first four years are 1,460, 4,459, 6,279 and 5,395. That account also lists 5,656 tierces and 3,540 barrels a year. Our guess is that Hart turned every cask into hogsheads. We take a tierce as two thirds of a hogshead and a barrel as half: these sizes are from general knowledge, not read in a source. Counted so, the account comes to about 11,700 a year. English customs weighed 121,324 cwt a year from Antigua over seven years from 1722. By our sum that is about 12,000 hogsheads of 10 cwt, or 9,300 of 13 cwt, so Hart may have meant the whole export. This does not close the whole gap: 1721-1724 alone come to about 9,500, and we do not know which seven years Hart meant. We chart the yearly account, and do not put Hart's figure on the same line.",
-  "Whites in the return of 1745. Pitman prints it twice. In his appendix the whites are 3,538 on Antigua, 2,377 on St Kitts, 857 on Nevis and 1,117 on Montserrat, 7,889 in all, with the militia in a column beside them. On page 58, under 1744, he has 4,955, 3,222, 1,166 and 1,528, or 10,871. Each of these is the first number plus the militia. If the militia was left out of the first list, white numbers fell on all four islands by 1756. If it was already in, they rose on every island but Antigua. Pitman took the first view: he wrote that whites \"either remained stationary or actually declined\". The report of 1789 also has the governor saying in 1756 that whites had decreased since the last accounts. We could not see the original (C.O. 152:25, Y 154). Until someone does, show 7,889 to 10,871 for 1745.",
+  "Whites in the return of 1745. Pitman prints it twice. In his appendix the whites are 3,538 on Antigua, 2,377 on St Kitts, 857 on Nevis and 1,117 on Montserrat, 7,889 in all, with the militia in a column beside them. On page 58, under 1744, he has 4,955, 3,222, 1,166 and 1,528, or 10,871. Each of these is the first number plus the militia. If the militia was left out of the first list, white numbers fell on all four islands by 1756. If it was already in, they rose on every island but Antigua. Pitman took the first view: he wrote that whites \"either remained stationary or actually declined\". The report of 1789 also has the governor saying in 1756 that whites had decreased since the last accounts. We could not see the original (C.O. 152:25, Y 154). Until someone does, we show 7,889 to 10,871 for 1745.",
   "Whites in the Virgin Islands in 1756. The report of 1789 prints 481 men and carries that number through its total of white men (3,669) and its total of whites (9,959). That makes 1,263 whites. Pitman, from the Colonial Office papers, prints 401 men, and the eight rows of his table add up to 401. That makes 1,184. One of the two miscopied a digit. The rows by island make us prefer 1,184, but only the original (C.O. 152:28) can settle it.",
   "White men on St Kitts in 1756. Pitman's appendix prints 992, the report of 1789 prints 922. With 922 the report's column of men adds up to its printed total. The 2,713 whites in Pitman's own table on page 58 also need 922. So 992 is a slip.",
   "Barbuda in the 1740s. Southey, writing in 1827, says the population \"was estimated at 1200 souls\" in 1745. A modern thesis built on the Codrington papers, whose chapter on the population we have read, has 172 enslaved people in 1746. The estate records are the better source, and the 1,200 should not be charted.",

@@ -362,15 +362,22 @@
    "year": 1789,
    "unit": "persons",
    "scope": "whole colony",
-   "note": "'Affranchis' or their descendants, African and mixed. Other authorities say 20,000 to 36,000. Moreau's rounded figures; his three provincial totals add up to them.",
+   "note": "'Affranchis' or their descendants, African and mixed. Other authorities say 20,000 (the intendant Marbois, for 1787) to 36,000 (the planter Malenfant). Moreau's rounded figures; his three provincial totals add up to them.",
    "value": 28000,
    "source_ids": [
-    "moreau1"
+    "moreau1",
+    "malenfant1814"
    ],
    "verification": "read_in_source",
    "evidence": "Cette furface a environ cinq cens vingt mille individus, divifés en quarante! mille blancs , vingt-huit mille afl^ranchis ou defcendans d'afi^ranchis , & quatre cens cinquante deux mille efcîaves",
    "derived": true,
-   "formula": "number written in words in the source"
+   "formula": "number written in words in the source",
+   "more_evidence": [
+    {
+     "source_id": "malenfant1814",
+     "evidence": "Celle des mulâtres et nègres libres, trente- six mille"
+    }
+   ]
   },
   {
    "id": "saint_domingue/obs/023",
@@ -1299,13 +1306,24 @@
    "to": 1789,
    "rank": 6,
    "labour": "Enslaved Africans",
-   "destination": "France and Spanish America",
-   "text": "Introduced under d'Ogeron. The trees all died in the 1710s. The South replanted later and had 775,000 cacao trees in 1775.",
+   "destination": "France",
+   "text": "Introduced under d'Ogeron in 1665. The trees all died in the 1710s; Raynal says in 1715. It was replanted later, and in 1775 the colony had 757,691 cacao trees.",
    "source_ids": [
-    "hilliard1"
+    "hilliard1",
+    "gapb_raynal1780v7"
    ],
    "verification": "read_in_source",
-   "evidence": "Tous les Cacoyers de la Colonie périrent en 171;, leur culture avait été introduite en i66-y par d'Ogeron"
+   "evidence": "Tous les Cacoyers de la Colonie périrent en 171;, leur culture avait été introduite en i66-y par d'Ogeron",
+   "more_evidence": [
+    {
+     "source_id": "gapb_raynal1780v7",
+     "evidence": "Dogeron avoit planté les premiers en 1665."
+    },
+    {
+     "source_id": "gapb_raynal1780v7",
+     "evidence": "par lept cens cin- quante-fcpt mille tix cens quatre-vingt-onze cacaoyers"
+    }
+   ]
   },
   {
    "id": "saint_domingue/eco/004",
@@ -3228,11 +3246,18 @@
    "type": "primary",
    "ref": "ia:historiadelasind15casa_1",
    "url": "https://archive.org/details/historiadelasind15casa_1"
+  },
+  {
+   "id": "malenfant1814",
+   "citation": "Colonel Malenfant, Des colonies, et particulièrement de celle de Saint-Domingue (Paris, 1814)",
+   "type": "primary",
+   "ref": "ia:descoloniesetpar00male",
+   "url": "https://archive.org/details/descoloniesetpar00male"
   }
  ],
  "disputes": [
-  "Enslaved population about 1789: 405,000 (official 1788 return, in Stoddard), about 400,000 (the intendant Barbé-Marbois, in Stoddard), 452,000 (Moreau), 455,000 (1791 valuation in Edwards), 480,000 (Edwards for 1790, including town servants), 500,000 declared and 700,000 claimed (Malenfant, a planter). Owners hid people to avoid the head tax. For 1788 the map uses the official return. For 1789 it uses Moreau, whose provincial figures add up.",
-  "Whites about 1789: 28,000 (official) to 40,000 (Moreau). Edwards counts 30,831 without soldiers and sailors. Free people of colour: 20,000 (the intendant Marbois for 1787, in Edwards), 26,600 (the same Marbois for 1789, in Stoddard), 24,000 (Edwards), 28,000 (Moreau), 36,000 (Malenfant).",
+  "Enslaved population about 1789: 405,000 (official 1788 return, in Stoddard), about 400,000 (the intendant Barbé-Marbois, in Stoddard), 452,000 (Moreau), 455,000 (1791 valuation in Edwards), 480,000 (Edwards for 1790, including town servants), 500,000 declared and 700,000 claimed (Malenfant, a planter). Owners hid people to avoid the head tax. For 1788 the map uses the official return. For 1789 it uses Moreau, whose provincial figures add up. For 1790 and 1791 it uses Edwards.",
+  "Whites about 1789: 28,000 (official) to 40,000 (Moreau). Edwards counts 30,831 without soldiers and sailors. Free people of colour: 20,000 (the intendant Marbois for 1787, in Edwards), 26,600 (the same Marbois for 1789, in Stoddard), 24,000 (Edwards), 28,000 (Moreau), 36,000 (Malenfant), and 22,000 (the official return for 1788, in Stoddard), which the map shows for that year.",
   "Free people of colour about 1780: 7,055 or 12,000. Necker, the French finance minister, prints a count of 1779 with 7,055 'coloured people'. Moreau says that more than 6,000 were counted in 1770 and double that ten years later. His figure is a round number, and Necker's may leave out people the officials missed. We could not see the returns behind either. Show 7,055 to 12,000 as a range.",
   "1720s: Charlevoix gives 30,000 free people and 100,000 enslaved for 1726. Jeremy Popkin's modern history has 79,545 enslaved in 1730. We treat Charlevoix's as a rhetorical round number.",
   "Mid-century: an official memoir gives 230,000 enslaved in 1754, yet the 1763 rolls list 206,539. War, famine and under-registration may each explain part of it.",

@@ -62,7 +62,7 @@ describe('the page of a place', () => {
     const text = words(page(load('barbados'), 1788));
     expect(text).toContain('Full page to come');
     expect(text).toContain('Enslaved people');
-    expect(text).toContain('Main goods in 1788: raw sugar');
+    expect(text).toContain('Main goods and trades in 1788: raw sugar');
   });
 
   it('says on the card which part of the people a figure counts', () => {
@@ -111,12 +111,12 @@ describe('the page of a place', () => {
         const known = file.flows.some(({ good, yearFrom, yearTo }) => !['captives', 'native_captives', 'migrants', 'deported'].includes(good) && yearFrom <= year && year <= yearTo)
           || file.facts.some((fact) => fact.basis === 'not_people' && fact.show === 'line' && goods.test(fact.metric) && (fact.years?.[0] ?? fact.year) <= year && year <= (fact.years?.[1] ?? fact.year));
         const text = card(file, year);
-        if (text.includes('Main goods: no record found')) { said.none += 1; expect(known, `${id} ${year}`).toBe(false); }
+        if (text.includes('Main goods and trades: no record found')) { said.none += 1; expect(known, `${id} ${year}`).toBe(false); }
         if (text.includes('What is on record is under Trade')) { said.under += 1; expect(known, `${id} ${year}`).toBe(true); }
       }
     }
     expect(Math.min(said.none, said.under)).toBeGreaterThan(10);
-    expect(card(load('st_kitts'), 1730)).toContain('We have no summary of the main goods for 1730. What is on record is under Trade.');
+    expect(card(load('st_kitts'), 1730)).toContain('We have no summary of the main goods and trades for 1730. What is on record is under Trade.');
   }, 60_000);
 
   it('gives the Dutch islands only their part of St Martin', () => {
