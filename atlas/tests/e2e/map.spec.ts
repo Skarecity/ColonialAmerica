@@ -185,6 +185,21 @@ test('from page to page on a phone, the open place has its name, no sign lies on
   await expect(wrong).toEqual([]);
 });
 
+test('no name on the map says that a Native nation or a Maroon town was counted with an island', async ({ page }) => {
+  await page.goto(`${home}#st_vincent-1788`);
+  await ready(page);
+  // From afar no name tells whom a place was counted with.
+  for (let i = 0; i < 2; i += 1) { await page.locator('.tbl-zoom button').first().click(); await page.waitForTimeout(900); }
+  for (const [at, whose, small] of [['st_vincent-1788', ['garifuna', 'kalinago'], 'Marie-Galante'], ['jamaica-1776', ['accompong', 'trelawny_town'], 'Tortuga']] as const) {
+    await page.evaluate((hash) => { location.hash = hash; }, `#${at}`);
+    await expect(page.locator('h1')).toHaveText(`The Caribbean, ${at.slice(-4)}`);
+    await atRest(page);
+    for (const id of whose) await expect(page.locator(`.tbl-pins .tbl-name[data-id="${id}"]:not([data-off])`)).toBeVisible();
+    await expect(page.locator('.tbl-pins .tbl-name:not([data-own])', { hasText: `${small}counted with` })).toHaveCount(1);
+    await expect(page.locator('.tbl-pins .tbl-name[data-own] .tbl-inside')).toHaveCount(0);
+  }
+});
+
 test('when the Garifuna are taken to Roat\u00e1n their name goes with them, and no line crosses the sea', async ({ page }) => {
   await page.goto(`${home}#map-1796`);
   await ready(page);

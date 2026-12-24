@@ -16,6 +16,7 @@ import { Day } from './sections/Day.tsx';
 import { Disputes } from './sections/Disputes.tsx';
 import { MotherCountry } from './sections/MotherCountry.tsx';
 import { People } from './sections/People.tsx';
+import { besideWords } from './sections/people-beside.tsx';
 import { cutOff, groupsOf, peopleOf, toldFor, who } from './sections/people-chart.ts';
 import { Relations } from './sections/Relations.tsx';
 import { Sources } from './sections/Sources.tsx';
@@ -142,21 +143,23 @@ function Card({ file, data, year, placeOf, openPlace }: Shared & { file: PlaceFi
   const goods = mainGoods(file, year);
   const inside = toldWithin(file, year, ['from', 'to', 'made'], (id) => placeOf(id)?.partOf, 'of');
   const group = mark?.with ? placeOf(mark.with) : undefined;
+  const beside = people.beside(data, place.id, year), own = facts.length > 0 || cut !== null, elsewhere = besideWords(beside, { year, own, openPlace, lower: facts.length === 0 });
   const nation = place.kind === 'nation';
   return <section className="pg-card" aria-labelledby="pg-card-title">
     <h3 id="pg-card-title">{place.built ? 'In short' : 'Partly built'}</h3>
     {place.built && <>
       {facts.length > 0
-        ? <table><tbody>{facts.map((fact) => {
+        ? <><table><tbody>{facts.map((fact) => {
             const { label, part } = who(fact);
             const when = span(fact.years ?? [fact.year, fact.year]);
             return <tr key={fact.id} data-away={fact.year !== year || undefined}>
               <th scope="row"><i className={`tbl-swatch tbl-${SWATCHES[fact.group] ?? 'undivided'}`} data-kind={lookOf(fact)} />{label}{part && <small>{part}</small>}</th>
               <td><Cited items={[fact.id]} about={[label, part, when].filter(Boolean).join(', ')}><b>{fact.unit === 'people' ? amount(fact)!.replace(/ people$/, '') : amount(fact)!.replace(/(\d) (?!to )/, '$1\u00a0')}</b></Cited><small><KindMark kind={fact.kind} model={fact.model} unread={isUnread(fact)} />, {when}</small></td>
             </tr>;
-          })}</tbody></table>
+          })}</tbody></table>{elsewhere && !beside.places && <p>{elsewhere}</p>}</>
+        : elsewhere && !(beside.places && cut !== null) ? <p>People: {elsewhere}{beside.told?.told[0]!.alone && ` No figure for ${beside.told.told[0]!.alone} alone was found near ${year}.`}</p>
         : group ? <p>People: {mark!.label}. No figure for {place.name} alone was found near {year}. See <PlaceLink row={group} open={openPlace} mark="." /></p>
-        : cut !== null ? <p>People: no record found of how many {nation ? 'they were' : 'lived here'} in {year}. The nearest figure, of {cut}, does not stand for this year: too much changed in between.</p>
+        : cut !== null ? <p>People: no record found of how many {nation ? 'they were' : 'lived here'} in {year}. The nearest figure, of {cut}, does not stand for this year: too much changed in between.{elsewhere && <> {elsewhere}</>}</p>
         : <p>People: no record found of how many {nation ? 'they were' : 'lived here'} within twelve years of {year}.</p>}
       {goods.length > 0
         ? <p>Main goods and trades in {year}: {goods.map((row, i) => <span key={row.id}>{i > 0 && ' '}<Cited items={[row.id]} about={row.commodity}>{row.commodity}{i < goods.length - 1 ? ',' : '.'}</Cited></span>)}</p>

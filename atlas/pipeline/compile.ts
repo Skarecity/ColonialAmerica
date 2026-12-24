@@ -1634,9 +1634,23 @@ class Compiler {
   /**
    * Figures that exist only for a group of places this one belongs to. The number itself is never passed on: nobody knows this place's
    * share. If the source names whom it counted, this place must be among them.
+   *
+   * A people whose own figures stand under the name of an island or colony has those records here too, so that its page can lead there. They
+   * were chosen one by one, by what the scope or the passage says of who was counted, and are the ones that TOLD_AT in src/map/layers/people.ts
+   * has for its mark and its page: tests/unit/told-with.test.tsx holds the two together. A second witness to the same year needs no row.
    */
   countedWith(place: CuratedPlace): CountedWith[] {
     if (place.kind === 'town' || place.kind === 'partner') return [];
+    const [towns, suriname] = ['maroons/obs/025 maroons/obs/026 maroons/obs/031 maroons/obs/032 maroons/obs/043 jamaica/obs/033', 'maroons/obs/035'];
+    const told: Record<string, string> = {
+      taino: 'santo_domingo/obs/004 santo_domingo/obs/005 santo_domingo/obs/006 santo_domingo/obs/007 santo_domingo/obs/009 santo_domingo/obs/011 santo_domingo/obs/012 santo_domingo/obs/013',
+      lucayan: 'bermuda_bahamas/obs/019',
+      kalinago: 'ceded_islands/obs/001 ceded_islands/obs/013 ceded_islands/obs/033 ceded_islands/obs/078 ceded_islands/obs/079 martinique_guadeloupe/obs/021 martinique_guadeloupe/obs/045 taino_kalinago/obs/018',
+      garifuna: 'ceded_islands/obs/032 ceded_islands/obs/034 ceded_islands/obs/035 ceded_islands/obs/077 ceded_islands/obs/080 ceded_islands/obs/082 ceded_islands/obs/083 taino_kalinago/obs/031',
+      ndyuka: suriname, saramaka: suriname, accompong: towns, charles_town_maroons: towns, moore_town: towns, trelawny_town: `${towns} maroons/flw/003`,
+    };
+    const theirs = this.facts.filter(({ shown }) => told[place.id]?.split(' ').includes(shown.id));
+    const taken = this.flows.filter(({ shown }) => told[place.id]?.split(' ').includes(shown.id)).map(({ shown, years }): CountedWith => ({ place: shown.from, item: shown.id, of: shown.good, way: 'from', years }));
     const regions = this.atlas.regionsOf(place.id);
     const meets = (a: Span, b: Span): boolean => a[0] <= b[1] && b[0] <= a[1];
     // Nobody was counted in Demerara before there was a colony there.
@@ -1680,14 +1694,14 @@ class Compiler {
     // Where the Leeward Islands have a figure, the one for all the West Indies has nothing to add.
     const closer = (a: KeptFact, b: KeptFact): boolean => this.atlas.regionsOf(b.shown.place).has(a.shown.place) && b.years[0] <= a.years[0] && a.years[1] <= b.years[1]
       && a.shown.metric === b.shown.metric && a.shown.group === b.shown.group && a.shown.basis === b.shown.basis;
-    const figures = joint.filter((kept) => !joint.some((other) => closer(kept, other))).map(({ shown, years }): CountedWith => tidy({ place: shown.place, item: shown.id, of: shown.metric, group: shown.group === 'n/a' ? undefined : shown.group, basis: shown.basis, years }));
+    const figures = [...joint.filter((kept) => !joint.some((other) => closer(kept, other))), ...theirs].map(({ shown, years }): CountedWith => tidy({ place: shown.place, item: shown.id, of: shown.metric, group: shown.group === 'n/a' ? undefined : shown.group, basis: shown.basis, years }));
     const flows = (['from', 'to'] as const).flatMap((way) => this.flows.filter((kept) => {
       const { shown, years } = kept;
       const own = this.flows.some((other) => other.shown.good === shown.good && other.shown[way] === place.id && meets(other.years, years));
       return regions.has(shown[way]) && isThere(years) && !own && shares(kept, shown[way]);
     }).map(({ shown, years }): CountedWith => ({ place: shown[way], item: shown.id, of: shown.good, way, years })));
     const key = ({ item: _item, ...rest }: CountedWith): string => JSON.stringify(rest);
-    return [...groupBy([...figures, ...flows], key).values()].flatMap(([first]) => first ?? [])
+    return [...groupBy([...figures, ...flows, ...taken], key).values()].flatMap(([first]) => first ?? [])
       .sort((a, b) => byText(a.of, b.of) || a.years[0] - b.years[0] || byText(a.item, b.item));
   }
 

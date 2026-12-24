@@ -240,7 +240,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     const name = el('div', { class: 'tbl-name', 'data-own': nation }, el('b', {}, named(place)),
       showing && when && when !== year ? el('span', { class: 'tbl-when' }, ` ${when}`) : null,
       aside ? el('span', { class: 'tbl-when tbl-families' }, near ? ` ${groupOf(aside)}, ${aside.year}` : ` ${aside.year}`) : null,
-      showing && partner && !town && near ? el('span', { class: 'tbl-when tbl-inside' }, `counted with ${bare(byId.get(partner)?.name ?? partner)}`) : null,
+      showing && partner && !nation && !town && near ? el('span', { class: 'tbl-when tbl-inside' }, `counted with ${bare(byId.get(partner)?.name ?? partner)}`) : null,
       holderLine(holder));
     const sure = year <= (SURE_UNTIL[id] ?? 0), tail = !!holder;
     const small = !sure && (rank < 0 || (narrow() && (rank > 26 || spot[1] < 9)));

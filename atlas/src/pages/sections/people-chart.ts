@@ -44,10 +44,15 @@ export interface PeopleData {
   /** Everyone else on record as brought here or sent away. Two of these may tell of the same people, so they are a list and nothing more. */
   moved: (PageFact | PageFlow)[];
   joint: Joint[];
+  /** The people's own figures under the name of an island or colony. A nation is in no group of places, so its rows of `countedWith` are these. */
+  beside: Beside[];
 }
 
 /** Records that exist only for a group of places. */
 export interface Joint { place: string; of: 'people' | 'landed' | 'men' | 'sent' | 'left' | 'came'; years: Span[] }
+
+/** The page that has them, and the years of the records. */
+export interface Beside { place: string; years: Span[] }
 
 export function peopleOf(file: PlaceFile): PeopleData {
   const isPopulation = (fact: PageFact) => fact.metric === 'population' && fact.basis === 'people';
@@ -69,7 +74,8 @@ export function peopleOf(file: PlaceFile): PeopleData {
     .filter((fact) => fact.show !== 'text' && free(fact) && (isPopulation(fact) ? range(fact) === null : ['fighting_men', 'households', 'tributaries'].includes(fact.basis)))
     .sort((a, b) => a.year - b.year);
   return {
-    rows, lines, landed: landings.filter(free).sort(byStart), others, joint: jointOf(file.countedWith ?? []),
+    rows, lines, landed: landings.filter(free).sort(byStart), others,
+    joint: file.place.kind === 'nation' ? [] : jointOf(file.countedWith ?? []), beside: file.place.kind === 'nation' ? besideOf(file.countedWith ?? []) : [],
     within: [...people.filter((x) => !free(x)), ...[...moves, ...landings].filter((x) => !free(x)).sort(byStart)],
     moved: [...moves.filter(free), ...file.flows.filter((flow) => PEOPLE.includes(flow.good) && !landings.includes(flow))].sort(byStart),
   };
@@ -91,6 +97,12 @@ function jointOf(all: CountedWith[]): Joint[] {
     else joint.years.push([...years]);
   }
   return [...found.values()];
+}
+
+function besideOf(all: CountedWith[]): Beside[] {
+  const found = new Map<string, Span[]>();
+  for (const { place, years } of [...all].sort((a, b) => a.years[0] - b.years[0])) found.set(place, [...(found.get(place) ?? []), years]);
+  return [...found].map(([place, years]) => ({ place, years }));
 }
 
 /** Few records are told as a dated list: a chart of one or two years would show mostly empty space. */
