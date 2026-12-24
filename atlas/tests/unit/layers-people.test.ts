@@ -397,7 +397,7 @@ describe('people: every year of the slider', () => {
       expect(marks.map((m) => m.place)).toEqual(active.map((p) => p.id));
       for (const [i, p] of active.entries()) {
         if (p.built) expect(marks[i]!.state).not.toBe('not_built');
-        else expect(marks[i]).toEqual({ place: p.id, state: 'not_built', parts: [], label: 'not built yet' });
+        else expect(marks[i]).toEqual({ place: p.id, state: 'not_built', parts: [], label: 'not in this atlas yet' });
       }
     }
   });

@@ -180,7 +180,7 @@ export function mountMap(host: HTMLElement, data: AtlasData, on: MapEvents): Tab
     if (place) on.open(place); else on.about?.(area);
   }
   function briefPin(id: string): [string, string] {
-    if (!id.startsWith('event-')) return [nameOf(id), livedOf(people.get(id)) || 'Not built yet.'];
+    if (!id.startsWith('event-')) return [nameOf(id), livedOf(people.get(id)) || 'Not in this atlas yet.'];
     const marks = eventsAt(id.slice(6));
     return [marks.map(({ year, title }) => `${year}. ${title}`).slice(0, 4).join('\n'), marks.length > 4 ? `and ${marks.length - 4} more` : ''];
   }

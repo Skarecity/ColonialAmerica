@@ -136,14 +136,14 @@ describe('the markup', () => {
   test('a place with no page says so and is marked as one that cannot be opened', () => {
     const [havana] = options(list('havana'));
     expect(havana).not.toContain('aria-disabled');
-    expect(havana).not.toContain('not built yet');
+    expect(havana).not.toContain('not in this atlas yet');
     const [cherokee] = options(list('cherokee'));
     expect(cherokee).toContain('aria-disabled="true"');
-    expect(cherokee).toContain('not built yet');
+    expect(cherokee).toContain('not in this atlas yet');
   });
 
   test('each option is read out with a pause between its parts', () => {
-    expect(options(list('cherokee'))[0]).toContain('aria-label="Cherokee, Native nation, Southeastern nations, not built yet"');
+    expect(options(list('cherokee'))[0]).toContain('aria-label="Cherokee, Native nation, Southeastern nations, not in this atlas yet"');
     expect(options(list('bridgetown'))[0]).toContain('aria-label="Bridgetown, Town, Barbados"');
   });
 
@@ -156,7 +156,7 @@ describe('the markup', () => {
 
       // The row holds the name and that line, and no other words.
       const row = options(renderToStaticMarkup(<Results id="r" places={all} found={[one]} active={0} />))[0]!;
-      const later = canOpen(one) ? [] : ['not built yet'];
+      const later = canOpen(one) ? [] : ['not in this atlas yet'];
       const text = (words: string) => renderToStaticMarkup(<>{words}</>);
       expect(row.replace(/<[^>]*>/g, '')).toBe(text([one.name, whatItIs(one, all), ...later].join(' ')));
       expect(row.match(/aria-label="(.*?)"/)![1]).toBe(text([one.name, what, ...(whole === undefined ? [] : [whole]), ...later].join(', ')));

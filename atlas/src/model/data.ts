@@ -45,7 +45,7 @@ export interface PlaceRow {
   moves?: { year: number; lon: number; lat: number; note: string }[];
   /** Lies outside the map, which shows it at the edge. */
   edge?: true;
-  /** False: this place's own research is not sorted yet, so the map says "not built yet", never "no record found". */
+  /** False: this place's own research is not sorted yet, so the map says "not in this atlas yet", never "no record found". */
   built: boolean;
   /** Not built, but `place/<id>.json` exists and holds what the built places say about it: sugar landed in England, for one. */
   partial?: true;

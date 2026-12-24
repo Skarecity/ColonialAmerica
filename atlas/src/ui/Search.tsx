@@ -116,13 +116,13 @@ export function Results({ id, places, found, active, onPoint, onChoose }: Result
           aria-selected={index === active}
           aria-disabled={canOpen(place) ? undefined : true}
           // Read out with a pause between the parts, which otherwise run together.
-          aria-label={[place.name, whatItIs(place, places).replace(' · ', ', '), canOpen(place) ? '' : 'not built yet'].filter(Boolean).join(', ')}
+          aria-label={[place.name, whatItIs(place, places).replace(' · ', ', '), canOpen(place) ? '' : 'not in this atlas yet'].filter(Boolean).join(', ')}
           onMouseMove={() => onPoint?.(index)}
           onClick={() => onChoose?.(place)}
         >
           <b>{place.name}</b>{' '}
           <span className="tbl-found-what">{whatItIs(place, places)}</span>
-          {!canOpen(place) && <>{' '}<span className="tbl-found-later">not built yet</span></>}
+          {!canOpen(place) && <>{' '}<span className="tbl-found-later">not in this atlas yet</span></>}
         </li>
       ))}
     </ul>

@@ -33,7 +33,7 @@ export function view(data: AtlasData, year: number): PeopleMark[] {
   for (const entry of index.values()) {
     const { id, active, built } = entry.row;
     if (year < active[0] || year > active[1]) continue;
-    marks.push(built ? markOf(entry, index, year) : { place: id, state: 'not_built', parts: [], label: 'not built yet' });
+    marks.push(built ? markOf(entry, index, year) : { place: id, state: 'not_built', parts: [], label: 'not in this atlas yet' });
   }
   return marks;
 }

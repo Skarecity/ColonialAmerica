@@ -368,7 +368,7 @@ export function PlacePage({ id, year, data }: { id: string; year: number; data?:
         {now.at === 'failed' && <div className="pg-status"><p>The page could not be loaded. Check the connection and try again.</p><button type="button" className="tbl-button" onClick={() => setTries(tries + 1)}>Try again</button></div>}
       </div>
       {now.at === 'unbuilt' && <p className="pg-status">{now.place
-        ? 'Not built yet. We have not sorted the research on this place, so the atlas shows nothing for it. That does not mean that no record was found.'
+        ? 'This place is not in the atlas yet. We have not sorted the research on it, so the atlas shows nothing for it. That does not mean that no record was found.'
         : 'The atlas has no place under this address.'}</p>}
       {now.at === 'ready' && <PlaceView key={id} file={now.file} story={now.story} data={now.data} year={year} openPlace={atlas.open} folded={narrow && !wide} />}
     </aside>
