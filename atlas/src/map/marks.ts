@@ -36,6 +36,8 @@ export interface PeopleMark {
   /** Groups that may stand side by side. A total stands apart in `total` and is never added to them. */
   parts: PeoplePart[];
   total?: PeoplePart;
+  /** The total and the groups are of two different counts, so what one has more than the other says nothing. */
+  apart?: true;
   with?: string;
   /** One plain sentence for the label, the hover text and screen readers: "no record found", "counted in 1773", "counted with ...". */
   label: string;

@@ -154,18 +154,33 @@ describe('people: nobody stands twice', () => {
     expect(m.label).toBe('counted in 1765');
   });
 
-  test('Puerto Rico from 1771: the groups of 1776 are nearer than all free people of 1765', () => {
-    expect(groupsOf(mark('puerto_rico', 1770))).toEqual(['african_enslaved 1765', 'other 1765']);
-    expect(groupsOf(mark('puerto_rico', 1771))).toEqual(['african_enslaved 1776', 'african_free 1776', 'european 1776', 'indigenous 1777']);
+  test('Puerto Rico from 1769 to 1774: everyone counted in 1772 stands alone, for the groups of 1765 and 1776 are of two other counts', () => {
+    expect(groupsOf(mark('puerto_rico', 1768))).toEqual(['african_enslaved 1765', 'other 1765']);
+    // The groups of 1776 come to 74,167 people, more than the 70,250 of 1772 that once stood in the same sentence.
+    for (const year of [1769, 1771, 1772, 1774]) {
+      expect(groupsOf(mark('puerto_rico', year)), String(year)).toEqual([]);
+      expect(mark('puerto_rico', year), String(year)).toMatchObject({ total: { value: 70250, year: 1772 }, label: 'counted in 1772' });
+    }
+    expect(groupsOf(mark('puerto_rico', 1775))).toEqual(['african_enslaved 1776', 'african_free 1776', 'european 1776', 'indigenous 1777']);
+  });
+
+  test('a total of another year that is smaller than the groups is left out', () => {
+    // 548,000 people beside "about 520,000", and 159,287 beside "about 150,000".
+    expect(mark('saint_domingue', 1790)).not.toHaveProperty('total');
+    expect(groupsOf(mark('saint_domingue', 1790))).toEqual(['african_enslaved 1790', 'african_free 1789', 'european 1789']);
+    for (const year of [1762, 1764]) expect(mark('cuba', year), String(year)).not.toHaveProperty('total');
+    // The Maroons of the mountains are in no count of Jamaica, so they neither make the groups more than everyone nor go away with them.
+    expect(mark('jamaica', 1680).total).toMatchObject({ value: 18068 });
+    expect(groupsOf(mark('jamaica', 1668))).toEqual([]);
   });
 
   test('Puerto Rico from 1798: the three groups of 1802 are everyone, so no group of 1787 stands beside them', () => {
-    expect(groupsOf(mark('puerto_rico', 1794))).toEqual(['african_enslaved 1787', 'african_free 1787', 'european 1787', 'indigenous 1787']);
+    expect(groupsOf(mark('puerto_rico', 1789))).toEqual(['african_enslaved 1787', 'african_free 1787', 'european 1787', 'indigenous 1787']);
     for (const year of [1798, 1799]) {
       expect(groupsOf(mark('puerto_rico', year))).toEqual(['african_enslaved 1802', 'african_free 1802', 'european 1802']);
     }
-    // Until 1797 everyone counted in 1792 is nearer, and those groups come to 47,000 more people than that.
-    for (const year of [1795, 1797]) {
+    // From 1790 to 1797 everyone counted in 1792 is nearer, and those groups come to 47,000 more people than that.
+    for (const year of [1790, 1794, 1795, 1797]) {
       expect(mark('puerto_rico', year).total).toMatchObject({ value: 115557, year: 1792 });
       expect(groupsOf(mark('puerto_rico', year)).filter((group) => group.endsWith('1802'))).toEqual([]);
     }
@@ -396,7 +411,22 @@ describe('people: every year of the slider', () => {
           const away = (ids: string[]): number => Math.min(...ids.map((id) => Math.abs(byId.get(id)!.year - year)));
           return few || away(whole) < away(parts) ? parts : whole;
         }));
-        expect([m.place, year, [...items].sort()]).toEqual([m.place, year, drawn.filter((id) => !out.has(id)).sort()]);
+        // Two counts of the whole place: either the total stands alone, no farther from the year than any group, or it is less than the groups.
+        const due = drawn.filter((id) => !out.has(id)), missing = due.filter((id) => !items.has(id)).map((id) => byId.get(id)!);
+        expect([...items].filter((id) => !due.includes(id)), `${m.place} ${year}`).toEqual([]);
+        const least = (f: MapFact): number => f.value ?? f.low!, whole = due.map((id) => byId.get(id)!).find((f) => f.group === 'total' && f.basis === 'people' && !f.scope.startsWith('only '));
+        const inIt = due.map((id) => byId.get(id)!).filter((f) => f !== whole && f.basis === 'people' && !/Maroon|of the interior/.test(f.scope));
+        if (missing.length > 0) {
+          const alone = missing.every((f) => inIt.includes(f)) && missing.length === inIt.length && m.total !== undefined;
+          const tooFew = missing.length === 1 && missing[0] === whole && inIt.reduce((sum, f) => sum + least(f), 0) > (whole!.value ?? whole!.high!);
+          expect(alone || tooFew, `${m.place} ${year}: ${missing.map(({ id }) => id).join()}`).toBe(true);
+          expect(inIt.some((f) => f.year !== whole!.year), `${m.place} ${year}`).toBe(true);
+          if (alone) for (const f of missing) expect(Math.abs(whole!.year - year), `${m.place} ${year}`).toBeLessThanOrEqual(Math.abs(f.year - year));
+        }
+        // Whatever stands side by side adds up: the groups are never more than the total named with them, but for rounding within one count.
+        if (m.total?.basis === 'people' && inIt.some((f) => f.year !== whole!.year)) {
+          expect(inIt.filter((f) => items.has(f.id)).reduce((sum, f) => sum + least(f), 0), `${m.place} ${year}`).toBeLessThanOrEqual(m.total.high);
+        }
         const dated = shown.some((p) => p.basis === 'people') ? shown.filter((p) => p.basis === 'people') : shown;
         const states = { exact: dated.some((p) => p.when === 'exact'), near: dated.length > 0 && dated.every((p) => p.when === 'near') };
         if (m.state === 'exact' || m.state === 'near') expect(states[m.state]).toBe(true);

@@ -55,8 +55,14 @@ it('fills a block up from the total of another year only where a whole side of t
   expect(livedOf(markOf('santo_domingo', 1788))).toBe('12,000 to 14,000 enslaved people; 60,962 people in all, of another year, which leaves 47,000 to 49,000 not divided in these records. Estimated for 1785, counted in 1782.');
   // The total of Cuba is of 1755 and its count of enslaved people of 1763.
   expect(pieces(markOf('cuba', 1758)).map(({ part, high }) => [part, high])).toEqual([['enslaved', 32000], ['undivided', 118000]]);
-  // The groups of 1765 are everyone in Puerto Rico in that year, so the greater count of 1772 fills nothing up.
-  expect(pieces(markOf('puerto_rico', 1769)).map(({ year }) => year)).toEqual([1765, 1765]);
+  // Two counts are never mixed. The 50 enslaved people of Barbados in 1629 are not half of the 100 people of 1627, for 1629 has a total of its
+  // own; and the 15,000 of Santo Domingo in 1784 go with its count of 1782, not with the estimate of 1772. The nearer count stands alone.
+  const drawnAt = (place: string, year: number) => pieces(markOf(place, year)).map(({ part, high, year: of }) => [part, high, of]);
+  expect(drawnAt('barbados', 1628)).toEqual([['undivided', 100, 1627]]);
+  for (const year of [1773, 1776]) expect(drawnAt('santo_domingo', year), String(year)).toEqual([['undivided', 50000, 1772]]);
+  expect(drawnAt('santo_domingo', 1778)).toEqual([['undivided', 15000, 1784], ['undivided', 46000, 1782]]);
+  // Puerto Rico was counted by groups in 1787 and as a whole in 1792.
+  expect([1789, 1791, 1793].map((year) => drawnAt('puerto_rico', year).map(([, , of]) => of))).toEqual([[1787, 1787, 1787, 1787], [1792], [1792]]);
   expect(filled).toBeGreaterThan(20);
 });
 

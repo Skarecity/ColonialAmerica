@@ -46,16 +46,36 @@ function markOf(entry: Entry, index: Map<string, Entry>, year: number): PeopleMa
   const facts = withoutLeftOver(withoutOverlap(drawn.filter((fact) => range(fact) !== null), entry.overlaps, year), entry.facts);
   if (facts.length === 0) return { place, state: 'none', parts: [], label: 'a record without a usable number' };
 
-  const total = facts.find(isTotal);
+  const { facts: told, apart } = oneCount(facts, entry.facts, year);
+  const total = told.find(isTotal);
   // Fighting men counted this year do not make an old figure for people any younger.
-  const people = facts.filter(({ basis }) => basis === 'people');
+  const people = told.filter(({ basis }) => basis === 'people');
   return {
     place,
-    state: (people.length > 0 ? people : facts).some((fact) => fact.year === year) ? 'exact' : 'near',
-    parts: facts.filter((fact) => !isTotal(fact)).map((fact) => partOf(fact, year)),
+    state: (people.length > 0 ? people : told).some((fact) => fact.year === year) ? 'exact' : 'near',
+    parts: told.filter((fact) => !isTotal(fact)).map((fact) => partOf(fact, year)),
     ...(total && { total: partOf(total, year) }),
-    label: labelOf(facts),
+    ...(apart && total && { apart }),
+    label: labelOf(told),
   };
+}
+
+/**
+ * A total goes with the groups beside it only where no other total of the place stands nearer to one of them in time. If it does not, they are
+ * two counts, and the nearer to the year stands alone, the total at the same distance. Nor do groups stand beside a total of another year that
+ * is smaller than they are together. Maroons and the nations of the interior are in no count of the colony, and stay.
+ */
+function oneCount(facts: MapFact[], all: MapFact[], year: number): { facts: MapFact[]; apart?: true } {
+  const total = facts.find(isTotal);
+  const groups = facts.filter((fact) => fact.basis === 'people' && !isTotal(fact) && !OUTSIDE.test(fact.scope));
+  if (!total || groups.every((group) => group.year === total.year)) return { facts };
+  const between = (a: MapFact, b: MapFact) => Math.abs(a.year - b.year), away = (fact: MapFact) => Math.abs(fact.year - year);
+  const apart = groups.some((group) => all.some((other) => isTotal(other) && range(other) && between(other, group) < between(total, group)));
+  const over = groups.reduce((sum, group) => sum + range(group)![0], 0) > range(total)![1];
+  const nearer = groups.every((group) => away(total) < away(group) || (apart && away(total) === away(group)));
+  if (nearer && (apart || over)) return { facts: facts.filter((fact) => !groups.includes(fact)) };
+  if (over) return { facts: facts.filter((fact) => fact !== total) };
+  return { facts, ...(apart && { apart }) };
 }
 
 const isPartial = ({ scope }: MapFact): boolean => scope.startsWith('only ');
