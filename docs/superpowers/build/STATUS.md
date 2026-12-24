@@ -24,8 +24,8 @@ A release is built from a commit, never from the working folder.
 | 1.2 | 6c9f74f | on the owner's page from 24 December, 02:22 to 08:51 UTC (version 1798078973-1b84) |
 | 1.3, first candidate | 1acd0e5 | turned down on 24 December: on a phone the open place could lose its name, and the last reader found 6 important and 6 minor points (`z_eyes.js`) |
 | 1.3, second candidate | 1aac108 | withdrawn within the hour: a table added in that commit hid the short names of places ("Santo Domingo (Hispaniola)" on the map); a test holds them now |
-| 1.3, third candidate | 357fb05 | on the owner's page since 24 December, 08:51 UTC (version 1798102296-0cd5) |
-| 1.3.1, candidate | 85d780e | not on the owner's page; built and tested on 24 December |
+| 1.3, third candidate | 357fb05 | on the owner's page from 24 December, 08:51 to 11:16 UTC (version 1798102296-0cd5) |
+| 1.4 | 85d780e | on the owner's page since 24 December, 11:16 UTC (version 1798110966-80ea) |
 
 New in 1.3:
 - What stands on the map stays where it is when the year changes. Moved over 16 steps of a year around 1784 (blocks, names), 1.2 and now: desk 76, 91 and 8, 27; phone 84, 95 and 33, 49 raised, 72, 92 and 38, 52 flat. In the first candidate less moved on the phone (27, 39 and 14, 29): the rule that the open place and the great colonies keep their names comes before standing still.
@@ -47,7 +47,7 @@ New since the first candidate, for the points of the last reader (`z_eyes.js`, m
 
 Tests of 357fb05: 1,590 unit and data tests pass, 1 is a note for later. All 56 browser tests pass in one run alone on the machine (24 December, 08:08 to 08:18 UTC). The test for the short names fails on 1aac108. A walk by someone who did not make it, 248 stops in one tab on phone and desk, raised and flat, with all layers, 1794 to 1804 among them: the open place always had its name and its sign, no sign lay on a name, no name or block on another, and every block on a strange island had its line. 144 pages at each of the two widths: nothing beyond the edge and no error.
 
-New in the candidate 85d780e: no sentence denies a record that the atlas has.
+New in 1.4: no sentence denies a record that the atlas has.
 - `atlas/tests/unit/denials.test.tsx` asks every place, group and mark, the list of goods, the slider and the panel of the crossings, each denial against the records. Over every year from 1492 to 1804 it found 4,409 sentences on 48 places in 357fb05: 563 beside a record of the place itself, 3,371 beside one of a place within it, 475 beside a figure for it and others together. It finds none now. By itself it takes every seventh year for the pages; `DENIAL_YEARS=1` asks every year, in about five minutes.
 - A group leads to the pages of the places in it that have a record for the year: main goods, trade, people, landings, who held it, work, daily life, ties, events. A mark whose own page has a figure says that figure, and for which year itself none was found.
 - The page of the Lucayan people names the two estimates of people taken away, more than 40,000 and up to 15,000, as rival figures for the same raids that are never added up.
@@ -56,13 +56,12 @@ New in the candidate 85d780e: no sentence denies a record that the atlas has.
 Tests of 85d780e: 1,596 unit and data tests pass, 1 is a note for later. All 56 browser tests pass in one run (24 December, 10:44 to 10:55 UTC); it had the machine alone but for about a minute near its end, when a second program ran. On 86e4738, which differs from it only in the words of two parts of a page and in the semicolons of some lists, someone who did not make it pressed every link to a place within on 23 pages, 126 at 1440x900 and 126 at 390x844: each opened the page it names in the same year, and Back led back. They held 2,831 such leads against the page they lead to, every sixth year, and found the record there each time. No console error. On 85d780e they compared the words of all 144 pages, every sixth year, with 86e4738: 44 sentences on 6 places differ, and each is true. All 112 links of those six pages lead where they say, and Back leads back.
 Left as it is: the page of Essequibo in 1762 says that the table has a record of only some of the people, where it could name the count itself (2,571).
 
-## Known limits of 1.3
+## Known limits of 1.4
 - Speed was measured without a graphics card and without a real phone, by a processor that draws everything. The flat map in the middle case takes 19 to 21 ms a frame while it is dragged and 18 to 20 while it is zoomed at 1440x900 (1.2: 17, and 17 to 18), so dragging is 2 to 4 ms a frame slower; it takes 17 and 17 at 390x844, as in 1.2. The longest frames are 76 and 83 ms (1.2: 123 and 101).
 - The flat map comes to rest after a new year, with all layers on, in 283 ms in the middle of 17 years at 1440x900 and 231 at 390x844; the longest took 481 and 364 (1.2: 354 and 265, the longest 651 and 332). On a phone the longest is 32 ms longer than in 1.2; the cause was not looked for.
 - On a phone some blocks stand with their line but without a name, for example Santo Domingo and Puerto Rico in 1777; there are about as many as in 1.2. The years on trade lines stay all the same, since they say which year a line is from. At 360x640 the word "Haiti" may find no room beside the name of Saint-Domingue in 1804; the key names the colour. Where two lines of goods leave the French islands together, "French Caribbean" can stand on the map twice, one above the other (Saint-Domingue 1777).
 - One stop breaks the rule for the great colonies: Trinidad 1779 on the phone, raised, with all four layers. The ground of Saint-Domingue lies at the left edge of the window; its block and line are there, its name is not. Demerara has no sign before 1745, when it was founded.
 - The open place has its name about 0.8 seconds after its page opens, and 1.2 on a machine four times slower: the map flies there first.
-- 357fb05, the page the owner has, still denies records that the atlas has, in 4,409 sentences on 48 places (one sentence in one year counts once). The candidate 85d780e has none left.
 - A sentence of a small place may stand beside a record of the wider place, in 17,932 cases, before and now: "no record found" for Nevis, where the Leeward Islands have one. That is right, since such a record is not of Nevis alone, and the head of the page leads there. St Martin has no such link: it was divided between two nations.
 - A place that is closed at once leaves one step Forward. Going Forward to a sheet about a line, an event or a piece of ground shows the map, since the address does not say what the sheet was about. All tests ran in Chromium; Safari and Firefox are untested.
 - On a low screen (844x390) with all four layers on, the key covers a part of the Search button.
