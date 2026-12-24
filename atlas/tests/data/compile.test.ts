@@ -718,7 +718,7 @@ describe('lines and coverage', () => {
     const OF_ANOTHER = new Set([
       // Another writer's number, another year's, another place's, or a part of this one.
       'santo_domingo/obs/004', 'santo_domingo/obs/053', 'santo_domingo/obs/054', 'santo_domingo/obs/056', 'leeward_islands/obs/042', 'suriname/obs/004', 'suriname/obs/091', 'maroons/obs/025', 'guianas/obs/010',
-      'guianas/obs/033', 'ceded_islands/obs/022', 'ceded_islands/obs/081', 'puerto_rico_trinidad/obs/008', 'puerto_rico_trinidad/obs/010', 'barbados/obs/040', 'suriname/obs/049',
+      'guianas/obs/033', 'ceded_islands/obs/022', 'ceded_islands/obs/081', 'puerto_rico_trinidad/obs/008', 'puerto_rico_trinidad/obs/010', 'barbados/obs/040', 'suriname/obs/049', 'jamaica/obs/007',
       // The top of a range only, whose other end is no limit.
       'barbados/obs/004', 'suriname/obs/017', 'maroons/obs/035',
       // A price that was fixed, and the largest crew that one man saw.

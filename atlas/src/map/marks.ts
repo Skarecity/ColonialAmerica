@@ -21,8 +21,8 @@ export interface PeoplePart {
   when: When;
   kind: Kind;
   model?: string;
-  /** The source gives the number as a limit. */
-  limit?: 'upper';
+  /** The source gives the number as a limit. `lower` only for those who are left when we take a limit off a total. */
+  limit?: 'upper' | 'lower';
   /** Seen only in a search result, never in the source: drawn open, whatever its kind. */
   unread?: true;
   unit: string;

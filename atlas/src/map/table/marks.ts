@@ -39,16 +39,18 @@ const roughly = (v: number) => Number(v.toPrecision(3));
 export function undividedOf(mark: PeopleMark): PeoplePart | undefined {
   const { total } = mark, parts = mark.parts.filter(({ basis }) => basis === 'people');
   if (total?.basis !== 'people' || !parts.length) return undefined;
+  // What is left when a number that is itself a limit is taken off is at least so many.
+  const limit = !parts.some((part) => part.limit === 'upper') ? total.limit : total.limit ? undefined : 'lower';
   const [fewest, all] = [parts.reduce((sum, { low }) => sum + low, 0), parts.reduce((sum, { high }) => sum + high, 0)];
   if (parts.some(({ year }) => year !== total.year)) {
     const has = (side: string[]) => parts.some(({ group }) => side.includes(group));
     if (mark.apart || (has(HELD) && has(FREE)) || all > total.low * 0.9) return undefined;
     const [low, high] = [roughly(total.low - all), roughly(total.high - fewest)];
-    return { ...total, group: 'undivided', low, high, value: low === high ? low : null, when: 'near', kind: 'modelled', model: 'This atlas' };
+    return { ...total, limit, group: 'undivided', low, high, value: low === high ? low : null, when: 'near', kind: 'modelled', model: 'This atlas' };
   }
   const [least, most] = [total.low - fewest, total.high - all];
   const [low, high] = [Math.max(0, Math.min(least, most)), Math.max(least, most)];
-  return high > 0 ? { ...total, group: 'undivided', low, high, value: low === high ? low : null } : undefined;
+  return high > 0 ? { ...total, limit, group: 'undivided', low, high, value: low === high ? low : null } : undefined;
 }
 export const asides = (mark: PeopleMark | undefined): PeoplePart[] => (mark ? [...mark.parts, ...(mark.total ? [mark.total] : [])] : []).filter(({ basis }) => basis !== 'people' && basis !== 'not_people');
 

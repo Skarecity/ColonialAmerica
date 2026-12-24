@@ -54,7 +54,9 @@ it('fills a block up from the total of another year only where a whole side of t
   // The block of Santo Domingo once showed 14,000 enslaved people in 1788, and not one more of the 60,962 people counted there in 1782.
   expect(pieces(markOf('santo_domingo', 1788))).toEqual([
     { part: 'enslaved', low: 12000, high: 14000, kind: 'estimated', year: 1785, away: true }, { part: 'undivided', low: 47000, high: 49000, kind: 'modelled', year: 1782, away: true }]);
-  expect(livedOf(markOf('santo_domingo', 1788))).toBe('12,000 to 14,000 enslaved people; 60,962 people in all, of another year, which leaves 47,000 to 49,000 not divided in these records. Estimated for 1785, counted in 1782.');
+  expect(livedOf(markOf('santo_domingo', 1788))).toBe('at most 12,000 to 14,000 enslaved people; 60,962 people in all, of another year, which leaves at least 47,000 to 49,000 not divided in these records. Estimated for 1785, counted in 1782.');
+  // Whoever takes at most 32,000 off 150,000 is left with at least 118,000.
+  expect(livedOf(markOf('cuba', 1755))).toBe('at most 32,000 enslaved people; about 150,000 people in all, of another year, which leaves at least 118,000 not divided in these records. Estimated for 1755 and 1763.');
   // The total of Cuba is of 1755 and its count of enslaved people of 1763.
   expect(pieces(markOf('cuba', 1758)).map(({ part, high }) => [part, high])).toEqual([['enslaved', 32000], ['undivided', 118000]]);
   // Two counts are never mixed. The 50 enslaved people of Barbados in 1629 are not half of the 100 people of 1627, for 1629 has a total of its

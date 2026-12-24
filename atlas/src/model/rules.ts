@@ -32,7 +32,7 @@ export function range(f: { value: number | null; low?: number; high?: number }):
 }
 
 /** History rule: a number that a source gives as a limit, "did not exceed", is told as one wherever it is told. `words` begin with the number. */
-export const upTo = ({ limit }: { limit?: 'upper' }, words: string): string => (limit === 'upper' ? `at most ${words}` : words);
+export const upTo = ({ limit }: { limit?: 'upper' | 'lower' }, words: string): string => (limit ? `${limit === 'upper' ? 'at most' : 'at least'} ${words}` : words);
 
 /** History rule: a line joins two figures only if they counted the same thing over the same area, at most 30 years apart. */
 export function segments(facts: Fact[]): { from: Fact; to: Fact; style: 'solid' | 'dashed' }[] {
