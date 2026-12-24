@@ -230,6 +230,30 @@ test('without WebGL, and on a phone, the flat map has the same places, years and
   await expect(page.locator('.tbl-page h2').first()).toHaveText('Barbados');
 });
 
+test('when the browser takes the graphics context away, the flat map comes with every block and name on top of it', async ({ page }) => {
+  await page.goto(home);
+  await ready(page);
+  await expect(page.locator('.tbl-plate[data-id="barbados"]:not([data-off])')).toBeVisible({ timeout: 20_000 });
+  /** Which blocks are the topmost thing at their own middle? They take no clicks themselves, so for the look they are made to. */
+  const onTop = (year: string) => page.evaluate((year) => {
+    if (!document.querySelector('h1')!.textContent!.endsWith(year)) return -1;
+    const layer = document.querySelector<HTMLElement>('.tbl-pins')!;
+    layer.style.pointerEvents = 'auto';
+    const blocks = [...layer.querySelectorAll('.tbl-plate:not([data-off])')].map((block) => { const { left, top, width, height } = block.getBoundingClientRect(); return { block, x: left + width / 2, y: top + height / 2 }; }).filter(({ x, y }) => x > 0 && y > 0 && x < innerWidth && y < innerHeight);
+    const seen = blocks.filter(({ block, x, y }) => block.contains(document.elementFromPoint(x, y))).length;
+    layer.style.pointerEvents = '';
+    return blocks.length && seen === blocks.length ? seen : 0;
+  }, year);
+  await expect.poll(() => onTop('1788'), { timeout: 20_000 }).toBeGreaterThan(15);
+  await page.evaluate(() => { for (const canvas of document.querySelectorAll('canvas')) (canvas.getContext('webgl2') as WebGL2RenderingContext | null)?.getExtension('WEBGL_lose_context')?.loseContext(); });
+  await expect(page.locator('.tbl[data-flat="true"]')).toHaveCount(1);
+  await ready(page);
+  await expect.poll(() => onTop('1788'), { timeout: 20_000 }).toBeGreaterThan(15);
+  await page.locator('.tbl-years').focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(() => onTop('1787'), { timeout: 20_000 }).toBeGreaterThan(15);
+});
+
 test('the slider runs through every year with all layers on and nothing fails', async ({ page }) => {
   await noWebGL(page);
   await page.goto(home);

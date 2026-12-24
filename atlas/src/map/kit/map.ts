@@ -86,7 +86,9 @@ export function createMap(container: HTMLElement, options: MapOptions) {
   function start(make: (o: StageOptions) => Stage) {
     stage = make(drawing);
     shown = false;
-    container.append(stage.canvas, labels.element, element);
+    // Always right after the list: a canvas that takes over later must not cover what the page has laid on the map since.
+    list.element.after(stage.canvas);
+    if (!element.isConnected) stage.canvas.after(labels.element, element);
     stage.resize(frame.w, frame.h);
     if (areas) stage.setAreas(areas);
     for (const { ribbon } of ribbons.values()) stage.setRibbon(ribbon);
